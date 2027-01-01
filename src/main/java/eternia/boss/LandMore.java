@@ -120,7 +120,7 @@ final class LandMore {
         b.material("spiral_shell", Rarity.UNCOMMON, "Hold it to your ear: someone is complaining.");
         b.material("doom_slime", Rarity.UNCOMMON, "Arrives eventually. Leaves never.");
         b.material("eye_on_a_stalk", Rarity.RARE, "It keeps an eye out. Itself.");
-        b.weapon("snail_mail", 1.1, 1100, Rarity.RARE, BossSpec.mends("escargoliath"), "Delivered by hand, three to five days.", List.of("A full hit slows your foe more each time,", "up to three times."), (p, w, foe, full) -> { if (!full) return; var had = foe.getEffect(MobEffects.SLOWNESS); give(foe, MobEffects.SLOWNESS, 80, had == null ? 0 : Math.min(2, had.getAmplifier() + 1), p); w.sendParticles(ParticleTypes.ITEM_SLIME, foe.getX(), foe.getY() + .6, foe.getZ(), 14, .3, .4, .3, .1); });
+        b.weapon("shell_shock", 1.1, 1100, Rarity.RARE, BossSpec.mends("escargoliath"), "It hurts on Thursday.", List.of("A full hit slows your foe more each time,", "up to three times."), (p, w, foe, full) -> { if (!full) return; var had = foe.getEffect(MobEffects.SLOWNESS); give(foe, MobEffects.SLOWNESS, 80, had == null ? 0 : Math.min(2, had.getAmplifier() + 1), p); w.sendParticles(ParticleTypes.ITEM_SLIME, foe.getX(), foe.getY() + .6, foe.getZ(), 14, .3, .4, .3, .1); });
         b.charge("garlic_butter", "He would rather not talk about it.", List.of("Use: fills you up completely and you", "take 20% less damage for 30 seconds."), 20, (p, w, s) -> { p.getFoodData().eat(20, .8f); give(p, MobEffects.RESISTANCE, 600, 0); sound(w, p, SoundEvents.GENERIC_EAT.value(), 1, .8f); return true; });
     }
 

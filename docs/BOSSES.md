@@ -35,9 +35,9 @@ Measured with a scripted player that backs away from every move and never uses a
 | Levels | Bosses |
 | --- | --- |
 | 1-10 | **1** Hayfever, **2** Rentfree, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
-| 11-30 | **13** Prickly Pete, **14** Meltdown, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **28** Weathercock, **29** Bumbershoot, **30** Finn |
-| 31-55 | **31** Hothead, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **40** Cumulonimbaa, **41** Rollo, **42** Thermidor, **43** Loan Shark, **44** Curfew, **45** Queen Beatrix, **46** Buster, **49** Helia, **50** Plié, **53** Escargoliath, **54** Sir Tuskwell |
-| 56-100 | **57** Tollbert, **58** Atoll, **61** Basil, **62** Nightcap, **65** Hill Billy, **66** Old Beamer, **67** Déjà Vu, **69** Miss Placed, **70** Aurora & Boris, **73** Barkimedes, **74** Woolworth, **77** Three's a Crowd, **78** Jormungarry, **81** Gnorman, **82** Kraig, **85** Hydrangea, **89** Cat o' Nine Tales, **93** Headless Horace, **97** Terry Rasque |
+| 11-30 | **13** Prickly Pete, **14** Meltdown, **15** Florence Nightshade, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **27** Hangover, **28** Weathercock, **29** Bumbershoot, **30** Finn |
+| 31-55 | **31** Hothead, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **39** Second Opinion, **40** Cumulonimbaa, **41** Rollo, **42** Thermidor, **43** Loan Shark, **44** Curfew, **45** Queen Beatrix, **46** Buster, **49** Helia, **50** Plié, **51** Soul Mate, **53** Escargoliath, **54** Sir Tuskwell |
+| 56-100 | **57** Tollbert, **58** Atoll, **61** Basil, **62** Nightcap, **63** Snailed It, **65** Hill Billy, **66** Old Beamer, **67** Déjà Vu, **69** Miss Placed, **70** Aurora & Boris, **71** Smelvin, **73** Barkimedes, **74** Woolworth, **77** Three's a Crowd, **78** Jormungarry, **79** Hot Potato, **81** Gnorman, **82** Kraig, **85** Hydrangea, **87** Deadline, **89** Cat o' Nine Tales, **93** Headless Horace, **97** Terry Rasque, **99** Checkmate |
 
 `/boss ladder` lists them in the game.
 
@@ -146,23 +146,62 @@ Caves, volcanoes, the Nether and the End. The same rules as above, and **each as
 
 | Boss | Where | What only this one does | What beats it | Prize |
 | --- | --- | --- | --- | --- |
-| **Motherlode**, the Walking Vein | caves below height 45 | Wears three seams of ore. Each soaks up 18% of every blow and gives it a move: coal a sneeze of fire, redstone a charge, diamond a row of crystals | **Mine it**: 4 strokes of a pickaxe (or blows of 14 and more) take a seam off and stun it. Where you stand picks the seam: front coal, side redstone, back diamond. A wall stops its charge | **The Nose That Knows**: the nearest ores within 20 blocks shine through rock for 10 seconds |
+| **Motherlode**, the Walking Vein | caves below height 45 | Wears three seams of ore. Each soaks up 18% of every blow and gives it a move: coal a sneeze of fire, redstone a charge, diamond a row of crystals | **Mine it**: 4 strokes of a pickaxe (or blows that take 4.4% of its health) take a seam off and stun it. Where you stand picks the seam: front coal, side redstone, back diamond. A wall stops its charge | **The Nose That Knows**: the nearest ores within 20 blocks shine through rock for 10 seconds |
 | **Peekaboo**, the Statue That Was Over There | caves below height 8 | Moves only while nobody looks. Looked at, it is stone and blows do 75% less | **Turn your back, listen for the scrape, turn round**: caught, it is helpless for 4.5 seconds and takes twice the damage. At half health it hides among two hollow copies | **Peekaboo Hands**: blind and invisible for 4 seconds, and monsters forget you |
 | **Hothead**, the Boiling Toad | within 260 blocks of a volcano, and beside lava in caves | Every blow heats it by 11%. Cold it takes 60% of a blow, at the boil 190%, and at 100% it blows up, 8 blocks wide | **Stop in time**, and let it cool. Dodge or parry the blast and it is stunned | **Bottled Temper**: fills with the damage you take, and throws it at everyone within 6 blocks |
 | **Loan Shark**, He Knows Where You Live | the Nether | Swims through solid ground, where nothing reaches it. Health it bites off is a loan | **Hit it within 10 seconds** to get the health back; too late, and it heals 2.5 times as much. **Guard or parry** its bite and it is beached | **Shady Contract**: 6 hearts now, 7 back over time. Hits pay it off |
 | **Déjà Vu**, the Cat That Walked Past Twice | the End, 600 blocks and more from the middle | Every attack happens again 3 seconds later in the same place, at 70%. So do your blows, at 30% | **Remember where it struck.** Meet an attack and its echo with a guard, parry or dodge, and it is stunned | **Yesterday's Collar**: back to where you were 5 seconds ago, with the health you had |
+| **Second Opinion**, the Ettin That Disagrees | crimson and warped forests | Two heads, two halves. A half that is 40 damage ahead puts a **bucket** on its head and takes 75% less | **Hurt both halves evenly**: aim left, then right. Level again, the heads knock together: stunned for 3.8 seconds. A head in a bucket leaves its arm alone too | **Spare Head**: hits from behind do 60% less for 10 seconds |
+| **Soul Mate**, the Bride Who Said Yes For You | soul sand valleys | Her **chain** binds you for 13 seconds, and 30% of each blow you land on her is yours too (8% of your health at most, and it never kills) | Dodge or guard the chain. Caught: stop hitting and **run 11 blocks**, it snaps and she is stunned for 4.2 seconds | **Till Death**: an enemy takes half of what you take for 8 seconds |
+| **Florence Nightshade**, the Nurse Who Makes It Worse | lush caves | Petals soak up 45% of every blow. She calls 4 flowers (5 below half health) that **ring one after the other** | **Hit them in the order they rang**: wilted for 5.6 seconds, twice the damage. A wrong one poisons you and mends her | **Second Aid Kit**: heals you and everyone near who is not fighting you |
+| **Snailed It**, the Snail That Ate the Armory | the End, 600 blocks and more from the middle | **Licks the weapon in your hand**: slimy, it does 90% less to it. It never takes the weapon away | **3 hits with anything else**, fists too (they count for 7), clean it. Dodge or parry the tongue and it sticks to the floor: stunned | **Snail Mail**: your other hand goes to your Ender Chest |
+| **Hangover**, Please Don't Shout | dripstone caves | **Hangs itself up under the ceiling**, out of reach, and sleeps back 0.8% of its health a second while stalactites fall | **Anything that flies** knocks it down, stunned for 5.5 seconds. Nothing to throw: hit one of its bottles, it flies where you look | **Hair of the Bat**: about 9 blocks up, and slowly down |
+| **Smelvin**, He Who Smelt It | within reach of lava in caves below height 40 | **Forges himself a new weapon** in 5 seconds: great sword, star or spears, for 21 seconds | **Hit him 4 times while he works** (once more for each friend), jumping over the rings of fire: stunned | **Strike While Hot**: 30% more damage and fire for 12 seconds |
+| **Hot Potato**, You Have It Now | basalt deltas | A **bomb that changes hands with every hit**. Whoever has it after 10 seconds gets it all | **Hit him** to hand it over, then don't let him touch you. In his hands it costs him 7% of his health and stuns him | **Pass It On**: a ticking potato for an enemy |
+| **Deadline**, He Is Never Late | Nether wastes | 35 seconds of sand in his chest, and **every hit costs 1.1 of them**. At the end he strikes down everything within 9.5 blocks | **Choose the moment** and be away: his scythe is stuck for 5 seconds, 80% more damage | **Five More Minutes**: no damage for 6 seconds, then half of it at once |
+| **Checkmate**, the Queen Who Plays Both Sides | the End, 600 blocks and more from the middle | Shows a **chess piece** and strikes every 3 by 3 square it could take, 4 squares far. Trades places with you | **Know how the piece moves** and stand where it can't go: nobody hit, and she is stunned for 5 seconds | **Castling**: trade places with whoever you look at |
 
-Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come five weapons and tools and five other things:
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key, Ice Bag, Seal of Approval, Last Fuse, Stopped Watch, Fallen Crown), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come 14 weapons and tools and 14 other things:
 
 | Made from | Weapon or tool | And |
 | --- | --- | --- |
 | Living Ore, Mole Velvet | **Seam Ripper**, a pickaxe: up to 8 more ores of the same vein with each one | **Way Up**: hold still for 3 seconds and dig straight to the surface |
-| Watchful Stone, Borrowed Grin | **Turn Around**, a sword: 4 more damage to anyone who faces away | **Boo Horn**: enemies within 8 blocks are thrown back and lose track of you |
+| Watchful Stone, Borrowed Grin | **Turn Around**, a sword: 50% more damage to anyone who faces away | **Boo Horn**: enemies within 8 blocks are thrown back and lose track of you |
 | Cooled Temper, Toad Bellows | **Boiling Point**, an axe: every 5th full hit in a row bursts into flames | **Hothead Chili**: Fire Resistance for 6 minutes, Strength for 1 |
 | Gold Tooth, Repossessed Hide | **Interest Rate**, a sword: half a heart for each full hit | **Debt Collector**: a hook that pulls a foe to you, or you to something heavy |
-| Echo Fur, Twice Pearl | **Double Take**, a sword: full hits land again a second later for 3.5 | **Leftovers**: half of the time still there after you ate them |
+| Echo Fur, Twice Pearl | **Double Take**, a sword: full hits land again a second later, 40% as hard | **Leftovers**: half of the time still there after you ate them |
+| Stubborn Hide, Split Horn | **Yea or Nay**, an axe: half of the full hits do 75% more | **Humble Pie**: Resistance for 1 minute |
+| Soul Lace, Tarnished Vow | **Heartbreaker**, a sword: 80% more to anyone you have not hit for 10 seconds | **Runaway Veil**: no more Slowness, Speed III for 5 seconds |
+| Nightshade Petal, Bandage Vine | **Bedside Manner**, a sword: poisons, and does 50% more to the poisoned | **Placebo**: cures every bad effect, used up |
+| Void Slime, Half-Eaten Blade | **Sticky Fingers**, a sword: slows for 2 seconds | **Lost and Found**: every item and all experience lying within 24 blocks comes to you |
+| Night Fluff, Sore Tooth | **Last Call**, a broken bottle: 50% more while you are in the air | **One for the Road**: 20% weaker hits and double vision for everyone within 3 blocks of a foe |
+| Undying Ember, Star Slag | **Anvil Dropper**, a hammer: every 4th full hit drops an anvil, 80% of a hit within 3 blocks | **Pocket Forge**: mends what your other hand holds by a quarter |
+| Fireproof Peel, Magma Starch | **Masher**, a hammer: sets on fire, 35% more to whoever burns | **Twice Baked**: Fire Resistance for 5 minutes, Strength for 1 |
+| Grave Silk, Hour Sand | **Overtime**, a scythe: up to 60% more the less health a foe has | **Snooze Button**: freezes foes within 8 blocks for 3.5 seconds, never bosses |
+| Chequered Ivory, Royal Void | **Queen's Gambit**, a sword: every 3rd full hit strikes along eight lines for 60% of a hit | **Promotion**: 40% of your health, Strength II and Speed II for 30 seconds |
 
-Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_items.py`, `icon_kit.py`.
+### Armour from the bosses of the deep
+
+Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py` and `armour_deep_high.py`, tricks: `DeepArmour`.
+
+| Set | Looks like | All four pieces |
+| --- | --- | --- |
+| **Motherlode** | star nose, miner's lamp, ore on the back | Dig 40% faster, explosions do half as much |
+| **Peekaboo** | stone hands over a hood, folded wings | Full hits do 20% more to whoever isn't looking at you |
+| **Hothead** | toad eyes under a small volcano, cracked crust | Fire can't hurt you; every fifth hit you take does 80% of a hit to foes within 4 blocks |
+| **Loan Shark** | top hat with a fin, tooth necklace, gold belt | Within 5 seconds of a hit on you, your next full hit does half of it more (80% more at most) |
+| **Déjà Vu** | four cat ears, two tails | Every 10 seconds a full hit lands a second time, half as hard |
+| **Second Opinion** | a bucket with horns, one red and one teal half | Changes every 10 seconds: red, your hits do 15% more; teal, hits on you do 15% less |
+| **Soul Mate** | wilted crown, veil, ribs and lace | With a friend or pet within 10 blocks, hits on you do 15% less; alone, yours do 10% more |
+| **Florence Nightshade** | nurse's cap, petal collar, apron | No poison or withering; half a heart a second after 6 seconds without a hit |
+| **Snailed It** | eyes on stalks, a shell full of blades | Hits from behind do half as much |
+| **Hangover** | bat ears, ice bag, folded wings | No harm from falls, and 20% harder hits in the air |
+| **Smelvin** | a furnace with a chimney | Everything you wear and hold mends itself; after a hit on you, your next full hit does 25% more |
+| **Hot Potato** | a potato cut open, with a fuse | Every 12 seconds whoever hits you by hand gets a hot potato |
+| **Deadline** | a deep hood, a clock on the chest | Below 40% health, hits on you do 25% less and foes within 6 blocks are slow |
+| **Checkmate** | crown, chequered plate, two towers | Take turns: after a hit on you your next full hit does 25% more; after yours the next on you does 20% less |
+
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, `bosses_deep_high.py`, their `_items.py` and `icon_kit.py`.
 
 ## Bosses of water and ice
 

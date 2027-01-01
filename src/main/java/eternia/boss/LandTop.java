@@ -100,7 +100,7 @@ final class LandTop {
         });
         b.material("night_mane", Rarity.RARE, "Warm to the touch. On fire to the touch.");
         b.material("unlucky_horseshoe", Rarity.UNCOMMON, "It worked for the horse.");
-        b.material("spare_head", Rarity.RARE, "For special occasions.");
+        b.material("head_of_the_household", Rarity.RARE, "For special occasions.");
         b.weapon("neckromancer", 1.6, 2300, Rarity.RARE, BossSpec.mends("horace"), "Off the shoulder.", List.of("A full hit does " + n(b.gear(10)) + " more damage to a", "foe with less than a third of its health."), (p, w, foe, full) -> { if (!full || foe.getHealth() > foe.getMaxHealth() / 3) return; foe.damageCooldownTime = 0; harm(p, foe, (float) b.gear(10), Element.DARKNESS); w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, foe.getX(), foe.getY() + 1.4, foe.getZ(), 30, .3, .4, .3, .05); });
         b.charge("pumpkin_spice", "It's always the season somewhere.", List.of("Use: you hit harder and are", "faster for 90 seconds."), 20, (p, w, s) -> { give(p, MobEffects.STRENGTH, 1800, 1); give(p, MobEffects.SPEED, 1800, 1); p.getFoodData().eat(8, .6f); sound(w, p, SoundEvents.GENERIC_DRINK.value(), 1, .9f); return true; });
     }

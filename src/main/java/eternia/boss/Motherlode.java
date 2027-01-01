@@ -41,7 +41,7 @@ public final class Motherlode extends Boss {
         int bit() { return 1 << ordinal(); }
     }
     /** Strokes of a pickaxe that take a seam off, what each seam keeps off it, and how strong another blow must be to count as a stroke. */
-    static final int STROKES = 4; static final double KEEPS = .18; static final float HARD = 14;
+    static final int STROKES = 4; static final double KEEPS = .18; /** How much of its full health a blow without a pickaxe needs to do to chip ore. */ static final double HARD = .044;
     private final int[] left = {STROKES, STROKES, STROKES};
     private final Set<UUID> run = new HashSet<>();
     private Vec3 heading = Vec3.ZERO; private int chipped, sinceDive;
@@ -57,7 +57,7 @@ public final class Motherlode extends Boss {
     @Override protected float struck(ServerLevel w, DamageSource source, float amount) {
         if (now() == UNDER) return 0;
         boolean pick = source.getDirectEntity() instanceof LivingEntity by && by.getMainHandItem().is(ItemTags.PICKAXES);
-        if (worn() > 0 && (pick || amount >= HARD) && source.getEntity() != null && !source.is(DamageTypeTags.IS_FIRE) && tickCount - chipped >= 10) {
+        if (worn() > 0 && (pick || amount >= HARD * getMaxHealth()) && source.getEntity() != null && !source.is(DamageTypeTags.IS_FIRE) && tickCount - chipped >= 10) {
             chipped = tickCount; Seam s = facing(source.getEntity().position()); chip(w, s);
         }
         return stunned() ? amount : (float) (amount * (1 - KEEPS * worn()));       // on its side it shows a soft belly

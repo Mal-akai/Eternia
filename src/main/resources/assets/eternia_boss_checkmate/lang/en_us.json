@@ -1,0 +1,14 @@
+{
+  "entity.eternia.checkmate": "Checkmate",
+  "entity.eternia.pawn": "Pawn",
+  "item.eternia.castling": "Castling",
+  "item.eternia.fallen_crown": "Fallen Crown",
+  "item.eternia.chequered_ivory": "Chequered Ivory",
+  "item.eternia.royal_void": "Royal Void",
+  "item.eternia.queens_gambit": "Queen's Gambit",
+  "item.eternia.promotion": "Promotion",
+  "item.eternia.checkmate_helmet": "Crown of Both Sides",
+  "item.eternia.checkmate_chestplate": "Chequered Plate",
+  "item.eternia.checkmate_leggings": "Checked Trousers",
+  "item.eternia.checkmate_boots": "Rook Boots"
+}

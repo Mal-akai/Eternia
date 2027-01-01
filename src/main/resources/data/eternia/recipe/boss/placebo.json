@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:nightshade_petal",
+    "eternia:bandage_vine",
+    "minecraft:sugar",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "eternia:placebo",
+    "count": 6
+  }
+}

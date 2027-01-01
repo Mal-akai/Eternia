@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SAS",
+    " W ",
+    " W "
+  ],
+  "key": {
+    "S": "eternia:star_slag",
+    "A": "minecraft:anvil",
+    "W": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:anvil_dropper",
+    "count": 1
+  }
+}

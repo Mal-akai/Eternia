@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MPM",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "M": "eternia:magma_starch",
+    "P": "eternia:fireproof_peel",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:masher",
+    "count": 1
+  }
+}
