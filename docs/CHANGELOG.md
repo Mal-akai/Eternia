@@ -1,3 +1,15 @@
+# Five bosses for players well past diamond — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough and worth it. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Old Beamer, the Lighthouse That Left**. His light burns. **Throw it back** with a shield or a sword.
+- **Aurora & Boris, the Northern Lights**. Two foxes, one life. **Hit the one who shines**.
+- **Woolworth, the Last Ice Age**. When the blizzard comes, **get behind a pillar of ice**.
+- **Jormungarry, the World Serpent (Small World)**. He swims a ring round you. **Get out, or hit him from the inside**.
+- **Kraig the Kraken**. Six arms. **Cut them off first**.
+- **All five change at half their health**: new tricks and shorter warnings.
+- **35 new items and five sets of armour** (20 pieces).
+
 # Armour from the bosses of water and ice — 1 Jan 2027
 
 Author: Claude. Requested by GOD: loot related to each boss. Every set: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-water-and-ice).

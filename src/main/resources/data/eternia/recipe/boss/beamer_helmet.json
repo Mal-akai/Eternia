@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:stubborn_brick",
+    "S": "eternia:lens_shard",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:beamer_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F F",
+    "SFS",
+    "SSS"
+  ],
+  "key": {
+    "F": "eternia:rude_fin",
+    "S": "eternia:world_scale"
+  },
+  "result": {
+    "id": "eternia:garrys_ring",
+    "count": 1
+  }
+}

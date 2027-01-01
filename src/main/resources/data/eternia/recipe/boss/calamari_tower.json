@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:clingy_sucker",
+    "eternia:deep_ink",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "eternia:calamari_tower",
+    "count": 3
+  }
+}
