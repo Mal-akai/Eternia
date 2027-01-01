@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "CVC",
+    "CRC"
+  ],
+  "key": {
+    "W": "#minecraft:planks",
+    "C": "minecraft:cobblestone",
+    "V": "eternia:vault_spring",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "minecraft:piston",
+    "count": 4
+  }
+}

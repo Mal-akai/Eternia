@@ -23,6 +23,18 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Each leaves a special item** for every player who fought: a giant gulp, jumping lightning, a glove that hits twice, plates of ice, a dive under the ground.
 - **30 new items**: materials, trophies, a fishing rod, skates, a scarf against the cold, a blizzard in a globe and more, with recipes.
 
+# Five bosses of dungeons, cities and storms — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **The Pallbearer** (crypts). He buries the health you take and digs it up again. **Smash the graves.**
+- **Copycat** (labyrinths). A statue that learns your last three moves. **Mix them** and it trips.
+- **Deadbolt** (sealed vaults). A safe with legs. **Heavy strikes** open its four locks.
+- **Coo d'État, the Pigeon King** (outside cities, by day). His pigeons take the blows. **Bring bread.**
+- **Kettledrum** (thunderstorms). It drums first, then the ground shakes in the same beat. **Jump or dodge on the beat.**
+- **30 new items**: five special ones that are never used up, five weapons, five things to use, and materials with recipes.
+- The first three wait in **new** crypts, labyrinths and vaults, next to the treasure. The Crypt Keeper, the warden of the labyrinth and the two guards of the vault are gone.
+
 # One way to fight, against anything — 1 Jan 2027
 
 Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).

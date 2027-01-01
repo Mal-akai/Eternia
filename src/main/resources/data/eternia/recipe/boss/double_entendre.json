@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " RW",
+    "RMR",
+    "SR "
+  ],
+  "key": {
+    "R": "eternia:riddle_stone",
+    "W": "eternia:stone_whisker",
+    "M": "eternia:mirror_shard",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:double_entendre",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "NWN",
+    "NNN"
+  ],
+  "key": {
+    "N": "eternia:coffin_nail",
+    "W": "eternia:soul_wick"
+  },
+  "result": {
+    "id": "minecraft:soul_lantern",
+    "count": 8
+  }
+}

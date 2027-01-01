@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " FI",
+    "FG ",
+    "SF "
+  ],
+  "key": {
+    "F": "eternia:royal_feather",
+    "I": "minecraft:iron_ingot",
+    "G": "eternia:crown_gilt",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:coup_de_grace",
+    "count": 1
+  }
+}
