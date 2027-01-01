@@ -124,7 +124,7 @@ public final class Capital {
             if(!(e.getEntity() instanceof AbstractVillager v)||v instanceof eternia.folk.Citizen c&&!c.slot.isEmpty()||!(v.level() instanceof ServerLevel l)||!v.entityTags().contains(RESIDENT)||v.tickCount%100!=0)return;   // citizens walk about
             var d=v.getPersistentData();int x=d.getIntOr("capital_home_x",v.getBlockX()),z=d.getIntOr("capital_home_z",v.getBlockZ());
             if(!veyr(l,v.blockPosition())||Math.abs(v.getBlockX()-x)>24||Math.abs(v.getBlockZ()-z)>24){
-                var pos=new BlockPos(x,state(l).floor+grade(l,x,z)+1,z);if(l.dimension()==Level.OVERWORLD&&l.isLoaded(pos))v.snapTo(x+.5,pos.getY(),z+.5,180,0);
+                var pos=new BlockPos(x,state(l).floor+grade(l,x,z)+1,z);if(l.dimension()==Level.OVERWORLD&&eternia.world.Loaded.at(l, pos))v.snapTo(x+.5,pos.getY(),z+.5,180,0);
             }
         });
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e)->{
@@ -190,21 +190,25 @@ public final class Capital {
     static void tick(ServerLevel l){
         State s=state(l);if(!s.enabled)return;
         if(s.ready){if(s.neighborhood&&l.getGameTime()%100==0)guildAnimals(l,s.floor);return;}
-        // Keep each tick bounded by columns and elapsed wall time. At most a single new chunk per batch.
-        long until=System.nanoTime()+8_000_000L;
+        // Nobody can play before Veyr stands, so it may take a good part of the tick. Land is asked for ahead and never waited for.
+        long until=System.nanoTime()+Builders.budget(l.getServer(),8_000_000L,20_000_000L);
         if(s.cursor<CityPlan.COLUMNS){
-            int firstTile=s.cursor/256;
-            for(int n=0;n<256&&s.cursor<CityPlan.COLUMNS;n++){
+            if(l.getServer().getTickCount()%20==0)for(int i=1;i<=Builders.ahead(l.getServer());i++)if(s.cursor+i*256<CityPlan.COLUMNS)Builders.ask(l,CityPlan.x(s.cursor+i*256)>>4,CityPlan.z(s.cursor+i*256)>>4);
+            while(s.cursor<CityPlan.COLUMNS&&System.nanoTime()<until){
                 int x=CityPlan.x(s.cursor),z=CityPlan.z(s.cursor);
-                if(n>0&&(s.cursor/256!=firstTile||System.nanoTime()>until))break;
-                column(l,s.floor,x,z);archive(l,s.floor,x,z);grotto(l,s.floor,x,z);s.cursor++;
+                if(!Builders.there(l,x>>4,z>>4))break;
+                do{x=CityPlan.x(s.cursor);z=CityPlan.z(s.cursor);column(l,s.floor,x,z);archive(l,s.floor,x,z);grotto(l,s.floor,x,z);s.cursor++;}while(s.cursor%256!=0&&System.nanoTime()<until);
+                s.setDirty();
             }
-            s.setDirty();return;
+            return;
         }
-        if(s.residents<CityPlan.LOTS){
+        while(s.residents<CityPlan.LOTS&&System.nanoTime()<until){
             int a=s.residents%CityPlan.TILES-CityPlan.TILES/2,b=s.residents/CityPlan.TILES-CityPlan.TILES/2;
-            int x=a*16+8,z=b*16+8;if(CityPlan.inside(x,z)&&CityPlan.anchor(x,z))resident(l,s.floor,x,z);s.residents++;s.setDirty();return;
+            int x=a*16+8,z=b*16+8;
+            if(CityPlan.inside(x,z)&&CityPlan.anchor(x,z)){if(!Builders.there(l,x>>4,z>>4))return;resident(l,s.floor,x,z);}
+            s.residents++;s.setDirty();
         }
+        if(s.residents<CityPlan.LOTS)return;
         s.ready=true;s.setDirty();
         for(var p:l.players())if(CityPlan.inside(p.getBlockX(),p.getBlockZ())&&!p.isSpectator())p.teleportTo(l,.5,s.floor+1,-7.5,Set.of(),180,0,false);
         var server=l.getServer();
@@ -593,7 +597,7 @@ public final class Capital {
     static void guildAnimals(ServerLevel l,int y){
         var at=new BlockPos(-24,y+1,-24);
         // Creatures of a chunk load after its blocks. Looking too early finds nobody and adds a second pair of dogs that is saved for good.
-        if(!l.isLoaded(at)||!l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.containing(at).pack())||!l.getBlockState(new BlockPos(-24,y+2,-21)).is(Building.block("cedar_table")))return;
+        if(!eternia.world.Loaded.at(l, at)||!l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.containing(at).pack())||!l.getBlockState(new BlockPos(-24,y+2,-21)).is(Building.block("cedar_table")))return;
         var room=new net.minecraft.world.phys.AABB(-30,y,-30,-17,y+8,-17);
         for(int i=0;i<2;i++){
             String tag="eternia_capital_dog_"+i;

@@ -85,7 +85,7 @@ final class Rusts {
         if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return Uniques.refuse(p, "Look at rock within 8 blocks");
         BlockPos c = hit.getBlockPos().relative(hit.getDirection().getOpposite(), 2); int gone = 0, kept = 0;
         for (BlockPos q : BlockPos.betweenClosed(c.offset(-3, -3, -3), c.offset(3, 3, 3))) {
-            if (q.distSqr(c) > 11 || !l.isLoaded(q)) continue;
+            if (q.distSqr(c) > 11 || !eternia.world.Loaded.at(l, q)) continue;
             var s = l.getBlockState(q);
             if (s.is(net.neoforged.neoforge.common.Tags.Blocks.ORES)) { kept++; continue; }
             if (!s.is(BlockTags.BASE_STONE_OVERWORLD) && !s.is(BlockTags.BASE_STONE_NETHER) || !p.mayBuild() || !l.mayInteract(p, q) || !Seasons.natural(l, q)) continue;

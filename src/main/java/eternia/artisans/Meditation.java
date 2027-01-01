@@ -52,7 +52,7 @@ final class Meditation extends SavedData {
         if(Cultivation.init(d))db.setDirty();
         if(!d.contains("aptitude")){d.putInt("aptitude",Math.floorMod(p.getUUID().hashCode(),3));db.setDirty();}
         if(db.systemus){
-            if(Soul.read(d)==null){Soul.assign(d,Soul.claimed(db.players));db.setDirty();}
+            if(d.getStringOr("word","").isBlank()){Soul.assign(d,Soul.claimed(db.players));db.setDirty();}
             if(Cultivation.enforce(d,true)){
                 db.setDirty();
                 tell(p,"SYSTEMUS • A Monarch has attached to your soul.");

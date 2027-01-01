@@ -334,7 +334,7 @@ public final class Story {
             var a = Vec3.atBottomCenterOf(way.get(i - 1)); var b = Vec3.atBottomCenterOf(way.get(i));
             for (double d = 0, far = a.distanceTo(b); d < far; d++) {
                 var q = BlockPos.containing(a.lerp(b, d / far)); any.add(q);
-                if (!l.hasChunkAt(q)) { known = false; continue; }
+                if (!eternia.world.Loaded.column(l, q)) { known = false; continue; }
                 var stand = town != null ? town.near(l, q.getX(), q.getZ()) : Citizens.near(l, q.getX(), q.getZ());
                 if (Math.max(Math.abs(stand.getX() - q.getX()), Math.abs(stand.getZ() - q.getZ())) < 2 && l.canSeeSky(stand) && clear(l, stand)) open.add(stand);
             }

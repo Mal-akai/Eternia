@@ -84,6 +84,7 @@ public final class Coach {
 
     private static void look(ServerPlayer p) {
         var s = state(p);
+        if (!eternia.world.Loaded.area(p.level(), p.blockPosition().offset(-8, 0, -8), p.blockPosition().offset(8, 0, 8))) return;   // just arrived: the land is not there yet
         if (p.tickCount < s.quietUntil || Fun.data(p).getBooleanOr("quiet", false) || !Fun.playing(p) || p.isCreative()) return;
         var next = pick(p);
         if (next == null) return;

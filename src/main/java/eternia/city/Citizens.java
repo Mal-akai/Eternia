@@ -178,7 +178,7 @@ public final class Citizens implements Citizen.Town {
                 if (l.getGameTime() - since < PATIENCE) continue;
             }
             var at = ground(l, s.home);
-            if (l.hasChunkAt(at) && l.areEntitiesLoaded(ChunkPos.containing(at).pack())) move(l, r, s, at);
+            if (eternia.world.Loaded.column(l, at) && l.areEntitiesLoaded(ChunkPos.containing(at).pack())) move(l, r, s, at);
         }
     }
     static Citizen move(ServerLevel l, Roster r, Slot s, BlockPos at) {
@@ -224,11 +224,11 @@ public final class Citizens implements Citizen.Town {
     /** The free spot to stand on here, or the nearest one beside it on the same floor: never the top of a counter. Until the chunk is there, where the street would be. */
     static BlockPos ground(ServerLevel l, int[] at) {
         var p = new BlockPos(at[0], Capital.floor(l) + CityPlan.grade(at[0], at[1]) + 1, at[1]);
-        if (!l.hasChunkAt(p)) return p;
+        if (!eternia.world.Loaded.column(l, p)) return p;
         for (int r = 0; r <= 4; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
             if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
             var c = p.offset(dx, 0, dz);
-            if (l.hasChunkAt(c) && Citizen.clear(l, c) instanceof BlockPos q && q.getY() <= p.getY() + (r == 0 ? 1 : 0)) return q;
+            if (eternia.world.Loaded.column(l, c) && Citizen.clear(l, c) instanceof BlockPos q && q.getY() <= p.getY() + (r == 0 ? 1 : 0)) return q;
         }
         for (int dy = 1; dy <= 6; dy++) if (Citizen.clear(l, p.above(dy)) instanceof BlockPos q) return q;   // on a stage or a dais
         return p;
