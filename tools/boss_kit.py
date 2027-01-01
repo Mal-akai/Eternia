@@ -30,6 +30,22 @@ class Group:
         props: id -> (name, build). repairs: tag name -> items."""
         self.bosses[id] = dict(name=name, build=build, items=items, loot=loot, recipes=recipes, props=dict(props), repairs=repairs or {})
 
+    def armour(self, id, names, build, skin, icons, main, second, base='minecraft:iron_ingot'):
+        """Four pieces made from a boss that is already in the group: <id>_helmet, _chestplate, _leggings and _boots.
+        names and icons: in that order. build() -> Sculpt on boss_armour.frame. skin: see boss_armour.flat."""
+        import boss_armour as ba
+        b = self.bosses[id]; b['armour'] = (build, skin); b['recipes'] = list(b['recipes']) + ba.recipes(id, main, second, base)
+        for slot, name, icon in zip(ba.SLOTS, names, icons): b['items'][f'{id}_{slot}'] = (name, icon, ba.TAGS[slot])
+
+    def worn(self, id):
+        import boss_armour as ba
+        build, skin = self.bosses[id]['armour']; a = build(); tex, shine = a.sheet(); name = f'armour/{id}'
+        for p, im in ((f'textures/entity/{name}.png', tex), (f'textures/entity/{name}_glow.png', shine), *zip((f'textures/entity/equipment/humanoid/boss_{id}.png', f'textures/entity/equipment/humanoid_leggings/boss_{id}.png'), ba.flat(a, skin))):
+            if im: (ASSETS / p).parent.mkdir(parents=True, exist_ok=True); im.save(ASSETS / p, optimize=True)
+            else: (ASSETS / p).unlink(missing_ok=True)
+        write(ASSETS / f'geo/{name}.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': f'geometry.eternia.armour_{id}', 'texture_width': tex.width, 'texture_height': tex.height}, 'bones': a.bones}]}, True)
+        write(ASSETS / f'equipment/boss_{id}.json', {'layers': {k: [{'texture': f'eternia:boss_{id}'}] for k in ('humanoid', 'humanoid_leggings')}}); print(f'{id} armour: {len(a.boxes)} boxes, texture {tex.width}x{tex.height}')
+
     def model(self, id, build, needed):
         a, moves = build(); tex, shine = a.sheet(); names = set(a.by)
         missing = [m for m in needed if m not in moves]; assert not missing, f'{id} has no clip {missing}'
@@ -49,6 +65,7 @@ class Group:
         b = self.bosses[id]; words = {f'entity.eternia.{id}': b['name']}
         self.model(id, b['build'], NEEDED)
         for p, (name, build) in b['props'].items(): words[f'entity.eternia.{p}'] = name; self.model(p, build, ('idle',))
+        if 'armour' in b: self.worn(id)
         for item, (name, icon, kinds) in b['items'].items():
             words[f'item.eternia.{item}'] = name; kinds = kinds.split() if isinstance(kinds, str) else kinds
             if icon is None: continue                            # it has a model of its own

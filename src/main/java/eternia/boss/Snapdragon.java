@@ -23,8 +23,8 @@ public final class Snapdragon extends Boss {
     private static final Move SNAP = new Move("snap", 26), GULP = new Move("gulp", 38), CHEW = new Move("chew", 30), WHIP = new Move("whip", 30), BLOOM = new Move("bloom", 40), DIG = new Move("dig", 24);
     private static final List<Move> MOVES = List.of(SNAP, GULP, CHEW, WHIP, BLOOM, DIG);
     /** The share of her health that, lost while she chews, makes her spit you out and choke. */
-    static final double CHOKE = .055;
-    private LivingEntity meal; private double sore;
+    static final double CHOKE = .07;
+    private LivingEntity meal; private double sore; private boolean fed;
 
     public Snapdragon(EntityType<? extends Snapdragon> type, Level level) { super(type, level); }
     @Override protected List<Move> moves() { return MOVES; }
@@ -44,6 +44,7 @@ public final class Snapdragon extends Boss {
         int roll = random.nextInt(100);
         if (up > 4 || dist > 8) return roll < 60 ? BLOOM : null;
         if (dist > 5.6) return roll < 50 ? SNAP : BLOOM;
+        if (fed) { fed = false; return roll < 50 ? SNAP : WHIP; }
         return roll < 32 ? GULP : roll < 60 ? SNAP : roll < 84 ? WHIP : BLOOM;
     }
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
@@ -55,12 +56,12 @@ public final class Snapdragon extends Boss {
             if (k == 12) mark(w, ahead(4.4), 2, 7);
             if (k == 19) {
                 playSound(SoundEvents.EVOKER_FANGS_ATTACK, 2.4f, .4f); Vec3 at = ahead(4.4);
-                for (LivingEntity e : foes(w, 8)) if (e.position().subtract(at).horizontalDistance() < 2 + e.getBbWidth() * .5 && Math.abs(e.getY() - getY()) < 3.5 && hit(w, e, .5, 0) && e.isAlive() && e.startRiding(this, true, true)) { meal = e; sore = 0; begin(CHEW); playSound(SoundEvents.PLAYER_BURP, 1.5f, .4f); break; }
+                for (LivingEntity e : foes(w, 8)) if (e.position().subtract(at).horizontalDistance() < 2 + e.getBbWidth() * .5 && Math.abs(e.getY() - getY()) < 3.5 && hit(w, e, .9, 0) && e.isAlive() && e.startRiding(this, true, true)) { meal = e; fed = true; sore = 0; begin(CHEW); playSound(SoundEvents.PLAYER_BURP, 1.5f, .4f); break; }
             }
         }
         else if (m == CHEW) {
             if (meal == null || meal.getVehicle() != this) { meal = null; begin(NONE); wait = 16; return; }
-            if (k % 8 == 0) { playSound(SoundEvents.GENERIC_EAT.value(), 2, .5f); harm(w, meal, .35, Element.WATER); }
+            if (k % 8 == 0) { playSound(SoundEvents.GENERIC_EAT.value(), 2, .5f); harm(w, meal, .6, Element.WATER); }
         }
         else if (m == WHIP) { if (k == 3) mark(w, position(), 5.2, 11); if (k == 14) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2, .5f); dust(w, position(), 60, 3); strike(w, position().add(0, .5, 0), 5.2, 1.15, 1); } }
         else if (m == BLOOM) { if (k >= 8 && k <= 29 && k % 7 == 1) { playSound(SoundEvents.ROOTED_DIRT_BREAK, 2, .7f); for (LivingEntity e : foes(w, 26)) lob(w, new Vec3(e.getX(), floor(w, e.position()), e.getZ()).add(k == 8 ? Vec3.ZERO : scatter(1.6)), 1.7, 17, .8, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.MOSS_BLOCK.defaultBlockState()), q -> playSound(SoundEvents.EVOKER_FANGS_ATTACK, 1, .8f)); } }

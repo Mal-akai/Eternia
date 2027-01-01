@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:owlbear_down",
+    "S": "eternia:great_talon",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:hootenanny_helmet",
+    "count": 1
+  }
+}

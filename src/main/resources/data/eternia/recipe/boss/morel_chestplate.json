@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:sheet_mushroom",
+    "S": "eternia:drumskin_cap",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:morel_chestplate",
+    "count": 1
+  }
+}

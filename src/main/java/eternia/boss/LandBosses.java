@@ -20,6 +20,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.ClipContext;
@@ -39,7 +40,7 @@ final class LandBosses {
     static BossSpec.PropType strawMan, truffle, sprout;
 
     /** Called before the registries close. */
-    static void all() { fields(); forests(); swamps(); deserts(); mountains(); savannas(); taigas(); groves(); jungles(); mushrooms(); }
+    static void all() { fields(); forests(); swamps(); deserts(); mountains(); savannas(); taigas(); groves(); jungles(); mushrooms(); wardrobe(); }
 
     private static void fields() {
         var b = BossSpec.of("hayfever", "Hayfever", "The Scarecrow King").body(Hayfever::new, 1.5f, 3.6f).color(0xffc94f)
@@ -231,7 +232,7 @@ final class LandBosses {
         var b = BossSpec.of("morel", "Maestro Morel", "The Fungus Symphony").body(Morel::new, 1.4f, 4.4f).color(0x58ffa0)
             .arrives(Place.land(x -> x.is(Biomes.DARK_FOREST) || x.is(Biomes.MUSHROOM_FIELDS) || x.is(Biomes.PALE_GARDEN)), "Someone is tuning a tree", "**A mushroom in a tailcoat** is raising his baton to the **{way}**.")
             .codex("He conducts whatever is near, and now that is you. A drum beats **once a second**.",
-                "{+hit him on the beat}. The bar turns **green** and says NOW: those hits do **50% more**, others {-40% less}. **Four in a row** and he loses count, stunned. Jump over the rings of his drum.",
+                "{+hit him on the beat}. The bar turns **green** and says NOW: those hits do **50% more**, others {-40% less}. **Five in a row** and he loses count, stunned. Jump over the rings of his drum.",
                 "in **dark forests, pale gardens and mushroom fields**. Calm until you hit him.", "**Earworm**. Every foe within 10 blocks has to dance for 5 seconds.", "Dark forests and mushroom fields");
         b.special("earworm", "You are humming it now. Sorry.", List.of("Use: foes within 10 blocks dance: they hop, walk", "slowly and hit 20% weaker for 5 seconds. Every 25 seconds."), 500, (p, w, s) -> {
             var all = foes(p, 10); if (all.isEmpty()) return false;
@@ -247,6 +248,54 @@ final class LandBosses {
         });
         b.charge("mushroom_march", "Left, right, left, mushroom.", List.of("Use: hit harder and run faster", "for 45 seconds."), 20, (p, w, s) -> { give(p, MobEffects.STRENGTH, 900, 0); give(p, MobEffects.SPEED, 900, 0); sound(w, p, SoundEvents.NOTE_BLOCK_SNARE.value(), 2, 1); return true; });
     }
+
+    /** A full set of each: {@link BossArmour}. */
+    private static void wardrobe() {
+        wear("hayfever", "Dressed to scare.", new BossArmour.Trick("Every 20 seconds, one hit on you", "strikes only straw.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.getEntity() == null || !ready(p, "straw", 400)) return amount; bits(w, p.position().add(0, 1, 0), Blocks.HAY_BLOCK, 40, .4); sound(w, p, SoundEvents.GRASS_BREAK, 1.6f, .7f); return 0; }
+        });
+        wear("hogwash", "One size fits all barons.", new BossArmour.Trick("A meal heals you 2 hearts and", "makes you hit harder for 15 seconds.") {
+            @Override protected void ate(ServerPlayer p, ServerLevel w) { if (!ready(p, "feast", 200)) return; p.heal(4); give(p, MobEffects.STRENGTH, 300, 0); sound(w, p, SoundEvents.PLAYER_BURP, 1, .6f); }
+        });
+        wear("kermudgeon", "Comes pre-dampened.", new BossArmour.Trick("You jump three blocks high, falls", "don't hurt, and you breathe under water.") {
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { quiet(p, MobEffects.JUMP_BOOST, 3); quiet(p, MobEffects.WATER_BREATHING, 0); }
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { return source.is(net.minecraft.tags.DamageTypeTags.IS_FALL) ? 0 : amount; }
+        });
+        wear("prickly_pete", "Hugs are at your own risk.", new BossArmour.Trick("Whoever hits you by hand", "takes 4 damage.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.isDirect() && source.getEntity() instanceof LivingEntity e && e != p && !source.is(net.minecraft.world.damagesource.DamageTypes.THORNS) && BossItem.foe(p, e)) { var s = w.damageSources().thorns(p); e.hurtServer(w, s, 4); w.sendParticles(ParticleTypes.CRIT, e.getX(), e.getY() + 1, e.getZ(), 6, .2, .3, .2, .1); } return amount; }
+        });
+        wear("wobbly", "Lift with your knees.", new BossArmour.Trick("You can't be knocked back, and", "take 20% less damage while you stand still.") {
+            @Override protected boolean steady() { return true; }
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { return p.getKnownMovement().horizontalDistance() < .05 ? amount * .8f : amount; }
+        });
+        wear("dandelion", "Best worn facing south.", new BossArmour.Trick("Under an open sky by day, you heal", "half a heart every 3 seconds.") {
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { if (p.tickCount % 60 == 0 && p.getHealth() < p.getMaxHealth() && w.isBrightOutside() && w.canSeeSky(p.blockPosition().above())) { p.heal(1); w.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 2, p.getZ(), 4, .3, .2, .3, .02); } }
+        });
+        wear("hootenanny", "For people who are up anyway.", new BossArmour.Trick("You see in the dark. Stand still for 2 seconds", "and monsters lose sight of you.") {
+            @Override protected void worn(ServerPlayer p, ServerLevel w) {
+                quiet(p, MobEffects.NIGHT_VISION, 0); var kept = p.getPersistentData(); int still = p.getKnownMovement().horizontalDistance() < .02 ? kept.getIntOr("eternia_still", 0) + 1 : 0; kept.putInt("eternia_still", still);
+                if (still >= 4) for (Mob m : w.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24))) if (m.getTarget() == p && !Bosses.is(m) && m.distanceTo(p) > 3) { m.setTarget(null); m.getNavigation().stop(); }
+            }
+        });
+        wear("bumbershoot", "Rain or shine, mostly rain.", new BossArmour.Trick("Shots do 40% less to you, and", "you fall slowly while you sneak.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { return source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE) ? amount * .6f : amount; }
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { if (p.isShiftKeyDown() && !p.onGround()) p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 12, 0, true, false)); }
+        });
+        wear("snapdragon", "Water twice a week. Stand back.", new BossArmour.Trick("Whoever you defeat feeds you:", "2 hearts and a good meal.") {
+            @Override protected void beat(ServerPlayer p, ServerLevel w, LivingEntity foe) { p.heal(4); p.getFoodData().eat(4, .5f); w.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 2, p.getZ(), 3, .3, .2, .3, 0); sound(w, p, SoundEvents.GENERIC_EAT.value(), 1, .7f); }
+        });
+        wear("morel", "Tails optional, timing not.", new BossArmour.Trick("Each full hit within 2 seconds of the last", "does 4% more, up to 20%.") {
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) {
+                if (!full) return amount; var kept = p.getPersistentData(); long now = w.getGameTime(); int n = now - kept.getLongOr("eternia_tempo_at", -100) <= 40 ? Math.min(5, kept.getIntOr("eternia_tempo", 0) + 1) : 0;
+                kept.putLong("eternia_tempo_at", now); kept.putInt("eternia_tempo", n); if (n > 0) sound(w, p, SoundEvents.NOTE_BLOCK_PLING.value(), .6f, .9f + .15f * n); return amount * (1 + .04f * n);
+            }
+        });
+    }
+    private static void wear(String id, String joke, BossArmour.Trick trick) { BossSpec.ALL.get(id).armour(joke, trick); }
+    /** An effect that stays while something is worn and doesn't fill the screen. */
+    private static void quiet(ServerPlayer p, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> e, int level) { p.addEffect(new MobEffectInstance(e, 260, level, true, false)); }
+    /** True once in so many ticks. */
+    private static boolean ready(ServerPlayer p, String what, int every) { var kept = p.getPersistentData(); long now = p.level().getGameTime(); if (kept.getLongOr("eternia_wear_" + what, 0) > now) return false; kept.putLong("eternia_wear_" + what, now + every); return true; }
 
     // ---- small things ---------------------------------------------------------------------------------------------
     static void give(LivingEntity e, Holder<net.minecraft.world.effect.MobEffect> what, int ticks, int level) { e.addEffect(new MobEffectInstance(what, ticks, level, false, false, true)); }

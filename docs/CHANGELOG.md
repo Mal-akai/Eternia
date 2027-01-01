@@ -6,8 +6,9 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Hootenanny, the Night Owlbear** (taigas). When her eyes glow, **don't move**.
 - **Bumbershoot, the Lonely Parasol** (cherry groves, meadows). Nothing gets through his front. **Get behind him**.
 - **Madame Snapdragon, the Hungry Garden** (jungles). She swallows you. **Hit her from the inside**.
-- **Maestro Morel, the Fungus Symphony** (dark forests, mushroom fields). **Hit on the beat**, and four in a row stun him.
+- **Maestro Morel, the Fungus Symphony** (dark forests, mushroom fields). **Hit on the beat**, and five in a row stun him.
 - **30 new items**: a special one per boss, materials, trophies, five weapons with tricks of their own and five things to drink, throw or use.
+- **Ten sets of armour**, one from each boss of the land: 40 pieces with hats, collars and shoulders you can see. **All four pieces** of a set give you its trick: straw that takes a hit for you, a frog's jump, spines that prick back, a hood that sees in the dark, and more.
 - **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
 
 # Five bosses of the land — 1 Jan 2027

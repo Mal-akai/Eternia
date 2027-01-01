@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:royal_straw",
+    "S": "eternia:midnight_feather",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:hayfever_chestplate",
+    "count": 1
+  }
+}

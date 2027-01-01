@@ -44,7 +44,7 @@ public final class BossSpec {
     float width = 2, height = 2.5f, shadow = 1.2f; boolean fireproof, glows = true;
     boolean swims;
     double health = HEALTH, attack = ATTACK; int color = 0xff7a3d;
-    ResourceKey<Level> dimension = Level.OVERWORLD; Place place; String title = "", words = "", lives = "", beat = "", where = "", about = "", prize = "";
+    ResourceKey<Level> dimension = Level.OVERWORLD; Place place; String title = "", words = "", lives = "", beat = "", where = "", about = "", prize = "", armour = "";
     final List<DeferredItem<? extends Item>> items = new ArrayList<>();
 
     private BossSpec(String id, String name, String epithet) { this.id = id; this.name = name; this.epithet = epithet; }
@@ -90,6 +90,8 @@ public final class BossSpec {
     public DeferredItem<BossItem.Weapon> weapon(String id, double damage, double speed, int uses, Rarity rarity, TagKey<Item> mends, String joke, List<String> lines, BossItem.Struck struck) {
         return item(id, p -> new BossItem.Weapon(p, joke, lines, struck), () -> new Item.Properties().sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, uses, 7, 2.5f, 15, mends), 0, -2.4f).attributes(Forging.legacyStats(damage, speed)).rarity(rarity));
     }
+    /** Four pieces of armour, {@code <id>_helmet} to {@code <id>_boots}, with one trick for whoever wears them all. Draw them with boss_kit's {@code armour}. */
+    public void armour(String joke, BossArmour.Trick trick) { armour = String.join(" ", trick.lines); BossArmour.make(this, joke, trick); }
     /** An item tag under eternia:repairs/, for weapons and armour. Write its file with boss_kit's repairs=. */
     public static TagKey<Item> mends(String name) { return TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "repairs/" + name)); }
     /** Something it sets down in the fight, {@link Boss#prop}: smashed after so many blows, however strong they are. */
@@ -107,5 +109,5 @@ public final class BossSpec {
     public double attack() { return attack; }
     public String lives() { return lives; }
     /** The Codex page in one piece. */
-    public String page() { return "**" + epithet + ".** " + about + "\n**How to beat it:** " + beat + "\n**Where to find it:** " + where + "\n**Prize:** " + prize; }
+    public String page() { return "**" + epithet + ".** " + about + "\n**How to beat it:** " + beat + "\n**Where to find it:** " + where + "\n**Prize:** " + prize + (armour.isEmpty() ? "" : "\n**Armour,** all four pieces: " + armour); }
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:sheet_mushroom",
+    "S": "eternia:drumskin_cap"
+  },
+  "result": {
+    "id": "eternia:morel_boots",
+    "count": 1
+  }
+}

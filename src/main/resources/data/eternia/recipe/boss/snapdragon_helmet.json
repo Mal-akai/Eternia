@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:velvet_petal",
+    "S": "eternia:sticky_nectar",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:snapdragon_helmet",
+    "count": 1
+  }
+}

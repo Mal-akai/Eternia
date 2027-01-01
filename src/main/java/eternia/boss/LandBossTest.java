@@ -56,9 +56,38 @@ final class LandBossTest {
             // She swallows, and blows from inside or out make her choke.
             Snapdragon g = come(w, at, "snapdragon"); foe.snapTo(at.x, at.y, at.z + 4.4, 0, 0); blow(g, foe, 1); g.setYRot(0); foe.damageCooldownTime = 0; g.begin(move(g, "gulp")); turn(g, 21); check(foe.getVehicle() == g && g.now().id().equals("chew"), "she did not swallow: " + g.now());
             for (int q = 0; q < 3; q++) blow(g, foe, 12); check(g.stunned() && foe.getVehicle() == null, "three good blows did not free anyone"); turn(g, 80); foe.snapTo(at.x, at.y, at.z + 4.4, 0, 0); g.setYRot(0); foe.damageCooldownTime = 0; g.begin(move(g, "gulp")); turn(g, 60); check(foe.getVehicle() == null, "she never lets go"); g.discard();
-            // On the beat is more, off it is less, and four in a row end the concert.
-            foe.snapTo(at.x, at.y, at.z + 5, 0, 0); Morel z = come(w, at, "morel"); blow(z, foe, 1); z.tickCount = 2000; check(z.onBeat() && z.beat(p) && z.beat(p), "2000 is no beat"); z.tickCount = 2010; check(!z.onBeat() && !z.beat(p), "2010 is a beat"); z.tickCount = 2020; for (int q = 0; q < 4; q++) { check(!z.stunned(), "stunned after " + q); z.beat(p); } check(z.stunned(), "no bravo"); z.discard();
+            // On the beat is more, off it is less, and five in a row end the concert.
+            foe.snapTo(at.x, at.y, at.z + 5, 0, 0); Morel z = come(w, at, "morel"); blow(z, foe, 1); z.tickCount = 2000; check(z.onBeat() && z.beat(p) && z.beat(p), "2000 is no beat"); z.tickCount = 2010; check(!z.onBeat() && !z.beat(p), "2010 is a beat"); z.tickCount = 2020; for (int q = 0; q < Morel.BRAVO; q++) { check(!z.stunned(), "stunned after " + q); z.beat(p); } check(z.stunned(), "no bravo"); z.discard();
+            wardrobe(w, at, p);
             return "land bosses OK";
         } finally { eternia.dev.Mock.leave(p); if (foe != null) foe.discard(); w.getEntitiesOfClass(Boss.class, new AABB(floor).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard); }
+    }
+
+    private static void put(net.minecraft.server.level.ServerPlayer p, String set) {
+        for (var t : BossArmour.SLOTS) { var i = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", set + "_" + t.getName())).getDefaultInstance(); check(i.getItem() instanceof BossArmour.Piece, set + " has no " + t.getName()); p.setItemSlot(t.getSlot(), i); }
+        check(BossArmour.of(p) != null, set + " is no set"); p.setHealth(p.getMaxHealth()); p.damageCooldownTime = 0; eternia.combat.Clash.fresh(p);
+    }
+    /** What each full set does for its wearer. */
+    private static void wardrobe(ServerLevel w, Vec3 at, net.minecraft.server.level.ServerPlayer p) {
+        LivingEntity foe = golem(w, at.add(0, 0, 2)); p.snapTo(at.x, at.y, at.z, 0, 0); var src = w.damageSources(); var hand = src.mobAttack(foe);
+        for (String set : new String[]{"hayfever", "hogwash", "kermudgeon", "prickly_pete", "wobbly", "dandelion", "hootenanny", "bumbershoot", "snapdragon", "morel"}) {
+            put(p, set); var trick = BossArmour.of(p); trick.worn(p, w);
+            for (var t : BossArmour.SLOTS) { String id = set + "_" + t.getName(); check(LandBossTest.class.getResource("/data/eternia/recipe/boss/" + id + ".json") != null, id + " has no recipe"); check(p.getItemBySlot(t.getSlot()).is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.withDefaultNamespace(new String[]{"head", "chest", "leg", "foot"}[t.ordinal()] + "_armor"))), id + " is no armour"); }
+            check(LandBossTest.class.getResource("/assets/eternia/geo/armour/" + set + ".geo.json") != null, set + " has no shape");
+            switch (set) {
+                case "hayfever" -> { check(trick.hurt(p, w, hand, 5) == 0, "no straw"); check(trick.hurt(p, w, hand, 5) == 5, "straw twice"); }
+                case "hogwash" -> { p.setHealth(5); trick.ate(p, w); check(p.getHealth() > 8 && p.hasEffect(net.minecraft.world.effect.MobEffects.STRENGTH), "a poor meal"); }
+                case "kermudgeon" -> check(p.hasEffect(net.minecraft.world.effect.MobEffects.JUMP_BOOST) && trick.hurt(p, w, src.fall(), 9) == 0, "no frog");
+                case "prickly_pete" -> { float h = foe.getHealth(); foe.damageCooldownTime = 0; check(trick.hurt(p, w, hand, 5) == 5 && foe.getHealth() < h, "no prick"); }
+                case "wobbly" -> { check(Math.abs(trick.hurt(p, w, hand, 5) - 4) < .01, "no stone"); p.setDeltaMovement(Vec3.ZERO); p.knockback(1, 1, 0, hand, 1, false); check(p.getDeltaMovement().horizontalDistance() < .01, "knocked back"); }
+                case "bumbershoot" -> check(Math.abs(trick.hurt(p, w, src.arrow(new net.minecraft.world.entity.projectile.arrow.Arrow(EntityTypes.ARROW, w), foe), 5) - 3) < .01, "no umbrella");
+                case "hootenanny" -> check(p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION), "dark");
+                case "snapdragon" -> { p.setHealth(5); trick.beat(p, w, foe); check(p.getHealth() > 8, "no meal"); }
+                case "morel" -> { trick.hit(p, w, foe, 10, true); check(Math.abs(trick.hit(p, w, foe, 10, true) - 10.4) < .01, "no tempo"); }
+                default -> { }
+            }
+            p.removeAllEffects();
+        }
+        put(p, "morel"); p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.ItemStack.EMPTY); check(BossArmour.of(p) == null, "three pieces make a set"); foe.discard();
     }
 }

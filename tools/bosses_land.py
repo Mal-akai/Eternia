@@ -839,4 +839,6 @@ G.boss('morel', 'Maestro Morel, the Fungus Symphony', morel, {
     'tuning_fork': ('Tuning Fork', tuning_fork(), 'swords'), 'mushroom_march': ('Mushroom March', mushroom_march(), '')},
     [('earworm', 1, 1), ('first_baton', 1, 1), ('sheet_mushroom', 4, 8), ('drumskin_cap', 2, 4), ('minecraft:red_mushroom', 4, 8), ('minecraft:brown_mushroom', 4, 8), ('minecraft:note_block', 1, 3), ('minecraft:emerald', 3, 7), ('tuning_fork', 1, 1, .15)],
     [shaped('tuning_fork', ['I I', 'IBI', ' C '], I='minecraft:iron_ingot', B='first_baton', C='drumskin_cap'), shapeless('mushroom_march', 'sheet_mushroom', 'drumskin_cap', 'minecraft:sugar', count=3)], repairs={'morel': ['drumskin_cap']})
+import armour_land; armour_land.add(G)
+
 if __name__ == '__main__': G.main()

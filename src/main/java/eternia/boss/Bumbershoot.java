@@ -33,6 +33,8 @@ public final class Bumbershoot extends Boss {
     @Override protected Move pick(ServerLevel w, LivingEntity t, double dist, double up) {
         if (up > 3 || dist > 9) return DRIFT;
         int roll = random.nextInt(100);
+        boolean behind = t.position().subtract(position()).multiply(1, 0, 1).normalize().dot(look()) < FRONT;
+        if (behind && dist < 5) return roll < 60 ? WHIRL : null;
         if (dist < 3.4) return roll < 30 ? POKE : roll < 65 ? WHIRL : roll < 90 ? FLAP : DRIFT;
         return dist < 7 ? roll < 60 ? POKE : roll < 80 ? FLAP : null : roll < 15 ? DRIFT : null;
     }
@@ -45,9 +47,9 @@ public final class Bumbershoot extends Boss {
             if (k == 14) { playSound(SoundEvents.TRIDENT_THROW.value(), 2, .8f); rush(look(), .9); int n = 0; for (LivingEntity e : along(w, position(), look(), 7, .8)) if (hit(w, e, 1.25, .5)) n++; if (dodged || n == 0) { playSound(SoundEvents.TRIDENT_HIT_GROUND, 2, .6f); stun(80); } }
         }
         else if (m == WHIRL) {
-            if (k == 3) mark(w, position(), 3.4, 8);
+            if (k == 3) mark(w, position(), 3.6, 8);
             if (k > 6 && k < 30 && t != null) step(w, t.position(), .17);
-            if (k >= 11 && k <= 29 && k % 6 == 5) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.6f, .7f); w.sendParticles(ParticleTypes.CHERRY_LEAVES, getX(), getY() + 1.4, getZ(), 30, 2, .6, 2, .1); strike(w, position().add(0, 1, 0), 3.4, .7, .45); }
+            if (k >= 11 && k <= 29 && k % 6 == 5) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.6f, .7f); w.sendParticles(ParticleTypes.CHERRY_LEAVES, getX(), getY() + 1.4, getZ(), 30, 2, .6, 2, .1); strike(w, position().add(0, 1, 0), 3.4, .95, .45); }
         }
         else if (m == FLAP) {
             if (k < 10 && t != null) face(t.position(), 6);

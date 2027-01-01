@@ -20,7 +20,7 @@ public final class Morel extends Boss {
     private static final Move LUNGE = new Move("lunge", 32), CUE = new Move("cue", 72), DRUMROLL = new Move("drumroll", 64), ENCORE = new Move("encore", 36);
     private static final List<Move> MOVES = List.of(LUNGE, CUE, DRUMROLL, ENCORE);
     /** Ticks between beats, ticks before and after one that still count, what a blow does on and off it, and blows in a row that make him lose count. */
-    static final int BEAT = 20, EARLY = 3, LATE = 6, BRAVO = 4; static final float ON = 1.5f, OFF = .6f;
+    static final int BEAT = 20, EARLY = 3, LATE = 6, BRAVO = 5; static final float ON = 1.5f, OFF = .6f;
     private int streak;
 
     public Morel(EntityType<? extends Morel> type, Level level) { super(type, level); }
@@ -62,7 +62,7 @@ public final class Morel extends Boss {
     boolean beat(ServerPlayer p) {
         if (!onBeat()) { streak = 0; playSound(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 1.4f, .5f); return false; }
         playSound(SoundEvents.NOTE_BLOCK_PLING.value(), 2, 1 + .2f * ++streak);
-        if (streak >= BRAVO) { streak = 0; playSound(SoundEvents.PLAYER_LEVELUP, 2, .8f); for (ServerPlayer q : fighters((ServerLevel) level())) q.sendOverlayMessage(Component.literal("Bravo! He lost count.").withStyle(net.minecraft.ChatFormatting.GREEN)); stun(90); }
+        if (streak >= BRAVO) { streak = 0; playSound(SoundEvents.PLAYER_LEVELUP, 2, .8f); for (ServerPlayer q : fighters((ServerLevel) level())) q.sendOverlayMessage(Component.literal("Bravo! He lost count.").withStyle(net.minecraft.ChatFormatting.GREEN)); stun(70); }
         return true;
     }
     @Override protected void restart(ServerLevel w) { streak = 0; }

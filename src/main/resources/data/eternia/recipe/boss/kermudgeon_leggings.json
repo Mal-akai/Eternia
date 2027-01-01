@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:bog_hide",
+    "S": "eternia:sticky_tongue",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:kermudgeon_leggings",
+    "count": 1
+  }
+}

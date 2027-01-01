@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:oiled_paper",
+    "S": "eternia:parasol_rib",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:bumbershoot_helmet",
+    "count": 1
+  }
+}

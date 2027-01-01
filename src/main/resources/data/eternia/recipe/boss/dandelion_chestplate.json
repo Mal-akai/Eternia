@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:sunny_pelt",
+    "S": "eternia:dandelion_fluff",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:dandelion_chestplate",
+    "count": 1
+  }
+}
