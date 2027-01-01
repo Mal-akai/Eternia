@@ -27,13 +27,13 @@ final class FxArt {
         ICE = new Sheet("ice", 4, 1), ROCK = new Sheet("rock", 1, 1), CRACKS = new Sheet("cracks", 1, 1), SWIRL = new Sheet("swirl", 1, 1);
     /** What an element leaves in the air where others would leave a cloud: a picture of its own for each. {@code foot}: how far its middle stands over the ground, in half pictures; {@code many} and {@code big} beside the round puff; {@code thick}: how solid at least; {@code rolls}: any way up will do. */
     record Air(Sheet sheet, float foot, float many, float big, float thick, boolean rolls) { Air(String name, float foot, float many, float big, float thick, boolean rolls) { this(new Sheet(name, 4, 4), foot, many, big, thick, rolls); } }
-    private static final Air FUMES = new Air(BOOM[1], .68f, .7f, 1, .75f, false), FROST = new Air("frost", .55f, .9f, .85f, .9f, true), STATIC = new Air("static", .5f, .8f, 1.1f, .95f, true), SPRAY = new Air("spray", .5f, .8f, 1, .9f, false),
-        DUST = new Air("dust", .5f, .8f, 1.3f, .85f, false), GUST = new Air("gust", .5f, .7f, 1.3f, .85f, false), FLARE = new Air("flare", .6f, .7f, 1, .95f, true), WISP = new Air("wisp", .8f, .8f, 1.3f, .9f, false),
-        PULSE = new Air("pulse", .6f, .6f, 1.15f, .9f, true), HIT = new Air("hit", .6f, .35f, 1.2f, .9f, true), BUBBLES = new Air("puff", .68f, 1, 1, .55f, false), PETALS = new Air("petals", .5f, .8f, 1.1f, .95f, false),
-        SPIRAL = new Air("spiral", .7f, .55f, 1, .9f, true), ORBIT = new Air("orbit", .7f, .6f, 1, .95f, false), RIFT = new Air("rift", .6f, .8f, 1.1f, .95f, true), SPLAT = new Air("splat", .6f, .75f, 1, .9f, false);
+    private static final Air FUMES = new Air(BOOM[1], .68f, .7f, 1, .75f, false), FROST = new Air("frost", .55f, .9f, .85f, .9f, true), STATIC = new Air("static", .5f, .8f, 1.1f, .95f, true), SPRAY = new Air("spray", .8f, .35f, 2, .9f, false),
+        DUST = new Air("dust", .8f, .5f, 1.6f, .85f, false), GUST = new Air("gust", .5f, .7f, 1.3f, .85f, false), FLARE = new Air("flare", .6f, .45f, 1.4f, .95f, false), WISP = new Air("wisp", .88f, .25f, 1.8f, .9f, false),
+        PULSE = new Air("pulse", .6f, .4f, 1.6f, .9f, false), HIT = new Air("hit", .6f, .3f, 1.5f, .9f, false), BUBBLES = new Air("puff", .6f, .6f, 1.5f, .8f, false), PETALS = new Air("petals", .85f, .45f, 1.7f, .95f, false),
+        SPIRAL = new Air("spiral", .8f, .35f, 1.5f, .9f, false), ORBIT = new Air("orbit", .7f, .35f, 1.6f, .95f, false), RIFT = new Air("rift", .95f, .35f, 1.4f, .95f, false), SPLAT = new Air("splat", .55f, .45f, 1.6f, .9f, false);
     static Air air(Theme t) { return switch (t) { case FIRE -> FUMES; case ICE -> FROST; case LIGHTNING -> STATIC; case WATER -> SPRAY; case EARTH -> DUST; case WIND -> GUST; case LIGHT, TAO -> FLARE; case DARK -> WISP; case SOUND -> PULSE; case PHYSICAL -> HIT; case POISON -> BUBBLES; case HEALING, NATURE -> PETALS; case PSYCHIC -> SPIRAL; case GRAVITY -> ORBIT; case SPACE -> RIFT; case ACID -> SPLAT; }; }
     /** Its colour: dust is sand and darkness is grey, whatever the spell's colour. */
-    static int airTone(Theme t, int rgb) { return switch (t) { case EARTH -> Glow.mix(rgb, 0xcfb89c, .85f); case DARK -> 0x4a4850; default -> rgb; }; }
+    static int airTone(Theme t, int rgb) { return switch (t) { case EARTH -> Glow.mix(rgb, 0xa2937c, .92f); case DARK -> 0x4a4850; default -> rgb; }; }
     static final Sheet[] CIRCLES = {new Sheet("circle_0", 1, 1), new Sheet("circle_1", 1, 1)};
     static final Sheet SEALS = new Sheet("seals", 4, 4);
     /** The sign of an element, for the heart of its magic circle. */

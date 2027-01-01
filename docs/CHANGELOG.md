@@ -7,6 +7,14 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# Spell effects in detailed pixel art — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Spell effects are now pixel art**, drawn pixel by pixel with many shades instead of flat cartoon shapes.
+- **Gravity** opens a black hole, **space** tears the sky open, **acid** pools and eats itself away, **darkness** burns as black fire, **light** bursts into fine rays, **sound** jumps like a loud note, **healing** climbs in ribbons and leaves, **poison** boils and bubbles.
+- **Fire, water and earth** have new flames, splashes, dust and stone. Punches throw hard slivers of light and grit.
+
 # Messages that feel real — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. Rules and how to add one: [MESSAGES.md](MESSAGES.md).
