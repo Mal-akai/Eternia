@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:island_shell",
+    "S": "eternia:stubborn_coconut",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:atoll_helmet",
+    "count": 1
+  }
+}

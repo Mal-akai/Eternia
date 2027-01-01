@@ -30,22 +30,22 @@ final class DeepArmour {
                 w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getEyeY(), foe.getZ(), 8, .3, .3, .3, .1); return amount * 1.2f;
             }
         });
-        wear("hothead", "Warm, and getting warmer.", new BossArmour.Trick("Fire can't hurt you. Every fifth hit you take boils over:", "6 damage to foes within 4 blocks.") {
+        wear("hothead", "Warm, and getting warmer.", new BossArmour.Trick("Fire can't hurt you. Every fifth hit you take boils over:", "80% of a hit to foes within 4 blocks.") {
             @Override protected void worn(ServerPlayer p, ServerLevel w) { quiet(p, MobEffects.FIRE_RESISTANCE, 0); }
             @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
                 if (source.is(DamageTypeTags.IS_FIRE)) return 0;
                 if (source.getEntity() == null || source.getEntity() == p) return amount;
                 int n = p.getPersistentData().getIntOr("eternia_wear_heat", 0) + 1; p.getPersistentData().putInt("eternia_wear_heat", n % 5); if (n < 5) return amount;
                 w.sendParticles(ParticleTypes.LAVA, p.getX(), p.getY() + 1, p.getZ(), 24, .6, .4, .6, 0); w.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + .6, p.getZ(), 50, 1.6, .3, 1.6, .05); DeepGear.sound(w, p, SoundEvents.BLAZE_SHOOT, 1.5f, .6f);
-                DeepGear.during(1, () -> true, () -> { for (LivingEntity e : BossItem.foes(p, 4)) BossItem.harm(p, e, 6, Element.FIRE); }); return amount;
+                DeepGear.during(1, () -> true, () -> { for (LivingEntity e : BossItem.foes(p, 4)) BossItem.harm(p, e, (float) Math.max(1, DeepestGear.part(p, .8)), Element.FIRE); }); return amount;
             }
         });
-        wear("loan_shark", "Everything in it is somebody else's.", new BossArmour.Trick("Pay it back with interest: within 5 seconds of a hit on you,", "your next full hit does half of that hit more, 8 at most.") {
-            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.getEntity() instanceof LivingEntity e && e != p) { var kept = p.getPersistentData(); kept.putFloat("eternia_wear_due", Math.min(8, amount * .5f)); kept.putLong("eternia_wear_due_at", w.getGameTime()); } return amount; }
+        wear("loan_shark", "Everything in it is somebody else's.", new BossArmour.Trick("Pay it back with interest: within 5 seconds of a hit on you,", "your next full hit does half of it more (80% more at most).") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.getEntity() instanceof LivingEntity e && e != p) { var kept = p.getPersistentData(); kept.putFloat("eternia_wear_due", amount * .5f); kept.putLong("eternia_wear_due_at", w.getGameTime()); } return amount; }
             @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) {
                 var kept = p.getPersistentData(); float due = kept.getFloatOr("eternia_wear_due", 0); if (!full || due <= 0) return amount;
                 kept.remove("eternia_wear_due"); if (Math.abs(w.getGameTime() - kept.getLongOr("eternia_wear_due_at", -1000)) > 100) return amount;
-                w.sendParticles(ParticleTypes.WAX_ON, foe.getX(), foe.getY() + 1, foe.getZ(), 10, .3, .4, .3, 1); DeepGear.sound(w, p, SoundEvents.CHAIN_HIT, 1.2f, 1.5f); return amount + due;
+                w.sendParticles(ParticleTypes.WAX_ON, foe.getX(), foe.getY() + 1, foe.getZ(), 10, .3, .4, .3, 1); DeepGear.sound(w, p, SoundEvents.CHAIN_HIT, 1.2f, 1.5f); return amount + Math.min(due, amount * .8f);
             }
         });
         wear("deja_vu", "You have worn this before.", new BossArmour.Trick("Every 10 seconds, a full hit", "lands a second time, half as hard.") {

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:royal_down",
+    "S": "eternia:crown_sardine",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:waddlesworth_helmet",
+    "count": 1
+  }
+}

@@ -140,7 +140,7 @@ final class DeepGear {
     /** Turn Around: more for a foe that looks the other way. */
     static void backstab(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
         if (!full || Vec3.directionFromRotation(0, foe.getYHeadRot()).dot(p.position().subtract(foe.position()).multiply(1, 0, 1).normalize()) > -.2) return;
-        if (extra(p, w, foe, 4, null)) { w.sendParticles(ParticleTypes.SCULK_SOUL, foe.getX(), foe.getY() + 1, foe.getZ(), 6, .3, .4, .3, .03); sound(w, foe, SoundEvents.DEEPSLATE_TILES_BREAK, 1, 1.3f); }
+        if (extra(p, w, foe, DeepestGear.part(p, .5), null)) { w.sendParticles(ParticleTypes.SCULK_SOUL, foe.getX(), foe.getY() + 1, foe.getZ(), 6, .3, .4, .3, .03); sound(w, foe, SoundEvents.DEEPSLATE_TILES_BREAK, 1, 1.3f); }
     }
 
     // ---- Hothead ----------------------------------------------------------------------------------------------
@@ -164,7 +164,7 @@ final class DeepGear {
         if (!full) return; int[] b = BOIL.computeIfAbsent(p.getUUID(), x -> new int[2]); b[0] = clock - b[1] > 80 ? 1 : b[0] + 1; b[1] = clock;
         w.sendParticles(ParticleTypes.FLAME, foe.getX(), foe.getY() + 1, foe.getZ(), b[0] * 2, .3, .4, .3, .02); if (b[0] < BOILS) return;
         b[0] = 0; SpellFx.spawn(w, foe.position().add(0, .2, 0), SpellFx.RING, 0xff8a1c, 3, 10, null, 0); w.sendParticles(ParticleTypes.LAVA, foe.getX(), foe.getY() + 1, foe.getZ(), 20, .6, .4, .6, 0); sound(w, foe, SoundEvents.GENERIC_EXPLODE.value(), .8f, 1.3f);
-        for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, foe.getBoundingBox().inflate(2.5), e -> e == foe || enemy(p, e))) if (extra(p, w, e, 7, Element.FIRE)) e.igniteForSeconds(3);
+        for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, foe.getBoundingBox().inflate(2.5), e -> e == foe || enemy(p, e))) if (extra(p, w, e, DeepestGear.part(p, 1), Element.FIRE)) e.igniteForSeconds(3);
     }
 
     // ---- Loan Shark -------------------------------------------------------------------------------------------
@@ -210,6 +210,6 @@ final class DeepGear {
     }
     /** Double Take: the blow lands again a second later. */
     static void twice(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
-        if (!full) return; during(20, () -> p.isAlive() && foe.isAlive() && foe.level() == w, () -> { if (extra(p, w, foe, 3.5, null)) { w.sendParticles(ParticleTypes.REVERSE_PORTAL, foe.getX(), foe.getY() + 1, foe.getZ(), 14, .3, .5, .3, .05); w.sendParticles(ParticleTypes.SWEEP_ATTACK, foe.getX(), foe.getY() + 1, foe.getZ(), 1, 0, 0, 0, 0); } });
+        if (!full) return; during(20, () -> p.isAlive() && foe.isAlive() && foe.level() == w, () -> { if (extra(p, w, foe, DeepestGear.part(p, .4), null)) { w.sendParticles(ParticleTypes.REVERSE_PORTAL, foe.getX(), foe.getY() + 1, foe.getZ(), 14, .3, .5, .3, .05); w.sendParticles(ParticleTypes.SWEEP_ATTACK, foe.getX(), foe.getY() + 1, foe.getZ(), 1, 0, 0, 0, 0); } });
     }
 }

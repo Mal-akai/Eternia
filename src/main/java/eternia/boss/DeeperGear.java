@@ -44,7 +44,7 @@ final class DeeperGear {
     /** Spare Head: it looks where you don't. */
     static boolean watch(ServerPlayer p, ServerLevel w, ItemStack stack) { WATCHED.put(p, DeepGear.clock() + 200); DeepGear.sound(w, p, SoundEvents.PIGLIN_BRUTE_AMBIENT, 1, 1.3f); DeepGear.during(200, () -> { if (DeepGear.clock() % 10 == 0) { Vec3 b = p.position().subtract(Vec3.directionFromRotation(0, p.getYRot()).scale(.5)); w.sendParticles(ParticleTypes.FLAME, b.x, b.y + 1.9, b.z, 1, .1, .1, .1, 0); } return p.isAlive() && p.level() == w; }, () -> DeepGear.tell(p, "The spare head has dozed off.")); return true; }
     /** Yea or Nay: a coin toss with every full hit. */
-    static void toss(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (full && p.getRandom().nextBoolean() && DeepGear.extra(p, w, foe, 7, null)) { w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY() + 1.2, foe.getZ(), 14, .3, .4, .3, .3); DeepGear.sound(w, foe, SoundEvents.ANVIL_LAND, .5f, 1.6f); } }
+    static void toss(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (full && p.getRandom().nextBoolean() && DeepGear.extra(p, w, foe, DeepestGear.part(p, .75), null)) { w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY() + 1.2, foe.getZ(), 14, .3, .4, .3, .3); DeepGear.sound(w, foe, SoundEvents.ANVIL_LAND, .5f, 1.6f); } }
 
     // ---- Soul Mate --------------------------------------------------------------------------------------------
     /** Till Death: whoever you look at takes half of what you take. */
@@ -58,7 +58,7 @@ final class DeeperGear {
     /** Heartbreaker: the first blow hurts the most. */
     static void first(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
         Integer last = MET.computeIfAbsent(foe, x -> new java.util.HashMap<>()).put(p.getUUID(), DeepGear.clock()); if (!full || last != null && DeepGear.clock() - last < 200) return;
-        if (DeepGear.extra(p, w, foe, 7, null)) { w.sendParticles(ParticleTypes.DAMAGE_INDICATOR, foe.getX(), foe.getY() + 1.4, foe.getZ(), 8, .2, .3, .2, .2); DeepGear.sound(w, foe, SoundEvents.GLASS_BREAK, 1, .8f); }
+        if (DeepGear.extra(p, w, foe, DeepestGear.part(p, .8), null)) { w.sendParticles(ParticleTypes.DAMAGE_INDICATOR, foe.getX(), foe.getY() + 1.4, foe.getZ(), 8, .2, .3, .2, .2); DeepGear.sound(w, foe, SoundEvents.GLASS_BREAK, 1, .8f); }
     }
     /** Runaway Veil: off you go. */
     static boolean flee(ServerPlayer p, ServerLevel w, ItemStack stack) { p.removeEffect(MobEffects.SLOWNESS); p.addEffect(new MobEffectInstance(MobEffects.SPEED, 100, 2, false, false)); DeepGear.sound(w, p, SoundEvents.PHANTOM_FLAP, 1.5f, 1.3f); w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + .4, p.getZ(), 20, .3, .2, .3, .04); return true; }
@@ -71,7 +71,7 @@ final class DeeperGear {
     }
     /** Bedside Manner: poisons the healthy, and is worse for the sick. */
     static void nurse(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
-        if (!full) return; if (foe.hasEffect(MobEffects.POISON)) { if (DeepGear.extra(p, w, foe, 3.5, Element.EARTH)) w.sendParticles(ParticleTypes.WITCH, foe.getX(), foe.getY() + 1.2, foe.getZ(), 10, .3, .4, .3, 0); } else foe.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0, false, true), p);
+        if (!full) return; if (foe.hasEffect(MobEffects.POISON)) { if (DeepGear.extra(p, w, foe, DeepestGear.part(p, .5), Element.EARTH)) w.sendParticles(ParticleTypes.WITCH, foe.getX(), foe.getY() + 1.2, foe.getZ(), 10, .3, .4, .3, 0); } else foe.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0, false, true), p);
     }
     /** Placebo: it works because you think it does. */
     static boolean believe(ServerPlayer p, ServerLevel w, ItemStack stack) {

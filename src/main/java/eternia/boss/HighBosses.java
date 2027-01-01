@@ -36,14 +36,14 @@ public final class HighBosses {
     }
 
     private static void pallbearer() {
-        var b = PALLBEARER = BossSpec.of("pallbearer", "The Pallbearer", "It buries its own wounds").body(Pallbearer::new, 2.8f, 4.2f).color(0xff9a3d)
+        var b = PALLBEARER = BossSpec.of("pallbearer", "The Pallbearer", "It buries its own wounds").level(16).body(Pallbearer::new, 2.8f, 4.2f).color(0xff9a3d)
             .codex("A beetle in a top hat who carries coffins for a living. It **buries the health you take from it** and digs it up again later.",
                 "Every time it loses an eighth of its health, a **grave** appears. **Smash the grave** (3 hits) within 12 seconds, or it gets the health back. Smash the one it is **digging up** and it is **stunned**.",
                 "The **last room of a crypt**. It waits there and never leaves.",
                 "**Grave Concern** gives back half the health you lost in the last 5 seconds.", "Crypts");
         GRAVE = b.prop("pallbearer_grave", 1.3f, 1.5f, 3, () -> Blocks.ROOTED_DIRT, true);
         GRAVE_CONCERN = b.special("grave_concern", "Rest in pieces. Your pieces, please.", List.of("Use: dig up half the health you lost", "in the last 5 seconds, and at least a heart.", "Every 60 seconds."), 1200, HighGear::dig);
-        b.weapon("undertakers_spade", 9, 1.3, 1300, Rarity.RARE, BossSpec.mends("grave_chitin"), "Business is always good.", List.of("Every kill with it heals 10% of your health."), HighGear::bury);
+        b.weapon("undertakers_spade", 1.3, 1300, Rarity.RARE, BossSpec.mends("grave_chitin"), "Business is always good.", List.of("Every kill with it heals 10% of your health."), HighGear::bury);
         b.charge("wake_candle", "It is called a wake for a reason.", List.of("Use: every monster within 24 blocks glows", "through walls for 15 seconds."), 100, HighGear::wake);
         b.material("grave_chitin", Rarity.UNCOMMON, "Black, orange, and very formal.");
         b.material("soul_wick", Rarity.RARE, "Still burning. Nobody lit it.");
@@ -51,13 +51,13 @@ public final class HighBosses {
     }
 
     private static void copycat() {
-        var b = COPYCAT = BossSpec.of("copycat", "Copycat", "It fights with your own moves").body(Copycat::new, 2.4f, 3.4f).color(0xffd25a)
+        var b = COPYCAT = BossSpec.of("copycat", "Copycat", "It fights with your own moves").level(8).body(Copycat::new, 2.4f, 3.4f).color(0xffd25a)
             .codex("A stone cat that **learns from you**. The three stones over its head show the **last three moves** it saw. Then it plays them back.",
                 "**Mix your moves.** Three **different** ones make it **trip and fall**. Three of the **same** make its copies hit **50% harder**. When it holds up its **mirror**, use a **heavy strike**. When it winds up, a **quick hit** stops it.",
                 "The **heart of a labyrinth**. It looks like a statue until you hit it.",
                 "**Hindsight** sends half of every blow back for 5 seconds.", "Labyrinths");
         MIRROR = b.special("hindsight", "Everything is clearer in it.", List.of("Use: for 5 seconds, half of every blow", "goes back to whoever struck it. Every 45 seconds."), 900, HighGear::mirror);
-        b.weapon("double_entendre", 8, 1.7, 1300, Rarity.RARE, BossSpec.mends("riddle_stone"), "It means it both ways.", List.of("Every third full swing lands twice:", "3 more damage."), HighGear::twice);
+        b.weapon("double_entendre", 1.7, 1300, Rarity.RARE, BossSpec.mends("riddle_stone"), "It means it both ways.", List.of("Every third full swing lands twice:", "3 more damage."), HighGear::twice);
         b.charge("smoke_and_mirrors", "Now you see you.", List.of("Use: turn invisible for 5 seconds.", "Monsters within 16 blocks forget you."), 200, HighGear::vanish);
         b.material("riddle_stone", Rarity.UNCOMMON, "What has four legs and your sword arm?");
         b.material("mirror_shard", Rarity.RARE, "Your reflection is a moment late.");
@@ -65,13 +65,13 @@ public final class HighBosses {
     }
 
     private static void deadbolt() {
-        var b = DEADBOLT = BossSpec.of("deadbolt", "Deadbolt", "It can only be opened").body(Deadbolt::new, 2.8f, 2.8f).color(0xffc23d)
+        var b = DEADBOLT = BossSpec.of("deadbolt", "Deadbolt", "It can only be opened").level(24).body(Deadbolt::new, 2.8f, 2.8f).color(0xffc23d)
             .codex("A pangolin that swallowed a bank vault, or the other way round. While its **locks** hold, blows do **80% less**.",
                 "**Hold attack for a heavy strike**, or **plunge** from above: each one **opens a lock**. Other blows only wear a lock down. With all four open it lies **wide open for 8 seconds**. When it throws its **ring of chains**, you can't leave it for a while, so watch its tail.",
                 "**Asleep in the treasury of a sealed vault.** It wakes when you hit it.",
                 "**Lockdown** chains up every foe within 5 blocks.", "Sealed vaults");
         LOCKDOWN = b.special("lockdown", "For your own safety.", List.of("Use: chain up every foe within 5 blocks.", "Every 40 seconds."), 800, HighGear::chain);
-        b.weapon("bolt_cutter", 10, 1.1, 1500, Rarity.RARE, BossSpec.mends("vault_plate"), "Opens anything once.", List.of("Full swings do 4 more damage", "to foes in armour."), HighGear::cut);
+        b.weapon("bolt_cutter", 1.1, 1500, Rarity.RARE, BossSpec.mends("vault_plate"), "Opens anything once.", List.of("Full swings do 4 more damage", "to foes in armour."), HighGear::cut);
         b.charge("pocket_spring", "Do not sit on it.", List.of("Use: jump about 8 blocks up", "and float down."), 60, HighGear::spring);
         b.material("vault_plate", Rarity.UNCOMMON, "Insured for more than you are.");
         b.material("brass_tumbler", Rarity.RARE, "Click. Click. Click. Open.");
@@ -79,14 +79,14 @@ public final class HighBosses {
     }
 
     private static void coo() {
-        var b = COO = BossSpec.of("coo_detat", "Coo d'État", "His pigeons take the blows").body(PigeonKing::new, 2.2f, 3.2f).color(0xff5a5a)
+        var b = COO = BossSpec.of("coo_detat", "Coo d'État", "His pigeons take the blows").level(36).body(PigeonKing::new, 2.2f, 3.2f).color(0xff5a5a)
             .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(SUBURBS).when(Place.DAY), "The pigeons have a king now", "**Coo d'État** holds court outside the city, to the **{way}**. **Bring bread.**")
             .codex("The king of every city pigeon. **Eight pigeons fly round him**, and each one **takes one blow** for him.",
                 "**Drop bread or seeds** on the ground. King and court come down to eat, and **nobody guards him** for 5 seconds. **Jump over** the rings when he coos. When he beats his wings, **stab your sword into the ground** to stay where you are.",
                 "**Outside the walls of a city**, by day.",
                 "**Court of Coos** sends three pigeons to take blows for you.", "Near cities, by day");
         COURT = b.special("court_of_coos", "Long live whoever has the bread.", List.of("Use: three pigeons each take one blow", "for you, for 30 seconds. Every 60 seconds."), 1200, HighGear::court);
-        b.weapon("coup_de_grace", 7.5, 1.9, 1300, Rarity.RARE, BossSpec.mends("crown_gilt"), "The last word, politely.", List.of("Full swings do 5 more damage to a foe", "with less than 30% of its health."), HighGear::finish);
+        b.weapon("coup_de_grace", 1.9, 1300, Rarity.RARE, BossSpec.mends("crown_gilt"), "The last word, politely.", List.of("Full swings do 5 more damage to a foe", "with less than 30% of its health."), HighGear::finish);
         b.charge("breadcrumbs", "Nobody can resist them.", List.of("Use: monsters within 14 blocks leave you", "alone and walk here, for 5 seconds."), 200, HighGear::crumbs);
         b.material("royal_feather", Rarity.UNCOMMON, "Ruffled, but noble.");
         b.material("crown_gilt", Rarity.RARE, "Heavy is the head, for a pigeon.");
@@ -94,14 +94,14 @@ public final class HighBosses {
     }
 
     private static void kettledrum() {
-        var b = KETTLEDRUM = BossSpec.of("kettledrum", "Kettledrum", "It plays the storm").body(Kettledrum::new, 2.8f, 3.8f).color(0x8fe6ff)
+        var b = KETTLEDRUM = BossSpec.of("kettledrum", "Kettledrum", "It plays the storm").level(20).body(Kettledrum::new, 2.8f, 3.8f).color(0x8fe6ff)
             .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(Place.STORM), "That was not thunder", "Something **drums in the storm** to the **{way}**.")
             .codex("An ape with a thundercloud on its back. It **drums its attack first**, and then the same beat comes along the ground.",
                 "**Listen to the 3 or 4 beats.** Then **jump or dodge on the same beat**, once for each ring. If **nobody is hit**, it loses the rhythm and is **stunned for 5 seconds**.",
                 "**Anywhere on land, in a thunderstorm.**",
                 "**Heart Metronome** makes your blows 35% stronger when you hit on the beat.", "Thunderstorms");
         METRONOME = b.special("heart_metronome", "It only knows one song. It is yours.", List.of("Use: for 12 seconds you hear a beat.", "Blows on the beat do 35% more. Every 50 seconds."), 1000, HighGear::beat);
-        b.weapon("thunderstick", 8.5, 1.5, 1300, Rarity.RARE, BossSpec.mends("storm_hide"), "One half of a pair.", List.of("Full swings jump to two more foes", "within 5 blocks for 3 damage."), HighGear::jump);
+        b.weapon("thunderstick", 1.5, 1300, Rarity.RARE, BossSpec.mends("storm_hide"), "One half of a pair.", List.of("Full swings jump to two more foes", "within 5 blocks for 3 damage."), HighGear::jump);
         b.charge("bottled_thunder", "Shake well. Then run.", List.of("Use: lightning strikes where you look,", "up to 24 blocks away."), 40, HighGear::strike);
         b.material("storm_hide", Rarity.UNCOMMON, "Your hair stands up when you hold it.");
         b.material("thunder_core", Rarity.RARE, "A very small storm, in a very bad mood.");
@@ -109,13 +109,13 @@ public final class HighBosses {
     }
 
     private static void weathercock() {
-        var b = WEATHERCOCK = BossSpec.of("weathercock", "Weathercock", "He tells the wind what to do").body(Weathercock::new, 2.2f, 3.8f).color(0xffb060)
+        var b = WEATHERCOCK = BossSpec.of("weathercock", "Weathercock", "He tells the wind what to do").level(28).body(Weathercock::new, 2.2f, 3.8f).color(0xffb060)
             .codex("A copper rooster who tore himself off a spire. The **arrow** is still stuck through him, and the storm goes where it points.",
                 "When he **stands on one leg**, the arrow spins and stops: that whole side is **struck by lightning**. Run to **the other end of the arrow**, behind its feathers. If **everyone is safe** there, the lightning finds only him and he is **stunned for 5 seconds**. **Jump over** his crow.",
                 "**On top of a ruined watchtower.** He stands there like a weathervane. Hit him, even with an arrow, and he comes down.",
                 "**Wind of Change** throws every foe near you the way you look.", "Ruined watchtowers");
         CHANGE = b.special("wind_of_change", "It was blowing your way all along.", List.of("Use: throw every foe within 8 blocks", "the way you look, and run 40% faster", "for 5 seconds. Every 40 seconds."), 800, HighGear::blow);
-        b.weapon("pecking_order", 8.5, 1.6, 1300, Rarity.RARE, BossSpec.mends("copper_plume"), "You are about to move up in it.", List.of("Full swings do 4 more damage to a foe", "with more health than you."), HighGear::peck);
+        b.weapon("pecking_order", 1.6, 1300, Rarity.RARE, BossSpec.mends("copper_plume"), "You are about to move up in it.", List.of("Full swings do 4 more damage to a foe", "with more health than you."), HighGear::peck);
         b.charge("sunny_side_up", "Best served at high speed.", List.of("Use: throw it up to 24 blocks. It bursts", "for 7 damage and pushes foes away."), 40, HighGear::egg);
         b.material("copper_plume", Rarity.UNCOMMON, "Light as a feather. A copper one.");
         b.material("wind_rose", Rarity.RARE, "North is wherever it wants.");
@@ -123,7 +123,7 @@ public final class HighBosses {
     }
 
     private static void curfew() {
-        var b = CURFEW = BossSpec.of("curfew", "Curfew", "Lights out, everyone").body(Curfew::new, 2.4f, 4).color(0xffc85a)
+        var b = CURFEW = BossSpec.of("curfew", "Curfew", "Lights out, everyone").level(44).body(Curfew::new, 2.4f, 4).color(0xffc85a)
             .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(SUBURBS).when(Place.NIGHT), "The street lamps are going out", "**Curfew** eats the lights outside the city, to the **{way}**.")
             .codex("A giant moth who eats lamplight. She fights between **four lanterns** and puts them out one by one.",
                 "**Tap a dark lantern** to light it again. If **all four are dark**, the night comes down on you: light one before it does and she is **stunned**. When she lunges, **stand behind a burning lantern** and she flies into it. When her wings open wide, **look away**.",
@@ -131,7 +131,7 @@ public final class HighBosses {
                 "**Bedtime Story** puts every foe near you to sleep.", "Near cities, at night");
         LIT = b.prop("curfew_lantern", .9f, 1.7f, 1, () -> Blocks.LANTERN, true); DARK = b.prop("curfew_lantern_dark", .9f, 1.7f, 1, () -> Blocks.LANTERN, false);
         STORY = b.special("bedtime_story", "They never hear the end of it.", List.of("Use: foes within 8 blocks fall asleep for", "4 seconds. The blow that wakes one does", "50% more. Bosses only yawn. Every 50 seconds."), 1000, HighGear::sleep);
-        b.weapon("night_shift", 8, 1.8, 1300, Rarity.RARE, BossSpec.mends("dusk_scale"), "Somebody has to.", List.of("Full swings do 4 more damage", "where it is dark."), HighGear::dark);
+        b.weapon("night_shift", 1.8, 1300, Rarity.RARE, BossSpec.mends("dusk_scale"), "Somebody has to.", List.of("Full swings do 4 more damage", "where it is dark."), HighGear::dark);
         b.charge("glow_syrup", "Tastes like a street at night.", List.of("Use: heal 4 hearts over 5 seconds and", "see in the dark for 3 minutes."), 60, HighGear::syrup);
         b.material("dusk_scale", Rarity.UNCOMMON, "It comes off on your fingers. So does the evening.");
         b.material("lamp_heart", Rarity.RARE, "Four lamps went into it.");
@@ -139,7 +139,7 @@ public final class HighBosses {
     }
 
     private static void cumulonimbaa() {
-        var b = CUMULONIMBAA = BossSpec.of("cumulonimbaa", "Cumulonimbaa", "A storm in sheep's clothing").body(Cumulonimbaa::new, 2.8f, 3.4f).color(0xbfe8ff)
+        var b = CUMULONIMBAA = BossSpec.of("cumulonimbaa", "Cumulonimbaa", "A storm in sheep's clothing").level(40).body(Cumulonimbaa::new, 2.8f, 3.4f).color(0xbfe8ff)
             .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when((w, p, at) -> at.getY() >= HIGH), "One of the clouds just sneezed", "**Cumulonimbaa** grazes on the heights, to the **{way}**.")
             .codex("A ram who wears a thunderstorm. **Each of her five banks of wool** makes your blows do 8% less.",
                 "The more you hurt her, the more wool **falls off and stays on the ground**. Don't smash it: when she **bleats**, the ground is charged, and only those **beside a tuft of wool** are safe. If **everyone is safe**, she shocks herself and is **stunned for 5 seconds**. If not, she **eats a tuft** and heals.",
@@ -147,7 +147,7 @@ public final class HighBosses {
                 "**Cloud Nine** wraps you in a storm that soaks up blows.", "High hills and mountains");
         TUFT = b.prop("cumulonimbaa_tuft", 1.4f, 1.1f, 3, () -> Blocks.SNOW_BLOCK, true);
         NINE = b.special("cloud_nine", "The other eight were taken.", List.of("Use: a cloud soaks up 4 hearts of harm for", "10 seconds. Then it strikes every foe within", "5 blocks for 6 damage. Every 45 seconds."), 900, HighGear::cloud);
-        b.weapon("battering_lamb", 10, 1.1, 1400, Rarity.RARE, BossSpec.mends("storm_wool"), "It went to the front line like one.", List.of("Every third full swing strikes like lightning:", "4 more damage to all foes within 3 blocks."), HighGear::lamb);
+        b.weapon("battering_lamb", 1.1, 1400, Rarity.RARE, BossSpec.mends("storm_wool"), "It went to the front line like one.", List.of("Every third full swing strikes like lightning:", "4 more damage to all foes within 3 blocks."), HighGear::lamb);
         b.charge("silver_lining", "There always is one.", List.of("Use: heal a third of the health you lost,", "or two thirds of it in the rain."), 300, HighGear::lining);
         b.material("storm_wool", Rarity.UNCOMMON, "Do not rub it on a balloon.");
         b.material("static_heart", Rarity.RARE, "It skips a beat. Then it catches up.");

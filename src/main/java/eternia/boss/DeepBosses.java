@@ -61,7 +61,7 @@ final class DeepBosses {
     }
 
     private static void motherlode() {
-        var b = BossSpec.of("motherlode", "Motherlode", "The Walking Vein").body(Motherlode::new, 2.7f, 2.7f).color(0xffb040)
+        var b = BossSpec.of("motherlode", "Motherlode", "The Walking Vein").level(7).body(Motherlode::new, 2.7f, 2.7f).color(0xffb040)
             .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK), (w, p, at) -> at.getY() < 45 && !w.canSeeSky(at)), "Something is digging", "**Something big is digging** to the **{way}**. Bring a **pickaxe**.")
             .codex("A mole as big as a cart, wearing **three seams of ore** it dug through: coal in front, redstone in the middle, diamond at the back. Each seam soaks up part of every hit and gives it an attack.",
                 "**Mine it.** A **pickaxe** chips a seam off in 4 hits, and that stuns it. **Where you stand decides which seam:** front, side or back. Coal gone, no more fire. Redstone gone, no more charge. Diamond gone, no more crystals. When it digs in, **watch the crumbs and step away when they stop.**",
@@ -77,7 +77,7 @@ final class DeepBosses {
         }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     }
     private static void peekaboo() {
-        var b = BossSpec.of("peekaboo", "Peekaboo", "The Statue That Was Over There").body(Peekaboo::new, 1.9f, 3.9f).color(0x58e4d8)
+        var b = BossSpec.of("peekaboo", "Peekaboo", "The Statue That Was Over There").level(19).body(Peekaboo::new, 1.9f, 3.9f).color(0x58e4d8)
             .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD), (w, p, at) -> at.getY() < 8), "Was that statue there before?", "**A statue** stands to the **{way}**. It was not there a moment ago. **Don't blink.**")
             .codex("A statue with its hands over its eyes. **It only moves while nobody looks.** Looked at, it is stone, and hits hardly mark it.",
                 "**Turn your back, listen for the scrape, then turn round at once.** Caught with its face uncovered, it is helpless for 4 seconds and takes **twice the damage**. If you stare for too long it puts out the light and comes from behind. At half its health it hides between two hollow copies.",
@@ -86,7 +86,7 @@ final class DeepBosses {
         b.special("peekaboo_hands", "If you can't see them, they can't see you.", List.of("Use: you are blind and invisible for 4 seconds,", "and monsters forget you. Hitting ends it.", "Every 40 seconds. Bosses are not fooled."), 800, DeepGear::hide);
         b.material("stolen_glance", Rarity.RARE, "It was looking at you. Now it has to.");
         b.material("watchful_stone", Rarity.UNCOMMON, "It blinks when you don't."); b.material("borrowed_grin", Rarity.UNCOMMON, "Somebody will want that back.");
-        b.weapon("turn_around", 9, 1.6, 1200, Rarity.RARE, BossSpec.mends("watchful_stone"), "Made you look.", List.of("Full hits do 4 more damage", "to anyone who is not facing you."), DeepGear::backstab);
+        b.weapon("turn_around", 1.6, 1200, Rarity.RARE, BossSpec.mends("watchful_stone"), "Made you look.", List.of("Full hits do 50% more damage", "to anyone who is not facing you."), DeepGear::backstab);
         gadget(b, "boo_horn", "Works on everybody. Once.", List.of("Use: BOO! Enemies within 8 blocks are thrown back,", "slowed, and monsters lose track of you.", "Every 30 seconds."), 600, DeepGear::boo);
     }
     /** Whether there is open lava close by. */
@@ -95,7 +95,7 @@ final class DeepBosses {
         return false;
     }
     private static void hothead() {
-        var b = BossSpec.of("hothead", "Hothead", "The Boiling Toad").body(Hothead::new, 2.7f, 2.6f).fireproof().color(0xff8a1c)
+        var b = BossSpec.of("hothead", "Hothead", "The Boiling Toad").level(31).body(Hothead::new, 2.7f, 2.6f).fireproof().color(0xff8a1c)
             .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD), (w, p, at) -> at.getY() > 50 ? eternia.world.Volcanoes.near(w, at, 260) : molten(w, at)), "Something croaked", "**Something hot and very cross** sits to the **{way}**.")
             .codex("A toad with a volcano on its back and no patience at all. **Every hit heats it up.** Cold, it shrugs off a good part of each hit. **Hot, it takes nearly twice as much.** At the boil it **blows up**.",
                 "**Hit, count, stop.** Watch its temper bar: fight while it is yellow, **stop when it turns red**, wait a moment, go on. Hammering the button ends in an explosion that reaches 8 blocks. **Dodge** or **parry** it, and the toad is spent and stunned. Rain and water cool it faster.",
@@ -108,11 +108,11 @@ final class DeepBosses {
         }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
         b.material("anger_issue", Rarity.RARE, "One of many.");
         b.material("cooled_temper", Rarity.UNCOMMON, "It said it was fine. It was not fine."); b.material("toad_bellows", Rarity.UNCOMMON, "Squeeze it and it swears.");
-        b.weapon("boiling_point", 11, 1.1, 1300, Rarity.RARE, BossSpec.mends("cooled_temper"), "It was calm when you picked it up.", List.of("Every 5th full hit in a row bursts into flames", "and burns everything around the target."), DeepGear::boil);
+        b.weapon("boiling_point", 1.1, 1300, Rarity.RARE, BossSpec.mends("cooled_temper"), "It was calm when you picked it up.", List.of("Every 5th full hit in a row bursts into flames:", "another full hit to everything around the target."), DeepGear::boil);
         b.item("hothead_chili", p -> new BossItem(p, null, "The bowl is the mild part.", List.of("Fire Resistance for 6 minutes,", "Strength for 1 minute."), 0, false, null), () -> food(9, .8f, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 7200), new MobEffectInstance(MobEffects.STRENGTH, 1200)).rarity(Rarity.RARE));
     }
     private static void loanShark() {
-        var b = BossSpec.of("loan_shark", "Loan Shark", "He Knows Where You Live").body(LoanShark::new, 2.6f, 2.4f).in(Level.NETHER).fireproof().color(0xffd040)
+        var b = BossSpec.of("loan_shark", "Loan Shark", "He Knows Where You Live").level(43).body(LoanShark::new, 2.6f, 2.4f).in(Level.NETHER).fireproof().color(0xffd040)
             .arrives(under(x -> x.is(BiomeTags.IS_NETHER), (w, p, at) -> true), "You have a payment due", "**A fin in the ground** is coming from the **{way}**. It wears a hat.")
             .codex("A shark in a hat that **swims through solid ground**. The health it bites off is only **a loan**.",
                 "**Hit it within 10 seconds and you get the health back.** Too late, and it keeps it with interest. Nothing reaches it while only the fin shows. **Guard its bite** and it lies on dry land, helpless. Parry it for even longer. When it leaps, dodge: that one goes through a guard.",
@@ -120,11 +120,11 @@ final class DeepBosses {
         b.special("shady_contract", "Nobody has ever read page two.", List.of("Use: heals 6 hearts at once. You then owe 7:", "half a heart goes every 2 seconds, and your", "hits pay it off. Every 90 seconds."), 1800, DeepGear::sign);
         b.material("bottomless_hat", Rarity.RARE, "You can see coins at the bottom. There is no bottom.");
         b.material("gold_tooth", Rarity.UNCOMMON, "It bit the last dentist."); b.material("repossessed_hide", Rarity.UNCOMMON, "It used to belong to somebody who was late.");
-        b.weapon("interest_rate", 9.5, 1.5, 1300, Rarity.RARE, BossSpec.mends("gold_tooth"), "Small print on every tooth.", List.of("Each full hit on an enemy", "heals you by half a heart."), DeepGear::interest);
+        b.weapon("interest_rate", 1.5, 1300, Rarity.RARE, BossSpec.mends("gold_tooth"), "Small print on every tooth.", List.of("Each full hit on an enemy", "heals you by half a heart."), DeepGear::interest);
         gadget(b, "debt_collector", "It always finds you.", List.of("Use: hooks whoever you look at within 16 blocks", "and pulls them to you. Something too heavy", "pulls you instead. Every 10 seconds."), 200, DeepGear::collect);
     }
     private static void dejaVu() {
-        var b = BossSpec.of("deja_vu", "Déjà Vu", "The Cat That Walked Past Twice").body(DejaVu::new, 1.9f, 2.9f).in(Level.END).color(0xb060ff)
+        var b = BossSpec.of("deja_vu", "Déjà Vu", "The Cat That Walked Past Twice").level(67).body(DejaVu::new, 1.9f, 2.9f).in(Level.END).color(0xb060ff)
             .arrives(under(x -> x.is(BiomeTags.IS_END), (w, p, at) -> at.getX() * (double) at.getX() + at.getZ() * (double) at.getZ() > 600 * 600), "Didn't that cat just walk past?", "**A black cat** walked past to the **{way}**. Then it walked past again.")
             .codex("A cat as tall as a horse. **Everything it does happens twice:** 3 seconds after each attack, an **echo** makes the same one in the same place.",
                 "**Remember where it struck, and don't stand there 3 seconds later.** Your own hits land twice as well, so keep hitting. Dodge, guard or parry **an attack and then its echo**, and it trips over the difference and is stunned.",
@@ -134,7 +134,7 @@ final class DeepBosses {
         }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
         b.material("tenth_life", Rarity.RARE, "Cats have nine. This one went back for more.");
         b.material("echo_fur", Rarity.UNCOMMON, "You pet it and feel it again a moment later."); b.material("twice_pearl", Rarity.UNCOMMON, "There is one of it. There is one of it.");
-        b.weapon("double_take", 7.5, 1.9, 1200, Rarity.RARE, BossSpec.mends("twice_pearl"), "Hits first. Hits first.", List.of("Full hits land again one second later", "for 3.5 damage."), DeepGear::twice);
+        b.weapon("double_take", 1.9, 1200, Rarity.RARE, BossSpec.mends("twice_pearl"), "Hits first. Hits first.", List.of("Full hits land again one second later,", "40% as hard."), DeepGear::twice);
         b.item("leftovers", p -> new BossItem(p, null, "Didn't you just eat this?", List.of("Half of the time it is still there", "after you have eaten it."), 0, false, null) {
             @Override public ItemStack finishUsingItem(ItemStack s, Level level, LivingEntity e) { ItemStack was = s.copy(), left = super.finishUsingItem(s, level, e); return !level.isClientSide() && e instanceof ServerPlayer p && !p.isCreative() && level.getRandom().nextBoolean() ? was : left; }
         }, () -> food(7, .8f).stacksTo(16).rarity(Rarity.RARE));
@@ -143,7 +143,7 @@ final class DeepBosses {
     // ---- the second wave --------------------------------------------------------------------------------------
     private static boolean island(net.minecraft.core.BlockPos at) { return at.getX() * (double) at.getX() + at.getZ() * (double) at.getZ() > 600 * 600; }
     private static void secondOpinion() {
-        var b = BossSpec.of("second_opinion", "Second Opinion", "The Ettin That Disagrees").body(SecondOpinion::new, 2.6f, 4.3f).in(Level.NETHER).fireproof().color(0xffb030)
+        var b = BossSpec.of("second_opinion", "Second Opinion", "The Ettin That Disagrees").level(39).body(SecondOpinion::new, 2.6f, 4.3f).in(Level.NETHER).fireproof().color(0xffb030)
             .arrives(under(x -> x.is(Biomes.CRIMSON_FOREST) || x.is(Biomes.WARPED_FOREST), (w, p, at) -> w.getBlockState(at.below()).is(net.minecraft.tags.BlockTags.NYLIUM)), "Somebody is arguing", "**Two voices** are shouting at each other to the **{way}**. They share **one body**.")
             .codex("An ettin sewn together from a red half and a blue half. **The two heads agree about nothing.** Red swings a club, Blue throws fire.",
                 "**Hurt both halves evenly.** Hit one side too often and that head puts on a **bucket**: it takes **75% less damage**. Aim at the **other side** until they are even, and the heads **bang together**: stunned. A head in a bucket doesn't use its arm. Now and then they stop to argue. Use it.",
@@ -151,11 +151,11 @@ final class DeepBosses {
         b.special("spare_head", "It has opinions about your back.", List.of("Use: for 10 seconds, hits from behind", "do 60% less damage to you.", "Every 40 seconds."), 800, DeeperGear::watch);
         b.material("final_say", Rarity.RARE, "Both of them wanted it. Now it is yours.");
         b.material("stubborn_hide", Rarity.UNCOMMON, "It won't be told."); b.material("split_horn", Rarity.UNCOMMON, "One half says it is the better half.");
-        b.weapon("yea_or_nay", 10.5, 1.15, 1300, Rarity.RARE, BossSpec.mends("split_horn"), "Ask it twice.", List.of("Half of your full hits", "do 7 more damage."), DeeperGear::toss);
+        b.weapon("yea_or_nay", 1.15, 1300, Rarity.RARE, BossSpec.mends("split_horn"), "Ask it twice.", List.of("Half of your full hits", "do 75% more damage."), DeeperGear::toss);
         b.item("humble_pie", p -> new BossItem(p, null, "Neither of them would eat it.", List.of("Resistance for 1 minute."), 0, false, null), () -> food(10, .8f, new MobEffectInstance(MobEffects.RESISTANCE, 1200)).rarity(Rarity.RARE));
     }
     private static void soulMate() {
-        var b = BossSpec.of("soul_mate", "Soul Mate", "The Bride Who Said Yes For You").body(SoulMate::new, 1.9f, 3.9f).in(Level.NETHER).fireproof().color(0x40e8e8)
+        var b = BossSpec.of("soul_mate", "Soul Mate", "The Bride Who Said Yes For You").level(51).body(SoulMate::new, 1.9f, 3.9f).in(Level.NETHER).fireproof().color(0x40e8e8)
             .arrives(under(x -> x.is(Biomes.SOUL_SAND_VALLEY), (w, p, at) -> true), "You are invited to a wedding", "**A bride** is waiting to the **{way}**. The groom is **you**.")
             .codex("She rose from the soul sand in her wedding dress, and she has picked you. **Her chain binds you to her.** While it holds, **30% of every hit you land on her hurts you too**.",
                 "**Dodge the chain, or guard it.** If it catches you, **stop hitting and run**: 11 blocks away it snaps, and that breaks her heart. She is stunned. When she opens her arms, get away: no guard stops that hug.",
@@ -163,11 +163,11 @@ final class DeepBosses {
         b.special("till_death", "For better or worse. Mostly worse.", List.of("Use on an enemy within 16 blocks:", "for 8 seconds it takes half of the", "damage you take. Every 30 seconds."), 600, DeeperGear::vow);
         b.material("cold_bouquet", Rarity.RARE, "You caught it. Congratulations.");
         b.material("soul_lace", Rarity.UNCOMMON, "Something old."); b.material("tarnished_vow", Rarity.UNCOMMON, "Something borrowed. Nobody wants it back.");
-        b.weapon("heartbreaker", 8.5, 1.6, 1200, Rarity.RARE, BossSpec.mends("tarnished_vow"), "It's not you, it's the sword.", List.of("A full hit does 7 more damage to anyone", "you have not hit for 10 seconds."), DeeperGear::first);
+        b.weapon("heartbreaker", 1.6, 1200, Rarity.RARE, BossSpec.mends("tarnished_vow"), "It's not you, it's the sword.", List.of("A full hit does 80% more to anyone", "you have not hit for 10 seconds."), DeeperGear::first);
         gadget(b, "runaway_veil", "Cold feet are fast feet.", List.of("Use: no more Slowness, and Speed III", "for 5 seconds. Every 30 seconds."), 600, DeeperGear::flee);
     }
     private static void florence() {
-        var b = BossSpec.of("florence", "Florence Nightshade", "The Nurse Who Makes It Worse").body(Florence::new, 2.1f, 3.9f).color(0xff70d0)
+        var b = BossSpec.of("florence", "Florence Nightshade", "The Nurse Who Makes It Worse").level(15).body(Florence::new, 2.1f, 3.9f).color(0xff70d0)
             .arrives(under(x -> x.is(Biomes.LUSH_CAVES), (w, p, at) -> true), "The nurse will see you now", "**A very large flower in a nurse's cap** is doing her rounds to the **{way}**. You are **on her list**.")
             .codex("A nightshade that believes it is a nurse. Her petals soak up **45% of every hit**. Every now and then she calls her **flowers**, and they **ring one after the other**.",
                 "**Watch the flowers and remember the order.** Then hit them **in that order**: she gets a taste of her own medicine and is stunned for over 5 seconds, and hits do **twice the damage**. The wrong flower poisons you and heals her. Listen: each flower rings higher than the one before.",
@@ -176,13 +176,13 @@ final class DeepBosses {
         b.special("second_aid_kit", "The first one was hers.", List.of("Use: heals 3 hearts, and 1 more over 5 seconds,", "for you, your pets and every player within", "8 blocks who is not fighting you. Every 60 seconds."), 1200, DeeperGear::mend);
         b.material("clean_bill", Rarity.RARE, "You are perfectly healthy. She had to write it down.");
         b.material("nightshade_petal", Rarity.UNCOMMON, "Take two and don't call in the morning."); b.material("bandage_vine", Rarity.UNCOMMON, "It wraps itself. Sometimes too well.");
-        b.weapon("bedside_manner", 7.5, 1.8, 1200, Rarity.RARE, BossSpec.mends("nightshade_petal"), "This will only sting a little.", List.of("Full hits poison for 3 seconds, and do", "3.5 more damage to the poisoned."), DeeperGear::nurse);
+        b.weapon("bedside_manner", 1.8, 1200, Rarity.RARE, BossSpec.mends("nightshade_petal"), "This will only sting a little.", List.of("Full hits poison for 3 seconds, and do", "50% more damage to the poisoned."), DeeperGear::nurse);
         b.item("placebo", p -> new BossItem(p, null, "Ninety percent sugar. Ten percent lies.", List.of("Use: cures every bad effect you have."), 100, true, DeeperGear::believe) {
             @Override boolean useful() { return false; }        // not for the healthy: DeepTest tries it
         }, () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     }
     private static void escargone() {
-        var b = BossSpec.of("escargone", "Snailed It", "The Snail That Ate the Armory").body(Escargone::new, 2.7f, 2.9f).in(Level.END).color(0x90f050)
+        var b = BossSpec.of("escargone", "Snailed It", "The Snail That Ate the Armory").level(63).body(Escargone::new, 2.7f, 2.9f).in(Level.END).color(0x90f050)
             .arrives(under(x -> x.is(BiomeTags.IS_END), (w, p, at) -> island(at)), "Something left a trail", "**A trail of slime** leads to the **{way}**. There are **swords** stuck in whatever made it.")
             .codex("A snail as big as a hut, with the weapons of everyone before you in its shell. **It licks the weapon in your hand**, and a slimy weapon does **90% less damage** to it.",
                 "**Bring two weapons.** When yours is slimy, hit the snail **3 times with something else**, even your **bare fists**, and it is clean again. **Dodge the tongue** and it sticks to the floor: stunned. Leave it alone while it rolls: the shell takes most of every hit.",
@@ -192,13 +192,13 @@ final class DeepBosses {
         }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
         b.material("house_key", Rarity.RARE, "It carried the house. This was under the mat.");
         b.material("void_slime", Rarity.UNCOMMON, "It sticks to nothing. Literally."); b.material("half_eaten_blade", Rarity.UNCOMMON, "Somebody was very proud of this once.");
-        b.weapon("sticky_fingers", 8.5, 1.6, 1300, Rarity.RARE, BossSpec.mends("half_eaten_blade"), "You can't put it down.", List.of("Full hits slow the target", "for 2 seconds."), DeeperGear::stick);
+        b.weapon("sticky_fingers", 1.6, 1300, Rarity.RARE, BossSpec.mends("half_eaten_blade"), "You can't put it down.", List.of("Full hits slow the target", "for 2 seconds."), DeeperGear::stick);
         gadget(b, "lost_and_found", "Mostly lost. Now found.", List.of("Use: every item and all experience lying", "within 24 blocks comes to you.", "Every 15 seconds."), 300, DeeperGear::find);
     }
 
     // ---- the third wave: for players far beyond diamond -------------------------------------------------------
     private static void hangover() {
-        var b = BossSpec.of("hangover", "Hangover", "Please Don't Shout").body(Hangover::new, 2.4f, 4.4f).color(0xff90a8)
+        var b = BossSpec.of("hangover", "Hangover", "Please Don't Shout").level(27).body(Hangover::new, 2.4f, 4.4f).color(0xff90a8)
             .arrives(under(x -> x.is(Biomes.DRIPSTONE_CAVES), (w, p, at) -> true), "Somebody is groaning", "**A bat the size of a barn door** is nursing its head to the **{way}**. **Be very quiet**, or don't.")
             .codex("A giant cave bat with an ice bag and a very bad morning. When it has had enough, it **hangs itself up under the ceiling**, out of reach, and sleeps itself well while stalactites come down on you.",
                 "**Throw something at it.** An arrow, a snowball, an egg, a spell: anything that flies knocks it off the ceiling, stunned. Nothing to throw? It drops its **bottles** on the floor. Look **at the bat** and **hit a bottle**: it flies where you look.",
@@ -207,11 +207,11 @@ final class DeepBosses {
         b.special("hair_of_the_bat", "The only known cure.", List.of("Use: jump about 9 blocks up", "and come down slowly.", "Every 15 seconds."), 300, DeepestGear::soar);
         b.material("ice_bag", Rarity.RARE, "Still cold. Still not helping.");
         b.material("night_fluff", Rarity.UNCOMMON, "It wants five more minutes."); b.material("sore_tooth", Rarity.UNCOMMON, "It hurt more coming out.");
-        b.weapon("last_call", 8.5, 1.6, 1400, Rarity.RARE, BossSpec.mends("sore_tooth"), "Drink up.", List.of("Full hits do 50% more", "while you are in the air."), DeepestGear::drop);
+        b.weapon("last_call", 1.6, 1400, Rarity.RARE, BossSpec.mends("sore_tooth"), "Drink up.", List.of("Full hits do 50% more", "while you are in the air."), DeepestGear::drop);
         gadget(b, "one_for_the_road", "Nobody knows what is in it. Nobody asks.", List.of("Use on an enemy within 16 blocks: everyone", "within 3 blocks of it hits 20% weaker", "and sees double for 6 seconds. Every 20 seconds."), 400, DeepestGear::round);
     }
     private static void smelvin() {
-        var b = BossSpec.of("smelvin", "Smelvin", "He Who Smelt It").body(Smelvin::new, 3f, 4.7f).fireproof().color(0xff8a28)
+        var b = BossSpec.of("smelvin", "Smelvin", "He Who Smelt It").level(71).body(Smelvin::new, 3f, 4.7f).fireproof().color(0xff8a28)
             .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD), (w, p, at) -> at.getY() < 40 && molten(w, at)), "Hammer blows in the dark", "**Somebody is forging** to the **{way}**. Judging by the noise, it is **a weapon for you**.")
             .codex("A smith with a furnace for a belly and an anvil for an arm. In the middle of a fight he **makes himself a new weapon**: a great sword, a spiked star or a bundle of spears. With it he hits much harder.",
                 "**Spoil his work.** While the metal on his arm glows, **hit him 4 times** before the sixth blow of his hammer (once more for each friend): the work bursts and he is stunned. His hammer sends out rings of fire, so **jump between your hits**.",
@@ -219,13 +219,13 @@ final class DeepBosses {
         b.special("strike_while_hot", "Careful, this end is the hot one. So is the other.", List.of("Use: for 12 seconds your hits do 30% more", "damage and set enemies on fire.", "Every 45 seconds."), 900, DeepestGear::heat);
         b.material("seal_of_approval", Rarity.RARE, "He only ever gave it to himself.");
         b.material("undying_ember", Rarity.UNCOMMON, "It has been glowing since before you were born."); b.material("star_slag", Rarity.UNCOMMON, "What is left when a masterpiece goes wrong.");
-        b.weapon("anvil_dropper", 11, 1.05, 1600, Rarity.RARE, BossSpec.mends("star_slag"), "Look up.", List.of("Every fourth full hit drops an anvil:", "80% of a hit to all foes within 3 blocks."), DeepestGear::drops);
+        b.weapon("anvil_dropper", 1.05, 1600, Rarity.RARE, BossSpec.mends("star_slag"), "Look up.", List.of("Every fourth full hit drops an anvil:", "80% of a hit to all foes within 3 blocks."), DeepestGear::drops);
         b.item("pocket_forge", p -> new BossItem(p, null, "Do not put it in your pocket.", List.of("Use: mends what you hold in your other hand", "by a quarter. Every 60 seconds."), 1200, false, DeepestGear::mend) {
             @Override boolean useful() { return false; }        // not with whole things: DeepTest tries it
         }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     }
     private static void hotPotato() {
-        var b = BossSpec.of("hot_potato", "Hot Potato", "You Have It Now").body(HotPotato::new, 2.9f, 4.2f).in(Level.NETHER).fireproof().color(0xffa030)
+        var b = BossSpec.of("hot_potato", "Hot Potato", "You Have It Now").level(79).body(HotPotato::new, 2.9f, 4.2f).in(Level.NETHER).fireproof().color(0xffa030)
             .arrives(under(x -> x.is(Biomes.BASALT_DELTAS), (w, p, at) -> true), "Something smells delicious", "**A very large, very angry potato** sits to the **{way}**. **It is ticking.**")
             .codex("He fell into the fire a long time ago and never forgave anybody. He plays one game: **whoever holds the hot potato when it goes off gets everything**.",
                 "**When you have it, hit him**: then he has it. When he has it, **don't let him touch you**, or it is yours again. Dodge, and run from his rolls. If it goes off **in his hands**, he loses a good bite of his health and is stunned.",
@@ -233,11 +233,11 @@ final class DeepBosses {
         b.special("pass_it_on", "Tag.", List.of("Use on an enemy within 16 blocks: after 4 seconds", "it bursts for 150% of a hit within 3 blocks.", "Every 20 seconds."), 400, DeepestGear::pass);
         b.material("last_fuse", Rarity.RARE, "It went out. You are almost sure.");
         b.material("fireproof_peel", Rarity.UNCOMMON, "The healthiest part, they say."); b.material("magma_starch", Rarity.UNCOMMON, "Makes a very stiff collar.");
-        b.weapon("masher", 10.5, 1.1, 1500, Rarity.RARE, BossSpec.mends("fireproof_peel"), "With butter, please.", List.of("Full hits set foes on fire, and do", "35% more to whoever already burns."), DeepestGear::mash);
+        b.weapon("masher", 1.1, 1500, Rarity.RARE, BossSpec.mends("fireproof_peel"), "With butter, please.", List.of("Full hits set foes on fire, and do", "35% more to whoever already burns."), DeepestGear::mash);
         b.item("twice_baked", p -> new BossItem(p, null, "Once by him, once by you.", List.of("Fire Resistance for 5 minutes", "and Strength for 1 minute."), 0, false, null), () -> food(12, .9f, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 6000), new MobEffectInstance(MobEffects.STRENGTH, 1200)).rarity(Rarity.RARE));
     }
     private static void deadline() {
-        var b = BossSpec.of("deadline", "Deadline", "He Is Never Late").body(Deadline::new, 2f, 4.8f).in(Level.NETHER).fireproof().color(0xffd060)
+        var b = BossSpec.of("deadline", "Deadline", "He Is Never Late").level(87).body(Deadline::new, 2f, 4.8f).in(Level.NETHER).fireproof().color(0xffd060)
             .arrives(under(x -> x.is(Biomes.NETHER_WASTES), (w, p, at) -> true), "You are expected", "**Somebody with a scythe and a very large clock** waits to the **{way}**. **You are late.**")
             .codex("The executioner of the Nether. Sand runs through the glass in his chest. **When it is out, he strikes down everything within 9 blocks**, and no guard stops that.",
                 "**Every hit costs you a second of sand**, so you choose when he strikes. Save your health, drop the sand when you are ready, and **be 10 blocks away** when the bell rings. His scythe gets stuck: he is stunned for 5 seconds and hits do **80% more**. Whoever is still there feeds him. When the hands of his clock go round on the floor, **jump over them**.",
@@ -245,11 +245,11 @@ final class DeepBosses {
         b.special("five_more_minutes", "You can't stop time. You can ask nicely.", List.of("Use: for 6 seconds you take no damage.", "Then you take half of all of it at once.", "Every 90 seconds."), 1800, DeepestGear::postpone);
         b.material("stopped_watch", Rarity.RARE, "Right twice a day. He was right every time.");
         b.material("grave_silk", Rarity.UNCOMMON, "It rustles when nobody moves."); b.material("hour_sand", Rarity.UNCOMMON, "Sixty minutes, if you are careful.");
-        b.weapon("overtime", 9.5, 1.3, 1600, Rarity.RARE, BossSpec.mends("hour_sand"), "Unpaid, of course.", List.of("The less health a foe has left, the more", "full hits do: up to 60% more."), DeepestGear::reap);
+        b.weapon("overtime", 1.3, 1600, Rarity.RARE, BossSpec.mends("hour_sand"), "Unpaid, of course.", List.of("The less health a foe has left, the more", "full hits do: up to 60% more."), DeepestGear::reap);
         gadget(b, "snooze_button", "Hit it. Hit it again.", List.of("Use: foes within 8 blocks freeze for", "3.5 seconds (players are slowed for 1.5).", "Not for bosses. Every 40 seconds."), 800, DeepestGear::snooze);
     }
     private static void checkmate() {
-        var b = BossSpec.of("checkmate", "Checkmate", "The Queen Who Plays Both Sides").body(Checkmate::new, 2.1f, 5.1f).in(Level.END).color(0xb878ff)
+        var b = BossSpec.of("checkmate", "Checkmate", "The Queen Who Plays Both Sides").level(99).body(Checkmate::new, 2.1f, 5.1f).in(Level.END).color(0xb878ff)
             .arrives(under(x -> x.is(BiomeTags.IS_END), (w, p, at) -> island(at)), "It is your move", "**A queen, half white and half black,** has set up her board to the **{way}**. She has **never lost**.")
             .codex("The whole End is her board, in squares of 3 blocks. She holds up a **piece**, and a moment later **every square it could take from hers is struck**.",
                 "**Know your chess.** **Rook:** straight lines. **Bishop:** diagonals. **Knight:** two squares and one to the side. Stand where the piece **can't** go. If nobody is hit, she is **in check**: stunned for 5 seconds. Below half health she shows the squares later, plays **two moves in a row**, and the **Queen** goes straight and diagonal. Smash her pawns before they reach you, and when she trades places with you, **move**: a tower is coming down.",
@@ -258,7 +258,7 @@ final class DeepBosses {
         b.special("castling", "The king is safe. Are you the king?", List.of("Use: trade places with whoever you look at,", "up to 24 blocks away. You end up behind a boss.", "Every 15 seconds."), 300, DeepestGear::castle);
         b.material("fallen_crown", Rarity.RARE, "She says it slipped.");
         b.material("chequered_ivory", Rarity.UNCOMMON, "White on one side. It depends who asks."); b.material("royal_void", Rarity.UNCOMMON, "A square with nothing on it. Not even the square.");
-        b.weapon("queens_gambit", 9, 1.6, 1800, Rarity.RARE, BossSpec.mends("chequered_ivory"), "Accepted.", List.of("Every third full hit also strikes in eight lines", "around you, 6 blocks far, for 60% of a hit."), DeepestGear::lines);
+        b.weapon("queens_gambit", 1.6, 1800, Rarity.RARE, BossSpec.mends("chequered_ivory"), "Accepted.", List.of("Every third full hit also strikes in eight lines", "around you, 6 blocks far, for 60% of a hit."), DeepestGear::lines);
         b.item("promotion", p -> new BossItem(p, null, "You walked all the way across. You earned it.", List.of("Use: heals 40% of your health. Strength II", "and Speed II for 30 seconds."), 600, true, DeepestGear::promote), () -> new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
     }
 }
