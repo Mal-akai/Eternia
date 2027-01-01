@@ -56,6 +56,8 @@ public final class Coach {
         new Tip("guard", "key.use", "**HOLD** to {+BLOCK}!", "", p -> shield(p) ? threat(p, true) : blocker(p) && shooter(p)),
         new Tip("block", "key.use", "Press **JUST BEFORE** the hit to {+BLOCK}!", "", p -> blocker(p) && !shield(p) && fighter(p)),
         new Tip("parry", "key.use", "Press at the **LAST MOMENT** to {+PARRY}!", "", p -> blocker(p) && done(p, shield(p) ? "guard" : "block") && fighter(p)),
+        new Tip("dodge", eternia.combat.Moves.KEY, "**DODGE!** For a moment {+nothing can hit you}.", "", p -> eternia.combat.Clash.fighting(p) || done(p, "parry") && threat(p, true)),
+        new Tip("heavy", "key.attack", "**HOLD**, then let go: a {+HEAVY STRIKE} breaks guards!", "", p -> sword(p) && eternia.combat.Clash.fighting(p)),
         new Tip("power", "key.eternia.ability_1", "Use your {+SUPER POWER}!", "power", p -> threat(p, true)),
         new Tip("cache", "key.attack", "**BREAK IT!** Treasure... or {-trouble}?", "", Coach::seesCache),
         new Tip("body", "key.eternia.body", "**GET YOUR STUFF BACK!** Become a {+ghost}!", "", eternia.death.Fallen::waiting),
@@ -144,7 +146,7 @@ public final class Coach {
     }
     /** Somebody about to strike the player by hand. */
     private static boolean fighter(ServerPlayer p) {
-        return !p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(5), m -> m.getTarget() == p && !(m instanceof RangedAttackMob) && m.distanceTo(p) < 5 && m.hasLineOfSight(p)).isEmpty();
+        return eternia.combat.Clash.fighting(p) || !p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(5), m -> m.getTarget() == p && !(m instanceof RangedAttackMob) && m.distanceTo(p) < 5 && m.hasLineOfSight(p)).isEmpty();
     }
     private static boolean preyBelow(ServerPlayer p) {
         return !p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, p.getBoundingBox().inflate(1.5, 0, 1.5).expandTowards(0, -12, 0), e -> e instanceof net.minecraft.world.entity.monster.Enemy && p.hasLineOfSight(e)).isEmpty();

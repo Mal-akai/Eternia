@@ -321,6 +321,7 @@ public final class Progress {
         if (refusal == null) refusal = eternia.race.Demon.blocked(p, ability.id());
         if (refusal == null) refusal = eternia.race.Legends.silenced(p, ability);
         if (refusal == null) refusal = eternia.unique.Uniques.muted(p);
+        if (refusal == null) refusal = eternia.combat.Clash.tired(p);
         if (ability.fuel() == Ability.Fuel.MANA && eternia.science.Jammer.jams(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.WHY)); return; }
         if (ability.fuel() != Ability.Fuel.STAMINA && eternia.science.Jammer.bursts(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.why(p))); return; }
         if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }
@@ -335,6 +336,7 @@ public final class Progress {
             Might.begin(p, ability);
             try { went = eternia.mythic.Mythic.cast(p, ability.id()); } finally { Might.end(); }
             if (went) {
+                eternia.combat.Clash.cast(p);
                 mine.put(ability.id(), new long[]{now + ability.cooldownTicks(), ability.cooldownTicks()});
                 eternia.creation.Creation.practice(p, ability.id());
             }
@@ -372,6 +374,7 @@ public final class Progress {
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability, cost);
+        eternia.combat.Clash.cast(p);
         if (ability.fuel() == Ability.Fuel.MANA) eternia.science.Jammer.cast(p);
         eternia.mythical.Pindrop.overhear(p);
         int rest = MasteryRules.cooldown(ability.cooldownTicks(), level, Buffs.percent(p, Buffs.Kind.READY));

@@ -36,6 +36,9 @@ A big warning shows whenever you cross into another one.
 - **Soulbound things are never in there.** Neither is your Tao.
 - Leaving the game within those 60 seconds, with the killer within 48 blocks, drops what they could have looted.
 - In a safe zone nobody can loot.
+- **Leaving in the middle of the fight** counts as dying there, so the killer can loot what was dropped. Only closing the game counts, not a lost connection.
+- **You can't be hurt for 10 seconds after you wake up**, until you attack, so nobody can wait at your bed.
+- The death screen tells you what beat you and what would have helped ([COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#how-it-ends)).
 
 **What is soulbound:** up to 3 things you bound yourself in a ritual ([SOULBINDING.md](SOULBINDING.md)), the Raven Whistle and the Starter Satchel (item tag `eternia:soulbound`). **They never lie in the body at all,** not even packed in a bundle or a shulker box: you still have them when you wake up. Sacred Relics have to be bound like anything else.
 
