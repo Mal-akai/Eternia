@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F",
+    "S",
+    "B"
+  ],
+  "key": {
+    "F": "eternia:midnight_feather",
+    "S": "eternia:royal_straw",
+    "B": "minecraft:bamboo"
+  },
+  "result": {
+    "id": "eternia:crow_call",
+    "count": 2
+  }
+}

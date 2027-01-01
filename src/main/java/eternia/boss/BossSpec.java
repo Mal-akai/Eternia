@@ -42,6 +42,7 @@ public final class BossSpec {
     public final String id, name, epithet;
     DeferredHolder<EntityType<?>, ? extends EntityType<? extends Boss>> type;
     float width = 2, height = 2.5f, shadow = 1.2f; boolean fireproof, glows = true;
+    boolean swims;
     double health = HEALTH, attack = ATTACK; int color = 0xff7a3d;
     ResourceKey<Level> dimension = Level.OVERWORLD; Place place; String title = "", words = "", lives = "", beat = "", where = "", about = "", prize = "";
     final List<DeferredItem<? extends Item>> items = new ArrayList<>();
@@ -53,9 +54,9 @@ public final class BossSpec {
     public static java.util.Collection<BossSpec> all() { return java.util.Collections.unmodifiableCollection(ALL.values()); }
 
     /** The class of the boss, and how wide and high it is in blocks. */
-    public BossSpec body(EntityType.EntityFactory<? extends Boss> maker, float width, float height) {
+    public <T extends Boss> BossSpec body(EntityType.EntityFactory<T> maker, float width, float height) {
         this.width = width; this.height = height; shadow = width * .6f;
-        @SuppressWarnings("unchecked") var make = (EntityType.EntityFactory<Boss>) maker;
+        @SuppressWarnings("unchecked") var make = (EntityType.EntityFactory<Boss>) (EntityType.EntityFactory<?>) maker;
         type = Bosses.ENTITIES.registerEntityType(id, make, MobCategory.MONSTER, b -> { b.sized(width, height).eyeHeight(height * .75f).clientTrackingRange(10).updateInterval(1); return fireproof ? b.fireImmune() : b; });
         return this;
     }
@@ -65,6 +66,8 @@ public final class BossSpec {
     public BossSpec fireproof() { fireproof = true; return this; }
     /** Its texture has no part that shines in the dark. */
     public BossSpec dull() { glows = false; return this; }
+    /** It lives in water, so the launch test gives it a pool instead of a floor. */
+    public BossSpec swims() { swims = true; return this; }
     /** The colour of its circles and lines on the floor: bright, so they can be seen on its own ground. */
     public BossSpec color(int rgb) { color = rgb; return this; }
     /** Another world than the Overworld. */
