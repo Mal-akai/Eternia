@@ -10,6 +10,7 @@ Author: Claude. GOD asked for "frameworks for me to be a server admin better". W
 | **Reports** | What players sent with **`/report my house is gone`**. Click one to stand where it was written. |
 | **Undo** | Who changed something near you, and **one click to put it all back**, stolen items too. |
 | **Events** | Call everyone together, **monster waves**, a boss, a mythical beast, double points, presents. |
+| **Stories** | **Your own characters, quests, treasure hunts and special items**: [STORY_TOOLS.md](STORY_TOOLS.md). |
 | **Settings** | PvP, monsters, TNT, disasters, invited players only, difficulty, safe zones. No files, no restart. |
 | **Server** | Is it lagging, and **where**. Clean up items on the ground. |
 
