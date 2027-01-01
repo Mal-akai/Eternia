@@ -73,9 +73,9 @@ public final class BossTest {
         float took = 1000 - foe.getHealth(); check(took > 10, "in a minute it did " + took + " with " + used); check(took < 900, "in a minute it did " + took);
 
         c.calm(); c.begin(Boss.NONE); c.stun(60); check(c.stunned(), "it can't be stunned"); float was = c.getHealth(); c.damageCooldownTime = 0; c.hurtServer(w, blow, 10); check(was - c.getHealth() > 10, "stunned, a blow of 10 did " + (was - c.getHealth()));
-        c.gather(3); check(Math.abs(c.getMaxHealth() - spec.health * 2.2) < 1, "three players make it " + c.getMaxHealth());
+        c.gather(3); check(Math.abs(c.getMaxHealth() - c.alone() * 2.2) < 1, "three players make it " + c.getMaxHealth());
         foe.discard(); for (int i = 0; i < 1000; i++) turn(c);
-        check(c.getHealth() == c.getMaxHealth() && Math.abs(c.getMaxHealth() - spec.health) < 1 && c.getTarget() == null && c.props(w).isEmpty(), "it did not settle down: " + c.getHealth() + " of " + c.getMaxHealth() + ", " + c.props(w).size() + " props, " + c.position().subtract(mid) + " from its place, after " + c.getTarget() + ", " + c.now());
+        check(c.getHealth() == c.getMaxHealth() && Math.abs(c.getMaxHealth() - c.alone()) < 1 && c.getTarget() == null && c.props(w).isEmpty(), "it did not settle down: " + c.getHealth() + " of " + c.getMaxHealth() + ", " + c.props(w).size() + " props, " + c.position().subtract(mid) + " from its place, after " + c.getTarget() + ", " + c.now());
 
         var one = eternia.dev.Mock.join(w, "boss1", mid.x + 4, mid.y, mid.z); var two = eternia.dev.Mock.join(w, "boss2", mid.x - 4, mid.y, mid.z);
         var idle = new StringBuilder();

@@ -42,7 +42,7 @@ final class SeaBosses {
     }
 
     private static void gulpepper() {
-        var b = BossSpec.of("gulpepper", "Gulpepper", "The Bottomless").body(Gulpepper::new, 2.6f, 2.2f).color(0xffc040).swims()
+        var b = BossSpec.of("gulpepper", "Gulpepper", "The Bottomless").level(10).body(Gulpepper::new, 2.6f, 2.2f).color(0xffc040).swims()
             .arrives(Place.water(h -> h.is(Tags.Biomes.IS_RIVER), 2), "Something swallowed a boat", "A mouth with a fish around it lies in the river to the **{way}**.")
             .codex("A catfish that is mostly mouth, with an old fishing rod stuck in its back. It is not evil, only hungry.",
                 "When it breathes in, **throw it something nasty**: rotten flesh, a pufferfish, a spider eye, gunpowder, or best of all **lit TNT**. It gets sick and lies there. If it swallows you, **hit it three times from the inside**.",
@@ -57,7 +57,7 @@ final class SeaBosses {
                 Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(List.of(new MobEffectInstance(MobEffects.REGENERATION, 160, 1), new MobEffectInstance(MobEffects.RESISTANCE, 400, 0)))).build()));
     }
     private static void voltaire() {
-        var b = BossSpec.of("voltaire", "Voltaire", "The Shocking Truth").body(Voltaire::new, 3.2f, 4.6f).color(0x3cc8ff).swims()
+        var b = BossSpec.of("voltaire", "Voltaire", "The Shocking Truth").level(38).body(Voltaire::new, 3.2f, 4.6f).color(0x3cc8ff).swims()
             .arrives(Place.water(h -> h.is(Tags.Biomes.IS_OCEAN), 4), "The sea is humming", "Blue light drifts under the waves to the **{way}**.")
             .codex("A storm fell into the sea one day and liked it there. Now it drifts, hums, and lets go of its lightning when it gets bored.",
                 "Before it lets go it sheds **pads of jelly**. Jump on one: **whoever touches neither water nor ground is safe**, and so is anyone in a **boat**. If it catches nobody, it **shorts itself out** and can be hit.",
@@ -70,20 +70,20 @@ final class SeaBosses {
         b.charge("bottled_bolt", "Shake well. Actually, don't.", List.of("Right click: lightning where you look, up to 24 blocks away", "13 damage to foes within 2.6 blocks, half a second later"), 40, SeaGear::bottledBolt);
     }
     private static void southpaw() {
-        var b = BossSpec.of("southpaw", "Southpaw", "Undefeated Since Breakfast").body(Southpaw::new, 2.4f, 3.4f).color(0xff4a5a)
+        var b = BossSpec.of("southpaw", "Southpaw", "Undefeated Since Breakfast").level(18).body(Southpaw::new, 2.4f, 3.4f).color(0xff4a5a)
             .arrives(Place.land(h -> h.is(Tags.Biomes.IS_BEACH)), "A bell rings on the beach", "Somebody in boxing gloves is waiting for a challenger to the **{way}**.")
             .codex("A mantis shrimp who found a pair of boxing gloves and never looked back. Fights fair, hits like a cannon.",
                 "**Watch the glove that swells**: that one comes next. Every punch you **guard, parry or dodge** wears down the yellow **Balance** bar. Empty it, or answer the **big swing** in time, and it sees stars. While it only stands there, its gloves stop **50%** of blows from the front.",
                 "**Beaches**.", "**The Left Hook**: every **third** patient strike on the same foe **bangs a second time**.", "beaches");
-        b.weapon("left_hook", SeaGear.HOOK, 1.8, 1400, Rarity.EPIC, BossSpec.mends("chitin"), "The right one is still undefeated.", List.of("Every third patient strike on the same foe bangs again for 60% more", "A rushed strike starts the count over"), SeaGear::leftHook);
+        b.weapon("left_hook", 1.8, 1400, Rarity.EPIC, BossSpec.mends("chitin"), "The right one is still undefeated.", List.of("Every third patient strike on the same foe bangs again for 60% more", "A rushed strike starts the count over"), SeaGear::leftHook);
         b.material("rainbow_chitin", Rarity.UNCOMMON, "It has colours only shrimps can see. You will have to trust them.");
         b.material("champions_tape", Rarity.UNCOMMON, "Holds together hands, egos and most furniture.");
         b.material("champions_belt", Rarity.RARE, "Undefeated until you.");
-        b.weapon("chitin_knuckles", 7.5, 3, 700, Rarity.RARE, BossSpec.mends("chitin"), "Float like a shrimp, sting like a bigger shrimp.", List.of("Very fast", "Every patient strike gives back 2% of your Stamina"), SeaGear::knuckles);
+        b.weapon("chitin_knuckles", 3, 700, Rarity.RARE, BossSpec.mends("chitin"), "Float like a shrimp, sting like a bigger shrimp.", List.of("Very fast", "Every patient strike gives back 2% of your Stamina"), SeaGear::knuckles);
         b.charge("smelling_salts", "On your feet! Nine... nine and a half...", List.of("Right click: gives back 35% of your Stamina", "Ends slowness, weakness, dizziness, blindness and darkness"), 300, SeaGear::smellingSalts);
     }
     private static void brrtha() {
-        var b = BossSpec.of("brrtha", "Brrtha", "The Cold Shoulder").body(Brrtha::new, 3, 3.4f).color(0x58d0ff)
+        var b = BossSpec.of("brrtha", "Brrtha", "The Cold Shoulder").level(26).body(Brrtha::new, 3, 3.4f).color(0x58d0ff)
             .arrives(Place.land(h -> h.is(Tags.Biomes.IS_SNOWY) && !h.is(Tags.Biomes.IS_ICY) && !h.is(Biomes.SNOWY_BEACH) && !h.is(Biomes.SNOWY_PLAINS)), "The snow is stamping its feet", "Something huge and shaggy snorts in the cold to the **{way}**.")
             .codex("An old ox with a red scarf and a coat of ice. She likes visitors best from a distance.",
                 "Her **four plates of ice** stop **65%** of every blow. **Heavy strikes** crack one each, and so does a **wall, a rock or a tree** she runs into. Without plates she is stunned. Later she stands still to **freeze them back on**: a **heavy strike** stops that.",
@@ -96,7 +96,7 @@ final class SeaBosses {
         b.special("snow_globe", "There is a tiny Brrtha inside. She is waving.", List.of("Right click: a blizzard where you look, for 10 seconds", "Slows foes within 6 blocks and does 2 damage a second", "Ready again after 45 seconds"), 900, SeaGear::snowGlobe);
     }
     private static void finn() {
-        var b = BossSpec.of("finn", "Finn", "Not a Dolphin").body(Finn::new, 2.4f, 1.7f).color(0xff6a5a)
+        var b = BossSpec.of("finn", "Finn", "Not a Dolphin").level(30).body(Finn::new, 2.4f, 1.7f).color(0xff6a5a)
             .arrives(Place.land(h -> h.is(Tags.Biomes.IS_ICY) || h.is(Biomes.SNOWY_BEACH) || h.is(Biomes.SNOWY_PLAINS) || h.is(Biomes.FROZEN_RIVER)), "A fin cuts through the snow", "It is circling something to the **{way}**. There is no water there.")
             .codex("A shark that took a wrong turn a long time ago and simply kept swimming. **Solid ground is water to it.**",
                 "While only its **fin** shows, **65%** of every blow is lost. Keep moving when it dives: a **circle** shows where it comes up. **Step out of it** and the shark lies there like any other fish. **Hit it then**.",
@@ -105,7 +105,7 @@ final class SeaBosses {
         b.material("icebound_tooth", Rarity.UNCOMMON, "It grows back. His, not yours.");
         b.material("shark_hide", Rarity.UNCOMMON, "Smooth one way, rude the other.");
         b.material("finn_fin", Rarity.RARE, "Hold it over your head in the snow and watch people run.");
-        ICE_BREAKER = b.weapon("ice_breaker", 20, 1.2, 1100, Rarity.RARE, BossSpec.mends("icebound"), "So, do you come here often?", List.of("A patient strike slows your foe for 3 seconds", "30% more damage to slowed foes"), SeaGear::iceBreaker);
+        ICE_BREAKER = b.weapon("ice_breaker", 1.2, 1100, Rarity.RARE, BossSpec.mends("icebound"), "So, do you come here often?", List.of("A patient strike slows your foe for 3 seconds", "30% more damage to slowed foes"), SeaGear::iceBreaker);
         SKATES = b.item("ice_skates", Skates::new, () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.BOOTS).durability(480).repairable(BossSpec.mends("shark")).rarity(Rarity.RARE));
     }
     private static final class Skates extends Item {
@@ -121,7 +121,7 @@ final class SeaBosses {
     }
 
     private static void waddlesworth() {
-        var b = BossSpec.of("waddlesworth", "Waddlesworth", "Emperor of Everything Cold").body(Waddlesworth::new, 2.2f, 4.2f).color(0xffc848)
+        var b = BossSpec.of("waddlesworth", "Waddlesworth", "Emperor of Everything Cold").level(22).body(Waddlesworth::new, 2.2f, 4.2f).color(0xffc848)
             .arrives(Place.land(h -> h.is(Biomes.FROZEN_OCEAN) || h.is(Biomes.DEEP_FROZEN_OCEAN) || h.is(Biomes.SNOWY_BEACH) || h.is(Biomes.FROZEN_RIVER)), "A fanfare, and a fish", "An emperor with a very small crown holds court to the **{way}**.")
             .codex("An emperor penguin who took the word **emperor** seriously. He has a crown, a robe, and people who slide for him.",
                 "His thick down stops **40%** of every blow. But strike one of his **sliding guards** and it slides back: **two of them into the emperor** and he lies on his back. When he slides himself, stand in front of something **solid**.",
@@ -131,11 +131,11 @@ final class SeaBosses {
         b.material("crown_sardine", Rarity.UNCOMMON, "By appointment to His Majesty.");
         b.material("tiny_crown", Rarity.RARE, "It never fit. Nobody said so.");
         TUXEDO = b.item("tuxedo", p -> new Worn(p, "Always dressed for the occasion. The occasion is fish.", "Swim much faster"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.CHESTPLATE).durability(560).repairable(BossSpec.mends("down")).rarity(Rarity.RARE));
-        b.weapon("sardine_sceptre", 15, 1.7, 1000, Rarity.RARE, BossSpec.mends("sardine"), "Smells like authority.", List.of("A patient strike slaps your foe away"), SeaToys::sceptre);
+        b.weapon("sardine_sceptre", 1.7, 1000, Rarity.RARE, BossSpec.mends("sardine"), "Smells like authority.", List.of("A patient strike slaps your foe away"), SeaToys::sceptre);
         b.item("sardine_snack", p -> eaten(p, "Head first. Always head first.", "Speed II for 20 seconds", "Water breathing for 2 minutes"), () -> food(7, new MobEffectInstance(MobEffects.SPEED, 400, 1), new MobEffectInstance(MobEffects.WATER_BREATHING, 2400, 0)));
     }
     private static void octavian() {
-        var b = BossSpec.of("octavian", "Octavian", "Eight Hands, No Patience").body(Octavian::new, 2.6f, 3.8f).color(0x84d4f0)
+        var b = BossSpec.of("octavian", "Octavian", "Eight Hands, No Patience").level(34).body(Octavian::new, 2.6f, 3.8f).color(0x84d4f0)
             .arrives(Place.land(h -> h.is(Biomes.STONY_SHORE) || h.is(Biomes.MUSHROOM_FIELDS) || h.is(Biomes.MANGROVE_SWAMP)), "Something is rattling its cutlery", "Somebody with a hat and far too many arms came ashore to the **{way}**.")
             .codex("An octopus who won his hat from a captain at cards. He holds **six things** and hits with all of them.",
                 "Each attack belongs to a thing he holds. **Parry** it, or land a **heavy strike**, and that thing **flies out of his hand**. Every thing he holds also stops **10%** of a blow. Empty-handed, he is **stunned**, and then goes looking for new ones.",
@@ -144,12 +144,12 @@ final class SeaBosses {
         b.material("grumpy_ink", Rarity.UNCOMMON, "It writes complaints by itself.");
         b.material("suction_cup", Rarity.UNCOMMON, "Plop.");
         b.material("captains_hat", Rarity.RARE, "Won fairly, with four aces in each of two hands.");
-        b.weapon("pocket_anchor", 25, .9, 1400, Rarity.RARE, BossSpec.mends("iron"), "It is a very big pocket.", List.of("A patient strike holds your foe to the ground", "and slows them for 2.5 seconds"), SeaToys::anchor);
+        b.weapon("pocket_anchor", .9, 1400, Rarity.RARE, BossSpec.mends("iron"), "It is a very big pocket.", List.of("A patient strike holds your foe to the ground", "and slows them for 2.5 seconds"), SeaToys::anchor);
         b.charge("ink_bomb", "Do not read until thrown.", List.of("Right click: a cloud of ink where you look, for 5 seconds", "Foes in it are blind, slow and weak"), 60, SeaToys::inkBomb);
         b.charge("plunger", "For when stairs are too slow.", List.of("Right click: pulls you to whatever solid thing you look at, up to 24 blocks away", "Sneak to let go", "No harm from falling while it pulls"), 20, SeaToys::grapple);
     }
     private static void chip() {
-        var b = BossSpec.of("chip", "Chip", "Licensed to Gnaw").body(Chip::new, 2.4f, 3.6f).color(0xffd23c).dull()
+        var b = BossSpec.of("chip", "Chip", "Licensed to Gnaw").level(6).body(Chip::new, 2.4f, 3.6f).color(0xffd23c).dull()
             .arrives(Place.land(h -> h.is(Tags.Biomes.IS_RIVER) && !h.is(Biomes.FROZEN_RIVER) || h.is(Tags.Biomes.IS_TAIGA) && !h.is(Tags.Biomes.IS_SNOWY)), "You hear gnawing. Loud gnawing", "A very large beaver in a hard hat is measuring the land to the **{way}**.")
             .codex("A beaver with a hard hat, a vest and a plan. Nobody knows what the plan is for.",
                 "Every **wall of logs** that stands makes him **20%** tougher. **Smash them**: when the last one falls, so does he. Or stand **behind a wall** when he swings or throws: **his own logs break it** and he can't bear it. When he calls **TIMBER**, step aside.",
@@ -159,11 +159,11 @@ final class SeaBosses {
         b.material("gnawed_timber", Rarity.UNCOMMON, "Cut to size. Nobody asked which size.");
         b.material("beaver_oil", Rarity.UNCOMMON, "Waterproof, windproof, date-proof.");
         b.material("hard_hat", Rarity.RARE, "Safety first. Gnawing second.");
-        BUCK_AXE = b.weapon("buck_axe", 22, 1, 1100, Rarity.RARE, BossSpec.mends("gnawed"), "The teeth are real.", List.of("25% more damage to foes with at least half their health"), SeaToys::buckAxe);
+        BUCK_AXE = b.weapon("buck_axe", 1, 1100, Rarity.RARE, BossSpec.mends("gnawed"), "The teeth are real.", List.of("25% more damage to foes with at least half their health"), SeaToys::buckAxe);
         b.item("packed_lunch", p -> eaten(p, "Bark sandwich, no crust. The crust was the sandwich.", "Haste II for a minute", "Strength for 20 seconds"), () -> food(9, new MobEffectInstance(MobEffects.HASTE, 1200, 1), new MobEffectInstance(MobEffects.STRENGTH, 400, 0)));
     }
     private static void meltdown() {
-        var b = BossSpec.of("meltdown", "Meltdown", "In Pieces, Thank You").body(Meltdown::new, 2.3f, 4.2f).color(0xff8a3c)
+        var b = BossSpec.of("meltdown", "Meltdown", "In Pieces, Thank You").level(14).body(Meltdown::new, 2.3f, 4.2f).color(0xff8a3c)
             .arrives(Place.land(h -> h.is(Tags.Biomes.IS_SNOWY)).when((w, p, at) -> w.isRaining() || w.isDarkOutside()), "Somebody built a snowman. Nobody built a snowman", "It was not there a moment ago. It stands to the **{way}** and it is looking at you.")
             .codex("A snowman who comes apart and is fine with it. He is at his calmest in three pieces.",
                 "**Fire** does **50%** more to him. When he falls apart, **three snowballs** roll about on their own and nobody can hurt him. **Smash them**: each one costs him health for good, and if all three are gone he comes back **stunned**. Each one left **heals** him.",
@@ -172,12 +172,12 @@ final class SeaBosses {
         b.material("stubborn_snow", Rarity.UNCOMMON, "It has been told to melt. It declined.");
         b.material("coal_eye", Rarity.UNCOMMON, "It still follows you around the room.");
         b.material("carrot_nose", Rarity.RARE, "He will smell you coming anyway.");
-        b.weapon("carrot_rapier", 11, 2.2, 800, Rarity.RARE, BossSpec.mends("carrot"), "En garde! Also, lunch.", List.of("Quick", "1 in 4 patient strikes feeds you a little"), SeaToys::rapier);
+        b.weapon("carrot_rapier", 2.2, 800, Rarity.RARE, BossSpec.mends("carrot"), "En garde! Also, lunch.", List.of("Quick", "1 in 4 patient strikes feeds you a little"), SeaToys::rapier);
         b.charge("avalanche_ball", "Started small. They all do.", List.of("Right click: a huge snowball falls where you look, up to 24 blocks away", "11 damage to foes within 3 blocks, and slows them"), 40, SeaToys::avalanche);
         b.item("hot_cocoa", p -> eaten(p, "He drank it once. Only once.", "Regeneration for 15 seconds", "Fire resistance for 30 seconds"), () -> food(5, new MobEffectInstance(MobEffects.REGENERATION, 300, 0), new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 600, 0)));
     }
     private static void nightcap() {
-        var b = BossSpec.of("nightcap", "Nightcap", "Last Light Before Bed").body(Nightcap::new, 2.8f, 3).color(0xffe080).swims()
+        var b = BossSpec.of("nightcap", "Nightcap", "Last Light Before Bed").level(62).body(Nightcap::new, 2.8f, 3).color(0xffe080).swims()
             .arrives(Place.water(h -> h.is(Tags.Biomes.IS_DEEP_OCEAN), 8).when(Place.NIGHT), "A small warm light under the water", "It looks so friendly. It is to the **{way}**, and there are teeth around it.")
             .codex("An anglerfish who sells light by the minute. The price is you.",
                 "When it **turns the lights out**, four small lights swim round you. Three are tricks that **burst**. Strike **the one that flickers** and the fish behind it is stunned. Strike none, and it bites. When it raises its lamp, **look away**.",
@@ -188,11 +188,11 @@ final class SeaBosses {
         b.material("needle_tooth", Rarity.UNCOMMON, "One of four hundred.");
         b.material("burnt_out_bulb", Rarity.RARE, "It has seen things. Briefly.");
         HEADLAMP = b.item("headlamp", p -> new Worn(p, "Fish follow you around now.", "See in the dark, under water too"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.HELMET).durability(420).repairable(BossSpec.mends("gland")).rarity(Rarity.RARE));
-        NEEDLE = b.weapon("toothpick", 9.5, 2.6, 900, Rarity.RARE, BossSpec.mends("needle"), "For very big sandwiches.", List.of("Fast", "30% more damage while you stand in the dark"), null);
+        NEEDLE = b.weapon("toothpick", 2.6, 900, Rarity.RARE, BossSpec.mends("needle"), "For very big sandwiches.", List.of("Fast", "30% more damage while you stand in the dark"), null);
         b.charge("glow_jar", "The fireflies moved out. Something else moved in.", List.of("Right click: every foe within 28 blocks glows through walls for 15 seconds", "You see in the dark for a minute"), 100, SeaToys::glowJar);
     }
     private static void buster() {
-        var b = BossSpec.of("buster", "Buster", "Full of Himself").body(Buster::new, 2.6f, 2.6f).color(0xffb040).dull().swims()
+        var b = BossSpec.of("buster", "Buster", "Full of Himself").level(46).body(Buster::new, 2.6f, 2.6f).color(0xffb040).dull().swims()
             .arrives(Place.water(h -> h.is(Biomes.WARM_OCEAN) || h.is(Biomes.LUKEWARM_OCEAN) || h.is(Biomes.DEEP_LUKEWARM_OCEAN), 5), "Something is taking a very deep breath", "A very round fish with a very high opinion of itself is to the **{way}**.")
             .codex("A pufferfish who has never lost an argument, because nobody stays until the end.",
                 "**Every blow pumps him up**. Past half, his spines prick whoever strikes by hand. When he is **full he bursts**: get **7 blocks away**. Then he lies there, flat and sorry. Left alone he calms down.",
@@ -201,12 +201,12 @@ final class SeaBosses {
         b.material("rude_quill", Rarity.UNCOMMON, "It only writes insults.");
         b.material("doubtful_fillet", Rarity.UNCOMMON, "The chef says it is fine. The chef is sweating.");
         b.material("deflated_ego", Rarity.RARE, "It whistles a little if you squeeze it.");
-        b.weapon("prickle_mace", 20, 1.2, 1100, Rarity.RARE, BossSpec.mends("quill"), "Hug it. Go on.", List.of("A patient strike also does 4 damage to every other foe within 2 blocks"), SeaLoot::mace);
+        b.weapon("prickle_mace", 1.2, 1100, Rarity.RARE, BossSpec.mends("quill"), "Hug it. Go on.", List.of("A patient strike also does 4 damage to every other foe within 2 blocks"), SeaLoot::mace);
         b.charge("prickle_bomb", "The floor is fish.", List.of("Right click: spines all over the floor where you look, for 5 seconds", "3 damage a second to foes on it, and slows them"), 60, SeaLoot::prickleBomb);
         b.item("risky_sushi", p -> eaten(p, "One in every none has died of it. So far.", "Resistance for 20 seconds", "Water breathing for 3 minutes"), () -> food(8, new MobEffectInstance(MobEffects.RESISTANCE, 400, 0), new MobEffectInstance(MobEffects.WATER_BREATHING, 3600, 0)));
     }
     private static void atoll() {
-        var b = BossSpec.of("atoll", "Atoll", "Not an Island").body(Atoll::new, 3.4f, 2.1f).color(0x48d4e4)
+        var b = BossSpec.of("atoll", "Atoll", "Not an Island").level(58).body(Atoll::new, 3.4f, 2.1f).color(0x48d4e4)
             .arrives(Place.land(h -> h.is(Biomes.BEACH) || h.is(Tags.Biomes.IS_JUNGLE)).when(Place.DAY), "An island just walked ashore", "A beach with a palm tree, and legs, came out of the sea to the **{way}**.")
             .codex("A turtle old enough to have her own beach. Sailors have marked her on maps eleven times, in eleven places.",
                 "From the ground, her shell stops **75%** of every blow. **Right-click her to climb on her back**: up there every blow does **30%** more. When she shakes, **sneak** to hold on. If a **coconut** falls while you are up there, step aside and let it hit **her**.",
@@ -216,11 +216,11 @@ final class SeaBosses {
         b.material("stubborn_coconut", Rarity.UNCOMMON, "It has beaten better hammers than yours.");
         b.material("pocket_island", Rarity.RARE, "Population: one crab.");
         SHELLBACK = b.item("shellback", p -> new Worn(p, "Turn around. No, the other way.", "Blows from behind do 40% less"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.CHESTPLATE).durability(620).repairable(BossSpec.mends("shell")).rarity(Rarity.RARE));
-        b.weapon("palm_reader", 22, 1, 1000, Rarity.RARE, BossSpec.mends("coconut"), "I see a great lump in your future.", List.of("A patient strike throws your foe into the air"), SeaLoot::palm);
+        b.weapon("palm_reader", 1, 1000, Rarity.RARE, BossSpec.mends("coconut"), "I see a great lump in your future.", List.of("A patient strike throws your foe into the air"), SeaLoot::palm);
         b.charge("coconut_bomb", "Gravity does the rest.", List.of("Right click: throw it up to 24 blocks", "9 damage to foes within 2 blocks. They see stars and can hardly walk"), 40, SeaLoot::coconut);
     }
     private static void tuskwell() {
-        var b = BossSpec.of("tuskwell", "Sir Tuskwell", "Knight of the Ice Floe").body(Tuskwell::new, 2.5f, 3.6f).color(0x58a8ff)
+        var b = BossSpec.of("tuskwell", "Sir Tuskwell", "Knight of the Ice Floe").level(54).body(Tuskwell::new, 2.5f, 3.6f).color(0x58a8ff)
             .arrives(Place.land(h -> h.is(Biomes.FROZEN_OCEAN) || h.is(Biomes.DEEP_FROZEN_OCEAN) || h.is(Biomes.SNOWY_BEACH) || h.is(Biomes.SNOWY_PLAINS)).when(Place.DAY), "A horn sounds, rather badly", "A walrus in half a suit of armour demands satisfaction to the **{way}**.")
             .codex("A walrus who read one book about knights, and ate it. He has no horse. He has not noticed.",
                 "From the front his shield stops **50%**. When he blows his horn he will **joust**: **sprint straight at him and strike as you meet**, and he is the one who falls. Or step aside and let him find a **wall**.",
@@ -230,11 +230,11 @@ final class SeaBosses {
         b.material("knightly_whisker", Rarity.UNCOMMON, "Waxed twice a day.");
         b.material("dented_visor", Rarity.RARE, "You should see the wall.");
         PLUMED_HELM = b.item("plumed_helm", p -> new Worn(p, "The feather adds speed. Everybody knows that.", "Speed II while you sprint"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.HELMET).durability(440).repairable(BossSpec.mends("ivory")).rarity(Rarity.RARE));
-        b.weapon("icicle_lance", 17, 1.4, 1000, Rarity.RARE, BossSpec.mends("ivory"), "Serve cold.", List.of("A patient strike slows your foe for 1.5 seconds"), SeaLoot::lance);
+        b.weapon("icicle_lance", 1.4, 1000, Rarity.RARE, BossSpec.mends("ivory"), "Serve cold.", List.of("A patient strike slows your foe for 1.5 seconds"), SeaLoot::lance);
         b.charge("thrown_gauntlet", "Sir! I have another one of these.", List.of("Right click: challenges the foe you look at, up to 20 blocks away", "For 10 seconds you have Strength, they are weak and glow, and other monsters forget about you"), 200, SeaLoot::gauntlet);
     }
     private static void thermidor() {
-        var b = BossSpec.of("thermidor", "Thermidor", "Chef of the Day").body(Thermidor::new, 2.2f, 4.2f).color(0xff7020)
+        var b = BossSpec.of("thermidor", "Thermidor", "Chef of the Day").level(42).body(Thermidor::new, 2.2f, 4.2f).color(0xff7020)
             .arrives(Place.land(h -> h.is(Biomes.BEACH) || h.is(Biomes.STONY_SHORE) || h.is(Biomes.MANGROVE_SWAMP)).when(Place.NIGHT), "Something smells delicious", "A lobster in a chef's hat is looking for ingredients to the **{way}**. You have arms and legs. That will do.")
             .codex("He escaped from a pot once. He kept the pot.",
                 "He puts a **pot** on the fire in the middle of the fight. Every dinner makes his blows **15%** stronger and heals him. **Knock the pot over first and you get his dinner**: food, Strength and Regeneration. It also breaks his heart.",
@@ -244,12 +244,12 @@ final class SeaBosses {
         b.material("red_shell", Rarity.UNCOMMON, "It was blue before the accident.");
         b.material("secret_spice", Rarity.UNCOMMON, "It is paprika. Tell nobody.");
         b.material("tall_toque", Rarity.RARE, "The taller the hat, the longer the wait.");
-        b.weapon("claw_cracker", 23, .95, 1200, Rarity.RARE, BossSpec.mends("red_shell"), "Poetic justice, with butter.", List.of("A patient strike sets your foe on fire for 3 seconds"), SeaLoot::cracker);
+        b.weapon("claw_cracker", .95, 1200, Rarity.RARE, BossSpec.mends("red_shell"), "Poetic justice, with butter.", List.of("A patient strike sets your foe on fire for 3 seconds"), SeaLoot::cracker);
         b.charge("boiling_soup", "Careful. Plate's hot.", List.of("Right click: throw it up to 18 blocks", "7 damage to foes within 3 blocks, and they burn for 5 seconds"), 40, SeaLoot::soup);
         b.item("lobster_roll", p -> eaten(p, "He would want you to have it. He would not.", "Strength for 30 seconds", "Saturation"), () -> food(10, new MobEffectInstance(MobEffects.STRENGTH, 600, 0), new MobEffectInstance(MobEffects.SATURATION, 20, 0)));
     }
     private static void plie() {
-        var b = BossSpec.of("plie", "Pli\u00e9", "Prima Ballerina").body(Plie::new, 1.8f, 4.4f).color(0xff8cc4)
+        var b = BossSpec.of("plie", "Pli\u00e9", "Prima Ballerina").level(50).body(Plie::new, 1.8f, 4.4f).color(0xff8cc4)
             .arrives(Place.land(h -> h.is(Biomes.CHERRY_GROVE) || h.is(Biomes.FROZEN_RIVER) || h.is(Biomes.MEADOW)), "Somewhere, a harp", "A very tall swan is dancing to the **{way}**. Do not clap.")
             .codex("The prettiest duckling, and she never let anyone forget it.",
                 "Only blows struck **from inside her circle of light** count in full. From the dark, **75%** is lost. The light wanders: **move with it**. **Seven blows** from the light bring the curtain down and she is stunned. If nobody joins her, she bows, and **heals**.",
@@ -259,7 +259,7 @@ final class SeaBosses {
         b.material("silk_ribbon", Rarity.UNCOMMON, "Eleven metres. All one shoe.");
         b.material("tiny_tiara", Rarity.RARE, "She has forty. She counts them.");
         SLIPPERS = b.item("dancing_slippers", p -> new Worn(p, "They know the steps. You don't have to.", "Jump higher", "Falls hurt 70% less"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.BOOTS).durability(460).repairable(BossSpec.mends("ribbon")).rarity(Rarity.RARE));
-        b.weapon("quill_fencer", 12, 2, 900, Rarity.RARE, BossSpec.mends("swan_quill"), "The pen is mightier. This is both.", List.of("Quick", "A patient strike gives you Speed II for 2 seconds"), SeaLoot::fencer);
+        b.weapon("quill_fencer", 2, 900, Rarity.RARE, BossSpec.mends("swan_quill"), "The pen is mightier. This is both.", List.of("Quick", "A patient strike gives you Speed II for 2 seconds"), SeaLoot::fencer);
         b.charge("feather_fan", "Shoo.", List.of("Right click: blows every foe in front of you away, up to 8 blocks"), 60, SeaLoot::fan);
     }
     /** Armour with a joke and a use. */

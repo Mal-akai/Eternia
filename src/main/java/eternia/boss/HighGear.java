@@ -232,7 +232,7 @@ final class HighGear {
     }
     static void behind(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
         if (!full || busy || Vec3.directionFromRotation(0, foe.getYHeadRot()).dot(p.position().subtract(foe.position()).multiply(1, 0, 1).normalize()) > .2) return;
-        extra(p, w, foe, 5, Element.NONE); sound(p, SoundEvents.PLAYER_ATTACK_CRIT, 1, 1.4f); w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(.7), foe.getZ(), 10, .2, .2, .2, .2);
+        extra(p, w, foe, (float) HighBosses.RACCOONTEUR.gear(5), Element.NONE); sound(p, SoundEvents.PLAYER_ATTACK_CRIT, 1, 1.4f); w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(.7), foe.getZ(), 10, .2, .2, .2, .2);
     }
     static boolean away(ServerPlayer p, ServerLevel w, ItemStack stack) { p.removeEffect(MobEffects.SLOWNESS); p.addEffect(new MobEffectInstance(MobEffects.SPEED, 120, 2, false, false)); w.sendParticles(ParticleTypes.POOF, p.getX(), p.getY() + .2, p.getZ(), 24, .4, .1, .4, .05); sound(p, SoundEvents.BUNDLE_DROP_CONTENTS, 2, .8f); return true; }
 
@@ -247,7 +247,7 @@ final class HighGear {
         for (Step s : List.copyOf(STEPS)) if (s.w == w) {
             if (!s.by.isRemoved() && s.by.level() == w && s.at > w.getGameTime()) continue; STEPS.remove(s); if (s.by.isRemoved() || s.by.level() != w) continue;
             w.sendParticles(ParticleTypes.FLAME, s.pos.x, s.pos.y + .3, s.pos.z, 20, .5, .3, .5, .06); w.sendParticles(ParticleTypes.EXPLOSION, s.pos.x, s.pos.y + .4, s.pos.z, 1, 0, 0, 0, 0); w.playSound(null, net.minecraft.core.BlockPos.containing(s.pos), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, .5f, 1.6f);
-            for (LivingEntity e : foes(s.by, s.pos, 1.8)) BossItem.harm(s.by, e, 4, Element.FIRE);
+            for (LivingEntity e : foes(s.by, s.pos, 1.8)) BossItem.harm(s.by, e, (float) HighBosses.MOOMENTUM.gear(4), Element.FIRE);
         }
     }
     static boolean milk(ServerPlayer p, ServerLevel w, ItemStack stack) { for (var e : List.copyOf(p.getActiveEffects())) if (!e.getEffect().value().isBeneficial()) p.removeEffect(e.getEffect()); p.heal(4); sound(p, SoundEvents.GENERIC_DRINK.value(), 1, 1.2f); return true; }
@@ -256,7 +256,7 @@ final class HighGear {
             if (!s.foe.isAlive() || s.by.isRemoved() || s.by.level() != w || s.foe.level() != w) { SOON.remove(s); continue; }
             if (s.at > w.getGameTime()) { if ((s.at - w.getGameTime()) % 5 == 0) w.sendParticles(ParticleTypes.FLAME, s.foe.getX(), s.foe.getY() + s.foe.getBbHeight() + .4, s.foe.getZ(), 4, .1, .1, .1, .01); continue; }
             SOON.remove(s); Vec3 at = s.foe.getBoundingBox().getCenter();
-            s.foe.damageCooldownTime = 0; BossItem.harm(s.by, s.foe, 9, Element.FIRE); w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 2, .2, .2, .2, 0); w.playSound(null, s.foe.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1, 1.3f);
+            s.foe.damageCooldownTime = 0; BossItem.harm(s.by, s.foe, (float) HighBosses.BILL.gear(9), Element.FIRE); w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 2, .2, .2, .2, 0); w.playSound(null, s.foe.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1, 1.3f);
         }
     }
 
