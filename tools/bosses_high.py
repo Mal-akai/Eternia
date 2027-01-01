@@ -425,6 +425,35 @@ G.boss('dingbat', 'Ding Bat', M.dingbat, {
      shaped('minecraft:bell', ['BBB', 'BCB', 'B B'], B='bell_bronze', C='cracked_clapper')],
     {'dingbat_bell': ('Chapel Bell', M.bellpost)}, {'bell_bronze': ['bell_bronze']})
 
+# ---------------------------------------------------------------- Gustav
+GUST = ramp('5c6068 828890 a8aeb4 ccd2d4 e8ecec ffffff'); DUST = ramp('3a3430 5a5248 7e7464 a49a86 c8c0ac e6e0d2'); BREEZE = ramp('1a5a78 2a90b4 58c8e8 b0ecfc ffffff'); FELT = ramp('08080c 121218 1e1e28 2e2e3c 444456 66667c'); SILK = ramp('3c0c14 641420 94242c c44440 ec8068')
+def swirl(a, x, y, r0, r1, turns, w0, w1, tones, flat=1., start=0., t=0.):
+    n = int(20 * turns); q = [(x + (r0 + (r1 - r0) * k / n) * math.cos(start + k * 6.283 / 20), y + flat * (r0 + (r1 - r0) * k / n) * math.sin(start + k * 6.283 / 20)) for k in range(n + 1)]; a.limb(q, [w0 + (w1 - w0) * k / n for k in range(n + 1)], tones, t=t); return a
+def hat(a, x, y, s):
+    a.ball(x, y + 5 * s, 10 * s, 3 * s, FELT); a.poly([(x - 6.4 * s, y + 4.4 * s), (x - 6 * s, y - 3 * s), (x - 3 * s, y - 6 * s), (x + 3 * s, y - 6 * s), (x + 6 * s, y - 3 * s), (x + 6.4 * s, y + 4.4 * s)], FELT, bulge=4 * s, contrast=4.6, t=.2); a.limb([(x - 6 * s, y + 2.4 * s), (x + 6 * s, y + 2.4 * s)], 2.4 * s, SILK, t=.3); return a
+def stormeye():
+    a = Icon(); swirl(a, 16, 16, 14, 6, 1.6, 2, 5, GUST, .9); swirl(a, 16, 16, 13, 7, .8, 1, 3, DUST, .9, 2.4, -.2); a.ball(16, 16, 6.4, 6, MARB, t=.8); a.ball(16, 16, 4, 4, BREEZE, t=.2, edge=0); a.ball(16, 16, 1.8, 1.9, EBON, t=-.6, edge=0); return a.dots([(17, 14), (18, 14)], MARB, 5)
+def chair():
+    a = Icon(); a.limb([(3, 29), (12, 20)], 2.6, WOOD); a.limb([(7.6, 31), (15, 23)], 2.4, WOOD, t=-.3); a.poly([(9, 18), (15, 13), (22, 19), (15, 25)], SILK, bulge=2, contrast=4); a.limb([(9, 19), (15, 25.4), (22.4, 19)], 1.8, WOOD, t=-.1)
+    a.limb([(14, 13), (25, 2)], 2.6, WOOD, t=.3); a.limb([(22, 20), (31, 9)], 2.6, WOOD); [a.limb([(17 + 3.4 * k, 10.6 - 3.4 * k), (24 + 2.9 * k, 17 - 3.5 * k)], 2, WOOD, t=.1 + .2 * k) for k in range(3)]; a.ball(25.4, 2, 1.8, 1.8, GOLD, t=.4); return a.ball(30.8, 9, 1.8, 1.8, GOLD, t=.2)
+def secondwind():
+    a = Icon(); a.poly([(9, 30), (6, 24), (8, 16), (12, 12), (12, 7), (20, 7), (20, 12), (24, 16), (26, 24), (23, 30)], BREEZE, bulge=5, t=-.1); swirl(a, 16, 22, 1, 7, 1.7, 1.6, 2.4, GUST, .8, 1, .6); a.poly([(11, 3), (21, 3), (20.4, 8), (11.6, 8)], WOOD, bulge=2); a.limb([(20, 2), (26, 1), (28, 4), (25, 5)], [2, 1], GUST, t=.5); return a
+def bgust():
+    a = Icon(); a.poly([(12, 30), (4, 26), (3, 17), (10, 11), (10, 6), (22, 6), (22, 11), (29, 17), (28, 26), (20, 30)], GUST, bulge=6, t=-.5); [a.limb([(16 - r, y), (16, y + 2), (16 + r, y)], [1.4, 2.6], tone_, t=.5, edge=0) for r, y, tone_ in ((8, 14.6, MARB), (7, 18, DUST), (5.4, 21.4, MARB), (3, 24.6, DUST))]; a.poly([(10, 2), (22, 2), (21, 7), (11, 7)], WOOD, bulge=2, t=.2); return a.limb([(9, 9), (23, 9)], 1.5, GOLD, t=.4)
+def sbhat():
+    a = Icon(); hat(a, 16, 15, 1.35); a.poly([(25, 15), (31, 17), (29, 20), (25, 18.6)], DUST, bulge=1, t=.4); a.dots([(10, 11), (11, 12), (12, 11), (11, 10)], DUST, 3); return a
+def ribbon():
+    a = Icon(); a.limb([(3, 24), (8, 15), (14, 19), (19, 25), (25, 17), (22, 9), (29, 3)], [3, 5, 5, 5, 5, 4, 2], GUST); a.limb([(4, 27), (9, 19), (14, 23), (20, 28)], [1, 2], DUST, t=.2); swirl(a, 8, 7, 1, 4.4, 1.2, 1, 1.8, BREEZE, t=.5); return a
+
+G.boss('gustav', 'Gustav', M.gustav, {
+    'eye_of_the_storm': ('Eye of the Storm', stormeye(), ''), 'the_chairman': ('The Chairman', chair(), 'swords'), 'second_wind': ('Second Wind', secondwind(), ''),
+    'bottled_gust': ('Bottled Gust', bgust(), ''), 'second_best_hat': ('Second-Best Hat', sbhat(), 'trophy'), 'wind_ribbon': ('Wind Ribbon', ribbon(), '')},
+    [('eye_of_the_storm', 1, 1), ('the_chairman', 1, 1, .15), ('bottled_gust', 10, 16), ('second_best_hat', 1, 2), ('wind_ribbon', 5, 9), ('minecraft:wind_charge', 8, 16), ('minecraft:breeze_rod', 2, 4), ('minecraft:diamond', 4, 8), ('minecraft:emerald', 5, 10)],
+    [shaped('the_chairman', ['GPG', 'GHG', 'S S'], G='bottled_gust', H='second_best_hat', P='minecraft:red_wool', S='minecraft:stick'),
+     shapeless('second_wind', 'second_best_hat', 'wind_ribbon', 'wind_ribbon', 'minecraft:glass_bottle', count=4),
+     shapeless('minecraft:wind_charge', 'bottled_gust', count=6)],
+    repairs={'bottled_gust': ['bottled_gust']})
+
 import armour_high; armour_high.add(G)
 
 if __name__ == '__main__': G.main()

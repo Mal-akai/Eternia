@@ -118,6 +118,15 @@ Author: Claude. Requested by GOD: bosses must be tough, and each stronger than t
 - **6 new items**: a knight's jump over everything, a sword that hits harder while you are losing, and materials with recipes.
 - **The first armour set from this group of bosses**: full hits do 12% more to foes with more health than you.
 
+# Two more for strong players: a bat and a tornado — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, tough, and each stronger than the last. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Ding Bat, level 52** (forests, at night). A blind bat who wears his church bell. He dives at whoever is **loudest**. **Ring a bell and get away from it**: he crashes into it.
+- **Gustav, level 56** (open country, in the rain). A tornado with a monocle and a hen. When he takes a deep breath, **run into his eye and walk along inside it**.
+- **12 new items**: a bell that calls monsters together and goes off, a storm that turns round you, a chair to hit people with, and more.
+- **Two armour sets**: one lets you **see foes through walls while you sneak**, one makes **items and experience fly to you**.
+
 # One way to fight, against anything — 1 Jan 2027
 
 Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).

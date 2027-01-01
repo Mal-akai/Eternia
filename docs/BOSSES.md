@@ -37,7 +37,7 @@ Measured with a scripted player that backs away from every move and never uses a
 | 1-10 | **1** Hayfever, **2** Rentfree, **4** Bill, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
 | 11-30 | **12** The Raccoonteur, **13** Prickly Pete, **14** Meltdown, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **28** Weathercock, **29** Bumbershoot, **30** Finn |
 | 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **40** Cumulonimbaa, **42** Thermidor, **43** Loan Shark, **44** Curfew, **46** Buster, **48** Checkmate, **50** Plié, **52** Ding Bat, **54** Sir Tuskwell |
-| 56-100 | **58** Atoll, **62** Nightcap, **67** Déjà Vu |
+| 56-100 | **56** Gustav, **58** Atoll, **62** Nightcap, **67** Déjà Vu |
 
 `/boss ladder` lists them in the game.
 
@@ -199,8 +199,9 @@ The same rules. The first three **never leave their room**, and the Weathercock 
 | **Bill** | outside the walls of a city, in the rain | Three parcels that follow you | **Hit them back.** All three: stunned for 5 seconds, and each one hurts him | **Return to Sender**: arrows turn round for 5 seconds |
 | **Checkmate** | on hills and mountains, at night | Lays a chessboard over the field. Five times, each faster, one colour of it blows up | **Stand on a square without a circle.** Nobody hit: stunned for 5.5 seconds. His second jump hits harder than the first | **Knight's Gambit**: jump 10 blocks over everything and land on your foes |
 | **Ding Bat** | in forests, at night | Blind: when he listens, he dives at the loudest player four times | **Ring one of the three bells and get away from it**: he crashes into it, stunned for 5.5 seconds. In a group, sneaking makes you quiet. Jump over the rings of his own bell | **Dinner Bell**: calls monsters together, then goes off |
+| **Gustav** | in plains, savannas, deserts and badlands, while it rains | A tornado in a bowler hat. He takes a breath, and the whole field is a storm but for his eye, which wanders | **Run into the eye and walk along in it** for 5 seconds. Nobody hit: stunned for 5.5 seconds | **Eye of the Storm**: a storm turns round you for 6 seconds and drags foes along |
 
-Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb, Five Finger Discount, Rush Hour, Letter Opener, Pawn's Revenge, Bat Out of Bell. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining, Getaway Bag, Instant Milk, Final Notice, Opening Move, Hush Puppy. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool, candles, emeralds, bundles, clocks, leather, bone meal and name tags.
+Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb, Five Finger Discount, Rush Hour, Letter Opener, Pawn's Revenge, Bat Out of Bell, The Chairman. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining, Getaway Bag, Instant Milk, Final Notice, Opening Move, Hush Puppy, Second Wind. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool, candles, emeralds, bundles, clocks, leather, bone meal, name tags, quartz, bells and wind charges.
 
 The vault's treasury is bigger than it was (13 by 17 blocks) and the heart of a labyrinth is 7 blocks high, so there is room to fight. `HighBosses.keep` puts a boss into a room while the world is made.
 
@@ -212,6 +213,7 @@ The same rules as the sets of the land (`tools/armour_high.py`).
 | --- | --- | --- |
 | **Checkmate** | a horse's head, one half white and one half black, and a chessboard on the chest | Full hits do 12% more to foes with more health than you |
 | **Ding Bat** | his glasses, his ears and his bell | Sneak, and foes within 20 blocks glow through walls |
+| **Gustav** | a bowler, a tailcoat, a monocle and a moustache | Items and experience within 12 blocks fly to you |
 
 ## Where bosses turn up
 

@@ -2,6 +2,7 @@ package eternia.boss;
 
 import eternia.city.Capital;
 import java.util.List;
+import net.neoforged.neoforge.common.Tags;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.Rarity;
@@ -19,14 +20,14 @@ public final class HighBosses {
     static final int HIGH = 110;
     private static final Place.Test SUBURBS = (w, p, at) -> Capital.intersects(w, at, SUBURB) && !Capital.intersects(w, at, 8);
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, CHECKMATE, DINGBAT;
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, CHECKMATE, DINGBAT, GUSTAV;
     static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL, CHAPEL;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER, STORM;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); checkmate(); dingbat();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); checkmate(); dingbat(); gustav();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -216,6 +217,23 @@ public final class HighBosses {
         b.material("belfry_fluff", Rarity.COMMON, "Warm, purple and a little holy.");
         b.armour("You could hear a pin drop. Three fields away.", new BossArmour.Trick("Sneak, and foes within 20 blocks", "glow through walls.") {
             @Override protected void worn(net.minecraft.server.level.ServerPlayer p, net.minecraft.server.level.ServerLevel w) { if (p.isShiftKeyDown()) for (var e : HighGear.foes(p, p.position(), 20)) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 25, 0, false, false)); }
+        });
+    }
+    private static void gustav() {
+        var b = GUSTAV = BossSpec.of("gustav", "Gustav", "A whirlwind of good family").level(56).body(Gustav::new, 2.8f, 5.2f).color(0xa8f0ff)
+            .arrives(Place.land(x -> x.is(Tags.Biomes.IS_PLAINS) || x.is(Tags.Biomes.IS_SAVANNA) || x.is(Tags.Biomes.IS_DESERT) || x.is(Tags.Biomes.IS_BADLANDS)).when(Place.RAIN), "A hat just flew past, and it was looking for somebody", "**Gustav** is taking the air, and most of the furniture, to the **{way}**.")
+            .codex("A tornado with a bowler hat, a monocle and a hen. He is very polite about your house.",
+                "When he **takes a deep breath**, run **into his eye**, the shining ring at his feet. Then the storm breaks out everywhere else, and the **eye wanders**: **walk along inside it** for 5 seconds. If **nobody is hit**, he gets dizzy: **stunned for 5.5 seconds**. His **furniture** lands where you stood, so keep moving.",
+                "**In plains, savannas, deserts and badlands, while it rains.**",
+                "**Eye of the Storm** makes you the calm one.", "Open country, in the rain");
+        STORM = b.special("eye_of_the_storm", "It is quite nice in here, actually.", List.of("Use: a storm turns round you for 6 seconds.", "Every second it does " + (int) b.gear(2) + " damage to foes", "within 7 blocks and drags them round.", "Every 45 seconds."), 900, HighGear::gale);
+        b.weapon("the_chairman", 1.0, 1700, Rarity.RARE, BossSpec.mends("bottled_gust"), "Please, have a seat.", List.of("Full swings throw foes into the air. Foes", "who are in the air take " + (int) b.gear(5) + " more damage."), HighGear::seat);
+        b.charge("second_wind", "The first one was only a warm-up.", List.of("Use: half of your Stamina is back,", "and you run faster for 8 seconds."), 400, HighGear::wind);
+        b.material("bottled_gust", Rarity.UNCOMMON, "Do not shake. It shakes you.");
+        b.material("second_best_hat", Rarity.RARE, "He wore the best one. It got away.");
+        b.material("wind_ribbon", Rarity.COMMON, "It waves even when there is no wind.");
+        b.armour("One does not chase after things. Things come.", new BossArmour.Trick("Items and experience within", "12 blocks fly to you.") {
+            @Override protected void worn(net.minecraft.server.level.ServerPlayer p, net.minecraft.server.level.ServerLevel w) { HighGear.gather(p, w); }
         });
     }
     /** The hour around sunrise and sunset. */

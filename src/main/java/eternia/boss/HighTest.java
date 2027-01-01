@@ -38,7 +38,7 @@ final class HighTest {
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
         boolean ok = true;
         try {
-            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> checkmate(w, at), () -> dingbat(w, at), () -> gear(w, at))) {
+            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> checkmate(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> gear(w, at))) {
                 try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
                 clear(w, at);
             }
@@ -207,8 +207,18 @@ final class HighTest {
         String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.DINNER::get); return "Ding Bat" + s;
     }
 
+    private static String gustav(ServerLevel w, BlockPos at) {
+        Gustav b = start(w, at, HighBosses.GUSTAV, Gustav.class); LivingEntity foe = dummy(w, at, 5); blow(w, b, foe, 5);
+        for (boolean walks : new boolean[]{false, true}) {
+            check(until(b, foe, 1500, () -> b.now().id().equals("eye")) > 0, "he never takes a deep breath"); until(b, foe, 1, () -> false); foe.setHealth(1000); float[] got = {0}; double[] far = {0, 0}; Vec3[] was = {b.calmSpot()};
+            until(b, foe, 160, () -> { far[0] = Math.max(far[0], b.calmSpot().distanceTo(was[0])); far[1] = Math.max(far[1], b.calmSpot().distanceTo(b.position())); was[0] = b.calmSpot(); near(foe, walks ? b.calmSpot() : b.position().subtract(b.calmSpot().subtract(b.position()).normalize().scale(6)).add(.1, 0, 0)); got[0] = Math.max(got[0], 1000 - foe.getHealth()); return b.stunned() || !b.now().id().equals("eye"); });
+            check(far[0] < .22 && far[1] > 3, "the eye moves " + far[0] + " a tick, up to " + far[1] + " away"); check(walks ? got[0] == 0 && b.stunned() : got[0] > 12 && !b.stunned(), (walks ? "inside" : "outside") + " his eye the storm took " + got[0] + ", stunned " + b.stunned()); until(b, foe, 200, () -> !b.stunned());
+        }
+        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.STORM::get); return "Gustav" + s;
+    }
+
     private static String gear(ServerLevel w, BlockPos at) {
-        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.CHECKMATE, HighBosses.DINGBAT)) for (var i : b.items) {
+        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.CHECKMATE, HighBosses.DINGBAT, HighBosses.GUSTAV)) for (var i : b.items) {
             var id = BuiltInRegistries.ITEM.getKey(i.get()); check(HighTest.class.getResource("/assets/eternia/items/" + id.getPath() + ".json") != null, "no picture for " + id);
         }
         ServerPlayer p = Mock.join(w, "high", at.getX() + .5, at.getY(), at.getZ() + .5);
@@ -234,7 +244,10 @@ final class HighTest {
             for (float mine : new float[]{200, 60}) { p.setHealth(mine); husk.setHealth(husk.getMaxHealth()); husk.damageCooldownTime = 0; HighGear.underdog(p, w, husk, true); check(husk.getHealth() < husk.getMaxHealth() == mine < 100, "Pawn's Revenge with " + mine + " health left the husk " + husk.getHealth()); }
             p.snapTo(stood); near(husk, stood.add(0, 0, 11)); husk.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200); husk.setHealth(husk.getMaxHealth()); husk.damageCooldownTime = 0; use(p, HighBosses.DINNER.get()); HighGear.gong(w); check(husk.getHealth() < husk.getMaxHealth(), "Dinner Bell hurt nobody");
             for (boolean low : new boolean[]{false, true}) { p.setShiftKeyDown(low); husk.setHealth(husk.getMaxHealth()); husk.damageCooldownTime = 0; HighGear.quiet(p, w, husk, true); check(husk.getHealth() < husk.getMaxHealth() == low, "Bat Out of Bell, sneaking " + low + ", left the husk " + husk.getHealth()); } p.setShiftKeyDown(false);
-            p.removeAllEffects(); HighGear.rush(p, w, husk, false); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "a rushed swing was enough for Rush Hour"); HighGear.rush(p, w, husk, true); check(p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED) && p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "Rush Hour gave nothing"); return "39 items";
+            near(husk, stood.add(0, 0, 4)); for (boolean bites : new boolean[]{false, true}) { husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.spin(p, w, bites ? 20 : 4); check(husk.getHealth() < 200 == bites && husk.getDeltaMovement().horizontalDistance() > .3, "Eye of the Storm left the husk " + husk.getHealth() + ", moving " + husk.getDeltaMovement()); }
+            for (boolean up : new boolean[]{false, true}) { husk.setDeltaMovement(Vec3.ZERO); husk.setOnGround(!up); husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.seat(p, w, husk, true); check(husk.getHealth() < 200 == up && husk.getDeltaMovement().y > .3, "The Chairman, foe in the air " + up + ", left the husk " + husk.getHealth()); } husk.setOnGround(true); husk.setDeltaMovement(Vec3.ZERO);
+            var coin = new net.minecraft.world.entity.item.ItemEntity(w, p.getX() + 8, p.getY(), p.getZ(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND)); coin.setNoPickUpDelay(); w.addFreshEntity(coin); coin.setDeltaMovement(Vec3.ZERO); HighGear.gather(p, w); check(coin.getDeltaMovement().x < -.3, "the coat left a diamond lying there: " + coin.getDeltaMovement()); coin.discard();
+            p.removeAllEffects(); HighGear.rush(p, w, husk, false); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "a rushed swing was enough for Rush Hour"); HighGear.rush(p, w, husk, true); check(p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED) && p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "Rush Hour gave nothing"); return "42 items";
         } finally { Mock.leave(p); }
     }
     private static void use(ServerPlayer p, net.minecraft.world.item.Item i) { var s = new ItemStack(i); p.setItemInHand(InteractionHand.MAIN_HAND, s); check(s.use(p.level(), p, InteractionHand.MAIN_HAND).consumesAction(), i + " did nothing"); }

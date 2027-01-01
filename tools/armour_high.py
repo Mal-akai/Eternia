@@ -72,6 +72,31 @@ def ears():
     for x in (10.6, 21.4): a.ball(x, 20, 4.6, 4.4, au, t=.2); a.ball(x, 20, 3.2, 3, gl, t=.3, edge=0); a.dots([(int(x) + 1, 18)], gl, 5)
     return a.limb([(14, 19.6), (18, 19.6)], 1.2, au, t=.3)
 
+# ---------------------------------------------------------------- Gustav: evening dress for a windy evening
+DANDY = {'felt': M('08080c 121218 1e1e28 2e2e3c 444456 66667c', 'fur'), 'silk': M('3c0c14 641420 94242c c44440 ec8068'), 'hair': M('6e6a66 989490 c2beb8 e4e0da ffffff', 'fur'), 'shirt': M('8a8c98 b4b6c0 dadce2 f4f5f8 ffffff'), 'gust': M('5c6068 828890 a8aeb4 ccd2d4 e8ecec ffffff', 'fur'), 'dust': M('3a3430 5a5248 7e7464 a49a86 c8c0ac e6e0d2', 'fur'), 'gold': CHESS['gold'], 'hen': M('8a8478 b8b2a4 dcd8cc f6f4ec ffffff', 'fur'), 'eye': M('1a5a78 2a90b4 58c8e8 b0ecfc ffffff', 'eye')}
+def dandy():
+    a = frame(DANDY); TAU = 2 * math.pi
+    for q, f in ((0, 1), (45, .94)):
+        a.box('head', [-7.4 * f, 31, -7.4 * f], [14.8 * f, 1.1, 14.8 * f], 'felt', [0, q, 0], t=.3); a.box('head', [-5.1 * f, 32, -5.1 * f], [10.2 * f, 1.9, 10.2 * f], 'silk', [0, q, 0]); a.box('head', [-5 * f, 33.8, -5 * f], [10 * f, 3, 10 * f], 'felt', [0, q, 0]); a.box('head', [-4.2 * f, 36.6, -4.2 * f], [8.4 * f, 1.5, 8.4 * f], 'felt', [0, q, 0], t=.3); a.box('head', [-2.8 * f, 38, -2.8 * f], [5.6 * f, .9, 5.6 * f], 'felt', [0, q, 0], t=.6)
+    a.horn('head', [(5, 32.6, 0), (6.6, 37, 1), (6.2, 41, 3)], 1.5, .6, 'hen')
+    a.horn('head', [(.2, 26.2, -5), (2.6, 25.4, -5.5), (5, 25.9, -5.3), (6.6, 27.6, -4.8), (6.2, 29.2, -4.6)], 1.9, .7, 'hair', both=True)
+    mono = [(2.1 + 1.9 * S(k * TAU / 8), 28.2 + 1.9 * C(k * TAU / 8), -5) for k in range(9)]; [a.bar('head', p, q, .6, .6, 'gold', .1, t=.3) for p, q in zip(mono, mono[1:])]; a.bar('head', (4, 28, -4.9), (4.8, 24.4, -4.4), .4, .4, 'gold', .1)
+    a.box('body', [-4.7, 12.6, -2.7], [9.4, 11.6, 5.4], 'felt'); a.box('body', [-2.2, 13, -3.1], [4.4, 11, .8], 'shirt'); [a.box('body', [-.5, 14.6 + 2.6 * k, -3.5], [1, 1, .6], 'gold') for k in range(3)]
+    a.box('body', [.3, 21.8, -4], [3.2, 2.4, 1.2], 'silk', [0, 0, 12], both=True); a.box('body', [-.8, 22, -4.3], [1.6, 1.8, 1.6], 'silk', t=.5); a.box('body', [1.9, 15, -3.4], [2.6, 8.4, 1], 'felt', [0, 0, 8], both=True, t=.5)
+    for x in (2.5, ): a.box('body', [x - 2, 2, 2.3], [4, 11.6, .9], 'felt', [-9, 0, 3], (x, 13.6, 2.6), both=True, t=.2)
+    # Bands of wind for cuffs, and a small storm round the hips and the boots.
+    def band(b, c, y, r, n, mat, tilt=8, h=1.6):
+        for k in range(n): g = 360 * k / n; w = TAU * r / n * 1.15; a.box(b, [c - w / 2, y - h / 2, -r - .5], [w, h, 1], mat if k % 3 else 'dust', [0, -g, tilt], (c, y, 0), t=.3 * (k % 2))
+    band('waist', 0, 11.6, 5.4, 10, 'gust', 8, 1.8); band('waist', 0, 9.6, 6, 11, 'gust', -7, 1.7); band('waist', 0, 7.6, 6.7, 12, 'gust', 8, 1.5)
+    for m, n in ((1, 'l'), (-1, 'r')):
+        b = f'arm_{n}'; a.box(b, [m * 6 - 2.6, 19, -2.6], [5.2, 5.6, 5.2], 'felt', t=.1); a.box(b, [m * 6 - 2.5, 11.8, -2.5], [5, 2.6, 5], 'shirt'); a.box(b, [m * 6 + m * 2.3 - .5, 13, -.5], [1, 1, 1], 'gold'); band(b, m * 6, 16.6, 3.3, 7, 'gust'); band(b, m * 6, 15, 3, 7, 'gust', -8, 1.3)
+        f = f'boot_{n}'; a.box(f, [m * 2 - 2.3, 0, -3.4], [4.6, 2.4, 5.8], 'felt', t=.4); a.box(f, [m * 2 - 2.2, 2.2, -2.2], [4.4, 3.6, 4.4], 'shirt', t=-.2); [a.box(f, [m * 2 + m * 2 - .3, 2.8 + 1.1 * k, -.4], [.7, .7, .7], 'gold') for k in range(3)]; band(f, m * 2, 6.2, 3, 7, 'gust'); q = f'leg_{n}'; a.box(q, [m * 2 + m * 1.9 - .4, 5, -1], [.8, 7, 2], 'silk')
+    return a
+def bowler():
+    a = Icon(); fe, si, ha, au = (tone(DANDY, k) for k in ('felt', 'silk', 'hair', 'gold')); a.ball(16, 15, 14, 3.4, fe); a.poly([(7.6, 14.4), (8, 6), (12, 2), (20, 2), (24, 6), (24.4, 14.4)], fe, bulge=5, contrast=4.6, t=.2); a.limb([(8, 12), (24, 12)], 3, si, t=.3)
+    for m in (1, -1): a.limb([(16 + m * .6, 25), (16 + m * 6, 26.4), (16 + m * 11, 24.6), (16 + m * 13, 21)], [4.4, 1.6], ha, t=.2)
+    a.ball(21, 20, 3.4, 3.2, au, t=.3); a.ball(21, 20, 2, 1.9, tone(DANDY, 'eye'), t=.4, edge=0); return a
+
 def add(g):
     w, b, au, fe = (tone(CHESS, k) for k in ('white', 'black', 'gold', 'felt'))
     g.armour('checkmate', ("Knight's Helm", "Knight's Board", "Knight's Tassets", "Knight's Bases"), knight, dict(head='black', chest='felt', sleeve='black', glove='white', belt='felt', leg='felt', shoe='black'),
@@ -80,3 +105,8 @@ def add(g):
     def cuirass(a): a.poly([(9.6, 26), (11, 20), (11.4, 12), (13, 9), (19, 9), (20.6, 12), (21, 20), (22.4, 26)], br, bulge=4, t=.3); a.limb([(11, 20), (21, 20)], 1.3, go, t=.4); a.limb([(11.6, 13.4), (20.4, 13.4)], 1.3, go, t=.4); [a.limb([(10 + 3 * k, 6), (9.4 + 3.3 * k, 9.6)], [3, 1.2], ma, t=.2 * (k % 2)) for k in range(5)]; return a
     g.armour('dingbat', ("Ringer's Ears", "Ringer's Bell", "Ringer's Skirt", "Ringer's Claws"), belfry, dict(head='plum', chest='bronze', sleeve='plum', glove='bronze', belt='bronze', leg='plum', shoe='plum'),
              [ears(), coat(pl, go, pl, cuirass), trousers(pl, go, lambda a: a.poly([(7, 5), (25, 5), (27, 13), (5, 13)], br, bulge=3, t=.2)), shoes(br, go)], 'bell_bronze', 'belfry_fluff', 'minecraft:copper_ingot')
+    fe, si, sh, gu = (tone(DANDY, k) for k in ('felt', 'silk', 'shirt', 'gust'))
+    def front(a): a.poly([(12, 7), (20, 7), (18.4, 26), (13.6, 26)], sh, bulge=2, t=.2); a.poly([(16, 9.6), (11, 7), (11, 12)], si, bulge=1, t=.2); a.poly([(16, 9.6), (21, 7), (21, 12)], si, bulge=1); a.dots([(16, 14), (16, 18), (16, 22)], au, 4); return a
+    def gusts(a): a.limb([(6, 7), (16, 9.4), (26, 7)], 2.6, gu, t=.3); a.limb([(5, 11.4), (16, 13.6), (27, 11.4)], 2.4, gu, t=-.1); return a
+    g.armour('gustav', ("Gustav's Bowler", "Gustav's Tailcoat", "Gustav's Trousers", "Gustav's Spats"), dandy, dict(chest='felt', sleeve='felt', glove='shirt', belt='felt', leg='felt', shoe='felt'),
+             [bowler(), coat(fe, au, sh, front), trousers(fe, au, gusts), shoes(fe, sh)], 'bottled_gust', 'wind_ribbon', 'minecraft:gold_ingot')

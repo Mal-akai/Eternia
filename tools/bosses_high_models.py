@@ -819,8 +819,8 @@ def dingbat():
     hark = lambda t: hold(t, .2, .9, 6.3, 6.8)
     A['listen'] = act(7, {('wing_{s}', R): lambda t: (0, 10 * hark(t), 0), ('ear_{s}', Z): lambda t: [1 + .45 * hark(t)] * 3, ('ear_l', R): lambda t: (0, 30 * S(t * 2.1) * hark(t), 0), ('ear_r', R): lambda t: (0, 30 * S(t * 2.7 + 1) * hark(t), 0), ('head', R): lambda t: (8 * hark(t), 34 * S(t * 1.3) * hark(t), 10 * S(t * .9) * hark(t)), ('body', R): lambda t: (sum(50 * hump(t, 1.55 + 1.4 * i, 1.95 + 1.4 * i, 2.3 + 1.4 * i) for i in range(4)), 0, 0)})     # four dives, landing at 2, 3.4, 4.8 and 6.2
     A['arrive'] = clip(2, False, merge(air(1), {('root', P): lambda t: (0, 150 * (1 - ease(t, 0, 1.5)), 0), ('bell', R): lambda t: (0, 0, 20 * S(t * 9) * (1 - ease(t, 1.2, 2)))}), .05)
-    A['stunned'] = clip(2, True, {('body', P): lambda t: (0, -12, 0), ('body', R): lambda t: (0, 0, 7 * S(math.pi * t)), ('head', P): lambda t: (0, -4, 0), ('head', R): lambda t: (16, 20 * S(math.pi * t), 8 * S(TAU * t)), ('jaw', R): lambda t: (20, 0, 0), ('ear_{s}', R): lambda t: (20, 0, -46 + 6 * S(TAU * t)), ('wing_{s}', R): lambda t: (0, 20, -38 + 3 * S(math.pi * t)), ('tip_{s}', R): lambda t: (0, 20, -20), ('foot_{s}', P): lambda t: (0, 8, -6), ('clap', P): lambda t: (0, 8, 0)}, .1)
-    A['death'] = clip(3, False, {('body', P): lambda t: (0, -12 * ease(t, .2, .9), 0), ('head', P): lambda t: (0, -26 * ease(t, .9, 1.7), 0), ('ear_{s}', R): lambda t: (0, 0, -60 * ease(t, .2, 1)), ('ear_{s}', Z): lambda t: [1 - .7 * ease(t, 1, 1.8)] * 3, ('wing_{s}', R): lambda t: (0, 30 * ease(t, .2, 1), -50 * ease(t, .2, 1)), ('wing_{s}', Z): lambda t: [1 - .9 * ease(t, .9, 1.8)] * 3, ('bell', R): lambda t: (0, 0, 12 * S(t * 12) * (1 - ease(t, .6, 2.4))), ('foot_{s}', P): lambda t: (0, 10 * ease(t, .2, .8), 0), ('clap', P): lambda t: (0, 8 * ease(t, .2, .8), 0), ('root', Z): lambda t: [max(.02, 1 - ease(t, 2.5, 3))] * 3}, .05)
+    A['stunned'] = clip(2, True, {('body', P): lambda t: (0, -12, 0), ('body', R): lambda t: (0, 0, 7 * S(math.pi * t)), ('head', P): lambda t: (0, -4, 0), ('head', R): lambda t: (16, 20 * S(math.pi * t), 8 * S(TAU * t)), ('jaw', R): lambda t: (20, 0, 0), ('ear_{s}', R): lambda t: (20, 0, 46 + 6 * S(TAU * t)), ('wing_{s}', R): lambda t: (0, 20, 38 + 3 * S(math.pi * t)), ('tip_{s}', R): lambda t: (0, 20, 20), ('foot_{s}', P): lambda t: (0, 8, -6), ('clap', P): lambda t: (0, 8, 0)}, .1)
+    A['death'] = clip(3, False, {('body', P): lambda t: (0, -12 * ease(t, .2, .9), 0), ('head', P): lambda t: (0, -26 * ease(t, .9, 1.7), 0), ('ear_{s}', R): lambda t: (0, 0, 60 * ease(t, .2, 1)), ('ear_{s}', Z): lambda t: [1 - .7 * ease(t, 1, 1.8)] * 3, ('wing_{s}', R): lambda t: (0, 30 * ease(t, .2, 1), 50 * ease(t, .2, 1)), ('wing_{s}', Z): lambda t: [1 - .9 * ease(t, .9, 1.8)] * 3, ('bell', R): lambda t: (0, 0, 12 * S(t * 12) * (1 - ease(t, .6, 2.4))), ('foot_{s}', P): lambda t: (0, 10 * ease(t, .2, .8), 0), ('clap', P): lambda t: (0, 8 * ease(t, .2, .8), 0), ('root', Z): lambda t: [max(.02, 1 - ease(t, 2.5, 3))] * 3}, .05)
     return a, A
 
 def bellpost():
@@ -833,4 +833,62 @@ def bellpost():
     a.box('bell', [-1, 23.6, -1], [2, 4.4, 2], 'wood'); ring8(a, 'bell', 8.8, 2.8, 1.7, 'bronze', t=-.3); a.box('bell', [-.5, 2, -.5], [1, 7, 1], 'rope'); a.box('bell', [-1, 1, -1], [2, 2, 2], 'rope', t=.4)
     return a, {'idle': clip(3, True, {('bell', R): lambda t: (3 * S(TAU * t / 3 + 1), 0, 7 * S(TAU * t / 3))}, .1)}
 
-ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum, weathercock, curfew, cumulonimbaa, raccoonteur, moomentum, bill, checkmate, dingbat)
+# ---------------------------------------------------------------- Gustav: a whirlwind of good family
+def gustav():
+    a = Sculpt({**BASE, 'dust': ('fur', ramp('3a3430 5a5248 7e7464 a49a86 c8c0ac e6e0d2')), 'pale': ('fur', ramp('5c6068 828890 a8aeb4 ccd2d4 e8ecec ffffff')), 'dark': ('fur', ramp('1e2026 32363e 4a5058 687078 8a9298')), 'felt': ('fur', ramp('08080c 121218 1e1e28 2e2e3c 444456 66667c')), 'band': ('plate', ramp('3c0c14 641420 94242c c44440 ec8068')), 'hair': ('fur', ramp('6e6a66 989490 c2beb8 e4e0da ffffff')), 'glove': ('plate', ramp('8a8c98 b4b6c0 dadce2 f4f5f8 ffffff')),
+                'wood': ('fur', ramp('24160c 42291a 664228 8c6040 b0845c d0aa80')), 'hay': ('fur', ramp('5a3c0c 8a641c b89038 dcbc60 f4e098')), 'gold': GOLD, 'eyew': ('plate', ramp('a8b0b8 d8dce0 f6f8f8 ffffff')), 'eye': ('glow', ramp('1a5a78 2a90b4 58c8e8 b0ecfc ffffff')), 'pupil': ('plate', ramp('04060a 0c1018 1a2230 303c50')), 'hen': ('fur', ramp('8a8478 b8b2a4 dcd8cc f6f4ec ffffff')), 'red': ('plate', ramp('5a0c10 94181c cc3430 f07058'))})
+    a.bone('root'); a.bone('body', 'root', (0, 4, 0)); N = 10
+    lean = lambda i: (2.2 * S(i * .8), 1.6 * C(i * .9))
+    for i in range(N):
+        u = i / (N - 1); y = 1 + 64 * u; r = 4 + 18.5 * u ** 1.25; (cx, cz) = lean(i); b = f'ring{i}'; a.bone(b, 'body', (cx, y, cz)); n = 7 + i // 2; h = 7.4 + 2 * u; w = 2 * math.pi * r / n * 1.12
+        for k in range(n):
+            g = 360 * k / n; m = 'dark' if (k + i) % 5 == 0 else 'pale' if (k * 2 + i) % 3 == 0 else 'dust'; jut = .9 * ((k * 7 + i) % 3) - .8
+            a.box(b, [cx - w / 2, y - h / 2, cz - r - jut], [w, h, 2.6], m, [0, -g, 9], (cx, y, cz), ragged=1, t=.3 * (k % 2) + .5 * u - .3)
+            if (k + i) % 2 == 0: a.box(b, [cx - w * .2, y - h * .2, cz - r - jut - 1.6], [w * 1.1, h * .3, 1.6], 'pale', [0, -g, 14], (cx, y, cz), t=.3)
+        if i > 2: a.box(b, [cx - r * .7, y - 2, cz - r * .7], [r * 1.4, 4, r * 1.4], 'dark', t=-.6)
+    # What he picked up on the way: a chair, a wheel, a barrel, a hen who has stopped asking.
+    a.bone('junk', 'body', (0, 36, 0)); a.bone('junk2', 'body', (0, 20, 0))
+    def chair(b, x, y, z, q=(20, 0, 30)):
+        p = (x, y, z); a.box(b, [x - 3, y, z - 3], [6, 1.2, 6], 'wood', q, p); a.box(b, [x - 3, y + 1, z + 2], [6, 7, 1.1], 'wood', q, p, t=.2); [a.box(b, [x + i, y - 5, z + k], [1.1, 5, 1.1], 'wood', q, p, t=-.2) for i in (-3, 1.9) for k in (-3, 1.9)]
+    chair('junk', 27, 42, 0)
+    for k in range(8): g = k * TAU / 8; a.box('junk', [-26.6, 30 + 5 * S(g) - 1, 5 * C(g) - 2.2], [1.6, 2, 4.4], 'wood', [math.degrees(g) + 90, 0, 0], (-25.8, 30 + 5 * S(g), 5 * C(g)))
+    for k in range(4): a.box('junk', [-26.3, 29.5, -5], [1, 1, 10], 'wood', [45 * k, 0, 0], (-25.8, 30, 0), t=.2)
+    a.box('junk', [-2.6, 46, 25], [5.2, 5, 7], 'hen', [0, 90, 14]); a.box('junk', [-5, 50, 26.6], [3, 5, 3], 'hen', [0, 0, 14], t=.3); a.box('junk', [-6.8, 52, 27.4], [2, 1.2, 1.4], 'hay', [0, 0, 14]); a.box('junk', [-4.8, 55, 27.5], [2.4, 1.6, 1], 'red', [0, 0, 14]); a.box('junk', [-5.3, 53.4, 26.3], [.9, .9, 3.6], 'pupil', [0, 0, 14]); a.box('junk', [-1, 48, 24], [4.6, 2.6, 1.2], 'hen', [0, 0, 40], t=.4); a.box('junk', [-1, 48, 31.8], [4.6, 2.6, 1.2], 'hen', [0, 0, 40], t=.4)
+    for q in (0, 45): a.box('junk2', [14.6, 16, -2.8], [5.6, 9, 5.6], 'wood', [0, q, 0], (17.4, 20, 0)); [a.box('junk2', [14.3, y, -3.1], [6.2, 1, 6.2], 'gold', [0, q, 0], (17.4, 20, 0), t=-.4) for y in (17.4, 22.4)]
+    a.box('junk2', [-20, 15, -3], [6, 6, 8], 'hay', [30, 20, 10]); a.box('junk2', [-20.2, 15, -.4], [6.4, 6.2, 1.2], 'band', [30, 20, 10], (-17, 18, 1)); [a.box('junk2', [-2 + 3.4 * k, 9 + 3 * k, 12.6], [1.6, 9, 1.4], 'wood', [0, 0, 64]) for k in (0, 1)]
+    # A face that expects to be announced.
+    a.bone('face', 'body', (0, 58, -4)); a.bone('hat', 'face', (0, 68, -4)); a.bone('tash', 'face', (0, 49, -25)); a.bone('lid_{s}', 'face', (7, 61, -24))
+    a.box('face', [-12, 44, -23.6], [24, 21, 6], 'pale', t=-.1); a.box('face', [-9.6, 42, -22.8], [19.2, 25, 5], 'pale', t=.1)
+    for z, w0, h0, m in ((-24.6, 8, 8.6, 'eyew'), (-25.2, 4.6, 5, 'eye'), (-25.7, 2.4, 3, 'pupil')): a.box('face', [6.4 - w0 / 2, 56.4 - h0 / 2, z], [w0, h0, 1.4], m, both=True)
+    a.box('face', [7.2, 57.6, -26], [1.1, 1.1, .6], 'glove', both=True, t=1); a.box('lid_{s}', [1.8, 58.6, -25.9], [9.2, 2.8, 2.4], 'pale', [0, 0, 7], t=-.5); a.horn('lid_{s}', [(1.8, 62.4, -25.4), (6.4, 64.6, -26), (11.8, 62.6, -25)], 2.4, 1.2, 'hair')
+    mono = [(6.4 + 5.6 * S(k * TAU / 12), 56.4 + 5.6 * C(k * TAU / 12), -26) for k in range(13)]; [a.bar('face', p, q, 1.2, 1.2, 'gold', .2, t=.3 * (k < 3 or k > 8)) for k, (p, q) in enumerate(zip(mono, mono[1:]))]
+    for p, q in (((11.6, 54, -26), (14, 49, -25)), ((14, 49, -25), (13.4, 43, -24))): a.bar('face', p, q, .7, .7, 'gold', .2)
+    a.box('face', [-2.6, 50.6, -27.6], [5.2, 5, 5], 'pale', t=.6)
+    a.horn('tash', [(.4, 49.6, -26.6), (6, 47.6, -27.4), (12, 48.4, -27), (16.6, 52.4, -26), (16, 56.6, -25.6), (13.4, 57, -26)], 5, 1.6, 'hair', both=True, t=.2); a.box('tash', [-5, 42, -25.4], [10, 4, 2.4], 'dark', t=-.8); a.box('tash', [-3.6, 44.8, -26], [7.2, 1.2, 1.6], 'eyew')
+    a.box('body', [1, 36.6, -23.4], [8, 6.4, 3], 'band', [0, 0, 12], both=True); a.box('body', [-2, 37.4, -24.4], [4, 4.6, 4], 'band', t=.5)
+    for q, f in ((0, 1), (45, .94)):
+        a.box('hat', [-16 * f, 66.6, -20 * f], [32 * f, 2.2, 32 * f], 'felt', [0, q, 0], (0, 67, -4), t=.3); a.box('hat', [-11 * f, 68.6, -15 * f], [22 * f, 3.6, 22 * f], 'band', [0, q, 0], (0, 67, -4)); a.box('hat', [-10.8 * f, 72, -14.8 * f], [21.6 * f, 6, 21.6 * f], 'felt', [0, q, 0], (0, 67, -4)); a.box('hat', [-9 * f, 77.6, -13 * f], [18 * f, 3.6, 18 * f], 'felt', [0, q, 0], (0, 67, -4), t=.2); a.box('hat', [-6 * f, 80.8, -10 * f], [12 * f, 1.8, 12 * f], 'felt', [0, q, 0], (0, 67, -4), t=.5)
+    a.horn('hat', [(-11, 70, -6), (-15, 79, -4), (-14, 88, 1), (-17, 93, 4)], 2.6, 1, 'hen')
+    # Two white gloves and a cane, and nothing in between.
+    a.bone('hand_{s}', 'body', (30, 46, -10)); a.bone('cane', 'hand_l', (30, 46, -12))
+    a.box('hand_{s}', [26, 42, -14], [8, 8, 7], 'glove'); a.box('hand_{s}', [26.4, 49.6, -13.4], [7.2, 2.4, 6], 'glove', t=-.5); a.box('hand_{s}', [25.4, 51.6, -14], [9.2, 2, 7.2], 'glove', t=.4); [a.box('hand_{s}', [26.2 + 2.6 * k, 38.6, -14.6], [2.4, 4.6, 5.6], 'glove', [12, 0, 0], t=.2 * (k % 2)) for k in range(3)]; a.box('hand_{s}', [24, 42.6, -14], [2.6, 5, 2.8], 'glove', [0, 0, -18], t=.3)
+    a.bar('cane', (30, 60, -12), (30, 18, -16), 2, 2, 'felt', 1); a.horn('cane', [(30, 60, -12), (30, 64, -13), (30, 65, -17), (30, 61, -19)], 2.4, 2, 'gold'); a.box('cane', [28.6, 16, -17.6], [2.8, 3, 2.8], 'gold')
+    A = {}
+    def blow(l, wild=1., turns=1):
+        """Every ring goes round a whole number of times, the thin ones faster."""
+        ch = {(f'ring{i}', R): (lambda t, n=max(1, round(turns * (4 - i * .28))): (0, -360 * n * t / l, 0)) for i in range(N)}
+        ch.update({(f'ring{i}', P): (lambda t, i=i: (wild * (3 - i * .2) * S(TAU * t / l * turns + i * .7), 0, wild * (3 - i * .2) * C(TAU * t / l * turns + i * .7))) for i in range(N)})
+        ch.update({('junk', R): lambda t: (0, -360 * turns * t / l, 0), ('junk2', R): lambda t: (0, -360 * 2 * turns * t / l, 0), ('junk', P): lambda t: (0, 3 * S(TAU * t / l), 0), ('hat', P): lambda t: (0, 1.4 + 1.2 * S(2 * TAU * t / l), 0), ('hat', R): lambda t: (0, 0, 3 * S(TAU * t / l)), ('tash', R): lambda t: (0, 0, 2.4 * S(2 * TAU * t / l)), ('hand_l', P): lambda t: (0, 2 * S(TAU * t / l), 0), ('hand_r', P): lambda t: (0, 2 * S(TAU * t / l + 2), 0), ('body', R): lambda t: (2.4 * S(TAU * t / l), 0, 2.4 * C(TAU * t / l))}); return ch
+    A['idle'] = clip(3, True, merge(blow(3), {('lid_{s}', P): lambda t: (0, -2.6 * hump(t, 1.9, 2.05, 2.2), 0)}), .05); A['walk'] = clip(2, True, merge(blow(2), {('body', R): lambda t: (9, 0, 0)}), .05)
+    act = lambda l, ch, wild=1., turns=None: clip(l, False, merge(blow(l, wild, turns or max(1, round(l / 2))), ch), .05)
+    A['swat'] = act(1.3, {('hand_l', R): lambda t: (-120 * hump(t, 0, .4, .62) + 60 * hold(t, .5, .66, .9, 1.2), 0, 0), ('hand_l', P): lambda t: (-8 * hold(t, .3, .6, .9, 1.2), 14 * hump(t, 0, .4, .7), -14 * hold(t, .5, .66, .9, 1.2)), ('body', R): lambda t: (-10 * hump(t, 0, .4, .6) + 18 * hold(t, .5, .66, .9, 1.2), 0, 0)})     # .65
+    A['hurl'] = act(2.3, {('hand_r', P): lambda t: (0, 22 * sum(hump(t, .1 + .5 * i, .4 + .5 * i, .62 + .5 * i) for i in range(3)), -16 * sum(hump(t, .36 + .5 * i, .55 + .5 * i, .75 + .5 * i) for i in range(3))), ('junk', Z): lambda t: [1 - .5 * hold(t, 1.5, 1.7, 2, 2.3)] * 3, ('body', R): lambda t: (12 * sum(hump(t, .36 + .5 * i, .55 + .5 * i, .75 + .5 * i) for i in range(3)), 0, 0)}, 1.2, 2)     # .5, 1 and 1.5
+    A['waltz'] = act(2.5, {('root', R): lambda t: (0, -1440 * ease(t, .4, 2.3), 0), ('body', R): lambda t: (20 * hold(t, .5, .7, 1.1, 1.3) + 20 * hold(t, 1.4, 1.6, 2, 2.3), 0, 0), ('hand_{s}', P): lambda t: (8 * hold(t, .3, .6, 2, 2.4), 6 * hold(t, .3, .6, 2, 2.4), 0)}, 1.4, 2)     # .6 to 1.1, 1.5 to 2
+    big = lambda t: hold(t, .4, 1.8, 6.6, 7.3)
+    A['eye'] = act(7.5, {('root', Z): lambda t: [1 + .18 * big(t)] * 3, ('hand_{s}', R): lambda t: (0, 0, 60 * big(t)), ('hand_{s}', P): lambda t: (4 * big(t), 16 * big(t), 0), ('hat', P): lambda t: (0, 6 * big(t) + 2 * S(t * 9) * big(t), 0), ('tash', R): lambda t: (0, 0, 10 * S(t * 14) * big(t)), ('face', R): lambda t: (-10 * big(t), 0, 0)}, 1.5, 6)
+    A['arrive'] = clip(2, False, merge(blow(2, 1.2), {('root', Z): lambda t: [max(.03, ease(t, .1, 1.5)), max(.03, ease(t, 0, 1.2)), max(.03, ease(t, .1, 1.5))], ('hat', P): lambda t: (0, 90 * (1 - ease(t, 1, 1.8)), 0)}), .05)
+    A['stunned'] = clip(2, True, {**{(f'ring{i}', P): (lambda t, i=i: ((5 - i * .3) * S(math.pi * t + i * .9), -1.9 * i, 3 * C(math.pi * t + i))) for i in range(N)}, **{(f'ring{i}', R): (lambda t, i=i: (0, 24 * S(math.pi * t + i), 0)) for i in range(N)}, ('face', P): lambda t: (3 * S(math.pi * t), -17, 0), ('face', R): lambda t: (8, 0, 9 * S(math.pi * t)), ('lid_{s}', P): lambda t: (0, -3, 0), ('hat', R): lambda t: (18, 0, 16), ('hat', P): lambda t: (6, -3, -4), ('junk', P): lambda t: (0, -27, 0), ('junk2', P): lambda t: (0, -13, 0), ('hand_{s}', P): lambda t: (-4, -24, 0), ('hand_{s}', R): lambda t: (20, 0, 10 * S(math.pi * t)), ('tash', R): lambda t: (0, 0, 6 * S(math.pi * t))}, .1)
+    A['death'] = clip(3, False, merge(blow(3, 2, 2), {**{(f'ring{i}', Z): (lambda t, i=i: [max(.02, 1 - ease(t, .2 + .16 * i, .9 + .16 * i))] * 3) for i in range(N)}, ('face', Z): lambda t: [max(.02, 1 - ease(t, 1.3, 2))] * 3, ('hat', P): lambda t: (0, 20 * hump(t, .8, 1.4, 1.9) - 66 * ease(t, 1.5, 2.3), 0), ('hat', R): lambda t: (0, 300 * ease(t, .9, 2.3), 0), ('hand_{s}', P): lambda t: (0, 8 * hump(t, .2, .8, 1.4) - 36 * ease(t, 1.3, 2.1), 0), ('junk', P): lambda t: (0, -28 * ease(t, .7, 1.4), 0), ('junk2', P): lambda t: (0, -14 * ease(t, .6, 1.2), 0), ('junk', R): lambda t: (0, -300 * ease(t, 0, 1.3), 0), ('junk2', R): lambda t: (0, -500 * ease(t, 0, 1.2), 0), ('root', Z): lambda t: [max(.02, 1 - ease(t, 2.6, 3))] * 3}), .05)
+    return a, A
+
+ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum, weathercock, curfew, cumulonimbaa, raccoonteur, moomentum, bill, checkmate, dingbat, gustav)
