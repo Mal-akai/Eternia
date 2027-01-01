@@ -163,10 +163,10 @@ public final class Moves {
     }
 
     private static void hurt(LivingDamageEvent.Post e) {
-        if (e.getHealthDamage() <= 0) return;
         var src = e.getSource();
+        if (e.getHealthDamage() <= 0 && !Spar.practice(src)) return;
         // A quick blow in earnest stops a wind-up; a rushed one does not.
-        if (e.getEntity() instanceof ServerPlayer p && winding(p) && src.getDirectEntity() instanceof LivingEntity by && by == src.getEntity() && by != p && Guard.strength(src) >= .85f) {
+        if (e.getEntity() instanceof ServerPlayer p && winding(p) && !Spar.practice(src) && src.getDirectEntity() instanceof LivingEntity by && by == src.getEntity() && by != p && Guard.strength(src) >= .85f) {
             letGo(p, false); stall(p);
             Guard.say(p, "**Too slow!** They hit first", 0xffe07060); Guard.did(p, "stopped");
             if (by instanceof ServerPlayer o) { Guard.say(o, "**Stopped them!**", 0xffeac27c); Guard.did(o, "interrupt"); }
@@ -200,6 +200,8 @@ public final class Moves {
         if (speed != null) speed.removeModifier(SLOWED);
         if (pay && Clash.fighting(p)) Guard.spend(p, FEINT);
     }
+    /** Their wind-up was stopped. */
+    static void halt(ServerPlayer p) { letGo(p, false); stall(p); }
     /** Tells their client that the wind-up is over, which it can't know by itself. */
     private static void stall(ServerPlayer p) { p.resetAttackStrengthTicker(); }
 

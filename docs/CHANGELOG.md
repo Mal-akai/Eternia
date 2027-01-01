@@ -1,3 +1,13 @@
+# Practise fighting: "Fight me!" — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys (the sparring partner is Claude's idea). Rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#practising-alone-a-sparring-partner).
+
+- **Talk to a trainer or a watch captain and say "Fight me!"** Garran's training yard in Veyr is the place to start.
+- **First to 5 touches**, with the rules of real fights: breath, parry, dodge, heavy strikes. **Nobody gets hurt.**
+- **You can see every move coming:** sword to the side is a quick hit, over the head a heavy strike, across the chest a guard.
+- **Three levels.** The hardest fakes, dodges and strikes back. **Your first win of each gives a prize.**
+- Lose, and they tell you **the one thing to do better**.
+
 # Fair fights: no standing helpless — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. Rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#nobody-stands-helpless).

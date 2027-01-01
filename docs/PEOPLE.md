@@ -68,6 +68,7 @@ Presents: nothing rare or unstackable is ever taken, and dirt or cobblestone is 
 | Healer (Sera) | Full health, no more bad effects. Free below Guild rank D, then 15 copper |
 | Smith | Mends what you hold, up to 60 copper |
 | Trainer (Garran), Court Mage | One free lesson a day: Physical or Magika experience |
+| Trainer, Watch Captain | **Fight me!** A practice fight to 5 touches, nobody gets hurt ([rules](COMBAT_MECHANICS.md#practising-alone-a-sparring-partner)) |
 | Guards, Captain | Show the way with a trail of light, to places, Great Houses and whoever your message is for |
 | Seneschal | The oath of a citizen. The Crown's thanks: coins and a satchel once for every Guild rank from D |
 | Storyteller | Stories, legends included |

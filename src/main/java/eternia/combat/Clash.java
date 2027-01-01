@@ -84,7 +84,7 @@ public final class Clash {
     }
     private static final Map<ServerPlayer, Fight> FIGHTS = new WeakHashMap<>();
     /** Sent only to its owner: in a fight with another player. */
-    private static Supplier<AttachmentType<Boolean>> fighting;
+    private static Supplier<AttachmentType<Boolean>> fighting, practising;
 
     /** What a player who died is told about it, line by line. Empty: nobody beat them. */
     public record Recap(List<Component> lines) implements CustomPacketPayload {
@@ -94,6 +94,7 @@ public final class Clash {
     }
 
     static void register(DeferredRegister<AttachmentType<?>> attachments) {
+        practising = attachments.register("practice_fight", () -> AttachmentType.builder(() -> false).sync((holder, to) -> holder == to, ByteBufCodecs.BOOL).build());
         fighting = attachments.register("player_fight", () -> AttachmentType.builder(() -> false).sync((holder, to) -> holder == to, ByteBufCodecs.BOOL).build());
         var bus = NeoForge.EVENT_BUS;
         bus.addListener(EventPriority.LOWEST, Clash::swing);
@@ -149,6 +150,17 @@ public final class Clash {
     }
     /** Over and done with, for both. */
     static void over(ServerPlayer p) { if (FIGHTS.remove(p) != null) p.setData(fighting, false); }
+    /** A practice fight with one of the townsfolk: everything costs as in a real one, but nobody is the foe. False once a real one has begun. */
+    static boolean practice(ServerPlayer p, String name) {
+        var f = fight(p);
+        if (f != null && f.foe != net.minecraft.util.Util.NIL_UUID) return false;
+        if (f == null) { FIGHTS.put(p, f = new Fight()); f.since = now(p); f.foe = net.minecraft.util.Util.NIL_UUID; f.foeName = name; p.setData(fighting, true); p.setData(practising, true); }
+        f.until = now(p) + LASTS;
+        return true;
+    }
+    static void practised(ServerPlayer p) { var f = fight(p); if (f != null && f.foe == net.minecraft.util.Util.NIL_UUID) over(p); p.setData(practising, false); }
+    /** Known to the player's own client: this fight is only practice. */
+    static boolean practising(Player p) { return p.getExistingData(practising).orElse(false); }
     /** For launch tests that measure one blow after the other: breath back, and no fight remembered. */
     public static void fresh(ServerPlayer p) { Guard.forget(p); }
 

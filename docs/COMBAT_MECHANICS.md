@@ -64,6 +64,23 @@ Everybody you trade blows with is in your fight. When one of them falls or leave
 
 During a fight with a player, letters, news and other messages wait until it is over. Only danger and questions (somebody offers a deal) still show.
 
+### Practising alone: a sparring partner
+
+**Trainers and watch captains** (one in every city, Garran and Garrick in Veyr) have the answer **"Fight me!"**: a practice fight, **first to 5 touches**. Code: `eternia.combat.Spar`.
+
+- The rules are those of a fight between players, breath included. **Nobody loses a heart**, armour does not wear, and leaving costs nothing.
+- Each of their moves can be told apart before it lands: sword **out to the side** is a quick hit, **both hands over the head** a heavy strike, **across the chest** a guard, **arms thrown open** means hit them now.
+- A swing that has not recharged, or one on a raised guard, is no touch.
+
+| | Quick hit announced | Heavy strike announced | Sees things coming |
+| --- | --- | --- | --- |
+| **Go easy on me** | 15 ticks | 32 ticks | never |
+| **A fair fight** | 11 | 25 | 40%, strikes back off a guard |
+| **Don't hold back** | 8 | 20 | 70%, follows up, fakes heavy strikes |
+
+- The **first win** of each gives a Common, Uncommon or Rare satchel, once per player. Whoever loses hears the one thing that would have helped most.
+- It ends without a winner after 4 minutes, 16 blocks away from where it began, or when a real player joins in. It needs a difficulty above Peaceful.
+
 ### How it ends
 
 - **The death screen says what beat you:** who, with how much health left, what took most hearts, how many hits you stopped, and **the one thing that would have helped most**. A duel tells the loser the same in a message.

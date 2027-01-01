@@ -148,7 +148,7 @@ public final class Capital {
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e)->{
             if(e.getEntity() instanceof ServerPlayer p&&(generating(p.level())&&zone(p.level(),p.blockPosition())||eternia.city.town.Town.rising(p.level(),p.blockPosition())))e.setCanceled(true);   // walls grow around whoever watches a rebuild
             else if(e.getEntity().level() instanceof ServerLevel l&&zone(l,e.getEntity().blockPosition())&&
-                (e.getEntity().entityTags().contains(RESIDENT)||e.getEntity() instanceof ServerPlayer&&e.getSource().getEntity()!=null&&!eternia.maker.Quests.foe(e.getSource().getEntity())))e.setCanceled(true);
+                (e.getEntity().entityTags().contains(RESIDENT)||e.getEntity() instanceof ServerPlayer&&e.getSource().getEntity()!=null&&!eternia.maker.Quests.foe(e.getSource().getEntity())&&!eternia.combat.Spar.on(e.getSource().getEntity())))e.setCanceled(true);
             else if(e.getSource().getEntity() instanceof ServerPlayer p&&zone(p.level(),p.blockPosition())&&e.getEntity() instanceof ServerPlayer)e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.block.BreakBlockEvent e)->{
