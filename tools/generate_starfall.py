@@ -130,9 +130,9 @@ def sheet():
     for n in (2, 3):
         g = np.random.default_rng(n); m = poly([(16 + math.cos(i * .7) * g.uniform(8, 14), 16 + math.sin(i * .7) * g.uniform(10, 15)) for i in range(9)]); d, s, who, ox, oy = cartoon.cells(16, g); facet = g.uniform(0, 1, 16)[who] * .6 + .4 - .02 * (s - d < 3) * 20
         cold, hot = cel(m, crust, facet - (xx + yy) / 90, None, .12), cel(m, glow, .3 + facet * .3 + yy / 40, None, .1); k = S(yy + 3 * cartoon.GRAIN[n], 17, 21)[..., None]; put(n * 32, 128, cut(cold * (1 - k) + hot * k))
-    # 4 to 7: one billow of smoke that comes apart.
+    # 4 to 7: smoke that rolls up and comes apart.
     night = [rgb(c) for c in (0x1b1250, 0x33248a, 0x5a45c0, 0x9a90f4, 0xd8f4ff)]
-    for n in range(4): heat, a = art('puff', (2, 6, 9, 11)[n], 4, 4, .2); lo, hi = np.percentile(heat[a > .3], (3, 98)); put(128 + n * 32, 128, cut(inked(np.clip((heat - lo) / (hi - lo), 0, 1), a, night, .3, .6)))
+    for n in range(4): heat, a = art('smoke', (4, 7, 9, 11)[n], 4, 4); lo, hi = np.percentile(heat[a > .3], (3, 98)); put(128 + n * 32, 128, cut(inked(np.clip((heat - lo) / (hi - lo), 0, 1), a, night, .3, .6)))
     # 64x64 at (0, 160): the burning stone's skin. Dark pitted plates, white-hot cracks with fire creeping out of them.
     g = np.random.default_rng(5); d, s, who, ox, oy = cartoon.cells(26, g); gap = s - d + 3 * cartoon.tiled(q, q, 8, 8, g, 4); lit = -(ox + oy) / 40 + .3 * cartoon.tiled(q, q, 14, 14, g, 4)
     skin = np.where((gap < 9)[..., None], tone_ramp(glow, np.interp(gap, (0, 3, 6, 9), (4, 4, 2.6, 1.2))), tone_ramp(crust, 1.6 + 1.3 * lit + g.uniform(-.5, .5, 26)[who])); put(0, 160, np.dstack([skin, np.full((q, q), 255)]).astype(np.uint8))

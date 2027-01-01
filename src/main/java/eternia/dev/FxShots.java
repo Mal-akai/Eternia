@@ -33,6 +33,8 @@ final class FxShots {
         line("fire-beam", SpellFx.BEAM, Vfx.Theme.FIRE, .3, .3f, 16), line("fire-ember", SpellFx.EMBER, Vfx.Theme.FIRE, .3, .24f, 16),
         line("blue-arc", SpellFx.ARC, Vfx.Theme.LIGHTNING, .3, .24f, 16), line("water-jet", SpellFx.JET, Vfx.Theme.WATER, .3, .24f, 16),
         line("dark-dart", SpellFx.DART, Vfx.Theme.DARK, .3, .24f, 16), line("sound-rings", SpellFx.RESONATE, Vfx.Theme.SOUND, .3, .24f, 16),
+        line("wind-dart", SpellFx.DART, Vfx.Theme.WIND, .3, .24f, 16), line("light-dart", SpellFx.DART, Vfx.Theme.LIGHT, .3, .24f, 16), line("space-dart", SpellFx.DART, Vfx.Theme.SPACE, .3, .24f, 16), line("gravity-dart", SpellFx.DART, Vfx.Theme.GRAVITY, .3, .24f, 16),
+        line("acid-dart", SpellFx.DART, Vfx.Theme.ACID, .3, .24f, 16), line("healing-dart", SpellFx.DART, Vfx.Theme.HEALING, .3, .24f, 16), line("poison-dart", SpellFx.DART, Vfx.Theme.POISON, .3, .24f, 16), line("psychic-dart", SpellFx.DART, Vfx.Theme.PSYCHIC, .3, .24f, 16),
         area("fire-field", SpellFx.FLAME, Vfx.Theme.FIRE, .3, 5), area("ice-field", SpellFx.FROST, Vfx.Theme.ICE, .3, 5),
         area("storm", SpellFx.STORM, Vfx.Theme.LIGHTNING, .7, 5), area("gravity-vortex", SpellFx.VORTEX, Vfx.Theme.GRAVITY, .3, 5),
         area("meteor", SpellFx.METEOR, Vfx.Theme.FIRE, .3, 5), area("poison-cloud", SpellFx.CLOUD, Vfx.Theme.POISON, .3, 5),

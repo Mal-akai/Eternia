@@ -341,7 +341,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             case SpellFx.JET -> {   // a thick rope of water or whatever it is, twisting
                 pose.pushPose();pose.rotate(Axis.YP,(float)Math.toRadians(-s.yaw));pose.rotate(Axis.XP,(float)Math.toRadians(s.pitch+90));
                 cylinder(out,pose,FxArt.BEAM.tex(),w*1.25f,head,rgb,alpha*.95f,s.t*7);cylinder(out,pose,FxArt.BEAM.tex(),w*.7f,head,Glow.mix(rgb,0xffffff,.5f),alpha*.8f,s.t*10);pose.popPose();
-                for(int i=0;i<2;i++)if(head>=len)FxArt.facing(out,pose,s,th==eternia.power.Vfx.Theme.WATER?FxArt.SPLASH:FxArt.PUFF,(int)(s.t*1.3f+i*5)%8,dx*(len-.5f*i),dy*len+.7f,dz*(len-.5f*i),1.5f,0,rgb,alpha*.8f);
+                for(int i=0;i<2;i++)if(head>=len)FxArt.facing(out,pose,s,th==eternia.power.Vfx.Theme.WATER?FxArt.SPLASH:FxArt.air(th).sheet(),2+(int)(s.t*1.3f+i*5)%8,dx*(len-.5f*i),dy*len+.7f,dz*(len-.5f*i),1.5f,0,FxArt.airTone(th,rgb),alpha*.9f);
                 return true;
             }
             case SpellFx.EMBER,SpellFx.DART,SpellFx.LANCE,SpellFx.STONE -> {
