@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  P",
+    " V ",
+    "S  "
+  ],
+  "key": {
+    "P": "minecraft:packed_ice",
+    "V": "eternia:walrus_ivory",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:icicle_lance",
+    "count": 1
+  }
+}

@@ -479,6 +479,8 @@ public final class SitePiece extends StructurePiece {
         b.spawner(ox - 1, oy + 6, oz, Foe.FLINT_SENTINEL);
         if (b.rng.nextBoolean()) b.set(ox + 1, oy + 1, oz - 1, eternia.rewards.Rewards.FATE_CACHE.get().defaultBlockState());
         b.set(ox, oy + 1, oz, Blocks.COBWEB.defaultBlockState());
+        // On the roof stands what looks like a weathervane.
+        b.boss(eternia.boss.HighBosses.WEATHERCOCK, ox, oy + H, oz, 180, 32);
     }
 
     // ---- bandit camp: tents round a fire, stolen goods, and the bandits ----------------------------------------

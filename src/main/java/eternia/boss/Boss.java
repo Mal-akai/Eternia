@@ -76,7 +76,7 @@ public abstract class Boss extends Monster implements Animated {
     private final List<Later> later = new ArrayList<>();
     private final List<Ring> rings = new ArrayList<>();
     private final Set<UUID> fighters = new HashSet<>();
-    private final BossSpec spec;
+    private final BossSpec spec; private final boolean even;
     private double crowd = 1, leash;
     private int moveTicks, moveLasts, angry, calm, graze, lost; private long born = -1;
     private boolean saved, kept;
@@ -87,7 +87,7 @@ public abstract class Boss extends Monster implements Animated {
     /** How much more a blow does while it is stunned. */
     protected double soft = 1.5;
 
-    protected Boss(EntityType<? extends Boss> type, Level level) { super(type, level); spec = BossSpec.of(type); xpReward = 150; setPersistenceRequired(); life.setName(getDisplayName()); life.setVisible(false); gauge.setVisible(false); }
+    protected Boss(EntityType<? extends Boss> type, Level level) { super(type, level); spec = BossSpec.of(type); even = Ladder.even(); xpReward = Ladder.xp(rank()); setPersistenceRequired(); if (even) { gather(1); getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(Ladder.ATTACK); setHealth(getMaxHealth()); } life.setName(title()); life.setVisible(false); gauge.setVisible(false); }
 
     // ---- what each boss says for itself -----------------------------------------------------------------------
     /** Its moves, always the same list in the same order. Each needs a clip of that name. */
@@ -131,6 +131,13 @@ public abstract class Boss extends Monster implements Animated {
 
     // ---- state ------------------------------------------------------------------------------------------------
     public final BossSpec spec() { return spec; }
+    /** Its step on the {@link Ladder}. */
+    public final int rank() { return even ? 1 : spec.level(); }
+    /** Its health against one player. */
+    final double alone() { return Ladder.health(rank()); }
+    /** While nobody fights it, its name and level stand over its head, so everyone can see what they would pick a fight with. */
+    @Override public boolean shouldShowName() { return super.shouldShowName() || !isAggressive() && now() != ARRIVE && isAlive() && !isInvisible(); }
+    @Override public Component getDisplayName() { return Ladder.named(rank(), super.getDisplayName()); }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MOVE, 0); b.define(STATE, 0); }
     /** A boss whose size hangs on its state gets its new size on both sides. */
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) { super.onSyncedDataUpdated(key); if (STATE.equals(key)) refreshDimensions(); }
@@ -188,8 +195,9 @@ public abstract class Boss extends Monster implements Animated {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(w, source, amount);
         if (now() == ARRIVE || isDeadOrDying() || source.getEntity() == this || source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.CACTUS) || source.is(DamageTypes.SWEET_BERRY_BUSH) || source.is(DamageTypeTags.IS_DROWNING) || source.is(DamageTypeTags.IS_FALL)) return false;
         if (source.getEntity() instanceof LivingEntity by) provoke(by);
+        if (!even && source.getEntity() instanceof ServerPlayer p) amount *= (float) Ladder.reach(rank(), Ladder.strength(p));
         float does = struck(w, source, amount); if (does <= 0) return false;
-        return super.hurtServer(w, source, (float) (stunned() ? does * soft : does));
+        double most = even ? Double.MAX_VALUE : getMaxHealth() * Ladder.BLOW; return super.hurtServer(w, source, (float) (Math.min(does, most) * (stunned() ? soft : 1)));
     }
     /** Whether a boss may hit this one. */
     public static boolean fair(LivingEntity t) { return t != null && t.isAlive() && !(t instanceof Prop) && Home.fair(t); }
@@ -201,7 +209,7 @@ public abstract class Boss extends Monster implements Animated {
         if (by instanceof ServerPlayer && fighters.add(by.getUUID()) && fighters.size() > people()) gather(fighters.size());
         if (!first) return;
         for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < SIGHT * SIGHT) {
-            p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal(spec.epithet).withStyle(ChatFormatting.GOLD)));
+            p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("Level " + rank() + ": " + spec.epithet).withStyle(ChatFormatting.GOLD)));
             p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(spec.name.toUpperCase(java.util.Locale.ROOT)).withStyle(ChatFormatting.RED)));
         }
         begun(w, by);
@@ -210,10 +218,10 @@ public abstract class Boss extends Monster implements Animated {
     /** More players, a tougher boss, also when a friend joins late. How hurt it is stays the same. */
     void gather(int players) {
         float share = share(); crowd = 1 + COMPANY * (Mth.clamp(players, 1, CROWD) - 1);
-        getAttribute(Attributes.MAX_HEALTH).setBaseValue(spec.health * crowd); setHealth(getMaxHealth() * share);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(alone() * crowd); setHealth(getMaxHealth() * share);
     }
-    /** How much tougher than against one player it is: 1, 1.6, 2.2 or 2.8. For shells and props that should keep up. */
-    protected final double crowd() { return crowd; }
+    /** How many times as tough as a boss of level 1 against one player it is. Whatever a shell or a lock takes as a plain number has to be multiplied by this. */
+    protected final double crowd() { return crowd * alone() / Ladder.HEALTH; }
 
     // ---- behaviour --------------------------------------------------------------------------------------------
     @Override protected void customServerAiStep(ServerLevel w) {
@@ -223,11 +231,11 @@ public abstract class Boss extends Monster implements Animated {
         if (!kept && saved && w.getGameTime() - born > STAYS && getTarget() == null) { discard(); return; }
         if (den == null) den = position();
         setAirSupply(getMaxAirSupply());
-        if (now() != NONE && ++moveTicks > moveLasts) { Move was = now(); begin(NONE); wait = rest(); ended(w, was); }
+        if (now() != NONE && ++moveTicks > moveLasts) { Move was = now(); begin(NONE); wait = (int) Math.round(rest() * Ladder.pause(rank())); ended(w, was); }
         if (tickCount % 10 == 0) choose(w);
         pending(w); always(w);
-        boolean on = getTarget() != null || stunned(); life.setVisible(on); if (!on) gauge.setVisible(false);
-        life.setProgress(Mth.clamp(share(), 0, 1)); life.setName(stunned() ? Component.literal("Stunned! Hit it now!") : title());
+        boolean on = getTarget() != null || stunned(); setAggressive(on); life.setVisible(on); if (!on) gauge.setVisible(false);
+        life.setProgress(Mth.clamp(share(), 0, 1)); life.setName(stunned() ? Component.literal("Stunned! Hit it now!") : Ladder.named(rank(), title()));
         LivingEntity t = getTarget();
         if (now() == ARRIVE) { halt(); arriving(w, moveTicks); }
         else if (stunned()) { halt(); if (tickCount % 6 == 0) w.sendParticles(ParticleTypes.CRIT, getX(), getY() + getBbHeight() + .3, getZ(), 4, .5, .1, .5, .02); }
@@ -395,6 +403,7 @@ public abstract class Boss extends Monster implements Animated {
     }
 
     // ---- the end ----------------------------------------------------------------------------------------------
+    @Override public void die(DamageSource source) { boolean was = dead; super.die(source); if (!was && dead && level() instanceof ServerLevel w) Ladder.pay(w, this, spec.id, spec.name, rank(), fighters); }
     /** Its loot table once for everybody who fought, up to as many as made it tougher. */
     @Override protected void dropFromLootTable(ServerLevel w, DamageSource source, boolean byPlayer) { for (int i = 0; i < Math.min(people(), CROWD); i++) super.dropFromLootTable(w, source, byPlayer); }
     @Override protected void tickDeath() {

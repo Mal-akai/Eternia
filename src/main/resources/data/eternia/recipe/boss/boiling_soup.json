@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:secret_spice",
+    "minecraft:bowl",
+    "minecraft:magma_block"
+  ],
+  "result": {
+    "id": "eternia:boiling_soup",
+    "count": 3
+  }
+}

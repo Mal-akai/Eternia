@@ -167,7 +167,7 @@ public final class SeaGear {
     // ---- Southpaw ----------------------------------------------------------------------------------------------
     private record Hook(UUID foe, int count, int at) { }
     private static final Map<UUID, Hook> HOOKS = new HashMap<>();
-    static final double HOOK = 16, BANG = .6;
+    static final double HOOK = Ladder.blade(18, 1.8), BANG = .6;
     /** Every third patient strike on the same foe bangs a second time, as a mantis shrimp's punch does. */
     static void leftHook(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
         Hook h = HOOKS.get(p.getUUID()); int n = !full ? 0 : h == null || !h.foe.equals(foe.getUUID()) || p.tickCount - h.at > 100 ? 1 : h.count + 1;

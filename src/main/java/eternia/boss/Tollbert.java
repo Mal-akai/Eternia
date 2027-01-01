@@ -19,7 +19,7 @@ public final class Tollbert extends Boss {
     private static final Move SLAM = new Move("slam", 32), SWEEP = new Move("sweep", 30), ROCK = new Move("rock", 36), TOLL = new Move("toll", 40), LIGHT = new Move("light", 36);
     private static final List<Move> MOVES = List.of(SLAM, SWEEP, ROCK, TOLL, LIGHT);
     /** The share of his health he mends each second, how long a burn stops that, and what a lantern does to him. */
-    static final float MEND = .01f, LAMP = .05f; static final int BURN = 240;
+    static final float MEND = .005f, LAMP = .05f; static final int BURN = 240;
     private int burnt, since = 100;
 
     public Tollbert(EntityType<? extends Tollbert> type, Level level) { super(type, level); }

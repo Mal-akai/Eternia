@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R R",
+    "RIR"
+  ],
+  "key": {
+    "R": "eternia:silk_ribbon",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:dancing_slippers",
+    "count": 1
+  }
+}

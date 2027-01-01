@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:doubtful_fillet",
+    "minecraft:dried_kelp",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "eternia:risky_sushi",
+    "count": 3
+  }
+}

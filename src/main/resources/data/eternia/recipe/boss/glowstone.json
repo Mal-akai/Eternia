@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G",
+    "L",
+    "G"
+  ],
+  "key": {
+    "G": "minecraft:glowstone_dust",
+    "L": "eternia:lamp_heart"
+  },
+  "result": {
+    "id": "minecraft:glowstone",
+    "count": 8
+  }
+}

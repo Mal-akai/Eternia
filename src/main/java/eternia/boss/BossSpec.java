@@ -32,8 +32,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
  * Models, pictures, names, loot and recipes are files, written by tools/boss_kit.py. How to: docs/BOSSES.md.
  */
 public final class BossSpec {
-    /** Bosses share a tier, so they are even in power (docs/lore/BEASTS.md): leave these alone unless a fight really needs it. */
-    public static final double HEALTH = 320, ATTACK = 7;
+    /** Health and attack at level 1, which launch tests of fights use. The real ones come from {@link #level}. */
+    public static final double HEALTH = Ladder.HEALTH, ATTACK = Ladder.ATTACK;
 
     static final Map<String, BossSpec> ALL = new LinkedHashMap<>();
     static final Map<String, PropType> PROPS = new LinkedHashMap<>();
@@ -43,7 +43,7 @@ public final class BossSpec {
     DeferredHolder<EntityType<?>, ? extends EntityType<? extends Boss>> type;
     float width = 2, height = 2.5f, shadow = 1.2f; boolean fireproof, glows = true;
     boolean swims;
-    double health = HEALTH, attack = ATTACK; int color = 0xff7a3d;
+    private int level; int color = 0xff7a3d;
     ResourceKey<Level> dimension = Level.OVERWORLD; Place place; String title = "", words = "", lives = "", beat = "", where = "", about = "", prize = "", armour = "";
     final List<DeferredItem<? extends Item>> items = new ArrayList<>();
 
@@ -57,11 +57,17 @@ public final class BossSpec {
     public <T extends Boss> BossSpec body(EntityType.EntityFactory<T> maker, float width, float height) {
         this.width = width; this.height = height; shadow = width * .6f;
         @SuppressWarnings("unchecked") var make = (EntityType.EntityFactory<Boss>) (EntityType.EntityFactory<?>) maker;
-        type = Bosses.ENTITIES.registerEntityType(id, make, MobCategory.MONSTER, b -> { b.sized(width, height).eyeHeight(height * .75f).clientTrackingRange(10).updateInterval(1); return fireproof ? b.fireImmune() : b; });
+        type = Bosses.ENTITIES.registerEntityType(id, make, MobCategory.MONSTER, b -> { b.sized(width, height).eyeHeight(height * .75f).nameTagOffset(height * 1.25f).clientTrackingRange(10).updateInterval(1); return fireproof ? b.fireImmune() : b; });
         return this;
     }
-    public BossSpec health(double v) { health = v; return this; }
-    public BossSpec attack(double v) { attack = v; return this; }
+    /**
+     * Its step on the {@link Ladder}, 1 to 100, and no other boss may have it. Health, attack, pace, weapons, armour, points,
+     * coins and satchels follow from it. Every new boss goes above the last one of its group (docs/BOSSES.md says which
+     * numbers belong to whom). Comes before its weapons and armour.
+     */
+    public BossSpec level(int n) { if (n < 1 || n > Ladder.TOP || level != 0) throw new IllegalStateException(id + " can't have level " + n); level = n; return this; }
+    boolean placed() { return level > 0; }
+    public int level() { return Math.max(1, level); }
     /** Takes no harm from fire and lava. */
     public BossSpec fireproof() { fireproof = true; return this; }
     /** Its texture has no part that shines in the dark. */
@@ -86,12 +92,15 @@ public final class BossSpec {
     public DeferredItem<BossItem> special(String id, String joke, List<String> lines, int wait, BossItem.Use use) { return item(id, p -> new BossItem(p, null, joke, lines, wait, false, use), () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)); }
     /** The same, but one is gone with each use. */
     public DeferredItem<BossItem> charge(String id, String joke, List<String> lines, int wait, BossItem.Use use) { return item(id, p -> new BossItem(p, null, joke, lines, wait, true, use), () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)); }
-    /** A sword or axe with the numbers its tooltip shows. List it as such in tools/boss_kit.py, or it can't guard. {@code struck} may be null. */
-    public DeferredItem<BossItem.Weapon> weapon(String id, double damage, double speed, int uses, Rarity rarity, TagKey<Item> mends, String joke, List<String> lines, BossItem.Struck struck) {
-        return item(id, p -> new BossItem.Weapon(p, joke, lines, struck), () -> new Item.Properties().sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, uses, 7, 2.5f, 15, mends), 0, -2.4f).attributes(Forging.legacyStats(damage, speed)).rarity(rarity));
+    /** A sword or axe. Its damage follows from the level of the boss and its speed. List it as such in tools/boss_kit.py, or it can't guard. {@code struck} may be null. */
+    public DeferredItem<BossItem.Weapon> weapon(String id, double speed, int uses, Rarity rarity, TagKey<Item> mends, String joke, List<String> lines, BossItem.Struck struck) {
+        if (!placed()) throw new IllegalStateException(this.id + " needs its level before its weapons");
+        return item(id, p -> new BossItem.Weapon(p, joke, lines, struck), () -> new Item.Properties().sword(new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, uses, 7, 2.5f, 15, mends), 0, -2.4f).attributes(Forging.legacyStats(Ladder.blade(level, speed), speed)).rarity(rarity));
     }
     /** Four pieces of armour, {@code <id>_helmet} to {@code <id>_boots}, with one trick for whoever wears them all. Draw them with boss_kit's {@code armour}. */
     public void armour(String joke, BossArmour.Trick trick) { armour = String.join(" ", trick.lines); BossArmour.make(this, joke, trick); }
+    /** Harm that an item of this boss does as a plain number, written as for level 1 and raised to its own level. Put the result into the tooltip too. */
+    public double gear(double harm) { return Math.round(harm * Ladder.power(level()) / Ladder.power(1)); }
     /** An item tag under eternia:repairs/, for weapons and armour. Write its file with boss_kit's repairs=. */
     public static TagKey<Item> mends(String name) { return TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "repairs/" + name)); }
     /** Something it sets down in the fight, {@link Boss#prop}: smashed after so many blows, however strong they are. */
@@ -101,13 +110,13 @@ public final class BossSpec {
     }
 
     AttributeSupplier.Builder attributes() {
-        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, health).add(Attributes.ATTACK_DAMAGE, attack).add(Attributes.KNOCKBACK_RESISTANCE, 1)
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, health()).add(Attributes.ATTACK_DAMAGE, attack()).add(Attributes.KNOCKBACK_RESISTANCE, 1)
             .add(Attributes.MOVEMENT_SPEED, .3).add(Attributes.FOLLOW_RANGE, Boss.SIGHT).add(Attributes.STEP_HEIGHT, 1.6);
     }
     static void each(Consumer<BossSpec> work) { ALL.values().forEach(work); }
-    public double health() { return health; }
-    public double attack() { return attack; }
+    public double health() { return Ladder.health(level()); }
+    public double attack() { return Ladder.attack(level()); }
     public String lives() { return lives; }
     /** The Codex page in one piece. */
-    public String page() { return "**" + epithet + ".** " + about + "\n**How to beat it:** " + beat + "\n**Where to find it:** " + where + "\n**Prize:** " + prize + (armour.isEmpty() ? "" : "\n**Armour,** all four pieces: " + armour); }
+    public String page() { return "**Level " + level() + ". " + epithet + ".** Meant for **" + Ladder.meant(level()) + "**. " + about + "\n**How to beat it:** " + beat + "\n**Where to find it:** " + where + "\n**Prize:** " + prize + (armour.isEmpty() ? "" : "\n**Armour,** all four pieces: " + armour) + "\n**First win:** {+" + Ladder.points(level()) + " Physical and " + Ladder.points(level()) + " Magika Points}, {+" + Ladder.coins(level()) + " God Coin" + (Ladder.coins(level()) == 1 ? "" : "s") + "} and {+" + Ladder.satchel(level(), true).title() + " Satchel}. A third of the points after that."; }
 }

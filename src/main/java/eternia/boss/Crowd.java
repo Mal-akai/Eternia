@@ -30,7 +30,7 @@ public final class Crowd extends Boss {
     public Crowd(EntityType<? extends Crowd> type, Level level) { super(type, level); }
     @Override protected List<Move> moves() { return MOVES; }
     @Override protected double pace() { return .29; }
-    @Override protected int rest() { return 12; }
+    @Override protected int rest() { return 22; }
     private static int head(Move m) { return m == FIRE ? 0 : m == FROST ? 1 : m == VENOM ? 2 : -1; }
     /** Which head is breathing in: 0 the lion, 1 the goat, 2 the dragon, or -1. */
     int inhaling() { return ticksIn() > 2 && ticksIn() < 29 ? head(now()) : -1; }
@@ -60,7 +60,7 @@ public final class Crowd extends Boss {
     @Override protected Move pick(ServerLevel w, LivingEntity t, double dist, double up) {
         int roll = random.nextInt(100); double behind = t.position().subtract(position()).multiply(1, 0, 1).normalize().dot(look());
         if (dist < 5 && behind < -.2) return TAIL;
-        if (dist < 4.6) return roll < 45 ? CLAW : roll < 60 ? TAIL : breath(last);
+        if (dist < 4.6) return roll < 36 ? CLAW : roll < 60 ? TAIL : breath(last);
         return dist < 14 ? roll < 60 ? breath(last) : POUNCE : dist < 20 && roll < 50 ? POUNCE : null;
     }
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
@@ -72,11 +72,11 @@ public final class Crowd extends Boss {
             if (k > 46) return;
             Vec3 q = mouth(head); if (k % 4 == 0) playSound(head == 0 ? SoundEvents.BLAZE_SHOOT : head == 1 ? SoundEvents.PLAYER_HURT_FREEZE : SoundEvents.LLAMA_SPIT, 2, .6f);
             for (int i = 0; i < 16; i++) { Vec3 v = look().yRot((random.nextFloat() - .5f) * 1.1f).add(0, -.22 + random.nextDouble() * .12, 0); w.sendParticles(head == 0 ? ParticleTypes.FLAME : head == 1 ? ParticleTypes.SNOWFLAKE : ParticleTypes.ITEM_SLIME, q.x, q.y, q.z, 0, v.x, v.y, v.z, .7 + random.nextDouble() * .4); }
-            if (k % 5 == 0) for (LivingEntity e : foes(w, 15)) { Vec3 d = e.position().subtract(position()).multiply(1, 0, 1); if (d.length() < 13 && d.normalize().dot(look()) > .84 && hasLineOfSight(e) && harm(w, e, .42, OF[head])) { if (head == 0) e.igniteForSeconds(4); else if (head == 1) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.SLOWNESS, 60, 2)); else e.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 80, 1)); } }
+            if (k % 5 == 0) for (LivingEntity e : foes(w, 15)) { Vec3 d = e.position().subtract(position()).multiply(1, 0, 1); if (d.length() < 13 && d.normalize().dot(look()) > .84 && hasLineOfSight(e) && harm(w, e, .36, OF[head])) { if (head == 0) e.igniteForSeconds(4); else if (head == 1) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.SLOWNESS, 60, 2)); else e.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 80, 1)); } }
             if (head == 2 && (k == 34 || k == 44) && t != null) pools.add(new Pool(new Vec3(t.getX(), floor(w, t.position()), t.getZ()), tickCount + 160));
             if (head == 1 && k == 40) for (LivingEntity e : foes(w, 20)) lob(w, new Vec3(e.getX(), floor(w, e.position()), e.getZ()), 2, 16, .9, ParticleTypes.SNOWFLAKE, x -> w.playSound(null, net.minecraft.core.BlockPos.containing(x), SoundEvents.GLASS_BREAK, getSoundSource(), 2, .8f));
         }
-        else if (m == CLAW) { if (k < 6 && t != null) face(t.position(), 14); if (k == 2) mark(w, ahead(2.6), 2.1, 9); if (k == 11) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2, .7f); sweep(w, 5, 60, 1.1, .6); } }
+        else if (m == CLAW) { if (k < 6 && t != null) face(t.position(), 14); if (k == 2) mark(w, ahead(2.6), 2.1, 9); if (k == 11) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2, .7f); sweep(w, 5, 60, .95, .6); } }
         else if (m == POUNCE) {
             if (k < 12) { halt(); if (t != null) face(t.position(), 14); if (k == 11) { from = position(); to = landing(w, from, t == null ? ahead(6) : t.position(), 18); mark(w, to, 3.4, 11); playSound(SoundEvents.ENDER_DRAGON_FLAP, 2, .8f); } }
             else if (k <= 22) { leap(from, to, (k - 11) / 11., 3.4); if (k == 22) { shake(w, 2, 0xe08040); playSound(SoundEvents.MACE_SMASH_GROUND, 2, .7f); dust(w, position(), 70, 2); for (LivingEntity e : foes(w, 5)) if (e.distanceTo(this) < 3.6) crush(w, e, 1.5, .8); ring(position(), .5, 9, .8, ParticleTypes.CLOUD); } } else halt();

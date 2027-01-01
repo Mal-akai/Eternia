@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VVV",
+    "WWW"
+  ],
+  "key": {
+    "V": "eternia:evening_velvet",
+    "W": "#minecraft:planks"
+  },
+  "result": {
+    "id": "minecraft:purple_bed",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TT",
+    "TB",
+    " S"
+  ],
+  "key": {
+    "T": "eternia:cooled_temper",
+    "B": "eternia:toad_bellows",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:boiling_point",
+    "count": 1
+  }
+}

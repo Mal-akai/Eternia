@@ -2,6 +2,45 @@
 
 The lowest tier of [the Mythical Beast Tier List](lore/BEASTS.md): *beasts infused with significant amounts of magikas*. A boss is what a player can hunt long before dragons. It is not one of a kind like a [Mythical Beast](MYTHICAL_BEASTS.md), and there is no ritual: it lives somewhere and it comes by itself.
 
+## The ladder
+
+Asked for by GOD, 1 Jan 2027: *"i dont want to make 100 bosses that can be killed at lvl 1 with diamond armour and a sword. The bosses should be tough and grant alot of rewards like points and stuff."* So bosses are **not** even in power. **Each has a level of its own, 1 to 100, and no two share one.** Every new boss goes above the last one of its group. Everything below follows from that one number (`eternia.boss.Ladder`). All numbers are Claude's and *provisional*.
+
+| Level | Health | Attack | Meant for | First win: points of each kind | God Coins | Satchel |
+| --- | --- | --- | --- | --- | --- | --- |
+| **1** | 320 | 7 | iron armor and a good sword | 23 | 1 | Uncommon |
+| **5** | 425 | 10 | iron armor and a good sword | 35 | 1 | Uncommon |
+| **10** | 545 | 12.5 | diamond armor and some practice | 50 | 1 | Uncommon |
+| **20** | 840 | 16 | about 35 trained ranks | 80 | 2 | Rare |
+| **30** | 1,245 | 19.5 | about 60 trained ranks | 110 | 2 | Rare |
+| **40** | 1,785 | 22 | about 85 trained ranks | 140 | 3 | Epic |
+| **55** | 2,980 | 26 | about 120 trained ranks | 185 | 3 | Epic |
+| **70** | 4,835 | 29.5 | ascended, about 5,500 Tao | 230 | 4 | Legendary |
+| **85** | 7,680 | 33 | ascended, about 8,000 Tao | 275 | 5 | Mythic |
+| **100** | 12,000 | 36 | ascended, about 10,000 Tao | 320 | 6 | Mythic |
+
+- **Your own level** is about 5 without points, 30 with 60 trained ranks, 55 with all 120. A free soul starts at 30 and reaches 100 with 10,000 Tao.
+- **More than 5 levels above you, your hits do 5% less for every further level,** 90% at most. Dodging well for ten minutes does not replace growing. Each player in a group is measured alone.
+- **You see it before you fight:** the level stands over a calm boss, and the message about it says how it compares to you. It is also in the Codex. Nobody has to fight: a boss is calm until hit.
+- **Bosses near your own level come more often.** Much stronger ones still turn up now and then.
+- **A higher boss also rests less** between two moves, down to 60% of the time at level 100, and no single hit takes more than 12% of its health (18% while it is stunned).
+- **Everybody who hit it and is still within 64 blocks is paid in full.** Points are Physical **and** Magika Points. A free soul gets Tao instead (one for each of the two points), a soul without a Monarch gets half more Physical Points in place of Magika.
+- **Later wins over the same boss** pay a third of the points, no coins, and a satchel one tier lower. Loot and experience stay the same.
+- **Weapons and armour of a boss follow its level too.** A weapon does a little more than diamond at level 1 and ends between adamantite and hihiirokane. Armour is between iron and diamond below level 35, better than diamond from 35, better than netherite from 70.
+
+Measured with a scripted player that backs away from every move and never uses a boss's weakness: a player without points in diamond gear wins most fights up to level 10, a few up to 21 (three to five minutes without a mistake), and none of those tried from 22 to 30. With all 120 ranks it wins most up to the middle thirties. No real player has tried it yet.
+
+### Who stands where
+
+| Levels | Bosses |
+| --- | --- |
+| 1-10 | **1** Hayfever, **2** Rentfree, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
+| 11-30 | **13** Prickly Pete, **14** Meltdown, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **28** Weathercock, **29** Bumbershoot, **30** Finn |
+| 31-55 | **31** Hothead, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **40** Cumulonimbaa, **41** Rollo, **42** Thermidor, **43** Loan Shark, **44** Curfew, **45** Queen Beatrix, **46** Buster, **49** Helia, **50** Plié, **53** Escargoliath, **54** Sir Tuskwell |
+| 56-100 | **57** Tollbert, **58** Atoll, **61** Basil, **62** Nightcap, **65** Hill Billy, **67** Déjà Vu, **69** Miss Placed, **73** Barkimedes, **77** Three's a Crowd |
+
+`/boss ladder` lists them in the game.
+
 ## Rentfree, the House Hunter
 
 A giant hermit crab that wears buildings. **What no other beast does: it changes its body in the middle of a fight.** It arrives with a home on its back and two empty ones beside it, always one cottage, one bell and one teapot.
@@ -37,7 +76,7 @@ While it uses a house's own attack it stands still, so that is a good time to hi
 
 ## Bosses of the land
 
-All of them keep the rules every boss keeps: calm until hit, 320 health and attack 7 against one player, 60% more health for each further fighter (up to 4), nothing in the world breaks, and they heal when everybody has left. Circles and lines on the floor show what is coming. **Each asks for another skill.** Names, numbers and items are Claude's and *provisional*.
+All of them keep the rules every boss keeps: calm until hit, as strong as their level says against one player, 60% more health for each further fighter (up to 4), nothing in the world breaks, and they heal when everybody has left. Circles and lines on the floor show what is coming. **Each asks for another skill.** Names, numbers and items are Claude's and *provisional*.
 
 | Boss | Where | What only this one does | What beats it | Prize |
 | --- | --- | --- | --- | --- |
@@ -54,7 +93,7 @@ All of them keep the rules every boss keeps: calm until hit, 320 health and atta
 | **Rollo**, the Ball Boy | badlands | Serves a ball of clay at you, faster each time. His shell stops 40% | **Hit the ball back** or parry it. Two returns, three once he is half beaten, leave him on his back | **The Ball Is in Your Court**: a ball of clay, 11 damage to all within 16 blocks ahead |
 | **Helia**, Her Radiance | sunflower plains, plains, flower forests, by day | Shines on everybody in sight for two seconds | **Hide behind one of her hedges**, or any wall. If nobody saw her shine she is stunned | **A Place in the Sun**: a beam, 12 damage up to 24 blocks away |
 | **Queen Beatrix**, Her Buzzesty | flower forests, meadows, cherry groves, birch forests, by day | Sends a swarm after one of you. It can't be hit. Leaves honey that slows | **Lead the swarm into her** and she is stunned | **Bee Yourself**: 8 damage and poison to a foe within 20 blocks and those around it |
-| **Tollbert**, the Bridge Troll | birch and oak forests | Heals 1% a second | **Burn him** and he can't for 12 seconds. **Smash his lantern** beside him to stun him too. Drop an emerald when he shouts and he lets you be | **Walk It Off**: 6 hearts in 12 seconds |
+| **Tollbert**, the Bridge Troll | birch and oak forests | Heals half a percent a second | **Burn him** and he can't for 12 seconds. **Smash his lantern** beside him to stun him too. Drop an emerald when he shouts and he lets you be | **Walk It Off**: 6 hearts in 12 seconds |
 | **Escargoliath**, the Slow Doom | swamps, old forests | Never stops coming, leaves slime that slows, spins about in his shell when hurt | **Jump and hit his eyes**, or shoot them. With both shut he is stunned | **Slippery When Wet**: very fast for 6 seconds, foes near you stick |
 | **Basil**, the Stone Stare | stony peaks, windswept hills, stony shores | Stares: whoever looks back turns to stone for a moment and takes 150% of his attack. Poison pools | **Look away**, or look with your **guard up** for a second to send it back and stun him | **Stone Cold Stare**: 15 damage, and your foe can barely move for 4 seconds |
 | **Hill Billy**, the Hill Giant | windswept hills, meadows, groves | Stomps and clubs through guards, throws pieces of his hill | When he lifts a foot, **hit the other leg** twice and he topples | **Put Your Foot Down**: 16 damage and a throw to all within 7 blocks |
@@ -64,7 +103,7 @@ All of them keep the rules every boss keeps: calm until hit, 320 health and atta
 
 ### Armour from the bosses of the land
 
-Each boss drops what its set is made of: about two fights for all four pieces, with iron, gold or leather. Every set guards alike (between iron and diamond); only the trick for wearing **all four pieces** differs.
+Each boss drops what its set is made of: about two fights for all four pieces, with iron, gold or leather. Sets of one part of [the ladder](#the-ladder) guard alike; the trick for wearing **all four pieces** differs.
 
 | Set | Looks like | All four pieces |
 | --- | --- | --- |
@@ -91,6 +130,30 @@ Each boss drops what its set is made of: about two fights for all four pieces, w
 
 Each also leaves two materials, a trophy (counts as an apex part in smithing), things from its home, and in 15 of 100 fights a weapon that can also be made from the materials: Royal Hayfork, Tusk Cleaver, Tongue Lash, Spine Saber, Cairn Hammer. Five things to use up are made from the rest: Crow Call, Truffle Stew, Leap Cream, Bloom Water, Stone Soup. Every group gets one prize per fighter, up to 4.
 
+## Bosses of the deep
+
+Caves, volcanoes, the Nether and the End. The same rules as above, and **each asks for another skill**. Names, numbers and items are Claude's and *provisional*.
+
+| Boss | Where | What only this one does | What beats it | Prize |
+| --- | --- | --- | --- | --- |
+| **Motherlode**, the Walking Vein | caves below height 45 | Wears three seams of ore. Each soaks up 18% of every blow and gives it a move: coal a sneeze of fire, redstone a charge, diamond a row of crystals | **Mine it**: 4 strokes of a pickaxe (or blows of 14 and more) take a seam off and stun it. Where you stand picks the seam: front coal, side redstone, back diamond. A wall stops its charge | **The Nose That Knows**: the nearest ores within 20 blocks shine through rock for 10 seconds |
+| **Peekaboo**, the Statue That Was Over There | caves below height 8 | Moves only while nobody looks. Looked at, it is stone and blows do 75% less | **Turn your back, listen for the scrape, turn round**: caught, it is helpless for 4.5 seconds and takes twice the damage. At half health it hides among two hollow copies | **Peekaboo Hands**: blind and invisible for 4 seconds, and monsters forget you |
+| **Hothead**, the Boiling Toad | within 260 blocks of a volcano, and beside lava in caves | Every blow heats it by 11%. Cold it takes 60% of a blow, at the boil 190%, and at 100% it blows up, 8 blocks wide | **Stop in time**, and let it cool. Dodge or parry the blast and it is stunned | **Bottled Temper**: fills with the damage you take, and throws it at everyone within 6 blocks |
+| **Loan Shark**, He Knows Where You Live | the Nether | Swims through solid ground, where nothing reaches it. Health it bites off is a loan | **Hit it within 10 seconds** to get the health back; too late, and it heals 2.5 times as much. **Guard or parry** its bite and it is beached | **Shady Contract**: 6 hearts now, 7 back over time. Hits pay it off |
+| **Déjà Vu**, the Cat That Walked Past Twice | the End, 600 blocks and more from the middle | Every attack happens again 3 seconds later in the same place, at 70%. So do your blows, at 30% | **Remember where it struck.** Meet an attack and its echo with a guard, parry or dodge, and it is stunned | **Yesterday's Collar**: back to where you were 5 seconds ago, with the health you had |
+
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come five weapons and tools and five other things:
+
+| Made from | Weapon or tool | And |
+| --- | --- | --- |
+| Living Ore, Mole Velvet | **Seam Ripper**, a pickaxe: up to 8 more ores of the same vein with each one | **Way Up**: hold still for 3 seconds and dig straight to the surface |
+| Watchful Stone, Borrowed Grin | **Turn Around**, a sword: 4 more damage to anyone who faces away | **Boo Horn**: enemies within 8 blocks are thrown back and lose track of you |
+| Cooled Temper, Toad Bellows | **Boiling Point**, an axe: every 5th full hit in a row bursts into flames | **Hothead Chili**: Fire Resistance for 6 minutes, Strength for 1 |
+| Gold Tooth, Repossessed Hide | **Interest Rate**, a sword: half a heart for each full hit | **Debt Collector**: a hook that pulls a foe to you, or you to something heavy |
+| Echo Fur, Twice Pearl | **Double Take**, a sword: full hits land again a second later for 3.5 | **Leftovers**: half of the time still there after you ate them |
+
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_items.py`, `icon_kit.py`.
+
 ## Bosses of water and ice
 
 The same rules as on land. Voltaire floats on the water and sinks after divers; **bring a boat**. Names, numbers and items are Claude's and *provisional*.
@@ -107,12 +170,39 @@ The same rules as on land. Voltaire floats on the water and sinks after divers; 
 | **Chip**, Licensed to Gnaw | riverbanks, taiga | **Builds walls of logs** (20% tougher for each, three at most) and fells them onto you | **Smash them**; the last one stuns him. Or stand behind one: **his own axe and logs break it**, which stuns him too | **Timber!**: a tree falls the way you look |
 | **Meltdown**, In Pieces, Thank You | snowy lands, at night or in snowfall | Comes apart into **three snowballs**. Nobody can hurt him then | **Smash the balls** (3 blows each): 5% of his health each, all three stun him. Each one left gives back 4%. Fire does 50% more | **Pull Yourself Together**: 35% of your lost health back |
 | **Nightcap**, Last Light Before Bed | deep oceans, at night | **Turns the lights out**. Four small lights, three are tricks that burst | Strike **the one that flickers**: stunned for 5 seconds. Look away from its flash | **Night Light**: blinds everybody who looks at you |
+| **Buster**, Full of Himself | warm oceans | **Every blow pumps him up**; past half, his spines prick whoever strikes by hand. Full, he **bursts** | Fill him, then be **7 blocks away**. He lies there flat for 5.5 seconds | **Puff Piece**: blows do 60% less for 3 seconds, then you burst |
+| **Atoll**, Not an Island | beaches, jungles, by day | Her shell stops 75% of every blow from the ground. You can **climb on her** | **Right-click her** and strike from her back (30% more). **Sneak** when she shakes. Let her **own coconut** hit her | **Island Time**: foes within 9 blocks are slow and weak |
+| **Sir Tuskwell**, Knight of the Ice Floe | snowy plains, frozen shores, by day | **Jousts**. His shield stops 50% from the front | **Sprint at him and strike as you meet**: he falls for 6.5 seconds. Or let him run into a wall | **Full Tilt**: charge 13 blocks with a lance of ice |
+| **Thermidor**, Chef of the Day | beaches, stony shores, mangroves, at night | **Cooks in the middle of the fight**. Each dinner makes his blows 15% stronger (three at most) and heals 5% | **Knock the pot over**: you get his dinner, he loses what he ate and is stunned | **Chef's Kiss**: dinner, Strength and Regeneration for your side |
+| **Plié**, Prima Ballerina | cherry groves, meadows, frozen rivers | A **circle of light** wanders about. Blows from the dark lose 75% | **Stand in the light**. Seven blows from there stun her. If nobody joins her she bows and heals | **Spotlight**: a circle where your side is strong and foes are weak |
 
-Each leaves two materials, a trophy (an apex part in smithing), things from its home, and in 15 of 100 fights one of the things made from its materials. Made from the materials: Whisker Rod, Hearty Gumbo, Jelly Pad, Bottled Bolt, Chitin Knuckles, Smelling Salts, Brrtha's Scarf (the cold can't tire or freeze you), Snow Globe, Ice Breaker, Ice Skates (water freezes under your feet), Tuxedo (swim much faster), Sardine Sceptre, Tin of Sardines, Pocket Anchor, Ink Bomb, Grappling Plunger (pulls you to a wall), Buck Axe, Packed Lunch, Carrot Rapier, Avalanche Ball, Hot Cocoa, Headlamp (see in the dark), Toothpick, Glow Jar. What Gulpepper can't stomach is the item tag `eternia:boss/nasty`. Code: `SeaBosses`, `SeaGear`, `SeaToys`, one class per fight; small helpers that a boss orders about are `Minion`; launch check `SeaTest`. A charge asks `Boss.cliff` before each step.
+Each leaves two materials, a trophy (an apex part in smithing), things from its home, and in 15 of 100 fights one of the things made from its materials. Made from the materials: Whisker Rod, Hearty Gumbo, Jelly Pad, Bottled Bolt, Chitin Knuckles, Smelling Salts, Brrtha's Scarf (the cold can't tire or freeze you), Snow Globe, Ice Breaker, Ice Skates (water freezes under your feet), Tuxedo (swim much faster), Sardine Sceptre, Tin of Sardines, Pocket Anchor, Ink Bomb, Grappling Plunger (pulls you to a wall), Buck Axe, Packed Lunch, Carrot Rapier, Avalanche Ball, Hot Cocoa, Headlamp (see in the dark), Toothpick, Glow Jar. What Gulpepper can't stomach is the item tag `eternia:boss/nasty`. Code: `SeaBosses`, `SeaGear`, `SeaToys`, one class per fight; small helpers that a boss orders about are `Minion`; launch check `SeaTest`. A charge asks `Boss.cliff` before each step. From the third five: Prickle Mace, Prickle Bomb, Risky Sushi, Shellback (blows from behind do 40% less), Palm Reader, Coconut Bomb, Plumed Helm (faster while you sprint), Icicle Lance, Thrown Gauntlet (a duel: other monsters forget you), Claw Cracker, Boiling Soup, Lobster Roll, Dancing Slippers (jump higher, softer falls), Quill Fencer, Feather Fan.
+
+### Armour from the bosses of water and ice
+
+The same rules as the sets of the land: each boss drops what its set is made of, and only the trick for wearing **all four pieces** differs.
+
+| Set | Looks like | All four pieces |
+| --- | --- | --- |
+| **Gulpepper** | a hood that is mostly mouth, flippers | Every 12 seconds it swallows a blow: half of it is gone and heals you instead |
+| **Voltaire** | a shining bell, stinging threads | While you are wet, each full hit jumps to 2 more foes for 4 damage |
+| **Southpaw** | head guard, boxing gloves, champion's belt | Every third full hit in a row does 30% more and sends them flying |
+| **Brrtha** | wool, a red scarf, horns of ice | Whoever strikes you by hand is slowed for 2 seconds; cold never freezes you |
+| **Finn** | a jaw for a brim, fins, a tail | After 3 seconds without a fight your next full hit does 40% more |
+| **Waddlesworth** | crown, tails and very orange feet | Swim fast and breathe under water; fast on snow and ice |
+| **Octavian** | a captain's coat with spare arms | Below 30% health you vanish in ink for 4 seconds, foes within 6 blocks go blind (once a minute) |
+| **Chip** | hard hat, plaid shirt, a flat tail | Dig and chop much faster; axes do 15% more |
+| **Meltdown** | top hat, carrot, coal buttons | A deadly blow only takes you apart: back with 3 hearts (every 5 minutes) |
+| **Nightcap** | a nightcap with a lamp, monster slippers | Night vision; in the dark your hits do 15% more and make foes glow |
+| **Buster** | round, yellow, spiky | The fifth blow within 15 seconds makes you burst: 8 damage within 4 blocks |
+| **Atoll** | a palm tree for a hat, a shell, a grass skirt | Sneak to tuck in: 40% less damage and no knockback |
+| **Sir Tuskwell** | a walrus knight's plate | Hits while you sprint do 25% more; no knockback while you sprint |
+| **Thermidor** | a very tall toque, one claw | Fire and lava can't hurt you; full hits set foes on fire |
+| **Plié** | tiara, tutu, borrowed wings | Faster, falls don't hurt, blows do 20% less while you sprint |
 
 ## Bosses of dungeons, cities and storms
 
-The same rules, the same strength. The first three **never leave their room**: they wait in every new crypt, labyrinth and sealed vault. Names, numbers and items are Claude's and *provisional*.
+The same rules. The first three **never leave their room**, and the Weathercock never leaves his tower. They wait in every new crypt, labyrinth, sealed vault and watchtower. Names, numbers and items are Claude's and *provisional*.
 
 | Boss | Where | What only this one does | What beats it | Prize |
 | --- | --- | --- | --- | --- |
@@ -121,8 +211,11 @@ The same rules, the same strength. The first three **never leave their room**: t
 | **Deadbolt** | treasury of a sealed vault, asleep | Four locks: blows do 80% less while one holds | Each **heavy strike** or plunge opens one, other blows wear one down (35 harm). All four: open for 8.5 seconds | **Lockdown**: chains everyone within 5 blocks |
 | **Coo d'État**, the Pigeon King | outside the walls of a city, by day | Eight pigeons each take one blow for him. A lost one is replaced after 3.5 seconds | **Bread, seeds, wheat or a cookie** on the ground: they all eat, and nobody guards him for 5 seconds. Then he is full for 25 | **Court of Coos**: three pigeons take blows for you |
 | **Kettledrum** | on land, in a thunderstorm | Plays a tune of 3 or 4 beats, then sends rings in the same beat | **Jump or dodge on the beat.** Nobody hit: stunned for 5.5 seconds | **Heart Metronome**: blows on the beat do 35% more, for 12 seconds |
+| **Weathercock** | on top of a new ruined watchtower, like a weathervane | The arrow through him spins and stops at north, east, south or west: lightning takes everything but the far end of it | **Run behind the feathers of the arrow** (the green ground). Everyone safe: stunned for 5 seconds | **Wind of Change**: throws everyone within 8 blocks the way you look |
+| **Curfew** | outside the walls of a city, at night | Puts out four lanterns. All dark: the night hits everyone within 20 blocks | **Tap a dark lantern** to light it. Light one in the last moment, or stand behind a burning one when she lunges: stunned for 5 seconds. **Look away** from her open wings | **Bedtime Story**: everyone within 8 blocks falls asleep |
+| **Cumulonimbaa** | on land above height 110 | Five banks of wool, each softens blows by 8%. What falls off stays as tufts, and she charges the ground | **Stand beside a tuft** when she bleats. Everyone safe: stunned for 5 seconds. Somebody hit: she eats a tuft and heals 5% | **Cloud Nine**: soaks up 4 hearts, then shocks everyone within 5 blocks |
 
-Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder. The materials also make soul lanterns, spyglasses, pistons, arrows, paper and leads.
+Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool and candles.
 
 The vault's treasury is bigger than it was (13 by 17 blocks) and the heart of a labyrinth is 7 blocks high, so there is room to fight. `HighBosses.keep` puts a boss into a room while the world is made.
 
@@ -138,7 +231,9 @@ Once a minute, each player has a 1 in 4 chance that one of the bosses that fit t
 4. **Armour**, if it has any: `b.armour(joke, trick)` in Java for four pieces with one trick for the full set (`BossArmour.Trick`), and `G.armour(...)` in the script. The shapes players wear are sculpted on `boss_armour.frame`, see `tools/armour_land.py`.
 5. **The launch test** plays every boss by itself: files, calm, each move, a minute of fight, stun, reset, items, loot. `BOSS_ONLY=1 ./gradlew runServer -Psmoke` runs only that, in about 40 seconds.
 
-Keep them even: health 320, attack 7, 150 to 230 points of harm a minute against somebody who just stands there. Give each something no other boss does, and a way to beat it that a player can learn.
+**Give it its level first:** `BossSpec.of(...).level(n)`, before any `weapon` or `armour`. Health, attack, pace, weapons, armour and rewards follow. Each group has numbers of its own, so nobody takes another's: **land 1, 5, 9 ... 97; water and ice 2, 6, 10 ... 98; caves, Nether and End 3, 7, 11 ... 99; dungeons, cities and sky 4, 8, 12 ... 100.** A new boss goes above the last one of its group, and the launch test ("boss ladder OK") fails if it has no level or shares one. Shells and locks with a plain amount of harm multiply it by `crowd()`, items that do plain harm pass it through `gear()`.
+
+Launch tests of fights play every boss at level 1, so there they all have health 320 and attack 7. Keep them even there: 150 to 230 points of harm a minute against somebody who just stands there. Give each something no other boss does, and a way to beat it that a player can learn.
 
 ## Commands (operators)
 

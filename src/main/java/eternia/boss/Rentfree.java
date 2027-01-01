@@ -80,13 +80,16 @@ public final class Rentfree extends Monster implements Animated {
     private int moveTicks, wait = 20, angry, calm, far, hunt, graze, since; private long born = -1;
     private boolean absolute, saved;
 
-    public Rentfree(EntityType<? extends Rentfree> type, Level level) { super(type, level); xpReward = 150; setPersistenceRequired(); life.setName(getDisplayName()); }
+    public Rentfree(EntityType<? extends Rentfree> type, Level level) { super(type, level); xpReward = Ladder.xp(Ladder.RENTFREE); setPersistenceRequired(); life.setName(getDisplayName()); }
 
     static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, HEALTH).add(Attributes.ATTACK_DAMAGE, ATTACK).add(Attributes.KNOCKBACK_RESISTANCE, 1)
             .add(Attributes.MOVEMENT_SPEED, .3).add(Attributes.FOLLOW_RANGE, SIGHT).add(Attributes.STEP_HEIGHT, 1.6);
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MOVE, 0); b.define(HOME, 0); }
+    @Override public boolean shouldShowName() { return super.shouldShowName() || !isAggressive() && now() != Move.ARRIVE && isAlive() && !isInvisible(); }
+    @Override public Component getDisplayName() { return Ladder.named(Ladder.RENTFREE, super.getDisplayName()); }
+    @Override public void die(DamageSource source) { boolean was = dead; super.die(source); if (!was && dead && level() instanceof ServerLevel w) Ladder.pay(w, this, "rentfree", "Rentfree", Ladder.RENTFREE, fighters); }
     Move now() { return Move.values()[Mth.clamp(entityData.get(MOVE), 0, Move.values().length - 1)]; }
     void begin(Move m) { entityData.set(MOVE, m.ordinal()); moveTicks = 0; }
     Home home() { return Home.of(entityData.get(HOME)); }
@@ -150,7 +153,7 @@ public final class Rentfree extends Monster implements Animated {
         if (by == this || !Home.fair(by)) return;
         if (angry <= 0 && getTarget() == null && level() instanceof ServerLevel w) {
             for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < SIGHT * SIGHT) {
-                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("The House Hunter").withStyle(ChatFormatting.GOLD)));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Level " + Ladder.RENTFREE + ": The House Hunter").withStyle(ChatFormatting.GOLD)));
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("RENTFREE").withStyle(ChatFormatting.RED)));
             }
         }
@@ -186,9 +189,9 @@ public final class Rentfree extends Monster implements Animated {
         setYHeadRot(getYRot());
     }
     private void bars() {
-        boolean on = getTarget() != null || now() == Move.EVICTED; life.setVisible(on); walls.setVisible(on && home() != Home.NONE);
+        boolean on = getTarget() != null || now() == Move.EVICTED; setAggressive(on); life.setVisible(on); walls.setVisible(on && home() != Home.NONE);
         life.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1)); walls.setProgress(Mth.clamp(solid / strength(), 0, 1));
-        life.setName(home() != Home.NONE ? getType().getDescription() : Component.literal(now() == Move.EVICTED ? "Homeless! Hit it now!" : wanted != null ? "Smash the house it runs for!" : "Rentfree, homeless"));
+        life.setName(home() != Home.NONE ? Ladder.named(Ladder.RENTFREE, getType().getDescription()) : Component.literal(now() == Move.EVICTED ? "Homeless! Hit it now!" : wanted != null ? "Smash the house it runs for!" : "Rentfree, homeless"));
         walls.setName(Component.literal("Its " + home().title.toLowerCase(java.util.Locale.ROOT) + ": break it"));
     }
     private void choose(ServerLevel w) {
@@ -218,7 +221,7 @@ public final class Rentfree extends Monster implements Animated {
             for (int i = 0; i < 40 && at == null; i++) {
                 double a = random.nextDouble() * Math.PI * 2, r = i < 25 ? 9 + random.nextDouble() * 6 : 4 + random.nextDouble() * 6;
                 Vec3 q = new Vec3(getX() + Math.cos(a) * r, 0, getZ() + Math.sin(a) * r); q = new Vec3(q.x, floor(w, q), q.z);
-                if (Math.abs(q.y - getY()) < 3 && w.isPositionEntityTicking(BlockPos.containing(q)) && w.getFluidState(BlockPos.containing(q).below()).isEmpty() && w.getFluidState(BlockPos.containing(q)).isEmpty()) { Vec3 f = q; if (taken.stream().allMatch(o -> o.distanceTo(f) > 6)) at = q; }
+                if (Math.abs(q.y - getY()) < 3 && w.getFluidState(BlockPos.containing(q).below()).isEmpty() && w.getFluidState(BlockPos.containing(q)).isEmpty()) { Vec3 f = q; if (taken.stream().allMatch(o -> o.distanceTo(f) > 6)) at = q; }
             }
             if (at == null) at = position();
             Vacancy v = Bosses.VACANCY.get().create(w, EntitySpawnReason.EVENT); if (v == null) continue;

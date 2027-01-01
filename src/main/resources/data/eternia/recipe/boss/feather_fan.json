@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:swan_quill",
+    "eternia:swan_quill",
+    "eternia:silk_ribbon",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:feather_fan",
+    "count": 3
+  }
+}

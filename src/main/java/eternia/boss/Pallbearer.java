@@ -67,7 +67,7 @@ public final class Pallbearer extends Boss {
         for (int i = 0; i < 3; i++) { Vec3 q = from.lerp(up, ((k * .06) + i / 3.) % 1); w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, q.x, q.y, q.z, 1, .08, .08, .08, 0); }
         if (k == 42) { heal(getMaxHealth() * BACK); ripe.remove(digging); w.sendParticles(ParticleTypes.SOUL, up.x, up.y, up.z, 40, 1, 1, 1, .05); playSound(SoundEvents.TOTEM_USE, .8f, .6f); g.discard(); digging = null; }
     }
-    @Override protected float struck(ServerLevel w, DamageSource source, float amount) { return tickCount < under ? 0 : amount; }
+    @Override protected float struck(ServerLevel w, DamageSource source, float amount) { return tickCount < under && !stunned() ? 0 : amount; }
 
     @Override protected void ended(ServerLevel w, Move m) {
         if (m != BURY) return;

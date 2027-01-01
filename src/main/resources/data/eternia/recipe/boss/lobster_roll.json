@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:red_shell",
+    "eternia:secret_spice",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "eternia:lobster_roll",
+    "count": 3
+  }
+}

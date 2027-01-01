@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "SIS",
+    "SSS"
+  ],
+  "key": {
+    "S": "eternia:island_shell",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:shellback",
+    "count": 1
+  }
+}

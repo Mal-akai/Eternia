@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OOO",
+    "VSV",
+    " S "
+  ],
+  "key": {
+    "O": "eternia:living_ore",
+    "V": "eternia:mole_velvet",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:seam_ripper",
+    "count": 1
+  }
+}

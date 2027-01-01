@@ -14,6 +14,13 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Three's a Crowd, the Chimera** (savannas). Three heads, three breaths. **Hit the one that breathes in.**
 - **60 new items** and **ten more sets of armour**, 40 pieces, each set with a trick for wearing all four.
 
+# Armour from the bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: loot related to each boss. Every set: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-water-and-ice).
+
+- **Fifteen armour sets, 60 pieces**, made from what the sea and ice bosses drop: a palm tree hat, a shark's jaw, a tutu, boxing gloves, a lobster chef's whites and ten more.
+- **Wear all four pieces** of one set for its trick. Meltdown's brings you back from **one deadly blow every 5 minutes**. Thermidor's makes you **fireproof**. Finn's makes your **first hit 40% stronger**.
+
 # Five more bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
@@ -27,6 +34,17 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Ten sets of armour**, one from each boss of the land: 40 pieces with hats, collars and shoulders you can see. **All four pieces** of a set give you its trick: straw that takes a hit for you, a frog's jump, spines that prick back, a hood that sees in the dark, and more.
 - **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
 
+# Bosses have levels, 1 to 100 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, each new one stronger, and worth it. Everything about it: [BOSSES.md](BOSSES.md#the-ladder).
+
+- **Every boss has its own level.** Health goes from 320 to 12,000 and attack from 7 to 36. Higher ones also rest less.
+- **Being far below a boss makes your hits weaker,** so diamond gear alone no longer beats most of them.
+- **Winning pays points:** 23 to 320 Physical **and** Magika Points for a first win, 1 to 6 God Coins and a satchel up to Mythic. Later wins pay a third of the points.
+- **You see the level over a calm boss,** in the message when it turns up and in the Codex, with how it compares to you.
+- **Weapons and armour from a boss** are as good as its level. Some from low bosses were far too strong and do less now.
+- **New command:** `/boss ladder`.
+
 # Five bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md). More are on the way.
@@ -39,6 +57,18 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Each leaves a special item** that is never used up, for every player who fought: vanish, charge, a frog's tongue, a long shot, a stamp that throws foes into the air.
 - **30 new items**: materials, trophies, five weapons and five things to eat or use, with recipes.
 - They come by themselves, near you, from the second day on. A message tells you where. **Calm until you hit them.**
+
+# Another five bosses of shores and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
+
+- **Buster, the pufferfish** (warm oceans). Every blow pumps him up until he **bursts**. Be somewhere else.
+- **Atoll, the island turtle** (beaches, jungles). **Right-click to climb on her back** and strike from there. **Sneak** to hold on.
+- **Sir Tuskwell, the walrus knight** (snow, by day). **Sprint at him** when he charges and strike: he is the one who falls.
+- **Thermidor, the lobster chef** (beaches, at night). He cooks while he fights. **Knock his pot over** and eat his dinner.
+- **Plié, the swan** (cherry groves, meadows). Only blows **from her circle of light** count in full.
+- **Each leaves a special item**: swell up and burst, island time, a charge, dinner for your side, a spotlight.
+- **35 new items**, with recipes: a turtle shell for your back, a plumed helm, dancing slippers, five weapons, five things to throw or wave, and two meals.
 
 # Five more bosses of water and ice — 1 Jan 2027
 
@@ -75,6 +105,16 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Kettledrum** (thunderstorms). It drums first, then the ground shakes in the same beat. **Jump or dodge on the beat.**
 - **30 new items**: five special ones that are never used up, five weapons, five things to use, and materials with recipes.
 - The first three wait in **new** crypts, labyrinths and vaults, next to the treasure. The Crypt Keeper, the warden of the labyrinth and the two guards of the vault are gone.
+
+# Three more: a rooster, a moth and a ram — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Weathercock** (on top of ruined watchtowers). Lightning goes where his **arrow** points. **Run behind its feathers.**
+- **Curfew** (outside cities, at night). A giant moth who eats lamplight. **Tap the lanterns** to keep them burning, and **look away** from her wings.
+- **Cumulonimbaa** (high hills and mountains). A ram who wears a thundercloud. Her fallen wool is your **shelter**: don't smash it.
+- **18 new items**: a gale you aim, a story that puts foes to sleep, a cloud that soaks up blows, three weapons, three things to use, and materials with recipes.
+- The Weathercock waits on **new** watchtowers only.
 
 # One way to fight, against anything — 1 Jan 2027
 
