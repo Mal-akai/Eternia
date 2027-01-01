@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "eternia:yesterhide"
+    "eternia:hurried_hide"
   ],
   "result": {
     "id": "minecraft:leather",

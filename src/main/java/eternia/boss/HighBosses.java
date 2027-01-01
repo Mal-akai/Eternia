@@ -19,14 +19,14 @@ public final class HighBosses {
     static final int HIGH = 110;
     private static final Place.Test SUBURBS = (w, p, at) -> Capital.intersects(w, at, SUBURB) && !Capital.intersects(w, at, 8);
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, DEJA_MOO, BILL;
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL;
     static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TAKE, SENDER;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); dejaMoo(); bill();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -169,17 +169,17 @@ public final class HighBosses {
         b.material("hot_goods", Rarity.COMMON, "It fell off a cart. So did the cart.");
     }
 
-    private static void dejaMoo() {
-        var b = DEJA_MOO = BossSpec.of("deja_moo", "Déjà Moo", "You have met her before").body(DejaMoo::new, 2.6f, 3.4f).color(0xa98cff)
-            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when((w, p, at) -> twilight(w.getOverworldClockTime())), "Have you read this before?", "**Déjà Moo** grazes between two moments, to the **{way}**.")
-            .codex("A cow with an hourglass on her back. She **remembers where you have been**.",
-                "When her **bell rings** and her clock runs backwards, **every spot you stood on blows up**, one after the other, **2 seconds after you left it**. **Keep moving and never cross your own path.** If **nobody is hit**, she loses track of time and is **stunned for 5 seconds**.",
+    private static void moomentum() {
+        var b = MOOMENTUM = BossSpec.of("moomentum", "Moomentum", "The Cow Who Can't Wait").body(Moomentum::new, 2.6f, 3.4f).color(0xffa84c)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when((w, p, at) -> twilight(w.getOverworldClockTime())), "Somebody is tapping a hoof", "**Moomentum** is running late, to the **{way}**.")
+            .codex("A cow with an hourglass on her back and **no patience at all**. She wants to be home before dark, and you are in the way.",
+                "When her **bell rings**, **every spot you stand on blows up 2 seconds later**. **Keep moving, and never turn back over your own path.** If **nobody is hit**, she has run herself out of breath and is **stunned for 5 seconds**.",
                 "**On land, at dawn and at dusk.**",
-                "**Take Two** puts you back where you were 5 seconds ago.", "Land, at dawn and dusk");
-        TAKE = b.special("take_two", "That never happened.", List.of("Use: go back to where you were 5 seconds", "ago, and to the health you had there, at most", "5 hearts more. Every 75 seconds."), 1500, HighGear::again);
-        b.weapon("second_helping", 9, 1.3, 1300, Rarity.RARE, BossSpec.mends("yesterhide"), "There is always more where that came from.", List.of("Full swings land again a second later", "for 3 damage."), HighGear::later);
+                "**Trailblazer** makes your own steps blow up under your foes.", "Land, at dawn and dusk");
+        TRAIL = b.special("trailblazer", "Do not look back.", List.of("Use: for 5 seconds your steps blow up one", "second after you, for 4 damage to foes.", "You have to keep moving. Every 45 seconds."), 900, HighGear::blaze);
+        b.weapon("rush_hour", 9, 1.3, 1300, Rarity.RARE, BossSpec.mends("hurried_hide"), "No time to explain.", List.of("Full hits make you run and swing", "20% faster for 3 seconds."), HighGear::rush);
         b.charge("instant_milk", "Ready before you are.", List.of("Use: heal 2 hearts and lose every", "harmful effect at once."), 60, HighGear::milk);
-        b.material("yesterhide", Rarity.UNCOMMON, "Still warm from tomorrow.");
+        b.material("hurried_hide", Rarity.UNCOMMON, "Tanned in under a minute. It shows.");
         b.material("spare_second", Rarity.RARE, "Everybody asks for one. Here it is.");
         b.material("curdled_time", Rarity.COMMON, "Best before.");
     }

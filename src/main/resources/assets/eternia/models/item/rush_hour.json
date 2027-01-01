@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/handheld",
   "textures": {
-    "layer0": "eternia:item/boss/second_helping"
+    "layer0": "eternia:item/boss/rush_hour"
   }
 }

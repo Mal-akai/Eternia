@@ -75,9 +75,9 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
 
 - **The Raccoonteur** (bandit camps). He hides in one of **three barrels** and shuffles them. **Smash the right one.**
-- **Déjà Moo** (dawn and dusk). Every spot you stood on **blows up 2 seconds later**. Keep moving, and never cross your own path.
+- **Moomentum** (dawn and dusk). A cow in a hurry: every spot you stand on **blows up 2 seconds later**. Keep moving, and never turn back.
 - **Bill** (outside cities, in the rain). A pelican whose parcels explode. **Hit them back at him.**
-- **18 new items**: trade places with a foe, go back 5 seconds, send arrows home, three weapons, three things to use, and materials with recipes.
+- **18 new items**: trade places with a foe, leave exploding footsteps, send arrows home, three weapons, three things to use, and materials with recipes.
 - The Raccoonteur takes the place of the vindicator in **new** bandit camps.
 
 # One way to fight, against anything — 1 Jan 2027

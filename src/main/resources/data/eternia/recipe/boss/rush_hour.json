@@ -6,12 +6,12 @@
     " S "
   ],
   "key": {
-    "H": "eternia:yesterhide",
+    "H": "eternia:hurried_hide",
     "T": "eternia:spare_second",
     "S": "minecraft:stick"
   },
   "result": {
-    "id": "eternia:second_helping",
+    "id": "eternia:rush_hour",
     "count": 1
   }
 }

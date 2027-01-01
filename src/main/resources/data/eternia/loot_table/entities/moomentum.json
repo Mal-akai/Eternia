@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternia:take_two"
+          "name": "eternia:trailblazer"
         }
       ]
     },
@@ -15,7 +15,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternia:second_helping"
+          "name": "eternia:rush_hour"
         }
       ],
       "condition": {
@@ -28,7 +28,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternia:yesterhide",
+          "name": "eternia:hurried_hide",
           "modifier": [
             {
               "type": "minecraft:set_count",
