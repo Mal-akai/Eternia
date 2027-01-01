@@ -28,9 +28,9 @@ def tones(h, m, rough=.3, lo=None, hi=None, edge=True):
     if lo is None: lo, hi = np.percentile(h[m], (4, 97)) if m.any() else (0, 1)
     t = np.clip(np.floor(1 + 6.9 * (h - lo) / max(hi - lo, .05) + dither(h.shape) * rough), 1, 7).astype(int); return line(t, m) if edge else t
 
-def plain(frames, h, w, cut=.5, rough=.3, top=7, lift=0.):
+def plain(frames, h, w, cut=.5, rough=.3, top=7, lift=0., low=0):
     """A drawn picture of heat and thickness, laid out again in pixels. All frames share one scale of tones."""
-    q = [(shrink(e, h, w), shrink(a, h, w) > cut) for e, a in frames]; v = np.concatenate([e[m] for e, m in q if m.any()]); lo, hi = np.percentile(v, (4, 97)); lo -= lift * (hi - lo); return [(np.minimum(tones(e, m, rough, lo, hi), top), m) for e, m in q]
+    q = [(shrink(e, h, w), shrink(a, h, w) > cut) for e, a in frames]; v = np.concatenate([e[m] for e, m in q if m.any()]); lo, hi = np.percentile(v, (4, 97)); lo -= lift * (hi - lo); return [(np.clip(tones(e, m, rough, lo, hi), low, top), m) for e, m in q]
 
 def blast(frames):
     """An explosion: hot tones above, soot where it has gone cold, grain in both."""
@@ -121,9 +121,9 @@ class Light:
 ALONG = np.linspace(0, 1, 40)
 def sixteen(draw): return [draw(f, (f + .5) / 16) for f in range(16)]
 
-def flare():
+def flare(seed=3):
     """Light: a sheaf of fine rays of every length that lets go of its middle, glints drifting off."""
-    g = np.random.default_rng(3); R = [(g.uniform(0, 6.283), g.uniform(.35, 1) ** 1.5, g.uniform(.6, 1.5), g.uniform(0, .18)) for _ in range(38)]; D = [(g.uniform(0, 6.283), g.uniform(.3, 1), g.uniform(0, .5), int(g.choice([1, 1, 2, 2, 3]))) for _ in range(34)]
+    g = np.random.default_rng(seed); R = [(g.uniform(0, 6.283), g.uniform(.35, 1) ** 1.5, g.uniform(.6, 1.5), g.uniform(0, .18)) for _ in range(38)]; D = [(g.uniform(0, 6.283), g.uniform(.3, 1), g.uniform(0, .5), int(g.choice([1, 1, 2, 2, 3]))) for _ in range(34)]
     def draw(f, t):
         L = Light()
         for a, far, w, b in R:

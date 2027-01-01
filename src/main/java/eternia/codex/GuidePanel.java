@@ -206,6 +206,7 @@ final class GuidePanel extends Screen {
         var p = Minecraft.getInstance().player;
         if (p == null) return y;
         int w = width - 13;
+        for (var q : eternia.maker.Quests.views(p)) y = made(g, mx, my, y, q) + 4;
         for (var tale : Plot.TALES) {
             int at = Story.chapterNumber(p, tale);
             for (int i = 0; i < tale.chapters().size() && i <= at; i++) y = chapter(g, mx, my, y, p, tale, i, at) + 4;
@@ -229,14 +230,34 @@ final class GuidePanel extends Screen {
         String goal = wait ? "**Listen.**" : s == null ? "It starts in the city of **Veyr**, all by itself." : s.goal() + (s.count() > 0 ? " **" + Story.count(p, tale) + " / " + s.count() + "**" : "");
         y = note(g, "▸", Codex.GOLD, goal, y, w);
         if (wait) return y;
-        String label = "Show me the way"; int bw = font.width(label) + 14, x = 20;
-        boolean hover = over(mx, my, x, y, bw, BUTTON_H);
+        press(g, mx, my, 20, y, "Show me the way", () -> { net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Story.Way(tale.id())); Minecraft.getInstance().gui.setScreen(null); });
+        return y + BUTTON_H + 4;
+    }
+    /** A small gold button. Returns where it ends. */
+    private int press(GuiGraphicsExtractor g, int mx, int my, int x, int y, String label, Runnable click) {
+        int bw = font.width(label) + 14; boolean hover = over(mx, my, x, y, bw, BUTTON_H);
         g.fill(x, y, x + bw, y + BUTTON_H, hover ? 0xff4a3d22 : 0xff2a2215);
         g.outline(x, y, bw, BUTTON_H, Codex.GOLD);
         g.text(font, label, x + 7, y + 3, Codex.GOLD, false);
-        hit(x, y, bw, BUTTON_H, () -> { net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Story.Way(tale.id())); Minecraft.getInstance().gui.setScreen(null); });
+        hit(x, y, bw, BUTTON_H, click);
+        return x + bw;
+    }
+    /** A quest from the people who run this server. */
+    private int made(GuiGraphicsExtractor g, int mx, int my, int y, eternia.maker.Quests.View q) {
+        int w = width - 13;
+        g.fill(5, y, 5 + w, y + 17, 0xff2a2215);
+        g.text(font, Component.literal(q.title()).withStyle(s -> s.withBold(true)), 10, y + 5, GREEN, true);
+        String at = "Step " + q.step() + " of " + q.steps(); g.text(font, at, w - 1 - font.width(at), y + 5, Codex.CREAM, false);
+        y += 22;
+        if (!q.about().isEmpty()) y = g.textWithWordWrap(font, text(q.about().replace("{you}", Minecraft.getInstance().getUser().getName())), 10, y, w - 14, Codex.MUTED, false) + 4;
+        y = note(g, "▸", Codex.GOLD, q.goal(), y, w);
+        int x = press(g, mx, my, 20, y, "Show me the way", () -> { Minecraft.getInstance().player.connection.sendCommand("quest way " + q.id()); Minecraft.getInstance().gui.setScreen(null); });
+        boolean sure = q.id().equals(drop);
+        press(g, mx, my, x + 4, y, sure ? "Really give up?" : "Give up", () -> { if (sure) Minecraft.getInstance().player.connection.sendCommand("quest drop " + q.id()); drop = sure ? "" : q.id(); });
         return y + BUTTON_H + 4;
     }
+    /** The quest whose "Give up" was clicked once. */
+    private String drop = "";
     private int note(GuiGraphicsExtractor g, String mark, int color, String words, int y, int w) {
         var t = text(words); int h = font.wordWrapHeight(t, w - 24) + 7;
         g.fill(9, y, 5 + w, y + h, Codex.PANEL);
@@ -307,6 +328,7 @@ final class GuidePanel extends Screen {
         {"A present! A golden pig!", "**Present:** touch it. {+It is full of prizes!}\n**Golden pig:** hit it! Every hit drops treasure. **Hit 8** is the big one. It runs away after a while, so be quick."},
         {"What is the Gobbler?", "A **prize machine**. Put it down and **right-click** it with a **Lucky Token**. {+You always win something.} Get tokens from **presents**, the **golden pig** and by beating **5 monsters in a row**."},
         {"Is there a story?", "Yes! Your **first story** starts by itself in the city **Veyr** and shows you around. At the end you get a **Homelight**. **Side stories** wait in other cities. Talk to people with a gold **!** over their head.\nClick **Story** up here to read what happened and what to do now. Type **/story** and {+lights show you the way}."},
+        {"Somebody gave me a quest", "It stands at the top of **Story**, up here. Type **/quest** and {+lights show you the way}.\n**Looking for a hidden spot?** Read the riddle. {+Warmer} means you are close. Stand on the spot and **hold %key.sneak%** to dig it up."},
         {"Where is the city?", "In a new world you start in **Veyr**. It is at **X 0, Z 0**. **Shops and stalls** stand round the tower, the **Guild** just west, the **forge** south. **Homes** are far west, the **palace** north, the **harbour** east. {+Monsters can't hurt you there, and you lose nothing if you die.} {-You can't dig or build there.} No city? Then your world is older than the city."},
         {"How do I join a Great House?", "Eight **Great Houses** stand beside the palace in **Veyr**. {+Anyone can join one.}\n**1.** Do a **favour** for **3 people** in the city. Right-click them and click **Can I help you?**\n**2.** Ask **Oswin Vale** in the palace to make you a **citizen**.\n**3.** Talk to the **Head** of a house and do the **first task**.\nThen do **house work** every day to rise from **Member** to **Fellow** and **Steward**. Each house gives you something: more crops, more ore, better forging. Type **/veyr** to see all eight."},
         {"The ground is shaking!", "An **earthquake**! {+Run to a flat, open place.} Stay away from cliffs. Is a mountain **smoking**? {-Run! It is a volcano.}"},

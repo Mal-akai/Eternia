@@ -76,6 +76,7 @@ public final class Messages {
         boolean same(Card c) { return voice == c.voice && title.equals(c.title) && sender.equals(c.sender) && text.getString().equals(c.text.getString()); }
         /** What to do now in a story: only the newest counts, and it doesn't wait behind other news. */
         boolean goal() { return voice == Voice.STORY && title.isEmpty() && sender.equals(voice.sender); }
+        boolean follows(Card next) { return voice == Voice.STORY && next.voice == voice && !acts.isEmpty() && !same(next) && (sender.equals(next.sender) || sender.equals(next.title) || !next.acts.isEmpty() && acts.getFirst().command.equals(next.acts.getFirst().command)); }
         void lay(Font font, int most) {
             if (laid == most) return;
             laid = most;
@@ -149,6 +150,9 @@ public final class Messages {
             OMENS.add(card);
             return;
         }
+        // The next step of a story takes the place of the one before it, whose button would do the same.
+        for (var c : SHOWN) if (c.follows(card)) c.life = Math.min(c.life, c.age);
+        WAITING.removeIf(c -> c.follows(card));
         for (var c : SHOWN) if (c.same(card) && c.age < c.life) { c.times++; c.age = Math.min(c.age, 400 + c.text.getString().length() * 14f); return; }
         for (var c : WAITING) if (c.same(card)) { c.times++; return; }
         if (!card.goal()) { WAITING.add(card); return; }

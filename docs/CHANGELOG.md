@@ -17,6 +17,17 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# Make your own stories and treasure hunts — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Guide: [STORY_TOOLS.md](STORY_TOOLS.md).
+
+- **A new Stories page in the admin panel** (key I). No coding: buttons, and a box to write in.
+- **Your own characters:** place them anywhere, dress them, write what they say and what players can ask them.
+- **Your own quests:** talk, bring, fight, go and **find something hidden**, in any order, with coins, Guild points and items as a reward.
+- **Treasure hunts:** stand on a spot, write a riddle, invite everyone. Players hear **warmer** and **colder**, and **the first one to dig it up wins**.
+- **Special items:** give anything a name, a story, a shine and **powers**, and let a quest hand it out.
+- Players: **/quest** lights the way, and the **Story** page in the Codex shows what you are doing.
+
 # Spell effects in detailed pixel art — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys.
@@ -24,6 +35,9 @@ Author: Claude. Requested by GOD/Noxys.
 - **Spell effects are now pixel art**, drawn pixel by pixel with many shades instead of flat cartoon shapes.
 - **Gravity** opens a black hole, **space** tears the sky open, **acid** pools and eats itself away, **darkness** burns as black fire, **light** bursts into fine rays, **sound** jumps like a loud note, **healing** climbs in ribbons and leaves, **poison** boils and bubbles.
 - **Fire, water and earth** have new flames, splashes, dust and stone. Punches throw hard slivers of light and grit.
+- **Ice, lightning and wind** keep their designs, now in the same pixels.
+- **Dragon breath**, all 12 elements, and what you see when **you** breathe it. Eyes, moons and triangles are gone from the stream; torn scraps of the element fly in it instead.
+- **Shooting stars**: pixel fire, finer flashes and real billows of smoke where they land.
 
 # Messages that feel real — 1 Jan 2027
 
