@@ -703,4 +703,68 @@ def parcel():
     a.box('box', [-7, 0, -6], [14, 13, 12], 'card'); a.box('box', [-7.4, 5, -6.4], [14.8, 2.6, 12.8], 'tape'); a.box('box', [-1.4, -.3, -6.5], [2.8, 13.6, 13], 'tape', t=.3); a.box('box', [2, 8, -6.9], [4.4, 3.6, .8], 'paper'); a.box('box', [2.8, 9, -7.1], [2.8, .8, .6], 'ink'); [a.box('box', [x, 13, -2], [5, 2.4, 4], 'tape', [0, 0, r], t=.6) for x, r in ((-5, 20), (0, -20))]; a.bar('box', (5, 13, 3), (7, 17, 4), 1, 1, 'ink'); a.box('box', [6, 16.4, 3], [2, 2, 2], 'fuse')
     return a, {'idle': clip(.8, True, {('box', R): lambda t: (360 * t / .8, 0, 0)}, .05)}
 
-ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum, weathercock, curfew, cumulonimbaa, raccoonteur, moomentum, bill)
+# ---------------------------------------------------------------- Checkmate: a chess knight as tall as a house, white on one side and black on the other
+def checkmate():
+    a = Sculpt({**BASE, 'white': ('plate', ramp('6e6250 968a72 beb294 ddd3b8 f1ead6 fbf8ec ffffff')), 'black': ('plate', ramp('08070c 121019 1f1b2a 302a3e 463e56 665d78 958ca6')), 'felt': ('fur', ramp('0e2a1c 164430 226046 34805e 52a27c 84c6a2')), 'gold': GOLD,
+                'eye': ('eye', ramp('5a1404 a8340c f0782c ffbe60 fff0c0')), 'rune': ('glow', ramp('7a2a08 c8581a ff9a3c ffd080 fff4d8'))})
+    a.bone('root'); a.bone('body', 'root', (0, 4, 0)); a.bone('neck', 'body', (0, 37, 2)); a.bone('head', 'neck', (0, 66, -2)); a.bone('jaw', 'head', (0, 62, -14)); a.bone('ear_{s}', 'head', (4, 76, 0)); a.bone('crown', 'head', (0, 84, -2)); a.bone('pawn_{s}', 'root', (30, 26, -8))
+    def half(bone, o, s, rot=(0, 0, 0), piv=None, **k):
+        """A box that is white on his left and black on his right."""
+        for m, mat in ((1, 'white'), (-1, 'black')): a.box(bone, [0 if m > 0 else -s[0] / 2, o[1], o[2]], [s[0] / 2, s[1], s[2]], mat, rot, piv or (0, o[1] + s[1] / 2, o[2] + s[2] / 2), **k)
+    def disc(bone, y, h, r, mat=None, **k):
+        for x, z in ((1, .42), (.92, .7), (.7, .92), (.42, 1)):
+            o, s = [-r * x, y, -r * z], [2 * r * x, h, 2 * r * z]
+            if mat: a.box(bone, o, s, mat, **k)
+            else: half(bone, o, s, **k)
+    def trunk(bone, pts, **k):
+        for p, q in zip(pts, pts[1:]):
+            w, h = (p[3] + q[3]) / 2, (p[4] + q[4]) / 2
+            for fw, fh in ((.66, 1), (1, .62), (.86, .84)):
+                for m, mat in ((1, 'white'), (-1, 'black')): a.bar(bone, (m * w * fw / 4, p[1], p[2]), (m * w * fw / 4, q[1], q[2]), w * fw / 2, h * fh, mat, 1, **k)
+    # The foot of the piece: felt below, turned rings, a gold band of small squares.
+    disc('body', 0, 2, 20, 'felt'); disc('body', 2, 6, 21); disc('body', 8, 2, 19, t=.8); disc('body', 10, 3, 17, 'gold'); disc('body', 13, 4, 18); disc('body', 17, 6, 14.6); disc('body', 23, 7, 12.4); disc('body', 30, 3, 15, t=.4); disc('body', 33, 2.4, 16.4, 'gold'); disc('body', 35.4, 3, 14)
+    for k in range(16):
+        g = k * TAU / 16; x, z = 20.6 * S(g), -20.6 * C(g); a.box('body', [x - 2, 3, z - 1], [4, 4, 2], 'black' if (k % 2) else 'white', [0, -math.degrees(g), 0], t=.5)
+    for k in range(8): g = k * TAU / 8 + .2; a.box('body', [13.6 * S(g) - 1, 18.4, -13.6 * C(g) - 1.6], [2, 3, 2], 'rune', [0, -math.degrees(g), 0])
+    # Neck and head of a horse, cut from two stones.
+    trunk('neck', [(0, 36, 2, 24, 25), (0, 46, 4.4, 21, 24), (0, 56, 4, 18, 21), (0, 66, 0, 16, 18)]); disc('neck', 41, 2.4, 13.4, 'gold')
+    for y, z, l in ((72, 9.5, 9), (66, 12.6, 10), (59, 15, 10), (52, 16, 9), (46, 15.4, 7)):
+        half('neck', [0, y - l, z - 3], [5, l, 6], [-24, 0, 0], (0, y, z), t=.6); half('neck', [0, y - l + 2, z + 1.6], [3, l - 3, 3.4], [-24, 0, 0], (0, y, z), t=1.2)
+    trunk('head', [(0, 69, 4, 16, 17), (0, 71, -5, 16, 16), (0, 67, -15, 13, 13), (0, 62, -23, 11.4, 10)]); half('head', [0, 58, -28.4], [10.4, 8, 6], [18, 0, 0], t=.3); [a.box('head', [x - 1, 61, -29.4], [2, 2.2, 1.4], 'eye', [18, 0, 0], t=-1.5) for x in (-3, 3)]
+    half('jaw', [0, 55.6, -24], [9, 4.4, 15], [14, 0, 0], t=-.5)
+    for m, mat, o in ((1, 'white', 'black'), (-1, 'black', 'white')):
+        q = (m * 8, 71, -10); a.box('head', [m * 8 - 1.2, 69.4, -12.4], [2.4, 4, 4.8], 'eye', [0, 0, 0], slit=0); a.box('head', [m * 8 - 1, 68.4, -13.4], [1.6, 6, 6.8], o, t=-1); a.box('head', [m * 7.8 - 1.6, 73, -14], [3.2, 2, 8.4], mat, [-14, 0, 0], t=.9)
+        a.box('head', [m * 7 - 1, 62, -4], [2, 9, 9], mat, [30, 0, 0], t=.5); n = 'ear_l' if m > 0 else 'ear_r'; a.horn(n, [(m * 4.4, 75, 0), (m * 5.6, 82, -1), (m * 4.8, 88, -3)], 5, 1.4, mat, t=.4); a.box(n, [m * 5 - 1, 77, -3.6], [2, 6, 1.2], 'gold')
+    for z, y in ((-4, 79), (1, 80.4), (6, 78)): half('head', [0, y - 5, z - 2.4], [4.4, 7, 5], [-20, 0, 0], t=1)
+    # Bridle of gold, with a board of nine squares on the forehead.
+    a.box('head', [-8.6, 66, -5.4], [17.2, 1.8, 2], 'gold', [0, 0, 0]); [a.box('head', [m * 8.2 - .8, 62, -18 + k * 4.4], [1.6, 1.8, 4.8], 'gold', [-28, 0, 0], t=.2) for m in (1, -1) for k in range(3)]; a.box('head', [-7, 62.6, -21.4], [14, 8.6, 2], 'gold', [-22, 0, 0], t=-.2)
+    a.box('head', [-4.4, 72, -14.6], [8.8, 8.8, 1.6], 'gold', [-52, 0, 0], (0, 76, -12)); [a.box('head', [-3.6 + 2.4 * i, 72.8 + 2.4 * j, -15.2], [2.4, 2.4, 1.2], 'black' if (i + j) % 2 else 'white', [-52, 0, 0], (0, 76, -12), t=.6) for i in range(3) for j in range(3)]
+    # The king he took stands on his brow, and turns.
+    disc('crown', 84, 1.6, 4, 'gold'); a.box('crown', [-1.6, 85.4, -3.6], [3.2, 5, 3.2], 'rune'); disc('crown', 90, 1.6, 2.8, 'gold'); a.box('crown', [-.7, 91.4, -2.7], [1.4, 5, 1.4], 'gold', t=.6); a.box('crown', [-2, 93, -2.7], [4, 1.4, 1.4], 'gold', t=.6)
+    # Two pawns do his hitting. Each has the colour of the other side.
+    for n, m, mat in (('pawn_l', 1, 'black'), ('pawn_r', -1, 'white')):
+        def ring(y, h, r, mt, **k): [a.box(n, [m * 30 - r * x, y, -8 - r * z], [2 * r * x, h, 2 * r * z], mt, **k) for x, z in ((1, .5), (.84, .84), (.5, 1))]
+        ring(12, 3, 8, mat); ring(15, 2, 6.4, 'gold'); ring(17, 9, 4.6, mat, t=.2); ring(26, 2, 6.6, mat, t=.7)
+        for y, r in ((28, 4.4), (30, 6.2), (33, 6.6), (36, 5.4)): ring(y, 3, r, mat, t=.3)
+        for x in (-2.4, 2.4): a.box(n, [m * 30 + x - .9, 32.4, -15.2], [1.8, 2.4, 1], 'eye', slit=0)
+        a.box(n, [m * 30 - 4, 35.4, -15], [8, 1.4, 1.2], mat, t=-1.2)
+    # ---- moves
+    A = {}
+    def alive(w): return {('crown', R): lambda t: (0, math.degrees(w * t), 0), ('crown', P): lambda t: (0, 1 + S(w * t), 0), ('pawn_l', P): lambda t: (0, 2 * S(w * t), 0), ('pawn_r', P): lambda t: (0, 2 * S(w * t + 2), 0), ('ear_l', R): lambda t: (0, 0, 14 * max(0, S(2 * w * t)) ** 5), ('ear_r', R): lambda t: (0, 0, -14 * max(0, S(2 * w * t + 2)) ** 5)}
+    act = lambda l, ch: clip(l, False, merge(alive(TAU / l), ch), .05)
+    A['idle'] = clip(3, True, merge(alive(TAU / 3), {('neck', R): lambda t: (2 * S(TAU * t / 3), 0, 0), ('head', R): lambda t: (3 * S(TAU * t / 3 + 1), 9 * S(TAU * t / 3), 0)}), .1)
+    hop = lambda t, l: abs(S(math.pi * t / l))
+    A['walk'] = clip(1, True, merge(alive(TAU), {('root', P): lambda t: (0, 5 * hop(t, .5), 0), ('body', R): lambda t: (0, 0, 7 * S(TAU * t)), ('neck', R): lambda t: (5 * C(TAU * 2 * t), 0, 0), ('head', R): lambda t: (-5 * C(TAU * 2 * t), 0, 0)}), .05)
+    A['pawns'] = act(1.3, {('pawn_l', P): lambda t: (-20 * hump(t, .1, .55, .85), 10 * hump(t, .05, .35, .55), 12 * hump(t, .05, .3, .45) - 38 * hump(t, .38, .55, .85)), ('pawn_r', P): lambda t: (20 * hump(t, .55, .95, 1.25), 10 * hump(t, .45, .75, .95), 12 * hump(t, .4, .7, .85) - 38 * hump(t, .78, .95, 1.25)),
+                          ('pawn_l', R): lambda t: (-70 * hump(t, .3, .55, .85), 0, 0), ('pawn_r', R): lambda t: (-70 * hump(t, .7, .95, 1.25), 0, 0), ('body', R): lambda t: (0, 12 * hump(t, .1, .55, .8) - 12 * hump(t, .55, .95, 1.25), 0), ('head', R): lambda t: (10 * hump(t, .3, .55, .8) + 10 * hump(t, .7, .95, 1.2), 0, 0)})     # .55, .95
+    squash = lambda t, *at: 1 + sum(.16 * hump(t, k - .05, k + .04, k + .25) for k in at)
+    A['gallop'] = act(1.8, {('root', Z): lambda t: [squash(t, .1, .7, 1.3), 2 - squash(t, .1, .7, 1.3), squash(t, .1, .7, 1.3)], ('neck', R): lambda t: (-18 * hump(t, .25, .45, .65) - 24 * hump(t, .85, 1.1, 1.28) + 20 * hump(t, 1.22, 1.32, 1.6), 0, 0), ('pawn_{s}', P): lambda t: (0, 10 * hump(t, .25, .45, .68) + 14 * hump(t, .85, 1.1, 1.3), 0)})     # lands at .7 and 1.3
+    A['files'] = act(2.4, {('crown', P): lambda t: (0, 10 * hold(t, .1, .5, 1.7, 2.1), 0), ('crown', R): lambda t: (0, 1080 * ease(t, 0, 2.4), 0), ('pawn_l', P): lambda t: (-30 * hold(t, .1, .5, 1.7, 2.1), 22 * hold(t, .1, .5, 1.7, 2.1), -24 * hold(t, .1, .5, 1.7, 2.1)), ('pawn_r', P): lambda t: (30 * hold(t, .1, .5, 1.7, 2.1), 22 * hold(t, .1, .5, 1.7, 2.1), 24 * hold(t, .1, .5, 1.7, 2.1)), ('neck', R): lambda t: (-16 * hold(t, .1, .5, .75, .85) + 18 * hump(t, .75, .85, 1.1) - 16 * hold(t, 1.1, 1.3, 1.55, 1.65) + 18 * hump(t, 1.55, 1.65, 2), 0, 0)})     # .8, 1.6
+    beat = (2.5, 4.0, 5.3, 6.4, 7.4)
+    A['board'] = clip(8, False, merge(alive(TAU / 2), {('root', P): lambda t: (0, 14 * hold(t, .1, .7, 7.4, 7.8) - 8 * max(hump(t, k - .15, k, k + .4) for k in beat), 0), ('root', R): lambda t: (0, 90 * sum(ease(t, k + .1, k + .5) for k in beat[:-1]), 0), ('head', R): lambda t: (-20 * hold(t, .1, .5, 1, 1.4) + 24 * max(hump(t, k - .2, k, k + .3) for k in beat), 0, 0), ('jaw', R): lambda t: (20 * hold(t, .2, .5, .9, 1.2), 0, 0), ('crown', P): lambda t: (0, 8 * hold(t, .1, .7, 7.4, 7.8), 0)}), .05)
+    A['arrive'] = clip(2, False, merge(alive(math.pi), {('root', P): lambda t: (0, 160 * (1 - ease(t, 0, .9)) + 8 * hump(t, .95, 1.1, 1.3), 0), ('root', R): lambda t: (0, 0, 9 * S(20 * t) * hump(t, .9, 1, 1.9)), ('neck', R): lambda t: (20 * hump(t, .85, 1, 1.5), 0, 0), ('pawn_{s}', P): lambda t: (0, 120 * (1 - ease(t, .5, 1.5)), 0)}), .05)
+    A['stunned'] = clip(2, True, {('root', R): lambda t: (0, 0, 78 + 4 * S(math.pi * t)), ('root', P): lambda t: (0, 19, 0), ('head', R): lambda t: (16, 14 * S(TAU * t), 0), ('jaw', R): lambda t: (16, 0, 0), ('pawn_l', P): lambda t: (-20, 4, -14), ('pawn_r', P): lambda t: (2, -18, -18), ('pawn_{s}', R): lambda t: (86, 0, 0), ('crown', R): lambda t: (0, 180 * t, 0)}, .1)
+    A['death'] = clip(3, False, {('root', R): lambda t: (0, 0, 8 * S(9 * t) * hump(t, 0, .5, 1) + 88 * ease(t, .9, 1.5) - 10 * hump(t, 1.5, 1.65, 1.85)), ('root', P): lambda t: (0, 20 * ease(t, .9, 1.5), 0), ('crown', P): lambda t: (24 * ease(t, 1.3, 2), 26 * hump(t, 1.3, 1.6, 2), 0), ('pawn_l', R): lambda t: (88 * ease(t, .2, .7), 0, 0), ('pawn_r', R): lambda t: (88 * ease(t, .4, .9), 0, 0), ('root', Z): lambda t: [max(.02, 1 - ease(t, 2.6, 3))] * 3}, .06)
+    return a, A
+
+ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum, weathercock, curfew, cumulonimbaa, raccoonteur, moomentum, bill, checkmate)

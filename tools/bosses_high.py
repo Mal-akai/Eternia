@@ -359,4 +359,41 @@ G.boss('bill', 'Bill', M.bill, {
      shapeless('minecraft:name_tag', 'golden_stamp', 'red_tape')],
     {'bill_parcel': ('Parcel', M.parcel)}, {'postage_feather': ['postage_feather']})
 
+# ---------------------------------------------------------------- Checkmate
+MARB = ramp('6e6250 968a72 beb294 ddd3b8 f1ead6 ffffff'); EBON = ramp('08070c 161322 2a2438 443c56 665d78 958ca6'); BAIZE = ramp('0e2a1c 164430 226046 34805e 52a27c 84c6a2')
+def board(a, x, y, s, n=4, t=0.):
+    for i in range(n):
+        for j in range(n): a.poly([(x + i * s, y + j * s), (x + i * s + s, y + j * s), (x + i * s + s, y + j * s + s), (x + i * s, y + j * s + s)], EBON if (i + j) % 2 else MARB, bulge=1, t=t, edge=0)
+    return a
+def piece(a, x, y, s, tones, t=0.):
+    a.poly([(x - 5 * s, y + 8 * s), (x - 4.6 * s, y + 5 * s), (x - 2 * s, y + 3.4 * s), (x - 1.8 * s, y - 2 * s), (x + 1.8 * s, y - 2 * s), (x + 2 * s, y + 3.4 * s), (x + 4.6 * s, y + 5 * s), (x + 5 * s, y + 8 * s)], tones, bulge=3 * s, t=t); a.ball(x, y - 1.6 * s, 3.4 * s, 1.1 * s, tones, t=t + .4); a.ball(x, y - 4.6 * s, 3.2 * s, 3.2 * s, tones, t=t + .3); return a
+def steed(a, x=0, y=0):
+    P = lambda *q: [(x + i, y + j) for i, j in q]
+    a.poly(P((9, 24), (9, 16), (11, 9), (15, 5), (16, 1), (19, 4), (24, 8), (29, 14), (28, 18), (24, 18), (20, 15.6), (21, 20), (23, 24)), MARB, bulge=4, contrast=4); a.poly(P((9, 24), (9, 16), (11, 9), (15, 5), (16, 1), (16.6, 6), (14, 11), (13, 17), (14, 24)), EBON, bulge=3, contrast=4, t=.2); a.ball(x + 21, y + 9.6, 1.5, 1.3, LAMP, t=.6, edge=0); return a
+def gambit():
+    a = Icon(); steed(a); a.limb([(7, 25), (25, 25)], 2.6, GOLD); a.poly([(5, 27), (27, 27), (28, 31), (4, 31)], EBON, bulge=2, t=.3); return spark(a, 5, 8, 5, LAMP)
+def revenge():
+    a = blade(MARB, EBON, GOLD, BAIZE, 6.4, ((.3, 4.4), (.5, 3.2), (.72, 4.2), (.3, -4.4), (.5, -3.2), (.72, -4.2))); return piece(a, 7, 25, .55, EBON, .4)
+def opening():
+    a = Icon(); a.ball(16, 27, 11, 3.6, BAIZE, t=-.3); piece(a, 16, 18, 1.25, MARB, .2); a.limb([(10.4, 26.6), (21.6, 26.6)], 1.8, GOLD); [a.limb([(x, y), (x, y - 6)], [2, .8], LAMP, t=.4) for x, y in ((5, 20), (27, 20), (3, 12), (29, 12))]; return a
+def cmarble():
+    a = Icon(); a.poly([(3, 13), (16, 7), (29, 12), (29, 22), (17, 29), (3, 24)], MARB, bulge=3, t=-.8)
+    for k, (p, q, r, u) in enumerate((((3, 13), (9.5, 10), (16.5, 12.6), (10, 15.8)), ((9.5, 10), (16, 7), (22.5, 9.5), (16.5, 12.6)), ((10, 15.8), (16.5, 12.6), (23, 15), (17, 18.6)), ((16.5, 12.6), (22.5, 9.5), (29, 12), (23, 15)))): a.poly([p, q, r, u], MARB if k in (1, 2) else EBON, bulge=1.4, t=.9, edge=0)
+    a.poly([(3, 13), (10, 15.8), (10, 27), (3, 24)], MARB, bulge=1.6, t=-.2); a.poly([(10, 15.8), (17, 18.6), (17, 29), (10, 27)], EBON, bulge=1.6, t=.2); a.poly([(17, 18.6), (23, 15), (23, 25.6), (17, 29)], MARB, bulge=1.6, t=-1); return a.poly([(23, 15), (29, 12), (29, 22), (23, 25.6)], EBON, bulge=1.6, t=-.3)
+def mking():
+    a = Icon(); a.poly([(7, 31), (8, 27), (12, 25), (12.6, 15), (9, 11), (23, 11), (19.4, 15), (20, 25), (24, 27), (25, 31)], GOLD, bulge=4, contrast=4.4); a.ball(16, 11, 7, 2, GOLD, t=.5); a.ball(16, 20, 2, 3.4, LAMP, t=.6, edge=0); a.limb([(16, 10), (16, 1.6)], 2.4, GOLD, t=.4); a.limb([(12.6, 4.8), (19.4, 4.8)], 2.4, GOLD, t=.4); return spark(a, 26, 5, 5, LAMP)
+def cpawn():
+    a = Icon(); a.limb([(4, 24), (28, 15)], 1, EBON, edge=0); a.poly([(3, 16), (7, 13), (11, 27), (7, 29)], EBON, bulge=2.4, t=.2); a.limb([(8, 21), (20, 16)], [7, 5], EBON, t=.2); a.limb([(19, 11), (22, 20)], 2.4, EBON, t=.8); a.ball(25, 14, 5, 5, EBON, t=.3); a.limb([(15, 14.6), (17, 20.6)], 1, MARB, edge=0); return a.dots([(23, 11), (24, 11), (23, 12)], EBON, 5)
+
+G.boss('checkmate', 'Checkmate', M.checkmate, {
+    'knights_gambit': ("Knight's Gambit", gambit(), ''), 'pawns_revenge': ("Pawn's Revenge", revenge(), 'swords'), 'opening_move': ('Opening Move', opening(), ''),
+    'checkered_marble': ('Checkered Marble', cmarble(), ''), 'missing_king': ('The Missing King', mking(), 'trophy'), 'captured_pawn': ('Captured Pawn', cpawn(), '')},
+    [('knights_gambit', 1, 1), ('pawns_revenge', 1, 1, .15), ('checkered_marble', 10, 16), ('missing_king', 1, 2), ('captured_pawn', 4, 8), ('minecraft:quartz', 8, 16), ('minecraft:gold_ingot', 8, 14), ('minecraft:diamond', 3, 6), ('minecraft:emerald', 4, 9)],
+    [shaped('pawns_revenge', [' MM', 'PKM', 'SP '], M='checkered_marble', K='missing_king', P='captured_pawn', S='minecraft:stick'),
+     shapeless('opening_move', 'missing_king', 'captured_pawn', 'captured_pawn', 'minecraft:sugar', count=4),
+     shapeless('minecraft:quartz', 'checkered_marble', count=4)],
+    repairs={'checkered_marble': ['checkered_marble']})
+
+import armour_high; armour_high.add(G)
+
 if __name__ == '__main__': G.main()

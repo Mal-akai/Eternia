@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:checkered_marble",
+    "S": "eternia:captured_pawn",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:checkmate_leggings",
+    "count": 1
+  }
+}

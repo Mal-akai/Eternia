@@ -38,7 +38,7 @@ final class HighTest {
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
         boolean ok = true;
         try {
-            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> gear(w, at))) {
+            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> checkmate(w, at), () -> gear(w, at))) {
                 try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
                 clear(w, at);
             }
@@ -186,8 +186,18 @@ final class HighTest {
         String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.SENDER::get); return "Bill" + s;
     }
 
+    private static String checkmate(ServerLevel w, BlockPos at) {
+        Checkmate b = start(w, at, HighBosses.CHECKMATE, Checkmate.class); LivingEntity foe = dummy(w, at, 5); blow(w, b, foe, 5);
+        for (boolean plays : new boolean[]{false, true}) {
+            check(until(b, foe, 1500, () -> b.now().id().equals("board")) > 0, "he never lays his board"); near(foe, b.position().add(0, 0, 5)); foe.setHealth(1000); float[] got = {0};
+            until(b, foe, 170, () -> { if (b.bad(foe.position()) == plays) near(foe, Checkmate.beside(foe.position())); got[0] = Math.max(got[0], 1000 - foe.getHealth()); return b.stunned() || !b.now().id().equals("board"); });
+            check(plays ? got[0] == 0 && b.stunned() : got[0] > 5 && !b.stunned(), (plays ? "the safe squares" : "the wrong squares") + " cost " + got[0] + ", stunned " + b.stunned()); until(b, foe, 200, () -> !b.stunned());
+        }
+        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.GAMBIT::get); return "Checkmate" + s;
+    }
+
     private static String gear(ServerLevel w, BlockPos at) {
-        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL)) for (var i : b.items) {
+        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.CHECKMATE)) for (var i : b.items) {
             var id = BuiltInRegistries.ITEM.getKey(i.get()); check(HighTest.class.getResource("/assets/eternia/items/" + id.getPath() + ".json") != null, "no picture for " + id);
         }
         ServerPlayer p = Mock.join(w, "high", at.getX() + .5, at.getY(), at.getZ() + .5);
@@ -209,7 +219,9 @@ final class HighTest {
                 for (int i = 0; i < 8; i++) { if (moves) p.teleportTo(from.x + i, from.y, from.z); p.setOnGround(true); HighGear.stride(p); }
                 check(HighGear.trail(w) == (moves ? 4 : 1), (moves ? "a run" : "standing still") + " left " + HighGear.trail(w) + " blasts"); HighGear.boom(w); check(husk.getHealth() < husk.getMaxHealth(), "nothing blew up under the husk"); check(p.getHealth() >= 1 && HighGear.trail(w) == 0, "blasts were left");
             }
-            p.removeAllEffects(); HighGear.rush(p, w, husk, false); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "a rushed swing was enough for Rush Hour"); HighGear.rush(p, w, husk, true); check(p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED) && p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "Rush Hour gave nothing"); return "33 items";
+            p.setYRot(0); p.setXRot(0); Vec3 stood = p.position(); near(husk, stood.add(0, 0, 10)); husk.setHealth(husk.getMaxHealth()); husk.damageCooldownTime = 0; use(p, HighBosses.GAMBIT.get()); check(p.position().distanceTo(stood) > 8 && husk.getHealth() < husk.getMaxHealth(), "Knight's Gambit went " + p.position().distanceTo(stood) + " blocks and left the husk " + husk.getHealth());
+            for (float mine : new float[]{200, 60}) { p.setHealth(mine); husk.setHealth(husk.getMaxHealth()); husk.damageCooldownTime = 0; HighGear.underdog(p, w, husk, true); check(husk.getHealth() < husk.getMaxHealth() == mine < 100, "Pawn's Revenge with " + mine + " health left the husk " + husk.getHealth()); }
+            p.removeAllEffects(); HighGear.rush(p, w, husk, false); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "a rushed swing was enough for Rush Hour"); HighGear.rush(p, w, husk, true); check(p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED) && p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "Rush Hour gave nothing"); return "36 items";
         } finally { Mock.leave(p); }
     }
     private static void use(ServerPlayer p, net.minecraft.world.item.Item i) { var s = new ItemStack(i); p.setItemInHand(InteractionHand.MAIN_HAND, s); check(s.use(p.level(), p, InteractionHand.MAIN_HAND).consumesAction(), i + " did nothing"); }

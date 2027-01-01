@@ -274,6 +274,21 @@ final class HighGear {
     }
     static boolean notice(ServerPlayer p, ServerLevel w, ItemStack stack) { LivingEntity e = BossItem.aim(p, 24); if (e == null) { tell(p, "Look at a foe"); return false; } SOON.add(new Soon(w.getGameTime() + 40, p, w, e)); sound(p, SoundEvents.VILLAGER_WORK_CARTOGRAPHER, 2, .8f); return true; }
 
+    // ---- Checkmate --------------------------------------------------------------------------------------------
+    static boolean jump(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        Vec3 from = p.position(), d = Vec3.directionFromRotation(0, p.getYRot()), to = null; var aim = w.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(), p.getEyePosition().add(p.getLookAngle().scale(40)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        double far = aim.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? 10 : Math.min(10, aim.getLocation().subtract(from).horizontalDistance());
+        for (double k = Math.max(0, far); to == null && k >= 0; k -= .5) { Vec3 q = from.add(d.scale(k)); double y = Place.search(w, q, 5, 8); if (!Double.isNaN(y) && w.noCollision(p, p.getBoundingBox().move(q.x - from.x, y - from.y, q.z - from.z).deflate(.05))) to = new Vec3(q.x, y, q.z); }
+        if (to == null) { tell(p, "No square to land on"); return false; }
+        for (int i = 1; i < 12; i++) { Vec3 q = from.lerp(to, i / 12.0).add(0, Math.sin(i / 12.0 * Math.PI) * 3, 0); w.sendParticles(ParticleTypes.CLOUD, q.x, q.y + .5, q.z, 3, .2, .2, .2, .01); }
+        p.connection.teleport(to.x, to.y, to.z, p.getYRot(), p.getXRot()); p.resetFallDistance(); SpellFx.spawn(w, to.add(0, .1, 0), SpellFx.RING, 0xffa850, 3, 10, null, 0); w.playSound(null, net.minecraft.core.BlockPos.containing(to), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1, .8f);
+        for (LivingEntity e : foes(p, to, 3)) BossItem.harm(p, e, (float) HighBosses.CHECKMATE.gear(6), Element.EARTH); return true;
+    }
+    static void underdog(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy || p.getHealth() >= p.getMaxHealth() * .5f) return;
+        extra(p, w, foe, (float) HighBosses.CHECKMATE.gear(3), Element.NONE); sound(p, SoundEvents.PLAYER_ATTACK_CRIT, 1, .8f); w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(.7), foe.getZ(), 12, .3, .3, .3, .2);
+    }
+
     /** For the launch test. */
     static int pigeons(ServerPlayer p) { return kit(p).pigeons; }
 }

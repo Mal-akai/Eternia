@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:checkered_marble",
+    "S": "eternia:captured_pawn"
+  },
+  "result": {
+    "id": "eternia:checkmate_boots",
+    "count": 1
+  }
+}

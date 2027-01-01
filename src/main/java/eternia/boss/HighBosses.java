@@ -19,14 +19,14 @@ public final class HighBosses {
     static final int HIGH = 110;
     private static final Place.Test SUBURBS = (w, p, at) -> Capital.intersects(w, at, SUBURB) && !Capital.intersects(w, at, 8);
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL;
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, CHECKMATE;
     static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); checkmate();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -182,6 +182,23 @@ public final class HighBosses {
         b.material("hurried_hide", Rarity.UNCOMMON, "Tanned in under a minute. It shows.");
         b.material("spare_second", Rarity.RARE, "Everybody asks for one. Here it is.");
         b.material("curdled_time", Rarity.COMMON, "Best before.");
+    }
+    private static void checkmate() {
+        var b = CHECKMATE = BossSpec.of("checkmate", "Checkmate", "The Last Knight on the Board").level(48).body(Checkmate::new, 2.6f, 5.4f).color(0xffa850)
+            .arrives(Place.land(x -> x.is(BiomeTags.IS_MOUNTAIN) || x.is(BiomeTags.IS_HILL)).when(Place.NIGHT), "Something heavy just moved two squares along and one across", "**Checkmate** stands where a castle used to be, to the **{way}**.")
+            .codex("A chess knight as tall as a house, half white and half black. He won his last game, and nobody told him it was over.",
+                "When he rises into the air, **the ground becomes a chessboard**. Five times, **one colour blows up**, each time faster. **Stand on a square without a circle.** If **nobody is hit**, he falls over: **stunned for 5.5 seconds**. He **jumps like a knight**, along and then across, and the **second jump** hits harder.",
+                "**On hills and mountains, at night.**",
+                "**Knight's Gambit** jumps you over everything and lands on your foes.", "Hills and mountains, at night");
+        GAMBIT = b.special("knights_gambit", "Two along, one across, no regrets.", List.of("Use: jump up to 10 blocks ahead, over", "everything, and land for " + (int) b.gear(6) + " damage to foes", "within 3 blocks. Every 30 seconds."), 600, HighGear::jump);
+        b.weapon("pawns_revenge", 1.6, 1500, Rarity.RARE, BossSpec.mends("checkered_marble"), "Small pieces finish big games.", List.of("Full swings do " + (int) b.gear(3) + " more damage while", "you are below half health."), HighGear::underdog);
+        b.charge("opening_move", "White goes first. You are white.", List.of("Use: hit harder and run faster", "for 10 seconds."), 400, (p, w, s) -> { p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.STRENGTH, 200, 0)); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, 200, 1)); w.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), net.minecraft.sounds.SoundSource.PLAYERS, 2, 1.2f); return true; });
+        b.material("checkered_marble", Rarity.UNCOMMON, "Half of it is right. So is the other half.");
+        b.material("missing_king", Rarity.RARE, "They looked for him under the sofa for years.");
+        b.material("captured_pawn", Rarity.COMMON, "It did its best.");
+        b.armour("It looks good from both sides.", new BossArmour.Trick("Full hits do 12% more damage to foes", "who have more health than you.") {
+            @Override protected float hit(net.minecraft.server.level.ServerPlayer p, net.minecraft.server.level.ServerLevel w, net.minecraft.world.entity.LivingEntity foe, float amount, boolean full) { return full && foe.getHealth() > p.getHealth() ? amount * 1.12f : amount; }
+        });
     }
     /** The hour around sunrise and sunset. */
     static boolean twilight(long clock) { long t = Math.floorMod(clock, 24000L); return t > 11500 && t < 13800 || t > 22300 || t < 700; }
