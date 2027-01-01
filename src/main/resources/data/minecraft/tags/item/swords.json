@@ -162,6 +162,22 @@
     {
       "id": "eternia_relics:zomorrodnegar",
       "required": false
+    },
+    {
+      "id": "#eternia:bosses/land_swords",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/sea_swords",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/deep_swords",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/high_swords",
+      "required": false
     }
   ]
 }

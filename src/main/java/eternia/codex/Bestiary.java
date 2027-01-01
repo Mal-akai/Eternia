@@ -120,6 +120,7 @@ final class Bestiary {
             + "\n**Where to find it:** on **beaches**, from the second day on. A message says when one digs itself out. Bring **iron armor and a good sword**. It is a fair fight alone, and gets tougher with every friend."
             + "\n**Prize:** the **Mobile Home**. Hide in a house for 3 seconds and take 80% less damage.",
             Rentfree.HEALTH, facts(Rentfree.HEALTH, number(Rentfree.ATTACK), 0, "Beaches", "Calm until you hit it or its houses")));
+        for (var b : eternia.boss.BossSpec.all()) out.add(new Entry(Section.BOSS, b.name, b.page(), b.health(), facts(b.health(), number(b.attack()), 0, b.lives(), "Calm until you hit it")));
         dragons(out);
         var byName = new LinkedHashMap<String, Roster.Def>();
         for (var d : Roster.ALL.values()) byName.put(d.name(), d);

@@ -143,7 +143,7 @@ public final class Growth {
 
     /** A creature Eternia gives its own growth, or a boss: its soul grows, its body does not. */
     static boolean special(LivingEntity e) {
-        return e instanceof InfernoDragon || e instanceof MythicalBeast || e instanceof eternia.boss.Rentfree || e instanceof eternia.mimic.Mimic
+        return e instanceof InfernoDragon || e instanceof MythicalBeast || eternia.boss.Bosses.is(e) || e instanceof eternia.mimic.Mimic
             || e.getAttributeBaseValue(Attributes.MAX_HEALTH) >= 300;
     }
 

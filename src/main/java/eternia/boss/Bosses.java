@@ -50,8 +50,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  */
 public final class Bosses {
     private Bosses() {}
-    private static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities("eternia");
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("eternia");
+    static final DeferredRegister.Entities ENTITIES = DeferredRegister.createEntities("eternia");
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("eternia");
+    private static final DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS = DeferredRegister.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, "eternia");
 
     public static final DeferredHolder<EntityType<?>, EntityType<Rentfree>> RENTFREE = ENTITIES.registerEntityType("rentfree", Rentfree::new, MobCategory.MONSTER,
         b -> b.sized(2.6f, 3.4f).eyeHeight(2.2f).clientTrackingRange(10).updateInterval(1));
@@ -87,12 +88,17 @@ public final class Bosses {
     }
 
     public static void register(IEventBus bus) {
+        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen();
         ENTITIES.register(bus); ITEMS.register(bus);
+        TABS.register("bosses", () -> net.minecraft.world.item.CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.bosses")).icon(() -> new ItemStack(MOBILE_HOME.get()))
+            .displayItems((params, out) -> { out.accept(MOBILE_HOME.get()); BossSpec.each(b -> b.items.forEach(i -> out.accept(i.get()))); }).build());
+        TABS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(RENTFREE.get(), Rentfree.attributes().build());
+            BossSpec.each(b -> e.put(b.type.get(), b.attributes().build()));
+            BossSpec.PROPS.values().forEach(p -> e.put(p.type().get(), Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 20).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1).build()));
             e.put(VACANCY.get(), Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, Vacancy.SOLID).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1).build());
         });
-        bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent e) -> { if (e.getTabKey().identifier().toString().equals("eternia:mythical")) e.accept(MOBILE_HOME.get()); });
         NeoForge.EVENT_BUS.addListener(Bosses::tick); NeoForge.EVENT_BUS.addListener(Bosses::commands);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) BossClient.install(bus);
     }
@@ -100,12 +106,44 @@ public final class Bosses {
     // ---- being found ------------------------------------------------------------------------------------------
     /** A world this young is left alone; ticks between tries, one in so many of them works, ticks before the same player meets another, distances. */
     static final long YOUNG = 24000, TRY = 1200, AGAIN = 24000; static final int ONE_IN = 4, NEAR = 20, FAR = 52, HEARD = 96;
-    private static final String NEXT = "eternia_rentfree_next";
+    /** Ticks before the same player meets any other boss, and how near no second one turns up. */
+    static final long PAUSE = 12000; static final int APART = 160;
+    private static final String NEXT = "eternia_rentfree_next", ANY = "eternia_boss_next";
+
+    /** Everything that counts as a boss here, Rentfree included. */
+    public static boolean is(net.minecraft.world.entity.Entity e) { return e instanceof Boss || e instanceof Rentfree; }
 
     static void tick(LevelTickEvent.Post e) {
-        if (!(e.getLevel() instanceof ServerLevel w) || w.dimension() != Level.OVERWORLD || w.getGameTime() % TRY != 600) return;
+        if (!(e.getLevel() instanceof ServerLevel w) || w.getGameTime() % TRY != 600) return;
         if (w.getGameTime() < YOUNG || w.getDifficulty() == Difficulty.PEACEFUL) return;
-        for (ServerPlayer p : List.copyOf(w.players())) if (p.isAlive() && !p.isSpectator() && w.getRandom().nextInt(ONE_IN) == 0) meet(w, p);
+        for (ServerPlayer p : List.copyOf(w.players())) if (p.isAlive() && !p.isSpectator() && w.getRandom().nextInt(ONE_IN) == 0 && free(w, p)) come(w, p);
+    }
+    private static boolean free(ServerLevel w, ServerPlayer p) { return w.getGameTime() >= p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(ANY, 0) && w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(APART, 96, APART), Bosses::is).isEmpty(); }
+    /** One of those that fit here turns up near this player, in no particular order. */
+    private static void come(ServerLevel w, ServerPlayer p) {
+        var all = new java.util.ArrayList<BossSpec>(); BossSpec.each(b -> { if (b.place != null && b.dimension == w.dimension()) all.add(b); });
+        if (w.dimension() == Level.OVERWORLD) all.add(null);          // Rentfree, who was here before there were specs
+        java.util.Collections.shuffle(all, new java.util.Random(w.getRandom().nextLong()));
+        for (BossSpec b : all) if (b == null ? meet(w, p) != null : meet(w, p, b) != null) return;
+    }
+    private static void note(ServerPlayer p, String key, long until, ServerLevel w) {
+        var kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(key, until); kept.putLong(ANY, w.getGameTime() + PAUSE); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+    }
+    /** Looks for a fitting place near this player and lets this boss turn up there. */
+    static Boss meet(ServerLevel w, ServerPlayer p, BossSpec b) {
+        String key = "eternia_boss_next_" + b.id;
+        if (w.getGameTime() < p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(key, 0)) return null;
+        BlockPos at = b.place.find(b, w, p, w.getRandom()); if (at == null || !w.isPositionEntityTicking(at)) return null;
+        Boss it = arrive(w, Vec3.atBottomCenterOf(at), b); if (it == null) return null;
+        note(p, key, w.getGameTime() + AGAIN, w);
+        for (var q : w.players()) if (q.position().distanceTo(it.position()) < HEARD) Voice.WORLD.say(b.title, b.words.replace("{way}", way(q.position(), at))).to(q);
+        return it;
+    }
+    /** Puts a boss here, with its entrance. For a room that keeps one, call {@link Boss#hold} on it after. */
+    public static Boss arrive(ServerLevel w, Vec3 at, BossSpec b) {
+        Boss it = b.type.get().create(w, EntitySpawnReason.EVENT); if (it == null) return null;
+        float yaw = w.getRandom().nextInt(360); it.snapTo(at.x, at.y, at.z, yaw, 0); it.setYBodyRot(yaw); it.setYHeadRot(yaw); it.den = at; it.begin(Boss.ARRIVE);
+        return w.addFreshEntity(it) ? it : null;
     }
     /** Looks for a beach near this player and lets one dig itself out there. */
     static Rentfree meet(ServerLevel w, ServerPlayer p) {
@@ -117,7 +155,7 @@ public final class Bosses {
             BlockPos at = top(w, p.blockPosition().offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
             if (!w.isPositionEntityTicking(at) || !w.getBiome(at).is(Tags.Biomes.IS_BEACH) || Math.abs(at.getY() - p.getY()) > 24 || !fits(w, at)) continue;
             Rentfree c = arrive(w, Vec3.atBottomCenterOf(at)); if (c == null) return null;
-            kept.putLong(NEXT, now + AGAIN); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+            note(p, NEXT, now + AGAIN, w);
             for (var q : w.players()) if (q.position().distanceTo(c.position()) < HEARD)
                 Voice.WORLD.say("A house just walked past", "**Something is house hunting** on the beach to the **" + way(q.position(), at) + "**.").to(q);
             return c;
@@ -135,7 +173,8 @@ public final class Bosses {
     }
     private static String way(Vec3 from, BlockPos to) {
         double dx = to.getX() + .5 - from.x, dz = to.getZ() + .5 - from.z;
-        return (Math.abs(dz) * 2 < Math.abs(dx) ? "" : dz > 0 ? "south" : "north") + (Math.abs(dx) * 2 < Math.abs(dz) ? "" : dx > 0 ? "east" : "west");
+        String ns = Math.abs(dz) * 2 < Math.abs(dx) ? "" : dz > 0 ? "south" : "north", ew = Math.abs(dx) * 2 < Math.abs(dz) ? "" : dx > 0 ? "east" : "west";
+        return ns + (ns.isEmpty() || ew.isEmpty() ? "" : "-") + ew;
     }
     /** One digs itself out here, with a home on its back and two spare ones beside it. */
     static Rentfree arrive(ServerLevel w, Vec3 at) {
@@ -146,13 +185,23 @@ public final class Bosses {
         c.furnish(w); return c;
     }
 
-    /** /boss summon rentfree | evict | move, for operators. */
+    /** /boss summon | stun | hurt | wake | move, and evict and home for Rentfree, for operators. */
     private static void commands(RegisterCommandsEvent event) {
+        var summon = Commands.literal("summon").then(Commands.literal("rentfree").executes(c -> arrive(c.getSource().getLevel(), c.getSource().getPosition()) == null ? 0 : 1));
+        BossSpec.each(b -> summon.then(Commands.literal(b.id).executes(c -> arrive(c.getSource().getLevel(), c.getSource().getPosition(), b) == null ? 0 : 1)));
         event.getDispatcher().register(Commands.literal("boss").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-            .then(Commands.literal("summon").then(Commands.literal("rentfree").executes(c -> arrive(c.getSource().getLevel(), c.getSource().getPosition()) == null ? 0 : 1)))
+            .then(summon)
+            .then(Commands.literal("stun").executes(c -> others(c.getSource().getLevel(), b -> b.stun(100))))
+            .then(Commands.literal("hurt").executes(c -> others(c.getSource().getLevel(), b -> b.setHealth(b.getHealth() * .5f))))
+            .then(Commands.literal("wake").executes(c -> { for (var p : c.getSource().getServer().getPlayerList().getPlayers()) { var kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); for (String k : List.copyOf(kept.keySet())) if (k.startsWith("eternia_boss_next") || k.equals(NEXT)) kept.remove(k); } return 1; }))
             .then(Commands.literal("evict").executes(c -> each(c.getSource().getLevel(), r -> r.evict(c.getSource().getLevel()))))
             .then(Commands.literal("home").then(Commands.argument("name", StringArgumentType.word()).executes(c -> each(c.getSource().getLevel(), r -> { for (Home h : Home.values()) if (h.id.equals(StringArgumentType.getString(c, "name"))) r.home(h); }))))
-            .then(Commands.literal("move").then(Commands.argument("name", StringArgumentType.word()).executes(c -> each(c.getSource().getLevel(), r -> { for (var m : Rentfree.Move.values()) if (m.name().toLowerCase(Locale.ROOT).equals(StringArgumentType.getString(c, "name"))) r.begin(m); })))));
+            .then(Commands.literal("move").then(Commands.argument("name", StringArgumentType.word()).executes(c -> each(c.getSource().getLevel(), r -> { for (var m : Rentfree.Move.values()) if (m.name().toLowerCase(Locale.ROOT).equals(StringArgumentType.getString(c, "name"))) r.begin(m); })
+                + others(c.getSource().getLevel(), b -> { for (var m : b.moves()) if (m.id().equals(StringArgumentType.getString(c, "name"))) b.begin(m); })))));
+    }
+    private static int others(ServerLevel w, Consumer<Boss> work) {
+        var all = new java.util.ArrayList<Boss>(); for (var e : w.getAllEntities()) if (e instanceof Boss b && b.isAlive()) all.add(b);
+        all.forEach(work); return all.size();
     }
     private static int each(ServerLevel w, Consumer<Rentfree> work) {
         var all = new java.util.ArrayList<Rentfree>(); for (var e : w.getAllEntities()) if (e instanceof Rentfree r && r.isAlive()) all.add(r);

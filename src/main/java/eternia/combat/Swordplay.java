@@ -236,6 +236,7 @@ public final class Swordplay {
     private static final Map<ServerPlayer, Integer> PLUNGED = new WeakHashMap<>();
     /** The damage a plunge swells to, while its blow is being struck. */
     private static float plunging;
+    static boolean plunging() { return plunging > 0; }
 
     /** Lands blade first on a foe below: a heavy blow that goes through a guard and takes half the fall with it. */
     static boolean plunge(ServerPlayer p, double vy) {

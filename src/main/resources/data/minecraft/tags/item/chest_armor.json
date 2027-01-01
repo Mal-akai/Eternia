@@ -2,6 +2,22 @@
   "replace": false,
   "values": [
     "eternia:hunter_chestplate",
-    "eternia:slateback_chestplate"
+    "eternia:slateback_chestplate",
+    {
+      "id": "#eternia:bosses/land_chest_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/sea_chest_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/deep_chest_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/high_chest_armor",
+      "required": false
+    }
   ]
 }
