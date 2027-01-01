@@ -30,7 +30,7 @@ public final class SeaTest {
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(200); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
         var said = new java.util.ArrayList<String>();
-        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::gear, SeaTest::toys)) {
+        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::buster, SeaTest::atoll, SeaTest::tuskwell, SeaTest::thermidor, SeaTest::plie, SeaTest::loot, SeaTest::gear, SeaTest::toys)) {
             var a = new Arena(w, at);
             try { a.build(Blocks.SNOW_BLOCK); said.add(one.apply(a)); }
             catch (Exception e) { e.printStackTrace(); said.add("FAILED: " + e); }
@@ -163,6 +163,53 @@ public final class SeaTest {
         }
         a.run(b, 120, () -> !b.stunned()); rest(foe); foe.snapTo(a.spot(0, 3)); b.provoke(foe); b.begin(b.moves().get(2)); for (int i = 0; i < 92; i++) { hate(b, foe); if (b.now() == b.moves().get(2)) for (var p : b.props(a.w)) if (p.getType() == SeaBosses.LURE.type().get()) { foe.snapTo(p.position()); foe.damageCooldownTime = 0; } step(b); }
         check(1000 - foe.getHealth() >= BossSpec.ATTACK * 1.7, "its jaws in the dark took " + (1000 - foe.getHealth())); check(b.props(a.w).isEmpty(), "lights stayed"); return "Nightcap was caught by its light";
+    }
+    private static String buster(Arena a) {
+        for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) for (int y = 0; y < 5; y++) a.w.setBlock(a.at.offset(x, y, z), Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
+        Buster b = a.boss("buster"); var foe = a.golem(0, 4); int n = 0; for (; n < 40 && b.now() != b.moves().get(3); n++) { b.begin(Boss.NONE); near(a.blow(b, foe, 10), 10, "a blow"); step(b); step(b); }
+        check(n >= 8 && n <= 14, n + " blows to fill him"); rest(foe); float was = foe.getHealth(); b.snapTo(a.spot(0, 0)); foe.snapTo(a.spot(0, 4)); a.run(b, 60, b::stunned); near(was - foe.getHealth(), BossSpec.ATTACK * 2.3, "the bang"); check(b.stunned() && b.full() == 0, "after the bang " + b.now() + " " + b.full());
+        a.run(b, 130, () -> !b.stunned()); rest(foe); b.snapTo(a.spot(0, 0)); foe.snapTo(a.spot(0, 10)); b.begin(b.moves().get(3)); a.run(b, 60, b::stunned); check(foe.getHealth() == 1000, "the bang reached ten blocks"); return "Buster burst after " + n + " blows";
+    }
+    private static String atoll(Arena a) {
+        Atoll b = a.boss("atoll"); var foe = a.golem(0, 5); near(a.blow(b, foe, 20), 5, "a blow on her shell"); foe.snapTo(b.getX(), b.getBoundingBox().maxY, b.getZ()); check(b.aboard(foe), "he is not on her back"); near(a.blow(b, foe, 20), 26, "a blow from her back");
+        // She shakes him off, unless he holds on.
+        for (boolean holds : new boolean[]{true, false}) { rest(foe); foe.setDeltaMovement(Vec3.ZERO); foe.snapTo(b.getX(), b.getBoundingBox().maxY, b.getZ()); foe.setShiftKeyDown(holds); hate(b, foe); b.begin(b.moves().get(2)); for (int i = 0; i < 26; i++) step(b); check(foe.getHealth() == 1000 == holds, (holds ? "holding on" : "standing there") + " he has " + foe.getHealth()); }
+        // And she drops one on herself.
+        rest(foe); foe.setDeltaMovement(Vec3.ZERO); foe.snapTo(b.getX(), b.getBoundingBox().maxY, b.getZ()); hate(b, foe); b.begin(b.moves().get(3)); a.run(b, 46, () -> { foe.snapTo(b.getX(), b.getBoundingBox().maxY, b.getZ()); return b.stunned(); }); check(b.stunned(), "her own coconut left her " + b.now());
+        var p = Mock.join(a.w, "sailor", a.at.getX() + .5, a.at.getY(), a.at.getZ() + 4.5); try { a.run(b, 90, () -> !b.stunned()); b.begin(Boss.NONE); b.interact(p, InteractionHand.MAIN_HAND, Vec3.ZERO); check(b.aboard(p), "a click left him at " + p.position()); } finally { Mock.leave(p); } return "Atoll was boarded";
+    }
+    private static String tuskwell(Arena a) {
+        Tuskwell b = a.boss("tuskwell"); var foe = a.golem(0, 12); b.face(foe.position(), 360); near(a.blow(b, foe, 20), 10, "a blow on his shield");
+        float was = foe.getHealth(); hate(b, foe); b.begin(b.moves().get(3)); a.run(b, 70, () -> foe.getHealth() < was); near(was - foe.getHealth(), BossSpec.ATTACK * 2, "his lance"); check(!b.stunned(), "he won and fell");
+        // Run at him and strike, and it is he who falls.
+        a.run(b, 60, () -> b.now() == Boss.NONE); rest(foe); b.calm(); b.snapTo(a.spot(0, -8)); foe.setDeltaMovement(Vec3.ZERO); foe.snapTo(a.spot(0, 6)); b.face(foe.position(), 360); foe.setYRot(180); foe.setYHeadRot(180); foe.setSprinting(true); hate(b, foe); b.begin(b.moves().get(3));
+        a.run(b, 70, () -> { if (b.now() == b.moves().get(4) && b.distanceTo(foe) < 5.5) a.blow(b, foe, 5); return b.stunned(); }); check(b.stunned() && foe.getHealth() == 1000, "the joust left him " + b.now() + " and the other " + foe.getHealth()); return "Sir Tuskwell was unseated";
+    }
+    private static String thermidor(Arena a) {
+        Thermidor b = a.boss("thermidor"); var foe = a.golem(0, 9); hate(b, foe); b.begin(b.moves().get(3)); for (int i = 0; i < 20; i++) step(b); check(b.props(a.w).size() == 1, b.props(a.w).size() + " pots");
+        a.blow(b, foe, 40); float low = b.getHealth(); b.begin(b.moves().get(4)); for (int i = 0; i < 24; i++) { hate(b, foe); step(b); } check(b.state() == 1 && b.props(a.w).isEmpty(), "he has eaten " + b.state()); near(b.getHealth() - low, b.getMaxHealth() * Thermidor.FILLS, "dinner gave back");
+        b.begin(Boss.NONE); b.calm(); b.begin(b.moves().get(3)); for (int i = 0; i < 20; i++) step(b); var pot = b.props(a.w).getFirst(); for (int i = 0; i < 12 && !pot.isRemoved(); i++) { pot.damageCooldownTime = 0; pot.hurtServer(a.w, a.w.damageSources().mobAttack(foe), 10); } step(b); step(b);
+        check(b.stunned() && b.state() == 0 && foe.hasEffect(MobEffects.STRENGTH), "without his dinner he is " + b.now() + ", fed " + b.state()); return "Thermidor lost his dinner";
+    }
+    private static String plie(Arena a) {
+        Plie b = a.boss("plie"); var foe = a.golem(0, 4); hate(b, foe); step(b); check(b.light() != null, "no light"); foe.snapTo(b.light().add(8, 0, 0)); near(a.blow(b, foe, 20), 5, "a blow from the dark"); foe.snapTo(b.light()); near(a.blow(b, foe, 10), 12, "a blow from the light");
+        for (int i = 1; i < Plie.CURTAIN; i++) a.blow(b, foe, 5); step(b); step(b); check(b.stunned(), "the curtain left her " + b.now());
+        a.run(b, 120, () -> !b.stunned()); foe.snapTo(a.spot(18, 18)); a.blow(b, foe, 40); float low = b.getHealth(); b.begin(b.moves().get(4)); for (int i = 0; i < 38; i++) { hate(b, foe); step(b); } check(b.getHealth() > low, "her bow gave nothing back"); return "Plie lost the audience";
+    }
+    private static String loot(Arena a) {
+        var p = Mock.join(a.w, "diner", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
+        try {
+            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); p.setXRot(0); p.setOnGround(true); LivingEntity one = a.golem(0, 4); p.setLastHurtMob(one);
+            for (Object[] o : new Object[][]{{"puff_piece", 63, SeaLoot.POP, 4}, {"prickle_bomb", 110, 15.0, 4}, {"coconut_bomb", 14, 9.0, 4}, {"full_tilt", 16, SeaLoot.LANCE, 2}, {"boiling_soup", 31, 7.0, 4}, {"feather_fan", 1, 3.0, 4}, {"thrown_gauntlet", 1, 2.0, 4}}) {
+                rest(one); one.snapTo(a.spot(0, (int) o[3])); one.setDeltaMovement(Vec3.ZERO); p.snapTo(a.spot(0, 0)); p.setYRot(0); p.setYHeadRot(0); p.setXRot(0); use(a, p, (String) o[0]); for (int i = 0; i < (int) o[1]; i++) { SeaGear.pass(); one.damageCooldownTime = 0; }
+                double did = 1000 - one.getHealth(), want = (double) o[2]; check(did > want * .7 && did < want * 2.2, o[0] + " did " + did + " instead of " + want); done++; for (int i = 0; i < 130; i++) SeaGear.pass();
+            }
+            rest(one); p.removeAllEffects(); p.setXRot(20); use(a, p, "spotlight"); pass(3); pass(9); check(one.hasEffect(MobEffects.WEAKNESS), "the spotlight did nothing"); done++; rest(one); use(a, p, "island_time"); check(one.hasEffect(MobEffects.SLOWNESS) && p.hasEffect(MobEffects.REGENERATION), "nobody is on island time"); done++;
+            p.removeAllEffects(); use(a, p, "chefs_kiss"); check(p.hasEffect(MobEffects.STRENGTH), "dinner did nothing"); done++;
+            // A shell on the back stops blows from behind.
+            p.removeAllEffects(); float[] lost = new float[2]; for (int i = 0; i < 2; i++) { p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(SeaBosses.SHELLBACK.get())); p.setHealth(p.getMaxHealth()); p.damageCooldownTime = 0; p.setYRot(0); one.snapTo(a.spot(0, i == 0 ? 3 : -3)); p.hurtServer(a.w, a.w.damageSources().mobAttack(one), 8); lost[i] = p.getMaxHealth() - p.getHealth(); }
+            check(lost[1] < lost[0] * .75, "from the front " + lost[0] + ", from behind " + lost[1]); done++; return done + " more things of theirs work";
+        } finally { Mock.leave(p); }
     }
     private static String toys(Arena a) {
         var p = Mock.join(a.w, "plumber", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;

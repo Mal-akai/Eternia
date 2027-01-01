@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "eternia:pocket_anchor",
-    "eternia:buck_axe"
+    "eternia:buck_axe",
+    "eternia:palm_reader",
+    "eternia:claw_cracker"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "Q",
+    "Q",
+    "I"
+  ],
+  "key": {
+    "Q": "eternia:swan_quill",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:quill_fencer",
+    "count": 1
+  }
+}

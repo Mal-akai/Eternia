@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "III",
+    "V V"
+  ],
+  "key": {
+    "W": "eternia:knightly_whisker",
+    "I": "minecraft:iron_ingot",
+    "V": "eternia:walrus_ivory"
+  },
+  "result": {
+    "id": "eternia:plumed_helm",
+    "count": 1
+  }
+}
