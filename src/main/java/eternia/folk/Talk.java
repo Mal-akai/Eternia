@@ -168,7 +168,7 @@ final class Talk {
             case "more" -> tell(p, v, page.story, page.part + 1);
             case "ways" -> {
                 var options = new ArrayList<TalkSync.Option>();
-                if (who.city().equals("veyr") && eternia.story.Story.place(p) != null) options.add(o("plot:way", "To my story", ""));
+                if (eternia.story.Story.leads(p, who.city())) options.add(o("plot:way", "To my story", ""));
                 // Whoever waits for your message comes first.
                 if (Lines.favour(Bonds.favour(p).getStringOr("id", "")) instanceof Lines.Favour f && f.carries()) options.add(o("way:to_" + f.to(), "To " + title(f.to()), ""));
                 if (Civic.letter(p) instanceof Lines.Favour f) options.add(o("way:to_" + f.to(), "To " + title(f.to()), ""));

@@ -7,6 +7,15 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# A side story in Ordel: The Empty Box — 1 Jan 2027
+
+Author: Claude, before GOD has chosen it. [STORY.md](STORY.md).
+
+- **Side stories** wait in other cities, apart from the main story. The first is in **Ordel**: a box that has been empty for thirty years starts to **rattle**. 7 steps, 1 fight, 1 choice.
+- Look for the gold **!** over Rysa Fenn in the grain store, on the High Steps.
+- **Barrow's Loaf:** one bite a day fills you right up, and it is never used up.
+- The **Story** page shows side stories too, and its button picks which one the lights follow.
+
 # A story to follow: A Cold Morning — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. Rules and how to add to it: [STORY.md](STORY.md).

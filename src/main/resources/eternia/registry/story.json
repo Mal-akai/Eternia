@@ -3,6 +3,7 @@
  "chapters": [
   {
    "id": "cold_morning", "title": "A Cold Morning", "city": "veyr", "about": "Veyr never freezes. This morning, it did.",
+   "deed": "hear what knocks under Veyr", "brief": "first heard what knocks under Veyr",
    "coins": 150, "guild": 4, "satchel": "UNCOMMON",
    "steps": [
     {"id": "roses", "kind": "talk", "to": "willa", "goal": "Talk to **Willa Hollybrook**, the gardener.", "option": "What happened here?",

@@ -151,11 +151,17 @@ public final class Townsfolk {
 
     /** Somewhere within {@code reach} of this spot, another one for everybody. */
     public static int[] around(int[] at, int n, int reach) { return new int[] {at[0] + n / 5 % (reach * 2 + 1) - reach, at[1] + n / 11 % (reach * 2 + 1) - reach}; }
-    private BlockPos place(ServerLevel l, Citizen c, String kind, int turn) {
+    /** Where the person with this id is just now: themselves if their ground is loaded, else where they were last seen or work. */
+    BlockPos whereabouts(ServerLevel l, String id) {
+        var who = Cast.PEOPLE.get(id); if (who == null || !town.ready(l)) return null;
+        var e = roster(l).all.get(who.slot());
+        return e == null ? place(l, null, "to_" + id, 0) : l.getEntity(e.id) instanceof Citizen c ? c.blockPosition() : e.at;
+    }
+    BlockPos place(ServerLevel l, Citizen c, String kind, int turn) {
         if (!town.ready(l)) return null;
         all();
-        var s = slots.get(c.slot);
-        int n = Math.floorMod(c.slot.hashCode() / 3 + turn * 7, 1 << 20);
+        var s = c == null ? null : slots.get(c.slot);
+        int n = c == null ? 0 : Math.floorMod(c.slot.hashCode() / 3 + turn * 7, 1 << 20);
         int[] at = switch (kind) {
             case "home" -> s == null ? null : s.home;
             case "work" -> s == null ? null : s.work;
@@ -171,7 +177,7 @@ public final class Townsfolk {
         };
         return at == null ? null : town.stand(l, at);
     }
-    private List<BlockPos> route(ServerLevel l, BlockPos from, BlockPos to) {
+    List<BlockPos> route(ServerLevel l, BlockPos from, BlockPos to) {
         var out = new ArrayList<BlockPos>(); var s = town.state(l);
         for (var p : town.plan().walk(s.px(from.getX(), from.getZ()), s.pz(from.getX(), from.getZ()), s.px(to.getX(), to.getZ()), s.pz(to.getX(), to.getZ()))) out.add(town.stand(l, p));
         out.add(to);

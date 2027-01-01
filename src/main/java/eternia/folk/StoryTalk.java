@@ -1,5 +1,6 @@
 package eternia.folk;
 
+import eternia.story.Plot;
 import eternia.story.Story;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -11,18 +12,20 @@ public final class StoryTalk {
     private StoryTalk() {}
     private static TalkSync.Option o(String id, String label) { return new TalkSync.Option("plot:" + id, label, ""); }
 
-    private static boolean waited(ServerPlayer p, Persona who) { return who.story() != null && who.story().id().equals(Story.target(p)); }
+    /** The story that waits at this person, or null. */
+    private static Plot.Tale waits(ServerPlayer p, Persona who) { return who.story() == null ? null : Story.waits(p, who.story().id()); }
     /** The story comes first on the page of whoever it waits at. */
-    static void menu(ServerPlayer p, Persona who, List<TalkSync.Option> out) { if (waited(p, who)) out.add(new TalkSync.Option("plot:0", Story.step(p).option(), "your story")); }
+    static void menu(ServerPlayer p, Persona who, List<TalkSync.Option> out) { var tale = waits(p, who); if (tale != null) out.add(new TalkSync.Option("plot:0", Story.step(p, tale).option(), tale.side() ? "a side story" : "your story")); }
 
     static void pick(ServerPlayer p, AbstractVillager v, Persona who, String id) {
         String what = id.substring(5);
         if (what.equals("way")) { Story.way(p); Talk.show(p, v, "You have that look. Like somebody with a **story**. {+Follow the lights.}"); return; }
-        if (!waited(p, who)) { Talk.show(p, v, "Hm? Never mind."); return; }
-        var s = Story.step(p); int last = s.pages().size() - 1;
-        if (what.equals("done") && s.choices().isEmpty()) { Story.finish(p, s.id(), ""); Talk.show(p, v, s.reply()); return; }
+        var tale = waits(p, who);
+        if (tale == null) { Talk.show(p, v, "Hm? Never mind."); return; }
+        var s = Story.step(p, tale); int last = s.pages().size() - 1;
+        if (what.equals("done") && s.choices().isEmpty()) { Story.finish(p, tale, s.id(), ""); Talk.show(p, v, s.reply()); return; }
         if (what.startsWith("pick:")) {
-            for (var c : s.choices()) if (c.id().equals(what.substring(5))) { Story.finish(p, s.id(), c.id()); Talk.show(p, v, c.reply()); return; }
+            for (var c : s.choices()) if (c.id().equals(what.substring(5))) { Story.finish(p, tale, s.id(), c.id()); Talk.show(p, v, c.reply()); return; }
             return;
         }
         if (what.equals("ask")) { Talk.show(p, v, s.ask(), s.choices().stream().map(c -> o("pick:" + c.id(), c.label())).toList(), 0, 0); return; }
