@@ -46,7 +46,7 @@ final class Training {
     /** Pure rule: adds what one exercise is worth now and returns it, or 0 if it is too soon or the soul cannot hold it. */
     static int practise(CompoundTag d, Kind kind, long now) {
         if (now < d.getLongOr(kind.next, 0L) || kind == Kind.MAGIKA && !Cultivation.monarch(d)) return 0;
-        int gain = kind.gain(d) * (struggling(d, now) ? STRONG_BONUS : 1);
+        int gain = kind.gain(d) * (struggling(d, now) ? STRONG_BONUS : 1) * eternia.admin.Party.points();
         if (Tao.ascended(d)) Tao.exercise(d, gain * eternia.power.Scaling.POINT_ENERGY);   // no more points: the same training feeds the soul
         else kind.add(d, gain);
         d.putLong(kind.next, now + PAUSE);
