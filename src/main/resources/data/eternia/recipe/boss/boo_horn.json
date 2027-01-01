@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WGW",
+    "WHW"
+  ],
+  "key": {
+    "W": "eternia:watchful_stone",
+    "G": "eternia:borrowed_grin",
+    "H": "minecraft:goat_horn"
+  },
+  "result": {
+    "id": "eternia:boo_horn",
+    "count": 1
+  }
+}

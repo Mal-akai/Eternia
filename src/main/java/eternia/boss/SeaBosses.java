@@ -28,8 +28,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 final class SeaBosses {
     private SeaBosses() {}
     static DeferredHolder<EntityType<?>, EntityType<JellyPad>> JELLY_PAD;
-    static DeferredHolder<EntityType<?>, EntityType<Minion>> PENGUARD, SNOWBALL; static BossSpec.PropType LOGJAM, LURE, FALSE_LURE;
-    static DeferredItem<Item> TUXEDO, HEADLAMP; static DeferredItem<BossItem.Weapon> BUCK_AXE, NEEDLE;
+    static DeferredHolder<EntityType<?>, EntityType<Minion>> PENGUARD, SNOWBALL; static BossSpec.PropType LOGJAM, LURE, FALSE_LURE, STEWPOT;
+    static DeferredItem<Item> TUXEDO, HEADLAMP, SHELLBACK, PLUMED_HELM, SLIPPERS; static DeferredItem<BossItem.Weapon> BUCK_AXE, NEEDLE;
     static DeferredItem<BossItem> SCARF; static DeferredItem<BossItem.Weapon> ICE_BREAKER; static DeferredItem<Item> SKATES;
 
     /** Called before the registries close. */
@@ -38,7 +38,7 @@ final class SeaBosses {
         gulpepper(); voltaire(); southpaw(); brrtha(); finn();
         PENGUARD = Bosses.ENTITIES.registerEntityType("penguard", Minion::new, MobCategory.MISC, b -> b.sized(.8f, 1.3f).fireImmune().noSave().clientTrackingRange(8).updateInterval(1));
         SNOWBALL = Bosses.ENTITIES.registerEntityType("snowball", Minion::new, MobCategory.MISC, b -> b.sized(1.5f, 1.5f).fireImmune().noSave().clientTrackingRange(8).updateInterval(1));
-        waddlesworth(); octavian(); chip(); meltdown(); nightcap();
+        waddlesworth(); octavian(); chip(); meltdown(); nightcap(); buster(); atoll(); tuskwell(); thermidor(); plie();
     }
 
     private static void gulpepper() {
@@ -190,6 +190,77 @@ final class SeaBosses {
         HEADLAMP = b.item("headlamp", p -> new Worn(p, "Fish follow you around now.", "See in the dark, under water too"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.HELMET).durability(420).repairable(BossSpec.mends("gland")).rarity(Rarity.RARE));
         NEEDLE = b.weapon("toothpick", 9.5, 2.6, 900, Rarity.RARE, BossSpec.mends("needle"), "For very big sandwiches.", List.of("Fast", "30% more damage while you stand in the dark"), null);
         b.charge("glow_jar", "The fireflies moved out. Something else moved in.", List.of("Right click: every foe within 28 blocks glows through walls for 15 seconds", "You see in the dark for a minute"), 100, SeaToys::glowJar);
+    }
+    private static void buster() {
+        var b = BossSpec.of("buster", "Buster", "Full of Himself").body(Buster::new, 2.6f, 2.6f).color(0xffb040).dull().swims()
+            .arrives(Place.water(h -> h.is(Biomes.WARM_OCEAN) || h.is(Biomes.LUKEWARM_OCEAN) || h.is(Biomes.DEEP_LUKEWARM_OCEAN), 5), "Something is taking a very deep breath", "A very round fish with a very high opinion of itself is to the **{way}**.")
+            .codex("A pufferfish who has never lost an argument, because nobody stays until the end.",
+                "**Every blow pumps him up**. Past half, his spines prick whoever strikes by hand. When he is **full he bursts**: get **7 blocks away**. Then he lies there, flat and sorry. Left alone he calms down.",
+                "**Warm oceans**.", "**Puff Piece**: swell up, shrug off **60%** of every blow, then **burst**.", "warm oceans");
+        b.special("puff_piece", "You are, in fact, kind of a big deal.", List.of("Right click: swell up for 3 seconds. Blows do 60% less, and who strikes you gets pricked", "Then you burst: 12 damage to foes within 5 blocks", "Ready again after 22 seconds"), 440, SeaLoot::puffPiece);
+        b.material("rude_quill", Rarity.UNCOMMON, "It only writes insults.");
+        b.material("doubtful_fillet", Rarity.UNCOMMON, "The chef says it is fine. The chef is sweating.");
+        b.material("deflated_ego", Rarity.RARE, "It whistles a little if you squeeze it.");
+        b.weapon("prickle_mace", 20, 1.2, 1100, Rarity.RARE, BossSpec.mends("quill"), "Hug it. Go on.", List.of("A patient strike also does 4 damage to every other foe within 2 blocks"), SeaLoot::mace);
+        b.charge("prickle_bomb", "The floor is fish.", List.of("Right click: spines all over the floor where you look, for 5 seconds", "3 damage a second to foes on it, and slows them"), 60, SeaLoot::prickleBomb);
+        b.item("risky_sushi", p -> eaten(p, "One in every none has died of it. So far.", "Resistance for 20 seconds", "Water breathing for 3 minutes"), () -> food(8, new MobEffectInstance(MobEffects.RESISTANCE, 400, 0), new MobEffectInstance(MobEffects.WATER_BREATHING, 3600, 0)));
+    }
+    private static void atoll() {
+        var b = BossSpec.of("atoll", "Atoll", "Not an Island").body(Atoll::new, 3.4f, 2.1f).color(0x48d4e4)
+            .arrives(Place.land(h -> h.is(Biomes.BEACH) || h.is(Tags.Biomes.IS_JUNGLE)).when(Place.DAY), "An island just walked ashore", "A beach with a palm tree, and legs, came out of the sea to the **{way}**.")
+            .codex("A turtle old enough to have her own beach. Sailors have marked her on maps eleven times, in eleven places.",
+                "From the ground, her shell stops **75%** of every blow. **Right-click her to climb on her back**: up there every blow does **30%** more. When she shakes, **sneak** to hold on. If a **coconut** falls while you are up there, step aside and let it hit **her**.",
+                "**Beaches and jungles, by day**.", "**Island Time**: everybody else takes it easy for 5 seconds.", "beaches and jungles by day");
+        b.special("island_time", "It is always five o'clock on her.", List.of("Right click: foes within 9 blocks are very slow and weak for 5 seconds", "Regeneration II for you, for just as long", "Ready again after 25 seconds"), 500, SeaLoot::islandTime);
+        b.material("island_shell", Rarity.UNCOMMON, "Hold it to your ear. It sighs.");
+        b.material("stubborn_coconut", Rarity.UNCOMMON, "It has beaten better hammers than yours.");
+        b.material("pocket_island", Rarity.RARE, "Population: one crab.");
+        SHELLBACK = b.item("shellback", p -> new Worn(p, "Turn around. No, the other way.", "Blows from behind do 40% less"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.CHESTPLATE).durability(620).repairable(BossSpec.mends("shell")).rarity(Rarity.RARE));
+        b.weapon("palm_reader", 22, 1, 1000, Rarity.RARE, BossSpec.mends("coconut"), "I see a great lump in your future.", List.of("A patient strike throws your foe into the air"), SeaLoot::palm);
+        b.charge("coconut_bomb", "Gravity does the rest.", List.of("Right click: throw it up to 24 blocks", "9 damage to foes within 2 blocks. They see stars and can hardly walk"), 40, SeaLoot::coconut);
+    }
+    private static void tuskwell() {
+        var b = BossSpec.of("tuskwell", "Sir Tuskwell", "Knight of the Ice Floe").body(Tuskwell::new, 2.5f, 3.6f).color(0x58a8ff)
+            .arrives(Place.land(h -> h.is(Biomes.FROZEN_OCEAN) || h.is(Biomes.DEEP_FROZEN_OCEAN) || h.is(Biomes.SNOWY_BEACH) || h.is(Biomes.SNOWY_PLAINS)).when(Place.DAY), "A horn sounds, rather badly", "A walrus in half a suit of armour demands satisfaction to the **{way}**.")
+            .codex("A walrus who read one book about knights, and ate it. He has no horse. He has not noticed.",
+                "From the front his shield stops **50%**. When he blows his horn he will **joust**: **sprint straight at him and strike as you meet**, and he is the one who falls. Or step aside and let him find a **wall**.",
+                "**Snowy plains and frozen shores, by day**.", "**Full Tilt**: charge with a lance of ice.", "snowy plains and frozen shores by day");
+        b.special("full_tilt", "Horse not included. Horse not needed.", List.of("Right click: charge 13 blocks the way you look", "13 damage to foes in the way, and they fly", "Ready again after 12 seconds"), 240, SeaLoot::fullTilt);
+        b.material("walrus_ivory", Rarity.UNCOMMON, "He grows a new one every winter. He complains every spring.");
+        b.material("knightly_whisker", Rarity.UNCOMMON, "Waxed twice a day.");
+        b.material("dented_visor", Rarity.RARE, "You should see the wall.");
+        PLUMED_HELM = b.item("plumed_helm", p -> new Worn(p, "The feather adds speed. Everybody knows that.", "Speed II while you sprint"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.HELMET).durability(440).repairable(BossSpec.mends("ivory")).rarity(Rarity.RARE));
+        b.weapon("icicle_lance", 17, 1.4, 1000, Rarity.RARE, BossSpec.mends("ivory"), "Serve cold.", List.of("A patient strike slows your foe for 1.5 seconds"), SeaLoot::lance);
+        b.charge("thrown_gauntlet", "Sir! I have another one of these.", List.of("Right click: challenges the foe you look at, up to 20 blocks away", "For 10 seconds you have Strength, they are weak and glow, and other monsters forget about you"), 200, SeaLoot::gauntlet);
+    }
+    private static void thermidor() {
+        var b = BossSpec.of("thermidor", "Thermidor", "Chef of the Day").body(Thermidor::new, 2.2f, 4.2f).color(0xff7020)
+            .arrives(Place.land(h -> h.is(Biomes.BEACH) || h.is(Biomes.STONY_SHORE) || h.is(Biomes.MANGROVE_SWAMP)).when(Place.NIGHT), "Something smells delicious", "A lobster in a chef's hat is looking for ingredients to the **{way}**. You have arms and legs. That will do.")
+            .codex("He escaped from a pot once. He kept the pot.",
+                "He puts a **pot** on the fire in the middle of the fight. Every dinner makes his blows **15%** stronger and heals him. **Knock the pot over first and you get his dinner**: food, Strength and Regeneration. It also breaks his heart.",
+                "**Beaches, stony shores and mangroves, at night**.", "**Chef's Kiss**: dinner for you and everybody on your side.", "beaches at night");
+        STEWPOT = b.prop("stewpot", 1.5f, 1.6f, 4, () -> net.minecraft.world.level.block.Blocks.CAULDRON, true);
+        b.special("chefs_kiss", "Mwah.", List.of("Right click: a hot meal for you and every player on your side within 8 blocks", "Strength for 15 seconds, Regeneration II for 5 seconds", "Ready again after 45 seconds"), 900, SeaLoot::chefsKiss);
+        b.material("red_shell", Rarity.UNCOMMON, "It was blue before the accident.");
+        b.material("secret_spice", Rarity.UNCOMMON, "It is paprika. Tell nobody.");
+        b.material("tall_toque", Rarity.RARE, "The taller the hat, the longer the wait.");
+        b.weapon("claw_cracker", 23, .95, 1200, Rarity.RARE, BossSpec.mends("red_shell"), "Poetic justice, with butter.", List.of("A patient strike sets your foe on fire for 3 seconds"), SeaLoot::cracker);
+        b.charge("boiling_soup", "Careful. Plate's hot.", List.of("Right click: throw it up to 18 blocks", "7 damage to foes within 3 blocks, and they burn for 5 seconds"), 40, SeaLoot::soup);
+        b.item("lobster_roll", p -> eaten(p, "He would want you to have it. He would not.", "Strength for 30 seconds", "Saturation"), () -> food(10, new MobEffectInstance(MobEffects.STRENGTH, 600, 0), new MobEffectInstance(MobEffects.SATURATION, 20, 0)));
+    }
+    private static void plie() {
+        var b = BossSpec.of("plie", "Pli\u00e9", "Prima Ballerina").body(Plie::new, 1.8f, 4.4f).color(0xff8cc4)
+            .arrives(Place.land(h -> h.is(Biomes.CHERRY_GROVE) || h.is(Biomes.FROZEN_RIVER) || h.is(Biomes.MEADOW)), "Somewhere, a harp", "A very tall swan is dancing to the **{way}**. Do not clap.")
+            .codex("The prettiest duckling, and she never let anyone forget it.",
+                "Only blows struck **from inside her circle of light** count in full. From the dark, **75%** is lost. The light wanders: **move with it**. **Seven blows** from the light bring the curtain down and she is stunned. If nobody joins her, she bows, and **heals**.",
+                "**Cherry groves, meadows and frozen rivers**.", "**Spotlight**: a circle where your side is strong and foes are weak.", "cherry groves and meadows");
+        b.special("spotlight", "And now: you.", List.of("Right click: a light where you look, for 10 seconds", "Strength and Speed II for your side in it. Foes in it are weak and glow", "Ready again after 35 seconds"), 700, SeaLoot::spotlight);
+        b.material("swan_quill", Rarity.UNCOMMON, "It signs autographs by itself.");
+        b.material("silk_ribbon", Rarity.UNCOMMON, "Eleven metres. All one shoe.");
+        b.material("tiny_tiara", Rarity.RARE, "She has forty. She counts them.");
+        SLIPPERS = b.item("dancing_slippers", p -> new Worn(p, "They know the steps. You don't have to.", "Jump higher", "Falls hurt 70% less"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.BOOTS).durability(460).repairable(BossSpec.mends("ribbon")).rarity(Rarity.RARE));
+        b.weapon("quill_fencer", 12, 2, 900, Rarity.RARE, BossSpec.mends("swan_quill"), "The pen is mightier. This is both.", List.of("Quick", "A patient strike gives you Speed II for 2 seconds"), SeaLoot::fencer);
+        b.charge("feather_fan", "Shoo.", List.of("Right click: blows every foe in front of you away, up to 8 blocks"), 60, SeaLoot::fan);
     }
     /** Armour with a joke and a use. */
     private static final class Worn extends Item {

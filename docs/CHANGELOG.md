@@ -24,6 +24,18 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **30 new items**: materials, trophies, five weapons and five things to eat or use, with recipes.
 - They come by themselves, near you, from the second day on. A message tells you where. **Calm until you hit them.**
 
+# Another five bosses of shores and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
+
+- **Buster, the pufferfish** (warm oceans). Every blow pumps him up until he **bursts**. Be somewhere else.
+- **Atoll, the island turtle** (beaches, jungles). **Right-click to climb on her back** and strike from there. **Sneak** to hold on.
+- **Sir Tuskwell, the walrus knight** (snow, by day). **Sprint at him** when he charges and strike: he is the one who falls.
+- **Thermidor, the lobster chef** (beaches, at night). He cooks while he fights. **Knock his pot over** and eat his dinner.
+- **Plié, the swan** (cherry groves, meadows). Only blows **from her circle of light** count in full.
+- **Each leaves a special item**: swell up and burst, island time, a charge, dinner for your side, a spotlight.
+- **35 new items**, with recipes: a turtle shell for your back, a plumed helm, dancing slippers, five weapons, five things to throw or wave, and two meals.
+
 # Five more bosses of water and ice — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).

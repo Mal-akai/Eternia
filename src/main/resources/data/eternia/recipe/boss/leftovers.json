@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:echo_fur",
+    "minecraft:chorus_fruit",
+    "minecraft:cooked_salmon",
+    "minecraft:cooked_cod"
+  ],
+  "result": {
+    "id": "eternia:leftovers",
+    "count": 4
+  }
+}

@@ -71,6 +71,30 @@ Each boss drops what its set is made of: about two fights for all four pieces, w
 
 Each also leaves two materials, a trophy (counts as an apex part in smithing), things from its home, and in 15 of 100 fights a weapon that can also be made from the materials: Royal Hayfork, Tusk Cleaver, Tongue Lash, Spine Saber, Cairn Hammer. Five things to use up are made from the rest: Crow Call, Truffle Stew, Leap Cream, Bloom Water, Stone Soup. Every group gets one prize per fighter, up to 4.
 
+## Bosses of the deep
+
+Caves, volcanoes, the Nether and the End. The same rules as above, and **each asks for another skill**. Names, numbers and items are Claude's and *provisional*.
+
+| Boss | Where | What only this one does | What beats it | Prize |
+| --- | --- | --- | --- | --- |
+| **Motherlode**, the Walking Vein | caves below height 45 | Wears three seams of ore. Each soaks up 18% of every blow and gives it a move: coal a sneeze of fire, redstone a charge, diamond a row of crystals | **Mine it**: 4 strokes of a pickaxe (or blows of 14 and more) take a seam off and stun it. Where you stand picks the seam: front coal, side redstone, back diamond. A wall stops its charge | **The Nose That Knows**: the nearest ores within 20 blocks shine through rock for 10 seconds |
+| **Peekaboo**, the Statue That Was Over There | caves below height 8 | Moves only while nobody looks. Looked at, it is stone and blows do 75% less | **Turn your back, listen for the scrape, turn round**: caught, it is helpless for 4.5 seconds and takes twice the damage. At half health it hides among two hollow copies | **Peekaboo Hands**: blind and invisible for 4 seconds, and monsters forget you |
+| **Hothead**, the Boiling Toad | within 260 blocks of a volcano, and beside lava in caves | Every blow heats it by 11%. Cold it takes 60% of a blow, at the boil 190%, and at 100% it blows up, 8 blocks wide | **Stop in time**, and let it cool. Dodge or parry the blast and it is stunned | **Bottled Temper**: fills with the damage you take, and throws it at everyone within 6 blocks |
+| **Loan Shark**, He Knows Where You Live | the Nether | Swims through solid ground, where nothing reaches it. Health it bites off is a loan | **Hit it within 10 seconds** to get the health back; too late, and it heals 2.5 times as much. **Guard or parry** its bite and it is beached | **Shady Contract**: 6 hearts now, 7 back over time. Hits pay it off |
+| **Déjà Vu**, the Cat That Walked Past Twice | the End, 600 blocks and more from the middle | Every attack happens again 3 seconds later in the same place, at 70%. So do your blows, at 30% | **Remember where it struck.** Meet an attack and its echo with a guard, parry or dodge, and it is stunned | **Yesterday's Collar**: back to where you were 5 seconds ago, with the health you had |
+
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come five weapons and tools and five other things:
+
+| Made from | Weapon or tool | And |
+| --- | --- | --- |
+| Living Ore, Mole Velvet | **Seam Ripper**, a pickaxe: up to 8 more ores of the same vein with each one | **Way Up**: hold still for 3 seconds and dig straight to the surface |
+| Watchful Stone, Borrowed Grin | **Turn Around**, a sword: 4 more damage to anyone who faces away | **Boo Horn**: enemies within 8 blocks are thrown back and lose track of you |
+| Cooled Temper, Toad Bellows | **Boiling Point**, an axe: every 5th full hit in a row bursts into flames | **Hothead Chili**: Fire Resistance for 6 minutes, Strength for 1 |
+| Gold Tooth, Repossessed Hide | **Interest Rate**, a sword: half a heart for each full hit | **Debt Collector**: a hook that pulls a foe to you, or you to something heavy |
+| Echo Fur, Twice Pearl | **Double Take**, a sword: full hits land again a second later for 3.5 | **Leftovers**: half of the time still there after you ate them |
+
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_items.py`, `icon_kit.py`.
+
 ## Bosses of water and ice
 
 The same rules as on land. Voltaire floats on the water and sinks after divers; **bring a boat**. Names, numbers and items are Claude's and *provisional*.
@@ -87,8 +111,13 @@ The same rules as on land. Voltaire floats on the water and sinks after divers; 
 | **Chip**, Licensed to Gnaw | riverbanks, taiga | **Builds walls of logs** (20% tougher for each, three at most) and fells them onto you | **Smash them**; the last one stuns him. Or stand behind one: **his own axe and logs break it**, which stuns him too | **Timber!**: a tree falls the way you look |
 | **Meltdown**, In Pieces, Thank You | snowy lands, at night or in snowfall | Comes apart into **three snowballs**. Nobody can hurt him then | **Smash the balls** (3 blows each): 5% of his health each, all three stun him. Each one left gives back 4%. Fire does 50% more | **Pull Yourself Together**: 35% of your lost health back |
 | **Nightcap**, Last Light Before Bed | deep oceans, at night | **Turns the lights out**. Four small lights, three are tricks that burst | Strike **the one that flickers**: stunned for 5 seconds. Look away from its flash | **Night Light**: blinds everybody who looks at you |
+| **Buster**, Full of Himself | warm oceans | **Every blow pumps him up**; past half, his spines prick whoever strikes by hand. Full, he **bursts** | Fill him, then be **7 blocks away**. He lies there flat for 5.5 seconds | **Puff Piece**: blows do 60% less for 3 seconds, then you burst |
+| **Atoll**, Not an Island | beaches, jungles, by day | Her shell stops 75% of every blow from the ground. You can **climb on her** | **Right-click her** and strike from her back (30% more). **Sneak** when she shakes. Let her **own coconut** hit her | **Island Time**: foes within 9 blocks are slow and weak |
+| **Sir Tuskwell**, Knight of the Ice Floe | snowy plains, frozen shores, by day | **Jousts**. His shield stops 50% from the front | **Sprint at him and strike as you meet**: he falls for 6.5 seconds. Or let him run into a wall | **Full Tilt**: charge 13 blocks with a lance of ice |
+| **Thermidor**, Chef of the Day | beaches, stony shores, mangroves, at night | **Cooks in the middle of the fight**. Each dinner makes his blows 15% stronger (three at most) and heals 5% | **Knock the pot over**: you get his dinner, he loses what he ate and is stunned | **Chef's Kiss**: dinner, Strength and Regeneration for your side |
+| **Plié**, Prima Ballerina | cherry groves, meadows, frozen rivers | A **circle of light** wanders about. Blows from the dark lose 75% | **Stand in the light**. Seven blows from there stun her. If nobody joins her she bows and heals | **Spotlight**: a circle where your side is strong and foes are weak |
 
-Each leaves two materials, a trophy (an apex part in smithing), things from its home, and in 15 of 100 fights one of the things made from its materials. Made from the materials: Whisker Rod, Hearty Gumbo, Jelly Pad, Bottled Bolt, Chitin Knuckles, Smelling Salts, Brrtha's Scarf (the cold can't tire or freeze you), Snow Globe, Ice Breaker, Ice Skates (water freezes under your feet), Tuxedo (swim much faster), Sardine Sceptre, Tin of Sardines, Pocket Anchor, Ink Bomb, Grappling Plunger (pulls you to a wall), Buck Axe, Packed Lunch, Carrot Rapier, Avalanche Ball, Hot Cocoa, Headlamp (see in the dark), Toothpick, Glow Jar. What Gulpepper can't stomach is the item tag `eternia:boss/nasty`. Code: `SeaBosses`, `SeaGear`, `SeaToys`, one class per fight; small helpers that a boss orders about are `Minion`; launch check `SeaTest`. A charge asks `Boss.cliff` before each step.
+Each leaves two materials, a trophy (an apex part in smithing), things from its home, and in 15 of 100 fights one of the things made from its materials. Made from the materials: Whisker Rod, Hearty Gumbo, Jelly Pad, Bottled Bolt, Chitin Knuckles, Smelling Salts, Brrtha's Scarf (the cold can't tire or freeze you), Snow Globe, Ice Breaker, Ice Skates (water freezes under your feet), Tuxedo (swim much faster), Sardine Sceptre, Tin of Sardines, Pocket Anchor, Ink Bomb, Grappling Plunger (pulls you to a wall), Buck Axe, Packed Lunch, Carrot Rapier, Avalanche Ball, Hot Cocoa, Headlamp (see in the dark), Toothpick, Glow Jar. What Gulpepper can't stomach is the item tag `eternia:boss/nasty`. Code: `SeaBosses`, `SeaGear`, `SeaToys`, one class per fight; small helpers that a boss orders about are `Minion`; launch check `SeaTest`. A charge asks `Boss.cliff` before each step. From the third five: Prickle Mace, Prickle Bomb, Risky Sushi, Shellback (blows from behind do 40% less), Palm Reader, Coconut Bomb, Plumed Helm (faster while you sprint), Icicle Lance, Thrown Gauntlet (a duel: other monsters forget you), Claw Cracker, Boiling Soup, Lobster Roll, Dancing Slippers (jump higher, softer falls), Quill Fencer, Feather Fan.
 
 ## Bosses of dungeons, cities and storms
 
