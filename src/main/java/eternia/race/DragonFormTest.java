@@ -18,7 +18,7 @@ public final class DragonFormTest {
     private static boolean near(double a, double b) { return Math.abs(a - b) < .02 * Math.abs(b) + .01; }
 
     private static float struck(ServerPlayer who, ServerPlayer by, eternia.power.Element element) {
-        who.setHealth(who.getMaxHealth()); who.damageCooldownTime = 0;
+        who.setHealth(who.getMaxHealth()); who.damageCooldownTime = 0; eternia.combat.Clash.fresh(who);   // four single blows, not one burst
         var source = by.damageSources().indirectMagic(by, by);
         Hit.of(source).element(element);
         float before = who.getHealth();

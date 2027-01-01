@@ -119,6 +119,7 @@ public final class Moves {
         if (!nimble(p) || Guard.reeling(p) || Guard.down(p) || Guard.poise(p) < LEAST || s != null && p.tickCount - s.at < DASH_WAIT - 2) return false;
         STEPS.put(p, s = new Step()); s.at = p.tickCount;
         letGo(p, false);
+        if (Clash.fighting(p)) p.removeEffect(eternia.power.Status.PARALYSIS);   // a way out of every hold, paid for in breath
         if (p.isUsingItem()) p.stopUsingItem();
         Guard.spend(p, Math.min(DASH, Guard.poise(p) - 1));   // a dodge never leaves you out of breath by itself
         Guard.sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, .5f, 1.7f);
@@ -144,6 +145,9 @@ public final class Moves {
         untouched(p, s, src);
     }
 
+    /** A spell without a blow would have caught them. */
+    static void slipped(ServerPlayer p, LivingEntity by) { var s = STEPS.get(p); if (s != null) untouched(p, s, p.damageSources().indirectMagic(by, by)); }
+
     /** Something would have hit. Once per dodge that gives breath back and opens whoever struck to one harder blow. */
     private static void untouched(ServerPlayer p, Step s, DamageSource src) {
         if (src.getEntity() instanceof ServerPlayer by) Clash.meet(p, by);
@@ -159,10 +163,10 @@ public final class Moves {
     }
 
     private static void hurt(LivingDamageEvent.Post e) {
-        if (e.getHealthDamage() <= 0) return;
         var src = e.getSource();
+        if (e.getHealthDamage() <= 0 && !Spar.practice(src)) return;
         // A quick blow in earnest stops a wind-up; a rushed one does not.
-        if (e.getEntity() instanceof ServerPlayer p && winding(p) && src.getDirectEntity() instanceof LivingEntity by && by == src.getEntity() && by != p && Guard.strength(src) >= .85f) {
+        if (e.getEntity() instanceof ServerPlayer p && winding(p) && !Spar.practice(src) && src.getDirectEntity() instanceof LivingEntity by && by == src.getEntity() && by != p && Guard.strength(src) >= .85f) {
             letGo(p, false); stall(p);
             Guard.say(p, "**Too slow!** They hit first", 0xffe07060); Guard.did(p, "stopped");
             if (by instanceof ServerPlayer o) { Guard.say(o, "**Stopped them!**", 0xffeac27c); Guard.did(o, "interrupt"); }
@@ -196,6 +200,8 @@ public final class Moves {
         if (speed != null) speed.removeModifier(SLOWED);
         if (pay && Clash.fighting(p)) Guard.spend(p, FEINT);
     }
+    /** Their wind-up was stopped. */
+    static void halt(ServerPlayer p) { letGo(p, false); stall(p); }
     /** Tells their client that the wind-up is over, which it can't know by itself. */
     private static void stall(ServerPlayer p) { p.resetAttackStrengthTicker(); }
 

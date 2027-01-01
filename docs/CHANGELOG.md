@@ -1,3 +1,23 @@
+# Practise fighting: "Fight me!" — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys (the sparring partner is Claude's idea). Rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#practising-alone-a-sparring-partner).
+
+- **Talk to a trainer or a watch captain and say "Fight me!"** Garran's training yard in Veyr is the place to start.
+- **First to 5 touches**, with the rules of real fights: breath, parry, dodge, heavy strikes. **Nobody gets hurt.**
+- **You can see every move coming:** sword to the side is a quick hit, over the head a heavy strike, across the chest a guard.
+- **Three levels.** The hardest fakes, dodges and strikes back. **Your first win of each gives a prize.**
+- Lose, and they tell you **the one thing to do better**.
+
+# Fair fights: no standing helpless — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#nobody-stands-helpless).
+
+- **Paralysis from a player lasts 1.5 seconds at most**, and a **dodge breaks it**. Slowness stops at level 3.
+- **A dodge in time slips curses too**, not only blows.
+- **Relics, spell scrolls and dragon swords cost breath** in a fight, like any skill.
+- **Skill explosions can't take you out in one burst** any more. Bombs still can.
+- **Fights with several players work:** when one falls, the fight goes on with the rest.
+
 # Ready-made treasure hunts and special items — 1 Jan 2027
 
 Author: Claude, for GOD to use or change. Guide: [STORY_TOOLS.md](STORY_TOOLS.md).

@@ -101,7 +101,10 @@ public final class RelicPowers {
         refill(stack, s, l);
         int left = charges(stack, s);
         if (left <= 0 && !p.isCreative()) { say(p, "The relic is spent. It wakes again at dawn.", ChatFormatting.GRAY); return false; }
+        String tired = eternia.combat.Clash.tired(p);
+        if (tired != null) { say(p, tired, ChatFormatting.GRAY); return false; }
         if (!cast(p, l, s)) return false;
+        eternia.combat.Clash.cast(p);
         if (!p.isCreative()) setCharges(stack, left - 1, dawn(l));
         p.getCooldowns().addCooldown(stack, p.isCreative() ? 20 : s.cooldown());
         return true;
