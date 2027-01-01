@@ -1,3 +1,14 @@
+# Statues of heroes — 1 Jan 2027
+
+Author: Claude. Claude's own idea, not confirmed by GOD. Everything about it: [STATUES.md](STATUES.md).
+
+- **Do something great and a city puts up a statue of you.** It wears **your own skin**, turned to stone. Defeat a dragon or a mythical beast, calm a volcano, grow a City, or be first to understand a late technology.
+- **Every city has its own stone:** marble in Veyr, green bronze in Ordel, sandstone in Thessa, iron in Keldran, oak in Harth, slate in Serevan.
+- **It waits under a sheet until the next morning.** Then the city unveils it. Later deeds are added to the plate.
+- **Your own people carve you too** and hand you the statue, to place anywhere.
+- **Lay a flower** at a hero's feet for a little luck. The hero hears of it.
+- **/statues** shows where they stand. Operators can honour anybody, or turn all of it off with **/statues off**.
+
 # Fights that need skill — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#fights-between-players).

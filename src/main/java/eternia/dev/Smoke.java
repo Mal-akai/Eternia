@@ -65,7 +65,7 @@ public final class Smoke {
         if (Boolean.getBoolean("eternia.demonlook")) return;
         if (STORY) { LOG.info("Eternia smoke: {}", eternia.folk.StoryTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (ADMIN) { LOG.info("Eternia smoke: {}", eternia.admin.AdminTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.admin.StoryToolsTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
-        if (LAND) { LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
+        if (LAND) { LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.statue.StatueTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (SETTLE) { LOG.info("Eternia smoke: {}", eternia.settle.SettleTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line); e.getServer().halt(false); return; }
         if (DEMONS || PLAYTEST || BODIES || ABILITIES || FIGHTS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
@@ -98,6 +98,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld()));
         for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line);
         LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.statue.StatueTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.settle.SettleTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.folk.StoryTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.evolution.EvolutionTest.test(e.getServer().overworld()));

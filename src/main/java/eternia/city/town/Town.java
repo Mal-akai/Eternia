@@ -167,6 +167,9 @@ public abstract class Town {
         var q = plan().places.get(place); if (q == null || !ready(l)) return null;
         return stand(l, inside ? q.in() : q.door());
     }
+    /** The first block over the ground at this spot of the plan, once the city is there; and how often the drawing was turned. */
+    public BlockPos over(ServerLevel l, int x, int z) { var s = state(l); return s.phase == Phase.READY ? new BlockPos(s.x(x, z), s.floor + plan().c.ground(x, z) + 1, s.z(x, z)) : null; }
+    public int turned(ServerLevel l) { return state(l).turn; }
     /** The free spot here, or the nearest beside it on the same floor. */
     BlockPos stand(ServerLevel l, int[] at) {
         var s = state(l); var p = new BlockPos(s.x(at[0], at[1]), s.floor + plan().c.ground(at[0], at[1]) + 1, s.z(at[0], at[1]));

@@ -22,7 +22,7 @@ GOD chose this on 31 December 2026: a city of your own, science and magic that c
 
 ## The Chronicle
 
-`Chronicle.deed(...)` writes a great deed, tells everyone online and keeps the last 200. Written now: a settlement founded or grown to a City, raiders beaten, land made or healed, a volcano put to sleep, a bomb, a dragon, mythical beast or Rentfree defeated, and who was the first to understand each technology of the last four ages. People tell about them (`Chronicle.gossip`), and passers-by recognise who did them (`Chronicle.greet`). Named lands greet whoever walks in; their maker can draw another name on the page. Read it with `/chronicle`.
+`Chronicle.deed(...)` writes a great deed, tells everyone online and keeps the last 200. Written now: a settlement founded or grown to a City, raiders beaten, land made or healed, a volcano put to sleep, a bomb, a dragon, mythical beast or Rentfree defeated, and who was the first to understand each technology of the last four ages. People tell about them (`Chronicle.gossip`), and passers-by recognise who did them (`Chronicle.greet`). Named lands greet whoever walks in; their maker can draw another name on the page. Read it with `/chronicle`. Cities put up statues for the greatest deeds: [STATUES.md](STATUES.md).
 
 ## For developers
 
