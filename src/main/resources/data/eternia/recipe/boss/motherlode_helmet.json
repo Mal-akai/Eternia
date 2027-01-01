@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:mole_velvet",
+    "S": "eternia:living_ore",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:motherlode_helmet",
+    "count": 1
+  }
+}

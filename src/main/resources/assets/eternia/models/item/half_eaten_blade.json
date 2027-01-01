@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eternia:item/boss/half_eaten_blade"
+  }
+}

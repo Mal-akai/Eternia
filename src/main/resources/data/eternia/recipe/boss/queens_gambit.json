@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I",
+    "V",
+    "S"
+  ],
+  "key": {
+    "I": "eternia:chequered_ivory",
+    "V": "eternia:royal_void",
+    "S": "minecraft:end_rod"
+  },
+  "result": {
+    "id": "eternia:queens_gambit",
+    "count": 1
+  }
+}

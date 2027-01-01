@@ -7,23 +7,14 @@ import math
 from PIL import Image
 from boss_kit import ASSETS, Group, cooked, shaped, shapeless
 from bosses_deep_items import ICONS
+from bosses_deep_more import night_bell, escargone, florence, second_opinion, soul_mate
+from bosses_deep_more_items import ICONS as MORE
+from bosses_deep_high import smelvin, hot_potato, deadline, hangover, stale_bottle, checkmate, pawn
+import bosses_deep_high_items as HIGH
+ICONS = {**ICONS, **MORE, **{k: f for k, f in vars(HIGH).items() if callable(f) and getattr(f, '__module__', '') == HIGH.__name__}}
 from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, clip, eyes, hump, lerp, limbs, ramp, CLAW, IVORY, MOSS, NOSE
 from creatures_deep import shard
-S, C, TAU, Z = math.sin, math.cos, math.tau, 'scale'
-
-def ease(t, a, b): x = max(0, min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x)
-def hold(t, a, b, c, d): return ease(t, a, b) * (1 - ease(t, c, d))
-def flip(sides, fn): return {k: fn for k in sides}
-def act(length, tracks, step=.05): return clip(length, False, tracks, step)
-def shown(bones, worn):
-    """A still pose over the body that hides every one of these bones that is not worn."""
-    return clip(1, True, {(b, Z): (lambda v: lambda t: (v, v, v))(1 if b in worn else .001) for b in bones}, 1)
-def ring(a, bone, c, r, w, mat, n=12, axis='y', gap=(), **info):
-    """A hoop of n bars round c. gap: the pieces left out."""
-    at = lambda g: (c[0] + r * S(g), c[1], c[2] + r * C(g)) if axis == 'y' else (c[0] + r * S(g), c[1] + r * C(g), c[2]) if axis == 'z' else (c[0], c[1] + r * S(g), c[2] + r * C(g))
-    for i in range(n):
-        if i not in gap: a.bar(bone, at(i * TAU / n), at((i + 1) * TAU / n), w, w, mat, w * .2, **info)
-
+from deep_kit import S, C, TAU, Z, act, ease, hold, ring, shown
 # ---------------------------------------------------------------- Motherlode: a mole as big as a cart, wearing the seam it dug through
 def motherlode():
     a = Sculpt({'fur': ('fur', ramp('0f0d14 1c1924 2d2937 433d50 5c556b 7a7289 9f97ac')), 'skin': ('plate', ramp('4a1c26 74303a a04b50 c86f6c e69c90 f8c8b8')), 'pink': ('glow', ramp('a03048 d4526a f48090 ffb0b0 ffe0d8')),
@@ -312,5 +303,53 @@ G.boss('deja_vu', 'Déjà Vu', with_clips(deja_vu, {'arrive': 'yowl', 'stunned':
     [('yesterdays_collar', 1, 1), ('tenth_life', 1, 1), ('echo_fur', 2, 4), ('twice_pearl', 2, 4), ('leftovers', 2, 4), ('minecraft:ender_pearl', 2, 6), ('minecraft:chorus_fruit', 4, 10), ('minecraft:phantom_membrane', 1, 3), ('minecraft:shulker_shell', 1, 2, .5), ('double_take', 1, 1, .15)],
     [shaped('double_take', ['P ', 'PP', 'FS'], P='twice_pearl', F='echo_fur', S='minecraft:end_rod'), shapeless('leftovers', 'echo_fur', 'minecraft:chorus_fruit', 'minecraft:cooked_salmon', 'minecraft:cooked_cod', count=4)],
     repairs={'twice_pearl': ['twice_pearl']})
+G.boss('second_opinion', 'Second Opinion', second_opinion,
+    items(spare_head=('Spare Head', 'hand'), final_say=('Final Say', 'trophy'), stubborn_hide=('Stubborn Hide', ''), split_horn=('Split Horn', ''), yea_or_nay=('Yea or Nay', 'axes'), humble_pie=('Humble Pie', '')),
+    [('spare_head', 1, 1), ('final_say', 1, 1), ('stubborn_hide', 2, 4), ('split_horn', 2, 4), ('humble_pie', 1, 2), ('minecraft:crimson_fungus', 2, 6), ('minecraft:warped_fungus', 2, 6), ('minecraft:gold_ingot', 3, 9), ('minecraft:shroomlight', 2, 5), ('minecraft:ancient_debris', 1, 1, .35), ('yea_or_nay', 1, 1, .15)],
+    [shaped('yea_or_nay', ['HSH', 'HS ', ' S '], H='split_horn', S='minecraft:stick'), shapeless('humble_pie', 'stubborn_hide', 'minecraft:crimson_fungus', 'minecraft:warped_fungus', 'minecraft:sugar', 'minecraft:egg', count=2)],
+    repairs={'split_horn': ['split_horn']})
+G.boss('soul_mate', 'Soul Mate', soul_mate,
+    items(till_death=('Till Death', 'hand'), cold_bouquet=('Cold Bouquet', 'trophy'), soul_lace=('Soul Lace', ''), tarnished_vow=('Tarnished Vow', ''), heartbreaker=('Heartbreaker', 'swords'), runaway_veil=('Runaway Veil', '')),
+    [('till_death', 1, 1), ('cold_bouquet', 1, 1), ('soul_lace', 3, 5), ('tarnished_vow', 1, 3), ('minecraft:soul_sand', 6, 14), ('minecraft:bone_block', 3, 8), ('minecraft:ghast_tear', 1, 3), ('minecraft:iron_chain', 2, 6), ('minecraft:wither_skeleton_skull', 1, 1, .2), ('heartbreaker', 1, 1, .15)],
+    [shaped('heartbreaker', ['V', 'V', 'S'], V='tarnished_vow', S='minecraft:blaze_rod'), shaped('runaway_veil', ['LLL', 'LGL', 'L L'], L='soul_lace', G='minecraft:ghast_tear')],
+    repairs={'tarnished_vow': ['tarnished_vow']})
+G.boss('florence', 'Florence Nightshade', florence,
+    items(second_aid_kit=('Second Aid Kit', 'hand'), clean_bill=('Clean Bill of Health', 'trophy'), nightshade_petal=('Nightshade Petal', ''), bandage_vine=('Bandage Vine', ''), bedside_manner=('Bedside Manner', 'swords'), placebo=('Placebo', '')),
+    [('second_aid_kit', 1, 1), ('clean_bill', 1, 1), ('nightshade_petal', 3, 5), ('bandage_vine', 2, 4), ('placebo', 2, 5), ('minecraft:glow_berries', 6, 14), ('minecraft:flowering_azalea', 1, 3), ('minecraft:spore_blossom', 1, 1, .5), ('minecraft:golden_apple', 1, 2), ('minecraft:axolotl_bucket', 1, 1, .1), ('bedside_manner', 1, 1, .15)],
+    [shaped('bedside_manner', ['N', 'P', 'V'], N='minecraft:iron_ingot', P='nightshade_petal', V='bandage_vine'), shapeless('placebo', 'nightshade_petal', 'bandage_vine', 'minecraft:sugar', 'minecraft:sugar', count=6)],
+    props={'night_bell': ('Night Bell', night_bell)}, repairs={'nightshade_petal': ['nightshade_petal']})
+G.boss('escargone', 'Snailed It', escargone,
+    items(snail_mail=('Snail Mail', 'hand'), house_key=('House Key', 'trophy'), void_slime=('Void Slime', ''), half_eaten_blade=('Half-Eaten Blade', ''), sticky_fingers=('Sticky Fingers', 'swords'), lost_and_found=('Lost and Found', '')),
+    [('snail_mail', 1, 1), ('house_key', 1, 1), ('void_slime', 3, 6), ('half_eaten_blade', 2, 4), ('minecraft:slime_ball', 4, 10), ('minecraft:iron_ingot', 4, 10), ('minecraft:chorus_fruit', 4, 10), ('minecraft:diamond', 1, 3), ('minecraft:shulker_shell', 1, 2, .5), ('sticky_fingers', 1, 1, .15)],
+    [shaped('sticky_fingers', ['B', 'B', 'V'], B='half_eaten_blade', V='void_slime'), shaped('lost_and_found', ['VBV', 'VCV', 'VVV'], V='void_slime', B='half_eaten_blade', C='minecraft:chest')],
+    repairs={'half_eaten_blade': ['half_eaten_blade']})
+
+G.boss('hangover', 'Hangover', hangover,
+    items(hair_of_the_bat=('Hair of the Bat', 'hand'), ice_bag=('Ice Bag', 'trophy'), night_fluff=('Night Fluff', ''), sore_tooth=('Sore Tooth', ''), last_call=('Last Call', 'swords'), one_for_the_road=('One for the Road', '')),
+    [('hair_of_the_bat', 1, 1), ('ice_bag', 1, 1), ('night_fluff', 3, 5), ('sore_tooth', 2, 4), ('minecraft:pointed_dripstone', 6, 14), ('minecraft:raw_copper', 8, 18), ('minecraft:glass_bottle', 3, 8), ('minecraft:honey_bottle', 1, 3), ('minecraft:diamond', 1, 3), ('last_call', 1, 1, .15)],
+    [shaped('last_call', [' G', 'TG', 'S '], G='minecraft:glass', T='sore_tooth', S='minecraft:stick'), shaped('one_for_the_road', ['T', 'F', 'B'], T='sore_tooth', F='night_fluff', B='minecraft:glass_bottle')],
+    props={'stale_bottle': ('Stale Bottle', stale_bottle)}, repairs={'sore_tooth': ['sore_tooth']})
+G.boss('smelvin', 'Smelvin', smelvin,
+    items(strike_while_hot=('Strike While Hot', 'hand'), seal_of_approval=('Seal of Approval', 'trophy'), undying_ember=('Undying Ember', ''), star_slag=('Star Slag', ''), anvil_dropper=('Anvil Dropper', 'axes'), pocket_forge=('Pocket Forge', '')),
+    [('strike_while_hot', 1, 1), ('seal_of_approval', 1, 1), ('undying_ember', 2, 4), ('star_slag', 3, 5), ('minecraft:iron_ingot', 10, 24), ('minecraft:gold_ingot', 6, 14), ('minecraft:coal_block', 2, 5), ('minecraft:diamond', 2, 5), ('minecraft:netherite_scrap', 1, 2, .5), ('anvil_dropper', 1, 1, .15)],
+    [shaped('anvil_dropper', ['SAS', ' W ', ' W '], S='star_slag', A='minecraft:anvil', W='minecraft:stick'), shaped('pocket_forge', ['SSS', 'SES', 'BBB'], S='star_slag', E='undying_ember', B='minecraft:bricks')],
+    repairs={'star_slag': ['star_slag']})
+G.boss('hot_potato', 'Hot Potato', hot_potato,
+    items(pass_it_on=('Pass It On', 'hand'), last_fuse=('Last Fuse', 'trophy'), fireproof_peel=('Fireproof Peel', ''), magma_starch=('Magma Starch', ''), masher=('Masher', 'axes'), twice_baked=('Twice Baked', '')),
+    [('pass_it_on', 1, 1), ('last_fuse', 1, 1), ('fireproof_peel', 3, 5), ('magma_starch', 2, 4), ('twice_baked', 2, 4), ('minecraft:baked_potato', 8, 20), ('minecraft:gunpowder', 6, 14), ('minecraft:magma_cream', 3, 8), ('minecraft:diamond', 2, 5), ('minecraft:ancient_debris', 1, 2, .5), ('masher', 1, 1, .15)],
+    [shaped('masher', ['MPM', ' S ', ' S '], M='magma_starch', P='fireproof_peel', S='minecraft:blaze_rod'), shapeless('twice_baked', 'magma_starch', 'minecraft:baked_potato', 'minecraft:baked_potato', 'minecraft:magma_cream', count=2)],
+    repairs={'fireproof_peel': ['fireproof_peel']})
+G.boss('deadline', 'Deadline', deadline,
+    items(five_more_minutes=('Five More Minutes', 'hand'), stopped_watch=('Stopped Watch', 'trophy'), grave_silk=('Grave Silk', ''), hour_sand=('Hour Sand', ''), overtime=('Overtime', 'axes'), snooze_button=('Snooze Button', '')),
+    [('five_more_minutes', 1, 1), ('stopped_watch', 1, 1), ('grave_silk', 3, 5), ('hour_sand', 2, 4), ('minecraft:clock', 1, 3), ('minecraft:gold_ingot', 8, 20), ('minecraft:soul_sand', 6, 14), ('minecraft:diamond', 3, 6), ('minecraft:ancient_debris', 1, 2), ('minecraft:wither_skeleton_skull', 1, 1, .5), ('overtime', 1, 1, .15)],
+    [shaped('overtime', ['DDH', '  S', ' S '], D='minecraft:diamond', H='hour_sand', S='minecraft:blaze_rod'), shaped('snooze_button', ['GRG', 'GCG', 'H H'], G='minecraft:gold_ingot', R='minecraft:redstone_block', C='minecraft:clock', H='hour_sand')],
+    repairs={'hour_sand': ['hour_sand']})
+G.boss('checkmate', 'Checkmate', checkmate,
+    items(castling=('Castling', 'hand'), fallen_crown=('Fallen Crown', 'trophy'), chequered_ivory=('Chequered Ivory', ''), royal_void=('Royal Void', ''), queens_gambit=("Queen's Gambit", 'swords'), promotion=('Promotion', '')),
+    [('castling', 1, 1), ('fallen_crown', 1, 1), ('chequered_ivory', 3, 6), ('royal_void', 2, 4), ('promotion', 2, 3), ('minecraft:ender_pearl', 6, 14), ('minecraft:shulker_shell', 2, 5), ('minecraft:diamond', 4, 9), ('minecraft:netherite_ingot', 1, 2), ('minecraft:enchanted_golden_apple', 1, 1, .5), ('queens_gambit', 1, 1, .15)],
+    [shaped('queens_gambit', ['I', 'V', 'S'], I='chequered_ivory', V='royal_void', S='minecraft:end_rod'), shapeless('promotion', 'chequered_ivory', 'royal_void', 'minecraft:gold_ingot', 'minecraft:golden_apple', count=2)],
+    props={'pawn': ('Pawn', pawn)}, repairs={'chequered_ivory': ['chequered_ivory']})
+
+import armour_deep, armour_deep_high; armour_deep.wardrobe(G)
 
 if __name__ == '__main__': G.main(); ghost()

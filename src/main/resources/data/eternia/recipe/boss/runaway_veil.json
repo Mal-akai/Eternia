@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "LGL",
+    "L L"
+  ],
+  "key": {
+    "L": "eternia:soul_lace",
+    "G": "minecraft:ghast_tear"
+  },
+  "result": {
+    "id": "eternia:runaway_veil",
+    "count": 1
+  }
+}

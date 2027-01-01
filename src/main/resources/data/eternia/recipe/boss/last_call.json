@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G",
+    "TG",
+    "S "
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "T": "eternia:sore_tooth",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:last_call",
+    "count": 1
+  }
+}

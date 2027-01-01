@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:nightshade_petal",
+    "S": "eternia:bandage_vine"
+  },
+  "result": {
+    "id": "eternia:florence_boots",
+    "count": 1
+  }
+}
