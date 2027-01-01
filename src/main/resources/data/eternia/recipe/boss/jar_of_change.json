@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:living_water",
+    "minecraft:glass_bottle",
+    "minecraft:nautilus_shell"
+  ],
+  "result": {
+    "id": "eternia:jar_of_change",
+    "count": 3
+  }
+}

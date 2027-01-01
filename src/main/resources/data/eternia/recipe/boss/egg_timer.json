@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:stopped_cog",
+    "minecraft:egg",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "eternia:egg_timer",
+    "count": 3
+  }
+}

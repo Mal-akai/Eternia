@@ -28,8 +28,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 final class SeaBosses {
     private SeaBosses() {}
     static DeferredHolder<EntityType<?>, EntityType<JellyPad>> JELLY_PAD;
-    static DeferredHolder<EntityType<?>, EntityType<Minion>> PENGUARD, SNOWBALL, KRAKARM, SERPENT, BORIS; static BossSpec.PropType LOGJAM, LURE, FALSE_LURE, STEWPOT, ICE_PILLAR;
-    static DeferredItem<Item> TUXEDO, HEADLAMP, SHELLBACK, PLUMED_HELM, SLIPPERS, LIFE_RING, WOOLLY_HAT, TWO_SCARF, KEEPERS_CAP; static DeferredItem<BossItem.Weapon> BUCK_AXE, NEEDLE;
+    static DeferredHolder<EntityType<?>, EntityType<Minion>> PENGUARD, SNOWBALL, KRAKARM, SERPENT, BORIS, BOMBSHELL; static BossSpec.PropType LOGJAM, LURE, FALSE_LURE, STEWPOT, ICE_PILLAR, MOTHLIGHT;
+    static DeferredItem<Item> TUXEDO, HEADLAMP, SHELLBACK, PLUMED_HELM, SLIPPERS, LIFE_RING, WOOLLY_HAT, TWO_SCARF, KEEPERS_CAP, PUNCTUAL_BOOTS, SILK_CLOAK, ADMIRALS_COAT, CROWN_OF_TIDES; static DeferredItem<BossItem> SECOND_THOUGHTS; static DeferredItem<BossItem.Weapon> BUCK_AXE, NEEDLE;
     static DeferredItem<BossItem> SCARF; static DeferredItem<BossItem.Weapon> ICE_BREAKER; static DeferredItem<Item> SKATES;
 
     /** Called before the registries close. */
@@ -40,7 +40,7 @@ final class SeaBosses {
         SNOWBALL = Bosses.ENTITIES.registerEntityType("snowball", Minion::new, MobCategory.MISC, b -> b.sized(1.5f, 1.5f).fireImmune().noSave().clientTrackingRange(8).updateInterval(1));
         waddlesworth(); octavian(); chip(); meltdown(); nightcap(); buster(); atoll(); tuskwell(); thermidor(); plie();
         KRAKARM = helper("krakarm", 1.1f, 4.2f); SERPENT = helper("serpent_coil", 1.9f, 1.9f); BORIS = helper("boris", 1.5f, 2.8f);
-        beamer(); aurora(); woolworth(); jormungarry(); kraig(); SeaArmour.all();
+        beamer(); aurora(); woolworth(); jormungarry(); kraig(); BOMBSHELL = helper("bombshell", .95f, 1); crocodial(); mothership(); unsinkable(); proteus(); SeaArmour.all();
     }
 
     private static DeferredHolder<EntityType<?>, EntityType<Minion>> helper(String id, float width, float height) { return Bosses.ENTITIES.registerEntityType(id, Minion::new, MobCategory.MISC, b -> b.sized(width, height).fireImmune().noSave().clientTrackingRange(8).updateInterval(1)); }
@@ -340,6 +340,63 @@ final class SeaBosses {
         b.charge("angry_bottle", "Dear sir or madam, AAAAARGH.", List.of("Right click: throw it up to 20 blocks", "Arms hold every foe within 4 blocks for 1.5 seconds: " + n(b, SeaFinds.HANDS) + " damage"), 80, SeaFinds::bottle);
         b.item("calamari_tower", p -> eaten(p, "He grows them back. He counted.", "Strength II for 20 seconds", "Resistance for 60 seconds"), () -> food(14, new MobEffectInstance(MobEffects.STRENGTH, 400, 1), new MobEffectInstance(MobEffects.RESISTANCE, 1200, 0)));
     }
+    private static void crocodial() {
+        var b = BossSpec.of("crocodial", "Crocodial", "Never Late").level(86).body(Crocodial::new, 3.4f, 2.7f).color(0x68ecf0)
+            .arrives(Place.land(h -> h.is(Biomes.SWAMP) || h.is(Biomes.MANGROVE_SWAMP) || h.is(Biomes.BEACH)).when(Place.DAY), "Something is ticking", "It has teeth, and it is on its way from the **{way}**.")
+            .codex("He ate a grandfather clock, with the grandfather's permission. Since then he is never late, because he can always go back.",
+                "Every blow pushes the **hand of his clock** on by an hour. Stop at **eleven**: who strikes then wakes the **alarm**. Strike at **twelve** and the clock **jams**. Miss it, and he **turns back time** and gets back what he lost, up to **10%**. His hide stops **40%**. At half his health every blow **falls twice**.",
+                "**Swamps, mangroves and beaches, by day**.", "**Second Thoughts**: a watch that puts you back where you were.", "swamps by day");
+        SECOND_THOUGHTS = b.item("second_thoughts", p -> new BossItem(p, null, "You would not do that again. Now you never did.", List.of("Right click: you are where you were 6 seconds ago", "You get back the health you had then, up to 40%", "Ready again after 45 seconds"), 900, false, SeaRelics::secondThoughts) { @Override boolean useful() { return false; } }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)); // not before it has been carried for a while: SeaTest tries it
+        b.material("stopped_cog", Rarity.UNCOMMON, "It is right twice a day.");
+        b.material("handbag_leather", Rarity.UNCOMMON, "He would like it back. He knows who you are.");
+        b.material("chewed_cuckoo", Rarity.RARE, "It still comes out at noon. It has seen things.");
+        PUNCTUAL_BOOTS = b.item("punctual_boots", p -> new Worn(p, "Two left feet, both on time.", "You are fast", "With over 90% health you are faster still"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.DIAMOND, ArmorType.BOOTS).durability(700).repairable(BossSpec.mends("handbag")).rarity(Rarity.RARE));
+        b.weapon("minute_hand", 1.6, 1900, Rarity.RARE, BossSpec.mends("cog"), "The hour hand got away.", List.of("A patient strike hits again a second later, for " + n(b, SeaRelics.ECHO) + " damage"), SeaRelics::minute);
+        b.charge("egg_timer", "Soft, hard, or gone.", List.of("Right click: throw it up to 16 blocks. It rings after 2 seconds", n(b, SeaRelics.RINGS) + " damage within 4 blocks, and time stops there for 1.5 seconds"), 80, SeaRelics::eggTimer);
+    }
+    private static void mothership() {
+        var b = BossSpec.of("mothership", "The Mothership", "Drawn to the Light").level(90).body(Mothership::new, 2.8f, 3.3f).color(0xb070ff)
+            .arrives(Place.land(h -> h.is(Biomes.GROVE) || h.is(Biomes.SNOWY_TAIGA) || h.is(Biomes.FROZEN_PEAKS) || h.is(Biomes.ICE_SPIKES)).when(Place.NIGHT), "The lights went out", "Something soft and very large flew over, to the **{way}**.")
+            .codex("There is no such thing as a small ice moth. There are only young ones.",
+                "Her wings stop **50%** of every blow. **Smash a lantern** and it flares up: she throws herself into the flame, whatever she was doing. **Get away from it**, then strike while her wings are **burnt**. At half her health her powder **puts lanterns out**, so don't save them.",
+                "**Groves, snowy forests and frozen peaks, at night**.", "**Plus Six**: six small moths of ice that hunt for you.", "snowy forests at night");
+        MOTHLIGHT = b.prop("mothlight", .8f, 1.9f, 2, () -> net.minecraft.world.level.block.Blocks.LANTERN, true);
+        b.special("plus_six", "You said you would bring someone.", List.of("Right click: six moths of ice fly out and hunt foes within 18 blocks", "Each bites twice: " + n(b, SeaRelics.NIP) + " damage, and the cold makes foes slow", "Ready again after 18 seconds"), 360, SeaRelics::plusSix);
+        b.material("frost_silk", Rarity.UNCOMMON, "Cool to the touch. Cool in general.");
+        b.material("moth_dust", Rarity.UNCOMMON, "Do not sneeze.");
+        b.material("burnt_antenna", Rarity.RARE, "She would do it again.");
+        SILK_CLOAK = b.item("silk_cloak", p -> new Worn(p, "Keep away from candles.", "You do not freeze", "Sneak in the air and you float down"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.DIAMOND, ArmorType.CHESTPLATE).durability(860).repairable(BossSpec.mends("silk")).rarity(Rarity.RARE));
+        b.weapon("silk_cutter", 2.4, 1900, Rarity.RARE, BossSpec.mends("silk"), "Cuts silk, wool, and conversations.", List.of("Quick", "A patient strike slows your foe for 2 seconds", "If they are slow already, it heals you by 1 heart"), SeaRelics::cutter);
+        b.charge("mothball", "Keeps off moths, curses and guests.", List.of("Right click: everything bad that is on you ends: poison, slowness, fire, cold", "So it does for friends within 6 blocks"), 200, SeaRelics::mothball);
+    }
+    private static void unsinkable() {
+        var b = BossSpec.of("unsinkable", "The Unsinkable III", "Third Time Lucky").level(94).body(Unsinkable::new, 3.8f, 4.4f).color(0x40e8a8)
+            .arrives(Place.land(h -> h.is(Biomes.BEACH) || h.is(Biomes.SNOWY_BEACH) || h.is(Biomes.STONY_SHORE)).when(Place.DAY), "A ship ran aground, and kept going", "She is rowing over land to the **{way}**. Nobody is at the oars.")
+            .codex("The first one sank. The second one sank on the way to look for the first one. This one decided to walk.",
+                "Her planks stop **60%** of every blow, but she brings you the tools. Her **cannonballs** lie there for three seconds with a burning fuse: **strike one while you look at her** and it flies back. **Three holes** and she sinks into the ground. At half her health the fuses are **shorter** and there are twice as many.",
+                "**Beaches and stony shores, by day**.", "**Full Broadside**: five guns fire where you look.", "beaches by day");
+        b.special("broadside", "It is a ship's gun. Please mind the kick.", List.of("Right click: five cannonballs land side by side where you look, up to 18 blocks away", n(b, SeaRelics.GUNS) + " damage, and foes are thrown back", "Ready again after 14 seconds"), 280, SeaRelics::broadside);
+        b.material("haunted_plank", Rarity.UNCOMMON, "It creaks when nobody steps on it.");
+        b.material("cannon_brass", Rarity.UNCOMMON, "Warm. Always a little warm.");
+        b.material("captains_log", Rarity.RARE, "Day 1: iceberg. Day 2: another iceberg. Day 3: we walk.");
+        ADMIRALS_COAT = b.item("admirals_coat", p -> new Worn(p, "Went down with the ship. Came back up.", "In water or rain: Strength", "and Resistance"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.DIAMOND, ArmorType.CHESTPLATE).durability(900).repairable(BossSpec.mends("cannon_brass")).rarity(Rarity.RARE));
+        b.weapon("boarding_party", 1.7, 2000, Rarity.RARE, BossSpec.mends("cannon_brass"), "Bring your own hat.", List.of("A patient strike steals one good effect from your foe, for up to 30 seconds", "With nothing to steal it does " + n(b, SeaRelics.LOOT) + " more damage"), SeaRelics::cutlass);
+        b.charge("loose_cannonball", "It has been told to stay. It has not listened.", List.of("Right click: it rolls the way you look and bursts at the first foe or wall", n(b, SeaRelics.ROLLS) + " damage within 3 blocks"), 50, SeaRelics::cannonball);
+    }
+    private static void proteus() {
+        var b = BossSpec.of("proteus", "Proteus", "All of the Above").level(98).body(Proteus::new, 2.9f, 5.4f).color(0x90fff8)
+            .arrives(Place.land(h -> h.is(Biomes.BEACH) || h.is(Biomes.STONY_SHORE) || h.is(Biomes.SNOWY_BEACH)).when(Place.RAIN), "The sea stood up", "It has a beard, and it is coming from the **{way}**.")
+            .codex("The old man of the sea. Ask him what he is, and he will show you: everything. Nobody has held on to him long enough to hear the rest.",
+                "He turns into a **crab**, a **shark** and an **eel**. As himself he loses only **30%** of a blow, as a beast **60%**. But when he **changes back** he glows for a second: **strike him then**, through **three changes in a row**, and he forgets how to do it. Miss one and you start again. At half his health he changes **twice without a break**.",
+                "**Beaches and stony shores, when it rains**.", "**Shape Up**: be a crab, a shark and an eel yourself.", "beaches in the rain");
+        b.special("shape_up", "You can be anything. Briefly.", List.of("Right click: you are the next beast for a moment", "Crab: " + n(b, SeaRelics.CLAWS) + " damage all round you. Shark: dash through foes, " + n(b, SeaRelics.TEETH) + " damage", "Eel: lightning on three foes, " + n(b, SeaRelics.SPARKS) + " damage each", "Ready again after 8 seconds"), 160, SeaRelics::shapeUp);
+        b.material("living_water", Rarity.UNCOMMON, "It waves at you.");
+        b.material("old_pearl", Rarity.UNCOMMON, "Older than the oyster.");
+        b.material("old_mans_beard", Rarity.RARE, "There are three fish in it. They pay rent.");
+        CROWN_OF_TIDES = b.item("crown_of_tides", p -> new Worn(p, "Heavy is the head. Also wet.", "You breathe under water", "In water or rain you see, dig and strike as if the sea helped"), () -> new Item.Properties().humanoidArmor(ArmorMaterials.NETHERITE, ArmorType.HELMET).durability(900).repairable(BossSpec.mends("pearl")).rarity(Rarity.RARE));
+        b.weapon("four_thirds", 1.1, 2200, Rarity.RARE, BossSpec.mends("pearl"), "More than enough fork for anyone.", List.of("A patient strike sends a wave 9 blocks on,", n(b, SeaRelics.TIDE) + " damage to everybody else in its way"), SeaRelics::fork);
+        b.charge("jar_of_change", "Keep the jar.", List.of("Right click: drink, and for 30 seconds you are strong, fast or tough,", "or you heal quickly for 10. You find out which"), 100, SeaRelics::jar);
+    }
     /** Armour with a joke and a use. */
     private static final class Worn extends Item {
         private final String joke; private final List<String> lines;
@@ -347,11 +404,11 @@ final class SeaBosses {
         @Override public void appendHoverText(net.minecraft.world.item.ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<net.minecraft.network.chat.Component> out, net.minecraft.world.item.TooltipFlag flag) { BossItem.tell(out, joke, lines); }
     }
 
-    @SubscribeEvent static void attributes(EntityAttributeCreationEvent e) { for (var type : List.of(JELLY_PAD.get(), PENGUARD.get(), SNOWBALL.get(), KRAKARM.get(), SERPENT.get(), BORIS.get())) e.put(type, LivingEntity.createLivingAttributes().add(Attributes.FOLLOW_RANGE, 1).add(Attributes.MAX_HEALTH, 20).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.STEP_HEIGHT, 1.1).build()); }
+    @SubscribeEvent static void attributes(EntityAttributeCreationEvent e) { for (var type : List.of(JELLY_PAD.get(), PENGUARD.get(), SNOWBALL.get(), KRAKARM.get(), SERPENT.get(), BORIS.get(), BOMBSHELL.get())) e.put(type, LivingEntity.createLivingAttributes().add(Attributes.FOLLOW_RANGE, 1).add(Attributes.MAX_HEALTH, 20).add(Attributes.KNOCKBACK_RESISTANCE, 1).add(Attributes.STEP_HEIGHT, 1.1).build()); }
 
     @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
     static final class Looks {
         private Looks() {}
-        @SubscribeEvent static void renderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) { e.registerEntityRenderer(JELLY_PAD.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .8f)); e.registerEntityRenderer(PENGUARD.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .4f)); e.registerEntityRenderer(SNOWBALL.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .7f)); e.registerEntityRenderer(KRAKARM.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .7f)); e.registerEntityRenderer(BORIS.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .8f)); e.registerEntityRenderer(SERPENT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new); }
+        @SubscribeEvent static void renderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) { e.registerEntityRenderer(JELLY_PAD.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .8f)); e.registerEntityRenderer(PENGUARD.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .4f)); e.registerEntityRenderer(SNOWBALL.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .7f)); e.registerEntityRenderer(BOMBSHELL.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .5f)); e.registerEntityRenderer(KRAKARM.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .7f)); e.registerEntityRenderer(BORIS.get(), ctx -> new eternia.model.client.GeoRenderer<>(ctx, .8f)); e.registerEntityRenderer(SERPENT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new); }
     }
 }
