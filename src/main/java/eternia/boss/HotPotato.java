@@ -71,7 +71,7 @@ public final class HotPotato extends Boss {
         w.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 2, .6, .4, .6, 0); w.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 60, 1.6, .6, 1.6, 0); SpellFx.spawn(w, at, SpellFx.FLASH, 0xffa030, 5, 14, null, 0); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 4, .6f); shake(w, 3, 0xffb060);
         holder = null; state(1); grows = tickCount + 130;
         if (has == null) { later(1, () -> { setHealth((float) Math.max(1, getHealth() - getMaxHealth() * COSTS)); stun(110); }); return; }
-        for (LivingEntity e : foes(w, 48)) if (e == has || e.distanceTo(has) < 4) if (crush(w, e, e == has ? 3 : 1.5, 1)) e.igniteForSeconds(4);
+        for (LivingEntity e : foes(w, 48)) if (e == has || e.distanceTo(has) < 4) { if (e == has) e.damageCooldownTime = 0; if (crush(w, e, e == has ? 3 : 1.5, 1)) e.igniteForSeconds(4); }
     }
 
     @Override protected Move pick(ServerLevel w, LivingEntity t, double dist, double up) {
