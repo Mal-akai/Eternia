@@ -171,7 +171,7 @@ def clip(length, loop, tracks, step=.1):
             keys = {}
             for i in range(n + 1):
                 t = i * length / n; x, y, z = fn(0. if loop and i == n else t)
-                if m < 0: x, y, z = (x, -y, -z) if channel == 'rotation' else (-x, y, z)
+                if m < 0 and channel != 'scale': x, y, z = (x, -y, -z) if channel == 'rotation' else (-x, y, z)
                 keys[f'{round(t, 3):g}'] = [round(x, 2) + 0., round(y, 2) + 0., round(z, 2) + 0.]
             out.setdefault(name.format(s=s), {})[channel] = keys
     return {'loop': loop, 'animation_length': length, 'bones': out}

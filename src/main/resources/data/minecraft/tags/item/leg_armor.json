@@ -2,6 +2,22 @@
   "replace": false,
   "values": [
     "eternia:hunter_leggings",
-    "eternia:slateback_leggings"
+    "eternia:slateback_leggings",
+    {
+      "id": "#eternia:bosses/land_leg_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/sea_leg_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/deep_leg_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/high_leg_armor",
+      "required": false
+    }
   ]
 }

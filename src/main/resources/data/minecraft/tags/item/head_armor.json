@@ -2,6 +2,22 @@
   "replace": false,
   "values": [
     "eternia:hunter_helmet",
-    "eternia:slateback_helmet"
+    "eternia:slateback_helmet",
+    {
+      "id": "#eternia:bosses/land_head_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/sea_head_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/deep_head_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/high_head_armor",
+      "required": false
+    }
   ]
 }

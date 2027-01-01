@@ -135,6 +135,14 @@ public final class Guard {
     /** Whether this hit is the riposte after a parry or a dodge. */
     private static DamageSource riposte;
     static boolean riposte(DamageSource s) { return riposte == s; }
+    /** What kind of blow this is, while it lands: "heavy", "riposte", "plunge", "shot", "quick" (a swing that waited for the weapon), "rushed", or "other" for skills and the rest. */
+    public static String kind(DamageSource s) {
+        if (Moves.heavy(s)) return "heavy";
+        if (riposte(s)) return "riposte";
+        if (s.is(DamageTypeTags.IS_PROJECTILE)) return "shot";
+        if (!(s.getDirectEntity() instanceof Player p) || !s.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)) return "other";
+        return Swordplay.plunging() ? "plunge" : strength(s) >= .8f ? "quick" : "rushed";
+    }
 
     private static State state(LivingEntity e) { return STATES.computeIfAbsent(e, x -> new State()); }
 
@@ -216,7 +224,7 @@ public final class Guard {
         s.caught = true;
         if (src.getEntity() instanceof ServerPlayer by) Clash.meet(p, by);
         if (parry) { parry(p, s, src); return; }
-        if (Moves.heavy(src) || Spar.heavy(src)) { smashed(p, Moves.striking()); return; }
+        if (Moves.heavy(src) || Spar.heavy(src) || eternia.boss.Boss.crushing(src)) { smashed(p, Moves.striking()); return; }
         did(p, "guard");
         if (sword(p)) wear(p, s, src, cost(p, src, e.getBlockedDamage()));    // shields hold for as long as vanilla lets them
     }

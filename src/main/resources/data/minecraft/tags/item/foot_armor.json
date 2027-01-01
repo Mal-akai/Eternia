@@ -2,6 +2,22 @@
   "replace": false,
   "values": [
     "eternia:hunter_boots",
-    "eternia:slateback_boots"
+    "eternia:slateback_boots",
+    {
+      "id": "#eternia:bosses/land_foot_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/sea_foot_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/deep_foot_armor",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/high_foot_armor",
+      "required": false
+    }
   ]
 }

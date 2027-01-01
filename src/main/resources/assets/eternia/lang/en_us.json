@@ -1027,5 +1027,6 @@
   "block.eternia.sign_stores": "Sign of the Pass Stores",
   "block.eternia.sign_refuge": "Sign of the Open Refuge",
   "block.eternia.sign_stone_fold": "Sign of the Stone Fold",
-  "block.eternia.hero_statue": "Hero's Statue"
+  "block.eternia.hero_statue": "Hero's Statue",
+  "itemGroup.eternia.bosses": "Eternia: Bosses"
 }
