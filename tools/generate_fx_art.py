@@ -66,8 +66,9 @@ def save_pixels(name, frames, cols):
 
 def grid(h, w, cut=.5, top=7, lift=0.): return lambda frames: pixel.plain(frames, h, w, cut, top=top, lift=lift)
 # The pictures in pixel art and how each gets there. Glow.PIXEL names the same ones.
-PIXEL = {'fire_0': pixel.fire, 'fire_1': pixel.fire, 'boom_0': pixel.blast, 'boom_1': pixel.blast, 'splash': grid(128, 128, lift=.3), 'shock': grid(48, 256, .4), 'beam': grid(128, 64, .4), 'rock': grid(64, 64, top=4), 'surge': grid(96, 192, .4),
-         'dust': lambda _: pixel.dust(), 'spray': lambda _: pixel.spray(), 'wisp': lambda _: pixel.dark()}
+PIXEL = {'fire_0': pixel.fire, 'fire_1': pixel.fire, 'boom_0': pixel.blast, 'boom_1': pixel.blast, 'splash': grid(128, 128, lift=.3), 'shock': grid(48, 256, .4), 'beam': grid(128, 64, .4), 'rock': grid(128, 128, top=4), 'surge': grid(96, 192, .4),
+         'dust': lambda _: pixel.dust(), 'spray': lambda _: pixel.spray(), 'wisp': lambda _: pixel.dark(), 'flare': lambda _: pixel.flare(), 'pulse': lambda _: pixel.pulse(), 'spiral': lambda _: pixel.mind(), 'orbit': lambda _: pixel.pull(), 'rift': lambda _: pixel.rift(), 'splat': lambda _: pixel.burn(),
+         'petals': lambda _: pixel.mend(), 'puff': lambda _: pixel.gas(), 'hit': lambda _: pixel.knock(), 'swirl': grid(192, 192, .4), 'slash': grid(32, 192, .4)}
 
 # ---- fire ----
 def fire(name, seed, wid):

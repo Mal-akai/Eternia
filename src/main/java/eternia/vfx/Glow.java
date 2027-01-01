@@ -51,7 +51,7 @@ public final class Glow {
 
     private static final Function<Identifier, RenderType> TYPES = types("eternia_glow", PIPELINE), ARTS = types("eternia_glow_art", ART), SOLIDS = types("eternia_glow_solid", SOLID), CELS = types("eternia_glow_cel", CEL), CEL_SOLIDS = types("eternia_glow_cel_solid", CEL_SOLID), PIXEL_ARTS = types("eternia_glow_pixel", PIXELS), PIXEL_SOLIDS = types("eternia_glow_pixel_solid", PIXELS_SOLID);
     /** Pictures in true pixels, a tone to each ({@code tools/pixel_art.py}). */
-    private static final java.util.Set<String> PIXEL = java.util.stream.Stream.of("fire_0", "fire_1", "boom_0", "boom_1", "splash", "shock", "beam", "rock", "surge", "dust", "spray", "wisp").map(n -> "textures/fx/art/" + n + ".png").collect(java.util.stream.Collectors.toSet());
+    private static final java.util.Set<String> PIXEL = java.util.stream.Stream.of("fire_0", "fire_1", "boom_0", "boom_1", "splash", "shock", "beam", "rock", "surge", "dust", "spray", "wisp", "flare", "pulse", "spiral", "orbit", "rift", "splat", "petals", "puff", "hit", "swirl", "slash").map(n -> "textures/fx/art/" + n + ".png").collect(java.util.stream.Collectors.toSet());
     private static boolean pixel(Identifier tex) { return PIXEL.contains(tex.getPath()); }
     /** The painted pictures are drawn like a cartoon, in flat tones with an outline; only the fine lines of magic circles, seals and cracks are pure light. */
     private static boolean cel(Identifier tex) { String p = tex.getPath(); return p.contains("fx/art/") && !p.contains("art/circle") && !p.contains("art/seals") && !p.contains("art/cracks"); }

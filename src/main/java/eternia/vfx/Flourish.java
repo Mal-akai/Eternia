@@ -185,7 +185,7 @@ final class Flourish {
                 case LIGHTNING -> { if (age < 10) for (int i = 0; i < 2; i++) FxArt.facing(out, pose, s, FxArt.ZAP, Math.min(7, (int) (age * .8f) + i), x, y, z, r * (1.5f - .45f * i), rnd((int) (age / 2) + i * 9, 101) * 6.283f, rgb, 1 - age / 10); mist(x, y, z, r, age, lasts, .25f); }
                 case EARTH -> { FxArt.smoke(out, pose, s, (int) (6 + 6 * amount), x, .3f + (low ? 0 : y - r * .3f), z, r * .1f, r * 1.3f, r * .34f, r * .3f, age, lasts + 6, false, rgb, .6f); chunks(x, y, z, r, age, (int) (9 + 9 * amount), FxArt.ROCK); }
                 case ICE -> { mist(x, y, z, r, age, lasts, .5f); chunks(x, y, z, r, age, (int) (8 + 9 * amount), FxArt.ICE); }
-                case SOUND, WIND, HEALING, NATURE -> mist(x, y, z, r, age, lasts, .55f);
+                case WIND -> mist(x, y, z, r, age, lasts, .55f);
                 case FIRE -> {
                     FxArt.facing(out, pose, s, FxArt.BOOM[pick], frame, x, y, z, r * 1.25f, 0, rgb, 1);
                     if (big && amount >= 1) for (int i = 0; i < 4; i++) {   // smaller ones break out of it a moment later
@@ -197,7 +197,7 @@ final class Flourish {
                 default -> {                                                // one large picture of the element itself, smaller ones thrown out of it
                     var air = FxArt.air(theme); float k = age / (lasts + 2); int tone = FxArt.airTone(theme, rgb);
                     if (k < 1) FxArt.facing(out, pose, s, air.sheet(), (int) (k * 16), x, low ? r * air.foot() : y + r * (air.foot() - .45f), z, r * (1 + .25f * k), air.rolls() ? (seed & 7) * .785f : 0, tone, 1);
-                    mist(x, y, z, r, age, lasts, .55f);
+                    if (theme == Theme.LIGHT || theme == Theme.TAO || theme == Theme.DARK || theme == Theme.POISON || theme == Theme.ACID) mist(x, y, z, r, age, lasts, .55f);   // one hole, one tear, one note is stronger than five
                 }
             }
         }
