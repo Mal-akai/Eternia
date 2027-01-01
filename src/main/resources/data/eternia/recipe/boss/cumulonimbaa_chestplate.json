@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:storm_wool",
+    "S": "eternia:sky_lanolin",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:cumulonimbaa_chestplate",
+    "count": 1
+  }
+}

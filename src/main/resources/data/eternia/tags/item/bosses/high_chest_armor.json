@@ -1,6 +1,17 @@
 {
   "replace": false,
   "values": [
+    "eternia:pallbearer_chestplate",
+    "eternia:copycat_chestplate",
+    "eternia:deadbolt_chestplate",
+    "eternia:coo_detat_chestplate",
+    "eternia:kettledrum_chestplate",
+    "eternia:weathercock_chestplate",
+    "eternia:curfew_chestplate",
+    "eternia:cumulonimbaa_chestplate",
+    "eternia:raccoonteur_chestplate",
+    "eternia:moomentum_chestplate",
+    "eternia:bill_chestplate",
     "eternia:knightmare_chestplate",
     "eternia:dingbat_chestplate",
     "eternia:gustav_chestplate"

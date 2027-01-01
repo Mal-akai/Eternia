@@ -38,7 +38,7 @@ final class HighTest {
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
         boolean ok = true;
         try {
-            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> knightmare(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> gear(w, at))) {
+            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> knightmare(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> sets(w, at), () -> gear(w, at))) {
                 try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
                 clear(w, at);
             }
@@ -215,6 +215,25 @@ final class HighTest {
             check(far[0] < .22 && far[1] > 3, "the eye moves " + far[0] + " a tick, up to " + far[1] + " away"); check(walks ? got[0] == 0 && b.stunned() : got[0] > 12 && !b.stunned(), (walks ? "inside" : "outside") + " his eye the storm took " + got[0] + ", stunned " + b.stunned()); until(b, foe, 200, () -> !b.stunned());
         }
         String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.STORM::get); return "Gustav" + s;
+    }
+
+    private static void near(float got, double want, String what) { check(Math.abs(got - want) < .05, what + ": " + got + " instead of " + want); }
+    /** What each of the first eleven sets does, without the armour's own protection. */
+    private static String sets(ServerLevel w, BlockPos at) {
+        ServerPlayer p = eternia.dev.Mock.join(w, "tailor", at.getX(), at.getY(), at.getZ()); var foe = net.minecraft.world.entity.EntityTypes.HUSK.create(w, net.minecraft.world.entity.EntitySpawnReason.COMMAND); foe.setNoAi(true); foe.snapTo(p.getX() + 2, p.getY(), p.getZ()); w.addFreshEntity(foe);
+        try {
+            var hand = w.damageSources().mobAttack(foe); float most = p.getMaxHealth();
+            near(HighArmour.BURY.hurt(p, w, hand, 10), 10, "no grave yet"); for (int i = 0; i < 5; i++) HighArmour.BURY.beat(p, w, foe); for (int i = 0; i < 4; i++) near(HighArmour.BURY.hurt(p, w, hand, 10), i < 3 ? 5 : 10, "buried blow " + i);
+            p.setLastHurtByMob(null); near(HighArmour.COPY.hit(p, w, foe, 10, true), 10, "a stranger"); p.setLastHurtByMob(foe); near(HighArmour.COPY.hit(p, w, foe, 10, true), 12, "the last striker"); near(HighArmour.COPY.hit(p, w, foe, 10, false), 10, "a rushed hit");
+            near(HighArmour.SAFE.hurt(p, w, hand, most * 2), most * .3, "the safe"); near(HighArmour.SAFE.hurt(p, w, hand, 1), 1, "a small blow on the safe");
+            near(HighArmour.COURT.hit(p, w, foe, 10, true), 10.5, "one foe near the crown"); p.setOnGround(true); near(HighArmour.DRUM.hit(p, w, foe, 10, true), 10, "the drum on the ground"); p.setOnGround(false); near(HighArmour.DRUM.hit(p, w, foe, 10, true), 12, "the drum in the air"); p.setOnGround(true);
+            near(HighArmour.HEIGHT.hit(p, w, foe, 10, true), 10 * (1 + .01 * Math.clamp((p.getBlockY() - w.getSeaLevel()) / 10, 0, 20)), "the comb at " + p.getBlockY());
+            p.removeAllEffects(); p.setAbsorptionAmount(0); for (int i = 0; i < 19; i++) HighArmour.CLOUD.worn(p, w); near(p.getAbsorptionAmount(), 0, "the cloud too early"); for (int i = 0; i < 2; i++) HighArmour.CLOUD.worn(p, w); near(p.getAbsorptionAmount(), 6, "the cloud"); p.removeAllEffects(); p.setAbsorptionAmount(0);
+            foe.setTarget(p); HighArmour.QUIET.worn(p, w); check(foe.getTarget() == p, "a foe beside you forgot you"); foe.snapTo(p.getX() + 12, p.getY(), p.getZ()); HighArmour.QUIET.worn(p, w); check(foe.getTarget() == null, "a foe 12 blocks away still knows you");
+            p.setSprinting(true); for (int i = 0; i < 5; i++) HighArmour.DASH.worn(p, w); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED), "fast too early"); HighArmour.DASH.worn(p, w); check(p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED), "not fast after 3 seconds"); p.setSprinting(false);
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 200)); HighArmour.POST.worn(p, w); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "the poison was delivered");
+            return "11 sets";
+        } finally { foe.discard(); eternia.dev.Mock.leave(p); }
     }
 
     private static String gear(ServerLevel w, BlockPos at) {

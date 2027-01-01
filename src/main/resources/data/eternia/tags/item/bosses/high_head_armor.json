@@ -1,6 +1,17 @@
 {
   "replace": false,
   "values": [
+    "eternia:pallbearer_helmet",
+    "eternia:copycat_helmet",
+    "eternia:deadbolt_helmet",
+    "eternia:coo_detat_helmet",
+    "eternia:kettledrum_helmet",
+    "eternia:weathercock_helmet",
+    "eternia:curfew_helmet",
+    "eternia:cumulonimbaa_helmet",
+    "eternia:raccoonteur_helmet",
+    "eternia:moomentum_helmet",
+    "eternia:bill_helmet",
     "eternia:knightmare_helmet",
     "eternia:dingbat_helmet",
     "eternia:gustav_helmet"

@@ -49,6 +49,7 @@ public final class HighBosses {
         b.material("grave_chitin", Rarity.UNCOMMON, "Black, orange, and very formal.");
         b.material("soul_wick", Rarity.RARE, "Still burning. Nobody lit it.");
         b.material("coffin_nail", Rarity.COMMON, "One more of these and that is it.");
+        b.armour("Dressed for somebody else's big day.", HighArmour.BURY);
     }
 
     private static void copycat() {
@@ -63,6 +64,7 @@ public final class HighBosses {
         b.material("riddle_stone", Rarity.UNCOMMON, "What has four legs and your sword arm?");
         b.material("mirror_shard", Rarity.RARE, "Your reflection is a moment late.");
         b.material("stone_whisker", Rarity.COMMON, "It twitches when you lie.");
+        b.armour("It asks itself riddles at night.", HighArmour.COPY);
     }
 
     private static void deadbolt() {
@@ -77,6 +79,7 @@ public final class HighBosses {
         b.material("vault_plate", Rarity.UNCOMMON, "Insured for more than you are.");
         b.material("brass_tumbler", Rarity.RARE, "Click. Click. Click. Open.");
         b.material("vault_spring", Rarity.COMMON, "Under a lot of pressure.");
+        b.armour("The combination is on the inside.", HighArmour.SAFE);
     }
 
     private static void coo() {
@@ -92,6 +95,7 @@ public final class HighBosses {
         b.material("royal_feather", Rarity.UNCOMMON, "Ruffled, but noble.");
         b.material("crown_gilt", Rarity.RARE, "Heavy is the head, for a pigeon.");
         b.material("pigeon_post", Rarity.COMMON, "Sealed. It smells of bread.");
+        b.armour("Stale bread is a tax.", HighArmour.COURT);
     }
 
     private static void kettledrum() {
@@ -107,6 +111,7 @@ public final class HighBosses {
         b.material("storm_hide", Rarity.UNCOMMON, "Your hair stands up when you hold it.");
         b.material("thunder_core", Rarity.RARE, "A very small storm, in a very bad mood.");
         b.material("drum_cord", Rarity.COMMON, "Hums when it rains.");
+        b.armour("Everybody hears you coming.", HighArmour.DRUM);
     }
 
     private static void weathercock() {
@@ -121,6 +126,7 @@ public final class HighBosses {
         b.material("copper_plume", Rarity.UNCOMMON, "Light as a feather. A copper one.");
         b.material("wind_rose", Rarity.RARE, "North is wherever it wants.");
         b.material("verdigris_flake", Rarity.COMMON, "Rust, but with taste.");
+        b.armour("The view is worth the draught.", HighArmour.HEIGHT);
     }
 
     private static void curfew() {
@@ -137,6 +143,7 @@ public final class HighBosses {
         b.material("dusk_scale", Rarity.UNCOMMON, "It comes off on your fingers. So does the evening.");
         b.material("lamp_heart", Rarity.RARE, "Four lamps went into it.");
         b.material("evening_velvet", Rarity.COMMON, "Every moth's favourite dinner, for once the other way round.");
+        b.armour("Please leave one light on.", HighArmour.LAMP);
     }
 
     private static void cumulonimbaa() {
@@ -153,6 +160,7 @@ public final class HighBosses {
         b.material("storm_wool", Rarity.UNCOMMON, "Do not rub it on a balloon.");
         b.material("static_heart", Rarity.RARE, "It skips a beat. Then it catches up.");
         b.material("sky_lanolin", Rarity.COMMON, "Very soft hands, very wild hair.");
+        b.armour("Dry clean only. Really only dry.", HighArmour.CLOUD);
     }
 
     private static void raccoonteur() {
@@ -168,6 +176,7 @@ public final class HighBosses {
         b.material("bandit_fur", Rarity.UNCOMMON, "Grey, black, and wanted.");
         b.material("loaded_dice", Rarity.RARE, "Six. Six. Six. What are the odds?");
         b.material("hot_goods", Rarity.COMMON, "It fell off a cart. So did the cart.");
+        b.armour("Nobody was here.", HighArmour.QUIET);
     }
 
     private static void moomentum() {
@@ -183,6 +192,7 @@ public final class HighBosses {
         b.material("hurried_hide", Rarity.UNCOMMON, "Tanned in under a minute. It shows.");
         b.material("spare_second", Rarity.RARE, "Everybody asks for one. Here it is.");
         b.material("curdled_time", Rarity.COMMON, "Best before.");
+        b.armour("You are late already.", HighArmour.DASH);
     }
     private static void knightmare() {
         var b = KNIGHTMARE = BossSpec.of("knightmare", "Knightmare", "The Last Knight on the Board").level(48).body(Knightmare::new, 2.6f, 5.4f).color(0xffa850)
@@ -253,5 +263,6 @@ public final class HighBosses {
         b.material("postage_feather", Rarity.UNCOMMON, "Weatherproof. He had to be.");
         b.material("golden_stamp", Rarity.RARE, "Worth a fortune. Do not lick it.");
         b.material("red_tape", Rarity.COMMON, "Holds everything together, and everyone up.");
+        b.armour("Neither rain nor venom.", HighArmour.POST);
     }
 }

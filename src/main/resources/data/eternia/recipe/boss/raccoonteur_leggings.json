@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:bandit_fur",
+    "S": "eternia:hot_goods",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:raccoonteur_leggings",
+    "count": 1
+  }
+}

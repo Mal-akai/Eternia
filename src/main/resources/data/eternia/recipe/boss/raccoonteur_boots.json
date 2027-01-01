@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:bandit_fur",
+    "S": "eternia:hot_goods"
+  },
+  "result": {
+    "id": "eternia:raccoonteur_boots",
+    "count": 1
+  }
+}
