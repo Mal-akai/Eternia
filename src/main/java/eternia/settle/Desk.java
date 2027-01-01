@@ -1,8 +1,8 @@
 package eternia.settle;
 
+import eternia.text.Voice;
 import eternia.city.Capital;
 import eternia.economy.Money;
-import eternia.text.Emphasis;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -55,7 +55,7 @@ final class Desk {
         Settlements.of(l).setDirty();
         if (wand(p).isEmpty()) p.getInventory().placeItemBackInInventory(new ItemStack(Settle.WAND.get()), net.minecraft.util.Prediction.SERVER_ONLY);
         eternia.fun.Fun.cheer(p, s.name.toUpperCase(java.util.Locale.ROOT), "**4 settlers** are here. {+They build by themselves!}", 0xffd75e);
-        p.sendSystemMessage(Emphasis.CHAT.of("**Click the banner** for your city page. You got a **Builder's Wand**: right-click with it, pick a building and place it. Rename the place with **/settlement name**."));
+        Voice.CITY.say("Your banner stands!", "**Click it** for your city page. Your {+Builder's Wand}: **right-click**, pick a building, place it. Name the town with **/settlement name**.").from(s.name).to(p);
         return null;
     }
     /** Finds a spot near the banner for a building and plans it there, its front towards the banner. */

@@ -1,8 +1,8 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.artisans.Ambient;
 import eternia.artisans.PlayerPoints;
-import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -178,7 +178,7 @@ public final class Voids extends SavedData {
     static void meet(ServerLevel l, Hole h, LivingEntity x, double d) {
         if (x instanceof Player p && p.isSpectator()) return;
         var p = x instanceof ServerPlayer s ? s : null;
-        if (eternia.city.Capital.zone(l, x.blockPosition())) { if (p != null) p.sendSystemMessage(Emphasis.CHAT.of("{+The city's wards held the wave back.}")); return; }
+        if (eternia.city.Capital.zone(l, x.blockPosition())) { if (p != null) Voice.CITY.say("The wards hold!", "{+The wave broke against the city.} You are safe in here.").to(p); return; }
         if (p != null) {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new eternia.vfx.ImpactFrame(3, 0xdff4ff));
             eternia.world.Disasters.shake(p, 3, 60);
@@ -187,7 +187,7 @@ public final class Voids extends SavedData {
         }
         if (p != null && p.isCreative()) return;
         float harm = harm(share(l, x.blockPosition(), h), d);
-        if (harm < 1) { if (p != null) p.sendSystemMessage(Emphasis.CHAT.of("{+The wave went straight through you.} There was hardly any Mana here for it to break.")); return; }
+        if (harm < 1) { if (p != null) Voice.SOUL.say("It went straight through you", "{+There was hardly any Mana here} for the wave to break.").to(p); return; }
         x.damageCooldownTime = 0;
         x.hurtServer(l, l.damageSources().source(WAVE), harm);   // armour and wards are made of molecules too
         l.sendParticles(ParticleTypes.WHITE_ASH, x.getX(), x.getY() + x.getBbHeight() / 2, x.getZ(), 60, x.getBbWidth() / 2, x.getBbHeight() / 2, x.getBbWidth() / 2, .02);

@@ -1,5 +1,6 @@
 package eternia.forging;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.text.Emphasis;
 import eternia.vfx.SpellFx;
@@ -135,7 +136,7 @@ public final class Starfall {
             if(near>0)eternia.world.Disasters.shake(p,(float)(.4+1.4*near),24);
         }
         for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
-            p.sendSystemMessage(Emphasis.CHAT.of("**Stardust** landed at **X "+at.getX()+", Z "+at.getZ()+"**. {-It burns you with Mana for 34 seconds}, so wait, then mine it with an **iron pickaxe**.").withColor(0x96dddd));
+            Voice.WORLD.say("A star has fallen", "**Stardust** at **X "+at.getX()+", Z "+at.getZ()+"**. {-It burns for 34 seconds}: wait, then mine it with an **iron pickaxe**.").to(p);
     }
     static final class Fragment extends Block {
         Fragment(Properties p){super(p);}

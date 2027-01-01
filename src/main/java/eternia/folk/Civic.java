@@ -1,5 +1,6 @@
 package eternia.folk;
 
+import eternia.text.Voice;
 import eternia.economy.Money;
 import eternia.hunt.Bounties;
 import eternia.playtest.TestMenu;
@@ -134,8 +135,8 @@ public final class Civic {
         boolean risen = rank > was;
         if (risen) { told.putInt(id, rank); t.put("told", told); }
         changed(p, t);
-        if (before < OATH && now >= OATH && t.getLongOr("citizen", 0) == 0) p.sendSystemMessage(Emphasis.CHAT.of("{+Veyr knows your name now!} Ask **Oswin Vale** in the palace to make you a **citizen**."));
-        if (before < HONOUR && now >= HONOUR && t.getLongOr("noble", 0) == 0) p.sendSystemMessage(Emphasis.CHAT.of("{+You have done enough to be named a Noble of Veyr!} Talk to **Thalen Oakhart** in the palace."));
+        if (before < OATH && now >= OATH && t.getLongOr("citizen", 0) == 0) Voice.CITY.say("Veyr knows your name now", "Ask **Oswin Vale** in the palace to make you a {+citizen}.").to(p);
+        if (before < HONOUR && now >= HONOUR && t.getLongOr("noble", 0) == 0) Voice.CITY.say("The palace speaks of you", "{+You may become a Noble of Veyr.} Talk to **Thalen Oakhart** in the palace.").to(p);
         if (risen) for (int r = was + 1; r <= rank; r++) risen(p, Cast.HOUSES.get(id), r);
     }
     private static void risen(ServerPlayer p, Cast.House h, int rank) {
@@ -143,7 +144,7 @@ public final class Civic {
         if (rank == 1) Rewards.give(p, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("eternia", "house_" + h.id() + "_crest"))));
         String gives = Houses.ALL.get(h.id()).gives(rank);
         eternia.fun.Fun.cheer(p, RANKS[rank].toUpperCase(java.util.Locale.ROOT) + " OF " + h.name().toUpperCase(java.util.Locale.ROOT) + "!", gives + ".", 0x6fe08a);
-        p.sendSystemMessage(Emphasis.CHAT.of("{+You are now a " + RANKS[rank] + " of " + h.name() + "!} You got a **satchel**" + (rank == 1 ? " and the **house crest**" : "") + ". " + gives + "."));
+        Voice.CITY.say("Rise, " + RANKS[rank] + "!", "{+You have a new rank in " + h.name() + ".} With it come a **satchel**" + (rank == 1 ? " and the **house crest**" : "") + ". " + gives + ".").from(h.name()).to(p);
     }
 
     /** A favour done for someone in Veyr. Returns the Merit it gave: only the first few of a day count. */
@@ -200,7 +201,7 @@ public final class Civic {
         if (first) Rewards.give(p, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("eternia", "house_" + house + "_banner"))));
         eternia.fun.Fun.cheer(p, "WELCOME TO " + h.name().toUpperCase(java.util.Locale.ROOT) + "!", Houses.ALL.get(house).gives(rank(p)) + ".", 0xeac27c);
         p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, .7f, 1.2f);
-        p.sendSystemMessage(Emphasis.CHAT.of("{+You joined " + h.name() + "!} Ask in its hall for **work every day**. Type **/veyr** to see your rank."));
+        Voice.CITY.say("Our door is yours now", "{+You belong to " + h.name() + ".} Ask in the hall for **work every day**. **/veyr** shows your rank.").from(h.name()).to(p);
     }
     static void leave(ServerPlayer p) {
         var t = of(p); t.remove("house"); t.remove("letter"); t.remove("trial"); t.putLong("left", Bonds.today(p) + 1);
@@ -221,7 +222,7 @@ public final class Civic {
         Rewards.give(p, Rewards.satchel(Rewards.Tier.EPIC));
         Rewards.give(p, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("eternia", "noble_banner"))));
         eternia.fun.Fun.cheer(p, "NOBLE OF VEYR!", "Nobody is born to it. **You earned it.**", 0xffd35a);
-        p.level().getServer().getPlayerList().broadcastSystemMessage(Emphasis.CHAT.of("The bells of Veyr are ringing. **" + Talk.you(p) + "** is now a {+Noble of Veyr}!"), false);
+        Voice.CITY.say("Hear the bells of Veyr!", "By the king's own word, **" + Talk.you(p) + "** is a {+Noble of Veyr}.").toAll(p.level().getServer());
         return true;
     }
 

@@ -1,5 +1,6 @@
 package eternia.settle;
 
+import eternia.text.Voice;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import eternia.playtest.TestMenu;
@@ -111,7 +112,7 @@ public final class Settle {
     private static int run(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c, Order o) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         var p = c.getSource().getPlayerOrException(); var s = Settlements.mine(p.level(), p.getUUID(), p.blockPosition());
         String said = s == null ? "{-You have no settlement yet.} Craft a **City Banner** and plant it on open, flat ground." : o.run(p, p.level(), s);
-        if (!said.isEmpty()) p.sendSystemMessage(Emphasis.CHAT.of(said));
+        if (!said.isEmpty()) Voice.CITY.line(said).to(p);
         return s == null ? 0 : 1;
     }
     private static void commands(RegisterCommandsEvent e) {
@@ -155,7 +156,7 @@ public final class Settle {
     }
     static String found(ServerPlayer p, BlockPos at) {
         var l = p.level(); l.setBlock(at, BANNER.get().defaultBlockState(), 3);
-        String no = Desk.found(l, p, at); if (no != null) { l.removeBlock(at, false); p.sendSystemMessage(Emphasis.CHAT.of(no)); }
+        String no = Desk.found(l, p, at); if (no != null) { l.removeBlock(at, false); Voice.CITY.line(no).to(p); }
         return no;
     }
     /** Everything on the list, at once and for free. */

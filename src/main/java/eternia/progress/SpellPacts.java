@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import eternia.power.Vfx;
 import java.lang.ref.WeakReference;
@@ -31,8 +32,8 @@ final class SpellPacts {
             Offer old = offers.remove(p);
             if (old == null) return 0;
             var recipient = old.recipient.get();
-            if (recipient != null) recipient.sendSystemMessage(Component.literal("Offer " + old.number + " cancelled."));
-            p.sendSystemMessage(Component.literal("Offer cancelled."));
+            if (recipient != null) Voice.FOLK.say("", "Never mind. I take the offer back.").by(p).to(recipient);
+            Voice.SOUL.say("You take your offer back", "").to(p);
             return 1;
         }));
         event.getDispatcher().register(root);
@@ -56,10 +57,8 @@ final class SpellPacts {
         }
         int id = sequence = sequence == Integer.MAX_VALUE ? 1 : sequence + 1;
         offers.put(p, new Offer(new WeakReference<>(other), slot, cost, id, now));
-        p.sendSystemMessage(Component.literal(TERMS + "Offered to " + other.getScoreboardName()
-            + " for " + (p.isCreative() ? 0 : cost) + " Mana. Keep aiming for up to 15s. /eterniapact cancel"));
-        other.sendSystemMessage(Component.literal(p.getScoreboardName() + " offers a pact. " + TERMS
-            + "Within 15s use /eterniapact accept " + id + " or /eterniapact decline " + id));
+        Voice.SOUL.say("Your hand is held out", TERMS + "Offered to **" + other.getScoreboardName() + "** for **" + (p.isCreative() ? 0 : cost) + " Mana**. **Keep looking at them** for up to 15 seconds.").from("Mutual Aid").button("CANCEL", "/eterniapact cancel").to(p);
+        Voice.FOLK.say("Make a pact with me", TERMS + "You have **15 seconds**.").by(p).button("ACCEPT", "/eterniapact accept " + id).button("DECLINE", "/eterniapact decline " + id).to(other);
     }
 
     private static int reply(ServerPlayer other, int id, boolean accept) {
@@ -76,15 +75,15 @@ final class SpellPacts {
                 || !Progress.owned(p).contains(ID) || eternia.magic.Magic.blocked(p, ID) != null
                 || Progress.cost(p, a) != o.cost) break;
             if (!accept) {
-                p.sendSystemMessage(Component.literal("Mutual Aid declined."));
-                other.sendSystemMessage(Component.literal("Pact declined."));
+                Voice.SOUL.say("You keep your magic to yourself", "").from("Mutual Aid").to(p);
+                Voice.FOLK.say("", "No pact today.").by(p).to(other);
                 return 1;
             }
             // Run the original slot through ownership, Mana and cooldown checks again.
             Progress.cast(p, o.slot, other);
             return 1;
         }
-        other.sendSystemMessage(Component.literal("Offer expired or conditions changed. No pact formed."));
+        Voice.SOUL.say("The moment has passed", "**No pact was made.**").from("Mutual Aid").to(other);
         return 0;
     }
 
@@ -92,7 +91,7 @@ final class SpellPacts {
         for (var party : new ServerPlayer[]{p, other}) {
             party.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 200, 1), p);
             party.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0), p);
-            party.sendSystemMessage(Component.literal("Mutual Aid sealed for 10 seconds."));
+            Voice.SOUL.say("Two magics, one thread", "{+Mutual Aid} holds for **10 seconds**.").from("Mutual Aid").to(party);
         }
         return true;
     }

@@ -1,5 +1,6 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.power.Hit;
 import eternia.power.Status;
@@ -7,7 +8,6 @@ import eternia.progress.Abilities;
 import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -111,9 +111,9 @@ public final class Demon {
         var l = (ServerLevel) p.level();
         l.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, p.getX(), p.getY() + 1, p.getZ(), 80, .5, .9, .5, .06);
         l.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, .5f, 1.5f);
-        p.sendSystemMessage(Emphasis.CHAT.of("The souls you took make you more. You are a **" + NAMES[tier] + "** now, tier **" + tier + "**.\n" + GAINS[tier]
+        Voice.SOUL.say("You are a " + NAMES[tier] + " now", "The souls you took make you **more**. Tier **" + tier + "**.\n" + GAINS[tier]
             + "\n**Your marks** spread to " + MARKS[tier] + "."
-            + "\nUnlock new skills in **Codex > Racial**.").withStyle(ChatFormatting.LIGHT_PURPLE));
+            + "\nUnlock new skills in **Codex > Racial**.").to(p);
     }
 
     /** Makes a demon of this tier and birth, for testing and for the White Room. */
@@ -154,7 +154,7 @@ public final class Demon {
     /** Seals a birth into a new demon, or changes the birth of one who is alive; their tier and essence stay. */
     public static void give(ServerPlayer p, DemonKind k) {
         set(p, is(p) ? tier(p) : CAMBION, k);
-        if (k.legend()) p.level().getServer().getPlayerList().broadcastSystemMessage(Emphasis.CHAT.of("One in a hundred: **" + p.getScoreboardName() + "** is born a **" + k.full().toUpperCase(java.util.Locale.ROOT) + "**.").withColor(k.color), false);
+        if (k.legend()) Voice.WORLD.say("One in a hundred", "**" + p.getScoreboardName() + "** is born a **" + k.full().toUpperCase(java.util.Locale.ROOT) + "**.").toAll(p.level().getServer());
         for (String id : skills(p)) if (needs(p, id) <= tier(p) && !kindOf(id).isEmpty()) { PlayerPoints.learn(p, id); eternia.progress.Progress.autoSlot(p, id); }
     }
 
@@ -233,8 +233,7 @@ public final class Demon {
     static boolean resists(ServerPlayer by, LivingEntity e, boolean disadvantage, boolean always) {
         int a = roll(by), roll = disadvantage ? Math.min(a, roll(by)) : a;
         boolean holds = holds(roll, bonus(e), difficulty(by), always);
-        by.sendSystemMessage(Emphasis.CHAT.of(e.getName().getString() + " rolls **" + roll + "**" + (disadvantage ? " (disadvantage)" : "") + " + " + bonus(e) + " against " + difficulty(by) + ": "
-            + (holds ? "{-it resists}" : "{+it fails}")));
+        Voice.SOUL.say(holds ? "It resists" : "It gives in", "**" + e.getName().getString() + "** rolls **" + roll + "**" + (disadvantage ? " (disadvantage)" : "") + " + " + bonus(e) + " against " + difficulty(by) + ".").from("Contest of wills").to(by);
         return holds;
     }
     static boolean holds(int roll, int bonus, int difficulty, boolean boss) { return boss || roll == 20 || roll != 1 && roll + bonus >= difficulty; }

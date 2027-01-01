@@ -1,5 +1,6 @@
 package eternia.economy;
 
+import eternia.text.Voice;
 import java.util.*;
 import com.eternia.glory.GloryLedger;
 import com.mojang.brigadier.arguments.LongArgumentType;
@@ -9,7 +10,6 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
@@ -158,8 +158,8 @@ public final class Money {
         e.getDispatcher().register(command("money"));
     }
     private static int showBalance(ServerPlayer p){
-        p.sendSystemMessage(Component.literal("Ordinary coins • Carried: "+format(balance(p))+" | Bank: "+format(bank(p))));
-        p.sendSystemMessage(Component.literal("God Coins • Carried: "+com.eternia.glory.GloryInventory.count(p)+" | Bank: "+ledger(p).balance(p.getUUID())));
+        Voice.COIN.say("Your purse", "**"+format(balance(p))+"** on you, **"+format(bank(p))+"** in the bank.").to(p);
+        Voice.COIN.say("Your God Coins", "**"+com.eternia.glory.GloryInventory.count(p)+"** on you, **"+ledger(p).balance(p.getUUID())+"** in the bank.").to(p);
         return 1;
     }
     static LiteralArgumentBuilder<CommandSourceStack> command(String root){
@@ -169,27 +169,27 @@ public final class Money {
             .then(literal("shop").executes(c->com.eternia.glory.shop.GloryShop.open(c.getSource().getPlayerOrException())?1:0))
             .then(com.eternia.glory.GloryCommands.divineTree())
             .then(literal("bank")
-                .then(literal("deposit").then(literal("all").executes(c->{var p=c.getSource().getPlayerOrException();p.sendSystemMessage(Component.literal(deposit(p,Long.MAX_VALUE)));return 1;}))
-                    .then(argument("copper_value",LongArgumentType.longArg(1)).executes(c->{var p=c.getSource().getPlayerOrException();p.sendSystemMessage(Component.literal(deposit(p,LongArgumentType.getLong(c,"copper_value"))));return 1;})))
-                .then(literal("withdraw").then(argument("copper_value",LongArgumentType.longArg(1)).executes(c->{var p=c.getSource().getPlayerOrException();p.sendSystemMessage(Component.literal(withdraw(p,LongArgumentType.getLong(c,"copper_value"))));return 1;})))
+                .then(literal("deposit").then(literal("all").executes(c->{var p=c.getSource().getPlayerOrException();Voice.COIN.line(deposit(p,Long.MAX_VALUE)).from("The bank").to(p);return 1;}))
+                    .then(argument("copper_value",LongArgumentType.longArg(1)).executes(c->{var p=c.getSource().getPlayerOrException();Voice.COIN.line(deposit(p,LongArgumentType.getLong(c,"copper_value"))).from("The bank").to(p);return 1;})))
+                .then(literal("withdraw").then(argument("copper_value",LongArgumentType.longArg(1)).executes(c->{var p=c.getSource().getPlayerOrException();Voice.COIN.line(withdraw(p,LongArgumentType.getLong(c,"copper_value"))).from("The bank").to(p);return 1;})))
                 .then(literal("transfer").then(argument("player",StringArgumentType.word())
                     .suggests((c,b)->net.minecraft.commands.SharedSuggestionProvider.suggest(GloryLedger.get(c.getSource().getServer()).knownNames(),b))
                     .then(argument("copper_value",LongArgumentType.longArg(1)).executes(c->{var p=c.getSource().getPlayerOrException();long n=LongArgumentType.getLong(c,"copper_value");String name=StringArgumentType.getString(c,"player");
-                        if(!transferBank(p,name,n)){p.sendSystemMessage(Component.literal("Bank transfer refused."));return 0;}
-                        p.sendSystemMessage(Component.literal("Sent "+format(n)+" to "+name+"'s bank."));return 1;
+                        if(!transferBank(p,name,n)){Voice.COIN.say("The clerk shakes their head", "{-That transfer can't be made.} Check the **name** and your **balance**.").from("The bank").to(p);return 0;}
+                        Voice.COIN.say("Sent", "**"+format(n)+"** is in **"+name+"**'s account now.").from("The bank").to(p);return 1;
                     })))))
 
             .then(literal("exchange").then(argument("denomination",StringArgumentType.word())
                 .suggests((c,b)->{for(Coin coin:Coin.values())if(coin.id.startsWith(b.getRemainingLowerCase()))b.suggest(coin.id);return b.buildFuture();})
                 .then(argument("count",IntegerArgumentType.integer(1,2304)).executes(c->{
                     var p=c.getSource().getPlayerOrException();Coin coin=Coin.from(StringArgumentType.getString(c,"denomination"));int n=IntegerArgumentType.getInteger(c,"count");
-                    if(!exchange(p,coin,n)){p.sendSystemMessage(Component.literal("Exchange refused: insufficient money, space, or invalid denomination."));return 0;}
-                    p.sendSystemMessage(Component.literal("Exchanged into "+n+" "+coin.id+" coins, with any remaining value returned as change."));return 1;
+                    if(!exchange(p,coin,n)){Voice.COIN.say("No deal", "{-You need enough money and room in your bags}, and a coin that exists.").from("The bank").to(p);return 0;}
+                    Voice.COIN.say("Changed", "**"+n+" "+coin.id+"** coins, counted twice. The rest came back as change.").from("The bank").to(p);return 1;
                 }))))
             .then(literal("pay").then(argument("player",EntityArgument.player()).then(argument("copper_value",IntegerArgumentType.integer(1,2304000)).executes(c->{
                 var p=c.getSource().getPlayerOrException();var to=EntityArgument.getPlayer(c,"player");int n=IntegerArgumentType.getInteger(c,"copper_value");
-                if(!pay(p,to,n)){p.sendSystemMessage(Component.literal("Payment refused: stand near the recipient, have enough money and inventory space."));return 0;}
-                p.sendSystemMessage(Component.literal("Paid "+to.getScoreboardName()+" "+format(n)));to.sendSystemMessage(Component.literal(p.getScoreboardName()+" paid you "+format(n)));return 1;
+                if(!pay(p,to,n)){Voice.COIN.say("No coins changed hands", "**Stand close to them**, have enough money, and make sure they have room.").to(p);return 0;}
+                Voice.COIN.say("Paid "+format(n), "To **"+to.getScoreboardName()+"**.").to(p);Voice.COIN.say("+"+format(n), "**"+p.getScoreboardName()+"** pressed it into your hand.").to(to);return 1;
             }))));
     }
     public static String smoke(net.minecraft.server.level.ServerLevel level){

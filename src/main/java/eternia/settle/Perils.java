@@ -1,5 +1,6 @@
 package eternia.settle;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import eternia.world.Disasters;
 import eternia.world.Loaded;
@@ -155,7 +156,7 @@ final class Perils {
         if (won && n.kind == Kind.RAID && !there(l, s).isEmpty()) eternia.land.Chronicle.deed(l, "raid", s.owner, s.ownerName, "**" + s.name + "** beat back the {-raiders}.", "leads " + s.name + ", where the raiders lost");
         int coins = n.kind == Kind.RAID && won ? 20 * s.stage : 0;
         for (var p : there(l, s)) {
-            if (coins > 0) { eternia.economy.Money.reward(p, coins); p.sendSystemMessage(Emphasis.CHAT.of("Veyr pays {+" + eternia.economy.Money.format(coins) + "} for every raid that is beaten.")); }
+            if (coins > 0) { eternia.economy.Money.reward(p, coins); Voice.CITY.say("Veyr sends its thanks", "{++" + eternia.economy.Money.format(coins) + "} for a raid that was beaten.").to(p); }
             eternia.fun.Fun.cheer(p, well ? "SAFE!" : won ? "IT IS OVER" : "THEY GOT AWAY", how, well ? 0x9ff08a : 0xffd75e);
         }
         Settlers.recall(l, s); Settlements.of(l).setDirty();

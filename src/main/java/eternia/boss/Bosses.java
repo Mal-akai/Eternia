@@ -1,7 +1,7 @@
 package eternia.boss;
 
+import eternia.text.Voice;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import eternia.text.Emphasis;
 import eternia.world.Seasons;
 import java.util.List;
 import java.util.Locale;
@@ -119,7 +119,7 @@ public final class Bosses {
             Rentfree c = arrive(w, Vec3.atBottomCenterOf(at)); if (c == null) return null;
             kept.putLong(NEXT, now + AGAIN); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
             for (var q : w.players()) if (q.position().distanceTo(c.position()) < HEARD)
-                q.sendSystemMessage(Emphasis.CHAT.of("A house just walked past. **Something is house hunting** on the beach to the **" + way(q.position(), at) + "**.").withColor(0xffc09a));
+                Voice.WORLD.say("A house just walked past", "**Something is house hunting** on the beach to the **" + way(q.position(), at) + "**.").to(q);
             return c;
         }
         return null;

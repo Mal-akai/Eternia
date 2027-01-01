@@ -1,6 +1,6 @@
 package eternia.folk;
 
-import eternia.text.Emphasis;
+import eternia.text.Voice;
 import eternia.economy.Money;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +42,7 @@ final class CivicTalk {
                 if (!speaks(c) || !Civic.citizen(p) || Civic.house(p) != null || !Civic.free(p)) return;
                 Civic.attempt(p, c.house());
                 var task = Houses.ALL.get(c.house()).trial();
-                p.sendSystemMessage(Emphasis.CHAT.of("**First task for " + Cast.HOUSES.get(c.house()).name() + ":** " + (task.carries() ? "talk to **" + Talk.whom(task.to()) + "**. Ask a guard for the way." : "bring **" + task.what() + "** back here.")));
+                Voice.CITY.say("Your first task", task.carries() ? "Talk to **" + Talk.whom(task.to()) + "**. Any guard knows the way." : "Bring **" + task.what() + "** back here.").from(Cast.HOUSES.get(c.house()).name()).to(p);
                 if (task.carries()) show(p, v, "Off you go, then. **" + Talk.whom(task.to()) + "**. The guards know the way."); else house(p, v, c);
             }
             case "hand" -> {
@@ -58,7 +58,7 @@ final class CivicTalk {
                 var w = mine(p, c, more);
                 if (w == null || !w.carries()) return;
                 Civic.letter(p, w.id());
-                p.sendSystemMessage(Emphasis.CHAT.of("**For " + Cast.HOUSES.get(c.house()).name() + ":** talk to **" + Talk.whom(w.to()) + "**. Ask a guard for the way."));
+                Voice.CITY.say("Work for the house", "Talk to **" + Talk.whom(w.to()) + "**. Any guard knows the way.").from(Cast.HOUSES.get(c.house()).name()).to(p);
                 show(p, v, "Thank you, {you}. **" + Talk.whom(w.to()) + "**, remember.");
             }
             case "book" -> { Talk.shut(p, v); if (v instanceof Citizen z) z.goodbye(p); Civic.send(p, c.house(), true); }

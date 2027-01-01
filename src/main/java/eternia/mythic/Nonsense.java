@@ -1,5 +1,6 @@
 package eternia.mythic;
 
+import eternia.text.Voice;
 import static eternia.mythic.Mythic.*;
 
 import eternia.power.Status;
@@ -304,7 +305,7 @@ final class Nonsense {
     private static void death(LivingDeathEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && !p.level().isClientSide()) {
             unmake(p);
-            if (held(p) == POWER) p.sendSystemMessage(net.minecraft.network.chat.Component.literal("You hear distant booing.").withColor(POWER.color()));
+            if (held(p) == POWER) Voice.WORLD.say("You hear distant booing", "").to(p);
         } else if (e.getSource().getEntity() instanceof ServerPlayer p && held(p) == POWER && d(6) == 1) {
             say(p, e.getEntity().getMaxHealth() >= 40 ? "Somewhere, an audience applauds." : "Somewhere, an audience chuckles.");
         }

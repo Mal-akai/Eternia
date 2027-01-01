@@ -517,13 +517,13 @@ public final class DungeonSession {
             eternia.hunt.Bounties.cleared(player, this.rarity.ordinal());
             DungeonMessages.playerNotice(
                player,
-               "CLEAR RECORDED",
-               this.rarity.worldName() + " • " + this.rarity.displayName + "  |  " + n + " total at this rarity",
+               "Dungeon cleared!",
+               "**" + this.rarity.worldName() + "**, " + this.rarity.displayName + ". Our books say that makes {+" + n + "} of that kind for you.",
                ChatFormatting.GREEN
             );
          } catch (IOException var3) {
             LOG.error("Unable to record dungeon victory for {}", player.getUUID(), var3);
-            DungeonMessages.playerNotice(player, "STATS NOT SAVED", "Server record error; tell an admin.", ChatFormatting.RED);
+            DungeonMessages.playerNotice(player, "Our books are damaged", "{-This clear was not written down.} Please tell the **staff**.", ChatFormatting.RED);
          }
       }
    }
@@ -1524,7 +1524,7 @@ public final class DungeonSession {
 
                      for (ServerPlayer p : level.players()) {
                         if (this.isDungeon(p)) {
-                           DungeonMessages.playerNotice(p, "INCOMING SHOCKWAVE", "Leave the marked area!", ChatFormatting.RED);
+                           DungeonMessages.playerNotice(p, "The guardian raises its arms", "{-A shockwave is coming.} **Leave the marked area!**", ChatFormatting.RED);
                         }
                      }
 
@@ -1762,7 +1762,7 @@ public final class DungeonSession {
                   for (ServerPlayer p : level.players()) {
                      if (this.isDungeon(p)) {
                         DungeonMessages.playerNotice(
-                           p, "EXPLORER CACHE UNLOCKED", "All ancient seals found. Claim the bonus reward before extraction.", ChatFormatting.GOLD
+                           p, "A hidden cache opens", "You found {+every ancient seal}. **Take the bonus chest** before you leave.", ChatFormatting.GOLD
                         );
                      }
                   }

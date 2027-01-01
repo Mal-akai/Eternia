@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -153,7 +154,7 @@ public final class Buffs {
         say(p, pack.name() + " always gives you:");
     }
     static void say(ServerPlayer p, String head) {
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • " + head + "\n" + String.join("\n", now(Packages.owned(p), Packages.level(p)))));
+        Voice.SYSTEMUS.say(head.replaceAll(":$", ""), String.join("\n", now(Packages.owned(p), Packages.level(p)))).to(p);
     }
 
     // ---- effects ----

@@ -1,5 +1,6 @@
 package eternia.rewards;
 
+import eternia.text.Voice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -156,7 +157,7 @@ public final class Rewards {
         if (d.getBooleanOr("eternia_starter_given", false)) return;
         d.putBoolean("eternia_starter_given", true);
         give(p, new ItemStack(STARTER.get()));
-        p.sendSystemMessage(Component.literal("A Starter Satchel waits in your pack. Right-click it to open it!").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        Voice.COIN.say("A Starter Satchel!", "It waits in your bags. **Right-click it** to open it.").from("For your journey").to(p);
     }
 
     static void login(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) daily(p); }
@@ -182,8 +183,7 @@ public final class Rewards {
         d.putInt("eternia_daily_streak", s);
         Tier t = dailyTier(s);
         give(p, satchel(t));
-        p.sendSystemMessage(Component.literal("Daily reward, day " + s + " of your streak: a " + t.title() + " Satchel!").withStyle(t.color, ChatFormatting.BOLD)
-            .append(Component.literal(s % 7 == 0 ? "" : "  Come back tomorrow for day " + (s + 1) + (dailyTier(s + 1) != t ? " (" + dailyTier(s + 1).title() + ")" : "") + ".").withStyle(ChatFormatting.GRAY)));
+        Voice.COIN.say(t.title() + " Satchel!", "**Day " + s + "** in a row." + (s % 7 == 0 ? "" : " Come back tomorrow for {+day " + (s + 1) + (dailyTier(s + 1) != t ? " (" + dailyTier(s + 1).title() + ")" : "") + "}.")).from("Daily reward").to(p);
     }
 
     public static void give(ServerPlayer p, ItemStack s) { if (!p.getInventory().add(s)) p.spawnAtLocation((ServerLevel) p.level(), s); }

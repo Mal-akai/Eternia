@@ -1,12 +1,12 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import com.eternia.dungeons.DungeonClearLedger;
 import com.eternia.dungeons.DungeonRarity;
 import eternia.artisans.PlayerPoints;
 import eternia.dragonkind.InfernoDragon;
 import eternia.mythical.MythicalBeast;
 import eternia.power.Scaling;
-import eternia.text.Emphasis;
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
@@ -106,7 +106,7 @@ public final class Ascension {
         save(p, done);
         int n = done.size();
         if (PlayerPoints.systemus(p) && !PlayerPoints.ascended(p) && n <= Scaling.ASCEND_DEEDS) {
-            p.sendSystemMessage(Emphasis.CHAT.of("SYSTEMUS • {+Great deed " + n + " of " + Scaling.ASCEND_DEEDS + ":} " + d.text + "."));
+            Voice.SYSTEMUS.say("Great deed " + n + " of " + Scaling.ASCEND_DEEDS, d.text + ". I wrote it down.").to(p);
             p.level().playSound(null, p.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1f, 1.2f);
         }
     }
@@ -166,8 +166,7 @@ public final class Ascension {
         var now = state(p);
         if (now.ready() && !j.getBooleanOr("ascendTold", false)) {
             j.putBoolean("ascendTold", true); PlayerPoints.save(p);
-            p.sendSystemMessage(Emphasis.CHAT.of("SYSTEMUS • **You have outgrown me.** Your soul can carry you now. Open **Soul > Ascension** in your Codex ("
-                ).append(Component.keybind("key.eternia.character")).append(")."));
+            Voice.SYSTEMUS.say("You have outgrown me", "Your soul can carry you now. I am... proud, I think. Press <key.eternia.character> and open **Soul > Ascension**.").to(p);
             p.level().playSound(null, p.blockPosition(), SoundEvents.END_PORTAL_SPAWN, SoundSource.PLAYERS, .5f, 1.4f);
         }
         send(p, now);
@@ -211,8 +210,8 @@ public final class Ascension {
         p.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
         p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("Your soul carries you now").withColor(0xeee6cd)));
         p.connection.send(new ClientboundSetTitleTextPacket(Component.literal("ASCENDED").withColor(0xffce71)));
-        p.sendSystemMessage(Emphasis.CHAT.of("SYSTEMUS • The seal is broken. Your **" + ranks + " ranks** became {+" + tao + " Tao}. **More Tao makes everything about you stronger.** Slay, fight, mine and cast to grow it."));
-        p.sendSystemMessage(Emphasis.CHAT.of("Your **Soul Tree** is open: {+" + PlayerPoints.soulPointsFor(tao) + " soul points} to spend."));
-        l.getServer().getPlayerList().broadcastSystemMessage(Component.literal(p.getScoreboardName() + " has outgrown Systemus. A free soul walks the world.").withColor(0xffce71), false);
+        Voice.SYSTEMUS.say("The seal is broken", "Your **" + ranks + " ranks** became {+" + tao + " Tao}. **More Tao makes everything about you stronger.** Slay, fight, mine and cast to grow it. Goodbye.").to(p);
+        Voice.SOUL.say("Your Soul Tree opens", "{+" + PlayerPoints.soulPointsFor(tao) + " soul points} wait to be spent.").to(p);
+        Voice.WORLD.say("A free soul walks the world", "**" + p.getScoreboardName() + "** has outgrown Systemus.").toAll(l.getServer());
     }
 }

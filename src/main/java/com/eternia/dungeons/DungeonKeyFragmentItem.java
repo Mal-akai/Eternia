@@ -1,5 +1,6 @@
 package com.eternia.dungeons;
 
+import eternia.text.Voice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -66,7 +67,7 @@ public final class DungeonKeyFragmentItem extends Item {
         ItemStack key = new ItemStack(DungeonItems.LEGENDARY.get());
         if (!inv.add(key)) p.spawnAtLocation((net.minecraft.server.level.ServerLevel) p.level(), key);
         ctx.getLevel().playSound(null, ctx.getClickedPos(), SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, .6f, 1.3f);
-        p.sendSystemMessage(Component.literal("The three fragments fuse into a Legendary Labyrinth Key.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        Voice.SYSTEMUS.say("Three become one", "The fragments fuse into a **Legendary Labyrinth Key**.").to(p);
         return InteractionResult.SUCCESS;
     }
 

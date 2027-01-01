@@ -1,9 +1,9 @@
 package eternia.forging;
 
+import eternia.text.Voice;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import eternia.text.Emphasis;
 import io.netty.buffer.ByteBuf;
 import java.util.*;
 import java.util.function.Supplier;
@@ -73,7 +73,7 @@ final class Heritage extends SavedData {
             default->EquipmentSlot.MAINHAND;
         };
     }
-    static int say(ServerPlayer p,String msg){p.sendSystemMessage(Emphasis.CHAT.of(msg).withColor(0xe8dfcb));return 1;}
+    static int say(ServerPlayer p,String msg){Voice.COIN.line(msg).from("The forge").to(p);return 1;}
     /** Every alloy named in this world, by its mix. The smithing screen shows these instead of a plain "Alloy". */
     CompoundTag names(){
         var out=new CompoundTag();

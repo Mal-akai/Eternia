@@ -1,5 +1,6 @@
 package eternia.city.town;
 
+import eternia.text.Voice;
 import com.mojang.logging.LogUtils;
 import eternia.city.Capital;
 import eternia.folk.Citizen;
@@ -207,7 +208,7 @@ public abstract class Town {
             var all = p.getPersistentData(); var kept = all.getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); String seen = "eternia_" + t.id + "_seen";
             if (kept.getBooleanOr(seen, false)) return;
             kept.putBoolean(seen, true); all.put(Player.PERSISTED_NBT_TAG, kept);
-            p.sendSystemMessage(Emphasis.CHAT.of(t.welcome()));
+            Voice.CITY.line(t.welcome()).from("City of " + t.name).to(p);
         });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> { for (var t : ALL) e.getDispatcher().register(Commands.literal(t.id)
             .executes(c -> { var l = c.getSource().getServer().overworld(); c.getSource().sendSuccess(() -> Emphasis.CHAT.of(t.status(l)), false); return 1; })
@@ -296,7 +297,7 @@ public abstract class Town {
         s.cursor = 0; s.phase = s.phase == Phase.BUILD ? Phase.JOIN : Phase.READY; s.setDirty();
         if (s.phase == Phase.READY) {
             LogUtils.getLogger().info("{} is finished at {}, {}", name, s.x, s.z);
-            for (var p : l.getServer().getPlayerList().getPlayers()) p.sendSystemMessage(Emphasis.CHAT.of(news() + " **" + name + "**, at **" + s.x + ", " + s.z + "**." + road(l)));
+            for (var p : l.getServer().getPlayerList().getPlayers()) Voice.CITY.say("News of a city: " + name, news() + " **" + name + "**, at **" + s.x + ", " + s.z + "**." + road(l)).from("A traveller brings word").to(p);
             for (var p : l.players()) if (zone(l, p.blockPosition()) && !p.isSpectator()) arrive(p, landing("veyr"));   // walls grew round whoever was there
         }
     }

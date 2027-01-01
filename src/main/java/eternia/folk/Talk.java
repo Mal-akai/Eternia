@@ -1,12 +1,12 @@
 package eternia.folk;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.city.town.Town;
 import eternia.economy.Money;
 import eternia.hunt.Bounties;
 import eternia.race.Physiology;
 import eternia.rewards.Rewards;
-import eternia.text.Emphasis;
 import eternia.world.Disasters;
 import eternia.world.Seasons;
 import java.util.ArrayList;
@@ -254,7 +254,7 @@ final class Talk {
         var t = new CompoundTag();
         t.putString("id", f.id()); t.putString("from", who.key()); t.putString("name", who.first());
         Bonds.favour(p, t);
-        p.sendSystemMessage(Emphasis.CHAT.of("**Favour for " + who.name() + ":** " + (f.carries() ? "talk to **" + whom(f.to()) + "**. " + where(who, f.to()) : "bring **" + f.what() + "**, then talk to them again.")));
+        Voice.FOLK.say("", f.carries() ? "Talk to **" + whom(f.to()) + "** for me? " + where(who, f.to()) : "Bring me **" + f.what() + "**, then come and talk to me.").by(v).from(who.name()).to(p);
         show(p, v, "Thank you, {you}! " + (f.carries() ? "**" + big(whom(f.to())) + "**, remember." : "**" + f.what() + "**. I'll be here, or at home at night."));
     }
     /** Who a favour leads to: a trade, or one person by their id. */
@@ -373,7 +373,7 @@ final class Talk {
         if (!Town.travel(p, who.city(), to)) return;
         var b = Bonds.with(p, ticket(to)); b.putInt("rides", n + 1); Bonds.put(p, ticket(to), b);
         p.level().playSound(null, p.blockPosition(), boat ? SoundEvents.BOAT_PADDLE_WATER : SoundEvents.HORSE_GALLOP, SoundSource.NEUTRAL, 1, .9f);
-        if (n == 0 && !home) p.sendSystemMessage(Emphasis.CHAT.of("**The way back:** " + (boat ? "the harbour master" : "the wagoner") + ", right here. **Going back is always free.** The next ride to " + Town.called(to) + " costs **" + Money.format(RIDE) + "**."));
+        if (n == 0 && !home) Voice.FOLK.say("", "When you want to go home, come to me, right here. **Going back is always free.** The next ride to " + Town.called(to) + " is **" + Money.format(RIDE) + "**.").from(boat ? "The harbour master" : "The wagoner").to(p);
     }
 
     /** The Crown's thanks: once for every Guild rank from D up. */

@@ -1,5 +1,6 @@
 package eternia.admin;
 
+import eternia.text.Voice;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
@@ -441,7 +442,7 @@ public final class Panel {
         event.then(literal("points").then(argument("minutes", IntegerArgumentType.integer(0, 1440)).executes(c -> { int m = IntegerArgumentType.getInteger(c, "minutes"); Party.doublePoints(c.getSource().getServer(), m); return say(c.getSource(), m == 0 ? "Double points are over." : "**Double points** for **" + m + " minutes**."); })));
         each(event, "present", "presents", eternia.fun.Fun::present); each(event, "goldie", "golden pigs", eternia.fun.Fun::goldie); each(event, "star", "fallen stars", eternia.forging.Forging::star);
         root.then(event);
-        root.then(literal("say").then(argument("text", StringArgumentType.greedyString()).executes(c -> { String text = StringArgumentType.getString(c, "text"); for (var p : Staff.online(c.getSource().getServer())) { eternia.fun.Fun.cheer(p, "FROM THE STAFF", text, 0xffda8b); p.sendSystemMessage(Emphasis.CHAT.of("**From the staff:** ").append(text)); } return 1; })));
+        root.then(literal("say").then(argument("text", StringArgumentType.greedyString()).executes(c -> { String text = StringArgumentType.getString(c, "text"); for (var p : Staff.online(c.getSource().getServer())) { eternia.fun.Fun.cheer(p, "FROM THE STAFF", text, 0xffda8b); Voice.STAFF.say("", text).to(p); } return 1; })));
 
         root.then(literal("set").then(argument("what", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.Arrays.stream(Settings.values()).map(Settings::id), b)).then(argument("on", BoolArgumentType.bool()).executes(c -> {
             String what = StringArgumentType.getString(c, "what"); boolean on = BoolArgumentType.getBool(c, "on");

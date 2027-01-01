@@ -1,12 +1,11 @@
 package eternia.dragonkind;
 
+import eternia.text.Voice;
 import java.util.*;
-import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.*;
 import net.minecraft.sounds.*;
 import net.minecraft.tags.*;
@@ -138,7 +137,7 @@ final class Wilds {
             if (!site.closerToCenterThan(p.position(), 192)) continue;
             double x = site.getX() - p.getX(), z = site.getZ() - p.getZ(), length = Math.max(1, Math.hypot(x, z));
             p.level().playSound(null, BlockPos.containing(p.getX() + x / length * 12, p.getY() + 4, p.getZ() + z / length * 12), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 1.4f, .6f);
-            p.sendSystemMessage(Component.literal("A dragon's roar rolls in from the " + Direction.getApproximateNearest(x, 0, z).getName() + ".").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            Voice.WORLD.say("A roar rolls over the land", "**A dragon**, somewhere to the **" + Direction.getApproximateNearest(x, 0, z).getName() + "**.").to(p);
         }
     }
 

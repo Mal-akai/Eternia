@@ -1,5 +1,6 @@
 package eternia.mythical;
 
+import eternia.text.Voice;
 import eternia.combat.Anatomy;
 import eternia.model.Animator;
 import eternia.power.Element;
@@ -368,7 +369,7 @@ public final class Encore extends MythicalBeast {
         int most = 0; for (int i = 1; i < harm.length; i++) if (harm[i] > harm[most]) most = i;
         java.util.Arrays.fill(harm, 0); if (most > 0) entityData.set(LEARNED, most);
         begin(Move.REBIRTH); setEnergy(energy() + 20); setHealth(Math.min(getMaxHealth(), getHealth() + getMaxHealth() * SECOND_WIND));
-        if (most > 0) for (var p : w.players()) if (p.distanceToSqr(this) < 72 * 72) p.sendSystemMessage(Emphasis.CHAT.of("**Encore** is reborn, and used to {-" + learned().word + "}: they do **" + (int) (USED_TO * 100) + "% less**. {+Hit it with something else.}"));
+        if (most > 0) for (var p : w.players()) if (p.distanceToSqr(this) < 72 * 72) Voice.DANGER.say("It learned", "Encore is used to {-" + learned().word + "} now: they do **" + (int) (USED_TO * 100) + "% less**. {+Hit it with something else.}").from("Encore is reborn").to(p);
     }
 
     @Override protected float struck(ServerLevel w, Anatomy.Zone zone, float raw) {

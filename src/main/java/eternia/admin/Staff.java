@@ -1,5 +1,6 @@
 package eternia.admin;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import java.util.List;
 import java.util.Map;
@@ -84,7 +85,7 @@ final class Staff extends SavedData {
         t.putInt("id", id); t.putString("by", by.getScoreboardName()); t.putString("text", text); t.putLong("time", System.currentTimeMillis()); place(t, by);
         reports().add(t); setDirty();
         for (var p : online(server(by))) if (operator(p)) {
-            p.sendSystemMessage(Emphasis.CHAT.of("{-Report} from **" + by.getScoreboardName() + "**: ").append(Component.literal(text + "  ")).append(click("[OPEN]", "/admin page reports")));
+            Voice.STAFF.say("", Component.literal(text + "  ").append(click("[OPEN]", "/admin page reports"))).from("Report from " + by.getScoreboardName()).to(p);
             p.playSound(net.minecraft.sounds.SoundEvents.NOTE_BLOCK_BELL.value(), .7f, 1.2f);
         }
         return id;
@@ -92,7 +93,7 @@ final class Staff extends SavedData {
     boolean solve(int id) { boolean gone = reports().removeIf(t -> t instanceof CompoundTag c && c.getIntOr("id", 0) == id); setDirty(); return gone; }
 
     static Component click(String label, String command) { return Component.literal(label).withStyle(s -> s.withBold(true).withColor(0x6fe08a).withClickEvent(new ClickEvent.RunCommand(command))); }
-    static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    static void tell(ServerPlayer p, String text) { Voice.STAFF.line(text).to(p); }
 
     // ---- keeping to it ----
 
@@ -129,11 +130,11 @@ final class Staff extends SavedData {
         var s = of(server(p)); s.seen(p);
         if (!operator(p) || eternia.dev.Mock.is(p)) return;
         int open = s.reports().size();
-        if (open > 0) p.sendSystemMessage(Emphasis.CHAT.of("**" + open + (open == 1 ? " report** is" : " reports** are") + " waiting for you. ").append(click("[OPEN]", "/admin page reports")));
+        if (open > 0) Voice.STAFF.say(open + (open == 1 ? " report is" : " reports are") + " waiting", Component.empty().append("Somebody needs you. ").append(click("[OPEN]", "/admin page reports"))).to(p);
         var me = s.person(p.getStringUUID());
         if (!me.getBooleanOr("knows", false) && server(p).isDedicatedServer()) {
             me.putBoolean("knows", true); s.setDirty();
-            p.sendSystemMessage(Emphasis.CHAT.of("You run this server. Press ").append(Component.keybind(PanelNet.KEY).withStyle(x -> x.withBold(true).withColor(0xffce71))).append(Emphasis.CHAT.of(" or type **/admin** for everything you need.")));
+            Voice.STAFF.say("The keys are yours", "You run this server. Press <" + PanelNet.KEY + "> or type **/admin** for everything you need.").to(p);
         }
     }
     private static void tick(ServerPlayer p) {

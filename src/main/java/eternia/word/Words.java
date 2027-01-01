@@ -1,5 +1,6 @@
 package eternia.word;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerWord;
 import java.util.HashMap;
 import java.util.Map;
@@ -44,9 +45,8 @@ public final class Words {
     /** Called about once a second per player: awakens the Word when the soul has grown enough. */
     public static void check(ServerPlayer p) {
         if (known(p) && PlayerWord.markKnown(p)) {
-            p.sendSystemMessage(Component.literal("Your soul has grown enough to know itself. Your Word is " + PlayerWord.key(p) + ": "
-                + PlayerWord.meaning(PlayerWord.key(p))).withColor(0xffeac27c));
-            p.sendSystemMessage(Component.literal("It does not answer you yet. Finish the soul tree to open the Nth.").withColor(0xff8a9aa6));
+            Voice.SOUL.say("Your Word is " + PlayerWord.key(p), "Your soul has grown enough to know itself. " + PlayerWord.meaning(PlayerWord.key(p))).to(p);
+            Voice.SOUL.say("It does not answer you yet", "**Finish the Soul Tree** to open the Nth.").to(p);
             p.level().playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1f, 1.4f);
         }
         int earned = stage(p), stored = PlayerWord.stage(p);
@@ -54,9 +54,8 @@ public final class Words {
             String word = PlayerWord.key(p);
             var power = WordPowers.ALL.get(word);
             String gained = power == null ? "" : String.join(", ", power.expressions().stream().filter(x -> x.stage() == earned).map(WordPower.Expression::name).toList());
-            p.sendSystemMessage(Component.literal((earned == 1 ? "Your Word awakens: " : "Your Word is attuned: ") + word
-                + (gained.isEmpty() ? "" : ". New: " + gained) + (earned == 2 ? ". All its powers grow stronger." : "")).withColor(0xffeac27c));
-            p.sendSystemMessage(Component.literal("Speak it with your Word key, switch ability with Next Word ability; read it all in the Codex under Soul.").withColor(0xff8a9aa6));
+            Voice.SOUL.say(earned == 1 ? "Your Word awakens: " + word : "You and " + word + " are one", (gained.isEmpty() ? "" : "New: {+" + gained + "}. ") + (earned == 2 ? "**All its powers grow stronger.**" : "")).to(p);
+            Voice.SOUL.say("Speak it", "Press <key.eternia.word> to speak your Word, <key.eternia.word_next> to change what it does. Read it all in **Codex > Soul**.").to(p);
             p.level().playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1f, earned == 1 ? 1.2f : 0.8f);
         }
     }

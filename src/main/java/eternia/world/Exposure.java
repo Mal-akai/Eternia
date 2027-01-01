@@ -1,5 +1,6 @@
 package eternia.world;
 
+import eternia.text.Voice;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -140,7 +141,7 @@ public final class Exposure {
             d.remove("eternia_rested");
             int lv = level(p);
             d.putInt("eternia_thermal_load", 0);
-            if (lv > 0) { set(p, Math.max(0, lv - 2)); p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(level(p) == 0 ? "{+You wake up rested.}" : "You wake up rested, but {-still a little worn out.}")); }
+            if (lv > 0) { set(p, Math.max(0, lv - 2)); Voice.SOUL.say("You wake up rested", level(p) == 0 ? "" : "But {-still a little worn out.}").to(p); }
         }
         if (p.tickCount % 100 == 0) apply(p, level(p));
         // Tick 0 is the moment of joining. Launch tests tick players by hand, whose count stays at 0: without this, a cold world killed them.

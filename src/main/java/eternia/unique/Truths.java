@@ -1,5 +1,6 @@
 package eternia.unique;
 
+import eternia.text.Voice;
 import static eternia.unique.Cataclysms.*;
 import static eternia.unique.LastLaws.*;
 
@@ -141,7 +142,7 @@ final class Truths {
             if (lines.size() < 8 && (e instanceof ServerPlayer || Rule.foe(p, e))) lines.add("• " + (e == p ? p.getName().getString() : Laws.name(e)) + ": " + Math.max(0, Math.round(e.getHealth())) + "/" + Math.round(e.getMaxHealth()) + " health, " + Math.round(e.getAttributeValue(Attributes.ARMOR)) + " armour");
         }
         var text = net.minecraft.network.chat.Component.literal("Cards on the table:\n" + String.join("\n", lines)).withColor(GOLD);
-        for (var o : p.level().players()) if (o.position().distanceTo(p.position()) <= 14) o.sendSystemMessage(text);
+        for (var o : p.level().players()) if (o.position().distanceTo(p.position()) <= 14) Voice.SOUL.say("Cards on the table", String.join("\n", lines)).from("No more lies").to(o);
         return true;
     }
     private static boolean truthHurts(ServerPlayer p, double power) {

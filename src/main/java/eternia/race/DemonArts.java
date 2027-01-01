@@ -1,5 +1,6 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.power.Element;
 import eternia.power.Hit;
@@ -119,8 +120,8 @@ final class DemonArts {
         if (freed + left == 0 && thrown == null && !unclean) return Demon.refuse(p, (t == p ? "You are" : t.getName().getString() + " is") + " already clean.");
         if (virtue && !unclean) t.heal(6);
         show(t, ParticleTypes.END_ROD, 30, SoundEvents.BEACON_ACTIVATE, 1.7f);
-        p.sendSystemMessage(Emphasis.CHAT.of((unclean ? "{+The unclean spirit burns.} " : "") + "Lifted **" + freed + "** curses" + (left > 0 ? ", {-" + left + " too strong for you}" : "")
-            + (thrown == null ? "" : thrown ? ", and {+cast a demon out}" : ", but {-the demon inside is stronger}") + "."));
+        Voice.SOUL.say(unclean ? "The unclean spirit burns" : "A weight comes off", "Lifted **" + freed + "** curse" + (freed == 1 ? "" : "s") + (left > 0 ? ", {-" + left + " too strong for you}" : "")
+            + (thrown == null ? "" : thrown ? ", and {+cast a demon out}" : ", but {-the demon inside is stronger}") + ".").to(p);
         return true;
     }
 
@@ -146,7 +147,7 @@ final class DemonArts {
         }
         if (hell) PlayerPoints.restoreMana(p, 40);
         else for (var o : allies(p, 8)) { o.heal(8); o.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1), p); }
-        p.sendSystemMessage(Emphasis.CHAT.of(t.getName().getString() + " goes to **" + (hell ? "hell**. {+You take +40 Mana and double essence}" : "heaven**. {+Your side is healed}") + "."));
+        Voice.SOUL.say(hell ? "Down they go" : "Up they go", "**" + t.getName().getString() + "** goes to **" + (hell ? "hell**. {+You take +40 Mana and double essence}" : "heaven**. {+Your side is healed}") + ".").from("Judgement").to(p);
         return true;
     }
     static final String JUDGED = "eternia_judged";
@@ -176,14 +177,14 @@ final class DemonArts {
         for (var o : l.players()) {
             if (o == p || !Demon.is(o) || Demon.tier(o) >= Demon.tier(p) || o.distanceToSqr(p) > COURT * COURT || !p.canHarmPlayer(o)) continue;
             // Only an Adjudicator has the will to stand.
-            if (Demon.tier(o) >= Demon.ADJUDICATOR && Demon.resists(p, o, Demon.kind(p).sin())) { o.sendSystemMessage(Emphasis.CHAT.of("{+You refuse the command of " + p.getScoreboardName() + ".}")); continue; }
+            if (Demon.tier(o) >= Demon.ADJUDICATOR && Demon.resists(p, o, Demon.kind(p).sin())) { Voice.SOUL.say("You do not kneel", "{+You refuse the command of " + p.getScoreboardName() + ".}").to(o); continue; }
             o.addEffect(new MobEffectInstance(eternia.power.Status.PARALYSIS, KNEEL, 0), p);
             o.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, OATH / 4, 1), p);
-            o.sendSystemMessage(Emphasis.CHAT.of("{-You kneel before " + p.getScoreboardName() + ".}"));
+            Voice.SOUL.say("Your knees bend", "{-You kneel before " + p.getScoreboardName() + ".}").to(o);
             knelt++;
         }
         if (sworn + knelt == 0) return Demon.refuse(p, "No lesser demon can hear you. **Blazes, ghasts, vexes and magma cubes** answer.");
-        p.sendSystemMessage(Emphasis.CHAT.of("**" + sworn + "** lesser demons serve you for 60 seconds" + (knelt > 0 ? ", **" + knelt + "** knelt" : "") + "."));
+        Voice.SOUL.say("They know their lord", "**" + sworn + "** lesser demon" + (sworn == 1 ? " serves" : "s serve") + " you for **60 seconds**" + (knelt > 0 ? ", and **" + knelt + "** knelt" : "") + ".").to(p);
         return true;
     }
 

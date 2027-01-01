@@ -1,5 +1,6 @@
 package com.eternia.dungeons;
 
+import eternia.text.Voice;
 import com.eternia.dungeons.client.DungeonKeyTooltipClient;
 import java.io.IOException;
 import java.util.List;
@@ -150,7 +151,7 @@ public final class DungeonKeyItem extends Item {
          CompoundTag d = this.read(stack);
          if (d != null) player.getCooldowns().addCooldown(stack, 12);
          if (d != null && d.getBooleanOr("sealed", false))
-            player.sendSystemMessage(Component.literal("This key opens no portal. It pulls toward a sealed vault somewhere in the world.").withStyle(ChatFormatting.LIGHT_PURPLE));
+            Voice.SOUL.say("The key tugs at your hand", "It opens no portal. It wants to go to a **sealed vault**, somewhere in this world. **Use it again** to feel the way.").icon(stack).to(player);
       }
       return stack;
    }

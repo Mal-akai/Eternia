@@ -53,6 +53,7 @@ public final class Eternia {
         eternia.hunt.Hunts.register(bus);
         eternia.story.Story.register(bus);
         eternia.fun.Fun.register(bus);
+        eternia.text.MessageNet.register(bus);
         eternia.death.Death.register(bus);
         eternia.soulbind.Soulbound.register();
         eternia.mythical.Mythical.register(bus);

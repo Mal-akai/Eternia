@@ -1,5 +1,6 @@
 package eternia.unique;
 
+import eternia.text.Voice;
 import eternia.power.Status;
 import eternia.artisans.PlayerPoints;
 import eternia.progress.Abilities;
@@ -121,7 +122,7 @@ final class Laws {
         keys.replaceAll(k -> k.isEmpty() || mine.contains(k) ? k : "");
         p.setData(Progress.SLOTTED, keys);
         for (var s : Packages.skills(p)) Progress.autoSlot(p, s);
-        p.sendSystemMessage(net.minecraft.network.chat.Component.literal("SYSTEMUS • Your ability has become " + pack.name() + ", with new skills of its own. Read them in the Codex under Skills.").withColor(0xffce71));
+        Voice.SYSTEMUS.say("It is " + pack.name() + " now", "Your ability changed, and brought **new skills**. Read them in the **Codex > Skills**.").to(p);
         Progress.sync(p);
     }
 
