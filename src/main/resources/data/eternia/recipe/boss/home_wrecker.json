@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "CSC",
+    " S "
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "C": "eternia:clingy_sucker",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:home_wrecker",
+    "count": 1
+  }
+}

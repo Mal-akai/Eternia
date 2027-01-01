@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:lens_shard",
+    "minecraft:glass_bottle",
+    "minecraft:campfire"
+  ],
+  "result": {
+    "id": "eternia:fog_in_a_jar",
+    "count": 3
+  }
+}

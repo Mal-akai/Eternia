@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:deep_ink",
+    "minecraft:paper",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia:angry_bottle",
+    "count": 3
+  }
+}

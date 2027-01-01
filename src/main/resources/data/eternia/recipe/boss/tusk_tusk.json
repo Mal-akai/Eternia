@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TT",
+    "TS",
+    " S"
+  ],
+  "key": {
+    "T": "eternia:ice_tusk",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:tusk_tusk",
+    "count": 1
+  }
+}
