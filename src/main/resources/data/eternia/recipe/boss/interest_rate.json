@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TT",
+    "TT",
+    "HS"
+  ],
+  "key": {
+    "T": "eternia:gold_tooth",
+    "H": "eternia:repossessed_hide",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:interest_rate",
+    "count": 1
+  }
+}

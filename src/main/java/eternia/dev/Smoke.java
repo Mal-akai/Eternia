@@ -59,11 +59,15 @@ public final class Smoke {
     /** The same for what abilities do beyond the fight: {@code ABILITY_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean ABILITIES = System.getenv("ABILITY_ONLY") != null;
 
+    /** The same for the bosses of the deep: {@code DEEP_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean DEEP = System.getenv("DEEP_ONLY") != null;
+
     private static void started(ServerStartedEvent e) {
         // Eternia's custom dimensions make vanilla flag the world as "experimental" and ask once before opening
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
+        if (DEEP) { run(e.getServer(), "forceload add ~-32 ~-32 ~32 ~32"); LOG.info("Eternia smoke: {}", eternia.boss.DeepTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (STORY) { LOG.info("Eternia smoke: {}", eternia.folk.StoryTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (ADMIN) { LOG.info("Eternia smoke: {}", eternia.admin.AdminTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.admin.StoryToolsTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (LAND) { LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.statue.StatueTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
@@ -92,6 +96,7 @@ public final class Smoke {
         run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16");   // the lair test below needs these chunks awake
         LOG.info("Eternia smoke: {}", eternia.mythical.MythicalTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.boss.BossTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.boss.SeaTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.boss.DeepTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.mimic.MimicTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.LifeTest.test(e.getServer().overworld()));
