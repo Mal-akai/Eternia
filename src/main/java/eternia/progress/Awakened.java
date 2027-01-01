@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import eternia.power.Vfx;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
@@ -113,7 +114,7 @@ public final class Awakened {
         }
         level.addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(level, m.getX(), m.getY(), m.getZ(), rank.xp()));
         level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + 1, m.getZ(), 20 + r * 20, 0.5, 0.8, 0.5, 0.05);
-        if (killer != null && r > 0) killer.sendSystemMessage(Component.literal("You defeated " + rank.name().toLowerCase() + " soul.").withColor(rank.color()));
+        if (killer != null && r > 0) Voice.SOUL.say("An awakened soul goes out", "You defeated **" + rank.name().toLowerCase() + "** soul.").to(killer);
     }
 
     /** Launch-test: awaken a zombie at every rank. */

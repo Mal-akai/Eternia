@@ -2,6 +2,7 @@ package eternia.text;
 
 import java.util.List;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -45,10 +46,38 @@ public enum Voice {
     final boolean paper;
     Voice(String sender, String art, int color, int title, boolean paper) { this.sender = sender; this.art = art; this.color = color; this.title = title; this.paper = paper; }
 
-    /** Dark ink for paper, bright ink for the rest. */
-    public MutableComponent ink(String text) { return (paper ? Emphasis.PAPER : Emphasis.CHAT).of(text); }
+    private static final Pattern KEY = Pattern.compile("<(key\\.[\\w.]+)>"), HEAD = Pattern.compile("^(?:\\*\\*|\\{[+-])?(.+?)[.:!?]+(?:\\*\\*|})?(?:\\s+|$)");
+    /** The longest first sentence that still makes a title. */
+    private static final int SHORT = 56;
+
+    /** Dark ink for paper, bright ink for the rest. <code>&lt;key.eternia.character&gt;</code> becomes the key the reader has on it. */
+    public MutableComponent ink(String line) {
+        String text = grammar(line);
+        var marks = paper ? Emphasis.PAPER : Emphasis.CHAT;
+        var m = KEY.matcher(text);
+        var out = Component.empty();
+        int at = 0;
+        while (m.find()) { out.append(marks.of(text.substring(at, m.start()))).append(Component.keybind(m.group(1)).withStyle(s -> s.withBold(true).withColor(paper ? 0x8a4b00 : 0xffce71))); at = m.end(); }
+        return out.append(marks.of(text.substring(at)));
+    }
+    private static final Pattern AN = Pattern.compile("\\b([Aa]) (?=(?:\\*\\*|\\{[+-])?(?:[AEIOaeio]|Un(?!i))(?!ne\\b|nce\\b|r\\b|nd\\b))"), FIRST = Pattern.compile("^(?:\\*\\*|\\{[+-])?\\p{Ll}");
+    /** Names are put into sentences everywhere: "a Epic Satchel" reads like a machine, so the article is made to fit here. */
+    static String grammar(String text) { return AN.matcher(text).replaceAll("$1n "); }
+    private static String capital(String text) { return FIRST.matcher(text).replaceFirst(m -> m.group().toUpperCase(java.util.Locale.ROOT)); }
+
+    /** For a text that comes in one piece: a short first sentence becomes the title. */
+    public Say line(String text) {
+        var m = HEAD.matcher(text);
+        if (m.find()) {
+            String whole = m.group().strip(), head = whole.replaceAll("\\*\\*|\\{[+-]|}", "");
+            // Cut only where no mark is left open on either side.
+            boolean shut = whole.split("\\*\\*", -1).length % 2 == 1 && whole.chars().filter(c -> c == '{').count() == whole.chars().filter(c -> c == '}').count();
+            if (shut && head.length() <= SHORT) return say(head.replaceAll("(?<!\\.)[.:]$", ""), capital(text.substring(m.end()).strip()));
+        }
+        return say("", text);
+    }
     /** {@code title} says it all for somebody who reads nothing else. {@code text} may use the Emphasis marks. */
-    public Say say(String title, String text) { return new Say(this, sender, title, ink(text), ""); }
+    public Say say(String title, String text) { return new Say(this, sender, grammar(title), ink(text), ""); }
     public Say say(String title, Component text) { return new Say(this, sender, title, text, ""); }
 
     /** An answer the reader can give: a button under the message, and a key for the first two. */

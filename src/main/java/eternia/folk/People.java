@@ -1,5 +1,6 @@
 package eternia.folk;
 
+import eternia.text.Voice;
 import eternia.playtest.TestMenu;
 import eternia.text.Emphasis;
 import net.minecraft.commands.Commands;
@@ -102,7 +103,7 @@ public final class People {
             var told = p.getPersistentData().getCompoundOrEmpty(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
             if (!told.getBooleanOr("eternia_told_talk", false)) {
                 told.putBoolean("eternia_told_talk", true); p.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, told);
-                p.sendSystemMessage(Emphasis.CHAT.of("**Sneak and right-click** a villager to {+talk} to them: news, presents and favours for coins."));
+                Voice.FOLK.say("They would love a chat", "**Sneak and right-click** a villager to {+talk}: news, presents, and favours for coins.").from("Villagers").to(p);
             }
             return;
         }

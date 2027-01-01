@@ -1,4 +1,5 @@
 package eternia.dragonkind;
+import eternia.text.Voice;
 import static eternia.power.Status.*;
 
 import java.util.WeakHashMap;
@@ -106,7 +107,7 @@ final class WingAbilities {
         int n=0;
         var victims=near(p,p.position(),50);
         if(victims.isEmpty()&&p.entityTags().contains("wingdebug"))
-            p.sendSystemMessage(net.minecraft.network.chat.Component.literal("Landing triggered, no visible hostile mobs within 50 blocks."));
+            Voice.SOUL.say("Nothing to strike here", "You land hard, but **no enemy within 50 blocks** is in sight.").to(p);
         for(var m:victims){
             if(fire){
                 if(hit(p,m,Signature.PYRE,1)){

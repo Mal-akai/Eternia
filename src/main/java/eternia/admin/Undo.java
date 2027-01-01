@@ -72,7 +72,7 @@ final class Undo {
     static void finish(MinecraftServer s) { while (busy()) tick(s); }
 
     private static String said(Job j) {
-        String t = (j.back ? "{+Put back}" : "{+Changed again}") + " **" + j.done + (j.done == 1 ? " block**" : " blocks**");
+        String t = "**" + j.done + (j.done == 1 ? " block**" : " blocks**") + (j.back ? " {+put back}" : " {+changed again}");
         if (j.moved > 0) t += (j.back ? ", and **" : ", and took **") + j.moved + (j.moved == 1 ? " item**" : " items**") + (j.back ? " into chests" : " out again");
         t += ".";
         if (j.left > 0) t += " **" + j.left + "** " + (j.left == 1 ? "was" : "were") + " changed by others since, so I left " + (j.left == 1 ? "it" : "them") + ".";

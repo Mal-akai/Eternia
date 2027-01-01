@@ -1,5 +1,6 @@
 package eternia.admin;
 
+import eternia.text.Voice;
 import eternia.fun.Fun;
 import eternia.text.Emphasis;
 import java.util.ArrayList;
@@ -66,7 +67,7 @@ public final class Party {
     }
 
     static void all(MinecraftServer s, String title, String line, int color) {
-        for (var p : Staff.online(s)) { Fun.cheer(p, title, line, color); p.sendSystemMessage(Emphasis.CHAT.of("**" + title + "** " + line)); }
+        for (var p : Staff.online(s)) { Fun.cheer(p, title, line, color); Voice.STAFF.say(title, line).to(p); }
     }
 
     // ---- getting together ----
@@ -77,7 +78,7 @@ public final class Party {
         now.wait = waves || start != null ? WAIT : 0;
         for (var p : Staff.online(Staff.server(host))) {
             Fun.cheer(p, title.toUpperCase(java.util.Locale.ROOT), line, 0xff9a4d);
-            p.sendSystemMessage(Emphasis.CHAT.of("**" + title + "** " + line + (now.wait > 0 ? " Starts in **" + WAIT + " seconds**.  " : "  ")).append(p == host ? Component.empty() : Staff.click("[COME ALONG]", "/event join")));
+            Voice.STAFF.say(title, Voice.STAFF.ink(line + (now.wait > 0 ? " Starts in **" + WAIT + " seconds**. " : " ")).append(p == host ? Component.empty() : Staff.click("[COME ALONG]", "/event join"))).from("Event").to(p);
         }
         return true;
     }

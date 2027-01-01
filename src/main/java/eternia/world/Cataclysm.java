@@ -1,10 +1,10 @@
 package eternia.world;
 
+import eternia.text.Voice;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
@@ -82,7 +82,7 @@ public final class Cataclysm {
         if (endless && want != Seasons.Season.WINTER) Disasters.begin(l, Disasters.Climate.NONE);
         NatureControl.setSeason(l, want);
         st.turned = System.currentTimeMillis(); st.setDirty();
-        for (ServerPlayer o : l.getServer().getPlayerList().getPlayers()) o.sendSystemMessage(Component.literal(p.getName().getString() + " has turned the world to " + Seasons.name(want).toLowerCase() + ".").withColor(Seasons.color(want)));
+        for (ServerPlayer o : l.getServer().getPlayerList().getPlayers()) Voice.WORLD.say("It is " + Seasons.name(want).toLowerCase() + " now", "Because **" + p.getName().getString() + "** said so.").to(o);
         done(p); return null;
     }
     /** Night turns into morning, as if everyone had slept. */
@@ -92,7 +92,7 @@ public final class Cataclysm {
         var clock = l.dimensionType().defaultClock();
         if (l.isBrightOutside() || clock.isEmpty()) return "it is day already";
         l.getServer().clockManager().moveToTimeMarker(clock.get(), net.minecraft.world.clock.ClockTimeMarkers.WAKE_UP_FROM_SLEEP);
-        for (ServerPlayer o : l.getServer().getPlayerList().getPlayers()) o.sendSystemMessage(Component.literal(p.getName().getString() + " has made the sun come up early.").withColor(0xffe27a));
+        for (ServerPlayer o : l.getServer().getPlayerList().getPlayers()) Voice.WORLD.say("The sun comes up early", "**" + p.getName().getString() + "** did not feel like waiting.").to(o);
         done(p); return null;
     }
     /** A star that really falls near this player, as the ones at night do. */

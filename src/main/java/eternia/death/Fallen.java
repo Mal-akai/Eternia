@@ -1,5 +1,6 @@
 package eternia.death;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.fun.Fun;
 import eternia.text.Emphasis;
@@ -447,8 +448,7 @@ public final class Fallen {
             return true;
         }
         OFFERS.put(p.getUUID(), new Offer(id(b), by.getUUID(), p.level().getServer().overworld().getGameTime() + 600));
-        p.sendSystemMessage(Emphasis.CHAT.of("**" + by.getScoreboardName() + "** is at your body and can revive you there, {+with all your things}. ")
-            .append(Component.literal("[STAND UP]").withStyle(x -> x.withColor(0x7ff0e0).withBold(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("/body standup")))));
+        Voice.SOUL.say("Somebody calls you back", "**" + by.getScoreboardName() + "** stands over your body. Wake up there, {+with all your things}.").button("STAND UP", "/body standup").to(p);
         sound(p, SoundEvents.PLAYER_LEVELUP, 1, 1.4f);
         tell(by, "**" + p.getScoreboardName() + "** already woke up elsewhere. They have **30 seconds** to say yes.");
         return true;
@@ -535,7 +535,7 @@ public final class Fallen {
 
     static final String KEY = "key.eternia.body";
     /** A line with a key in the middle of it. */
-    static void tell(ServerPlayer p, String key, String before, String after) { p.sendSystemMessage(Emphasis.CHAT.of(before).append(Component.keybind(key).withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.BOLD)).append(after)); }
-    static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    static void tell(ServerPlayer p, String key, String before, String after) { Voice.SOUL.line(before + "<" + key + ">" + after).to(p); }
+    static void tell(ServerPlayer p, String text) { Voice.SOUL.line(text).to(p); }
     static void sound(ServerPlayer p, SoundEvent s, float volume, float pitch) { p.level().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, volume, pitch); }
 }

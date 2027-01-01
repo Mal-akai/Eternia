@@ -103,7 +103,7 @@ final class Den {
         if (NEWS_LATER.isEmpty()) return;
         for (News n : List.copyOf(NEWS_LATER)) if (server.getTickCount() >= n.due) {
             NEWS_LATER.remove(n);
-            server.getPlayerList().broadcastSystemMessage(eternia.text.Emphasis.CHAT.of(n.line), false);
+            eternia.text.Voice.COIN.say(n.title, n.line).from("Goldie's Den").toAll(server);
             var p = server.getPlayerList().getPlayer(n.player);
             if (p == null) continue;
             Fun.confetti((ServerLevel) p.level(), p.position().add(0, 1.6, 0), 60);

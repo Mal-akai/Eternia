@@ -1,5 +1,6 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.text.Emphasis;
 import eternia.vfx.SpellFx;
@@ -131,14 +132,14 @@ public final class Xenari extends PathfinderMob implements RangedAttackMob {
     private static void give(ServerPlayer p, int n) { eternia.rewards.Rewards.give(p, new ItemStack(Science.PART.get(), n)); }
     /** A first meeting ends with a present. */
     void greet(ServerPlayer p) {
-        p.sendSystemMessage(Component.literal("Xenari • ").withStyle(x -> x.withColor(0x7fe9ff)).append(Emphasis.CHAT.of(HELLO.get(getRandom().nextInt(HELLO.size())))));
+        Voice.SCIENCE.say("", HELLO.get(getRandom().nextInt(HELLO.size()))).from("Xenari, translated").to(p);
         if (!eternia.dev.Mock.is(p)) Research.quest(p, "b8");
         var j = PlayerPoints.journal(p);
         if (j.getBooleanOr("sciXenari", false)) return;
         j.putBoolean("sciXenari", true);
         PlayerPoints.save(p);
         give(p, 1);
-        p.sendSystemMessage(Emphasis.CHAT.of("It gives you a {+Xenari Part}. **Right-click** it while you study something to learn faster."));
+        Voice.SCIENCE.say("It gives you a Xenari Part", "**Right-click** it while you study something to {+learn faster}.").from("Xenari").to(p);
     }
     @Override protected void dropCustomDeathLoot(ServerLevel l, DamageSource s, boolean byPlayer) { super.dropCustomDeathLoot(l, s, byPlayer); if (byPlayer && getRandom().nextInt(2) == 0) spawnAtLocation(l, new ItemStack(Science.PART.get())); }
     @Override public boolean removeWhenFarAway(double d) { return !visitor && level().dimension() != Stars.XENAR; }
@@ -166,7 +167,7 @@ public final class Xenari extends PathfinderMob implements RangedAttackMob {
         x.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, p.getYRot() + 180, 0);
         l.addFreshEntity(x);
         beam(l, x.position());
-        p.sendSystemMessage(Emphasis.CHAT.of("**A light comes down from the sky** close by. Somebody wants to see who split the atom. {+They are friendly. Say hello with an empty hand.}"));
+        Voice.WORLD.say("A light comes down from the sky", "Somebody wants to see who split the atom. {+They are friendly. Say hello with an empty hand.}").to(p);
         return x;
     }
 

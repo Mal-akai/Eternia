@@ -1,6 +1,6 @@
 package eternia.race;
 
-import eternia.text.Emphasis;
+import eternia.text.Voice;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -52,7 +52,7 @@ public final class SpiritWorld {
         p.fallDistance = 0;
         p.getPersistentData().putInt(LEFT, VISIT);
         boolean there = to.dimension().equals(DIMENSION);
-        p.sendSystemMessage(Emphasis.CHAT.of(there ? "**The spirit world.** The same land, without the living." + (Demon.tier(p) >= Demon.BARON ? " Cast **Between Worlds** to go back." : " {-It lets you stay 5 minutes.}") : "You are back among the living."));
+        Voice.WORLD.say(there ? "The spirit world" : "You are back among the living", there ? "The same land, without the living." + (Demon.tier(p) >= Demon.BARON ? " Cast **Between Worlds** to go back." : " {-It lets you stay 5 minutes.}") : "").to(p);
     }
 
     /** The height they already stand at, if there is room and a floor, or the surface above or below it. */
@@ -72,7 +72,7 @@ public final class SpiritWorld {
         if (Demon.tier(p) >= Demon.BARON || p.isCreative() || p.isSpectator() || !p.isAlive()) return;
         int left = p.getPersistentData().getIntOr(LEFT, VISIT) - 20;
         p.getPersistentData().putInt(LEFT, left);
-        if (left == 600) p.sendSystemMessage(Emphasis.CHAT.of("{-The spirit world pushes you out in 30 seconds.}"));
+        if (left == 600) Voice.DANGER.say("You have been noticed", "{-The spirit world pushes you out in 30 seconds.}").to(p);
         if (left <= 0) move(p, p.level().getServer().overworld());
     }
 }

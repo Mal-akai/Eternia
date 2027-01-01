@@ -1,5 +1,6 @@
 package eternia.world;
 
+import eternia.text.Voice;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -101,7 +102,7 @@ public final class Disasters {
         };
         st.climate = c == Climate.NONE ? "" : c.name(); st.climateEnd = now + length; st.setDirty();
         if (c != Climate.NONE) for (ServerPlayer p : l.players())
-            p.sendSystemMessage(Component.literal(warning(c)).withColor(0xe0a050));
+            Voice.WORLD.line(warning(c)).to(p);
     }
 
     static String warning(Climate c) {
@@ -121,7 +122,7 @@ public final class Disasters {
         Climate c = climate(l);
         var st = Seasons.state(l);
         if (c == Climate.NONE && !st.climate.isEmpty() && Seasons.elapsed(l) > st.climateEnd) {
-            for (ServerPlayer p : l.players()) p.sendSystemMessage(Component.literal("The " + Climate.valueOf(st.climate).title.toLowerCase() + " has ended.").withColor(0x9ad0a0));
+            for (ServerPlayer p : l.players()) Voice.WORLD.say("The " + Climate.valueOf(st.climate).title.toLowerCase() + " is over", "{+The land breathes out.}").to(p);
             st.climate = ""; st.setDirty();
         }
         if (l.getGameTime() % 200 != 0) return;
@@ -240,7 +241,7 @@ public final class Disasters {
         q.angle = b == Boundary.NONE || Math.hypot(ex, ez) < .5 ? RNG.nextDouble() * Math.PI : Math.atan2(ez, ex) + Math.PI / 2;
         QUAKES.add(q);
         if (q.foreshock > 0) for (ServerPlayer p : near(l, center, felt(q.magnitude)))
-            p.sendSystemMessage(Component.literal(q.magnitude < 6 ? "The ground hums. Animals go quiet. Get to open ground." : "The ground groans from deep below. Something enormous is moving. RUN.").withColor(q.magnitude < 6 ? 0xd0b080 : 0xff7040));
+            (q.magnitude < 6 ? Voice.DANGER.say("The ground hums", "The animals went quiet. **Get to open ground.**") : Voice.DANGER.say("RUN", "The ground groans from deep below. {-Something enormous is moving.}")).to(p);
         return q;
     }
 

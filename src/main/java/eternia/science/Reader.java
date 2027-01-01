@@ -1,5 +1,6 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.artisans.PlayerWord;
 import eternia.life.Souls;
@@ -71,7 +72,7 @@ class Reader extends Machines.Working {
         l.playSound(null, at, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, .8f, .6f + look.seconds * .1f);
         if (deep && look.seconds == 1) {   // nothing can be measured without disturbing it
             who.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 200));
-            if (who instanceof ServerPlayer p) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("{-Something reaches below your soul.} It is about to read **your Word**. {+Step off if you don't want that.}"));
+            if (who instanceof ServerPlayer p) Voice.DANGER.say("Something reaches below your soul", "It is about to read **your Word**. {+Step off if you don't want that.}").from("Nth Reader").to(p);
         }
         if (++look.seconds < SECONDS) {
             if (who instanceof ServerPlayer p) p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of("**Reading your soul.** Stand still for **" + (SECONDS - look.seconds) + "**. {-Step off if you don't want it.}"));

@@ -1,16 +1,15 @@
 package eternia.combat;
 
+import eternia.text.Voice;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
@@ -115,10 +114,9 @@ public final class Duel {
         OFFERS.removeIf(o -> o.from.equals(p.getUUID()));
         OFFERS.add(new Offer(p.getUUID(), to.getUUID(), now + OFFER));
         String name = p.getScoreboardName();
-        to.sendSystemMessage(Component.empty().append(bold(name)).append(" wants a ").append(bold("friendly duel")).append(". Nobody dies or loses items.  ")
-            .append(Component.literal("[ACCEPT]").withStyle(x -> x.withBold(true).withColor(ChatFormatting.GREEN).withClickEvent(new ClickEvent.RunCommand("/duel accept " + name)))));
+        Voice.FOLK.say("Fight me!", "A **friendly duel**. Nobody dies, nobody loses a thing.").by(p).button("ACCEPT", "/duel accept " + name).to(to);
         to.level().playSound(null, to.blockPosition(), SoundEvents.TRIDENT_HIT_GROUND, net.minecraft.sounds.SoundSource.PLAYERS, .5f, 1.4f);
-        p.sendSystemMessage(Component.empty().append("Challenge sent to ").append(bold(to.getScoreboardName())).append(". They have 30 seconds."));
+        Voice.FOLK.say("The glove is thrown", "**" + to.getScoreboardName() + "** has **30 seconds** to pick it up.").by(to).from("Duel").to(p);
         return 1;
     }
 
@@ -146,7 +144,7 @@ public final class Duel {
         TRUCES.remove(java.util.Set.of(a.getUUID(), b.getUUID()));
         var f = new Fight(a, b);
         FIGHTS.put(a.getUUID(), f); FIGHTS.put(b.getUUID(), f);
-        for (var p : List.of(a, b)) p.sendSystemMessage(Component.empty().append(bold("Duel!")).append(" First to run out of health loses. Stay within " + (int) ARENA + " blocks. ").append(bold("/duel giveup")).append(" ends it."));
+        for (var p : List.of(a, b)) Voice.DANGER.say("Draw your blade!", "Whoever runs out of health first loses. **Stay within " + (int) ARENA + " blocks.** Type **/duel giveup** to yield.").from("Duel").to(p);
     }
 
     private static void tick(ServerTickEvent.Post e) {
@@ -197,11 +195,11 @@ public final class Duel {
             var saved = winner.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
             int wins = saved.getIntOr(WINS, 0) + 1;
             saved.putInt(WINS, wins); winner.getPersistentData().put(Player.PERSISTED_NBT_TAG, saved);
-            news = Component.empty().append(bold(winner.getScoreboardName())).append(" wins the duel! " + f.other(winner).getScoreboardName() + how + ". ").append(bold(wins + (wins == 1 ? " win" : " wins"))).append(" so far.");
+            news = Component.empty().append(f.other(winner).getScoreboardName() + how + ". ").append(bold(wins + (wins == 1 ? " win" : " wins"))).append(" so far.");
             Guard.sound(winner, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, .6f, 1);
         }
-        for (var p : f.a.level().getServer().getPlayerList().getPlayers()) if (p == f.a || p == f.b || p.level() == f.a.level() && p.distanceTo(f.a) < 64) p.sendSystemMessage(news);
-        for (var p : List.of(f.a, f.b)) p.sendSystemMessage(Component.empty().append(bold("Truce:")).append(" you two can't hurt each other for ").append(bold(TRUCE / 20 + " seconds")).append("."));
+        for (var p : f.a.level().getServer().getPlayerList().getPlayers()) if (p == f.a || p == f.b || p.level() == f.a.level() && p.distanceTo(f.a) < 64) Voice.FOLK.say(winner == null ? "A draw!" : winner.getScoreboardName() + " wins!", news).by(winner == null ? f.a : winner).from("Duel").to(p);
+        for (var p : List.of(f.a, f.b)) Voice.FOLK.say("Shake hands", "You two can't hurt each other for **" + TRUCE / 20 + " seconds**.").by(f.other(p)).from("Truce").to(p);
     }
 
     private static void restore(ServerPlayer p, float health) {

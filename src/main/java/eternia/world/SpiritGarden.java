@@ -1,5 +1,6 @@
 package eternia.world;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.building.Building;
 import java.util.EnumMap;
@@ -128,7 +129,7 @@ public final class SpiritGarden {
                 if(!PlayerPoints.canEatSunDrop(p))return s;
                 var result=super.finishUsingItem(s,l,who);
                 var grant=PlayerPoints.goldenSunDrop(p);
-                p.sendSystemMessage(Component.literal("Golden Sun Drop • +"+grant.physical()+" Physical Point, +"+grant.magika()+" Magika Point"+(grant.dormant()?" (Magika stored until Monarch access)":"")).withColor(0xffe2b957));
+                Voice.SOUL.say("It tastes like summer", "{++"+grant.physical()+" Physical Point}, {++"+grant.magika()+" Magika Point}"+(grant.dormant()?" (stored until you have a Monarch)":"")+".").from("Golden Sun Drop").to(p);
                 return result;
             }
             // Only players can receive the benefit.

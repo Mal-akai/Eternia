@@ -1,5 +1,6 @@
 package eternia.life;
 
+import eternia.text.Voice;
 import eternia.dragonkind.InfernoDragon;
 import eternia.mythical.MythicalBeast;
 import eternia.evolution.Evolution;
@@ -181,7 +182,7 @@ public final class Growth {
         Tribes.feast(w, hunter, prey);
         if (prey instanceof ServerPlayer p) {
             got = (int) (Souls.of(p).capacity() * PLAYER_MEAL);
-            if (hunter instanceof Enemy) p.sendSystemMessage(Component.empty().append(hunter.getDisplayName()).append(" grows stronger from your death.").withColor(0xff4cbcb0));
+            if (hunter instanceof Enemy) Voice.DANGER.say("It feeds on your death", Component.empty().append(hunter.getDisplayName()).append(" has grown stronger.")).to(p);
         } else {
             got = Souls.take(prey, hunter instanceof InfernoDragon ? Extraction.SOUL_DEVOURING : Extraction.PREY);
         }

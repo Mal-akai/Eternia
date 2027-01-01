@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -10,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -82,7 +82,7 @@ public final class Sanctum {
         eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.MIRROR, 0xffffff, 48f, DURATION + 40, null, 0);
         eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.RING, eternia.power.Vfx.color(eternia.power.Vfx.theme("", affinity)), RADIUS * 2f, 30, null, 0);
         room.playSound(null, centre, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.5f, 0.5f);
-        p.sendSystemMessage(Component.literal("Your Soul Sanctum opens. " + (inside.size() - 1) + " drawn in with you.").withColor(0xffffe08a));
+        Voice.SOUL.say("Your Soul Sanctum opens", "**" + (inside.size() - 1) + "** drawn in with you. Here, the rules are yours.").to(p);
         return true;
     }
 

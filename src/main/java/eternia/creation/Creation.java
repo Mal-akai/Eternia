@@ -1,5 +1,6 @@
 package eternia.creation;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.artisans.PlayerWord;
 import eternia.progress.GiftRolls;
@@ -9,7 +10,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -137,7 +137,7 @@ public final class Creation {
 
     public static void shop(ServerPlayer p) {
         if (pending(p) || PlayerPoints.journal(p).getBooleanOr("created", false)) open(p);
-        else p.sendSystemMessage(Component.literal("Finish character creation to visit the gift exchange."));
+        else Voice.SYSTEMUS.say("Not yet", "**Finish making your character first.** Then the gift exchange opens.").to(p);
     }
 
     public static void open(ServerPlayer p) { open(p, ""); }
@@ -243,7 +243,7 @@ public final class Creation {
         String birth = eternia.race.Birth.again(p, made);
         if (made) eternia.progress.Progress.sync(p);
         String result = (made ? "You are now " : "Choose Humankind and you are born ") + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + "." + (made ? "" : " Choose Demonkind and you are born " + kind.named() + ".");
-        if (made) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • **" + result + "**"));
+        if (made) Voice.SYSTEMUS.line(result).to(p);
         return "{+" + result + "}" + (birth.equals("human") ? "" : "\n" + eternia.race.Birth.traits(birth));
     }
 
@@ -301,7 +301,7 @@ public final class Creation {
                     && (hand.get(c.ability()).name() + "  •  " + hand.get(c.ability()).rarity()).equals(c.background())) {
                 var pick = hand.get(c.ability());
                 GiftRolls.replace(p, pick);
-                p.sendSystemMessage(Component.literal("Your new gift is " + pick.name() + "."));
+                Voice.SYSTEMUS.say("Your new gift: " + pick.name(), "No returns. I checked.").to(p);
             } else open(p);
             return;
         }
@@ -374,8 +374,8 @@ public final class Creation {
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • Your wishes are granted. **" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, **" + bg.name() + "**, and the gift of **" + pack.name() + "**. Its first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**; the others unlock as you use it."));
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("**Use your scroll.** Cast your **gift**, **innate technique** and **scroll skill** once each {+for a reward}. " + seal.answer().lesson()).withColor(0xff8a9aa6));
+        Voice.SYSTEMUS.say("Your wishes are granted", "**" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, **" + bg.name() + "**, bearer of **" + pack.name() + "**. Your first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**. **Use it, and the others wake.**").to(p);
+        Voice.SYSTEMUS.say("First lesson", "Cast your **gift**, your **innate technique** and your **scroll skill** once each {+for a reward}. " + seal.answer().lesson()).to(p);
         return true;
     }
 
@@ -393,10 +393,10 @@ public final class Creation {
         PlayerPoints.save(p);
         if (after == 7) {
             grantScroll(p, reward);
-            p.sendSystemMessage(Component.literal("First lesson complete • " + eternia.progress.Abilities.ALL.get(reward).name() + " scroll earned.").withColor(0xffce71));
+            Voice.SYSTEMUS.say("First lesson complete", "You earned a scroll of **" + eternia.progress.Abilities.ALL.get(reward).name() + "**. You may survive after all.").to(p);
         } else {
             String next = (after & 1)==0 ? "Use your innate technique." : (after & 2)==0 ? "Cast your starting gift." : "Learn and cast your first lesson scroll.";
-            p.sendSystemMessage(Component.literal("First lesson " + Integer.bitCount(after) + "/3 • " + next).withColor(0x94dbca));
+            Voice.SYSTEMUS.say("First lesson: " + Integer.bitCount(after) + " of 3", next).to(p);
         }
     }
 

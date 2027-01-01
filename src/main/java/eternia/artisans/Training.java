@@ -1,5 +1,6 @@
 package eternia.artisans;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -61,12 +62,12 @@ final class Training {
         if (gained > 0 && Tao.ascended(d)) {
             if (!d.getBooleanOr("taughtSoul", false)) {
                 d.putBoolean("taughtSoul", true);
-                p.sendSystemMessage(Emphasis.CHAT.of("**Fighting, mining and casting** now make your soul {+hold more Tao}. More Tao makes {+everything about you} stronger."));
+                Voice.SOUL.say("Something in you got wider", "**Fighting, mining and casting** now make your soul {+hold more Tao}. More Tao makes {+everything about you} stronger.").to(p);
             }
         } else if (gained > 0) tell(p, d, kind, before, gained);
         else if (kind == Kind.MAGIKA && !Cultivation.monarch(d) && PlayerPoints.systemus(p) && !d.getBooleanOr(kind.taught, false)) {
             d.putBoolean(kind.taught, true);
-            p.sendSystemMessage(Emphasis.CHAT.of("Your soul has {-no Monarch}, so casting earns {-no Magika Points}. Your body still trains."));
+            Voice.SOUL.say("The spell leaves no mark on you", "Your soul has {-no Monarch}, so casting earns {-no Magika Points}. Your body still trains.").to(p);
         }
         Meditation.get(p).setDirty();
         Energy.sync(p);
@@ -76,10 +77,9 @@ final class Training {
         if (!PlayerPoints.systemus(p)) return;
         if (!d.getBooleanOr(kind.taught, false)) {
             d.putBoolean(kind.taught, true);
-            p.sendSystemMessage(Emphasis.CHAT.of(kind == Kind.BODY
-                ? "**Fighting, mining and Stamina skills** train your body: {+" + gained + " Physical Points}. **50 points = 1 rank.** Spend it in **Character** ("
-                : "**Casting Mana skills and spells** trains your Magika: {+" + gained + " Magika Points}. **50 points = 1 circuit rank.** Spend it in **Character > Circuits** (")
-                .append(Component.keybind("key.eternia.character")).append(")"));
+            Voice.SYSTEMUS.say(kind == Kind.BODY ? "Your body remembers" : "Your circuits remember", kind == Kind.BODY
+                ? "{++" + gained + " Physical Points} from **fighting, mining and Stamina skills**. **50 points = 1 rank.** Press <key.eternia.character> and open **Character**."
+                : "{++" + gained + " Magika Points} from **Mana skills and spells**. **50 points = 1 circuit rank.** Press <key.eternia.character> and open **Character > Circuits**.").to(p);
         }
         int cost = kind.cost(), now = before + gained;
         if (now / cost > before / cost) {

@@ -1,5 +1,6 @@
 package eternia.land;
 
+import eternia.text.Voice;
 import eternia.artisans.Ambient;
 import eternia.artisans.PlayerPoints;
 import eternia.playtest.TestMenu;
@@ -65,7 +66,7 @@ public final class Lands {
         game.addListener((net.neoforged.neoforge.event.RegisterCommandsEvent e) -> {
             e.getDispatcher().register(Commands.literal("chronicle").executes(c -> { var p = c.getSource().getPlayerOrException(); send(p, BlockPos.ZERO, "chronicle", ""); return 1; }));
             e.getDispatcher().register(Commands.literal("land").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                .then(Commands.literal("finish").executes(c -> { var p = c.getSource().getPlayerOrException(); int n = finish(p); p.sendSystemMessage(Emphasis.CHAT.of(n > 0 ? "{+Finished.}" : "{-Nothing is being shaped near you.}")); return n; }))
+                .then(Commands.literal("finish").executes(c -> { var p = c.getSource().getPlayerOrException(); int n = finish(p); Voice.SCIENCE.say(n > 0 ? "Finished" : "Nothing is being shaped near you", "").to(p); return n; }))
                 .then(Commands.literal("shape").then(Commands.argument("what", com.mojang.brigadier.arguments.StringArgumentType.word()).suggests((c, b) -> { for (var j : Job.values()) if (j.shape != null) b.suggest(j.name().toLowerCase(Locale.ROOT)); return b.buildFuture(); })
                     .then(Commands.argument("radius", com.mojang.brigadier.arguments.IntegerArgumentType.integer(8, 60)).executes(c -> {
                         var p = c.getSource().getPlayerOrException(); var j = Job.of(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "what").toUpperCase(Locale.ROOT)); if (j == null || j.shape == null || p.level().dimension() != Level.OVERWORLD) return 0;
@@ -212,7 +213,7 @@ public final class Lands {
         }
         l.playSound(null, at, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 2, 1); c.setDirty();
     }
-    private static void tell(ServerLevel l, Chronicle.Work w, String text) { for (var p : l.players()) if (p.getUUID().equals(w.owner)) p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    private static void tell(ServerLevel l, Chronicle.Work w, String text) { for (var p : l.players()) if (p.getUUID().equals(w.owner)) Voice.SCIENCE.line(text).from("The land").to(p); }
     static void calmed(ServerLevel l, java.util.UUID who, String name) { Chronicle.deed(l, "volcano", who, name, "**" + name + "** put a **volcano** to sleep.", "put a volcano to sleep"); }
 
     /** Watts out of the ground here, 0 without a volcano. More of these on one mountain share its heat. */

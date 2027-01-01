@@ -1,7 +1,7 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
-import eternia.text.Emphasis;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -63,7 +63,7 @@ final class Second extends Machines.Working {
         if (left > 0) { CALLED.put(p.getUUID(), left - 1); return; }
         CALLED.remove(p.getUUID());
         String no = wake(p);
-        if (no != null) p.sendSystemMessage(Emphasis.CHAT.of(no));
+        if (no != null) Voice.SCIENCE.line(no).to(p);
     }
     /** Null when they stand beside it again, or why not. */
     static String wake(ServerPlayer p) {

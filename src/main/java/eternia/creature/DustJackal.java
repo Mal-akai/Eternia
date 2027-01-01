@@ -1,11 +1,11 @@
 package eternia.creature;
 
+import eternia.text.Voice;
 import eternia.death.Zones;
 import eternia.model.Animator;
 import eternia.power.Element;
 import eternia.power.Hit;
 import eternia.soulbind.Soulbound;
-import eternia.text.Emphasis;
 import eternia.vfx.SpellFx;
 import eternia.world.Twister;
 import java.util.ArrayList;
@@ -195,7 +195,7 @@ public final class DustJackal extends Beast {
         loot = inv.removeItem(slot, MOUTHFUL); if (loot.isEmpty()) return false;
         victim = p.getUUID(); ROBBED.put(p, now); entityData.set(MOUTH, loot.copy()); inv.setChanged();
         String what = (loot.getCount() > 1 ? loot.getCount() + " " : "") + loot.getHoverName().getString();
-        p.sendSystemMessage(Emphasis.CHAT.of("A dust jackal stole your **" + what + "**! {+Kill it to get it back.} The real thief **drips gold sparks**."));
+        Voice.DANGER.say("Thief!", "A dust jackal ran off with your **" + what + "**. {+Kill it to get it back.} The real thief **drips gold sparks**.").to(p);
         SpellFx.spawn(w, p.position().add(0, 1, 0), SpellFx.FLASH, 0xffd34d, .9f, 8, null, 0);
         playSound(SoundEvents.ITEM_PICKUP, 1, .6f); playSound(LAUGHS, 1.6f, 1.05f);
         setTarget(null); veil(false); split(w, p);
@@ -226,7 +226,7 @@ public final class DustJackal extends Beast {
             if (p == null || !p.isAlive()) spit(w);
             else {
                 ItemStack s = loot; loot = ItemStack.EMPTY;
-                p.sendSystemMessage(Emphasis.CHAT.of("The dust jackal is gone. {+You have your things back:} **" + s.getHoverName().getString() + "**"));
+                Voice.COIN.say("Yours again", "The jackal is gone. You have your {+" + s.getHoverName().getString() + "} back.").icon(s).from("Recovered").to(p);
                 if (!p.getInventory().add(s) && !s.isEmpty()) p.spawnAtLocation(w, s);
             }
         }
@@ -312,7 +312,7 @@ public final class DustJackal extends Beast {
             stalk = 0; crouch = 0; pounceCd = 20; whirlCd = 100 + random.nextInt(120); side = random.nextBoolean() ? 1 : -1;
             if (since(HOWLED, prey, level().getGameTime()) < QUIET || act() != NONE) return;
             HOWLED.put(prey, level().getGameTime()); howl();
-            prey.sendSystemMessage(Emphasis.CHAT.of("**A dust jackal howls.** {-The pack is coming for your things.} **Watch your back.**"));
+            Voice.DANGER.say("A howl, far too close", "{-The dust jackals are coming for your things.} **Watch your back.**").to(prey);
             for (DustJackal j : level().getEntitiesOfClass(DustJackal.class, getBoundingBox().inflate(32), x -> x != DustJackal.this && x.getTarget() == null)) j.setTarget(prey);
         }
         @Override public void stop() {

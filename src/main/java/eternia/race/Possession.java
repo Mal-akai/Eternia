@@ -1,5 +1,6 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.text.Emphasis;
 import java.util.List;
@@ -80,12 +81,12 @@ public final class Possession {
         if (rider(t) != null) return Demon.refuse(p, "{-Someone is already in there.}");
         if (t instanceof ServerPlayer o) {
             if (sin && o != p && p.canHarmPlayer(o)) {
-                if (!Demon.resists(p, o, false)) enter(p, o, true); else o.sendSystemMessage(Emphasis.CHAT.of("Something cold tried to get in. {+You kept it out.}"));
+                if (!Demon.resists(p, o, false)) enter(p, o, true); else Voice.SOUL.say("Something cold tried to get in", "{+You kept it out.}").to(o);
                 return true;
             }
-            Consent.ask(p, o, "**" + p.getScoreboardName() + "** asks to **possess you**.\n{+You hit harder, run faster and take less damage}, and either of you can end it: they **sneak**, you use **/eterniasoul expel**.", by -> {
+            Consent.ask(p, o, "**Let me possess you.** {+You hit harder, run faster and take less damage}, and either of you can end it: I **sneak**, you use **/eterniasoul expel**.", by -> {
                 if (Demon.is(by) && Physiology.ghost(by) && !busy(by) && by.distanceToSqr(o) <= 24 * 24) enter(by, o, false);
-                else o.sendSystemMessage(Emphasis.CHAT.of("They are no longer able to."));
+                else Voice.SOUL.say("Too late", "They are no longer able to.").to(o);
             });
             return true;
         }
@@ -112,11 +113,11 @@ public final class Possession {
             m.noPhysics = true;
             m.setPersistenceRequired();
             p.teleportTo(m.getX(), m.getY(), m.getZ());
-            p.sendSystemMessage(Emphasis.CHAT.of("You wear the **" + m.getName().getString() + "**. It {+takes the blows} and {+strikes for you}. Cast **Possession** again to leave."));
+            Voice.SOUL.say("It fits like a coat", "You wear the **" + m.getName().getString() + "**. It {+takes the blows} and {+strikes for you}. Cast **Possession** again to leave.").to(p);
         } else if (body instanceof ServerPlayer host) {
             p.startRiding(host, true, false);
             carry(host);
-            host.sendSystemMessage(Emphasis.CHAT.of(forced ? "{-" + p.getScoreboardName() + " is inside you!} Your limbs do not obey for 10 seconds." : "**" + p.getScoreboardName() + "** moves in. {+You feel stronger.}"));
+            Voice.SOUL.say(forced ? "Your hands are not yours" : "You are not alone in here", forced ? "{-" + p.getScoreboardName() + " is inside you!} Your limbs do not obey for **10 seconds**." : "**" + p.getScoreboardName() + "** moves in. {+You feel stronger.}").to(host);
         }
         DemonLook.update(p);
     }
@@ -194,8 +195,8 @@ public final class Possession {
     /** A willing host has had enough. */
     static int dismiss(ServerPlayer host) {
         var in = rider(host);
-        if (in == null) { host.sendSystemMessage(Emphasis.CHAT.of("Nobody is inside you.")); return 0; }
-        if (HOSTS.get(in).forced) { host.sendSystemMessage(Emphasis.CHAT.of("{-It will not leave!}")); return 0; }
+        if (in == null) { Voice.SOUL.say("Only you in there", "Nobody is inside you.").to(host); return 0; }
+        if (HOSTS.get(in).forced) { Voice.SOUL.say("It laughs", "{-It will not leave!}").to(host); return 0; }
         leave(in, "They asked you to go.");
         return 1;
     }

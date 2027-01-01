@@ -1,5 +1,6 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.death.Fallen;
 import eternia.text.Emphasis;
 import java.util.HashMap;
@@ -9,7 +10,6 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -50,7 +50,7 @@ public final class SoulJar extends Item {
         return true;
     }
     static void empty(ItemStack s) { CustomData.update(DataComponents.CUSTOM_DATA, s, t -> { t.remove("eterniaSoul"); t.remove("eterniaName"); t.remove("eterniaBody"); }); }
-    private static void say(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    private static void say(ServerPlayer p, String text) { Voice.SCIENCE.line(text).from("Soul Jar").to(p); }
 
     /** Once a second for each player: a trap for something that wants to get out needs power all the time. */
     static void second(ServerPlayer p) {
@@ -77,8 +77,7 @@ public final class SoulJar extends Item {
         var friend = by.level().getServer().getPlayerList().getPlayer(soul.who);
         if (friend == null) { say(by, "**" + soul.name + "** is not here right now."); return InteractionResult.FAIL; }
         OFFERS.put(friend.getUUID(), new Offer(by.getUUID(), level.getGameTime() + 600));
-        friend.sendSystemMessage(Emphasis.CHAT.of("**" + by.getScoreboardName() + "** holds your soul and can bring you back beside them, {+with everything you carried}. ")
-            .append(Component.literal("[STAND UP]").withStyle(x -> x.withColor(0x7ff0e0).withBold(true).withClickEvent(new ClickEvent.RunCommand("/standup")))));
+        Voice.SOUL.say("Somebody holds your soul", "**" + by.getScoreboardName() + "** can bring you back beside them, {+with everything you carried}.").button("STAND UP", "/standup").to(friend);
         say(by, "**" + soul.name + "** has **30 seconds** to say yes.");
         return InteractionResult.SUCCESS;
     }

@@ -1,5 +1,6 @@
 package eternia.world;
 
+import eternia.text.Voice;
 import com.mojang.math.Transformation;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -9,7 +10,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -107,17 +107,17 @@ public final class Volcanoes {
         long now = l.getGameTime();
         s.active = true; s.called |= called; s.until = now + DAY + RNG.nextInt(2 * DAY); s.next = now + in;
         Seasons.state(l).setDirty();
-        tell(l, s.at, 700, "is smoking. The volcano is awake.", 0xff8a40);
+        tell(l, s.at, 700, "A mountain smokes. The volcano is awake.", 0xff8a40);
         return s;
     }
 
     private static void tell(ServerLevel l, BlockPos at, double r, String what, int color) {
-        for (ServerPlayer p : Disasters.near(l, at, r)) p.sendSystemMessage(Component.literal("A mountain to the " + Disasters.compass(p.blockPosition(), at) + " " + what).withColor(color));
+        for (ServerPlayer p : Disasters.near(l, at, r)) Voice.WORLD.line(what.replaceFirst("[Tt]he volcano", "The volcano to the **" + Disasters.compass(p.blockPosition(), at) + "**")).to(p);
     }
 
     private static void sleep(ServerLevel l, Site s) {
         s.active = false; s.called = false; s.until = l.getGameTime() + (10L + RNG.nextInt(31)) * DAY;
-        tell(l, s.at, 700, "falls silent. The volcano sleeps.", 0xb0a898);
+        tell(l, s.at, 700, "A mountain falls silent. The volcano sleeps.", 0xb0a898);
         Seasons.state(l).setDirty();
     }
 
@@ -217,7 +217,7 @@ public final class Volcanoes {
                 return true;
             }
             if (age == RUMBLE) {
-                tell(level, at, 1500, "blows itself open! The volcano erupts!", 0xff5020);
+                tell(level, at, 1500, "A mountain blows itself open! The volcano erupts. **Keep away from it, and get under a roof.**", 0xff5020);
                 for (long p : site.rivers) molten.add(p);
                 double r = crater();
                 Runnable fill = () -> { fill(); for (int i = 0, n = 3 + size / 2; i < n; i++) rivers.add(new River(this, Math.PI * 2 * (i + RNG.nextDouble() * .7) / n)); };
@@ -316,7 +316,7 @@ public final class Volcanoes {
                 for (int y = brim; y > brim - 2; y--) { BlockPos q = new BlockPos(c.getX() + i, y, c.getZ() + k); if (!Disasters.terrain(level.getBlockState(q))) level.setBlock(q, Blocks.BASALT.defaultBlockState(), flags); }
         }
 
-        void close() { Seasons.state(level).setDirty(); if (age >= lasts) tell(level, site.at, 1500, "grows quiet for now. The lava is cooling.", 0xd0a080); }
+        void close() { Seasons.state(level).setDirty(); if (age >= lasts) tell(level, site.at, 1500, "The mountain is done, for now. The volcano grows quiet, and its lava cools.", 0xd0a080); }
     }
 
     /** A river of lava looking for its way down the mountain, three blocks wide, in a bed of its own. */

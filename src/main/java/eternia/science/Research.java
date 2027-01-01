@@ -1,8 +1,8 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.rewards.Rewards;
-import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -46,7 +46,7 @@ public final class Research {
     static Item item(String id) { return BuiltInRegistries.ITEM.getValue(Identifier.parse(id)); }
     static int after(int n, boolean quest) { return quest ? (int) Math.ceil(n * (1 - SHORTCUT)) : n; }
 
-    private static void say(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    private static void say(ServerPlayer p, String text) { Voice.SCIENCE.line(text).from("Research Desk").to(p); }
 
     static void sync(ServerPlayer p, boolean open) {
         var j = PlayerPoints.journal(p);

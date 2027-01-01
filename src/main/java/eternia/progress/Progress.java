@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import com.mojang.serialization.Codec;
 import eternia.artisans.PlayerPoints;
 import java.util.ArrayList;
@@ -149,9 +150,9 @@ public final class Progress {
             int before = PlayerPoints.soulEarned(p);
             if (PlayerPoints.soulTick(p, TreeData.perk(nodes, "tao_max"), TreeData.perk(nodes, "tao_regen"))) {
                 int gained = PlayerPoints.soulEarned(p) - before;
-                if (gained > 0) p.sendSystemMessage(Component.literal("Your soul deepens: +" + gained + " soul points. Spend them in the soul tree.").withColor(0xff4cbcb0));
+                if (gained > 0) Voice.SOUL.say("Your soul deepens", "{++" + gained + " soul points.} Spend them in the **Soul Tree**.").to(p);
                 if (before == 0 && PlayerPoints.soulPeak(p) >= 100) {
-                    p.sendSystemMessage(Component.literal("You can see Tao now: Soul Sight is yours. Put it on a key in the soul tree.").withColor(0xff4cbcb0));
+                    Voice.SOUL.say("You can see Tao now", "{+Soul Sight} is yours. Put it on a key in the **Soul Tree**.").to(p);
                     autoSlot(p, "tao_sight");
                 }
             }

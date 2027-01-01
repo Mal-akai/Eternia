@@ -1,5 +1,6 @@
 package com.eternia.glory;
 
+import eternia.text.Voice;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -312,7 +313,7 @@ public final class GloryCommands {
                ok(source, "Transferred " + fmt(amount) + " Glory to " + l.name(recipient.get()) + ". Remaining: " + fmt(l.balance(sender.getUUID())));
                ServerPlayer online = source.getServer().getPlayerList().getPlayer(recipient.get());
                if (online != null) {
-                  online.sendSystemMessage(Component.literal("§6✦ §e" + sender.getGameProfile().name() + " transferred you " + fmt(amount) + " Glory."));
+                  Voice.COIN.say("+" + fmt(amount) + " Glory", "A gift from **" + sender.getGameProfile().name() + "**.").from("Divine Treasury").to(online);
                } else {
                   l.recordOfflineTransfer(recipient.get(), sender.getUUID(), sender.getGameProfile().name(), amount);
                }
@@ -394,7 +395,7 @@ public final class GloryCommands {
                ok(source, "Admin " + action + " completed for " + l.name(target.get()) + ": " + fmt(previous) + " → " + fmt(next));
                ServerPlayer online = source.getServer().getPlayerList().getPlayer(target.get());
                if (online != null) {
-                  online.sendSystemMessage(Component.literal("§6✦ §eYour Glory balance was adjusted by an administrator to " + fmt(next) + "."));
+                  Voice.COIN.say("Your balance is now " + fmt(next), "The staff corrected your **Glory**.").from("Divine Treasury").to(online);
                }
 
                return 1;

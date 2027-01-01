@@ -1,5 +1,6 @@
 package eternia.city;
 
+import eternia.text.Voice;
 import java.util.Set;
 import eternia.building.Building;
 import net.minecraft.core.Direction;
@@ -74,7 +75,7 @@ public final class Capital {
         ServerLevel l=p.level().getServer().overworld();State s=state(l);if(!s.ready)return false;
         p.teleportTo(l,.5,s.floor+1,-7.5,Set.of(),180,0,false);   // the tower stands right behind them
         seen(p);
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("**Welcome to Veyr**, the city above Avalon! **Guild and bank:** west of the plaza. **Shops and stalls:** all around it. **Forge:** south. **Homes:** far west. **Palace:** straight ahead, north."));
+        Voice.CITY.say("Welcome to Veyr!", "**Guild and bank:** west of the plaza. **Shops:** all around it. **Forge:** south. **Homes:** far west. **Palace:** straight ahead, north.").from("The city above Avalon").to(p);
         return true;
     }
     /** Without a bed, players wake up within 10 blocks of the plaza's middle, where the tower stands. Nobody can climb down from its roof. */
@@ -150,7 +151,7 @@ public final class Capital {
             if(e.getHand()!=InteractionHand.MAIN_HAND||!(e.getEntity() instanceof ServerPlayer p))return;
             if(e.getTarget() instanceof net.minecraft.world.entity.animal.wolf.Wolf w&&w.entityTags().contains(RESIDENT)){
                 e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
-                p.sendSystemMessage(Component.literal("The Guild dogs are resting between searches. Press O to request one."));
+                Voice.GUILD.say("The dogs are resting", "Lost your body? **Press <key.eternia.body>** and one of them goes out for it.").to(p);
                 return;
             }
             if(!(e.getTarget() instanceof AbstractVillager v)||!v.entityTags().contains(RESIDENT)||v instanceof eternia.folk.Citizen)return;   // citizens speak for themselves

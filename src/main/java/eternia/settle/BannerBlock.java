@@ -1,6 +1,6 @@
 package eternia.settle;
 
-import eternia.text.Emphasis;
+import eternia.text.Voice;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -34,7 +34,7 @@ final class BannerBlock extends Block {
         String no = Desk.found(l, p, at); if (no == null) return;
         l.removeBlock(at, false);
         if (!p.isCreative()) p.getInventory().placeItemBackInInventory(new ItemStack(Settle.BANNER_ITEM.get()), net.minecraft.util.Prediction.SERVER_ONLY);
-        p.sendSystemMessage(Emphasis.CHAT.of(no));
+        Voice.CITY.line(no).to(p);
     }
     @Override protected InteractionResult useWithoutItem(BlockState s, Level level, BlockPos at, Player player, BlockHitResult hit) {
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;

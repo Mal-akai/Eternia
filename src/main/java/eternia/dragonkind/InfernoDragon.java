@@ -1,4 +1,5 @@
 package eternia.dragonkind;
+import eternia.text.Voice;
 import net.minecraft.core.BlockPos;
 
 import static eternia.dragonkind.Profiles.*;
@@ -1186,9 +1187,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
                 var rival=rivals.get(p.getUUID(),now);
                 String warning=rival!=null&&rival.victories()>0?"I remember how still you went.":
                     rival!=null&&rival.wounds()>0?"I still carry the mark you left.":null;
-                p.sendSystemMessage(Component.literal(warning!=null?warning:age>=3?
-                    (spotted?"You finally looked up.":"I know the sound of your steps."):
-                    "The birds have gone quiet.").withStyle(net.minecraft.ChatFormatting.DARK_RED,net.minecraft.ChatFormatting.ITALIC));
+                (warning!=null||age>=3?Voice.DANGER.say("",net.minecraft.network.chat.Component.literal("\""+(warning!=null?warning:spotted?"You finally looked up.":"I know the sound of your steps.")+"\"").withStyle(net.minecraft.ChatFormatting.ITALIC)).from(getName().getString()):Voice.WORLD.say("The birds have gone quiet","")).to(p);
             }
             return false;
         }

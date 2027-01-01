@@ -1,7 +1,7 @@
 package eternia.fun;
 
+import eternia.text.Voice;
 import eternia.rewards.Rewards;
-import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
@@ -10,12 +10,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.MinecraftServer;
@@ -157,7 +155,7 @@ final class Gobbler extends Block {
         Fun.give(p, s.item);
         if (s.tier >= 2) Fun.confetti(l, p.position().add(0, 1.5, 0), 30 * s.tier);
         Fun.sound(l, p.position(), s.tier >= 3 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, s.tier >= 3 ? 1f : .5f, 1.2f);
-        if (s.tier >= 4) l.getServer().getPlayerList().broadcastSystemMessage(Component.literal("★ The Gobbler gave " + p.getScoreboardName() + " a legendary prize: " + name + "!").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+        if (s.tier >= 4) Voice.COIN.say("LEGENDARY: " + name, "The Gobbler coughed it up for **" + p.getScoreboardName() + "**!").from("The Gobbler").toAll(l.getServer());
         if (kin.startsWith("minikin_")) collect(p, kin.substring(8));
         sync(p, List.of(), List.of());
     }
@@ -169,12 +167,12 @@ final class Gobbler extends Block {
         if (!have.add(kin)) return;
         Fun.data(p).putString("minikins",String.join(",",have));
         long count=have.stream().filter(Fun.MINIKINS::containsKey).count();
-        p.sendSystemMessage(Emphasis.CHAT.of("{+New Minikin!} You have **"+count+" of "+Fun.MINIKINS.size()+"**."));
+        Voice.COIN.say("New Minikin!", "You have **"+count+" of "+Fun.MINIKINS.size()+"**.").from("Your collection").to(p);
         // Existing complete original sets are already paid. Adding an expansion figure never pays that reward again.
         if (!original && have.containsAll(Fun.ORIGINAL_KINS)) {
             Fun.give(p,Rewards.satchel(Rewards.Tier.MYTHIC));
             Fun.cheer(p,"ORIGINAL SET!","All 12 original Minikins! {+A Mythic Satchel is yours!}",0xb684de);
-            p.level().getServer().getPlayerList().broadcastSystemMessage(Component.literal("★ "+p.getScoreboardName()+" collected all 12 original Minikins!").withStyle(ChatFormatting.LIGHT_PURPLE,ChatFormatting.BOLD),false);
+            Voice.COIN.say("All 12 Minikins!", "**"+p.getScoreboardName()+"** has the whole original series. Applause!").from("The Gobbler").toAll(p.level().getServer());
         }
         if (!woodland && have.containsAll(Fun.WOODLAND_KINS)) {
             Fun.give(p,Rewards.satchel(Rewards.Tier.EPIC));

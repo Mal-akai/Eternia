@@ -57,6 +57,7 @@ grep -q "Eternia smoke: last laws OK" smoke-server.log || fail "last native laws
 grep -q "Eternia smoke: abilities and the world OK" smoke-server.log || fail "abilities that act on the world: $(grep -o "abilities and the world FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ability buffs OK" smoke-server.log || fail "passive buffs of abilities: $(grep -o "ability buffs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: damage and duels OK" smoke-server.log || fail "damage and fights between players: $(grep -o "damage and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: messages OK" smoke-server.log || fail "messages: $(grep -o "messages FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ascension OK" smoke-server.log || fail "outgrowing Systemus: $(grep -o "ascension FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dragon form OK" smoke-server.log || fail "dragon form: $(grep -o "dragon form FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
