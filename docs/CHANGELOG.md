@@ -18,6 +18,14 @@ Author: Claude. Requested by GOD/Noxys. Guide: [STORY_TOOLS.md](STORY_TOOLS.md).
 - **Special items:** give anything a name, a story, a shine and **powers**, and let a quest hand it out.
 - Players: **/quest** lights the way, and the **Story** page in the Codex shows what you are doing.
 
+# Spell effects in detailed pixel art — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Spell effects are now pixel art**, drawn pixel by pixel with many shades instead of flat cartoon shapes.
+- **Gravity** opens a black hole, **space** tears the sky open, **acid** pools and eats itself away, **darkness** burns as black fire, **light** bursts into fine rays, **sound** jumps like a loud note, **healing** climbs in ribbons and leaves, **poison** boils and bubbles.
+- **Fire, water and earth** have new flames, splashes, dust and stone. Punches throw hard slivers of light and grit.
+
 # Messages that feel real — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. Rules and how to add one: [MESSAGES.md](MESSAGES.md).

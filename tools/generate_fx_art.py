@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import map_coordinates, gaussian_filter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pixel_art as pixel
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'eternia', 'textures', 'fx', 'art')
 
@@ -41,6 +42,7 @@ def save(name, frames, cols):
     if name in CALM: m = 'wrap' if name in TILES + ('rock',) else 'nearest'; frames = [(gaussian_filter(e, CALM[name], mode=m), gaussian_filter(a, CALM[name] * .7, mode=m)) for e, a in frames]
     if name in CRISP: frames = [(e, np.clip((a - .46) * 4 if name in ('bolt', 'zap') else (a - .18) * 2.6, 0, 1)) for e, a in frames]
     if name not in SOOTY: frames = [(np.maximum(e, .31), a) for e, a in frames]
+    if name in PIXEL: return save_pixels(name, PIXEL[name](frames), cols)
     h, w = frames[0][0].shape; rows = (len(frames) + cols - 1) // cols
     H = np.zeros((rows * h, cols * w)); A = np.zeros_like(H)
     for i, (e, a) in enumerate(frames):
@@ -53,6 +55,20 @@ def save(name, frames, cols):
     print(name, im.size, os.path.getsize(p) // 1024, 'KB')
 
 TILES = ('beam', 'shock', 'surge')
+
+def save_pixels(name, frames, cols):
+    """frames: list of (tone, mask) in true pixels."""
+    h, w = frames[0][0].shape; rows = (len(frames) + cols - 1) // cols; H = np.zeros((rows * h, cols * w), np.uint8); A = np.zeros_like(H)
+    for i, (t, m) in enumerate(frames): y, x = i // cols * h, i % cols * w; H[y:y + h, x:x + w] = t * 16 + 8; A[y:y + h, x:x + w] = m * 255
+    p = os.path.join(OUT, name + '.png'); Image.merge('LA', [Image.fromarray(q) for q in (H * (A > 0), A)]).save(p, optimize=True)
+    with open(p + '.mcmeta', 'w') as f: f.write('{ "texture": { "blur": false, "clamp": %s } }\n' % ('false' if name in TILES else 'true'))
+    print(name, (cols * w, rows * h), os.path.getsize(p) // 1024, 'KB')
+
+def grid(h, w, cut=.5, top=7, lift=0.): return lambda frames: pixel.plain(frames, h, w, cut, top=top, lift=lift)
+# The pictures in pixel art and how each gets there. Glow.PIXEL names the same ones.
+PIXEL = {'fire_0': pixel.fire, 'fire_1': pixel.fire, 'boom_0': pixel.blast, 'boom_1': pixel.blast, 'splash': grid(128, 128, lift=.3), 'shock': grid(48, 256, .4), 'beam': grid(128, 64, .4), 'rock': grid(128, 128, top=4), 'surge': grid(96, 192, .4),
+         'dust': lambda _: pixel.dust(), 'spray': lambda _: pixel.spray(), 'wisp': lambda _: pixel.dark(), 'flare': lambda _: pixel.flare(), 'pulse': lambda _: pixel.pulse(), 'spiral': lambda _: pixel.mind(), 'orbit': lambda _: pixel.pull(), 'rift': lambda _: pixel.rift(), 'splat': lambda _: pixel.burn(),
+         'petals': lambda _: pixel.mend(), 'puff': lambda _: pixel.gas(), 'hit': lambda _: pixel.knock(), 'swirl': grid(192, 192, .4), 'slash': grid(32, 192, .4)}
 
 # ---- fire ----
 def fire(name, seed, wid):
