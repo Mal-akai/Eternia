@@ -245,7 +245,7 @@ public final class Statues extends SavedData {
     }
     /** Brings the blocks in line with what should stand there, once somebody is near enough for the land to be loaded. */
     static void sync(ServerLevel l, Stand s) {
-        var at = place(l, s.city, s.spot); if (at == null || !Loaded.at(l, at)) return; int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
+        var at = place(l, s.city, s.spot); if (at == null || !Loaded.at(l, at) || !Loaded.at(l, at.relative(face(l, s.city, s.spot)))) return; int flags = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
         if (s.gone) {
             var front = at.relative(face(l, s.city, s.spot)); if (s.was.size() > 3 && l.getBlockState(front).isAir()) l.setBlock(front, s.was.get(3), flags);
             if (l.getBlockState(at).is(BLOCK.get())) for (int i = 2; i >= 0; i--) l.setBlock(at.above(i), i < s.was.size() ? s.was.get(i) : Blocks.AIR.defaultBlockState(), flags);
