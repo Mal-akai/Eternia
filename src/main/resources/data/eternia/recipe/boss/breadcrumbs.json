@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "eternia:pigeon_post"
+  ],
+  "result": {
+    "id": "eternia:breadcrumbs",
+    "count": 4
+  }
+}

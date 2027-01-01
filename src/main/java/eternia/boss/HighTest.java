@@ -1,0 +1,144 @@
+package eternia.boss;
+
+import eternia.dev.Mock;
+import eternia.model.Assets;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** Launch test, high above spawn: what makes each boss of {@link HighBosses} different from the others, and what its items do. */
+final class HighTest {
+    private HighTest() {}
+    private static final int R = 20;
+    private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
+
+    static String test(ServerLevel w) {
+        BlockPos at = w.getRespawnData().pos().atY(200); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
+        floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
+        boolean ok = true;
+        try {
+            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> gear(w, at))) {
+                try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
+                clear(w, at);
+            }
+            return "high bosses " + (ok ? "OK:" : "FAILED:") + out;
+        }
+        finally { clear(w, at); floor(w, at, Blocks.AIR); }
+    }
+    private static void floor(ServerLevel w, BlockPos at, Block b) { for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) w.setBlock(at.offset(x, -1, z), b.defaultBlockState(), Block.UPDATE_CLIENTS); }
+    /** One tick, as the world gives it: tick() alone does not move its clock. */
+    private static void run(Entity e) { e.tickCount++; e.tick(); }
+    private static void clear(ServerLevel w, BlockPos at) { for (Entity e : w.getEntities((Entity) null, new AABB(at).inflate(50, 28, 50), x -> !(x instanceof Player))) e.discard(); }
+
+    /** Brings it here past its entrance, checks its files, and gives it somebody to fight who takes a lot and does nothing. */
+    private static <T extends Boss> T start(ServerLevel w, BlockPos at, BossSpec b, Class<T> type) {
+        var clips = Assets.animations("eternia", "boss/" + b.id); var table = w.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath("eternia", "entities/" + b.id)));
+        T it = type.cast(Bosses.arrive(w, Vec3.atBottomCenterOf(at), b)); check(it != null, b.id + " did not come");
+        for (var m : it.moves()) check(clips.containsKey(m.id()), b.id + " has no clip " + m.id());
+        for (String c : new String[]{"idle", "walk", "arrive", "stunned", "death"}) check(clips.containsKey(c), b.id + " has no clip " + c);
+        check(table != net.minecraft.world.level.storage.loot.LootTable.EMPTY, b.id + " drops nothing");
+        for (int i = 0; i < 60; i++) run(it);
+        check(it.getTarget() == null, b.id + " picked a fight"); return it;
+    }
+    private static LivingEntity dummy(ServerLevel w, BlockPos at, double z) {
+        LivingEntity foe = EntityTypes.IRON_GOLEM.create(w, EntitySpawnReason.COMMAND); foe.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); foe.setHealth(1000); ((Mob) foe).setNoAi(true);
+        foe.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5 + z, 0, 0); w.addFreshEntity(foe); return foe;
+    }
+    private static void blow(ServerLevel w, Boss b, LivingEntity by, float much) { b.damageCooldownTime = 0; b.hurtServer(w, w.damageSources().mobAttack(by), much); }
+    /** Lets it fight until this is so. */
+    private static int until(Boss b, LivingEntity foe, int most, java.util.function.BooleanSupplier so) { int n = 0; while (!so.getAsBoolean() && n++ < most) { b.setLastHurtByMob(foe); foe.tickCount++; run(b); foe.damageCooldownTime = 0; if (foe.getHealth() < 500) foe.setHealth(1000); } return n > most ? -1 : n; }
+    /** Plays for a while and says which of its moves it used, and that none of them did too much. */
+    private static String spar(ServerLevel w, Boss b, LivingEntity foe, int ticks) {
+        var used = new java.util.TreeSet<String>(); float worst = 0;
+        for (int i = 0; i < ticks; i++) {
+            if (i % 200 == 199) { Vec3 q = b.position().add(Math.cos(i), 0, Math.sin(i * .7) ).add((i / 200 % 3 - 1) * 9, 0, 3); foe.snapTo(net.minecraft.util.Mth.clamp(q.x, b.den.x - 16, b.den.x + 16), b.den.y, net.minecraft.util.Mth.clamp(q.z, b.den.z - 16, b.den.z + 16)); }
+            foe.setHealth(1000); foe.damageCooldownTime = 0; b.setLastHurtByMob(foe); b.provoke(foe); run(b); used.add(b.now().id()); worst = Math.max(worst, 1000 - foe.getHealth());
+        }
+        used.remove(""); var never = new java.util.TreeSet<String>(); for (var m : b.moves()) if (!used.contains(m.id())) never.add(m.id());
+        check(worst > 3 && worst < 14, b.spec().id + "'s worst blow took " + worst); return never.isEmpty() ? "" : " (not seen: " + never + ")";
+    }
+    private static void slay(ServerLevel w, BlockPos at, Boss b, LivingEntity foe, Item1 special) {
+        b.hurtServer(w, w.damageSources().genericKill(), Float.MAX_VALUE); for (int i = 0; i < 70 && !b.isRemoved(); i++) run(b);
+        int n = w.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(24), e -> e.getItem().is(special.get())).size(), kinds = w.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(24)).size();
+        check(b.isRemoved() && n == 1 && kinds >= 6, b.spec().id + " left " + n + " of its special item and " + kinds + " things in all");
+    }
+    private interface Item1 extends Supplier<net.minecraft.world.item.Item> { }
+
+    private static String pallbearer(ServerLevel w, BlockPos at) {
+        Pallbearer b = start(w, at, HighBosses.PALLBEARER, Pallbearer.class); LivingEntity foe = dummy(w, at, 4);
+        float full = b.getMaxHealth(); blow(w, b, foe, full * .13f); run(b); check(b.props(w).size() == 1, b.props(w).size() + " graves after an eighth of its life");
+        float hurt = b.getHealth(); int t = until(b, foe, 500, () -> b.getHealth() > hurt + 1); check(t > 0 && Math.abs(b.getHealth() - hurt - full * Pallbearer.BACK) < 2 && b.props(w).isEmpty(), "the grave gave back " + (b.getHealth() - hurt) + " after " + t);
+        blow(w, b, foe, b.getHealth() - full * .74f); run(b); check(b.props(w).size() == 1, "no second grave");
+        Prop g = b.props(w).getFirst(); float low = b.getHealth(); until(b, foe, 60, () -> b.now() == Boss.NONE); until(b, foe, 500, () -> b.now().id().equals("mourn")); run(b); run(b); for (int i = 0; i < 3; i++) { g.damageCooldownTime = 0; g.hurtServer(w, w.damageSources().mobAttack(foe), 4); }
+        check(g.isRemoved() && b.stunned(), "a grave smashed while it digs did not stun it: " + b.now() + ", grave gone " + g.isRemoved() + " " + g.getHealth() + ", target " + b.getTarget()); until(b, foe, 300, () -> false); check(b.getHealth() <= low + .1, "it got health out of a smashed grave");
+        String s = spar(w, b, foe, 1400); slay(w, at, b, foe, HighBosses.GRAVE_CONCERN::get); return "Pallbearer" + s;
+    }
+    private static String copycat(ServerLevel w, BlockPos at) {
+        Copycat b = start(w, at, HighBosses.COPYCAT, Copycat.class); b.hold(Vec3.atBottomCenterOf(at), 30); for (int i = 0; i < 30; i++) run(b); LivingEntity foe = dummy(w, at, 3);
+        blow(w, b, foe, 5); until(b, foe, 80, () -> b.now() == Boss.NONE); check(b.seen() == 0, "it learned from a statue");
+        for (int k : new int[]{0, 1, 3}) { for (int i = 0; i < 6; i++) run(b); b.learn(k); } int t = until(b, foe, 400, b::stunned); check(t > 0, "three different moves did not trip it"); until(b, foe, 200, () -> !b.stunned());
+        check(b.seen() == 0, "it remembers after a fall"); for (int k = 0; k < 3; k++) { for (int i = 0; i < 6; i++) run(b); b.learn(0); } t = until(b, foe, 200, () -> b.now().id().equals("laugh")); check(t > 0, "three of a kind did not make it laugh");
+        until(b, foe, 300, () -> b.seen() == 0); b.begin(new Boss.Move("guard", 46)); for (int i = 0; i < 12; i++) run(b); float life = b.getHealth(), his = foe.getHealth(); foe.damageCooldownTime = 0; blow(w, b, foe, 8); check(b.getHealth() == life && foe.getHealth() < his, "the mirror did not send a blow back");
+        String s = spar(w, b, foe, 1600); slay(w, at, b, foe, HighBosses.MIRROR::get); return "Copycat" + s;
+    }
+    private static String deadbolt(ServerLevel w, BlockPos at) {
+        Deadbolt b = start(w, at, HighBosses.DEADBOLT, Deadbolt.class); LivingEntity foe = dummy(w, at, 3); float full = b.getHealth();
+        for (int i = 0; i < 4; i++) { check(b.open() == i, b.open() + " locks open, not " + i); blow(w, b, foe, (float) Deadbolt.LOCK); }
+        check(b.stunned() && Math.abs(full - b.getHealth() - Deadbolt.LOCK * 4.5 * Deadbolt.THROUGH) < 1, "four locks off: stunned " + b.stunned() + ", lost " + (full - b.getHealth()));
+        float before = b.getHealth(); blow(w, b, foe, 20); check(Math.abs(before - b.getHealth() - 30) < 1, "open it lost " + (before - b.getHealth()) + " to a blow of 20");
+        check(until(b, foe, 400, () -> b.open() == 0) > 0, "it did not lock up again"); String s = spar(w, b, foe, 1800); slay(w, at, b, foe, HighBosses.LOCKDOWN::get); return "Deadbolt" + s;
+    }
+    private static String coo(ServerLevel w, BlockPos at) {
+        PigeonKing b = start(w, at, HighBosses.COO, PigeonKing.class); LivingEntity foe = dummy(w, at, 3); float full = b.getHealth();
+        for (int i = 0; i < PigeonKing.COURT; i++) blow(w, b, foe, 30); check(b.court() == 0 && b.getHealth() == full, "his court left him at " + b.court() + " pigeons and " + b.getHealth()); blow(w, b, foe, 10); check(b.getHealth() == full - 10, "nobody stood in the way, and he lost " + (full - b.getHealth()));
+        var bread = new ItemEntity(w, at.getX() + 6.5, at.getY() + .1, at.getZ() + .5, new ItemStack(Items.BREAD)); w.addFreshEntity(bread); for (int i = 0; i < 20; i++) bread.tick();
+        check(until(b, foe, 500, () -> b.now().id().equals("feast")) > 0 && bread.isRemoved(), "he left the bread alone"); float life = b.getHealth(); blow(w, b, foe, 10); check(Math.abs(life - b.getHealth() - 15) < 1, "at table he lost " + (life - b.getHealth()));
+        String s = spar(w, b, foe, 2400); until(b, foe, 400, b::onGround); slay(w, at, b, foe, HighBosses.COURT::get); return "Coo" + s;
+    }
+    private static String kettledrum(ServerLevel w, BlockPos at) {
+        Kettledrum b = start(w, at, HighBosses.KETTLEDRUM, Kettledrum.class); LivingEntity foe = dummy(w, at.above(2), 8);
+        blow(w, b, foe, 5); int t = until(b, foe, 600, b::singing); check(t > 0, "it does not play"); t = until(b, foe, 400, b::stunned); check(t > 0, "nobody was hit, and it did not fall over");
+        until(b, foe, 200, () -> !b.stunned()); foe.snapTo(at.getX() + .5, at.getY(), at.getZ() + 4.5); until(b, foe, 900, b::singing); foe.setHealth(1000); float[] got = {0}; until(b, foe, 400, () -> { got[0] = Math.max(got[0], 1000 - foe.getHealth()); return !b.singing(); });
+        check(got[0] > 3 && !b.stunned(), "its rings took " + got[0] + " of somebody who stood still"); String s = spar(w, b, foe, 1800); slay(w, at, b, foe, HighBosses.METRONOME::get); return "Kettledrum" + s;
+    }
+
+    private static String gear(ServerLevel w, BlockPos at) {
+        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM)) for (var i : b.items) {
+            var id = BuiltInRegistries.ITEM.getKey(i.get()); check(HighTest.class.getResource("/assets/eternia/items/" + id.getPath() + ".json") != null, "no picture for " + id);
+        }
+        ServerPlayer p = Mock.join(w, "high", at.getX() + .5, at.getY(), at.getZ() + .5);
+        try {
+            p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200); p.setHealth(200); var dodge = BuiltInRegistries.ATTRIBUTE.get(Identifier.fromNamespaceAndPath("eternia", "dodge")); if (dodge.isPresent() && p.getAttribute(dodge.get()) != null) p.getAttribute(dodge.get()).setBaseValue(0);
+            LivingEntity foe = dummy(w, at, 2); var blow = w.damageSources().mobAttack(foe);
+            use(p, HighBosses.COURT.get()); p.damageCooldownTime = 0; p.hurtServer(w, blow, 10); check(p.getHealth() == 200 && HighGear.pigeons(p) == 2, "a pigeon let a blow through: " + p.getHealth());
+            for (int i = 0; i < 2; i++) { p.damageCooldownTime = 0; p.hurtServer(w, blow, 10); }
+            p.damageCooldownTime = 0; p.hurtServer(w, blow, 10); float lost = 200 - p.getHealth(); check(lost > 2, "the fourth blow took " + lost);
+            use(p, HighBosses.GRAVE_CONCERN.get()); check(Math.abs(200 - p.getHealth() - lost / 2) < .6, "Grave Concern left " + p.getHealth() + " after a loss of " + lost);
+            use(p, HighBosses.MIRROR.get()); float his = foe.getHealth(); foe.damageCooldownTime = 0; p.damageCooldownTime = 0; p.hurtServer(w, blow, 10); check(foe.getHealth() < his, "Hindsight sent nothing back");
+            LivingEntity husk = EntityTypes.HUSK.create(w, EntitySpawnReason.COMMAND); ((Mob) husk).setNoAi(true); husk.snapTo(at.getX() + 3.5, at.getY(), at.getZ() + .5); w.addFreshEntity(husk);
+            use(p, HighBosses.LOCKDOWN.get()); check(husk.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS), "Lockdown let a husk go"); use(p, HighBosses.METRONOME.get()); return "15 items";
+        } finally { Mock.leave(p); }
+    }
+    private static void use(ServerPlayer p, net.minecraft.world.item.Item i) { var s = new ItemStack(i); p.setItemInHand(InteractionHand.MAIN_HAND, s); check(s.use(p.level(), p, InteractionHand.MAIN_HAND).consumesAction(), i + " did nothing"); }
+}

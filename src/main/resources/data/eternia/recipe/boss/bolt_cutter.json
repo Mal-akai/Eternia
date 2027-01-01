@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    " T ",
+    "V V"
+  ],
+  "key": {
+    "P": "eternia:vault_plate",
+    "T": "eternia:brass_tumbler",
+    "V": "eternia:vault_spring"
+  },
+  "result": {
+    "id": "eternia:bolt_cutter",
+    "count": 1
+  }
+}
