@@ -36,7 +36,7 @@ public final class DejaVu extends Boss {
     static final Move SWIPE = new Move("swipe", 20), POUNCE = new Move("pounce", 30), TAILS = new Move("tails", 24), YOWL = new Move("yowl", 36), DASH = new Move("dash", 22);
     private static final List<Move> MOVES = List.of(SWIPE, POUNCE, TAILS, YOWL, DASH);
     /** Ticks between a thing and its echo, how hard the echo hits, and how much of your blow lands again. */
-    static final int AGAIN = 60; static final double FAINT = .7, TWICE = .4;
+    static final int AGAIN = 60; static final double FAINT = .7, TWICE = .3;
     private record Frame(Vec3 at, float yaw, int move) { }
     private record Blow(int at, float amount) { }
     private final ArrayDeque<Frame> past = new ArrayDeque<>();

@@ -82,12 +82,29 @@ def leftovers():                                                # a fish that wa
     i = Icon().poly([(10.4, 8), (14.8, 3.6), (14.4, 8), (15, 12.4)], TEAL, t=-.2); i.poly([(1, 8), (4, 4.2), (8, 3.6), (12, 8), (8, 12.4), (4, 11.8)], TEAL, grain=.5); i.poly([(6, 3.4), (12.4, 7.4), (12.4, 8.6), (6, 12.6)], ramp('20142c 20142c 2c1c40'), rim=False); i.path([(6, 8), (14, 8)], 1, BONE, rim=False, t=.6)
     for x in (7, 9, 11): h = (13 - x) // 2; i.dots(BONE[4], *[(x, 8 - k) for k in range(1, h + 1)], *[(x, 8 + k) for k in range(1, h + 1)])
     return i.dots(BLACK, (3, 7)).dots(WHITE, (2, 6))
-ICONS = {'nose_that_knows': nose, 'living_ore': living_ore, 'mole_velvet': velvet, 'seam_ripper': seam_ripper, 'way_up': way_up, 'peekaboo_hands': hands, 'watchful_stone': watchful_stone, 'borrowed_grin': grin, 'turn_around': turn_around, 'boo_horn': boo_horn,
+# Trophies, one from each fight.
+def golden_molar():                                             # a mole's tooth, all gold
+    i = Icon().poly([(3, 3.4), (5.4, 1.6), (8, 3), (10.6, 1.6), (13, 3.4), (13.2, 8), (12, 14.6), (10, 14.4), (8.6, 9.8), (7.4, 9.8), (6, 14.4), (4, 14.6), (2.8, 8)], GOLD, grain=.6, t=.2); return i.poly([(5, 5), (7.4, 4.6), (7, 7.4), (5, 7)], GEM, rim=False, t=.6).dots(RED[3], (10, 5), (11, 7)).dots(GOLD[5], (5, 2), (10, 2), (4, 4))
+def stolen_glance():                                            # one stone eye, still looking
+    i = Icon().poly([(.8, 8), (4, 3.6), (8, 2), (12, 3.6), (15.2, 8), (12, 12.4), (8, 14), (4, 12.4)], STONE, grain=.7); i.poly([(2.4, 8), (5, 5), (8, 4), (11, 5), (13.6, 8), (11, 11), (8, 12), (5, 11)], ramp('083038 b8d8d4 d4ece8 e8faf6 f4fffc ffffff'), t=.3)
+    return i.oval(5, 4.8, 11, 11.2, TEAL, t=.2).oval(6.8, 6.4, 9.2, 9.6, ramp('04060a 0a1018 141c28'), rim=False).dots(WHITE, (9, 6)).dots(MOSS[3], (3, 11), (4, 12), (12, 4)).dots(MOSS[4], (3, 12))
+def anger_issue():                                              # a mountain the size of a fist
+    i = Icon().poly([(5.4, 4.6), (10.6, 4.6), (12.4, 9), (15, 14.4), (1, 14.4), (3.6, 9)], EMBER, grain=.9); i.oval(5, 3.4, 11, 6.4, LAVA, t=1); i.path([(7, 5), (6, 8.4), (7, 11), (5.4, 14)], 1.5, LAVA, rim=False, t=.9).path([(9.6, 5), (11, 9), (10.4, 11.4)], 1.2, LAVA, rim=False, t=.5)
+    return i.path([(8, 3.8), (7.4, 1.4)], 1.3, LAVA, rim=False, t=1.4).dots(LAVA[4], (10, 1), (5, 2), (12, 3))
+def bottomless_hat():                                           # a top hat with coins that never end
+    i = Icon().oval(.8, 9.4, 15.2, 14.6, CAT, t=-.2); i.poly([(3.6, 2), (12.4, 2), (11.8, 11.6), (4.2, 11.6)], CAT, grain=.5, t=.3); i.poly([(4, 8.2), (12, 8.2), (11.9, 10.8), (4.1, 10.8)], PURPLE, rim=False, t=.2); i.oval(3.4, .8, 12.6, 4, ramp('040308 08060e 100c18'))
+    i.oval(5, .4, 8.4, 3.2, GOLD, t=.5).oval(8, .2, 11.2, 3, GOLD, t=.9); return i.dots(GOLD[5], (6, 1), (9, 0)).dots(GOLD[4], (7, 9), (8, 9)).dots(GOLD[3], (13, 13), (2, 12))
+def tenth_life():                                               # a paw print that burns
+    i = Icon().poly([(8, .6), (11, 4), (14, 6), (14.6, 10.6), (12, 14.6), (8, 15.4), (4, 14.6), (1.4, 10.6), (2.4, 6), (5, 4)], PURPLE, grain=.5, t=-.3); i.oval(4.6, 8.2, 11.4, 13.4, TEAL, t=.6)
+    for x, y in ((2.8, 6.4), (5.4, 3.8), (8.4, 3.8), (11, 6.4)): i.oval(x, y, x + 2.5, y + 3.2, TEAL, t=.9)
+    return i.dots(WHITE, (6, 9), (6, 4), (9, 4)).dots(PURPLE[5], (8, 1), (13, 7), (2, 9))
+ICONS = {'golden_molar': golden_molar, 'stolen_glance': stolen_glance, 'anger_issue': anger_issue, 'bottomless_hat': bottomless_hat, 'tenth_life': tenth_life,
+         'nose_that_knows': nose, 'living_ore': living_ore, 'mole_velvet': velvet, 'seam_ripper': seam_ripper, 'way_up': way_up, 'peekaboo_hands': hands, 'watchful_stone': watchful_stone, 'borrowed_grin': grin, 'turn_around': turn_around, 'boo_horn': boo_horn,
          'bottled_temper': bottled_temper, 'cooled_temper': cooled_temper, 'toad_bellows': bellows, 'boiling_point': boiling_point, 'hothead_chili': chili, 'shady_contract': contract, 'gold_tooth': gold_tooth, 'repossessed_hide': hide, 'interest_rate': interest, 'debt_collector': collector,
          'yesterdays_collar': collar, 'echo_fur': echo_fur, 'twice_pearl': twice_pearl, 'double_take': double_take, 'leftovers': leftovers}
 if __name__ == '__main__':
     import sys
     from PIL import Image
-    s = Image.new('RGB', (5 * 136, 5 * 136), (120, 120, 124))
-    for k, (n, f) in enumerate(ICONS.items()): im = Image.fromarray(f().img).resize((128, 128), 0); s.paste(im, (k % 5 * 136 + 4, k // 5 * 136 + 4), im)
+    s = Image.new('RGB', (6 * 136, 5 * 136), (120, 120, 124))
+    for k, (n, f) in enumerate(ICONS.items()): im = Image.fromarray(f().img).resize((128, 128), 0); s.paste(im, (k % 6 * 136 + 4, k // 6 * 136 + 4), im)
     s.save(sys.argv[1])

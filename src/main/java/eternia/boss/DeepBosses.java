@@ -54,6 +54,7 @@ final class DeepBosses {
                 "**Mine it.** A **pickaxe** chips a seam off in 4 hits, and that stuns it. **Where you stand decides which seam:** front, side or back. Coal gone, no more fire. Redstone gone, no more charge. Diamond gone, no more crystals. When it digs in, **watch the crumbs and step away when they stop.**",
                 "In caves, below height 45.", "**The Nose That Knows** shows the nearest ores through solid rock.", "Caves");
         b.special("nose_that_knows", "It is still sniffing.", List.of("Use: the nearest ores within 20 blocks", "shine through the rock for 10 seconds.", "Every 60 seconds."), 1200, DeepGear::sniff);
+        b.material("golden_molar", Rarity.RARE, "What else would you call the tooth of a mole?");
         b.material("living_ore", Rarity.UNCOMMON, "It rolls back together when nobody looks."); b.material("mole_velvet", Rarity.UNCOMMON, "Softer than anything that lives under a rock should be.");
         SEAM_RIPPER = b.item("seam_ripper", p -> new Item(p) {
             @Override public void appendHoverText(ItemStack s, TooltipContext c, net.minecraft.world.item.component.TooltipDisplay d, Consumer<net.minecraft.network.chat.Component> out, net.minecraft.world.item.TooltipFlag f) { BossItem.tell(out, "Two claws on a stick.", List.of("Breaking an ore takes up to 8 more", "of the same vein with it. Sneak to mine one.")); }
@@ -70,6 +71,7 @@ final class DeepBosses {
                 "In the deepest caves, below height 8.", "**Peekaboo Hands:** cover your eyes, and nothing can see you.", "Deep caves");
         HOLLOW = b.prop("hollow_statue", 1.9f, 3.9f, 2, () -> Blocks.DEEPSLATE_TILES, true);
         b.special("peekaboo_hands", "If you can't see them, they can't see you.", List.of("Use: you are blind and invisible for 4 seconds,", "and monsters forget you. Hitting ends it.", "Every 40 seconds. Bosses are not fooled."), 800, DeepGear::hide);
+        b.material("stolen_glance", Rarity.RARE, "It was looking at you. Now it has to.");
         b.material("watchful_stone", Rarity.UNCOMMON, "It blinks when you don't."); b.material("borrowed_grin", Rarity.UNCOMMON, "Somebody will want that back.");
         b.weapon("turn_around", 9, 1.6, 1200, Rarity.RARE, BossSpec.mends("watchful_stone"), "Made you look.", List.of("Full hits do 4 more damage", "to anyone who is not facing you."), DeepGear::backstab);
         gadget(b, "boo_horn", "Works on everybody. Once.", List.of("Use: BOO! Enemies within 8 blocks are thrown back,", "slowed, and monsters lose track of you.", "Every 30 seconds."), 600, DeepGear::boo);
@@ -86,6 +88,7 @@ final class DeepBosses {
             @Override public int getBarWidth(ItemStack s) { return Math.round(13 * DeepGear.temper(s) / DeepGear.BOTTLE); }
             @Override public int getBarColor(ItemStack s) { return 0xff8a1c; }
         }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+        b.material("anger_issue", Rarity.RARE, "One of many.");
         b.material("cooled_temper", Rarity.UNCOMMON, "It said it was fine. It was not fine."); b.material("toad_bellows", Rarity.UNCOMMON, "Squeeze it and it swears.");
         b.weapon("boiling_point", 11, 1.1, 1300, Rarity.RARE, BossSpec.mends("cooled_temper"), "It was calm when you picked it up.", List.of("Every 5th full hit in a row bursts into flames", "and burns everything around the target."), DeepGear::boil);
         b.item("hothead_chili", p -> new BossItem(p, null, "The bowl is the mild part.", List.of("Fire Resistance for 6 minutes,", "Strength for 1 minute."), 0, false, null), () -> food(9, .8f, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 7200), new MobEffectInstance(MobEffects.STRENGTH, 1200)).rarity(Rarity.RARE));
@@ -97,6 +100,7 @@ final class DeepBosses {
                 "**Hit it within 10 seconds and you get the health back.** Too late, and it keeps it with interest. Nothing reaches it while only the fin shows. **Guard its bite** and it lies on dry land, helpless. Parry it for even longer. When it leaps, dodge: that one goes through a guard.",
                 "Anywhere in the Nether.", "**Shady Contract:** 6 hearts right now. Pay them back later, or by hitting things.", "The Nether");
         b.special("shady_contract", "Nobody has ever read page two.", List.of("Use: heals 6 hearts at once. You then owe 7:", "half a heart goes every 2 seconds, and your", "hits pay it off. Every 90 seconds."), 1800, DeepGear::sign);
+        b.material("bottomless_hat", Rarity.RARE, "You can see coins at the bottom. There is no bottom.");
         b.material("gold_tooth", Rarity.UNCOMMON, "It bit the last dentist."); b.material("repossessed_hide", Rarity.UNCOMMON, "It used to belong to somebody who was late.");
         b.weapon("interest_rate", 9.5, 1.5, 1300, Rarity.RARE, BossSpec.mends("gold_tooth"), "Small print on every tooth.", List.of("Each full hit on an enemy", "heals you by half a heart."), DeepGear::interest);
         gadget(b, "debt_collector", "It always finds you.", List.of("Use: hooks whoever you look at within 16 blocks", "and pulls them to you. Something too heavy", "pulls you instead. Every 10 seconds."), 200, DeepGear::collect);
@@ -110,6 +114,7 @@ final class DeepBosses {
         YESTERDAYS_COLLAR = b.item("yesterdays_collar", p -> new BossItem(p, null, "You have worn this before.", List.of("Use: go back to where you were 5 seconds ago,", "with the health you had then.", "Every 90 seconds. Keep it with you."), 1800, false, DeepGear::back) {
             @Override boolean useful() { return false; }        // not before it has been carried for a while: DeepTest tries it
         }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+        b.material("tenth_life", Rarity.RARE, "Cats have nine. This one went back for more.");
         b.material("echo_fur", Rarity.UNCOMMON, "You pet it and feel it again a moment later."); b.material("twice_pearl", Rarity.UNCOMMON, "There is one of it. There is one of it.");
         b.weapon("double_take", 7.5, 1.9, 1200, Rarity.RARE, BossSpec.mends("twice_pearl"), "Hits first. Hits first.", List.of("Full hits land again one second later", "for 3.5 damage."), DeepGear::twice);
         b.item("leftovers", p -> new BossItem(p, null, "Didn't you just eat this?", List.of("Half of the time it is still there", "after you have eaten it."), 0, false, null) {

@@ -11,6 +11,18 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **30 new items**: materials, trophies, five weapons and five things to eat or use, with recipes.
 - They come by themselves, near you, from the second day on. A message tells you where. **Calm until you hit them.**
 
+# Five bosses of the deep — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
+
+- **Motherlode, the Walking Vein** (caves). A giant mole that wears ore. **Bring a pickaxe** and mine it.
+- **Peekaboo, the Statue That Was Over There** (the deepest caves). It only moves **while you don't look**.
+- **Hothead, the Boiling Toad** (volcanoes). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
+- **Loan Shark** (the Nether). He borrows your health. **Hit him within 10 seconds** to get it back.
+- **Déjà Vu, the Cat That Walked Past Twice** (the End). Everything it does **happens twice**.
+- **Five special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds.
+- **25 more items**: materials, trophies, a pickaxe that digs up whole veins, four weapons, a way out of any cave, a horn that scares everybody, a hook, and two things to eat.
+
 # One way to fight, against anything — 1 Jan 2027
 
 Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).

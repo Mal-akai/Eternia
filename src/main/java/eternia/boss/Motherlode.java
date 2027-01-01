@@ -41,7 +41,7 @@ public final class Motherlode extends Boss {
         int bit() { return 1 << ordinal(); }
     }
     /** Strokes of a pickaxe that take a seam off, what each seam keeps off it, and how strong another blow must be to count as a stroke. */
-    static final int STROKES = 4; static final double KEEPS = .22; static final float HARD = 14;
+    static final int STROKES = 4; static final double KEEPS = .18; static final float HARD = 14;
     private final int[] left = {STROKES, STROKES, STROKES};
     private final Set<UUID> run = new HashSet<>();
     private Vec3 heading = Vec3.ZERO; private int chipped, sinceDive;
@@ -83,8 +83,8 @@ public final class Motherlode extends Boss {
 
     @Override protected Move pick(ServerLevel w, LivingEntity t, double dist, double up) {
         sinceDive++; int roll = random.nextInt(100);
-        if (up > 3 || dist > 14 || sinceDive > 4) { sinceDive = 0; return DIVE; }
-        if (dist > 5) { if (wears(Seam.RED) && roll < 50) return RUSH; if (wears(Seam.GEM) && roll < 85) return SHARDS; return dist > 9 ? DIVE : null; }
+        if (up > 3 || dist > 14 || sinceDive > 6) { sinceDive = 0; return DIVE; }
+        if (dist > 5) { if (wears(Seam.RED) && roll < 50) return RUSH; if (wears(Seam.GEM) && roll < 85) return SHARDS; return dist > 12 ? DIVE : null; }
         if (wears(Seam.COAL) && roll < 35) return SNEEZE;
         return dist < 4 ? roll < 75 ? SWIPE : STOMP : null;
     }

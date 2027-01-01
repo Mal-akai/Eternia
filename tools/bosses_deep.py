@@ -288,28 +288,28 @@ def ghost():
 G = Group('deep')
 def items(**k): return {i: (name, ICONS[i](), kinds) for i, (name, kinds) in k.items()}
 G.boss('motherlode', 'Motherlode', with_clips(motherlode, {'arrive': 'rise', 'stunned': 'dazed'}, worn),
-    items(nose_that_knows=('The Nose That Knows', 'trophy'), living_ore=('Living Ore', ''), mole_velvet=('Mole Velvet', ''), seam_ripper=('Seam Ripper', 'pickaxes'), way_up=('Way Up', '')),
-    [('nose_that_knows', 1, 1), ('living_ore', 3, 5), ('mole_velvet', 2, 4), ('minecraft:coal', 6, 14), ('minecraft:redstone', 6, 14), ('minecraft:raw_gold', 2, 6), ('minecraft:diamond', 1, 3), ('minecraft:emerald', 1, 2, .5)],
+    items(nose_that_knows=('The Nose That Knows', 'hand'), golden_molar=('Golden Molar', 'trophy'), living_ore=('Living Ore', ''), mole_velvet=('Mole Velvet', ''), seam_ripper=('Seam Ripper', 'pickaxes'), way_up=('Way Up', '')),
+    [('nose_that_knows', 1, 1), ('golden_molar', 1, 1), ('living_ore', 3, 5), ('mole_velvet', 2, 4), ('minecraft:coal', 6, 14), ('minecraft:redstone', 6, 14), ('minecraft:raw_gold', 2, 6), ('minecraft:diamond', 1, 3), ('minecraft:emerald', 1, 2, .5), ('seam_ripper', 1, 1, .15)],
     [shaped('seam_ripper', ['OOO', 'VSV', ' S '], O='living_ore', V='mole_velvet', S='minecraft:stick'), shaped('way_up', ['OOO', 'VLV', ' V '], O='living_ore', V='mole_velvet', L='minecraft:leather')],
     repairs={'living_ore': ['living_ore']})
 G.boss('peekaboo', 'Peekaboo', with_clips(peekaboo, {'arrive': 'peek', 'stunned': 'caught'}),
-    items(peekaboo_hands=('Peekaboo Hands', 'trophy'), watchful_stone=('Watchful Stone', ''), borrowed_grin=('Borrowed Grin', ''), turn_around=('Turn Around', 'swords'), boo_horn=('Boo Horn', '')),
-    [('peekaboo_hands', 1, 1), ('watchful_stone', 3, 5), ('borrowed_grin', 1, 2), ('minecraft:cobbled_deepslate', 8, 20), ('minecraft:glow_lichen', 2, 6), ('minecraft:echo_shard', 1, 2, .5), ('minecraft:ender_eye', 1, 2, .5)],
+    items(peekaboo_hands=('Peekaboo Hands', 'hand'), stolen_glance=('Stolen Glance', 'trophy'), watchful_stone=('Watchful Stone', ''), borrowed_grin=('Borrowed Grin', ''), turn_around=('Turn Around', 'swords'), boo_horn=('Boo Horn', '')),
+    [('peekaboo_hands', 1, 1), ('stolen_glance', 1, 1), ('watchful_stone', 3, 5), ('borrowed_grin', 1, 2), ('minecraft:cobbled_deepslate', 8, 20), ('minecraft:glow_lichen', 2, 6), ('minecraft:echo_shard', 1, 2, .5), ('minecraft:ender_eye', 1, 2, .5), ('turn_around', 1, 1, .15)],
     [shaped('turn_around', ['W', 'W', 'G'], W='watchful_stone', G='borrowed_grin'), shaped('boo_horn', ['WGW', 'WHW'], W='watchful_stone', G='borrowed_grin', H='minecraft:goat_horn')],
     props={'hollow_statue': ('Hollow Statue', hollow)}, repairs={'watchful_stone': ['watchful_stone']})
 G.boss('hothead', 'Hothead', with_clips(hothead, {'arrive': 'hop', 'stunned': 'vent'}, heats),
-    items(bottled_temper=('Bottled Temper', 'trophy'), cooled_temper=('Cooled Temper', ''), toad_bellows=('Toad Bellows', ''), boiling_point=('Boiling Point', 'axes'), hothead_chili=('Hothead Chili', '')),
-    [('bottled_temper', 1, 1), ('cooled_temper', 3, 5), ('toad_bellows', 1, 2), ('hothead_chili', 1, 2), ('minecraft:magma_block', 4, 10), ('minecraft:obsidian', 2, 6), ('minecraft:magma_cream', 2, 5), ('minecraft:fire_charge', 2, 6)],
+    items(bottled_temper=('Bottled Temper', 'hand'), anger_issue=('Anger Issue', 'trophy'), cooled_temper=('Cooled Temper', ''), toad_bellows=('Toad Bellows', ''), boiling_point=('Boiling Point', 'axes'), hothead_chili=('Hothead Chili', '')),
+    [('bottled_temper', 1, 1), ('anger_issue', 1, 1), ('cooled_temper', 3, 5), ('toad_bellows', 1, 2), ('hothead_chili', 1, 2), ('minecraft:magma_block', 4, 10), ('minecraft:obsidian', 2, 6), ('minecraft:magma_cream', 2, 5), ('minecraft:fire_charge', 2, 6), ('boiling_point', 1, 1, .15)],
     [shaped('boiling_point', ['TT', 'TB', ' S'], T='cooled_temper', B='toad_bellows', S='minecraft:blaze_rod'), shapeless('hothead_chili', 'cooled_temper', 'minecraft:magma_cream', 'minecraft:red_mushroom', 'minecraft:cooked_beef', 'minecraft:bowl', count=2)],
     repairs={'cooled_temper': ['cooled_temper']})
 G.boss('loan_shark', 'Loan Shark', with_clips(loan_shark, {'arrive': 'breach', 'stunned': 'beached'}),
-    items(shady_contract=('Shady Contract', 'trophy'), gold_tooth=('Gold Tooth', ''), repossessed_hide=('Repossessed Hide', ''), interest_rate=('Interest Rate', 'swords'), debt_collector=('Debt Collector', 'hand')),
-    [('shady_contract', 1, 1), ('gold_tooth', 3, 6), ('repossessed_hide', 2, 4), ('minecraft:gold_ingot', 6, 16), ('minecraft:emerald', 2, 6), ('minecraft:gilded_blackstone', 2, 6), ('minecraft:netherite_scrap', 1, 1, .35)],
+    items(shady_contract=('Shady Contract', 'hand'), bottomless_hat=('Bottomless Hat', 'trophy'), gold_tooth=('Gold Tooth', ''), repossessed_hide=('Repossessed Hide', ''), interest_rate=('Interest Rate', 'swords'), debt_collector=('Debt Collector', 'hand')),
+    [('shady_contract', 1, 1), ('bottomless_hat', 1, 1), ('gold_tooth', 3, 6), ('repossessed_hide', 2, 4), ('minecraft:gold_ingot', 6, 16), ('minecraft:emerald', 2, 6), ('minecraft:gilded_blackstone', 2, 6), ('minecraft:netherite_scrap', 1, 1, .35), ('interest_rate', 1, 1, .15)],
     [shaped('interest_rate', ['TT', 'TT', 'HS'], T='gold_tooth', H='repossessed_hide', S='minecraft:stick'), shaped('debt_collector', ['TTT', ' C ', 'HCH'], T='gold_tooth', C='minecraft:iron_chain', H='repossessed_hide')],
     repairs={'gold_tooth': ['gold_tooth']})
 G.boss('deja_vu', 'Déjà Vu', with_clips(deja_vu, {'arrive': 'yowl', 'stunned': 'dazed'}),
-    items(yesterdays_collar=("Yesterday's Collar", 'trophy'), echo_fur=('Echo Fur', ''), twice_pearl=('Twice Pearl', ''), double_take=('Double Take', 'swords'), leftovers=('Leftovers', '')),
-    [('yesterdays_collar', 1, 1), ('echo_fur', 2, 4), ('twice_pearl', 2, 4), ('leftovers', 2, 4), ('minecraft:ender_pearl', 2, 6), ('minecraft:chorus_fruit', 4, 10), ('minecraft:phantom_membrane', 1, 3), ('minecraft:shulker_shell', 1, 2, .5)],
+    items(yesterdays_collar=("Yesterday's Collar", 'hand'), tenth_life=('Tenth Life', 'trophy'), echo_fur=('Echo Fur', ''), twice_pearl=('Twice Pearl', ''), double_take=('Double Take', 'swords'), leftovers=('Leftovers', '')),
+    [('yesterdays_collar', 1, 1), ('tenth_life', 1, 1), ('echo_fur', 2, 4), ('twice_pearl', 2, 4), ('leftovers', 2, 4), ('minecraft:ender_pearl', 2, 6), ('minecraft:chorus_fruit', 4, 10), ('minecraft:phantom_membrane', 1, 3), ('minecraft:shulker_shell', 1, 2, .5), ('double_take', 1, 1, .15)],
     [shaped('double_take', ['P ', 'PP', 'FS'], P='twice_pearl', F='echo_fur', S='minecraft:end_rod'), shapeless('leftovers', 'echo_fur', 'minecraft:chorus_fruit', 'minecraft:cooked_salmon', 'minecraft:cooked_cod', count=4)],
     repairs={'twice_pearl': ['twice_pearl']})
 

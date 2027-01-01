@@ -49,6 +49,30 @@ All of them keep the rules every boss keeps: calm until hit, 320 health and atta
 
 Each also leaves two materials, a trophy (counts as an apex part in smithing), things from its home, and in 15 of 100 fights a weapon that can also be made from the materials: Royal Hayfork, Tusk Cleaver, Tongue Lash, Spine Saber, Cairn Hammer. Five things to use up are made from the rest: Crow Call, Truffle Stew, Leap Cream, Bloom Water, Stone Soup. Every group gets one prize per fighter, up to 4.
 
+## Bosses of the deep
+
+Caves, volcanoes, the Nether and the End. The same rules as above, and **each asks for another skill**. Names, numbers and items are Claude's and *provisional*.
+
+| Boss | Where | What only this one does | What beats it | Prize |
+| --- | --- | --- | --- | --- |
+| **Motherlode**, the Walking Vein | caves below height 45 | Wears three seams of ore. Each soaks up 18% of every blow and gives it a move: coal a sneeze of fire, redstone a charge, diamond a row of crystals | **Mine it**: 4 strokes of a pickaxe (or blows of 14 and more) take a seam off and stun it. Where you stand picks the seam: front coal, side redstone, back diamond. A wall stops its charge | **The Nose That Knows**: the nearest ores within 20 blocks shine through rock for 10 seconds |
+| **Peekaboo**, the Statue That Was Over There | caves below height 8 | Moves only while nobody looks. Looked at, it is stone and blows do 75% less | **Turn your back, listen for the scrape, turn round**: caught, it is helpless for 4.5 seconds and takes twice the damage. At half health it hides among two hollow copies | **Peekaboo Hands**: blind and invisible for 4 seconds, and monsters forget you |
+| **Hothead**, the Boiling Toad | within 260 blocks of a volcano | Every blow heats it by 11%. Cold it takes 60% of a blow, at the boil 190%, and at 100% it blows up, 8 blocks wide | **Stop in time**, and let it cool. Dodge or parry the blast and it is stunned | **Bottled Temper**: fills with the damage you take, and throws it at everyone within 6 blocks |
+| **Loan Shark**, He Knows Where You Live | the Nether | Swims through solid ground, where nothing reaches it. Health it bites off is a loan | **Hit it within 10 seconds** to get the health back; too late, and it heals 2.5 times as much. **Guard or parry** its bite and it is beached | **Shady Contract**: 6 hearts now, 7 back over time. Hits pay it off |
+| **Déjà Vu**, the Cat That Walked Past Twice | the End, 600 blocks and more from the middle | Every attack happens again 3 seconds later in the same place, at 70%. So do your blows, at 30% | **Remember where it struck.** Meet an attack and its echo with a guard, parry or dodge, and it is stunned | **Yesterday's Collar**: back to where you were 5 seconds ago, with the health you had |
+
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come five weapons and tools and five other things:
+
+| Made from | Weapon or tool | And |
+| --- | --- | --- |
+| Living Ore, Mole Velvet | **Seam Ripper**, a pickaxe: up to 8 more ores of the same vein with each one | **Way Up**: hold still for 3 seconds and dig straight to the surface |
+| Watchful Stone, Borrowed Grin | **Turn Around**, a sword: 4 more damage to anyone who faces away | **Boo Horn**: enemies within 8 blocks are thrown back and lose track of you |
+| Cooled Temper, Toad Bellows | **Boiling Point**, an axe: every 5th full hit in a row bursts into flames | **Hothead Chili**: Fire Resistance for 6 minutes, Strength for 1 |
+| Gold Tooth, Repossessed Hide | **Interest Rate**, a sword: half a heart for each full hit | **Debt Collector**: a hook that pulls a foe to you, or you to something heavy |
+| Echo Fur, Twice Pearl | **Double Take**, a sword: full hits land again a second later for 3.5 | **Leftovers**: half of the time still there after you ate them |
+
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_items.py`, `icon_kit.py`.
+
 ## Where bosses turn up
 
 Once a minute, each player has a 1 in 4 chance that one of the bosses that fit the place comes out of the ground 18 to 48 blocks away. A player waits half a day (10 minutes) for any other boss and a day for the same one, and never meets one within 160 blocks of another. None come on the first day of a world.
