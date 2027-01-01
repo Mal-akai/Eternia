@@ -67,6 +67,16 @@ public final class VeyrLayoutCheck {
                 if(!l.getBlockState(at).getCollisionShape(l,at).isEmpty()&&l.getBlockState(at).getCollisionShape(l,at).max(net.minecraft.core.Direction.Axis.Y)>.1)throw new IllegalStateException(house+": something stands where its people do, "+at);
             }
         }
+        // The ready-made hunts: every place is free to stand on, and not far from where it was meant.
+        for(var h:eternia.maker.Pack.HUNTS)if(h.veyr())for(var key:new String[]{"steps","people"}){
+            if(!h.data().has(key))continue;
+            var all=key.equals("steps")?h.data().getAsJsonArray(key).asList():h.data().getAsJsonObject(key).asMap().values();
+            for(var e:all){
+                var at=e.getAsJsonObject().getAsJsonArray("at");if(at==null)continue;
+                var q=eternia.maker.Pack.spot(l,BlockPos.ZERO,true,at);
+                if(!q.equals(Citizen.clear(l,q))||Math.abs(q.getX()-at.get(0).getAsInt())+Math.abs(q.getZ()-at.get(1).getAsInt())>4)throw new IllegalStateException("hunt "+h.id()+": no room at "+at+", "+q);
+            }
+        }
         for(int z=26;z<=30;z+=2){var at=new BlockPos(-29,Capital.floor(l)-10,z);if(!l.getBlockState(at).is(z==28?net.minecraft.world.level.block.Blocks.MAGMA_BLOCK:net.minecraft.world.level.block.Blocks.REINFORCED_DEEPSLATE))throw new IllegalStateException("the Quiet Door is not at "+at);}
         System.out.println("Veyr layout: "+eternia.story.Story.layout(l,"veyr"));
         int loose=l.getEntities(net.minecraft.world.entity.EntityTypes.ITEM,e->true).size();
