@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "eternia:dandelion_fluff",
+    "minecraft:dandelion",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "eternia:dandelion_tea",
+    "count": 2
+  }
+}

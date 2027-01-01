@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:bristle_hide",
+    "S": "eternia:black_truffle"
+  },
+  "result": {
+    "id": "eternia:hogwash_boots",
+    "count": 1
+  }
+}

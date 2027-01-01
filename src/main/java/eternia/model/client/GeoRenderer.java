@@ -210,6 +210,13 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         poseStack.popPose();
     }
 
+    /** One bone of a model as it was sculpted, for things people wear. */
+    public static void bone(Mesh mesh, int bone, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
+        float[] d = mesh.data;
+        for (int p = mesh.start[bone] * Mesh.QUAD; p < mesh.start[bone + 1] * Mesh.QUAD; p += Mesh.QUAD) for (int v = p; v < p + 20; v += 5)
+            buffer.addVertex(pose, d[v], d[v + 1], d[v + 2]).setColor(-1).setUv(d[v + 3], d[v + 4]).setOverlay(overlay).setLight(light).setNormal(pose, d[p + 20], d[p + 21], d[p + 22]);
+    }
+
     private static void draw(Mesh mesh, float[] m, boolean[] only, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
         float[] d = mesh.data;
         int bones = mesh.start.length - 1;

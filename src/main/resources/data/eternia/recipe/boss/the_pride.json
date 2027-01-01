@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    " T ",
+    "PSP"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "T": "eternia:dent_de_lion",
+    "P": "eternia:sunny_pelt",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:the_pride",
+    "count": 1
+  }
+}

@@ -88,7 +88,7 @@ public final class Bosses {
     }
 
     public static void register(IEventBus bus) {
-        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen();
+        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen(); BossArmour.listen();
         ENTITIES.register(bus); ITEMS.register(bus);
         TABS.register("bosses", () -> net.minecraft.world.item.CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.bosses")).icon(() -> new ItemStack(MOBILE_HOME.get()))
             .displayItems((params, out) -> { out.accept(MOBILE_HOME.get()); BossSpec.each(b -> b.items.forEach(i -> out.accept(i.get()))); }).build());

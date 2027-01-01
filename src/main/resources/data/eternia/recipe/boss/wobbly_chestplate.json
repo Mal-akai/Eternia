@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:balanced_stone",
+    "S": "eternia:lucky_pebble",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:wobbly_chestplate",
+    "count": 1
+  }
+}

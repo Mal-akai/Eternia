@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:bristle_hide",
+    "S": "eternia:black_truffle",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:hogwash_helmet",
+    "count": 1
+  }
+}

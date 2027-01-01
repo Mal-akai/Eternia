@@ -195,7 +195,7 @@ public abstract class Boss extends Monster implements Animated {
     public void provoke(LivingEntity by) {
         if (by == this || by instanceof Boss || !fair(by) || !(level() instanceof ServerLevel w)) return;
         boolean first = angry <= 0 && getTarget() == null;
-        angry = GRUDGE; if (getTarget() == null) setTarget(by);
+        angry = GRUDGE; setLastHurtByMob(by); if (getTarget() == null) setTarget(by);
         if (by instanceof ServerPlayer && fighters.add(by.getUUID()) && fighters.size() > people()) gather(fighters.size());
         if (!first) return;
         for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < SIGHT * SIGHT) {
@@ -363,6 +363,13 @@ public abstract class Boss extends Monster implements Animated {
     protected final void halt() { setDeltaMovement(getDeltaMovement().multiply(.4, isNoGravity() ? .4 : 1, .4)); }
     /** Carries it straight ahead for one tick, for charges. */
     protected final void rush(Vec3 heading, double speed) { setDeltaMovement(heading.x * speed, getDeltaMovement().y, heading.z * speed); }
+    /** Where a leap toward a point ends: at most so far away, on the floor, and with room for it; where it stands when there is none. */
+    protected final Vec3 landing(ServerLevel w, Vec3 from, Vec3 to, double most) {
+        Vec3 d = to.subtract(from); if (d.horizontalDistance() > most) to = from.add(d.normalize().scale(most)); to = new Vec3(to.x, floor(w, to.add(0, 1, 0)), to.z);
+        return w.noCollision(this, getBoundingBox().move(to.subtract(position())).deflate(.3, 0, .3).move(0, .7, 0)) ? to : from;
+    }
+    /** One tick of a leap: {@code u} runs from 0 to 1, {@code high} is the top of the curve. */
+    protected final void leap(Vec3 from, Vec3 to, double u, double high) { Vec3 q = from.lerp(to, u).add(0, Math.sin(u * Math.PI) * high, 0); setDeltaMovement(Vec3.ZERO); setPos(q.x, q.y, q.z); resetFallDistance(); needsSync = true; }
     /** The floor under a point, looked for near its own height, so caves and the Nether work too. */
     protected double floor(ServerLevel w, Vec3 at) { return Place.floor(w, at, 4, 12); }
     /** Whether there is a drop under a point that a charge should stop at, a bottomless one too. */

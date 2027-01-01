@@ -47,8 +47,9 @@ final class HighGear {
 
     private record Wound(int at, float much) { }
     private record Lure(ServerLevel w, Vec3 at, long until, ServerPlayer by) { }
-    private static final class Kit { final Deque<Wound> wounds = new ArrayDeque<>(); int mirror = -1, court = -1, pigeons, song = -1, combo; }
+    private static final class Kit { final Deque<Wound> wounds = new ArrayDeque<>(); int mirror = -1, court = -1, pigeons, song = -1, combo, swings, cloud = -1; }
     private static final Map<ServerPlayer, Kit> KITS = new WeakHashMap<>();
+    private static final Map<LivingEntity, Long> ASLEEP = new WeakHashMap<>();
     private static final List<Lure> LURES = new ArrayList<>();
     private static boolean busy;
     private static Kit kit(ServerPlayer p) { return KITS.computeIfAbsent(p, x -> new Kit()); }
@@ -58,7 +59,7 @@ final class HighGear {
         bus.addListener(EventPriority.LOW, HighGear::coming);
         bus.addListener((LivingDamageEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && e.getHealthDamage() > 0) { Deque<Wound> w = kit(p).wounds; w.add(new Wound(p.tickCount, e.getHealthDamage())); while (w.size() > 60) w.poll(); } });
         bus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) tick(p); });
-        bus.addListener((LevelTickEvent.Post e) -> { if (!LURES.isEmpty() && e.getLevel() instanceof ServerLevel w && w.getGameTime() % 5 == 0) lures(w); });
+        bus.addListener((LevelTickEvent.Post e) -> { if (!(LURES.isEmpty() && ASLEEP.isEmpty()) && e.getLevel() instanceof ServerLevel w && w.getGameTime() % 5 == 0) { lures(w); dreams(w); } });
     }
     private static void sound(ServerPlayer p, SoundEvent s, float loud, float pitch) { p.level().playSound(null, p.blockPosition(), s, SoundSource.PLAYERS, loud, pitch); }
     private static void tell(ServerPlayer p, String text) { p.sendOverlayMessage(Component.literal(text).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)); }
@@ -74,6 +75,7 @@ final class HighGear {
     private static void coming(LivingIncomingDamageEvent e) {
         DamageSource s = e.getSource(); if (busy || e.getAmount() <= 0) return;
         if (s.getEntity() instanceof ServerPlayer by && by != e.getEntity() && s.is(DamageTypes.PLAYER_ATTACK)) {
+            Long until = ASLEEP.remove(e.getEntity()); if (until != null && until > by.level().getGameTime()) { e.setAmount(e.getAmount() * 1.5f); e.getEntity().removeEffect(MobEffects.SLOWNESS); tell(by, "Rude awakening!"); }
             int k = KITS.containsKey(by) ? kit(by).song - by.tickCount : -1;
             if (k > 0 && by.getAttackStrengthScale(.5f) > .8f) { int off = (SONG - k) % BEAT; if (Math.min(off, BEAT - off) <= OFF) { e.setAmount(e.getAmount() * 1.35f); sound(by, SoundEvents.NOTE_BLOCK_BELL.value(), 1, 1.4f); tell(by, "On the beat!"); } }
         }
@@ -91,6 +93,7 @@ final class HighGear {
     private static void tick(ServerPlayer p) {
         Kit t = KITS.get(p); if (t == null) return; ServerLevel w = p.level(); int now = p.tickCount;
         if (t.song > now && (SONG - (t.song - now)) % BEAT == 0) { sound(p, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 1.6f, .9f); SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.RING, 0x9fe8ff, 1.2f, 6, null, 0); }
+        if (t.cloud == now) { t.cloud = -1; burst(p, w); } else if (t.cloud > now && now % 2 == 0) { double a = now * .5; w.sendParticles(ParticleTypes.CLOUD, p.getX() + Math.cos(a), p.getY() + .4 + now % 9 * .15, p.getZ() + Math.sin(a), 1, .1, .1, .1, 0); }
         if (t.mirror > now && now % 3 == 0) { double a = now * .3; w.sendParticles(ParticleTypes.END_ROD, p.getX() + Math.cos(a), p.getY() + 1, p.getZ() + Math.sin(a), 1, 0, .2, 0, 0); }
         if (t.court > now) for (int i = 0; i < t.pigeons; i++) { double a = now * .18 + i * Math.PI * 2 / 3; w.sendParticles(ParticleTypes.CLOUD, p.getX() + Math.cos(a) * 1.1, p.getY() + 1.9, p.getZ() + Math.sin(a) * 1.1, 0, 0, 0, 0, 0); }
     }
@@ -162,6 +165,52 @@ final class HighGear {
     static boolean strike(ServerPlayer p, ServerLevel w, ItemStack stack) {
         Vec3 at = p.pick(24, 1, false).getLocation(); Kettledrum.bolt(w, at); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, 0x9fe8ff, 3, 10, null, 0);
         for (LivingEntity e : foes(p, at, 3)) BossItem.harm(p, e, 8, Element.LIGHTNING); return true;
+    }
+    // ---- Weathercock ------------------------------------------------------------------------------------------
+    static boolean blow(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        Vec3 way = Vec3.directionFromRotation(0, p.getYRot()); for (LivingEntity e : foes(p, p.position(), 8)) Boss.shove(e, way.scale(Bosses.is(e) ? .2 : 1.5).add(0, .5, 0));
+        for (int i = 0; i < 60; i++) { double a = w.getRandom().nextDouble() * Math.PI * 2, r = w.getRandom().nextDouble() * 7; w.sendParticles(ParticleTypes.CLOUD, p.getX() + Math.cos(a) * r, p.getY() + .3 + w.getRandom().nextDouble() * 1.6, p.getZ() + Math.sin(a) * r, 0, way.x, .1, way.z, .8); }
+        p.addEffect(new MobEffectInstance(MobEffects.SPEED, 100, 1, false, false)); sound(p, SoundEvents.ENDER_DRAGON_FLAP, 1.5f, 1.2f); return true;
+    }
+    static void peck(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (full && !busy && foe.getHealth() > p.getHealth()) { extra(p, w, foe, 4, Element.NONE); sound(p, SoundEvents.COPPER_HIT, 1, 1.3f); } }
+    static boolean egg(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        LivingEntity who = BossItem.aim(p, 24); Vec3 eye = p.getEyePosition(), at = who != null ? who.getBoundingBox().getCenter() : p.pick(24, 1, false).getLocation(), d = at.subtract(eye); int n = (int) (d.length() * 2);
+        for (int i = 2; i < n; i++) { Vec3 q = eye.add(d.scale(i / (double) n)); w.sendParticles(ParticleTypes.WAX_ON, q.x, q.y, q.z, 1, 0, 0, 0, 0); }
+        w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y, at.z, 1, 0, 0, 0, 0); w.sendParticles(ParticleTypes.CLOUD, at.x, at.y, at.z, 20, .4, .4, .4, .15); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.TURTLE_EGG_BREAK, SoundSource.PLAYERS, 2, .7f);
+        for (LivingEntity e : foes(p, at, 3)) { BossItem.harm(p, e, 7, Element.WIND); Vec3 off = e.position().subtract(at).multiply(1, 0, 1); if (!Bosses.is(e)) Boss.shove(e, (off.lengthSqr() < .05 ? d.multiply(1, 0, 1).normalize() : off.normalize()).scale(.8).add(0, .3, 0)); }
+        return true;
+    }
+
+    // ---- Curfew -----------------------------------------------------------------------------------------------
+    static boolean sleep(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        var all = BossItem.foes(p, 8); all.removeIf(e -> e instanceof net.minecraft.world.entity.animal.Animal); if (all.isEmpty()) { tell(p, "Nobody to read to"); return false; }
+        for (LivingEntity e : all) {
+            int t = e instanceof ServerPlayer ? 30 : 80; ASLEEP.put(e, w.getGameTime() + t); e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, t, 6, false, false), p);
+            w.sendParticles(ParticleTypes.NOTE, e.getX(), e.getY() + e.getBbHeight() + .3, e.getZ(), 4, .3, .2, .3, 0);
+        }
+        dreams(w); SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.CIRCLE, 0xffc85a, 8, 14, null, 0); sound(p, SoundEvents.NOTE_BLOCK_CHIME.value(), 2, .6f); return true;
+    }
+    /** Nobody who sleeps is after anyone. */
+    private static void dreams(ServerLevel w) {
+        ASLEEP.entrySet().removeIf(e -> e.getKey().level() == w && (e.getValue() < w.getGameTime() || !e.getKey().isAlive()));
+        for (LivingEntity e : ASLEEP.keySet()) if (e.level() == w) { if (e instanceof Mob m && !Bosses.is(m)) { m.setTarget(null); m.setLastHurtByMob(null); m.getNavigation().stop(); } w.sendParticles(ParticleTypes.CLOUD, e.getX(), e.getY() + e.getBbHeight() + .2, e.getZ(), 0, .1, .15, 0, .2); }
+    }
+    static void dark(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (full && !busy && w.getMaxLocalRawBrightness(foe.blockPosition()) <= 7) { extra(p, w, foe, 4, Element.DARKNESS); w.sendParticles(ParticleTypes.SQUID_INK, foe.getX(), foe.getY(.6), foe.getZ(), 8, .2, .3, .2, .05); } }
+    static boolean syrup(ServerPlayer p, ServerLevel w, ItemStack stack) { p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 102, 2, false, false)); p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 3600, 0, false, false)); sound(p, SoundEvents.HONEY_DRINK.value(), 1, 1); return true; }
+
+    // ---- Cumulonimbaa -----------------------------------------------------------------------------------------
+    static boolean cloud(ServerPlayer p, ServerLevel w, ItemStack stack) { p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1, false, false)); kit(p).cloud = p.tickCount + 200; w.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 40, .6, .6, .6, .03); sound(p, SoundEvents.WOOL_PLACE, 2, .7f); return true; }
+    private static void burst(ServerPlayer p, ServerLevel w) {
+        SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.RING, 0xbfe8ff, 5, 10, null, 0); sound(p, SoundEvents.LIGHTNING_BOLT_IMPACT, 1, 1.4f);
+        for (LivingEntity e : foes(p, p.position(), 5)) { BossItem.harm(p, e, 6, Element.LIGHTNING); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getX(), e.getY(.5), e.getZ(), 14, .3, .5, .3, .1); }
+    }
+    static void lamb(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy || ++kit(p).swings % 3 != 0) return; Vec3 at = foe.position(); Kettledrum.bolt(w, at);
+        extra(p, w, foe, 4, Element.LIGHTNING); for (LivingEntity e : foes(p, at, 3)) if (e != foe) extra(p, w, e, 4, Element.LIGHTNING);
+    }
+    static boolean lining(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        float gone = p.getMaxHealth() - p.getHealth(); if (gone <= 0) { tell(p, "You are not hurt"); return false; }
+        boolean wet = w.isRainingAt(p.blockPosition().above()); p.heal(gone * (wet ? 2 : 1) / 3f); w.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 16, .4, .6, .4, .03); sound(p, SoundEvents.AMETHYST_BLOCK_CHIME, 2, 1.2f); return true;
     }
     /** For the launch test. */
     static int pigeons(ServerPlayer p) { return kit(p).pigeons; }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:sunny_pelt",
+    "S": "eternia:dandelion_fluff",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:dandelion_helmet",
+    "count": 1
+  }
+}

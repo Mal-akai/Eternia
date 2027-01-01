@@ -46,6 +46,28 @@ All of them keep the rules every boss keeps: calm until hit, 320 health and atta
 | **Kermudgeon**, the Grump of the Bog | swamps | Has a mood. Every blow makes him grumpier, and at 100% he throws a tantrum of five jumps | **Parry** his tongue: a knot, stunned, and calm again | **Frog in My Throat**: a tongue that pulls a foe to you, or you to a wall |
 | **Prickly Pete**, the Desert Gunslinger | deserts, badlands | Challenges you to a duel and draws when he likes. Spines out: blows do 60% less and prick back | **Wait** for the volley, then hit him while his flowers are open. **Dodge** at DRAW | **High Noon**: shoot whoever you look at, 24 blocks |
 | **Old Wobbly**, the Tower of Stones | hills, stony peaks, meadows, high savannas | Loses stones, gets smaller, faster and softer, and stacks himself up again | **Heavy strikes** and plunges knock a stone out. Step aside when he falls over | **The Tipping Point**: throws every foe within 6 blocks into the air |
+| **Dandelion**, the Mane Event | savannas | His mane halves blows. His roar blows the seeds off and sows four flowers that bring it back | **Stomp the four flowers**, one hit each, and he is stunned and stays bare | **Make a Wish**: blows foes within 8 blocks away, heals 3 hearts |
+| **Hootenanny**, the Night Owlbear | taigas, groves | Opens her eyes and pounces on whoever moves | **Stand still** for 3 seconds and she nods off for 4 | **Hoo's There?**: everyone within 40 blocks glows through walls |
+| **Bumbershoot**, the Lonely Parasol | cherry groves, meadows, flower forests | Nothing gets through his front, and shots come back | **Get behind him** (50% more). Dodge his stab and he is stuck | **Rain Check**: turns shots round, 40% less damage for 3 seconds, slow falling |
+| **Madame Snapdragon**, the Hungry Garden | jungles | Rooted to the spot, and she swallows people for a second and a half | **Hit her while she chews**, or dodge out. Step in after a bite | **Big Bite**: 14 damage up to 5 blocks away, heals 2 hearts |
+| **Maestro Morel**, the Fungus Symphony | dark forests, pale gardens, mushroom fields | Keeps a beat, once a second. Blows on it do 50% more, off it 40% less | **Five hits on the beat** in a row stun him | **Earworm**: foes within 10 blocks dance, slowed and weaker, for 5 seconds |
+
+### Armour from the bosses of the land
+
+Each boss drops what its set is made of: about two fights for all four pieces, with iron, gold or leather. Every set guards alike (between iron and diamond); only the trick for wearing **all four pieces** differs.
+
+| Set | Looks like | All four pieces |
+| --- | --- | --- |
+| **Hayfever** | straw hat, patched coat | One hit every 20 seconds strikes only straw |
+| **Hogwash** | boar's mask, velvet and mane | A meal heals 2 hearts and makes you stronger for 15 seconds (every 10 seconds) |
+| **Kermudgeon** | frog's hood, moss and cattails | Jump three blocks high, falls don't hurt, breathe under water |
+| **Prickly Pete** | cowboy hat, cactus and spurs | Whoever hits you by hand takes 4 damage |
+| **Old Wobbly** | stacked stones with runes | No knockback, 20% less damage while you stand still |
+| **Dandelion** | a mane of petals, golden mail | Heals half a heart every 3 seconds under an open sky by day |
+| **Hootenanny** | owl's hood, feathers | Night vision; stand still for 2 seconds and monsters lose sight of you |
+| **Bumbershoot** | umbrella hat and robe | Shots do 40% less; sneak to fall slowly |
+| **Madame Snapdragon** | a bonnet with teeth, leaves | Whoever you defeat heals you 2 hearts and feeds you |
+| **Maestro Morel** | tall morel hat, tailcoat | Each full hit within 2 seconds of the last does 4% more, up to 20% |
 
 Each also leaves two materials, a trophy (counts as an apex part in smithing), things from its home, and in 15 of 100 fights a weapon that can also be made from the materials: Royal Hayfork, Tusk Cleaver, Tongue Lash, Spine Saber, Cairn Hammer. Five things to use up are made from the rest: Crow Call, Truffle Stew, Leap Cream, Bloom Water, Stone Soup. Every group gets one prize per fighter, up to 4.
 
@@ -94,7 +116,7 @@ Each leaves two materials, a trophy (an apex part in smithing), things from its 
 
 ## Bosses of dungeons, cities and storms
 
-The same rules, the same strength. The first three **never leave their room**: they wait in every new crypt, labyrinth and sealed vault. Names, numbers and items are Claude's and *provisional*.
+The same rules, the same strength. The first three **never leave their room**, and the Weathercock never leaves his tower. They wait in every new crypt, labyrinth, sealed vault and watchtower. Names, numbers and items are Claude's and *provisional*.
 
 | Boss | Where | What only this one does | What beats it | Prize |
 | --- | --- | --- | --- | --- |
@@ -103,8 +125,11 @@ The same rules, the same strength. The first three **never leave their room**: t
 | **Deadbolt** | treasury of a sealed vault, asleep | Four locks: blows do 80% less while one holds | Each **heavy strike** or plunge opens one, other blows wear one down (35 harm). All four: open for 8.5 seconds | **Lockdown**: chains everyone within 5 blocks |
 | **Coo d'État**, the Pigeon King | outside the walls of a city, by day | Eight pigeons each take one blow for him. A lost one is replaced after 3.5 seconds | **Bread, seeds, wheat or a cookie** on the ground: they all eat, and nobody guards him for 5 seconds. Then he is full for 25 | **Court of Coos**: three pigeons take blows for you |
 | **Kettledrum** | on land, in a thunderstorm | Plays a tune of 3 or 4 beats, then sends rings in the same beat | **Jump or dodge on the beat.** Nobody hit: stunned for 5.5 seconds | **Heart Metronome**: blows on the beat do 35% more, for 12 seconds |
+| **Weathercock** | on top of a new ruined watchtower, like a weathervane | The arrow through him spins and stops at north, east, south or west: lightning takes everything but the far end of it | **Run behind the feathers of the arrow** (the green ground). Everyone safe: stunned for 5 seconds | **Wind of Change**: throws everyone within 8 blocks the way you look |
+| **Curfew** | outside the walls of a city, at night | Puts out four lanterns. All dark: the night hits everyone within 20 blocks | **Tap a dark lantern** to light it. Light one in the last moment, or stand behind a burning one when she lunges: stunned for 5 seconds. **Look away** from her open wings | **Bedtime Story**: everyone within 8 blocks falls asleep |
+| **Cumulonimbaa** | on land above height 110 | Five banks of wool, each softens blows by 8%. What falls off stays as tufts, and she charges the ground | **Stand beside a tuft** when she bleats. Everyone safe: stunned for 5 seconds. Somebody hit: she eats a tuft and heals 5% | **Cloud Nine**: soaks up 4 hearts, then shocks everyone within 5 blocks |
 
-Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder. The materials also make soul lanterns, spyglasses, pistons, arrows, paper and leads.
+Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool and candles.
 
 The vault's treasury is bigger than it was (13 by 17 blocks) and the heart of a labyrinth is 7 blocks high, so there is room to fight. `HighBosses.keep` puts a boss into a room while the world is made.
 
@@ -117,7 +142,8 @@ Once a minute, each player has a 1 in 4 chance that one of the bosses that fit t
 1. **The fight** is a class that extends `Boss`: list its `moves()`, `pick` one, and `act` it out tick by tick with the tools there (`hit`, `crush`, `sweep`, `line`, `mark`, `lob`, `ring`, `ram`, `prop`, `stun`, `gauge`...). `answered` tells it that somebody guarded, parried or dodged it; `struck` changes what a blow does. `state()` is a number the clients know too.
 2. **Everything else** is one `BossSpec` in the class of its group (`LandBosses`, `SeaBosses`, `DeepBosses`, `HighBosses`): size, health, where it lives, its messages, its Codex page, its items. `special` is the prize with a right click, `charge` is used up, `material` is what things are made of, `weapon` strikes. Registration, renderer, creative tab, Codex, playtest menu and `/boss summon` follow from it.
 3. **The files** come from a script of its group, `tools/bosses_<group>.py`: `G.boss(id, name, build, items, loot, recipes)`. The model is built with `sculpt.py`, item pictures with `Icon`. Run it, and commit what it writes. Each clip has the name of its move, and every boss needs `idle`, `walk`, `arrive`, `stunned` and `death`.
-4. **The launch test** plays every boss by itself: files, calm, each move, a minute of fight, stun, reset, items, loot. `BOSS_ONLY=1 ./gradlew runServer -Psmoke` runs only that, in about 40 seconds.
+4. **Armour**, if it has any: `b.armour(joke, trick)` in Java for four pieces with one trick for the full set (`BossArmour.Trick`), and `G.armour(...)` in the script. The shapes players wear are sculpted on `boss_armour.frame`, see `tools/armour_land.py`.
+5. **The launch test** plays every boss by itself: files, calm, each move, a minute of fight, stun, reset, items, loot. `BOSS_ONLY=1 ./gradlew runServer -Psmoke` runs only that, in about 40 seconds.
 
 Keep them even: health 320, attack 7, 150 to 230 points of harm a minute against somebody who just stands there. Give each something no other boss does, and a way to beat it that a player can learn.
 

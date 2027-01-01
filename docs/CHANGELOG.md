@@ -1,4 +1,15 @@
+# Five more bosses of the land — 1 Jan 2027
 
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Dandelion, the Mane Event** (savannas). A lion whose mane is a dandelion clock. He blows it off and it grows back, unless you **stomp his flowers**.
+- **Hootenanny, the Night Owlbear** (taigas). When her eyes glow, **don't move**.
+- **Bumbershoot, the Lonely Parasol** (cherry groves, meadows). Nothing gets through his front. **Get behind him**.
+- **Madame Snapdragon, the Hungry Garden** (jungles). She swallows you. **Hit her from the inside**.
+- **Maestro Morel, the Fungus Symphony** (dark forests, mushroom fields). **Hit on the beat**, and five in a row stun him.
+- **30 new items**: a special one per boss, materials, trophies, five weapons with tricks of their own and five things to drink, throw or use.
+- **Ten sets of armour**, one from each boss of the land: 40 pieces with hats, collars and shoulders you can see. **All four pieces** of a set give you its trick: straw that takes a hit for you, a frog's jump, spines that prick back, a hood that sees in the dark, and more.
+- **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
 
 # Five bosses of the land — 1 Jan 2027
 
@@ -37,18 +48,6 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Each leaves a special item** for every player who fought: a giant gulp, jumping lightning, a glove that hits twice, plates of ice, a dive under the ground.
 - **30 new items**: materials, trophies, a fishing rod, skates, a scarf against the cold, a blizzard in a globe and more, with recipes.
 
-# Five bosses of the deep — 1 Jan 2027
-
-Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
-
-- **Motherlode, the Walking Vein** (caves). A giant mole that wears ore. **Bring a pickaxe** and mine it.
-- **Peekaboo, the Statue That Was Over There** (the deepest caves). It only moves **while you don't look**.
-- **Hothead, the Boiling Toad** (volcanoes, and beside lava in caves). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
-- **Loan Shark** (the Nether). He borrows your health. **Hit him within 10 seconds** to get it back.
-- **Déjà Vu, the Cat That Walked Past Twice** (the End). Everything it does **happens twice**.
-- **Five special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds.
-- **25 more items**: materials, trophies, a pickaxe that digs up whole veins, four weapons, a way out of any cave, a horn that scares everybody, a hook, and two things to eat.
-
 # Five bosses of dungeons, cities and storms — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
@@ -60,6 +59,16 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Kettledrum** (thunderstorms). It drums first, then the ground shakes in the same beat. **Jump or dodge on the beat.**
 - **30 new items**: five special ones that are never used up, five weapons, five things to use, and materials with recipes.
 - The first three wait in **new** crypts, labyrinths and vaults, next to the treasure. The Crypt Keeper, the warden of the labyrinth and the two guards of the vault are gone.
+
+# Three more: a rooster, a moth and a ram — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Weathercock** (on top of ruined watchtowers). Lightning goes where his **arrow** points. **Run behind its feathers.**
+- **Curfew** (outside cities, at night). A giant moth who eats lamplight. **Tap the lanterns** to keep them burning, and **look away** from her wings.
+- **Cumulonimbaa** (high hills and mountains). A ram who wears a thundercloud. Her fallen wool is your **shelter**: don't smash it.
+- **18 new items**: a gale you aim, a story that puts foes to sleep, a cloud that soaks up blows, three weapons, three things to use, and materials with recipes.
+- The Weathercock waits on **new** watchtowers only.
 
 # One way to fight, against anything — 1 Jan 2027
 
@@ -636,7 +645,6 @@ Author: Claude. Reported by GOD/Noxys: "chubby laggy messes with no visuals".
 - **Dragons move like living things again.** Lost in the move to 26.3 and now back: the head and neck **follow you**, the body **leans into turns**, feet find uneven ground, eyes blink, and sleeping dragons lower their heads. The tail sways.
 - **Tanks and Powerhouses are slimmer,** with longer necks. New dragons are Tanks **20%** of the time (was 30%).
 - **Fixed: a dragon that changed its model while in view** kept the joints of the old one and was pulled out of shape.
-
 # Shooting stars that light up the sky — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -2926,3 +2934,4 @@ Author: Claude, while checking Aristotle's four pull requests (#161, #162, #165,
 - Sky Reaver's flight and hover, Sovereign Sky and the pushes and pulls of the new laws use a player's real movement. Before, they stopped a flying player dead four times a second.
 - The 50 new skills have their rarity in power_rarities.json. Without it they showed as "Unrated" and the client launch test failed; tools/validate_native_laws.py checks for it now.
 - Codex and enchanting table: the race name and the title no longer touch the painted frame.
+

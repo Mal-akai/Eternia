@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    " M ",
+    "V V"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "M": "eternia:madames_pearls",
+    "V": "eternia:velvet_petal"
+  },
+  "result": {
+    "id": "eternia:garden_shears",
+    "count": 1
+  }
+}

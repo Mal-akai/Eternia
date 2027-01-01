@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:velvet_petal",
+    "S": "eternia:sticky_nectar",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:snapdragon_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:desert_bloom",
+    "S": "eternia:iron_spine",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:prickly_pete_chestplate",
+    "count": 1
+  }
+}
