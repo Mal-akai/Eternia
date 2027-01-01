@@ -66,6 +66,8 @@ public final class Clash {
         int since, until; UUID foe; String foeName = "";
         final Map<String, Float> took = new LinkedHashMap<>();
         int struck, blocked, parried, dodged, broken, heavies, tired, stopped, swings, rushed, landed; float dealt;
+        /** The blow that is landing right now: whoever dies of it is dead before it is counted. */
+        String coming = ""; float amount;
         final Deque<float[]> burst = new ArrayDeque<>();
         int met() { return blocked + parried + dodged; }
     }
@@ -88,6 +90,7 @@ public final class Clash {
             if (e.getEntity() instanceof ServerPlayer && e.getSource().getDirectEntity() instanceof ServerPlayer by && by != e.getEntity() && Guard.down(by)) e.setAmount(e.getAmount() * TIRED);
         });
         bus.addListener(EventPriority.LOWEST, Clash::soften);
+        bus.addListener(EventPriority.LOWEST, Clash::coming);
         bus.addListener(Clash::hurt);
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) died(p); });
         bus.addListener(EventPriority.HIGHEST, (PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) left(p); });
@@ -122,6 +125,8 @@ public final class Clash {
     }
     /** Over and done with, for both. */
     static void over(ServerPlayer p) { if (FIGHTS.remove(p) != null) p.setData(fighting, false); }
+    /** For launch tests that measure one blow after the other: breath back, and no fight remembered. */
+    public static void fresh(ServerPlayer p) { Guard.forget(p); }
 
     // ---- everything costs ------------------------------------------------------------------------------------------
 
@@ -171,11 +176,18 @@ public final class Clash {
         if (s.getDirectEntity() != by || !s.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)) return "skills";
         return Moves.striking() == by ? "heavy strikes" : Guard.riposte(s) ? "ripostes" : "quick blows";
     }
+    private static void coming(LivingDamageEvent.Pre e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getSource().getEntity() instanceof ServerPlayer by) || by == p || e.getNewDamage() <= 0) return;
+        meet(p, by);
+        var f = fight(p);
+        if (f != null) { f.coming = kind(e.getSource(), by); f.amount = Math.min(e.getNewDamage(), p.getHealth()); }
+    }
     private static void hurt(LivingDamageEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getSource().getEntity() instanceof ServerPlayer by) || by == p || e.getHealthDamage() <= 0) return;
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getSource().getEntity() instanceof ServerPlayer by) || by == p || e.getHealthDamage() <= 0 || !p.isAlive()) return;
         meet(p, by);
         var f = fight(p); var g = fight(by);
         if (f == null || g == null) return;
+        f.coming = "";
         f.took.merge(kind(e.getSource(), by), e.getHealthDamage(), Float::sum); f.struck++;
         g.dealt += e.getHealthDamage(); g.landed++;
     }
@@ -194,9 +206,13 @@ public final class Clash {
     private static void died(ServerPlayer p) {
         var f = fight(p);
         var by = f == null ? null : p.level().getServer().getPlayerList().getPlayer(f.foe);
+        if (f != null && !f.coming.isEmpty()) {
+            f.took.merge(f.coming, f.amount, Float::sum); f.struck++; f.coming = "";
+            var g = by == null ? null : fight(by); if (g != null) { g.landed++; g.dealt += f.amount; }
+        }
         var killer = p.getKillCredit() instanceof ServerPlayer k && k != p ? k : by;
         if (p.connection != null) PacketDistributor.sendToPlayer(p, new Recap(f == null || killer == null ? List.of() : lesson(f, killer.getScoreboardName(), killer)));
-        if (killer != null && f != null) { won(killer, p.getScoreboardName()); SLAIN.add(p.getUUID()); }
+        if (killer != null && f != null) { won(killer, p.getScoreboardName()); SLAIN.add(p.getUUID()); var k = fight(killer); if (k != null && p.getUUID().equals(k.foe)) over(killer); }
         over(p);
     }
     private static final java.util.Set<UUID> SLAIN = new java.util.HashSet<>();
@@ -250,15 +266,18 @@ public final class Clash {
 
     // ---- running away ----------------------------------------------------------------------------------------------
 
-    /** Closing the game in the middle of a fight is giving up: they fall, and the other one wins. A lost connection or a kick is not. */
+    /**
+     * Closing the game in the middle of a fight is giving up: they fall, and the other one wins. When the server ends the
+     * connection (a kick, a stop, no answer for too long) or the line breaks, Minecraft notes a reason; when the player's
+     * game closed it, there is none. A game that crashes looks the same as one that was closed.
+     */
     private static void left(ServerPlayer p) {
         var f = fight(p);
-        if (f != null && flees(p, f, p.connection == null || p.connection.getConnection().getDisconnectionDetails() == null ? null : p.connection.getConnection().getDisconnectionDetails().reason())) flee(p, f);
+        if (f != null && p.connection != null && closed(p.connection.getConnection().getDisconnectionDetails()) && risky(p, f)) flee(p, f);
         over(p);
     }
-    private static boolean flees(ServerPlayer p, Fight f, Component why) {
-        if (why == null || !(why.getContents() instanceof TranslatableContents t) || !t.getKey().equals("disconnect.endOfStream")) return false;
-        return risky(p, f);
+    static boolean closed(net.minecraft.network.DisconnectionDetails why) {
+        return why == null || why.reason().getContents() instanceof TranslatableContents t && t.getKey().equals("disconnect.endOfStream");
     }
     static boolean risky(ServerPlayer p, Fight f) {
         var server = p.level().getServer();

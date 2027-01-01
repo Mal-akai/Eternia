@@ -73,6 +73,7 @@ public final class Messages {
             life = Mth.clamp(2600 + letters * 62, 4200, 14000);
             if (!acts.isEmpty()) life = Math.max(life, 20000);
         }
+        boolean urgent() { return voice == Voice.DANGER || !acts.isEmpty(); }
         boolean same(Card c) { return voice == c.voice && title.equals(c.title) && sender.equals(c.sender) && text.getString().equals(c.text.getString()); }
         boolean follows(Card next) { return voice == Voice.STORY && next.voice == voice && !acts.isEmpty() && !same(next) && (sender.equals(next.sender) || sender.equals(next.title) || !next.acts.isEmpty() && acts.getFirst().command.equals(next.acts.getFirst().command)); }
         void lay(Font font, int most) {
@@ -181,7 +182,11 @@ public final class Messages {
         float step = Math.min(100, now - last); last = now;
         if (mc.player == null || mc.gui.hud.isHidden() || mc.getCameraEntity() != mc.player) return;
         boolean wait = mc.gui.screen() != null && !(mc.gui.screen() instanceof ChatScreen);
-        if (!wait) omen(g, mc, step);
+        // Nobody can read a letter with a sword at their throat: in a fight with a player only danger and questions show.
+        boolean fight = eternia.combat.Clash.known(mc.player);
+        if (fight) for (int i = SHOWN.size() - 1; i >= 0; i--) if (!SHOWN.get(i).urgent()) { var c = SHOWN.remove(i); if (c.age < c.life * .6f) { c.age = 0; c.y = -1; WAITING.addFirst(c); } }
+        if (fight && !OMENS.isEmpty()) OMENS.peek().age = 0;   // told again when it is over
+        else if (!wait) omen(g, mc, step);
         // On a large interface the messages are one step smaller than the rest: still whole pixels, and the view stays open.
         int gui = mc.getWindow().getGuiScale();
         small = gui >= 3 ? (gui - 1f) / gui : 1;
@@ -190,10 +195,13 @@ public final class Messages {
         top = (int) (top / small);
         int y = top;
         for (var c : SHOWN) { c.lay(mc.font, most); y += c.height + GAP; }
-        while (!wait && OMENS.isEmpty() && SHOWN.size() < MOST && !WAITING.isEmpty()) {
-            var c = WAITING.peek(); c.lay(mc.font, most);
+        while (!wait && (OMENS.isEmpty() || fight) && SHOWN.size() < MOST && !WAITING.isEmpty()) {
+            Card c = null;
+            for (var x : WAITING) if (!fight || x.urgent()) { c = x; break; }
+            if (c == null) break;
+            c.lay(mc.font, most);
             if (!SHOWN.isEmpty() && y + c.height > end) break;
-            SHOWN.add(WAITING.poll()); y += c.height + GAP;
+            WAITING.remove(c); SHOWN.add(c); y += c.height + GAP;
             if (now - rang > 250) { rang = now; ring(mc, c.voice); }
         }
         y = top;

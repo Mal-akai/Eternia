@@ -42,6 +42,7 @@ The guard bar under the crosshair is the fighter's **breath**. Against another p
 ### Heavy strike
 
 - Winding up takes 12 ticks after the first 4 of holding, longer for slow weapons (30 at most). Everybody sees and hears it: the pose, a glint at the blade, a chime when it is ready. You walk 35% slower. Held for 2 seconds after that, it is lowered.
+- Against a player the button waits up to 4 ticks: let go and it is a quick hit, keep it down and it is a heavy strike. Against monsters the quick hit lands at once and the heavy one follows.
 - Only a **full** quick hit stops a wind-up, a rushed one does not.
 - Every weapon but spears can do it. It is never a critical hit. Outside fights the button still digs when it was pressed on a block.
 
@@ -49,10 +50,14 @@ The guard bar under the crosshair is the fighter's **breath**. Against another p
 
 Within 2 seconds one player can take **half of another's full health**. Whatever goes beyond that counts a quarter. Bombs and blasts are left out, they are meant to be deadly.
 
+### Nothing in the way
+
+During a fight with a player, letters, news and other messages wait until it is over. Only danger and questions (somebody offers a deal) still show.
+
 ### How it ends
 
 - **The death screen says what beat you:** who, with how much health left, what took most hearts, how many hits you stopped, and **the one thing that would have helped most**. A duel tells the loser the same in a message.
-- **Leaving the game within 10 seconds of the last blow loses the fight,** if the other one is alive and within 64 blocks: you die there, and they can loot you. The pause screen warns you. A lost connection, a kick and a server stop do not count.
+- **Leaving the game within 10 seconds of the last blow loses the fight,** if the other one is alive and within 64 blocks: you die there, and they can loot you. The pause screen warns you. A lost connection, a kick and a server stop do not count; a game that crashes can't be told from one that was closed.
 - **Whoever was killed by a player can't be hurt for 10 seconds** after waking up, until they attack.
 
 `FIGHT_ONLY=1 ./gradlew runServer -Psmoke` tries every rule in half a minute. CI wants "player fights OK".

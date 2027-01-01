@@ -87,7 +87,7 @@ final class Training {
             p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.2f);
             eternia.fun.Fun.cheer(p, "LEVEL UP!", "{+" + kind.title + " rank ready!}", 0x88c65a);
             eternia.fun.Fun.confetti(p.level(), p.position().add(0, 1.8, 0), 60);
-        } else if (now % cost >= cost / 2 && before % cost < cost / 2) {
+        } else if (now % cost >= cost / 2 && before % cost < cost / 2 && !eternia.combat.Clash.fighting(p)) {   // the words of a fight stand in the same place
             p.sendOverlayMessage(Component.literal(kind.title + " training " + now % cost + " / " + cost).withColor(kind.color));
         }
     }

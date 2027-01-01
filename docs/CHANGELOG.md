@@ -17,6 +17,7 @@ Author: Claude. Requested by GOD/Noxys. Rules and numbers: [COMBAT_MECHANICS.md]
 - **Fake it:** start a heavy strike, then guard instead.
 - **No more one-burst kills:** nobody loses much more than half their health in 2 seconds.
 - **The death screen tells you what beat you** and how to do better next time.
+- **Messages wait until the fight is over**, so nothing covers your opponent.
 - **Leaving in the middle of a fight counts as losing it.** A lost connection does not.
 - **No more waiting at somebody's bed:** 10 safe seconds after a player killed you.
 

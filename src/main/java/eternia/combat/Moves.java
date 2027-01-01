@@ -74,7 +74,7 @@ public final class Moves {
     }
 
     private static final class Step { int at; boolean used; }
-    private static final class Windup { int at, need; ItemStack with; }
+    private static final class Windup { int at, need, slot; ItemStack with; boolean held(ServerPlayer p) { return p.getInventory().getSelectedSlot() == slot && p.getMainHandItem().is(with.getItem()); } }
     /** A blow that just landed, in case the dodge that should have met it is still on its way. */
     private record Late(DamageSource src, float hurt, int at) {}
     private static final Map<ServerPlayer, Step> STEPS = new WeakHashMap<>();
@@ -182,7 +182,7 @@ public final class Moves {
 
     static boolean wind(ServerPlayer p) {
         if (winding(p) || !p.isAlive() || p.isSpectator() || !weapon(p) || p.isUsingItem() || Guard.reeling(p) || Guard.down(p)) return false;
-        var w = new Windup(); w.at = p.tickCount; w.need = need(p); w.with = p.getMainHandItem();
+        var w = new Windup(); w.at = p.tickCount; w.need = need(p); w.with = p.getMainHandItem(); w.slot = p.getInventory().getSelectedSlot();
         WINDUPS.put(p, w);
         var speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.addOrUpdateTransientModifier(new AttributeModifier(SLOWED, SLOW, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
@@ -204,7 +204,7 @@ public final class Moves {
         if (w == null) return false;
         boolean ripe = p.tickCount - w.at >= w.need - 2;
         letGo(p, !ripe);
-        if (!ripe || Guard.reeling(p) || p.getMainHandItem() != w.with) return false;
+        if (!ripe || Guard.reeling(p) || !w.held(p)) return false;
         boolean hits = at != null && at != p && at.isAttackable() && at.isAlive() && (at instanceof LivingEntity || at.isPickable()) && !(at instanceof net.minecraft.world.entity.item.ItemEntity)
             && !(at instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow) && p.isWithinAttackRange(w.with, at.getBoundingBox(), 3) && p.hasLineOfSight(at);
         if (Clash.fighting(p) || hits && at instanceof ServerPlayer) Guard.spend(p, hits ? COST : COST + Clash.WHIFF);
@@ -226,7 +226,7 @@ public final class Moves {
         for (var x : java.util.List.copyOf(WINDUPS.entrySet())) {
             var p = x.getKey(); var w = x.getValue();
             int age = p.tickCount - w.at;
-            if (p.isRemoved() || !p.isAlive() || Guard.reeling(p) || p.isUsingItem() || p.getMainHandItem() != w.with || age > w.need + READY) { letGo(p, false); continue; }
+            if (p.isRemoved() || !p.isAlive() || Guard.reeling(p) || p.isUsingItem() || !w.held(p) || age > w.need + READY) { letGo(p, false); continue; }
             if (age == w.need) { Guard.sound(p, SoundEvents.AMETHYST_BLOCK_CHIME, 1.2f, .8f); Guard.sound(p, SoundEvents.TRIDENT_HIT_GROUND, .4f, 1.8f); }
             if (age >= w.need ? age % 3 == 0 : age % 5 == 0) {   // the glint at the blade everybody can see coming
                 double yaw = Math.toRadians(p.getYRot()); double side = p.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT ? 1 : -1;
