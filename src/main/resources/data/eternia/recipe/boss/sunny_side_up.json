@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:egg",
+    "minecraft:egg",
+    "minecraft:gunpowder",
+    "eternia:copper_plume"
+  ],
+  "result": {
+    "id": "eternia:sunny_side_up",
+    "count": 4
+  }
+}

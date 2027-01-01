@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " DD",
+    "VLD",
+    "SV "
+  ],
+  "key": {
+    "D": "eternia:dusk_scale",
+    "L": "eternia:lamp_heart",
+    "V": "eternia:evening_velvet",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:night_shift",
+    "count": 1
+  }
+}

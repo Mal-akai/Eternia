@@ -92,7 +92,7 @@ Each leaves two materials, a trophy (an apex part in smithing), things from its 
 
 ## Bosses of dungeons, cities and storms
 
-The same rules, the same strength. The first three **never leave their room**: they wait in every new crypt, labyrinth and sealed vault. Names, numbers and items are Claude's and *provisional*.
+The same rules, the same strength. The first three **never leave their room**, and the Weathercock never leaves his tower. They wait in every new crypt, labyrinth, sealed vault and watchtower. Names, numbers and items are Claude's and *provisional*.
 
 | Boss | Where | What only this one does | What beats it | Prize |
 | --- | --- | --- | --- | --- |
@@ -101,8 +101,11 @@ The same rules, the same strength. The first three **never leave their room**: t
 | **Deadbolt** | treasury of a sealed vault, asleep | Four locks: blows do 80% less while one holds | Each **heavy strike** or plunge opens one, other blows wear one down (35 harm). All four: open for 8.5 seconds | **Lockdown**: chains everyone within 5 blocks |
 | **Coo d'État**, the Pigeon King | outside the walls of a city, by day | Eight pigeons each take one blow for him. A lost one is replaced after 3.5 seconds | **Bread, seeds, wheat or a cookie** on the ground: they all eat, and nobody guards him for 5 seconds. Then he is full for 25 | **Court of Coos**: three pigeons take blows for you |
 | **Kettledrum** | on land, in a thunderstorm | Plays a tune of 3 or 4 beats, then sends rings in the same beat | **Jump or dodge on the beat.** Nobody hit: stunned for 5.5 seconds | **Heart Metronome**: blows on the beat do 35% more, for 12 seconds |
+| **Weathercock** | on top of a new ruined watchtower, like a weathervane | The arrow through him spins and stops at north, east, south or west: lightning takes everything but the far end of it | **Run behind the feathers of the arrow** (the green ground). Everyone safe: stunned for 5 seconds | **Wind of Change**: throws everyone within 8 blocks the way you look |
+| **Curfew** | outside the walls of a city, at night | Puts out four lanterns. All dark: the night hits everyone within 20 blocks | **Tap a dark lantern** to light it. Light one in the last moment, or stand behind a burning one when she lunges: stunned for 5 seconds. **Look away** from her open wings | **Bedtime Story**: everyone within 8 blocks falls asleep |
+| **Cumulonimbaa** | on land above height 110 | Five banks of wool, each softens blows by 8%. What falls off stays as tufts, and she charges the ground | **Stand beside a tuft** when she bleats. Everyone safe: stunned for 5 seconds. Somebody hit: she eats a tuft and heals 5% | **Cloud Nine**: soaks up 4 hearts, then shocks everyone within 5 blocks |
 
-Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder. The materials also make soul lanterns, spyglasses, pistons, arrows, paper and leads.
+Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool and candles.
 
 The vault's treasury is bigger than it was (13 by 17 blocks) and the heart of a labyrinth is 7 blocks high, so there is room to fight. `HighBosses.keep` puts a boss into a room while the world is made.
 

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "C",
+    "C"
+  ],
+  "key": {
+    "P": "eternia:copper_plume",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "minecraft:lightning_rod",
+    "count": 3
+  }
+}

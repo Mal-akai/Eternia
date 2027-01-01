@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " CC",
+    "CW ",
+    "S  "
+  ],
+  "key": {
+    "C": "eternia:copper_plume",
+    "W": "eternia:wind_rose",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:pecking_order",
+    "count": 1
+  }
+}

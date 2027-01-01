@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WHW",
+    " S "
+  ],
+  "key": {
+    "W": "eternia:storm_wool",
+    "H": "eternia:static_heart",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:battering_lamb",
+    "count": 1
+  }
+}

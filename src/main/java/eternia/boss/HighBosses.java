@@ -15,16 +15,18 @@ public final class HighBosses {
     private HighBosses() {}
     /** Outside the walls of a city, but no further than this from it. */
     static final int SUBURB = 128;
+    /** How high up the ram with the thundercloud grazes. */
+    static final int HIGH = 110;
     private static final Place.Test SUBURBS = (w, p, at) -> Capital.intersects(w, at, SUBURB) && !Capital.intersects(w, at, 8);
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM;
-    static BossSpec.PropType GRAVE;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME;
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA;
+    static BossSpec.PropType GRAVE, LIT, DARK, TUFT;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -104,5 +106,51 @@ public final class HighBosses {
         b.material("storm_hide", Rarity.UNCOMMON, "Your hair stands up when you hold it.");
         b.material("thunder_core", Rarity.RARE, "A very small storm, in a very bad mood.");
         b.material("drum_cord", Rarity.COMMON, "Hums when it rains.");
+    }
+
+    private static void weathercock() {
+        var b = WEATHERCOCK = BossSpec.of("weathercock", "Weathercock", "He tells the wind what to do").body(Weathercock::new, 2.2f, 3.8f).color(0xffb060)
+            .codex("A copper rooster who tore himself off a spire. The **arrow** is still stuck through him, and the storm goes where it points.",
+                "When he **stands on one leg**, the arrow spins and stops: that whole side is **struck by lightning**. Run to **the other end of the arrow**, behind its feathers. If **everyone is safe** there, the lightning finds only him and he is **stunned for 5 seconds**. **Jump over** his crow.",
+                "**On top of a ruined watchtower.** He stands there like a weathervane. Hit him, even with an arrow, and he comes down.",
+                "**Wind of Change** throws every foe near you the way you look.", "Ruined watchtowers");
+        CHANGE = b.special("wind_of_change", "It was blowing your way all along.", List.of("Use: throw every foe within 8 blocks", "the way you look, and run 40% faster", "for 5 seconds. Every 40 seconds."), 800, HighGear::blow);
+        b.weapon("pecking_order", 8.5, 1.6, 1300, Rarity.RARE, BossSpec.mends("copper_plume"), "You are about to move up in it.", List.of("Full swings do 4 more damage to a foe", "with more health than you."), HighGear::peck);
+        b.charge("sunny_side_up", "Best served at high speed.", List.of("Use: throw it up to 24 blocks. It bursts", "for 7 damage and pushes foes away."), 40, HighGear::egg);
+        b.material("copper_plume", Rarity.UNCOMMON, "Light as a feather. A copper one.");
+        b.material("wind_rose", Rarity.RARE, "North is wherever it wants.");
+        b.material("verdigris_flake", Rarity.COMMON, "Rust, but with taste.");
+    }
+
+    private static void curfew() {
+        var b = CURFEW = BossSpec.of("curfew", "Curfew", "Lights out, everyone").body(Curfew::new, 2.4f, 4).color(0xffc85a)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(SUBURBS).when(Place.NIGHT), "The street lamps are going out", "**Curfew** eats the lights outside the city, to the **{way}**.")
+            .codex("A giant moth who eats lamplight. She fights between **four lanterns** and puts them out one by one.",
+                "**Tap a dark lantern** to light it again. If **all four are dark**, the night comes down on you: light one before it does and she is **stunned**. When she lunges, **stand behind a burning lantern** and she flies into it. When her wings open wide, **look away**.",
+                "**Outside the walls of a city**, at night.",
+                "**Bedtime Story** puts every foe near you to sleep.", "Near cities, at night");
+        LIT = b.prop("curfew_lantern", .9f, 1.7f, 1, () -> Blocks.LANTERN, true); DARK = b.prop("curfew_lantern_dark", .9f, 1.7f, 1, () -> Blocks.LANTERN, false);
+        STORY = b.special("bedtime_story", "They never hear the end of it.", List.of("Use: foes within 8 blocks fall asleep for", "4 seconds. The blow that wakes one does", "50% more. Bosses only yawn. Every 50 seconds."), 1000, HighGear::sleep);
+        b.weapon("night_shift", 8, 1.8, 1300, Rarity.RARE, BossSpec.mends("dusk_scale"), "Somebody has to.", List.of("Full swings do 4 more damage", "where it is dark."), HighGear::dark);
+        b.charge("glow_syrup", "Tastes like a street at night.", List.of("Use: heal 4 hearts over 5 seconds and", "see in the dark for 3 minutes."), 60, HighGear::syrup);
+        b.material("dusk_scale", Rarity.UNCOMMON, "It comes off on your fingers. So does the evening.");
+        b.material("lamp_heart", Rarity.RARE, "Four lamps went into it.");
+        b.material("evening_velvet", Rarity.COMMON, "Every moth's favourite dinner, for once the other way round.");
+    }
+
+    private static void cumulonimbaa() {
+        var b = CUMULONIMBAA = BossSpec.of("cumulonimbaa", "Cumulonimbaa", "A storm in sheep's clothing").body(Cumulonimbaa::new, 2.8f, 3.4f).color(0xbfe8ff)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when((w, p, at) -> at.getY() >= HIGH), "One of the clouds just sneezed", "**Cumulonimbaa** grazes on the heights, to the **{way}**.")
+            .codex("A ram who wears a thunderstorm. **Each of her five banks of wool** makes your blows do 8% less.",
+                "The more you hurt her, the more wool **falls off and stays on the ground**. Don't smash it: when she **bleats**, the ground is charged, and only those **beside a tuft of wool** are safe. If **everyone is safe**, she shocks herself and is **stunned for 5 seconds**. If not, she **eats a tuft** and heals.",
+                "**High up in the hills and mountains**, above height 110.",
+                "**Cloud Nine** wraps you in a storm that soaks up blows.", "High hills and mountains");
+        TUFT = b.prop("cumulonimbaa_tuft", 1.4f, 1.1f, 3, () -> Blocks.SNOW_BLOCK, true);
+        NINE = b.special("cloud_nine", "The other eight were taken.", List.of("Use: a cloud soaks up 4 hearts of harm for", "10 seconds. Then it strikes every foe within", "5 blocks for 6 damage. Every 45 seconds."), 900, HighGear::cloud);
+        b.weapon("battering_lamb", 10, 1.1, 1400, Rarity.RARE, BossSpec.mends("storm_wool"), "It went to the front line like one.", List.of("Every third full swing strikes like lightning:", "4 more damage to all foes within 3 blocks."), HighGear::lamb);
+        b.charge("silver_lining", "There always is one.", List.of("Use: heal a third of the health you lost,", "or two thirds of it in the rain."), 300, HighGear::lining);
+        b.material("storm_wool", Rarity.UNCOMMON, "Do not rub it on a balloon.");
+        b.material("static_heart", Rarity.RARE, "It skips a beat. Then it catches up.");
+        b.material("sky_lanolin", Rarity.COMMON, "Very soft hands, very wild hair.");
     }
 }

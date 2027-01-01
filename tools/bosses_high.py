@@ -179,4 +179,91 @@ G.boss('kettledrum', 'Kettledrum', M.kettledrum, {
      shapeless('minecraft:lead', 'drum_cord', 'drum_cord', 'minecraft:slime_ball', count=2)],
     repairs={'storm_hide': ['storm_hide']})
 
+# ---------------------------------------------------------------- Weathercock
+COPPER = ramp('3a160c 66280f 964118 c2622c e08a50 f9c89c'); PATINA = ramp('0c2e2c 18504a 2a7a6c 48a08a 78c4a8 c0ecd6'); WOOL = ramp('545c70 7a8498 a2abbc c6cdd8 e6eaf0 ffffff'); DUSK = ramp('100c20 1e1838 322a58 4a407a 6a5f9c a49cc8'); RUST = ramp('34100c 5c2010 8c3a18 bc6024 e08c40 f8c07c'); LAMP = ramp('8c440a c87414 f0a428 fcd060 ffeca4 fffce4')
+def change():
+    a = Icon(); a.limb([(16, 31), (16, 9)], 2, IRON); a.limb([(3, 19), (29, 19)], 1.8, IRON); a.poly([(1, 12), (9, 7), (9, 10.6), (23, 10.6), (27, 7), (31, 8), (28, 12), (31, 16), (27, 17), (23, 13.6), (9, 13.6), (9, 17)], GOLD, bulge=2, contrast=4); a.ball(16, 12, 4, 4, COPPER, t=.4); a.ball(16, 4.4, 2.6, 3, GOLD)
+    a.ball(3, 19, 2, 2, PATINA); a.ball(29, 19, 2, 2, PATINA); a.limb([(5, 27), (11, 25), (14, 28), (10, 29)], 1.4, GLASS, edge=0); a.limb([(19, 25), (26, 23), (28, 27)], 1.4, GLASS, edge=0); return a
+def pecking():
+    a = Icon(); a.limb([(3, 30), (11, 20)], 3, LEATHER, grain=lambda i, j: -1.2 if (i + j) % 3 == 0 else .3); a.ball(3.4, 29.4, 2.2, 2.2, GOLD); a.poly([(10, 23), (8, 18), (13, 11), (22, 6), (31, 1), (27, 11), (20, 18), (14, 24)], GOLD, bulge=4, contrast=4.4); a.poly([(14, 23), (20, 18), (27, 11), (31, 1), (25, 15), (17, 24)], ORANGE, bulge=1.4, t=-.6)
+    a.poly([(9, 24), (5, 16), (7, 9), (10, 12), (12, 6), (15, 10), (16, 15)], RED, bulge=2, contrast=4); a.ball(14, 17, 2.4, 2.4, IRON, t=.4); return a.dots([(14, 17)], CHITIN, 0).dots([(13, 16)], IRON, 5)
+def sunny():
+    a = Icon(); a.ball(16, 20, 13, 7.4, IRON, t=-.6); a.poly([(5, 19), (9, 13), (16, 14.6), (22, 11), (27, 16), (26, 22), (18, 24), (10, 24)], WAX, bulge=3, t=.8); a.ball(16, 17.6, 5, 4.4, ORANGE, t=.5, contrast=4); a.limb([(13.6, 15.6), (15, 15)], 1.4, WAX, t=1, edge=0); a.limb([(6, 24), (1, 29)], 3, WOOD)
+    for x in (11, 17, 23): a.limb([(x, 10), (x + 1.4, 6.6), (x - .4, 3)], 1.2, GLASS, edge=0)
+    return a
+def plume(): a = Icon(); feather(a, 4, 29, 27, 3, 6.4, COPPER); a.limb([(9, 17), (14, 22)], 2, PATINA, edge=0); a.limb([(14, 11), (21, 17)], 2, PATINA, edge=0); a.limb([(4, 29), (9, 23)], 2.6, GOLD); return a.dots([(20, 7), (24, 10)], COPPER, 5)
+def rose():
+    a = Icon(); a.ball(16, 16, 13, 13, COPPER, contrast=4); a.ball(16, 16, 10.4, 10.4, PATINA, bulge=3, t=-.6)
+    for k in range(8): g = k * TAU / 8; l = 12 if k % 2 == 0 else 7; w = 2.6; a.poly([(16 + l * S(g), 16 - l * C(g)), (16 + w * C(g), 16 + w * S(g)), (16 - w * C(g), 16 - w * S(g))], GOLD if k % 2 == 0 else IRON, bulge=1.4, t=.6 if k != 0 else 1.4)
+    a.ball(16, 16, 2.4, 2.4, RED, t=.6); return a
+def verdigris():
+    a = Icon(); a.poly([(4, 20), (8, 12), (17, 10), (20, 15), (15, 24), (8, 26)], PATINA, bulge=3, grain=1.4); a.poly([(16, 11), (22, 5), (29, 9), (27, 16), (20, 17)], PATINA, bulge=3, grain=1.4, t=.5); a.poly([(17, 24), (24, 20), (28, 25), (22, 29)], PATINA, bulge=2, grain=1.4, t=-.2); return a.dots([(9, 22), (10, 22), (23, 13), (25, 14), (22, 26), (14, 20)], COPPER, 3)
+
+G.boss('weathercock', 'Weathercock', M.weathercock, {
+    'wind_of_change': ('Wind of Change', change(), ''), 'pecking_order': ('Pecking Order', pecking(), 'swords'), 'sunny_side_up': ('Sunny Side Up', sunny(), ''),
+    'copper_plume': ('Copper Plume', plume(), ''), 'wind_rose': ('Wind Rose', rose(), 'trophy'), 'verdigris_flake': ('Verdigris Flake', verdigris(), '')},
+    [('wind_of_change', 1, 1), ('pecking_order', 1, 1, .15), ('copper_plume', 5, 8), ('wind_rose', 1, 2), ('verdigris_flake', 6, 10), ('minecraft:copper_ingot', 14, 24), ('minecraft:gold_ingot', 4, 8), ('minecraft:diamond', 1, 3), ('minecraft:egg', 3, 8)],
+    [shaped('pecking_order', [' CC', 'CW ', 'S  '], C='copper_plume', W='wind_rose', S='minecraft:stick'),
+     shapeless('sunny_side_up', 'minecraft:egg', 'minecraft:egg', 'minecraft:gunpowder', 'copper_plume', count=4),
+     shaped('minecraft:lightning_rod', ['P', 'C', 'C'], 3, P='copper_plume', C='minecraft:copper_ingot'),
+     shapeless('minecraft:cyan_dye', 'verdigris_flake', count=2)],
+    repairs={'copper_plume': ['copper_plume']})
+
+# ---------------------------------------------------------------- Curfew
+def story():
+    a = Icon(); a.poly([(2, 9), (14, 12), (16, 14), (18, 12), (30, 9), (30, 25), (17, 29), (15, 29), (2, 25)], DUSK, bulge=2); a.poly([(4, 7), (11, 7), (15.6, 11), (15.6, 26), (11, 23), (4, 23)], PAPER, bulge=2, t=.3); a.poly([(28, 7), (21, 7), (16.4, 11), (16.4, 26), (21, 23), (28, 23)], PAPER, bulge=2, t=.3)
+    a.poly([(10, 9), (7, 12), (7, 16), (10, 19), (13, 18.6), (10.4, 16), (10.4, 12)], LAMP, bulge=1, edge=0); [a.limb([(19, y), (25.6, y - 1)], 1, DUSK, edge=0) for y in (12, 15, 18)]; a.limb([(16, 24), (19, 31)], 2, RED, edge=0); spark(a, 24, 3, 5, LAMP); return a.dots([(8, 3), (13, 5)], LAMP, 4)
+def shift():
+    a = blade(DUSK, RUST, LAMP, LEATHER, 5, [(.25, 3), (.5, 4.4), (.72, 2.8)]); a.poly([(9, 21), (2, 13), (8, 12), (13, 17)], RUST, bulge=2); a.poly([(11, 23), (19, 30), (20, 24), (15, 19)], RUST, bulge=2); a.ball(11, 21, 2.6, 2.6, LAMP, t=.5, edge=0); a.limb([(16, 16), (25, 7)], 1, LAMP, t=.5, edge=0); return a
+def syrup():
+    a = Icon(); a.poly([(9, 30), (7, 24), (8, 13), (12, 10), (20, 10), (24, 13), (25, 24), (23, 30)], GLASS, bulge=4, t=-.5); a.poly([(10, 28.6), (9, 23), (10, 17), (22, 17), (23, 23), (22, 28.6)], LAMP, bulge=4, t=-.2, contrast=4, edge=0); a.poly([(11, 10), (11, 7), (21, 7), (21, 10)], IRON, bulge=1); a.limb([(12, 7), (12, 3), (20, 3), (20, 7)], 1.6, IRON); a.limb([(10.6, 15), (10, 21)], 1.4, GLASS, t=2, edge=0); return spark(a, 17, 22, 5, LAMP)
+def scale_():
+    a = Icon()
+    for x, y, t in ((16, 7, -.2), (9, 15, 0), (23, 15, 0), (16, 21, .4)): a.poly([(x - 6, y - 4), (x, y - 6), (x + 6, y - 4), (x + 6.4, y + 2), (x, y + 9), (x - 6.4, y + 2)], DUSK, bulge=3, t=t, contrast=3.6); a.poly([(x - 5, y + 2.6), (x, y + 5), (x + 5, y + 2.6), (x, y + 8.4)], RUST, bulge=1, edge=0)
+    return a.dots([(16, 20), (16, 21), (9, 14), (23, 14)], LAMP, 4)
+def heart():
+    a = Icon(); a.poly([(16, 29), (4, 17), (4, 9), (9, 5), (16, 10), (23, 5), (28, 9), (28, 17)], IRON, bulge=4, contrast=4); a.poly([(16, 25), (7, 16), (7, 10), (10, 8), (16, 13.6), (22, 8), (25, 10), (25, 16)], LAMP, bulge=4, t=0, contrast=4, edge=0); a.limb([(16, 11), (16, 27)], 1.6, IRON, t=.6); a.limb([(5, 15), (27, 15)], 1.6, IRON, t=.6); a.limb([(13, 7), (13, 3), (19, 3), (19, 7)], 1.6, IRON); return a
+def velvet():
+    a = Icon(); a.poly([(3, 12), (10, 6), (23, 5), (29, 11), (27, 22), (20, 28), (8, 27), (4, 20)], DUSK, bulge=5, grain=1.2, t=.3)
+    for p in ([(5, 15), (13, 18), (26, 12)], [(7, 23), (15, 24), (26, 18)], [(10, 8), (16, 11), (25, 8)]): a.limb(p, 1.8, DUSK, t=-1.4, edge=0)
+    a.limb([(4, 20), (9, 26), (20, 27.4), (27, 22)], 1.8, RUST); return a
+
+G.boss('curfew', 'Curfew', M.curfew, {
+    'bedtime_story': ('Bedtime Story', story(), ''), 'night_shift': ('Night Shift', shift(), 'swords'), 'glow_syrup': ('Glow Syrup', syrup(), ''),
+    'dusk_scale': ('Dusk Scale', scale_(), ''), 'lamp_heart': ('Lamp Heart', heart(), 'trophy'), 'evening_velvet': ('Evening Velvet', velvet(), '')},
+    [('bedtime_story', 1, 1), ('night_shift', 1, 1, .15), ('dusk_scale', 5, 8), ('lamp_heart', 1, 2), ('evening_velvet', 4, 8), ('minecraft:lantern', 2, 4), ('minecraft:glowstone_dust', 8, 16), ('minecraft:gold_ingot', 4, 8), ('minecraft:diamond', 1, 3)],
+    [shaped('night_shift', [' DD', 'VLD', 'SV '], D='dusk_scale', L='lamp_heart', V='evening_velvet', S='minecraft:stick'),
+     shapeless('glow_syrup', 'lamp_heart', *['minecraft:honey_bottle'] * 2, 'minecraft:glowstone_dust', count=4),
+     shaped('minecraft:glowstone', ['G', 'L', 'G'], 8, G='minecraft:glowstone_dust', L='lamp_heart'),
+     shaped('minecraft:purple_bed', ['VVV', 'WWW'], V='evening_velvet', W='#minecraft:planks')],
+    {'curfew_lantern': ('Street Lantern', M.lantern(True)), 'curfew_lantern_dark': ('Dark Lantern', M.lantern(False))}, {'dusk_scale': ['dusk_scale']})
+
+# ---------------------------------------------------------------- Cumulonimbaa
+def puff(a, *p, t=0.):
+    for x, y, r in p: a.ball(x, y, r, r * .86, WOOL, t=t + (12 - y) * .05)
+    return a
+def nine():
+    a = Icon(); puff(a, (8, 12, 6), (23, 11, 6.4), (15, 8, 7), (16, 14, 8)); [bolt(a, p, 1.2) for p in ([(9, 19), (7, 23), (10, 24), (8, 29)], [(23, 18), (25, 22), (22, 23), (24, 28)])]
+    a.ball(16, 11, 4.4, 4.4, GOLD, t=.2, edge=0); a.ball(16, 11, 2, 2, WOOL, t=.6, edge=0); a.limb([(20, 12), (18, 19), (14, 22)], 2.4, GOLD, t=.2, edge=0); return a
+def lamb():
+    a = Icon(); a.limb([(3, 30), (18, 13)], 3, WOOD, grain=lambda i, j: -1 if (i - j) % 6 == 0 else .2); a.limb([(2, 28), (6, 31)], 3, IRON); puff(a, (13, 9, 5), (19, 4.6, 5), (19, 14, 5.4)); a.poly([(17, 6), (25, 5), (30, 11), (28, 15), (20, 15)], CHITIN, bulge=3, t=.6)
+    a.limb([(22, 7), (17, 5), (15, 10), (19, 13), (22, 11)], 3, BRASS, grain=lambda i, j: -1.2 if (i + j) % 3 == 0 else .3, contrast=4); return a.dots([(25, 9)], LAMP, 4).dots([(28, 13)], IRON, 3)
+def lining():
+    a = Icon(); puff(a, (8, 17, 6.6), (24, 16, 6.8), (15, 10, 8), (16, 20, 8)); a.limb([(3, 21), (9, 25), (16, 26.6), (24, 24.6), (30, 19)], 2.4, GLASS, t=1.2); a.limb([(27, 9), (22, 5), (14, 2)], 1.4, LAMP, t=.6, edge=0); spark(a, 27, 5, 5, LAMP); return spark(a, 6, 28, 5, GLASS)
+def swool(): a = Icon(); puff(a, (10, 20, 7), (22, 20, 7), (16, 12, 8), (8, 12, 4.6), (24, 11, 4.6), (16, 24, 6)); a.limb([(11, 14), (14, 12), (17, 15), (14, 18)], 1.4, WOOL, t=-1.8, edge=0); a.limb([(20, 20), (23, 18), (24, 22)], 1.4, WOOL, t=-1.8, edge=0); return bolt(a, [(20, 5), (23, 9), (20, 10), (24, 15)], 1)
+def sheart():
+    a = Icon(); a.poly([(16, 29), (4, 17), (4, 9), (9, 5), (16, 10), (23, 5), (28, 9), (28, 17)], VOLT, bulge=5, t=-.8, contrast=4); puff(a, (8, 23, 4.4), (24, 23, 4.4), (16, 28, 4)); bolt(a, [(17, 8), (12, 15), (18, 16), (13, 24)], 2); return spark(a, 28, 4)
+def lanolin():
+    a = Icon(); a.poly([(16, 2), (23, 13), (25, 20), (22, 27), (16, 30), (10, 27), (7, 20), (9, 13)], WAX, bulge=6, contrast=4, t=.2); a.ball(13, 19, 2.6, 4.6, WAX, t=1.6, edge=0); a.limb([(20, 25), (22, 20)], 1.4, LAMP, t=0, edge=0); return spark(a, 26, 7, 5, WAX)
+
+G.boss('cumulonimbaa', 'Cumulonimbaa', M.cumulonimbaa, {
+    'cloud_nine': ('Cloud Nine', nine(), ''), 'battering_lamb': ('Battering Lamb', lamb(), 'swords'), 'silver_lining': ('Silver Lining', lining(), ''),
+    'storm_wool': ('Storm Wool', swool(), ''), 'static_heart': ('Static Heart', sheart(), 'trophy'), 'sky_lanolin': ('Sky Lanolin', lanolin(), '')},
+    [('cloud_nine', 1, 1), ('battering_lamb', 1, 1, .15), ('storm_wool', 6, 10), ('static_heart', 1, 2), ('sky_lanolin', 4, 8), ('minecraft:white_wool', 8, 16), ('minecraft:mutton', 4, 8), ('minecraft:gold_ingot', 4, 8), ('minecraft:diamond', 1, 3)],
+    [shaped('battering_lamb', ['WWW', 'WHW', ' S '], W='storm_wool', H='static_heart', S='minecraft:stick'),
+     shapeless('silver_lining', 'static_heart', 'sky_lanolin', 'sky_lanolin', 'minecraft:iron_ingot', count=4),
+     shapeless('minecraft:white_wool', 'storm_wool', count=6),
+     shapeless('minecraft:candle', 'sky_lanolin', 'minecraft:string', count=3)],
+    {'cumulonimbaa_tuft': ('Tuft of Storm', M.tuft)}, {'storm_wool': ['storm_wool']})
+
 if __name__ == '__main__': G.main()
