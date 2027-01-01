@@ -1,0 +1,107 @@
+{
+ "_doc": "The starter pack of the Stories page, docs/STORY_TOOLS.md. 'where' is 'around' (places are [east, south] of where the admin stands) or 'veyr' (places are [x, z], with a third number for how far below the streets). {way} becomes the way from the place before, such as '42 steps east, towards the sunrise'. Nothing here starts by itself.",
+ "things": {
+  "cutlass": {"name": "Captain Crumb's Cutlass", "item": "minecraft:iron_sword", "color": 2, "tough": true, "powers": {"damage": 10, "speed": 10}, "lore": "Won in a card game. Lost in a card game. Won again. He swears he never cheated."},
+  "goose": {"name": "Feather of a Very Fast Goose", "item": "minecraft:feather", "color": 3, "powers": {"speed": 20, "jump": 20}, "lore": "Hold it and run. You will feel an urge to honk."},
+  "gnome_hat": {"name": "Gnome Hat", "item": "minecraft:leather_helmet", "dye": 13382451, "color": 1, "tough": true, "powers": {"luck": 1, "dig": 20}, "lore": "Pointy on the inside too."},
+  "last_shield": {"name": "Door of the Last Stand", "item": "minecraft:shield", "color": 2, "tough": true, "powers": {"armor": 4, "health": 10}, "lore": "It was a real door once. It held all night."},
+  "boots": {"name": "Boots That Know the Way", "item": "minecraft:leather_boots", "dye": 9127187, "color": 2, "tough": true, "powers": {"speed": 10, "jump": 20}, "lore": "They have walked every street of Veyr and have opinions about the cobbles."},
+  "spoon": {"name": "Grandmother's Spoon", "item": "minecraft:wooden_shovel", "color": 1, "tough": true, "powers": {"dig": 40}, "lore": "Four generations of soup. Do not wash."},
+  "soup_pot": {"name": "Soup Pot Helmet", "item": "minecraft:iron_helmet", "color": 2, "tough": true, "powers": {"health": 20}, "lore": "Still smells of onions. Nothing gets through the onions."},
+  "ribbon": {"name": "Winner's Ribbon", "item": "minecraft:golden_boots", "color": 3, "tough": true, "powers": {"speed": 20}, "lore": "For whoever ran the Great Veyr Race and did not stop for cake."},
+  "crown": {"name": "Crown of the Lucky Fool", "item": "minecraft:golden_helmet", "color": 3, "tough": true, "powers": {"luck": 3, "health": 20}, "lore": "Found by someone who was looking for something else."},
+  "pickaxe": {"name": "Pickaxe of the Impatient", "item": "minecraft:diamond_pickaxe", "color": 2, "tough": true, "powers": {"dig": 60}, "lore": "Are we there yet?"},
+  "party_hat": {"name": "Party Hat", "item": "minecraft:leather_helmet", "dye": 16738740, "color": 1, "powers": {"jump": 20}, "lore": "Every day is somebody's birthday."},
+  "pebble": {"name": "A Pebble With Opinions", "item": "minecraft:flint", "color": 1, "powers": {"luck": 2}, "lore": "It thinks you should go left."},
+  "lantern": {"name": "The Lantern That Never Sleeps", "item": "minecraft:lantern", "color": 2, "powers": {"dig": 20, "health": 10}, "lore": "It blinks when nobody is looking."},
+  "frog_boots": {"name": "Frog's Sunday Boots", "item": "minecraft:leather_boots", "dye": 5620286, "color": 2, "tough": true, "powers": {"jump": 60}, "lore": "Only the left one croaks."}
+ },
+ "hunts": [
+  {"id": "captain", "where": "around", "title": "Captain Crumb's Treasure", "hint": "A retired pirate forgot where he buried it. **2 digs, 1 fight.** For everyone.",
+   "about": "I buried a **treasure** near here, and then I buried the map. Clever, eh? Now I can't find {-either of them}. Will you dig for me?",
+   "people": {"crumb": {"name": "Captain Crumb", "title": "Retired Pirate", "at": [0, 0], "hello": "Ahoy, {you}! Mind the leg. It's a good leg, I just don't like people stepping on it.", "call": "Who moved my treasure?",
+     "look": {"suit": "sailor", "hair": "shaggy", "colour": 6, "beard": "full", "skin": 3, "dye": 1, "eyes": 1},
+     "topics": [["Were you really a pirate?", "Forty years! Well, four. It **felt** like forty."], ["Where is your ship?", "At the bottom of the sea. Best parking spot I ever had."]]}},
+   "giver": "crumb", "coins": 100, "guild": 2, "reward": ["cutlass"],
+   "steps": [
+    {"kind": "search", "at": [34, 4], "goal": "**Dig up the map.** From Captain Crumb, go **{way}**, then **hold sneak** to dig.", "after": "The map is mostly jam. But one line can be read, and {-something rattles} nearby."},
+    {"kind": "fight", "at": [22, 30], "foe": "minecraft:skeleton", "count": 4, "goal": "Captain Crumb's **old crew** wants its share! Beat **4 skeletons**.", "after": "The last one drops a note: \"He still owes us for the parrot.\""},
+    {"kind": "search", "at": [-12, 34], "goal": "**Dig up the treasure.** From where you fought the crew, go **{way}**.", "after": "You dig up a chest! The captain's name is on it, spelled wrong."}
+   ]},
+  {"id": "goose", "where": "around", "title": "Catch the Golden Goose", "hint": "A race. Start it with **Invite everyone**. **Only the first one wins.**",
+   "about": "A **golden goose** has escaped! It is very fast and very rude. **The first one to catch it wins.**",
+   "winners": 1, "coins": 200, "reward": ["goose"],
+   "steps": [
+    {"kind": "go", "at": [0, 0], "goal": "Run to where the goose was **last seen**. Follow the lights!", "after": "Feathers everywhere. And a rude note, signed with a foot."},
+    {"kind": "search", "at": [30, -12], "goal": "Golden feathers lead **{way}**. **Hold sneak** to grab the goose!", "after": "{-HONK!} It bites your finger and runs."},
+    {"kind": "search", "at": [-4, -36], "goal": "You hear honking **{way}**. Quick!", "after": "You had it! You had it. {-You don't have it.}"},
+    {"kind": "search", "at": [-32, -6], "goal": "It is getting tired. It went **{way}**. **Grab it!**", "after": "Got it! It looks at you with respect, and gives you a feather."}
+   ]},
+  {"id": "gnomes", "where": "around", "title": "Four Lost Gnomes", "hint": "Find four tiny gnomes, each with a clue to the next. No fights. **Good for new players.**",
+   "about": "I had **four grandsons** this morning. Now I have none. They call it hide and seek. I call it {-Tuesday}. Will you find them?",
+   "people": {
+    "nana": {"name": "Nana Nib", "title": "Grandmother of Four", "at": [0, 0], "size": 0.5, "hello": "Down here, {you}. No, further down. There we are.", "call": "Nip? Nop? Nap? Gerald?", "look": {"suit": "gown", "hair": "tied", "colour": 7, "skin": 1, "dye": 3, "eyes": 2, "ears": true},
+      "topics": [["Why is one called Gerald?", "We had run out of names."]]},
+    "nip": {"name": "Nip", "title": "Gnome", "at": [20, -10], "size": 0.5, "hello": "You can't see me. I'm a mushroom.", "look": {"suit": "tunic", "hair": "shaggy", "colour": 4, "skin": 1, "dye": 2, "eyes": 1, "ears": true}},
+    "nop": {"name": "Nop", "title": "Gnome", "at": [26, 20], "size": 0.5, "hello": "Shh! I'm being very, very quiet!", "look": {"suit": "patched", "hair": "bob", "colour": 2, "skin": 2, "dye": 4, "eyes": 2, "ears": true}},
+    "nap": {"name": "Nap", "title": "Gnome", "at": [-10, 28], "size": 0.5, "hello": "Zzz... hm? Is it dinner?", "look": {"suit": "winterwool", "hair": "parted", "colour": 5, "skin": 1, "dye": 5, "eyes": 0, "ears": true}},
+    "gerald": {"name": "Gerald", "title": "Also a Gnome", "at": [-28, 2], "size": 0.5, "hello": "Good day. Lovely weather for hiding.", "look": {"suit": "scholar", "hair": "balding", "colour": 6, "beard": "whiskers", "skin": 2, "dye": 1, "eyes": 1, "ears": true}}},
+   "giver": "nana", "coins": 80, "guild": 1, "reward": ["gnome_hat"],
+   "steps": [
+    {"kind": "talk", "who": "nip", "light": false, "goal": "Find **Nip**. Nana Nib saw him run **{way}**.", "say": ["Aww! How did you find me? I was being a {+mushroom}!", "**Nop** is the next one. He can't stop giggling. He went **{next}**."], "answer": "Go home, Nip", "after": "Fine. But I was a good mushroom."},
+    {"kind": "talk", "who": "nop", "light": false, "goal": "Find **Nop**. From Nip, go **{way}**.", "say": ["Hee hee hee! Oh no. You heard me, didn't you?", "**Nap** always falls asleep when he hides. Look **{next}** and listen for snoring."], "answer": "Go home, Nop", "after": "Hee hee. All right."},
+    {"kind": "talk", "who": "nap", "light": false, "goal": "Find **Nap**. From Nop, go **{way}**.", "say": ["I wasn't asleep. I was {+resting my hat}.", "**Gerald** is the best at this. Nobody has ever found him. He is **{next}**."], "answer": "Wake up and go home", "after": "Five more minutes."},
+    {"kind": "talk", "who": "gerald", "light": false, "goal": "Find **Gerald**. From Nap, go **{way}**.", "say": ["Ah. You found me. I suppose the chair gave me away.", "What chair? {-Precisely.} Tell Grandmother I shall be home for tea."], "answer": "She is waiting, Gerald", "after": "One does not rush tea."},
+    {"kind": "talk", "who": "nana", "goal": "Tell **Nana Nib** that you found all four.", "say": ["All four? In {+one} day? I usually find the last one in spring.", "Here. This was my husband's. It's the best hat a gnome can have, and now it's **yours**."], "answer": "Thank you, Nana", "after": "Wear it pointy side up, dear."}
+   ]},
+  {"id": "stand", "where": "around", "title": "The Last Stand", "hint": "Four fights in one place, each harder. **Best with friends.** Start it with **Invite everyone**.",
+   "about": "Something is coming over the hills, and there are {-a lot of them}. **Bring friends.** Bring a door, if you have one.",
+   "coins": 300, "guild": 5, "reward": ["last_shield"],
+   "steps": [
+    {"kind": "go", "at": [0, 0], "goal": "Meet the others at the **last stand**. Follow the lights.", "after": "Here they come!"},
+    {"kind": "fight", "at": [0, 0], "foe": "minecraft:spider", "count": 6, "goal": "**First wave:** spiders!", "after": "That was the easy part."},
+    {"kind": "fight", "at": [0, 0], "foe": "minecraft:zombie", "count": 8, "goal": "**Second wave:** zombies!", "after": "Catch your breath. {-Not that long.}"},
+    {"kind": "fight", "at": [0, 0], "foe": "minecraft:skeleton", "count": 6, "goal": "**Third wave:** skeletons! Don't stand still.", "after": "It goes quiet. {-Then the ground shakes.}"},
+    {"kind": "fight", "at": [0, 0], "foe": "minecraft:ravager", "count": 1, "goal": "**The last one is big.** Beat the **Ravager**!", "after": "It's over. {+You held.}"}
+   ]},
+  {"id": "riddles", "where": "veyr", "title": "Veyr in Five Riddles", "hint": "Five places of the city, and what each is good for. **Good for new players.** For everyone.",
+   "about": "I know **five riddles**, one for each of my favourite places in Veyr. Nobody has time for them any more. {+Do you?}",
+   "people": {"tibb": {"name": "Old Tibb", "title": "Riddle Maker", "at": [10, 12], "hello": "Good day, {you}! What has four legs in the morning and none at noon? {-My chair.} I sold it.", "call": "Riddles! Free riddles!", "look": {"suit": "patched", "hair": "balding", "colour": 7, "beard": "long", "skin": 2, "dye": 6, "eyes": 2},
+     "topics": [["Who pays you for riddles?", "Nobody. That's the first riddle: how do I eat?"]]}},
+   "giver": "tibb", "coins": 120, "guild": 2, "reward": ["boots"],
+   "steps": [
+    {"kind": "search", "at": [-9, 29], "goal": "I am **full of words** and never speak. Go where it is quiet, **west of the forge**.", "after": "**The library!** Under it lies the old archive of Avalon."},
+    {"kind": "search", "at": [24, 46], "goal": "I am **hot** without a fire, and everybody leaves me **wet**. South of the healers.", "after": "**The hot spring!** The ground under Veyr is warm all year."},
+    {"kind": "search", "at": [40, 78], "goal": "I have **four arms** and no hands. I work when it blows, among the **southern fields**.", "after": "**The windmill!** The farms of Veyr lie all around it."},
+    {"kind": "search", "at": [100, 23], "goal": "I walk out **into the water** and never get my feet dry. Find my far end, **in the east**.", "after": "**The pier!** Fishing is good here."},
+    {"kind": "search", "at": [0, -60], "goal": "**Kings look down** on my flowers. I lie at the foot of the **palace**, in the north.", "after": "**The royal garden!** King Ilyan hears everybody who climbs the steps."}
+   ]},
+  {"id": "spoon", "where": "veyr", "title": "The Stolen Spoon", "hint": "Three searches through the city for a cook's spoon, then bring it back. For everyone.",
+   "about": "Somebody took my **grandmother's spoon**! Without it my soup is just {-hot water with feelings}. Will you find it?",
+   "people": {"belle": {"name": "Nonna Belle", "title": "Soup Cook", "at": [-9, 12], "hello": "You are thin, {you}. Everybody is thin. Sit.", "call": "Soup! Almost soup!", "look": {"suit": "aproned", "hair": "tied", "colour": 6, "skin": 4, "dye": 0, "eyes": 0},
+     "topics": [["What is in the soup?", "Onions. Love. {-More onions.}"]]}},
+   "giver": "belle", "coins": 100, "guild": 2, "reward": ["soup_pot"],
+   "steps": [
+    {"kind": "search", "at": [-40, 46], "goal": "The thief ran to the **training yard**, in the south-west. Look by the entrance.", "after": "Drops of soup, and small footprints. They lead to the **theatre** next door."},
+    {"kind": "search", "at": [-24, 46], "goal": "Follow the soup to the **theatre**. Look by the entrance.", "after": "A ticket for tonight, and a wet spot. The trail goes to the **harbour**!"},
+    {"kind": "search", "at": [100, -24], "goal": "Somebody sits on the **northern pier** in the east, stirring the sea. Look at the **far end**.", "after": "A raccoon! It drops the spoon and jumps into the water.", "give": "spoon"},
+    {"kind": "bring", "who": "belle", "want": "spoon", "goal": "Bring **Grandmother's Spoon** back to **Nonna Belle** on the plaza.", "say": ["My spoon! It's {-wet}. It's {-salty}. Was it in the sea?", "You know what? The soup needed salt. {+It's better than ever.} Take my second best pot. Wear it. It suits you."], "answer": "Here is your spoon", "after": "Now sit. Eat. You are still thin."}
+   ]},
+  {"id": "race", "where": "veyr", "title": "The Great Veyr Race", "hint": "Once around the city. Start it with **Invite everyone**. **The first three win.**",
+   "about": "Once around **Veyr**: west gate, south gate, harbour, and back to the plaza. **The first three win.** No pushing. {-Some pushing.}",
+   "winners": 3, "coins": 300, "reward": ["ribbon"],
+   "steps": [
+    {"kind": "go", "at": [0, 14], "goal": "Go to the **start** on the plaza. Follow the lights.", "after": "{+RUN!}"},
+    {"kind": "go", "at": [-108, 0], "goal": "**1 of 4:** to the **west gate**!", "after": "One down!"},
+    {"kind": "go", "at": [0, 108], "goal": "**2 of 4:** to the **south gate**!", "after": "Halfway!"},
+    {"kind": "go", "at": [108, 0], "goal": "**3 of 4:** to the **east gate**, past the harbour!", "after": "Last stretch!"},
+    {"kind": "go", "at": [0, 14], "goal": "**4 of 4:** back to the **plaza**!"}
+   ]},
+  {"id": "crown", "where": "veyr", "title": "The Crown Nobody Found", "hint": "One hard riddle, and no warmer or colder. Start it with **Invite everyone**. **Only the first one wins.**",
+   "about": "A **fool** once found a crown, wore it for a day, and hid it so well that he forgot it himself. All he left is **one riddle**.",
+   "winners": 1, "coins": 500, "guild": 5, "reward": ["crown"],
+   "steps": [
+    {"kind": "search", "at": [15, 29, -11], "warm": false, "goal": "**Below the quiet words**, where no sun ever shone, the water is warm and **two bridges cross**. There I laid it down.", "after": "Something golden under the planks. It fits!"}
+   ]}
+ ]
+}

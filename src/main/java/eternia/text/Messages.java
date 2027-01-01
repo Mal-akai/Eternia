@@ -78,7 +78,7 @@ public final class Messages {
         boolean same(Card c) { return voice == c.voice && title.equals(c.title) && sender.equals(c.sender) && text.getString().equals(c.text.getString()); }
         /** What to do now in a story: only the newest counts, and it doesn't wait behind other news. */
         boolean goal() { return voice == Voice.STORY && title.isEmpty() && sender.equals(voice.sender); }
-        boolean follows(Card next) { return voice == Voice.STAFF && !acts.isEmpty() && next.acts.stream().noneMatch(a -> a.command.startsWith("/quest join")) && !title.isEmpty() && title.equals(next.title) || voice == Voice.STORY && next.voice == voice && !acts.isEmpty() && !same(next) && (sender.equals(next.sender) || sender.equals(next.title) || !next.acts.isEmpty() && acts.getFirst().command.equals(next.acts.getFirst().command)); }
+        boolean follows(Card next) { return voice == Voice.STAFF && !acts.isEmpty() && next.acts.stream().noneMatch(a -> a.command.startsWith("/quest join")) && !title.isEmpty() && title.equals(next.title) || voice == Voice.STORY && next.voice == voice && !same(next) && (sender.equals("New quest") && title.equals(next.sender) || !acts.isEmpty() && (sender.equals(next.sender) || sender.equals(next.title) || !next.acts.isEmpty() && acts.getFirst().command.equals(next.acts.getFirst().command))); }
         /** Who goes first when several wait: what hurts, what to do now, what wants an answer or comes from the staff, and then the rest. */
         int rank() { return voice == Voice.DANGER ? 0 : goal() ? 1 : voice == Voice.STAFF || !acts.isEmpty() ? 2 : 3; }
         void lay(Font font, int most) {

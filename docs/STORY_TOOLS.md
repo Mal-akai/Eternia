@@ -13,6 +13,25 @@ Author: Claude. GOD asked for tools to run stories in the game, "for treasure hu
 
 Players read the riddle, hear **warmer** and **colder** within 40 blocks, and **hold sneak** on the spot to dig it up. The land is not changed, so it works in a city too. Add more steps for a longer hunt: the last clue can lie anywhere. Whoever is on two hunts hears warmer and colder for the nearest one.
 
+## Ready-made hunts and items
+
+**Stories > Something ready-made.** One click adds a hunt with its characters, words, steps and prize. It is **closed** until you switch it on or invite players, and you can change every word of it.
+
+| Hunt | Where | What it is | Prize |
+| --- | --- | --- | --- |
+| **Captain Crumb's Treasure** | where you stand | 2 digs and a fight | Captain Crumb's Cutlass |
+| **Catch the Golden Goose** | where you stand | a race, the first one wins | Feather of a Very Fast Goose |
+| **Four Lost Gnomes** | where you stand | hide and seek, no fights | Gnome Hat |
+| **The Last Stand** | where you stand | 4 fights, for a group | Door of the Last Stand |
+| **Veyr in Five Riddles** | Veyr | shows new players the city | Boots That Know the Way |
+| **The Stolen Spoon** | Veyr | 3 searches, then bring it back | Soup Pot Helmet |
+| **The Great Veyr Race** | Veyr | the first three win | Winner's Ribbon |
+| **The Crown Nobody Found** | Veyr | one hard riddle, one winner | Crown of the Lucky Fool |
+
+- **Where you stand** needs dry, open land outside a city. The places lie within about 40 blocks, and the riddles say how many steps and which way.
+- Deleting a quest also takes away the characters that came with it.
+- There are **14 special items** on the same page, the prizes included.
+
 ## Characters
 
 | What | How |
@@ -54,6 +73,7 @@ Hold anything and click **A special item, from what I hold**. Give it a name, a 
 - `eternia.maker`: `Made` (everything that was made, saved data `eternia:made`), `Quests` (plays them, attachment `eternia:made_quests`), `Things` (special items). `folk/MadeFolk`: bodies and talk. `admin/StoryPages`: the pages; every button is `/admin make ...`.
 - A quest points to characters and special items by number, so later changes count everywhere. Steps have a number that stays when others are moved.
 - Who finished a quest is kept with the quest, not with the player: being reborn does not pay twice.
+- The ready-made hunts are data: `eternia/registry/pack.json`, read by `maker/Pack`. `./gradlew runServer -PveyrLayoutCheck` checks that their places in a real Veyr are free.
 - New kind of step: `Made.KINDS`, `lacks` and `goal`, `Quests.tick`, and its rows in `StoryPages.step`.
 - A panel button with the flag `WRITE` opens a box to write in; the command ends with what was written.
 - Test: `ADMIN_ONLY=1 ./gradlew runServer -Psmoke`, on a new `run/world`.
