@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:lantern_gland",
+    "minecraft:glass_bottle",
+    "minecraft:glow_berries"
+  ],
+  "result": {
+    "id": "eternia:glow_jar",
+    "count": 3
+  }
+}

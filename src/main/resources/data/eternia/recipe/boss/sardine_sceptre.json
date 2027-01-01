@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " SS",
+    " GS",
+    "G  "
+  ],
+  "key": {
+    "S": "eternia:crown_sardine",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:sardine_sceptre",
+    "count": 1
+  }
+}

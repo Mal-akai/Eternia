@@ -11,6 +11,18 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **30 new items**: materials, trophies, five weapons and five things to eat or use, with recipes.
 - They come by themselves, near you, from the second day on. A message tells you where. **Calm until you hit them.**
 
+# Five more bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
+
+- **Waddlesworth, the penguin emperor** (frozen seas). His guards slide at you. **Strike them back into him.**
+- **Octavian, the octopus captain** (stony shores). He holds six things. **Parry** or strike **heavily** to disarm him.
+- **Chip, the beaver** (rivers, taiga). He **builds walls** and fells them onto you. **Smash them**, or let him break them himself.
+- **Meltdown, the snowman** (snow, at night). He comes apart into **three snowballs**. Smash all three.
+- **Nightcap, the anglerfish** (deep oceans, at night). It turns the lights out. Strike **the light that flickers**.
+- **Each leaves a special item**: sliding penguins, extra arms, a falling tree, your health back, a blinding flash.
+- **34 new items**, with recipes: a tuxedo to swim in, a headlamp, a plunger that pulls you up walls, five weapons, ink, snow and light to throw, and three things to eat.
+
 # Five bosses of water and ice — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
