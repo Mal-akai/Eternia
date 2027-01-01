@@ -66,22 +66,19 @@ public final class ClashTest {
             check("peace", !Clash.fighting(a) && !Clash.fighting(b), "");
             float light = hit(a, b);
             check("a blow is a fight for both", light > 0 && Clash.fighting(a) && Clash.fighting(b) && Clash.known(a), light);
-            float left = Guard.poise(a);
-            check("a full swing costs little", left == 100 - Clash.SWING, left);
+            check("a full swing is free", Guard.left(a) > 96, Guard.left(a));   // it trains the body, so the whole grows a little
             // Hammering the button empties the bar; then blows are soft and skills wait.
             ready(Items.IRON_SWORD, Items.IRON_SWORD); hit(a, b);
-            int clicks = 1; while (!Guard.down(a) && clicks < 40) { hit(a, b); clicks++; }
-            check("hammering runs out of breath", clicks >= 6 && clicks <= 12, clicks + " clicks");
-            check("no skills then", Clash.tired(a) != null, Clash.tired(a));
+            int clicks = 1; while (Guard.left(a) > 0 && clicks < 80) { hit(a, b); clicks++; }
+            check("hammering runs out of Stamina", clicks >= 15 && clicks <= 40, clicks + " clicks");
             check("no dodge then", !Moves.dash(a), ""); check("no wind-up then", !Moves.wind(a), "");
-            int t = a.tickCount; rest(a); a.tickCount = t; b.setHealth(b.getMaxHealth()); forgetBurst();
-            float soft = hit(a, b);
-            check("soft blows then", soft > 0 && soft < light * .7f, soft + " against " + light);
-            // Patient swings can go on for a long time.
-            ready(Items.IRON_SWORD, Items.IRON_SWORD);
-            float low = 100;
-            for (int i = 0; i < 20; i++) { b.setHealth(b.getMaxHealth()); forgetBurst(); rest(a); a.tickCount += 13; hit(a, b); pass(13); low = Math.min(low, Guard.poise(a)); }
-            check("patient swings never run out", !Guard.down(a) && low > 40, low);
+            // Resting brings it back, a twentieth a second.
+            eternia.artisans.PlayerPoints.journal(a).putLong("lastExertion", -1000); a.tickCount = a.tickCount / 20 * 20 + 20; a.getFoodData().setFoodLevel(20); a.setSprinting(false);
+            a.doTick();
+            check("rest brings it back", Guard.left(a) >= 4 && Guard.left(a) <= 8, Guard.left(a));
+            // A new player and a veteran can do equally much.
+            ready(Items.IRON_SWORD, Items.IRON_SWORD); eternia.artisans.PlayerPoints.grant(b, 5000); Guard.forget(b); Moves.dash(a); Moves.dash(b);
+            check("the same share for everybody", Math.abs(Guard.left(a) - Guard.left(b)) < 1 && eternia.artisans.PlayerPoints.staminaMax(b) > 5 * eternia.artisans.PlayerPoints.staminaMax(a), Guard.left(a) + " " + Guard.left(b));
             // Heavy: harder than a quick blow, and only when it was wound up long enough.
             ready(Items.IRON_SWORD, Items.IRON_SWORD);
             float big = heavy(Moves.need(a));
@@ -92,7 +89,7 @@ public final class ClashTest {
             // Heavy beats guard...
             ready(Items.IRON_SWORD, Items.IRON_SWORD); raise(8);
             float through = heavy(Moves.need(a));
-            check("a heavy strike breaks a guard", through == 0 && Guard.broken(b) && Guard.reeling(b), through + ", bar " + Guard.bar(b));
+            check("a heavy strike breaks a guard", through == 0 && Guard.broken(b) && Guard.reeling(b) && near(b, 100 - Guard.SMASHED), through + ", left " + Guard.left(b));
             ready(Items.IRON_SWORD, Items.SHIELD); raise(0); var still = b.position(); for (int i = 0; i < 8; i++) { eternia.world.Exposure.set(b, 0); b.doTick(); b.setDeltaMovement(Vec3.ZERO); } b.setPos(still); b.tickCount += 30;
             check("a shield blocks a quick blow", hit(a, b) == 0 && b.isBlocking(), b.getHealth());
             rest(a); heavy(Moves.need(a));
@@ -110,9 +107,9 @@ public final class ClashTest {
             }
             // Dodge: nothing lands for a moment, once it pays back and opens them to a harder blow.
             ready(Items.IRON_SWORD, Items.IRON_SWORD);
-            check("the dodge", Moves.dash(b) && Guard.poise(b) == 100 - Moves.DASH, Guard.poise(b)); b.tickCount += 3;
+            check("the dodge", Moves.dash(b) && near(b, 100 - Moves.DASH), Guard.left(b)); b.tickCount += 3;
             float missed = hit(a, b);
-            check("nothing hits a dodger", missed == 0 && Guard.poise(b) == 100 - Moves.DASH + Moves.GAIN, missed + ", bar " + Guard.poise(b));
+            check("nothing hits a dodger", missed == 0 && near(b, 100 - Moves.DASH + Moves.GAIN), missed + ", left " + Guard.left(b));
             float riposte = hit(b, a); check("the blow after it is harder", riposte > light * 1.3f, riposte + " against " + light);
             check("no second dodge at once", !Moves.dash(b), ""); b.tickCount += Moves.SAFE; rest(a);
             check("it does not last", hit(a, b) > 0, b.getHealth());
@@ -130,6 +127,15 @@ public final class ClashTest {
             var husk = EntityTypes.HUSK.create(l, EntitySpawnReason.COMMAND); husk.setPos(b.position().add(0, 0, 1));
             Moves.dash(b); b.tickCount += 2; b.hurtServer(l, b.damageSources().mobAttack(husk), 6);
             check("a monster misses a dodger", b.getHealth() == b.getMaxHealth() && !Clash.fighting(b), b.getHealth());
+            ready(Items.IRON_SWORD, Items.IRON_SWORD);
+            husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); husk.setHealth(1000); a.setPos(a.position().add(-12, 0, 0)); husk.setPos(a.position().add(0, 0, 1.6)); int n = 0;
+            while (Guard.left(a) > 0 && n < 80) { husk.damageCooldownTime = 0; a.attack(husk); n++; }
+            check("hammering a monster costs the same", Math.abs(n - clicks) <= 1, n + " against " + clicks);
+            check("no dodge then either", !Moves.dash(a) && !Moves.wind(a) && !Clash.fighting(a), Guard.left(a) + " " + Clash.fighting(a));
+            ready(Items.IRON_SWORD, Items.IRON_SWORD); b.setInvulnerableTime(0);
+            b.hurtServer(l, b.damageSources().mobAttack(husk), 35); check("no monster takes everything at once", b.getHealth() > 10 && b.getHealth() < 22, b.getHealth());
+            ready(Items.IRON_SWORD, Items.IRON_SWORD); b.addEffect(new net.minecraft.world.effect.MobEffectInstance(eternia.power.Status.PARALYSIS, 100), husk);
+            check("a monster's hold is cut short", b.hasEffect(eternia.power.Status.PARALYSIS) && b.getEffect(eternia.power.Status.PARALYSIS).getDuration() == Clash.HOLD, b.getEffect(eternia.power.Status.PARALYSIS));
             // No burst takes more than half and a little.
             ready(Items.IRON_SWORD, Items.IRON_SWORD);
             for (int i = 0; i < 5; i++) { b.damageCooldownTime = 0; b.hurtServer(l, b.damageSources().indirectMagic(a, a), 10); }
@@ -145,7 +151,7 @@ public final class ClashTest {
             b.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 100, 5), a);
             check("nobody is slowed to a stop", b.getEffect(net.minecraft.world.effect.MobEffects.SLOWNESS).getAmplifier() == Clash.SLOWEST, b.getEffect(net.minecraft.world.effect.MobEffects.SLOWNESS));
             ready(Items.IRON_SWORD, Items.IRON_SWORD); Moves.dash(b); b.tickCount += 2; b.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 100), a);
-            check("a dodge slips a curse", !b.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) && Guard.poise(b) == 100 - Moves.DASH + Moves.GAIN, Guard.poise(b));
+            check("a dodge slips a curse", !b.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) && near(b, 100 - Moves.DASH + Moves.GAIN), Guard.left(b));
             // Three in a fight: it goes on with the one who is left.
             ready(Items.IRON_SWORD, Items.IRON_SWORD);
             var c = Mock.join(l, "third", at.getX() + 3.5, at.getY(), at.getZ() + .5);
@@ -159,12 +165,13 @@ public final class ClashTest {
             sparring(l, at);
             // What the loser is told fits what they did.
             var f = new Clash.Fight(); f.foe = a.getUUID(); f.struck = 5; f.took.put("quick blows", 20f);
-            check("advice for somebody who never guards", Clash.advice(f).contains("just before"), Clash.advice(f));
-            f.tired = 1; check("advice for somebody who hammers", Clash.advice(f).contains("rush"), Clash.advice(f));
-            for (var line : Clash.lesson(f, "Ann", a)) check("a line of the lesson", line.getString().length() > 10 && !line.getString().contains("*") && !line.getString().contains("{"), line.getString());
+            check("advice for somebody who never guards", Clash.advice(f, true).contains("just before") && Clash.advice(f, false).contains("just before"), Clash.advice(f, true));
+            f.tired = 1; check("advice for somebody who hammers", Clash.advice(f, true).contains("rush"), Clash.advice(f, true));
+            var all = new ArrayList<>(Clash.lesson(f, "Ann", a)); all.addAll(Clash.lesson(f, "Husk", husk));
+            for (var line : all) check("a line of the lesson", line.getString().length() > 10 && !line.getString().contains("*") && !line.getString().contains("{"), line.getString());
             // Ten fights at once, to see what it costs the server.
             ready(Items.IRON_SWORD, Items.IRON_SWORD); hit(a, b);
-            long start = System.nanoTime(); for (int i = 0; i < 2000; i++) { Moves.wind(a); Moves.letGo(a, false); Clash.tired(a); Clash.fighting(b); Guard.spend(a, .0001f); } cost = String.format(java.util.Locale.ROOT, "%.1f us a player", (System.nanoTime() - start) / 2e6);
+            long start = System.nanoTime(); for (int i = 0; i < 2000; i++) { Moves.wind(a); Moves.letGo(a, false); Clash.fighting(b); Guard.spend(a, .0001f); } cost = String.format(java.util.Locale.ROOT, "%.1f us a player", (System.nanoTime() - start) / 2e6);
             // Leaving: a closed game is a lost fight, a lost connection is not.
             ready(Items.IRON_SWORD, Items.IRON_SWORD); hit(a, b); b.getInventory().setItem(5, new ItemStack(Items.DIAMOND, 3));
             b = quit(b, "disconnect.timeout");
@@ -198,7 +205,7 @@ public final class ClashTest {
             a.attack(c); check("a rushed blow is nothing", x.yours == 1 && x.rushed == 1, x.yours + " " + x.rushed);
             Guard.forget(a); Clash.practice(a, ""); rest(a); Moves.wind(a); a.tickCount += 30; Moves.strike(a, c); check("a heavy strike opens a guard", x.yours == 2 && x.state == Spar.REEL, x.yours + " " + x.state); x.safe = 0;
             a.tickCount += 100; c.tickCount += 100; x.state = Spar.HEAVY; Moves.dash(a); a.tickCount += 2; Spar.land(c, x); check("a dodge slips a heavy strike", x.theirs == 2 && x.state == Spar.REEL, x.theirs + " " + x.state);
-            a.tickCount += 100; c.tickCount += 100; x.state = Spar.HEAVY; a.gameMode.useItem(a, l, a.getMainHandItem(), InteractionHand.MAIN_HAND); a.tickCount += 12; Spar.land(c, x); check("their heavy strike breaks a guard", Guard.down(a) && x.theirs == 2, Guard.poise(a) + " " + x.theirs);
+            a.tickCount += 100; c.tickCount += 100; x.state = Spar.HEAVY; a.gameMode.useItem(a, l, a.getMainHandItem(), InteractionHand.MAIN_HAND); a.tickCount += 12; Spar.land(c, x); check("their heavy strike breaks a guard", Guard.down(a) && x.theirs == 2, Guard.left(a) + " " + x.theirs);
             while (x.yours < Spar.TOUCHES) { Guard.forget(a); Clash.practice(a, ""); rest(a); x.safe = 0; x.state = Spar.QUICK; a.attack(c); }
             check("won", !Spar.on(c) && Spar.beaten(a, Spar.Level.EASY) && !Spar.beaten(a, Spar.Level.HARD) && a.getInventory().countItem(eternia.rewards.Rewards.satchel(eternia.rewards.Rewards.Tier.COMMON).getItem()) == 1, a.getInventory().countItem(eternia.rewards.Rewards.satchel(eternia.rewards.Rewards.Tier.COMMON).getItem()));
             check("all as it was", !Clash.fighting(a) && !Clash.practising(a) && c.getMainHandItem().is(had) && a.getHealth() == a.getMaxHealth(), c.getMainHandItem());
@@ -211,8 +218,7 @@ public final class ClashTest {
         } finally { c.discard(); }
     }
     private static void forgetBurst() { var f = Clash.now(b, a); f.burst.clear(); }
-    /** Lets the bar fill up as it would in this many ticks. */
-    private static void pass(int ticks) { Guard.pass(a, ticks); }
+    private static boolean near(ServerPlayer p, float left) { return Math.abs(Guard.left(p) - left) < 1.1f; }
     private static int slow() { ready(Items.IRON_AXE, Items.IRON_SWORD); return Moves.need(a); }
     private static ServerPlayer quit(ServerPlayer p, String why) {
         p.connection.getConnection().disconnect(new DisconnectionDetails(Component.translatable(why)));

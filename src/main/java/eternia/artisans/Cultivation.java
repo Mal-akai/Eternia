@@ -148,6 +148,8 @@ final class Cultivation {
         if(amount<0||mana(d)<amount)return false;
         d.putInt("manaBalance",mana(d)-amount);return true;
     }
+    /** Ticks without running, skills or fight moves after which Stamina comes back: a twentieth each second, so 20 seconds from empty to full. */
+    static final int REST=30;
     static boolean payStamina(CompoundTag d,int amount){
         if(amount<0||stamina(d)<amount)return false;
         d.putInt("stamina",stamina(d)-amount);return true;
@@ -168,7 +170,7 @@ final class Cultivation {
     }
     static void train(ServerPlayer p,CompoundTag d,int cost){
         if(!Energy.survival(p)||!payStamina(d,cost))return;
-        d.putLong("lastExertion",Meditation.clock(p));
+        if(cost>0)d.putLong("lastExertion",Meditation.clock(p));
         Training.exercise(p,Training.Kind.BODY);
     }
     static void notifyRank(ServerPlayer p, CompoundTag d, int before) {
@@ -197,8 +199,8 @@ final class Cultivation {
         double travel=before==null?0:p.position().subtract(before).horizontalDistanceSqr();
         boolean mobile=p.isSprinting()&&p.onGround()&&!p.isPassenger()&&travel>0.16&&travel<100;
         if(mobile)sprint(p,d);
-        else if(Meditation.clock(p)-d.getLongOr("lastExertion",0L)>=40&&p.getFoodData().getFoodLevel()>0)
-            d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+Math.max(3,staminaMax(d)/40)));
+        else if(Meditation.clock(p)-d.getLongOr("lastExertion",0L)>=REST&&p.getFoodData().getFoodLevel()>0)
+            d.putInt("stamina",Math.min(staminaMax(d),stamina(d)+Math.max(4,staminaMax(d)/20)));
         // Mana refills slowly on its own, a hundredth each second (Monarch workers refine their own share below).
         // In a Mana void nothing comes back: whatever a body gathers runs straight out of it.
         boolean hollow=eternia.science.Voids.over(p);

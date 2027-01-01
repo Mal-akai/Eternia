@@ -1,3 +1,16 @@
+# One way to fight, against anything — 1 Jan 2027
+
+Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).
+
+- **Breath is gone.** Dodges, heavy strikes, blocks and rushed hits use the **Stamina** you already have. Skills cost only their own Stamina or Mana again.
+- **Monsters, bosses and players: the same rules.** What you learn on a zombie works in a duel.
+- **A hit that waits for your weapon is free.** Hammering the button empties your Stamina in about 20 clicks, whoever you hit.
+- **Stamina comes back twice as fast,** 5% a second, once you stop rushing for a moment. A new player and a veteran can dodge equally often.
+- **Hold the attack button for a heavy strike on monsters too,** without a quick hit going off first.
+- **No monster takes more than about half your hearts at once,** unless it is far too strong for you. Nothing can hold you still for more than 1.5 seconds, and a dodge breaks you free.
+- **The death screen tells you what beat you,** also when it was a monster, and what would have helped.
+- The bar under the crosshair is gone. A small strip shows there only while you block or wind up a heavy strike.
+
 # Statues of heroes — 1 Jan 2027
 
 Author: Claude. Claude's own idea, not confirmed by GOD. Everything about it: [STATUES.md](STATUES.md).
