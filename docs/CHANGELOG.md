@@ -18,6 +18,14 @@ Author: Claude. Requested by GOD/Noxys. Rules and how to add to it: [STORY.md](S
 - **People remember** what you did and what you chose.
 - For admins: **/story admin next** and **/story admin reset**, for yourself or any player.
 
+# Every element leaves something of its own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- The round cloud that came with every spell in another colour is gone. **Only poison keeps its bubbles.**
+- **Ice** leaves snowflakes, **water** curling waves, **lightning** jumping sparks, **earth** banks of dust, **wind** curls, **light** flares, **darkness** shadow flames, **sound** broken rings, **acid** dripping splats, **psychic** spirals, **gravity** ringed planets, **space** shards of sky, **healing** leaves, **punches** a hard white star, and **fire** its own dark smoke with embers.
+- Dragon breath and shooting stars follow the same rule.
+
 # Machines that smelt and craft for you — 1 Jan 2027
 
 Author: Claude. The second part, before GOD has chosen it: [AUTOMATION.md](AUTOMATION.md).
