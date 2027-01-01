@@ -63,6 +63,8 @@ public final class Zones {
         var all = l.getEntitiesOfClass(eternia.mythical.MythicalBeast.class, AABB.ofSize(at, BEAST * 2, BEAST * 2, BEAST * 2), e -> e.isAlive() && e.position().distanceTo(at) < BEAST);
         return all.isEmpty() ? null : all.getFirst();
     }
+    /** Whether these two can hurt each other where they stand. */
+    public static boolean fair(ServerPlayer a, ServerPlayer b) { return of(a) != Zone.SAFE && of(b) != Zone.SAFE; }
     public static Zone of(ServerPlayer p) { return at((ServerLevel) p.level(), p.position()); }
 
     // ---- the warning -----------------------------------------------------------------------------------------------

@@ -64,7 +64,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 /**
- * The main story, one chapter at a time and every player at their own pace. What happens is written in {@link Plot}; this
+ * The stories: the first one, which shows every new player around, and side stories. Everyone goes at their own pace. What happens is written in {@link Plot}; this
  * keeps where a player is, sees a step being done, sends the creatures that belong to it and shows the way to what is next.
  * Players on the same step help each other: a beaten creature counts for all of them nearby.
  */
@@ -74,7 +74,7 @@ public final class Story {
     public static final String FOE = "eternia_story";
     private static final int GOLD = 0xffce71, AT_ONCE = 4;
     /** A new player gets this long to look around before the story finds them (ticks). */
-    private static final int SETTLED = 1200;
+    private static final int SETTLED = 400;
     /** How near a fight's place creatures appear, how near to a beaten one counts, and where the last player on the step is too far. */
     private static final double FIGHT = 16, CREDIT = 24, GONE = 40, SPOT = 2.5, DOOR = 5;
 
@@ -83,7 +83,7 @@ public final class Story {
     /** Per story "chapter" and "step" by number, "begun", "n" and "mask" (how far the step is), "beat" (from 1, in a scene), "picks" (answers by step); and "focus". */
     private static final Supplier<AttachmentType<CompoundTag>> DATA = ATTACHMENTS.register("story",
         () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC.fieldOf("story")).copyOnDeath().sync((holder, to) -> holder == to, ByteBufCodecs.COMPOUND_TAG).build());
-    public static final DeferredItem<Item> ROSE = ITEMS.registerItem("ember_rose", EmberRose::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
+    public static final DeferredItem<Item> LIGHT = ITEMS.registerItem("homelight", Homelight::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
 
     /** Client to server: show me the way of this story. */
     public record Way(String tale) implements CustomPacketPayload {
@@ -95,6 +95,8 @@ public final class Story {
     /** When the next moment of a scene comes, and who held sneak a tick ago. */
     private static final Map<String, Long> BEATS = new HashMap<>();
     private static String key(Player p, Plot.Tale tale) { return p.getUUID() + tale.id(); }
+    /** When a player whose first story hasn't begun was first seen in the city, by their own ticks. */
+    private static final Map<UUID, Integer> ARRIVED = new HashMap<>();
     private static final Map<UUID, Boolean> DOWN = new HashMap<>();
     private static final Map<String, List<BlockPos>> TRAILS = new HashMap<>();
     /** Launch test only: where things are, in a world without Veyr. */
@@ -111,10 +113,10 @@ public final class Story {
         game.addListener((ServerTickEvent.Post e) -> { if (e.getServer().getTickCount() % 20 == 0) fights(e.getServer().overworld()); });
         game.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity().entityTags().contains(FOE) && e.getEntity().level() instanceof ServerLevel l) beaten(l, e.getEntity()); });
         game.addListener((EntityJoinLevelEvent e) -> { if (e.loadedFromDisk() && e.getEntity().entityTags().contains(FOE)) e.setCanceled(true); });
-        game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { for (var t : Plot.TALES) BEATS.remove(key(e.getEntity(), t)); DOWN.remove(e.getEntity().getUUID()); });
+        game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { for (var t : Plot.TALES) BEATS.remove(key(e.getEntity(), t)); DOWN.remove(e.getEntity().getUUID()); ARRIVED.remove(e.getEntity().getUUID()); });
         game.addListener(Story::commands);
         TestMenu.add("World", "Story: next step", "Finishes the step you are on, with everything it gives.", "story admin next", TestMenu.CLOSE);
-        TestMenu.add("World", "Story: start over", "Forgets every story, and starts chapter 1.", "story admin reset", TestMenu.CLOSE);
+        TestMenu.add("World", "Story: start over", "Forgets every story, and starts the first one.", "story admin reset", TestMenu.CLOSE);
         for (var t : Plot.TALES) if (t.side()) TestMenu.add("World", "Side story: " + t.chapters().getFirst().title(), "In " + Town.called(t.chapters().getFirst().city()) + ". Starts it over.", "story admin side " + t.id(), TestMenu.CLOSE);
     }
 
@@ -164,7 +166,16 @@ public final class Story {
     private static void save(ServerPlayer p, Plot.Tale tale, java.util.function.Consumer<CompoundTag> change) { var all = p.getData(DATA).copy(); var t = all.getCompoundOrEmpty(tale.id()).copy(); change.accept(t); all.put(tale.id(), t); p.setData(DATA, all); }
     public static void forget(ServerPlayer p) { p.removeData(DATA); for (var t : Plot.TALES) BEATS.remove(key(p, t)); DOWN.remove(p.getUUID()); }
     public static final DeferredItem<Item> LOAF = ITEMS.registerItem("barrow_loaf", BarrowLoaf::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(10).saturationModifier(.9f).build()));
-    public static boolean holdsRose(Player p) { return p.getMainHandItem().is(ROSE.get()) || p.getOffhandItem().is(ROSE.get()); }
+    public static boolean holdsLight(Player p) { return p.getMainHandItem().is(LIGHT.get()) || p.getOffhandItem().is(LIGHT.get()); }
+    /** How long the flame of this player's Homelight still rests (ticks). It rests with the player, so a second lantern is no second way home. */
+    static long rests(ServerPlayer p) { return Math.max(0, p.getData(DATA).getLongOr("rests", 0) - p.level().getServer().overworld().getGameTime()); }
+    static void rest(ServerPlayer p, int ticks) { var t = p.getData(DATA).copy(); t.putLong("rests", p.level().getServer().overworld().getGameTime() + ticks); p.setData(DATA, t); }
+    /** Whether this player earned a Homelight and has none with them. Whoever put it together makes them another. */
+    public static boolean lostLight(ServerPlayer p, String who) {
+        var last = Plot.MAIN.chapters().getLast().steps().getLast();
+        return last.to().equals(who) && done(p, Plot.MAIN, last.id()) && !p.getInventory().hasAnyMatching(s -> s.is(LIGHT.get()));
+    }
+    public static void newLight(ServerPlayer p) { Rewards.give(p, new ItemStack(LIGHT.get())); }
 
     // ---- a step is done ----
 
@@ -173,7 +184,7 @@ public final class Story {
         var c = chapter(p, tale); if (c == null || begun(p, tale)) return;
         save(p, tale, t -> t.putBoolean("begun", true));
         Fun.cheer(p, c.title().toUpperCase(java.util.Locale.ROOT), c.about(), GOLD);
-        Voice.STORY.say(c.title(), c.about()).from("Chapter " + (chapterNumber(p, tale) + 1)).to(p);
+        Voice.STORY.say(c.title(), c.about()).from("Your first story").to(p);
         sound(p, SoundEvents.BELL_BLOCK, .6f, .7f);
         goal(p, tale);
     }
@@ -207,8 +218,8 @@ public final class Story {
         Money.reward(p, c.coins());
         Bounties.esteem(p, c.guild());
         Rewards.give(p, Rewards.satchel(Rewards.Tier.valueOf(c.satchel())));
-        Fun.cheer(p, tale.side() ? "STORY DONE!" : "CHAPTER " + chapterNumber(p, tale) + " DONE!", "**" + c.title() + "**", GOLD);
-        Voice.STORY.say(c.title(), "{+You got " + Money.format(c.coins()) + ", " + c.guild() + " Guild points and a satchel.}").from(tale.side() ? "The story is told" : "The chapter closes").to(p);
+        Fun.cheer(p, tale.side() ? "STORY DONE!" : "YOU ARE READY!", tale.side() ? "**" + c.title() + "**" : "{+The world is yours.}", GOLD);
+        Voice.STORY.say(c.title(), "{+You got " + Money.format(c.coins()) + ", " + c.guild() + " Guild points and a satchel.}").from("The story is told").to(p);
         if (!tale.side() && chapter(p, tale) == null) Voice.STORY.say("", Plot.NEXT).to(p);
         String name = p.getGameProfile().name();
         eternia.land.Chronicle.first(p, "story:" + c.id(), "**" + name + "** was the **first** to " + c.deed() + ".", c.brief());
@@ -216,7 +227,8 @@ public final class Story {
     /** What to do now, with a button that lights the way. */
     private static void goal(ServerPlayer p, Plot.Tale tale) {
         var s = step(p, tale); if (s == null) return;
-        Voice.STORY.say("", s.goal()).button("SHOW ME THE WAY", "/story").to(p);
+        var say = Voice.STORY.say("", s.goal());
+        (s.kind().equals("do") && s.at().isEmpty() ? say : say.button("SHOW ME THE WAY", "/story")).to(p);
     }
     private static void more(ServerPlayer p, Plot.Tale tale, Plot.Step s, String what) {
         int n = count(p, tale);
@@ -234,7 +246,8 @@ public final class Story {
         var s = step(p, tale);
         var c = chapter(p, tale);
         if (s == null) {
-            if (p.tickCount % 40 == 0 && p.tickCount > SETTLED && !eternia.dev.Mock.is(p) && !Boolean.getBoolean("eternia.smoke") && c != null && !eternia.creation.Creation.pending(p) && inside(p, c.city())) begin(p, tale);
+            if (!tale.side() && p.tickCount % 40 == 0 && !eternia.dev.Mock.is(p) && !Boolean.getBoolean("eternia.smoke") && c != null && !eternia.creation.Creation.pending(p) && inside(p, c.city())
+                && p.tickCount - ARRIVED.merge(p.getUUID(), p.tickCount, Math::min) > SETTLED) begin(p, tale);
             return;
         }
         var l = p.level();
@@ -258,6 +271,7 @@ public final class Story {
                 }
             } }
             case "go" -> { if (p.tickCount % 10 == 0 && near(p, c.city(), s, DOOR)) finish(p, tale, s.id(), ""); }
+            case "do" -> { if (p.tickCount % 10 == 0 && eternia.guide.Guide.done(p).contains(s.what())) finish(p, tale, s.id(), ""); }
             case "knock" -> {
                 boolean down = p.isShiftKeyDown(), was = Boolean.TRUE.equals(DOWN.put(p.getUUID(), down));
                 if (down && !was && near(p, c.city(), s, DOOR)) {
@@ -353,7 +367,7 @@ public final class Story {
         return switch (s.kind()) {
             case "talk" -> stage != null ? stage.apply(s.to()) : t != null ? t.whereabouts(l, s.to()) : Citizens.whereabouts(l, s.to());
             case "trail" -> { var spots = trail(l, c.city(), s); for (int i = 0; i < spots.size(); i++) if ((data(p, tale).getIntOr("mask", 0) >> i & 1) == 0) yield spots.get(i); yield null; }
-            default -> spot(l, c.city(), s.at());
+            default -> s.at().isEmpty() ? null : spot(l, c.city(), s.at());
         };
     }
     /** For the guards: a place of the story the player follows, if it is in this city. */
@@ -385,7 +399,7 @@ public final class Story {
         if (watching(p, tale)) { Voice.STORY.say("Wait. Listen", "").to(p); return; }
         if (stage == null && !stands(p.level().getServer().overworld(), c.city())) { Voice.STORY.say("A story for another day", "It happens in **" + Town.called(c.city()) + "**, and {-that city doesn't stand in this world yet.}").to(p); return; }
         var s = step(p, tale);
-        if (!inside(p, c.city())) { Voice.STORY.say("", (s == null ? "Your story starts in **" + Town.called(c.city()) + "**. " : s.goal() + " ") + road(p, c.city())).to(p); return; }
+        if (!inside(p, c.city())) { Voice.STORY.say("", (s == null ? "Your first story starts in **" + Town.called(c.city()) + "**. " : s.goal() + " ") + road(p, c.city())).to(p); return; }
         if (s == null) { begin(p, tale); return; }
         var to = place(p, tale);
         if (to == null) { goal(p, tale); return; }
@@ -467,6 +481,7 @@ public final class Story {
     public static String layout(ServerLevel l, String city) {
         var out = new StringBuilder("story places OK:");
         for (var tale : Plot.TALES) for (var c : tale.chapters()) if (c.city().equals(city)) for (var s : c.steps()) {
+            if (s.kind().equals("do") && s.at().isEmpty()) continue;
             var all = s.kind().equals("talk") ? List.of(spot(l, city, "to_" + s.to())) : s.kind().equals("trail") ? trail(l, city, s) : List.of(spot(l, city, s.at()));
             for (int i = 0; i < all.size(); i++) {
                 var q = all.get(i);
@@ -506,12 +521,12 @@ public final class Story {
     }
     private static int next(CommandSourceStack from, ServerPlayer p) {
         String name = p.getGameProfile().name(); var tale = focus(p);
-        if (chapter(p, tale) == null) { from.sendFailure(Component.literal(name + " has finished every chapter.")); return 0; }
+        if (chapter(p, tale) == null) { from.sendFailure(Component.literal(name + " has finished this story.")); return 0; }
         if (!tale.side() && !begun(p, tale)) begin(p, tale);
         else if (watching(p, tale)) { BEATS.remove(key(p, tale)); advance(p, tale); }
         else { var s = step(p, tale); finish(p, tale, s.id(), s.choices().isEmpty() ? "" : s.choices().getFirst().id()); }
         var s = step(p, tale);
-        from.sendSuccess(() -> Component.literal("Story of " + name + ": " + (s == null ? "chapter done" : "step " + (stepNumber(p, tale) + 1) + " of " + chapter(p, tale).steps().size() + ", " + s.id() + (watching(p, tale) ? ", scene playing" : ""))), true);
+        from.sendSuccess(() -> Component.literal("Story of " + name + ": " + (s == null ? "done" : "step " + (stepNumber(p, tale) + 1) + " of " + chapter(p, tale).steps().size() + ", " + s.id() + (watching(p, tale) ? ", scene playing" : ""))), true);
         return 1;
     }
     private static int reset(CommandSourceStack from, ServerPlayer p) {

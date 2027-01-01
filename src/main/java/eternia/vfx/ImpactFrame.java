@@ -10,7 +10,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Server → client: play an impact frame (anime / fighting-game hit feel, Noxys 20 Dec): a white flash, a black frame
- * with speed lines, and camera shake. {@code strength} 1 (light) to 3 (huge); {@code rgb} tints the flash.
+ * with speed lines, and camera shake. {@code strength} 1 (light) to 3 (huge), or 0 for a jolt of the camera and nothing else; {@code rgb} tints the flash.
  */
 public record ImpactFrame(int strength, int rgb) implements CustomPacketPayload {
     public static final Type<ImpactFrame> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "impact_frame"));

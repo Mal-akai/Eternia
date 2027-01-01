@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.npc.villager.AbstractVillager;
 
-/** What people say for the main story ({@link Story}), and its use of the guards' lights. Every answer's id starts with "plot:". */
+/** What people say for the stories ({@link Story}), and its use of the guards' lights. Every answer's id starts with "plot:". */
 public final class StoryTalk {
     private StoryTalk() {}
     private static TalkSync.Option o(String id, String label) { return new TalkSync.Option("plot:" + id, label, ""); }
@@ -15,11 +15,13 @@ public final class StoryTalk {
     /** The story that waits at this person, or null. */
     private static Plot.Tale waits(ServerPlayer p, Persona who) { return who.story() == null ? null : Story.waits(p, who.story().id()); }
     /** The story comes first on the page of whoever it waits at. */
-    static void menu(ServerPlayer p, Persona who, List<TalkSync.Option> out) { var tale = waits(p, who); if (tale != null) out.add(new TalkSync.Option("plot:0", Story.step(p, tale).option(), tale.side() ? "a side story" : "your story")); }
+    static void menu(ServerPlayer p, Persona who, List<TalkSync.Option> out) { var tale = waits(p, who); if (tale != null) out.add(new TalkSync.Option("plot:0", Story.step(p, tale).option(), tale.side() ? "a side story" : "your story"));
+        else if (Story.lostLight(p, who.story() == null ? "" : who.story().id())) out.add(o("light", "I lost my Homelight")); }
 
     static void pick(ServerPlayer p, AbstractVillager v, Persona who, String id) {
         String what = id.substring(5);
         if (what.equals("way")) { Story.way(p); Talk.show(p, v, "You have that look. Like somebody with a **story**. {+Follow the lights.}"); return; }
+        if (what.equals("light")) { if (Story.lostLight(p, who.story().id())) { Story.newLight(p); Talk.show(p, v, "Lost it? Ha. Willa has more roses, Sera has more bottles, and Marten grumbles for free. **Here you go.**"); } return; }
         var tale = waits(p, who);
         if (tale == null) { Talk.show(p, v, "Hm? Never mind."); return; }
         var s = Story.step(p, tale); int last = s.pages().size() - 1;

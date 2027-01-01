@@ -1,6 +1,7 @@
 {
  "replace": false,
  "values": [
+  "eternia:homelight",
   "eternia:raven_whistle",
   "eternia:starter_satchel"
  ]

@@ -2,6 +2,66 @@
 
 How fighting works for players, apart from abilities and items with their own pages. All numbers are provisional.
 
+## Fights between players
+
+Asked for by GOD (1 Jan 2027): "i want players to battle and not just feel like button mashing i want there to be skill needed". Code: `eternia.combat.Clash` (the fight) and `Moves` (dodge and heavy strike).
+
+**The idea in one line: quick beats heavy, heavy beats guard, guard beats quick. A dodge in time beats all three, and a fake beats a dodge.**
+
+| Move | How | Good against | Loses to |
+| --- | --- | --- | --- |
+| **Quick hit** | Click once the weapon has recharged | A wind-up: it stops it | A block or parry |
+| **Heavy strike** | Hold attack on a target, let go when the bar is gold | A guard: breaks a sword's, knocks a shield down for 3 seconds. 40% more damage | A quick hit, a parry (reels half as long again), a dodge |
+| **Guard, parry** | Right-click with a sword just before the hit | Quick hits | A heavy strike, a plunge |
+| **Dodge** | **Left Alt**, the way you walk, or backwards | Everything, for 0.35 seconds | A fake: it can't be used again for 0.7 seconds |
+| **Fake** | Start a heavy strike, then guard, dodge or let go early | Whoever dodges or parries too early | A quick hit |
+
+### One bar pays for everything
+
+The guard bar under the crosshair is the fighter's **breath**. Against another player every move is paid from it:
+
+| | Cost of 100 |
+| --- | --- |
+| A full swing / a rushed one / one at thin air | 5 / up to 15 / 6 |
+| A skill | 16 |
+| A heavy strike / one that misses / a fake | 14 / 20 / 6 |
+| A dodge (also outside fights) | 28, of which 20 come back if something would have hit |
+| Guarded blows | as below, under "Guards break" |
+
+- It comes back at 30 a second once you do nothing for half a second. **Patient swings never empty it; hammering empties it in 6 to 12 clicks.**
+- At 0 you are **out of breath** for 2 seconds: no guard, dodge, heavy strike or skills, and your blows on players do half.
+- **Monsters cost nothing.** Swings and skills are only paid while you fight a player: from the first blow until 10 seconds after the last.
+
+### Dodge
+
+- Nothing with an attacker behind it touches you for 7 ticks: blows, shots, skills and blasts. Fire, falls and damage marked as undodgeable do.
+- If something would have hit, the one who struck is open to **one blow half as strong again**, as after a parry, but does not reel.
+- It needs ground under your feet. It works the same against monsters.
+- Lag is made up for as with the guard: at most 6 ticks, and the window moves, it does not grow.
+
+### Heavy strike
+
+- Winding up takes 12 ticks after the first 4 of holding, longer for slow weapons (30 at most). Everybody sees and hears it: the pose, a glint at the blade, a chime when it is ready. You walk 35% slower. Held for 2 seconds after that, it is lowered.
+- Against a player the button waits up to 4 ticks: let go and it is a quick hit, keep it down and it is a heavy strike. Against monsters the quick hit lands at once and the heavy one follows.
+- Only a **full** quick hit stops a wind-up, a rushed one does not.
+- Every weapon but spears can do it. It is never a critical hit. Outside fights the button still digs when it was pressed on a block.
+
+### Nobody falls to one burst
+
+Within 2 seconds one player can take **half of another's full health**. Whatever goes beyond that counts a quarter. Bombs and blasts are left out, they are meant to be deadly.
+
+### Nothing in the way
+
+During a fight with a player, letters, news and other messages wait until it is over. Only danger and questions (somebody offers a deal) still show.
+
+### How it ends
+
+- **The death screen says what beat you:** who, with how much health left, what took most hearts, how many hits you stopped, and **the one thing that would have helped most**. A duel tells the loser the same in a message.
+- **Leaving the game within 10 seconds of the last blow loses the fight,** if the other one is alive and within 64 blocks: you die there, and they can loot you. The pause screen warns you. A lost connection, a kick and a server stop do not count; a game that crashes can't be told from one that was closed.
+- **Whoever was killed by a player can't be hurt for 10 seconds** after waking up, until they attack.
+
+`FIGHT_ONLY=1 ./gradlew runServer -Psmoke` tries every rule in half a minute. CI wants "player fights OK".
+
 ## Swordplay
 
 Asked for by GOD (25 Dec 2026). Works with every item in the `minecraft:swords` tag, so swords from other mods count too. Code: `eternia.combat.Swordplay`.
@@ -75,7 +135,7 @@ Asked for by GOD (29 Dec 2026): flesh the parry out for fights between players. 
 
 ### For other code
 
-`Guard.listen((player, move) -> ...)` reports guard, parry, riposte, arrow_return, guard_break, plunge, ground and wall. `Swordplay.stance` also has PLUNGE and REEL, which everyone sees as poses.
+`Guard.listen((player, move) -> ...)` reports guard, parry, riposte, arrow_return, guard_break, plunge, ground, wall, dodge, heavy, interrupt, and for the one it happens to: broken, smashed, stopped, tired. `Swordplay.stance` also has PLUNGE, REEL, WIND and DASH, which everyone sees as poses. `Clash.fighting(player)` tells whether somebody fights another player.
 
 ### Stabbing the ground
 
