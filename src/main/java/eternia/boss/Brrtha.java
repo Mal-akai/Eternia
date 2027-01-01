@@ -59,7 +59,7 @@ final class Brrtha extends Boss {
             if (k % 7 == 0) dust(w, ahead(1.6), 14, .5);
         } else if (m == CHARGE) {
             rush(heading, .68); dust(w, position(), 8, 1); ram(w, run, 1.4, 1.5); if (k % 4 == 0) playSound(SoundEvents.RAVAGER_STEP, 1.5f, .8f);
-            if (floor(w, ahead(2.8)) < getY() - 2.5) { halt(); begin(NONE); return; }      // not over the edge
+            if (cliff(w, ahead(2.8))) { halt(); begin(NONE); return; }      // not over the edge
             if (horizontalCollision && k > 2) {      // straight into something solid
                 playSound(SoundEvents.GOAT_RAM_IMPACT, 3, .5f); crack(w); stun(60);
             }

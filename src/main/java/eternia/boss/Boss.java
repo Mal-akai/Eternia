@@ -365,6 +365,8 @@ public abstract class Boss extends Monster implements Animated {
     protected final void rush(Vec3 heading, double speed) { setDeltaMovement(heading.x * speed, getDeltaMovement().y, heading.z * speed); }
     /** The floor under a point, looked for near its own height, so caves and the Nether work too. */
     protected double floor(ServerLevel w, Vec3 at) { return Place.floor(w, at, 4, 12); }
+    /** Whether there is a drop under a point that a charge should stop at, a bottomless one too. */
+    protected final boolean cliff(ServerLevel w, Vec3 at) { double y = Place.search(w, new Vec3(at.x, getY(), at.z), 4, 12); return Double.isNaN(y) || y < getY() - 2.5; }
 
     /** Sets a prop of this boss down ({@link BossSpec#prop}). It is gone when the boss is beaten or starts over. */
     protected final Prop prop(ServerLevel w, BossSpec.PropType type, Vec3 at) {
