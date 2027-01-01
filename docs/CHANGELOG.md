@@ -17,7 +17,7 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 
 - **Motherlode, the Walking Vein** (caves). A giant mole that wears ore. **Bring a pickaxe** and mine it.
 - **Peekaboo, the Statue That Was Over There** (the deepest caves). It only moves **while you don't look**.
-- **Hothead, the Boiling Toad** (volcanoes). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
+- **Hothead, the Boiling Toad** (volcanoes, and beside lava in caves). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
 - **Loan Shark** (the Nether). He borrows your health. **Hit him within 10 seconds** to get it back.
 - **Déjà Vu, the Cat That Walked Past Twice** (the End). Everything it does **happens twice**.
 - **Five special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds.

@@ -39,6 +39,19 @@ final class DeepBosses {
         return new Item.Properties().food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build(), eat.build());
     }
 
+    /** On the floor of a cave, of which most of the rock around a player has none: many quick looks, each given up at the first block that is not air. */
+    private static Place under(java.util.function.Predicate<net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome>> where, Place.Test also) {
+        return (boss, w, p, r) -> {
+            for (int i = 0; i < 600; i++) {
+                double a = r.nextDouble() * Math.PI * 2, d = 14 + r.nextDouble() * 34; var at = net.minecraft.core.BlockPos.containing(p.getX() + Math.cos(a) * d, p.getY() + r.nextInt(25) - 12, p.getZ() + Math.sin(a) * d);
+                if (!eternia.world.Loaded.at(w, at) || !w.getBlockState(at).isAir()) continue;
+                double y = Place.search(w, net.minecraft.world.phys.Vec3.atBottomCenterOf(at), 1, 8); if (Double.isNaN(y)) continue;
+                at = at.atY(net.minecraft.util.Mth.floor(y + .01)); if (where.test(w.getBiome(at)) && Place.fits(boss, w, at) && eternia.world.Seasons.natural(w, at) && also.ok(w, p, at)) return at;
+            }
+            return null;
+        };
+    }
+
     /** Called before the registries close. */
     static void all() {
         motherlode(); peekaboo(); hothead(); loanShark(); dejaVu(); DeepGear.register();
@@ -49,7 +62,7 @@ final class DeepBosses {
 
     private static void motherlode() {
         var b = BossSpec.of("motherlode", "Motherlode", "The Walking Vein").body(Motherlode::new, 2.7f, 2.7f).color(0xffb040)
-            .arrives(Place.near(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK)).when((w, p, at) -> at.getY() < 45 && !w.canSeeSky(at)), "Something is digging", "**Something big is digging** to the **{way}**. Bring a **pickaxe**.")
+            .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK), (w, p, at) -> at.getY() < 45 && !w.canSeeSky(at)), "Something is digging", "**Something big is digging** to the **{way}**. Bring a **pickaxe**.")
             .codex("A mole as big as a cart, wearing **three seams of ore** it dug through: coal in front, redstone in the middle, diamond at the back. Each seam soaks up part of every hit and gives it an attack.",
                 "**Mine it.** A **pickaxe** chips a seam off in 4 hits, and that stuns it. **Where you stand decides which seam:** front, side or back. Coal gone, no more fire. Redstone gone, no more charge. Diamond gone, no more crystals. When it digs in, **watch the crumbs and step away when they stop.**",
                 "In caves, below height 45.", "**The Nose That Knows** shows the nearest ores through solid rock.", "Caves");
@@ -65,7 +78,7 @@ final class DeepBosses {
     }
     private static void peekaboo() {
         var b = BossSpec.of("peekaboo", "Peekaboo", "The Statue That Was Over There").body(Peekaboo::new, 1.9f, 3.9f).color(0x58e4d8)
-            .arrives(Place.near(x -> x.is(BiomeTags.IS_OVERWORLD)).when((w, p, at) -> at.getY() < 8), "Was that statue there before?", "**A statue** stands to the **{way}**. It was not there a moment ago. **Don't blink.**")
+            .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD), (w, p, at) -> at.getY() < 8), "Was that statue there before?", "**A statue** stands to the **{way}**. It was not there a moment ago. **Don't blink.**")
             .codex("A statue with its hands over its eyes. **It only moves while nobody looks.** Looked at, it is stone, and hits hardly mark it.",
                 "**Turn your back, listen for the scrape, then turn round at once.** Caught with its face uncovered, it is helpless for 4 seconds and takes **twice the damage**. If you stare for too long it puts out the light and comes from behind. At half its health it hides between two hollow copies.",
                 "In the deepest caves, below height 8.", "**Peekaboo Hands:** cover your eyes, and nothing can see you.", "Deep caves");
@@ -76,12 +89,17 @@ final class DeepBosses {
         b.weapon("turn_around", 9, 1.6, 1200, Rarity.RARE, BossSpec.mends("watchful_stone"), "Made you look.", List.of("Full hits do 4 more damage", "to anyone who is not facing you."), DeepGear::backstab);
         gadget(b, "boo_horn", "Works on everybody. Once.", List.of("Use: BOO! Enemies within 8 blocks are thrown back,", "slowed, and monsters lose track of you.", "Every 30 seconds."), 600, DeepGear::boo);
     }
+    /** Whether there is open lava close by. */
+    private static boolean molten(net.minecraft.server.level.ServerLevel w, net.minecraft.core.BlockPos at) {
+        for (int x = -12; x <= 12; x += 3) for (int z = -12; z <= 12; z += 3) for (int y = -6; y <= 2; y += 2) { var q = at.offset(x, y, z); if (eternia.world.Loaded.at(w, q) && w.getBlockState(q).is(Blocks.LAVA)) return true; }
+        return false;
+    }
     private static void hothead() {
         var b = BossSpec.of("hothead", "Hothead", "The Boiling Toad").body(Hothead::new, 2.7f, 2.6f).fireproof().color(0xff8a1c)
-            .arrives(Place.near(x -> x.is(BiomeTags.IS_OVERWORLD)).when((w, p, at) -> eternia.world.Volcanoes.near(w, at, 260) && at.getY() > 50), "The mountain croaked", "**Something hot and very cross** sits to the **{way}**.")
+            .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD), (w, p, at) -> at.getY() > 50 ? eternia.world.Volcanoes.near(w, at, 260) : molten(w, at)), "Something croaked", "**Something hot and very cross** sits to the **{way}**.")
             .codex("A toad with a volcano on its back and no patience at all. **Every hit heats it up.** Cold, it shrugs off a good part of each hit. **Hot, it takes nearly twice as much.** At the boil it **blows up**.",
                 "**Hit, count, stop.** Watch its temper bar: fight while it is yellow, **stop when it turns red**, wait a moment, go on. Hammering the button ends in an explosion that reaches 8 blocks. **Dodge** or **parry** it, and the toad is spent and stunned. Rain and water cool it faster.",
-                "Near volcanoes.", "**Bottled Temper** keeps the damage you take and throws it back at everyone around you.", "Volcanoes");
+                "Near volcanoes, and beside lava in caves.", "**Bottled Temper** keeps the damage you take and throws it back at everyone around you.", "Volcanoes and lava caves");
         BOTTLED_TEMPER = b.item("bottled_temper", p -> new BossItem(p, null, "Shake well.", List.of("Carried: fills up with the damage you take.", "Use: throws it all at the enemies", "within 6 blocks. Every 20 seconds."), 400, false, DeepGear::uncork) {
             @Override boolean useful() { return false; }        // not before it has been filled: DeepTest tries it
             @Override public boolean isBarVisible(ItemStack s) { return DeepGear.temper(s) > 0; }
@@ -95,7 +113,7 @@ final class DeepBosses {
     }
     private static void loanShark() {
         var b = BossSpec.of("loan_shark", "Loan Shark", "He Knows Where You Live").body(LoanShark::new, 2.6f, 2.4f).in(Level.NETHER).fireproof().color(0xffd040)
-            .arrives(Place.near(x -> x.is(BiomeTags.IS_NETHER)), "You have a payment due", "**A fin in the ground** is coming from the **{way}**. It wears a hat.")
+            .arrives(under(x -> x.is(BiomeTags.IS_NETHER), (w, p, at) -> true), "You have a payment due", "**A fin in the ground** is coming from the **{way}**. It wears a hat.")
             .codex("A shark in a hat that **swims through solid ground**. The health it bites off is only **a loan**.",
                 "**Hit it within 10 seconds and you get the health back.** Too late, and it keeps it with interest. Nothing reaches it while only the fin shows. **Guard its bite** and it lies on dry land, helpless. Parry it for even longer. When it leaps, dodge: that one goes through a guard.",
                 "Anywhere in the Nether.", "**Shady Contract:** 6 hearts right now. Pay them back later, or by hitting things.", "The Nether");
@@ -107,7 +125,7 @@ final class DeepBosses {
     }
     private static void dejaVu() {
         var b = BossSpec.of("deja_vu", "Déjà Vu", "The Cat That Walked Past Twice").body(DejaVu::new, 1.9f, 2.9f).in(Level.END).color(0xb060ff)
-            .arrives(Place.near(x -> x.is(BiomeTags.IS_END)).when((w, p, at) -> at.getX() * (double) at.getX() + at.getZ() * (double) at.getZ() > 600 * 600), "Didn't that cat just walk past?", "**A black cat** walked past to the **{way}**. Then it walked past again.")
+            .arrives(under(x -> x.is(BiomeTags.IS_END), (w, p, at) -> at.getX() * (double) at.getX() + at.getZ() * (double) at.getZ() > 600 * 600), "Didn't that cat just walk past?", "**A black cat** walked past to the **{way}**. Then it walked past again.")
             .codex("A cat as tall as a horse. **Everything it does happens twice:** 3 seconds after each attack, an **echo** makes the same one in the same place.",
                 "**Remember where it struck, and don't stand there 3 seconds later.** Your own hits land twice as well, so keep hitting. Dodge, guard or parry **an attack and then its echo**, and it trips over the difference and is stunned.",
                 "On the outer islands of the End.", "**Yesterday's Collar** takes you back to where you were 5 seconds ago, as healthy as you were.", "The End");
