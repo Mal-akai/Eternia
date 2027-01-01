@@ -348,6 +348,9 @@ def octavian():
         a.body(n, [(*p0, 12, 11), (*p1, 9, 8.4)], 'skin'); a.body(n + '_mid', [(*p1, 8.4, 8), (*p2, 6, 6)], 'skin'); a.body(n + '_tip', [(*p2, 5.6, 5.6), (*p3, 4, 4)], 'skin', t=.4)
         for q in range(3): c = lerp(p0, p1, .3 + .3 * q); a.box(n, [c[0] - 1.8, c[1] - 6.8, c[2] - 1.8], [3.6, 2.4, 3.6], 'cup'); c = lerp(p1, p2, .25 + .3 * q); a.box(n + '_mid', [c[0] - d[0] * -3.4 - 1.5, c[1] - 1.5, c[2] + d[2] * 3.4 - 1.5], [3, 3, 3], 'cup', [0, 0, 0])
         tools[i] = (p3, d)
+    # Four short ones with nothing to do but carry him.
+    for i, g in enumerate((38, 128, 232, 322)):
+        d = (S(math.radians(g)), 0, -C(math.radians(g))); q = [(d[0] * r, y, d[2] * r) for r, y in ((9, 17), (19, 8), (28, 3.2), (35, 3), (39, 6.6))]; n = f'stub{i}'; a.bone(n, 'body', q[0]); a.body(n, [(*q[0], 13, 12), (*q[1], 10, 9), (*q[2], 7.4, 6.4)], 'skin', t=-.15); a.body(n, [(*q[2], 7, 6), (*q[3], 5, 5), (*q[4], 3, 3)], 'skin', t=.3); a.box(n, [q[2][0] - 2, .2, q[2][2] - 2], [4, 1.6, 4], 'cup')
     def at(i): p, d = tools[i]; return p[0], p[1], p[2]
     x, y, z = at(0); a.bar('tool0', (x, y - 4, z), (x, y + 6, z), 2.4, 2.4, 'rope'); a.box('tool0', [x - 4.6, y + 5, z - 1.4], [9.2, 2.4, 2.8], 'gold'); [a.box('tool0', [x - 2.4 + k * .9, y + 7 + k * 8, z - .8], [5, 8.6, 1.6], 'steel', [0, 0, -5 * k], t=.3) for k in range(3)]                 # a cutlass
     x, y, z = at(1); a.bar('tool1', (x, y - 3, z), (x, y + 27, z), 2.6, 2.6, 'iron'); a.box('tool1', [x - 6, y + 2, z - 1.2], [12, 2.4, 2.4], 'iron', t=.6); [a.horn('tool1', arc((x, y + 27, z), (m, .1, 0), (m * .5, -1, 0), 4, 3.2), 3.4, 1.8, 'iron', t=.5) for m in (1, -1)]                                       # an anchor
@@ -357,7 +360,7 @@ def octavian():
     x, y, z = at(6); a.bar('tool6', (x, y - 2, z), (x, y + 4, z), 3, 3, 'glass'); a.leg('tool6', (x, y + 16, z), (x, y + 4, z), 8, 8, 'glass', .2); a.box('tool6', [x - 2, y + 16, z - 2], [4, 5, 4], 'glass'); a.box('tool6', [x - 3.4, y + 8, z - 4.6], [6.8, 5, 1], 'pale')                                    # a bottle
     for i in (3, 7): x, y, z = at(i); a.horn(f'tool{i}', arc((x, y, z), (tools[i][1][0], 0, tools[i][1][2]), (tools[i][1][0] * .3, 1, tools[i][1][2]), 4, 3), 3.6, 1.6, 'skin')
     u, w = TAU / 3, TAU / 1.; M = {}
-    def wave(w, k): return {**{(f'arm{i}', R): (lambda i: lambda t: (k * .5 * S(w * t + i * 1.1), k * .6 * C(w * t + i), 0))(i) for i in range(8)}, **{(f'arm{i}_mid', R): (lambda i: lambda t: (k * S(w * t + i * 1.1 - .7), 0, k * .6 * C(w * t + i)))(i) for i in range(8)}, **{(f'arm{i}_tip', R): (lambda i: lambda t: (k * 1.3 * S(w * t + i * 1.1 - 1.4), 0, k * C(w * t + i - .7)))(i) for i in range(8)}}
+    def wave(w, k): return {**{(f'stub{i}', R): (lambda i: lambda t: (0, k * .9 * S(w * t + i * 1.57), 0))(i) for i in range(4)}, **{(f'arm{i}', R): (lambda i: lambda t: (k * .5 * S(w * t + i * 1.1), k * .6 * C(w * t + i), 0))(i) for i in range(8)}, **{(f'arm{i}_mid', R): (lambda i: lambda t: (k * S(w * t + i * 1.1 - .7), 0, k * .6 * C(w * t + i)))(i) for i in range(8)}, **{(f'arm{i}_tip', R): (lambda i: lambda t: (k * 1.3 * S(w * t + i * 1.1 - 1.4), 0, k * C(w * t + i - .7)))(i) for i in range(8)}}
     face = {('mantle', Z): lambda t: (1 + .025 * S(u * t), 1 + .03 * S(u * t + .5), 1 + .025 * S(u * t)), ('hat', R): lambda t: (2 * S(u * t), 0, 3 * S(u * t + 1)), ('siphon', Z): lambda t: (1, 1 + .1 * S(2 * u * t), 1 + .1 * S(2 * u * t))}
     M['idle'] = clip(3, True, {**wave(u, 6), **face, ('body', P): lambda t: (0, .8 * S(u * t), 0)}, .15); M['walk'] = clip(1, True, {**wave(w, 13), **face, ('body', P): lambda t: (0, 1.6 * S(2 * w * t), 0), ('body', R): lambda t: (3, 0, 3 * S(w * t)), ('mantle', R): lambda t: (-4 + 2 * S(2 * w * t), 0, 0)}, .1)
     def swing(i, t0, t1, t2, k=1.):  # lift over the head, then down in front
@@ -444,7 +447,7 @@ def meltdown():
     M['scatter'] = act(.9, {('middle', P): lambda t: (0, 9 * hump(t, 0, .3, .6), 0), ('head', P): lambda t: (0, 16 * hump(t, .05, .4, .8), 0), ('hat', P): lambda t: (0, 10 * hump(t, .1, .5, .9), 0), ('root', R): lambda t: (0, 4 * S(t * 50) * hold(t, 0, .2, .6, .9), 0)})
     d = lambda t: hold(t, 0, .4, 3.4, 4)
     M['stunned'] = act(4., {('base', Z): lambda t: (1 + .26 * d(t), 1 - .36 * d(t), 1 + .26 * d(t)), ('middle', Z): lambda t: (1 + .05 * S(t * 4) * d(t),) * 3, ('middle', R): lambda t: (9 * S(t * 3) * d(t), 0, 12 * C(t * 3) * d(t)), ('head', R): lambda t: (16 * d(t), 0, 16 * S(t * 4) * d(t)), ('arm_{s}', R): lambda t: (0, 0, -54 * d(t)), ('hat', R): lambda t: (20 * d(t), 0, -14 * d(t)), ('jaw', R): lambda t: (26 * d(t), 0, 0)})
-    M['arrive'] = act(2.2, {('base', P): lambda t: (0, -40 * (1 - ease(t, 0, .6)), 0), ('middle', P): lambda t: (0, 60 * (1 - ease(t, .5, 1.)) - 100 * (1 - ease(t, .3, .5)), 0), ('head', P): lambda t: (0, 60 * (1 - ease(t, .9, 1.4)) - 160 * (1 - ease(t, .7, .9)), 0), ('hat', P): lambda t: (0, 50 * (1 - ease(t, 1.3, 1.7)), 0), ('hat', Z): lambda t: (max(.001, ease(t, 1.2, 1.3)),) * 3, ('head', R): lambda t: (0, 360 * ease(t, .9, 1.6), 0)})
+    M['apart'] = clip(1, True, {('base', Z): lambda t: (.001,) * 3}, 1); M['arrive'] = act(2., {('base', P): lambda t: (0, -40 * (1 - ease(t, 0, .6)), 0), ('middle', P): lambda t: (0, 60 * (1 - ease(t, .5, 1.)) - 100 * (1 - ease(t, .3, .5)), 0), ('head', P): lambda t: (0, 60 * (1 - ease(t, .9, 1.4)) - 160 * (1 - ease(t, .7, .9)), 0), ('hat', P): lambda t: (0, 50 * (1 - ease(t, 1.3, 1.7)), 0), ('hat', Z): lambda t: (max(.001, ease(t, 1.2, 1.3)),) * 3, ('head', R): lambda t: (0, 360 * ease(t, .9, 1.6), 0)})
     M['death'] = act(3., {('base', Z): lambda t: (1 + .7 * ease(t, .2, 2.4), max(.05, 1 - .95 * ease(t, .2, 2.4)), 1 + .7 * ease(t, .2, 2.4)), ('middle', Z): lambda t: (1 + .2 * ease(t, .6, 2.4), max(.06, 1 - .6 * ease(t, .6, 2.4)), 1 + .2 * ease(t, .6, 2.4)), ('middle', P): lambda t: (0, -27 * ease(t, .2, 2.4), 0), ('head', P): lambda t: (0, -13 * ease(t, .6, 2.4), 0), ('arm_{s}', R): lambda t: (0, 0, -60 * ease(t, .4, 1.4)), ('jaw', R): lambda t: (34 * ease(t, .1, .5), 0, 0), ('hat', R): lambda t: (0, 0, 20 * ease(t, 1.4, 2.4))})
     return a, M
 def snowball():
@@ -457,7 +460,7 @@ def snowball():
 # ---------------------------------------------------------------- Nightcap: an anglerfish who sells light by the minute
 def nightcap():
     a = Sculpt({**BASE, 'hide': ('scale', ramp('08060e 120e1c 1e182e 2e2644 42385e 5c5080 8478a8')), 'belly': ('plate', ramp('1a1424 2c2238 443452 62506e 8a7490 b8a0b4')), 'web': ('web', ramp('14203c 203c64 2e6490 4494bc 78c8dc c4f4f4')), 'ray': ('horn', ramp('18142a 2c2648 48406c 6c6494 9c94bc d0ccE4'.replace('E4', 'e4'))), 'tooth': ('horn', ramp('5c7c7c 8cb0ac b8d8d0 dcf0e8 f4fffa ffffff')), 'gum': ('plate', ramp('2c0424 500c3c 7c1c58 a83c78 d470a0 f8b4cc')),
-                'lure': ('glow', ramp('f0a020 ffcc40 ffe880 fff8c8 ffffff')), 'dot': ('glow', ramp('107898 20b4cc 58e4ec b4fcf8 ffffff')), 'eye': ('eye', ramp('08140c 4c7c64 a4e4c0 e4fff0 ffffff')), 'throat': ('plate', ramp('08020a 140614 240a20 3c1230')), 'cloth': ('fur', ramp('141c44 24306c 3c4c9c 6478c8 9cacec dce4ff'))})
+                'lure': ('glow', ramp('d87008 f89c10 ffbc24 ffd848 fff0a0')), 'dot': ('glow', ramp('107898 20b4cc 58e4ec b4fcf8 ffffff')), 'eye': ('eye', ramp('08140c 4c7c64 a4e4c0 e4fff0 ffffff')), 'throat': ('plate', ramp('08020a 140614 240a20 3c1230')), 'cloth': ('fur', ramp('141c44 24306c 3c4c9c 6478c8 9cacec dce4ff'))})
     y = 24; a.bone('root'); a.bone('body', 'root', (0, y, 0)); a.bone('head', 'body', (0, y, -4)); a.bone('jaw', 'head', (0, 16, -4)); a.bone('rod', 'head', (0, 42, -12)); a.bone('rod2', 'rod', (0, 62, -22)); a.bone('lure', 'rod2', (0, 58, -44)); a.bone('seg1', 'body', (0, y, 18)); a.bone('tail', 'seg1', (0, y, 30)); a.bone('fin_{s}', 'body', (16, 20, 6)); a.bone('cap', 'head', (0, 41, 2))
     a.body('body', [(0, y, -6, 38, 40), (0, y + .6, 8, 35, 36), (0, y, 20, 22, 23)], 'hide'); a.body('seg1', [(0, y, 18, 21, 21), (0, y, 32, 10, 13)], 'hide'); a.body('head', [(0, 32, -4, 37, 25), (0, 32, -16, 33, 19), (0, 29, -24, 26, 11)], 'hide', t=.2)
     a.box('head', [-15, 23, -24], [30, 2, 22], 'gum'); a.box('head', [-16, 8, -6], [32, 18, 2], 'throat'); a.body('jaw', [(0, 11, -4, 38, 17), (0, 8, -18, 36, 13), (0, 9, -28, 29, 8)], 'hide', t=-.2); a.box('jaw', [-15, 14, -28], [30, 1.8, 24], 'gum', t=-.4); a.body('jaw', [(0, 3.6, -6, 26, 9), (0, 3, -20, 25, 6)], 'belly', t=-.3)
@@ -482,9 +485,16 @@ def nightcap():
     M['hide'] = clip(1, True, {('root', P): lambda t: (0, 0, 0), ('body', Z): lambda t: (.001,) * 3}, 1)
     d = lambda t: hold(t, 0, .3, 2.9, 3.4)
     M['stunned'] = act(3.4, {**al(TAU / .9, .8), ('root', R): lambda t: (0, 0, 64 * d(t)), ('root', P): lambda t: (0, -6 * d(t), 0), ('jaw', R): lambda t: ((34 + 8 * S(t * 7)) * d(t), 0, 0), ('lure', Z): lambda t: (1 - .5 * abs(S(t * 9)) * d(t),) * 3})
-    M['arrive'] = act(2.2, {**al(w, 1), ('body', Z): lambda t: (max(.001, ease(t, 1, 1.5)),) * 3, ('jaw', R): lambda t: (50 * hold(t, 1.3, 1.6, 1.8, 2.1), 0, 0)})
+    M['arrive'] = act(2., {**al(w, 1), ('body', Z): lambda t: (max(.001, ease(t, 1, 1.5)),) * 3, ('jaw', R): lambda t: (50 * hold(t, 1.3, 1.6, 1.8, 2.1), 0, 0)})
     M['death'] = act(3., {**al(w, .6), ('root', R): lambda t: (0, 0, 166 * ease(t, .3, 1.3)), ('root', P): lambda t: (0, 10 * hump(t, .2, .8, 1.6) + 14 * ease(t, .6, 1.4), 0), ('jaw', R): lambda t: (40 * ease(t, .8, 1.4), 0, 0), ('lure', Z): lambda t: (max(.02, 1 - ease(t, 1.2, 2.2)),) * 3})
     return a, M
+
+# One of Nightcap's small lights. The true one flickers and swings like something that hangs from a fish.
+def lure(true):
+    a = Sculpt({'lamp': ('glow', ramp('d87008 f89c10 ffbc24 ffd848 fff0a0')), 'halo': ('glow', ramp('7a3c08 b06410 e0921c ffc040 ffe080')), 'cord': ('horn', ramp('0c1a2c 16304c 23496e 366a94 64a0c4'))})
+    a.bone('root'); a.bone('lamp', 'root', (0, 7, 0)); a.body('lamp', [(0, 2.6, 0, 6, 6), (0, 6, 0, 9.4, 9.4), (0, 10, 0, 6, 6)], 'lamp', t=-.1); [a.box('lamp', [-6, 5.4, -1], [12, 1.6, 2], 'halo', [0, r, 0], [0, 6, 0]) for r in (0, 60, 120)]; a.horn('lamp', arc((0, 10, 0), (0, 1, 0), (0, .5, 1), 6, 4), 1.6, .8, 'cord')
+    flick = (lambda t: (.72 + .34 * abs(S(t * 9.4)) * abs(S(t * 3.1 + .4)) + .1 * S(t * 23),) * 3) if true else (lambda t: (1 + .05 * S(t * TAU / 2),) * 3)
+    return a, {'idle': clip(2, True, {('lamp', P): lambda t: (0, 1.2 * S(t * TAU / 2), 0), ('lamp', R): lambda t: (16 * S(t * TAU) if true else 0, 30 * S(t * TAU / 2), 0), ('lamp', Z): flick}, .05)}
 
 G, I = Group('sea'), icons()
 def it(id, name, kinds=''): return {id: (name, I[id], kinds)}
@@ -510,7 +520,31 @@ G.boss('finn', 'Finn', finn, {
     **it('thin_ice', 'Thin Ice', 'hand'), **it('icebound_tooth', 'Icebound Tooth'), **it('shark_hide', 'Frozen Shark Hide'), **it('finn_fin', 'Fin of Finn', 'trophy'), **it('ice_breaker', 'Ice Breaker', 'swords'), **it('ice_skates', 'Ice Skates', 'foot_armor')},
     [('thin_ice', 1, 1), ('finn_fin', 1, 1), ('ice_breaker', 1, 1, .15), ('icebound_tooth', 3, 6), ('shark_hide', 3, 6), ('minecraft:blue_ice', 4, 10), ('minecraft:salmon', 4, 9), ('minecraft:diamond', 1, 3)],
     [shaped('ice_breaker', [' T ', 'TTT', ' S '], T='icebound_tooth', S='minecraft:stick'), shaped('ice_skates', ['H H', 'H H', 'T T'], H='shark_hide', T='icebound_tooth')], repairs={'icebound': ['icebound_tooth'], 'shark': ['shark_hide']})
-# Sculpted, and waiting for their fights: waddlesworth (with penguard), octavian, chip (logjam), meltdown (snowball), nightcap.
+G.boss('waddlesworth', 'Waddlesworth', waddlesworth, {
+    **it('royal_decree', 'Royal Decree', 'hand'), **it('royal_down', 'Royal Down', ''), **it('crown_sardine', 'Crown Sardine', ''), **it('tiny_crown', 'Tiny Crown', 'trophy'), **it('tuxedo', 'Tuxedo', 'chest_armor'), **it('sardine_sceptre', 'Sardine Sceptre', 'swords'), **it('sardine_snack', 'Tin of Sardines', '')},
+    [('royal_decree', 1, 1), ('tiny_crown', 1, 1), ('sardine_sceptre', 1, 1, 0.15), ('royal_down', 5, 9), ('crown_sardine', 3, 6), ('minecraft:salmon', 5, 10), ('minecraft:gold_ingot', 4, 9), ('minecraft:diamond', 1, 3)],
+    [shaped('tuxedo', ['D D', 'DID', 'DDD'], D='royal_down', I='minecraft:iron_ingot'), shaped('sardine_sceptre', [' SS', ' GS', 'G  '], S='crown_sardine', G='minecraft:gold_ingot'), shapeless('sardine_snack', 'crown_sardine', 'minecraft:iron_nugget', 'minecraft:kelp', count=3)],
+    props={'penguard': ('Penguard', penguard)}, repairs={'down': ['royal_down'], 'sardine': ['crown_sardine']})
+G.boss('octavian', 'Octavian', octavian, {
+    **it('extra_hands', 'Extra Hands', 'hand'), **it('grumpy_ink', 'Grumpy Ink', ''), **it('suction_cup', 'Suction Cup', ''), **it('captains_hat', "The Captain's Hat", 'trophy'), **it('pocket_anchor', 'Pocket Anchor', 'axes'), **it('ink_bomb', 'Ink Bomb', ''), **it('plunger', 'Grappling Plunger', 'hand')},
+    [('extra_hands', 1, 1), ('captains_hat', 1, 1), ('pocket_anchor', 1, 1, 0.15), ('grumpy_ink', 3, 6), ('suction_cup', 4, 8), ('minecraft:gold_ingot', 5, 12), ('minecraft:emerald', 3, 8), ('minecraft:trident', 1, 1, 0.1)],
+    [shaped('pocket_anchor', ['IBI', ' S ', ' C '], I='minecraft:iron_ingot', B='minecraft:iron_block', S='minecraft:stick', C='suction_cup'), shapeless('ink_bomb', 'grumpy_ink', 'minecraft:glass_bottle', 'minecraft:gunpowder', count=3), shapeless('plunger', 'suction_cup', 'minecraft:stick', 'minecraft:string', count=3)],
+    repairs={'iron': ['minecraft:iron_ingot']})
+G.boss('chip', 'Chip', chip, {
+    **it('timber', 'Timber!', 'hand'), **it('gnawed_timber', 'Gnawed Timber', ''), **it('beaver_oil', 'Beaver Oil', ''), **it('hard_hat', 'Hard Hat', 'trophy'), **it('buck_axe', 'Buck Axe', 'axes'), **it('packed_lunch', 'Packed Lunch', '')},
+    [('timber', 1, 1), ('hard_hat', 1, 1), ('buck_axe', 1, 1, 0.15), ('gnawed_timber', 5, 10), ('beaver_oil', 2, 5), ('minecraft:spruce_log', 16, 32), ('minecraft:iron_ingot', 5, 10), ('minecraft:emerald', 2, 6)],
+    [shaped('buck_axe', ['GI', 'GS', ' S'], G='gnawed_timber', I='minecraft:iron_ingot', S='minecraft:stick'), shapeless('packed_lunch', 'beaver_oil', 'minecraft:bread', 'minecraft:apple', 'gnawed_timber', count=3)],
+    props={'logjam': ('Log Wall', logjam)}, repairs={'gnawed': ['gnawed_timber']})
+G.boss('meltdown', 'Meltdown', meltdown, {
+    **it('pull_yourself_together', 'Pull Yourself Together', 'hand'), **it('stubborn_snow', 'Stubborn Snow', ''), **it('coal_eye', 'Coal Eye', ''), **it('carrot_nose', 'Carrot Nose', 'trophy'), **it('carrot_rapier', 'Carrot Rapier', 'swords'), **it('avalanche_ball', 'Avalanche Ball', ''), **it('hot_cocoa', 'Hot Cocoa', '')},
+    [('pull_yourself_together', 1, 1), ('carrot_nose', 1, 1), ('carrot_rapier', 1, 1, 0.15), ('stubborn_snow', 5, 9), ('coal_eye', 2, 4), ('minecraft:coal', 8, 16), ('minecraft:carrot', 5, 10), ('minecraft:diamond', 1, 3)],
+    [shaped('carrot_rapier', ['C', 'C', 'E'], C='minecraft:golden_carrot', E='coal_eye'), shapeless('avalanche_ball', 'stubborn_snow', 'minecraft:snow_block', 'minecraft:gunpowder', count=3), shapeless('hot_cocoa', 'coal_eye', 'minecraft:cocoa_beans', 'minecraft:milk_bucket', 'minecraft:glass_bottle', count=3)],
+    props={'snowball': ('Runaway Snowball', snowball)}, repairs={'carrot': ['minecraft:golden_carrot']})
+G.boss('nightcap', 'Nightcap', nightcap, {
+    **it('night_light', 'Night Light', 'hand'), **it('lantern_gland', 'Lantern Gland', ''), **it('needle_tooth', 'Needle Tooth', ''), **it('burnt_out_bulb', 'Burnt-Out Bulb', 'trophy'), **it('headlamp', 'Headlamp', 'head_armor'), **it('toothpick', 'Toothpick', 'swords'), **it('glow_jar', 'Glow Jar', '')},
+    [('night_light', 1, 1), ('burnt_out_bulb', 1, 1), ('toothpick', 1, 1, 0.15), ('lantern_gland', 2, 5), ('needle_tooth', 4, 8), ('minecraft:glow_ink_sac', 5, 10), ('minecraft:prismarine_crystals', 5, 10), ('minecraft:heart_of_the_sea', 1, 1, 0.35)],
+    [shaped('headlamp', ['IGI', 'I I'], I='minecraft:iron_ingot', G='lantern_gland'), shaped('toothpick', ['T', 'T', 'S'], T='needle_tooth', S='minecraft:stick'), shapeless('glow_jar', 'lantern_gland', 'minecraft:glass_bottle', 'minecraft:glow_berries', count=3)],
+    props={'lure': ('Small Light', lambda: lure(True)), 'false_lure': ('Small Light', lambda: lure(False))}, repairs={'gland': ['lantern_gland'], 'needle': ['needle_tooth']})
 
 if __name__ == '__main__':
     G.main()

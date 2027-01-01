@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GI",
+    "GS",
+    " S"
+  ],
+  "key": {
+    "G": "eternia:gnawed_timber",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:buck_axe",
+    "count": 1
+  }
+}

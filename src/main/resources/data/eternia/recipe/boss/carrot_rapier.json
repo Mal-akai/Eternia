@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "C",
+    "E"
+  ],
+  "key": {
+    "C": "minecraft:golden_carrot",
+    "E": "eternia:coal_eye"
+  },
+  "result": {
+    "id": "eternia:carrot_rapier",
+    "count": 1
+  }
+}

@@ -1,3 +1,5 @@
+
+
 # Five bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md). More are on the way.
@@ -11,17 +13,17 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **30 new items**: materials, trophies, five weapons and five things to eat or use, with recipes.
 - They come by themselves, near you, from the second day on. A message tells you where. **Calm until you hit them.**
 
-# Five bosses of the deep — 1 Jan 2027
+# Five more bosses of water and ice — 1 Jan 2027
 
-Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
 
-- **Motherlode, the Walking Vein** (caves). A giant mole that wears ore. **Bring a pickaxe** and mine it.
-- **Peekaboo, the Statue That Was Over There** (the deepest caves). It only moves **while you don't look**.
-- **Hothead, the Boiling Toad** (volcanoes, and beside lava in caves). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
-- **Loan Shark** (the Nether). He borrows your health. **Hit him within 10 seconds** to get it back.
-- **Déjà Vu, the Cat That Walked Past Twice** (the End). Everything it does **happens twice**.
-- **Five special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds.
-- **25 more items**: materials, trophies, a pickaxe that digs up whole veins, four weapons, a way out of any cave, a horn that scares everybody, a hook, and two things to eat.
+- **Waddlesworth, the penguin emperor** (frozen seas). His guards slide at you. **Strike them back into him.**
+- **Octavian, the octopus captain** (stony shores). He holds six things. **Parry** or strike **heavily** to disarm him.
+- **Chip, the beaver** (rivers, taiga). He **builds walls** and fells them onto you. **Smash them**, or let him break them himself.
+- **Meltdown, the snowman** (snow, at night). He comes apart into **three snowballs**. Smash all three.
+- **Nightcap, the anglerfish** (deep oceans, at night). It turns the lights out. Strike **the light that flickers**.
+- **Each leaves a special item**: sliding penguins, extra arms, a falling tree, your health back, a blinding flash.
+- **34 new items**, with recipes: a tuxedo to swim in, a headlamp, a plunger that pulls you up walls, five weapons, ink, snow and light to throw, and three things to eat.
 
 # Five bosses of water and ice — 1 Jan 2027
 
@@ -34,6 +36,18 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Finn, Not a Dolphin** (ice plains). A shark that swims **through the ground**. **Step out of the circle** and it lies there.
 - **Each leaves a special item** for every player who fought: a giant gulp, jumping lightning, a glove that hits twice, plates of ice, a dive under the ground.
 - **30 new items**: materials, trophies, a fishing rod, skates, a scarf against the cold, a blizzard in a globe and more, with recipes.
+
+# Five bosses of the deep — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
+
+- **Motherlode, the Walking Vein** (caves). A giant mole that wears ore. **Bring a pickaxe** and mine it.
+- **Peekaboo, the Statue That Was Over There** (the deepest caves). It only moves **while you don't look**.
+- **Hothead, the Boiling Toad** (volcanoes, and beside lava in caves). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
+- **Loan Shark** (the Nether). He borrows your health. **Hit him within 10 seconds** to get it back.
+- **Déjà Vu, the Cat That Walked Past Twice** (the End). Everything it does **happens twice**.
+- **Five special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds.
+- **25 more items**: materials, trophies, a pickaxe that digs up whole veins, four weapons, a way out of any cave, a horn that scares everybody, a hook, and two things to eat.
 
 # Five bosses of dungeons, cities and storms — 1 Jan 2027
 
@@ -622,6 +636,7 @@ Author: Claude. Reported by GOD/Noxys: "chubby laggy messes with no visuals".
 - **Dragons move like living things again.** Lost in the move to 26.3 and now back: the head and neck **follow you**, the body **leans into turns**, feet find uneven ground, eyes blink, and sleeping dragons lower their heads. The tail sways.
 - **Tanks and Powerhouses are slimmer,** with longer necks. New dragons are Tanks **20%** of the time (was 30%).
 - **Fixed: a dragon that changed its model while in view** kept the joints of the old one and was pulled out of shape.
+
 # Shooting stars that light up the sky — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -2911,4 +2926,3 @@ Author: Claude, while checking Aristotle's four pull requests (#161, #162, #165,
 - Sky Reaver's flight and hover, Sovereign Sky and the pushes and pulls of the new laws use a player's real movement. Before, they stopped a flying player dead four times a second.
 - The 50 new skills have their rarity in power_rarities.json. Without it they showed as "Unrated" and the client launch test failed; tools/validate_native_laws.py checks for it now.
 - Codex and enchanting table: the race name and the title no longer touch the painted frame.
-

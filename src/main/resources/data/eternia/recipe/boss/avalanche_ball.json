@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:stubborn_snow",
+    "minecraft:snow_block",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "eternia:avalanche_ball",
+    "count": 3
+  }
+}

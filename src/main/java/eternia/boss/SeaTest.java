@@ -30,7 +30,7 @@ public final class SeaTest {
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(200); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
         var said = new java.util.ArrayList<String>();
-        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::gear)) {
+        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::gear, SeaTest::toys)) {
             var a = new Arena(w, at);
             try { a.build(Blocks.SNOW_BLOCK); said.add(one.apply(a)); }
             catch (Exception e) { e.printStackTrace(); said.add("FAILED: " + e); }
@@ -114,6 +114,71 @@ public final class SeaTest {
         float was = foe.getHealth(); f.begin(f.moves().get(1)); a.run(f, 20, () -> f.now() == f.moves().get(2)); check(a.blow(f, foe, 50) == 0, "a blow reached it below the ground"); a.run(f, 60, () -> foe.getHealth() < was); near(was - foe.getHealth(), BossSpec.ATTACK * 1.6, "its jaws");
         check(f.position().distanceTo(foe.position()) < 2, "it came up " + f.position().distanceTo(foe.position()) + " blocks away"); a.run(f, 40, () -> f.now() == Boss.NONE); check(!f.stunned(), "it hit and lies there");
         f.begin(f.moves().get(1)); a.run(f, 20, () -> f.now() == f.moves().get(2)); for (int i = 0; i < 34; i++) step(f); foe.snapTo(a.spot(12, 12)); a.run(f, 60, f::stunned); check(f.stunned(), "it missed and is at " + f.now()); near(a.blow(f, foe, 20), 30, "a blow on a fish out of water"); return "Finn missed";
+    }
+
+    private static void step(ServerLevel w, Boss b) { step(b); for (Minion m : Minion.of(w, b)) { m.tickCount++; m.tick(); } }
+    private static int run(Arena a, Boss b, int most, java.util.function.BooleanSupplier until) { int n = 0; while (n++ < most && !until.getAsBoolean()) step(a.w, b); return n; }
+    private static void hate(Boss b, LivingEntity foe) { b.setLastHurtByMob(foe); b.provoke(foe); }
+    private static void poke(Arena a, Minion m, LivingEntity by, float amount) { m.damageCooldownTime = 0; m.hurtServer(a.w, a.w.damageSources().mobAttack(by), amount); }
+
+    private static String waddlesworth(Arena a) {
+        Waddlesworth b = a.boss("waddlesworth"); var foe = a.golem(0, 9); near(a.blow(b, foe, 20), 12, "a blow into his down");
+        b.begin(b.moves().get(1)); run(a, b, 20, () -> Minion.of(a.w, b).size() == 2); var all = Minion.of(a.w, b); check(all.size() == 2, all.size() + " guards came");
+        // Left alone, one slides into whoever he hates.
+        b.begin(Boss.NONE); b.calm(); float was = foe.getHealth(); int n = 0; for (; n < 160 && foe.getHealth() == was; n++) { b.provoke(foe); foe.damageCooldownTime = 0; b.snapTo(a.spot(0, 0)); b.begin(Boss.NONE); step(a.w, b); } near(was - foe.getHealth(), BossSpec.ATTACK * .8, "a guard's slide after " + n);
+        // Struck from the far side, two of them bowl him over.
+        for (Minion m : Minion.of(a.w, b)) { m.snapTo(a.spot(0, 5)); foe.snapTo(a.spot(0, 7)); foe.setYRot(180); foe.setYHeadRot(180); b.snapTo(a.spot(0, 0)); float had = b.getHealth(); poke(a, m, foe, 6); for (int i = 0; i < 26 && !m.isRemoved(); i++) { m.tickCount++; m.tick(); } near(had - b.getHealth(), Waddlesworth.BUMP, "a guard struck back into him"); }
+        step(b); check(b.stunned(), "two guards left him " + b.now()); near(a.blow(b, foe, 20), 30, "a blow on his back"); return "Waddlesworth was bowled over by his guards";
+    }
+    private static String octavian(Arena a) {
+        Octavian o = a.boss("octavian"); var foe = a.golem(0, 3); check(o.things() == 6, o.things() + " things"); near(a.blow(o, foe, 20), 8, "a blow at full hands");
+        for (int i = 0; i < 64; i++) check(Assets.animations("eternia", "boss/octavian").containsKey("wear_" + i), "no clip wear_" + i);
+        // A parry takes the very thing he struck with.
+        o.begin(o.moves().get(0)); step(o); o.answered(null, "parry"); step(o); step(o); check((o.state() & 1) == 0 && o.things() == 5, "a parried cutlass left " + o.state());
+        o.begin(Boss.NONE); for (int i = 0; i < 9; i++) a.blow(o, foe, 4); check(o.things() == 4, "eight more blows left " + o.things()); for (int i = 0; i < 6; i++) o.drop(a.w, i); step(o); step(o); check(o.things() == 0 && o.stunned(), "empty hands left him " + o.now());
+        a.run(o, 120, () -> !o.stunned()); int n = a.run(o, 400, () -> { hate(o, foe); return o.things() == 6; }); check(n > 200 && n < 300, "new things after " + n); return "Octavian lost his cutlass";
+    }
+    private static String chip(Arena a) {
+        Chip c = a.boss("chip"); var foe = a.golem(0, 6); for (int i = 0; i < 2; i++) { foe.snapTo(a.spot(i * 9 - 4, 9)); c.face(foe.position(), 360); c.begin(c.moves().get(3)); for (int k = 0; k < 30; k++) step(c); } int walls = c.props(a.w).size(); check(walls == 2, walls + " walls"); c.calm(); c.begin(Boss.NONE); near(a.blow(c, foe, 20), 12, "a blow behind two walls");
+        // One of them comes down on whoever stands in its line.
+        var wall = c.props(a.w).getFirst(); foe.snapTo(wall.position().add(0, 0, 5)); foe.setDeltaMovement(Vec3.ZERO); for (var p : c.props(a.w)) if (p != wall) p.snapTo(wall.position().add(0, 0, -12)); rest(foe); float was = foe.getHealth(); c.provoke(foe); c.begin(c.moves().get(4)); for (int i = 0; i < 28; i++) step(c);
+        near(was - foe.getHealth(), BossSpec.ATTACK * 1.7, "the falling wall"); check(c.props(a.w).size() == 1, c.props(a.w).size() + " walls after one fell");
+        // His own axe breaks the other, which upsets him.
+        c.calm(); c.begin(Boss.NONE); c.props(a.w).getFirst().snapTo(c.ahead(3)); foe.snapTo(a.spot(0, 18)); c.begin(c.moves().get(0)); for (int i = 0; i < 20 && !c.stunned(); i++) step(c); check(c.stunned() && c.props(a.w).isEmpty(), "his own axe left him " + c.now() + " and " + c.props(a.w).size() + " walls");
+        a.run(c, 80, () -> !c.stunned()); var last = c.prop(a.w, SeaBosses.LOGJAM, a.spot(5, 0)); for (int i = 0; i < 20 && !last.isRemoved(); i++) { last.damageCooldownTime = 0; last.hurtServer(a.w, a.w.damageSources().mobAttack(foe), 8); } step(c); step(c); check(last.isRemoved() && c.stunned(), "his last wall smashed left him " + c.now()); return "Chip felled his own wall";
+    }
+    private static String meltdown(Arena a) {
+        Meltdown m = a.boss("meltdown"); var foe = a.golem(0, 5); a.blow(m, foe, 60); float had = m.getHealth(); m.begin(m.moves().get(3)); step(a.w, m); step(a.w, m); check(Minion.of(a.w, m).size() == 3, Minion.of(a.w, m).size() + " balls"); check(a.blow(m, foe, 20) == 0, "he was hurt while he is apart");
+        for (Minion b : Minion.of(a.w, m)) for (int i = 0; i < Meltdown.BLOWS; i++) poke(a, b, foe, 6); near(had - m.getHealth(), m.getMaxHealth() * .15, "three balls smashed"); for (int i = 0; i < 40 && !m.stunned(); i++) step(a.w, m); check(m.stunned(), "nothing left of him, and he is at " + m.now());
+        run(a, m, 120, () -> !m.stunned()); float low = m.getHealth(); m.provoke(foe); m.begin(m.moves().get(3)); int n = run(a, m, 260, () -> { hate(m, foe); return m.now() == Boss.NONE; }); near(m.getHealth() - low, m.getMaxHealth() * .12, "three balls that came home after " + n + " ticks"); check(!m.stunned(), "whole and stunned");
+        check(1000 - foe.getHealth() > 5, "no ball hit anybody"); near(a.blow(m, foe, 10), 10, "a plain blow"); return "Meltdown came apart";
+    }
+    private static String nightcap(Arena a) {
+        for (int x = -12; x <= 12; x++) for (int z = -12; z <= 12; z++) for (int y = 0; y < 5; y++) a.w.setBlock(a.at.offset(x, y, z), Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
+        Nightcap b = a.boss("nightcap"); var foe = a.golem(0, 4); a.blow(b, foe, 5);
+        for (boolean right : new boolean[]{false, true}) {
+            rest(foe); b.provoke(foe); b.begin(b.moves().get(2)); step(b); step(b); var lights = b.props(a.w); check(lights.size() == 4, lights.size() + " lights"); check(a.blow(b, foe, 20) == 0, "hurt while it hides");
+            var one = lights.stream().filter(p -> (p.getType() == SeaBosses.LURE.type().get()) == right).findFirst().orElseThrow(); foe.snapTo(one.position()); for (int i = 0; i < 12 && !one.isRemoved(); i++) { one.damageCooldownTime = 0; one.hurtServer(a.w, a.w.damageSources().mobAttack(foe), 8); } foe.damageCooldownTime = 0; step(b); step(b);
+            check(b.stunned() == right, (right ? "the true" : "a false") + " light left it " + b.now()); if (right) check(b.props(a.w).isEmpty(), "lights stayed"); else check(foe.getHealth() < 1000, "the trick did nothing");
+        }
+        a.run(b, 120, () -> !b.stunned()); rest(foe); foe.snapTo(a.spot(0, 3)); b.provoke(foe); b.begin(b.moves().get(2)); for (int i = 0; i < 92; i++) { hate(b, foe); if (b.now() == b.moves().get(2)) for (var p : b.props(a.w)) if (p.getType() == SeaBosses.LURE.type().get()) { foe.snapTo(p.position()); foe.damageCooldownTime = 0; } step(b); }
+        check(1000 - foe.getHealth() >= BossSpec.ATTACK * 1.7, "its jaws in the dark took " + (1000 - foe.getHealth())); check(b.props(a.w).isEmpty(), "lights stayed"); return "Nightcap was caught by its light";
+    }
+    private static String toys(Arena a) {
+        var p = Mock.join(a.w, "plumber", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
+        try {
+            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); p.setYRot(0); p.setXRot(0); p.setYHeadRot(0); p.setOnGround(true);
+            LivingEntity one = a.golem(0, 4); p.setLastHurtMob(one); one.setYRot(180); one.setYHeadRot(180);
+            for (Object[] o : new Object[][]{{"royal_decree", 24, SeaToys.GUARD}, {"extra_hands", 30, SeaToys.SLAP * 2}, {"ink_bomb", 30, 2.0}, {"timber", 16, SeaToys.TREE}, {"avalanche_ball", 20, 11.0}, {"night_light", 1, SeaToys.LAMP}}) {
+                rest(one); one.snapTo(a.spot(0, 4)); one.setYRot(180); one.setYHeadRot(180); p.snapTo(a.spot(0, 0)); p.setYRot(0); p.setYHeadRot(0); p.setXRot(0); use(a, p, (String) o[0]);
+                for (int i = 0; i < (int) o[1]; i++) { SeaGear.pass(); one.damageCooldownTime = 0; for (Minion m : a.w.getEntitiesOfClass(Minion.class, new AABB(a.at).inflate(30))) m.tick(); }
+                double did = 1000 - one.getHealth(), want = (double) o[2]; check(did > want * .7 && did < want * 2.2, o[0] + " did " + did + " instead of " + want); done++; for (int i = 0; i < 130; i++) SeaGear.pass();
+            }
+            p.setHealth(4); use(a, p, "pull_yourself_together"); pass(32); near(p.getHealth(), 4 + (p.getMaxHealth() - 4) * SeaToys.MEND, "pulled together he has"); done++;
+            p.setXRot(40); use(a, p, "plunger"); pass(2); check(p.getDeltaMovement().length() > .2, "the plunger did not pull"); done++; pass(40); rest(one); use(a, p, "glow_jar"); check(one.hasEffect(MobEffects.GLOWING), "no glow"); done++;
+            for (String food : List.of("sardine_snack", "packed_lunch", "hot_cocoa")) { var s = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", food))); p.getFoodData().setFoodLevel(5); check(s.has(net.minecraft.core.component.DataComponents.FOOD), food + " cannot be eaten"); s.finishUsingItem(a.w, p); check(p.getFoodData().getFoodLevel() > 5, food + " filled nobody"); done++; }
+            return done + " more things work";
+        } finally { Mock.leave(p); }
     }
 
     private static String gear(Arena a) {

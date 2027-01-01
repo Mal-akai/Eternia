@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IBI",
+    " S ",
+    " C "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:iron_block",
+    "S": "minecraft:stick",
+    "C": "eternia:suction_cup"
+  },
+  "result": {
+    "id": "eternia:pocket_anchor",
+    "count": 1
+  }
+}
