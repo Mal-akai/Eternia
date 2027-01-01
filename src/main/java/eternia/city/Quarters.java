@@ -16,7 +16,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
  *  Like the rest of the city it is drawn one column at a time, so each method decides from its coordinates alone what stands there. */
 final class Quarters {
     private Quarters(){}
-    private static final int FLAGS=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE|Block.UPDATE_SKIP_ON_PLACE;
     private static final Direction N=Direction.NORTH,E=Direction.EAST,S=Direction.SOUTH,W=Direction.WEST;
 
     /** One column of the city. X and Z are city coordinates, height 0 is the street. */
@@ -24,7 +23,7 @@ final class Quarters {
         final ServerLevel l; final int wx,y,wz,X,Z; private final int turn;
         Pen(ServerLevel l,int wx,int y,int wz,int X,int Z){this.l=l;this.wx=wx;this.y=y;this.wz=wz;this.X=X;this.Z=Z;turn=CityPlan.turn(X,Z);}
         Direction dir(Direction d){for(int i=0;i<turn;i++)d=d.getClockWise();return d;}
-        void put(int h,BlockState s){l.setBlock(new BlockPos(wx,y+h,wz),s,FLAGS);}
+        void put(int h,BlockState s){Builders.lay(l,new BlockPos(wx,y+h,wz),s);}
         void put(int h,Block b){put(h,b.defaultBlockState());}
         void put(int h,String id){put(h,Building.block(id));}
         void put(int h,String id,Direction d){put(h,Building.facing(id,d));}

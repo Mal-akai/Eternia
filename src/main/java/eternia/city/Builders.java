@@ -1,6 +1,10 @@
 package eternia.city;
 
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import eternia.city.town.Town;
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -51,5 +55,19 @@ public final class Builders {
     public static boolean busy(MinecraftServer server) {
         var l = server.overworld();
         return l != null && (Capital.generating(l) || Town.working(l));
+    }
+
+    private static boolean told;
+    /** Tells whoever started a new server, on its console, when players can come. */
+    public static void register() {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> told = false);
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
+            var server = e.getServer();
+            if (!server.isDedicatedServer() || server.getTickCount() % 40 != 20) return;
+            boolean busy = busy(server);
+            if (busy != told) LogUtils.getLogger().info(busy ? "ETERNIA: the six cities of this new world are being built. It takes a few minutes. Best let nobody in yet."
+                    : "ETERNIA: all six cities are finished. Players can join now.");
+            told = busy;
+        });
     }
 }

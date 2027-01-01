@@ -102,7 +102,7 @@ public final class Panel {
             if (e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) history(p, e.getFace() == null ? e.getPos() : e.getPos().relative(e.getFace()));
             e.setCanceled(true);
         });
-        Staff.register(); Keep.register(); Party.register(); Breather.register();
+        Staff.register(); Keep.register(); Party.register(); eternia.city.Builders.register();
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) PanelClient.install(bus);
     }
 
