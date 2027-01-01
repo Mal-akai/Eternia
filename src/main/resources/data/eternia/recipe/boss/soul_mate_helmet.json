@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:soul_lace",
+    "S": "eternia:tarnished_vow",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:soul_mate_helmet",
+    "count": 1
+  }
+}

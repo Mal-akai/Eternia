@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:fireproof_peel",
+    "S": "eternia:magma_starch",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:hot_potato_helmet",
+    "count": 1
+  }
+}

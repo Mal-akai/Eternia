@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GRG",
+    "GCG",
+    "H H"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "R": "minecraft:redstone_block",
+    "C": "minecraft:clock",
+    "H": "eternia:hour_sand"
+  },
+  "result": {
+    "id": "eternia:snooze_button",
+    "count": 1
+  }
+}
