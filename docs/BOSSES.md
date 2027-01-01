@@ -49,6 +49,20 @@ All of them keep the rules every boss keeps: calm until hit, 320 health and atta
 
 Each also leaves two materials, a trophy (counts as an apex part in smithing), things from its home, and in 15 of 100 fights a weapon that can also be made from the materials: Royal Hayfork, Tusk Cleaver, Tongue Lash, Spine Saber, Cairn Hammer. Five things to use up are made from the rest: Crow Call, Truffle Stew, Leap Cream, Bloom Water, Stone Soup. Every group gets one prize per fighter, up to 4.
 
+## Bosses of water and ice
+
+The same rules as on land. Voltaire floats on the water and sinks after divers; **bring a boat**. Names, numbers and items are Claude's and *provisional*.
+
+| Boss | Where | What only this one does | What beats it | Prize |
+| --- | --- | --- | --- | --- |
+| **Gulpepper**, the Bottomless | rivers | Breathes everything in and **swallows a fighter whole** for 4.5 seconds | Let it breathe in something **nasty** (rotten flesh, pufferfish, spider eye, gunpowder, lit TNT), or hit it **3 times from the inside** | **Spit Take**: pull foes in, swallow shots, blow it all back |
+| **Voltaire**, the Shocking Truth | oceans | Puts everything that touches **water or ground** within 22 blocks under power, and sheds **bouncing jelly pads** first | Be **in the air, on a pad or in a boat** when it lets go. If it catches nobody it shorts itself out | **Live Wire**: lightning that jumps to 4 foes |
+| **Southpaw**, Undefeated Since Breakfast | beaches | **Boxes**: the glove that swells comes next. A Balance bar | Parries count 2, guards and dodges 1; at 6 it sees stars. Meeting the **big swing** does it at once (that one breaks a guard) | **The Left Hook**: every third patient strike bangs again for 60% |
+| **Brrtha**, the Cold Shoulder | snowy forests, slopes | Wears four **plates of ice** (65% less harm) and **freezes them back on** | **Heavy strikes**, plunges, explosions, or luring her charge into something solid: one plate each. A heavy strike also stops the freezing | **Cold Shoulder**: three plates, each takes 60% off a blow |
+| **Finn**, Not a Dolphin | ice plains, ice spikes, frozen shores | **Swims through solid ground**. Only the fin shows (65% less harm) | **Step out of the circle** when it dives: it misses and lies there | **Thin Ice**: 1.2 seconds under the ground, untouchable, then burst out |
+
+Each leaves two materials, a trophy (an apex part in smithing), things from its home, and in 15 of 100 fights one of the things made from its materials. Made from the materials: Whisker Rod, Hearty Gumbo, Jelly Pad, Bottled Bolt, Chitin Knuckles, Smelling Salts, Brrtha's Scarf (the cold can't tire or freeze you), Snow Globe, Ice Breaker, Ice Skates (water freezes under your feet). What Gulpepper can't stomach is the item tag `eternia:boss/nasty`. Code: `SeaBosses`, `SeaGear`, one class per fight; launch check `SeaTest`.
+
 ## Bosses of dungeons, cities and storms
 
 The same rules, the same strength. The first three **never leave their room**: they wait in every new crypt, labyrinth and sealed vault. Names, numbers and items are Claude's and *provisional*.

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " T ",
+    "TTT",
+    " S "
+  ],
+  "key": {
+    "T": "eternia:icebound_tooth",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:ice_breaker",
+    "count": 1
+  }
+}

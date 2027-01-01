@@ -95,7 +95,7 @@ public final class Exposure {
     static boolean sheltered(ServerLevel l, ServerPlayer p) { return !l.canSeeSky(p.blockPosition().above()); }
 
     static boolean warmClothes(ServerPlayer p) {
-        if (eternia.story.Story.holdsLight(p)) return true;
+        if (eternia.story.Story.holdsLight(p) || eternia.boss.SeaGear.scarfed(p)) return true;
         int n = 0;
         if (p.getItemBySlot(EquipmentSlot.HEAD).is(Items.LEATHER_HELMET)) n++;
         if (p.getItemBySlot(EquipmentSlot.CHEST).is(Items.LEATHER_CHESTPLATE)) n++;

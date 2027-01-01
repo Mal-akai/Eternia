@@ -11,6 +11,18 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **30 new items**: materials, trophies, five weapons and five things to eat or use, with recipes.
 - They come by themselves, near you, from the second day on. A message tells you where. **Calm until you hit them.**
 
+# Five bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
+
+- **Gulpepper, the Bottomless** (rivers). It **swallows you whole**. Hit it from the inside, or feed it something **nasty**.
+- **Voltaire, the Shocking Truth** (oceans). It electrifies the **whole sea**. Jump on its **jelly pads** or stay in your **boat**.
+- **Southpaw** (beaches). A shrimp who **boxes**. Watch the **glove that swells**.
+- **Brrtha, the Cold Shoulder** (snowy forests). **Heavy strikes** crack her ice, and so does a wall.
+- **Finn, Not a Dolphin** (ice plains). A shark that swims **through the ground**. **Step out of the circle** and it lies there.
+- **Each leaves a special item** for every player who fought: a giant gulp, jumping lightning, a glove that hits twice, plates of ice, a dive under the ground.
+- **30 new items**: materials, trophies, a fishing rod, skates, a scarf against the cold, a blizzard in a globe and more, with recipes.
+
 # Five bosses of dungeons, cities and storms — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
