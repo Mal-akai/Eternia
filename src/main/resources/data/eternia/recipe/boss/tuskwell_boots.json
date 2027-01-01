@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:walrus_ivory",
+    "S": "eternia:knightly_whisker"
+  },
+  "result": {
+    "id": "eternia:tuskwell_boots",
+    "count": 1
+  }
+}

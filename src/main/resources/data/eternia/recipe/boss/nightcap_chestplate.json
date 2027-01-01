@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:needle_tooth",
+    "S": "eternia:lantern_gland",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:nightcap_chestplate",
+    "count": 1
+  }
+}

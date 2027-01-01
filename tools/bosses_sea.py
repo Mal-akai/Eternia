@@ -754,6 +754,8 @@ G.boss('plie', 'Plié', plie, {
     [shaped('dancing_slippers', ['R R', 'RIR'], R='silk_ribbon', I='minecraft:iron_ingot'), shaped('quill_fencer', ['Q', 'Q', 'I'], Q='swan_quill', I='minecraft:iron_ingot'), shapeless('feather_fan', 'swan_quill', 'swan_quill', 'silk_ribbon', 'minecraft:stick', count=3)],
     repairs={'ribbon': ['silk_ribbon'], 'swan_quill': ['swan_quill']})
 
+import armour_sea; armour_sea.add(G)
+
 if __name__ == '__main__':
     G.main()
     write(DATA / 'tags/item/boss/nasty.json', {'replace': False, 'values': ['minecraft:' + i for i in 'tnt tnt_minecart pufferfish poisonous_potato spider_eye fermented_spider_eye rotten_flesh magma_block gunpowder fire_charge wither_rose lava_bucket blaze_powder'.split()]})

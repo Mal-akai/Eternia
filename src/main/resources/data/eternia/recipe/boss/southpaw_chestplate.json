@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:rainbow_chitin",
+    "S": "eternia:champions_tape",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:southpaw_chestplate",
+    "count": 1
+  }
+}

@@ -1,3 +1,10 @@
+# Armour from the bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: loot related to each boss. Every set: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-water-and-ice).
+
+- **Fifteen armour sets, 60 pieces**, made from what the sea and ice bosses drop: a palm tree hat, a shark's jaw, a tutu, boxing gloves, a lobster chef's whites and ten more.
+- **Wear all four pieces** of one set for its trick. Meltdown's brings you back from **one deadly blow every 5 minutes**. Thermidor's makes you **fireproof**. Finn's makes your **first hit 40% stronger**.
+
 # Five more bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
