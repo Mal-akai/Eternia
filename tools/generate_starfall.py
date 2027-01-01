@@ -107,40 +107,40 @@ def block():
     write('blockstates/star_fragment.json', {'variants': {f'heat={h}': {'model': 'eternia:block/star_fragment_' + ('cold' if h == 0 else 'warm' if h < 7 else 'hot')} for h in range(13)}})
 
 def sheet():
-    """1024x1024. The places below are in quarters of a pixel's count: 256 across, as eternia.vfx.StarfallFx reads them."""
+    """512x512 of pixel art. The places below count 256 across, two pixels each, as eternia.vfx.StarfallFx reads them."""
     import numpy as np
     from scipy.ndimage import distance_transform_edt, gaussian_filter
     import generate_breath_fx as cartoon
-    from generate_breath_fx import S, xx, yy, C, cel, cut, poly, star, flare, inked, art, ramp as tone_ramp
-    out = np.zeros((1024, 1024, 4), np.uint8)
-    def put(x, y, pic): out[y * 4:y * 4 + pic.shape[0], x * 4:x * 4 + pic.shape[1]] = pic
+    from generate_breath_fx import S, xx, yy, C, cel, cut, poly, crisp, painted, pixel, shades, ramp as tone_ramp
+    out = np.zeros((512, 512, 4), np.uint8)
+    def put(x, y, pic): out[y * 2:y * 2 + pic.shape[0], x * 2:x * 2 + pic.shape[1]] = pic
+    def toned(k, m, tones): return np.dstack([shades(tones)[np.clip(np.round(k * 2), 0, 8).astype(int)], m * 255]).astype(np.uint8)   # k from 0, darkest, to 4
     glow = [rgb(c) for c in (0x1b1250, 0x2f5bff, 0x2fd0ff, 0xa8f7ff, 0xffffff)]; gold = [rgb(c) for c in (0x7a2a78, 0xff7fb0, 0xffcf5a, 0xfff3b8, 0xffffff)]
     # Fire: four panels of 64x128, more and more torn. White and greys, because the bands colour it. Repeats up and down.
     g = np.random.default_rng(77); thick, light, line = cartoon.flow('fire', g); light = light / (np.abs(light).std() * 2); r = cartoon.rank(gaussian_filter(thick, 1, mode='wrap')); q = cartoon.P
     for k, cover in enumerate((1, .82, .64, .44)):
         on = np.tile(r > 1 - cover, (3, 3)); d = distance_transform_edt(on)[q:2 * q, q:2 * q] if cover < 1 else np.full((q, q), 99.); away = distance_transform_edt(~on)[q:2 * q, q:2 * q]
         v = .90 + .09 * np.round(np.clip(light, -1.2, 1.2) * 3) / 3 + .3 * line; v = np.where(d < 3, .62, np.where(d < 7, 1, v)); v = np.clip(gaussian_filter(v, .6, mode='wrap'), .4, 1)
-        pic = np.dstack([v * 255] * 3 + [np.clip(.1 + (d - away) * .3, 0, 1) * 255]).astype(np.uint8); put(k * 64, 0, np.concatenate([pic, pic]))
-    # 32x32 pictures. 0 and 1: a cool and a golden star, four long rays and four short ones.
+        pic = np.dstack([v * 255] * 3 + [np.clip(.1 + (d - away) * .3, 0, 1) * 255]).astype(np.uint8); put(k * 64, 0, crisp(np.concatenate([pic, pic]), [(v, v, v) for v in (110, 150, 190, 225, 255)]))
+    # 32x32 pictures. 0 and 1: a cool and a golden glint, fine uneven rays.
     for n, tones in enumerate((glow, gold)):
-        a, b = np.abs(xx - 16) / 15.4, np.abs(yy - 16) / 15.4; c, e = np.abs(xx + yy - 32) / 15, np.abs(xx - yy) / 15; k = np.minimum(a ** .5 + b ** .5, c ** .55 + e ** .55 + .22)
-        put(n * 32, 128, cut(np.dstack([tone_ramp(tones, np.interp(k, (0, .55, .8, .93, 1.02), (4.4, 4, 3, 2, .8))), (k < 1.02) * 255.])))
+        pixel.M = 64; t, m = pixel.flare(6 + n)[5]; pixel.M = 96; put(n * 32, 128, toned(t / 7 * 4, m, tones))
     # 2 and 3: splinters of the crust, faceted, glowing at one end.
     crust = [rgb(c) for c in (0x120f26, 0x2d2851, 0x433c6e, 0x6f66a6, 0xb9b0f0)]
     for n in (2, 3):
         g = np.random.default_rng(n); m = poly([(16 + math.cos(i * .7) * g.uniform(8, 14), 16 + math.sin(i * .7) * g.uniform(10, 15)) for i in range(9)]); d, s, who, ox, oy = cartoon.cells(16, g); facet = g.uniform(0, 1, 16)[who] * .6 + .4 - .02 * (s - d < 3) * 20
-        cold, hot = cel(m, crust, facet - (xx + yy) / 90, None, .12), cel(m, glow, .3 + facet * .3 + yy / 40, None, .1); k = S(yy + 3 * cartoon.GRAIN[n], 17, 21)[..., None]; put(n * 32, 128, cut(cold * (1 - k) + hot * k))
+        cold, hot = cel(m, crust, facet - (xx + yy) / 90, None, .12), cel(m, glow, .3 + facet * .3 + yy / 40, None, .1); k = S(yy + 3 * cartoon.GRAIN[n], 17, 21)[..., None]; put(n * 32, 128, np.where(k[::4, ::4] > .5, crisp(cut(hot), glow), crisp(cut(cold), crust)))
     # 4 to 7: smoke that rolls up and comes apart.
     night = [rgb(c) for c in (0x1b1250, 0x33248a, 0x5a45c0, 0x9a90f4, 0xd8f4ff)]
-    for n in range(4): heat, a = art('smoke', (4, 7, 9, 11)[n], 4, 4); lo, hi = np.percentile(heat[a > .3], (3, 98)); put(128 + n * 32, 128, cut(inked(np.clip((heat - lo) / (hi - lo), 0, 1), a, night, .3, .6)))
+    for n in range(4): t, m = painted('boom_1')[(8, 10, 12, 13)[n]]; put(128 + n * 32, 128, toned(np.where(t > 7, (t - 8) / 7 * 3.4, 1.5 + t / 7 * 2.5), m, night))
     # 64x64 at (0, 160): the burning stone's skin. Dark pitted plates, white-hot cracks with fire creeping out of them.
     g = np.random.default_rng(5); d, s, who, ox, oy = cartoon.cells(26, g); gap = s - d + 3 * cartoon.tiled(q, q, 8, 8, g, 4); lit = -(ox + oy) / 40 + .3 * cartoon.tiled(q, q, 14, 14, g, 4)
-    skin = np.where((gap < 9)[..., None], tone_ramp(glow, np.interp(gap, (0, 3, 6, 9), (4, 4, 2.6, 1.2))), tone_ramp(crust, 1.6 + 1.3 * lit + g.uniform(-.5, .5, 26)[who])); put(0, 160, np.dstack([skin, np.full((q, q), 255)]).astype(np.uint8))
+    skin = np.where((gap < 9)[..., None], tone_ramp(glow, np.interp(gap, (0, 3, 6, 9), (4, 4, 2.6, 1.2))), tone_ramp(crust, 1.6 + 1.3 * lit + g.uniform(-.5, .5, 26)[who])); put(0, 160, crisp(np.dstack([skin, np.full((q, q), 255)]).astype(np.uint8), crust[:3] + glow[1:]))
     # 64x64 at (64, 160) and (192, 160): the flash of the landing, drawn twice. At (128, 160): a round soft light. (240, 240): plain white.
     for n, x in enumerate((64, 192)):
-        f = flare('light', n, glow); near = distance_transform_edt(f[..., 3] == 0, return_indices=True)[1]; f[..., :3] = f[..., :3][near[0], near[1]]; put(x, 160, np.clip(f, 0, 255).astype(np.uint8))
-    k = np.clip(1 - np.hypot(xx - 16, yy - 16) / 16, 0, 1); put(128, 160, np.dstack([np.full((C, C, 3), 255), 255 * k * k * (3 - 2 * k)]).astype(np.uint8))
-    out[224 * 4:, 224 * 4:] = 255; save(Image.fromarray(out, 'RGBA'), 'fx/starfall.png')
-    (root / 'textures/fx/starfall.png.mcmeta').write_text('{ "texture": { "blur": true, "clamp": true } }\n')
+        pixel.M = 128; t, m = pixel.flare(8 + n)[5]; pixel.M = 96; m[[0, -1]] = False; m[:, [0, -1]] = False; put(x, 160, toned(t / 7 * 4, m, glow))
+    k = np.clip(1 - np.hypot(xx - 16, yy - 16) / 16, 0, 1); put(128, 160, np.dstack([np.full((C, C, 3), 255), 255 * k * k * (3 - 2 * k)]).astype(np.uint8)[::2, ::2])
+    out[224 * 2:, 224 * 2:] = 255; save(Image.fromarray(out, 'RGBA'), 'fx/starfall.png')
+    (root / 'textures/fx/starfall.png.mcmeta').write_text('{ "texture": { "blur": false, "clamp": true } }\n')
 
 block(); sheet()
