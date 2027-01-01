@@ -186,6 +186,7 @@ public final class Duel {
     /** Ends a fight; without a winner it is a draw. */
     private static void finish(Fight f, ServerPlayer winner, String how) {
         FIGHTS.remove(f.a.getUUID()); FIGHTS.remove(f.b.getUUID());
+        Clash.duelled(f.a, f.b, winner);
         restore(f.a, f.healthA); restore(f.b, f.healthB);
         int now = f.a.level().getServer().getTickCount();
         TRUCES.values().removeIf(until -> until <= now); TRUCES.put(java.util.Set.of(f.a.getUUID(), f.b.getUUID()), now + TRUCE);

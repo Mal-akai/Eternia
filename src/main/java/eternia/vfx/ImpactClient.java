@@ -26,6 +26,7 @@ public final class ImpactClient {
     public static java.util.function.LongSupplier clock = System::nanoTime;
 
     public static void receive(ImpactFrame f) {
+        if (f.strength() <= 0) { bump = clock.getAsLong(); push = 1.3f; return; }
         start = clock.getAsLong(); strength = f.strength(); rgb = f.rgb() & 0xffffff;
         angle = (float) (Math.random() * Math.PI * 2);
     }

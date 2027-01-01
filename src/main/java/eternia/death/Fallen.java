@@ -63,6 +63,8 @@ public final class Fallen {
 
     /** Share of the Tao held that stays with the body, and runs that may fail before it comes home anyway. */
     static final double TAO = .2;
+    /** Ticks of safety after waking up from a death at a player's hands. */
+    static final int WOKEN = 200;
     public static final int TRIES = 3;
     /** Deaths this close together (ticks) make the Reaper faster, up to this many steps. */
     static final int MEMORY = 20 * 60 * 20, WORST = 4;
@@ -86,6 +88,8 @@ public final class Fallen {
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && real(p)) dying(p); });
         bus.addListener(EventPriority.LOWEST, (LivingDropsEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && real(p)) fall(p, e); });
         bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (!(e.getEntity() instanceof ServerPlayer p) || e.isEndConquered() || bodies(p).isEmpty()) return; var b = list(p).get(0); if (zone(b) == Zones.Zone.SAFE) return; if (Loot.held(p, b) > 0) tell(p, Loot.told(p, b)); else GREET.put(p, 30); });
+        // Whoever killed them may be waiting at their bed.
+        bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !e.isEndConquered() && eternia.combat.Clash.slain(p) && Zones.of(p) != Zones.Zone.SAFE) { SoulRun.shield(p, WOKEN); tell(p, "**Nobody can hurt you for " + WOKEN / 20 + " seconds.** {-Attack, and it ends.}"); } });
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !bodies(p).isEmpty()) tell(p, KEY, "**Your body is still waiting for you.** Press ", " to get it back."); });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Loot.left(p); Dogs.gone(p); for (var b : list(p)) hide(p, b); SAFE.remove(p.getUUID()); } });
         bus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) tick(p); });

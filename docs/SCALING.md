@@ -46,6 +46,8 @@ The test fails if one skill takes more than 45% of an equal's health, or if a ne
 
 **Always-on buffs** ([ABILITY_BUFFS.md](ABILITY_BUFFS.md)) may not decide a duel between equals. The same test tries every set: the best defence makes the shortest fight last **1.38 times** as long, the best attack ends it in **0.85** of the time. It fails above 1.4 or below 0.7. Fire and cold buffs count only against that element and are not in this measure.
 
+**No burst decides it:** within 2 seconds one player takes at most half of another's full health, and what goes beyond that counts a quarter. The times above are for blow after blow with no defence; breath, dodges and guards make a real fight longer ([COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#fights-between-players)).
+
 ## Monsters
 
 - **Key dungeons:** a setting left over from another mod made monsters hit 3 times and guardians 4 times as hard as written, so a Common monster dealt 15 and its guardian 32 to a player with 20 health. Both are 1 now. An untouched `balance.json` in an old world is updated; an edited one is left alone.

@@ -68,7 +68,7 @@ public final class GuardTest {
         var at = new BlockPos(8, l.getMaxY() - 40, 8);
         a = Mock.join(l, "red", at.getX() + .5, at.getY(), at.getZ() - 1.5); b = Mock.join(l, "blue", at.getX() + .5, at.getY(), at.getZ() + .5);
         try {
-            for (var p : List.of(a, b)) p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+            for (var p : List.of(a, b)) { p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40); p.tickCount += 200; }   // the clock is turned back further down
             // A sword held up stops shots, not blows.
             ready(Items.IRON_SWORD); raise(20);
             check("a held sword lets a blow through", blow() > 0 && Guard.bar(b) == 100, b.getHealth());

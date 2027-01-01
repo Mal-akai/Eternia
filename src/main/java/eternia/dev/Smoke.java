@@ -51,6 +51,8 @@ public final class Smoke {
     private static final boolean STORY = System.getenv("STORY_ONLY") != null;
     /** The same for the land and the Chronicle: {@code LAND_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean LAND = System.getenv("LAND_ONLY") != null;
+    /** The same for fights between players: {@code FIGHT_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean FIGHTS = System.getenv("FIGHT_ONLY") != null;
     /** The same for settlements: {@code SETTLE_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean SETTLE = System.getenv("SETTLE_ONLY") != null;
     /** The same for what abilities do beyond the fight: {@code ABILITY_ONLY=1 ./gradlew runServer -Psmoke}. */
@@ -66,7 +68,7 @@ public final class Smoke {
         if (LAND) { LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (SETTLE) { LOG.info("Eternia smoke: {}", eternia.settle.SettleTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line); e.getServer().halt(false); return; }
-        if (DEMONS || PLAYTEST || BODIES || ABILITIES) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
+        if (DEMONS || PLAYTEST || BODIES || ABILITIES || FIGHTS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         if (JACKALS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); for (int i = Integer.parseInt(System.getenv("JACKAL_ONLY")); i > 0; i--) LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         MessageTest.listen();
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
@@ -103,6 +105,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(e.getServer().overworld(), new net.minecraft.core.BlockPos(-3000, 64, -3000)));
         LOG.info("Eternia smoke: {}", eternia.world.DisasterTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.combat.GuardTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.combat.ClashTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.vesper.Vesper.smoke(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.economy.Money.smoke(e.getServer().overworld()));
         LOG.info("Eternia smoke: summoned rig_test at spawn");
@@ -294,6 +297,7 @@ public final class Smoke {
     private static void tick(ServerTickEvent.Post e) {
         if (!demonsTested && e.getServer().isDedicatedServer() && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {
             demonsTested = true;
+            if (FIGHTS) { LOG.info("Eternia smoke: {}", eternia.combat.GuardTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.combat.ClashTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.unique.CataclysmTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.unique.FourthLawTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.unique.LastLawTest.test(e.getServer().overworld()));
