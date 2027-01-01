@@ -152,8 +152,10 @@ public final class DeathTest {
             a.teleportTo(room, .5, 100, .5, Set.of(), 0, 0, true); a = die(a); body = Fallen.list(a).get(0);
             check(body.getStringOr("dim", "").equals("minecraft:overworld") && Fallen.zone(body) == Zones.Zone.SAFE, "left in " + body.getStringOr("dim", "")); body.putInt("zone", 1); step(a, 25);
             stage = "a friend"; a.teleportTo(l, AT.getX() + 300, AT.getY(), AT.getZ(), Set.of(), 0, 0, true);
-            l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(AT), 1); step(a, 25);   // a slow computer may still be waking the friend's chunk
-            check(!l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, new net.minecraft.world.phys.AABB(AT).inflate(8)).isEmpty(), "a friend beside it can't see the body while its owner is far away");
+            l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(AT), 1);
+            // A body is only laid down where the world ticks, and on a slow computer that comes a moment after its creatures have loaded.
+            long late = System.nanoTime() + 20_000_000_000L; l.getServer().managedBlock(() -> l.isPositionEntityTicking(AT) || System.nanoTime() > late); step(a, 25);
+            check(!l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, new net.minecraft.world.phys.AABB(AT).inflate(8)).isEmpty(), "a friend beside it can't see the body while its owner is far away" + ", ticking " + l.isPositionEntityTicking(AT) + ", friend at " + b.position());
             check(eternia.progress.Abilities.foes(b, 24).stream().noneMatch(Fallen::figure), "a body counts as a foe");
             go(a, 4.5); Fallen.found(b, a, body); check(packed(a) && !Fallen.waiting(a), "the friend kept it");
 
