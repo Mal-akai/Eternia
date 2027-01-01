@@ -31,7 +31,7 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 /**
  * A practice fight against a trainer or a watch captain, first to five touches, with the rules of a fight between players:
- * breath, parry, dodge, quick against heavy against guard. Nobody loses a heart. Their strikes are real blows to the
+ * Stamina, parry, dodge, quick against heavy against guard. Nobody loses a heart. Their strikes are real blows to the
  * guard and the dodge, and become a touch where the damage would be; blows on them are judged here, since citizens can't
  * be hurt. Rules: docs/COMBAT_MECHANICS.md.
  */
@@ -75,7 +75,7 @@ public final class Spar {
 
     static void register() {
         var bus = NeoForge.EVENT_BUS;
-        // After breath was paid and a reeling fighter was held back.
+        // After Stamina was paid and a reeling fighter was held back.
         bus.addListener(EventPriority.LOW, (AttackEntityEvent e) -> {
             if (!(e.getTarget() instanceof Citizen c) || !(e.getEntity() instanceof ServerPlayer p) || !(BOUTS.get(c) instanceof Bout b)) return;
             e.setCanceled(true);
@@ -251,7 +251,7 @@ public final class Spar {
     static void struck(Citizen c, Bout b, float full, boolean heavy) {
         var p = b.p;
         if (b.age < START || b.safe > 0) return;
-        if (!heavy && full < .85f || Guard.down(p)) {
+        if (!heavy && full < .85f || Guard.reeling(p)) {
             b.rushed++; Guard.sound(c, SoundEvents.PLAYER_ATTACK_WEAK, 1, 1);
             if (b.rushed % 3 == 1) c.call("Too soft! Wait for your weapon.", 50);
             return;

@@ -110,6 +110,17 @@ public final class PlayerPoints {
     public static double circuitWard(ServerPlayer p) { return Circuits.ward(d(p)); }
     /** Using a Stamina skill trains the body, and a Mana skill trains Magika (see {@link Training}). */
     public static boolean payStamina(ServerPlayer p, int n) { boolean ok = Cultivation.payStamina(d(p), n); if (ok) { dirty(p); if (n > 0) Training.exercise(p, Training.Kind.BODY); } return ok; }
+    /** What is left of a player's Stamina, 0 to 100. */
+    public static float vigor(ServerPlayer p) { return 100f * stamina(p) / Math.max(1, staminaMax(p)); }
+    /**
+     * A fight move takes this many hundredths of the whole Stamina, or what is left of it: a share, so a new player and a
+     * veteran can do equally much. It teaches the body nothing by itself, or dodging on the spot would earn points.
+     */
+    public static void exert(ServerPlayer p, float percent) {
+        var d = d(p); int had = Cultivation.stamina(d);
+        d.putInt("stamina", Math.max(0, had - Math.max(1, Math.round(Cultivation.staminaMax(d) * percent / 100))));
+        d.putLong("lastExertion", Meditation.clock(p)); dirty(p);
+    }
     public static boolean payMana(ServerPlayer p, int n) { boolean ok = Cultivation.payMana(d(p), n); if (ok) { dirty(p); if (n > 0) Training.exercise(p, Training.Kind.MAGIKA); } return ok; }
     /** A lesson from a teacher: worth this many exercises at once. Returns false if it teaches this soul nothing. */
     public static boolean lesson(ServerPlayer p, boolean magika, int worth) {

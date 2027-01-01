@@ -45,19 +45,19 @@ public final class Moves {
     private Moves() {}
     public static final String KEY = "key.eternia.dodge";
 
-    /** What a dodge costs, the least that must be left for it (the client knows the bar in steps of five), and ticks between two. */
-    static final float DASH = 28, LEAST = 25;
+    /** What a dodge costs in hundredths of the Stamina, and ticks between two. */
+    static final float DASH = 10;
     static final int DASH_WAIT = 14;
     /** Ticks in which nothing touches the dodger, and blocks a tick at the start of the step. */
     static final int SAFE = 7;
     static final double SPEED = 1.1;
     /** Given back for a dodge that something would have hit. */
-    static final float GAIN = 20;
+    static final float GAIN = 6;
 
     /** Ticks the button is held before a wind-up begins, the shortest wind-up, the longest, and how long one can be held ready. */
     static final int HOLD = 4, WIND = 12, WIND_MOST = 30, READY = 40;
     /** What the heavy strike does to a quick blow's damage, what it costs, and what calling it off costs. */
-    static final float HEAVY = 1.4f, COST = 14, FEINT = 6;
+    static final float HEAVY = 1.4f, COST = 6, FEINT = 2;
     private static final double SLOW = -.35;
     private static final Identifier SLOWED = Identifier.fromNamespaceAndPath("eternia", "winding_up");
 
@@ -66,7 +66,7 @@ public final class Moves {
         static final StreamCodec<RegistryFriendlyByteBuf, Dash> CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, Dash::x, ByteBufCodecs.FLOAT, Dash::z, Dash::new);
         @Override public Type<Dash> type() { return TYPE; }
     }
-    static final int WINDUP = 0, STRIKE = 1, LET_GO = 2, MISS = 3;
+    static final int WINDUP = 0, STRIKE = 1, LET_GO = 2;
     public record Wind(int what, int target) implements CustomPacketPayload {
         public static final Type<Wind> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "heavy"));
         static final StreamCodec<RegistryFriendlyByteBuf, Wind> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Wind::what, ByteBufCodecs.VAR_INT, Wind::target, Wind::new);
@@ -96,7 +96,7 @@ public final class Moves {
         r.playToServer(Dash.TYPE, Dash.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dash(p); });
         r.playToServer(Wind.TYPE, Wind.CODEC, (m, c) -> {
             if (!(c.player() instanceof ServerPlayer p)) return;
-            switch (m.what) { case WINDUP -> wind(p); case STRIKE -> strike(p, p.level().getEntityOrPart(m.target)); case LET_GO -> letGo(p, true); case MISS -> Clash.missed(p); default -> {} }
+            switch (m.what) { case WINDUP -> wind(p); case STRIKE -> strike(p, p.level().getEntityOrPart(m.target)); case LET_GO -> letGo(p, true); default -> {} }
         });
     }
 
@@ -115,13 +115,13 @@ public final class Moves {
 
     static boolean dash(ServerPlayer p) {
         var s = STEPS.get(p);
-        // The client has checked this too; two ticks of grace for what lag bunches up.
-        if (!nimble(p) || Guard.reeling(p) || Guard.down(p) || Guard.poise(p) < LEAST || s != null && p.tickCount - s.at < DASH_WAIT - 2) return false;
+        // The client has checked this too; two ticks and a little Stamina of grace for what it can't know yet.
+        if (!nimble(p) || Guard.reeling(p) || Guard.left(p) < DASH * .6f || s != null && p.tickCount - s.at < DASH_WAIT - 2) return false;
         STEPS.put(p, s = new Step()); s.at = p.tickCount;
         letGo(p, false);
-        if (Clash.fighting(p)) p.removeEffect(eternia.power.Status.PARALYSIS);   // a way out of every hold, paid for in breath
+        p.removeEffect(eternia.power.Status.PARALYSIS);   // a way out of every hold, paid for in Stamina
         if (p.isUsingItem()) p.stopUsingItem();
-        Guard.spend(p, Math.min(DASH, Guard.poise(p) - 1));   // a dodge never leaves you out of breath by itself
+        Guard.spend(p, DASH);
         Guard.sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, .5f, 1.7f);
         dust(p, 10);
         // To this player, a blow that landed within their delay had not landed yet when they jumped.
@@ -148,7 +148,7 @@ public final class Moves {
     /** A spell without a blow would have caught them. */
     static void slipped(ServerPlayer p, LivingEntity by) { var s = STEPS.get(p); if (s != null) untouched(p, s, p.damageSources().indirectMagic(by, by)); }
 
-    /** Something would have hit. Once per dodge that gives breath back and opens whoever struck to one harder blow. */
+    /** Something would have hit. Once per dodge that gives Stamina back and opens whoever struck to one harder blow. */
     private static void untouched(ServerPlayer p, Step s, DamageSource src) {
         if (src.getEntity() instanceof ServerPlayer by) Clash.meet(p, by);
         if (s.used) return;
@@ -185,7 +185,7 @@ public final class Moves {
     static int need(Player p) { return Mth.clamp(Mth.ceil(p.getCurrentItemAttackStrengthDelay()) - HOLD, WIND, WIND_MOST); }
 
     static boolean wind(ServerPlayer p) {
-        if (winding(p) || !p.isAlive() || p.isSpectator() || !weapon(p) || p.isUsingItem() || Guard.reeling(p) || Guard.down(p)) return false;
+        if (winding(p) || !p.isAlive() || p.isSpectator() || !weapon(p) || p.isUsingItem() || Guard.reeling(p) || Guard.left(p) < COST * .6f) return false;
         var w = new Windup(); w.at = p.tickCount; w.need = need(p); w.with = p.getMainHandItem(); w.slot = p.getInventory().getSelectedSlot();
         WINDUPS.put(p, w);
         var speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -193,12 +193,12 @@ public final class Moves {
         Guard.sound(p, SoundEvents.TRIDENT_RETURN, .7f, .6f);
         return true;
     }
-    /** Lowers the weapon again. {@code pay}: of their own will, which costs a little in a fight between players. */
+    /** Lowers the weapon again. {@code pay}: of their own will, which costs a little. */
     static void letGo(ServerPlayer p, boolean pay) {
         if (WINDUPS.remove(p) == null) return;
         var speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.removeModifier(SLOWED);
-        if (pay && Clash.fighting(p)) Guard.spend(p, FEINT);
+        if (pay) Guard.spend(p, FEINT);
     }
     /** Their wind-up was stopped. */
     static void halt(ServerPlayer p) { letGo(p, false); stall(p); }
@@ -213,7 +213,7 @@ public final class Moves {
         if (!ripe || Guard.reeling(p) || !w.held(p)) return false;
         boolean hits = at != null && at != p && at.isAttackable() && at.isAlive() && (at instanceof LivingEntity || at.isPickable()) && !(at instanceof net.minecraft.world.entity.item.ItemEntity)
             && !(at instanceof net.minecraft.world.entity.projectile.arrow.AbstractArrow) && p.isWithinAttackRange(w.with, at.getBoundingBox(), 3) && p.hasLineOfSight(at);
-        if (Clash.fighting(p) || hits && at instanceof ServerPlayer o && eternia.death.Zones.fair(p, o)) Guard.spend(p, hits ? COST : COST + Clash.WHIFF);
+        Guard.spend(p, COST);
         p.swing(InteractionHand.MAIN_HAND, w.with.getAttackAnimation(), false);
         var from = p.getEyePosition().add(0, -.35, 0).add(p.getLookAngle().scale(.5));
         eternia.vfx.SpellFx.spawn(p.level(), from, eternia.vfx.SpellFx.SLASH_FAN, 0xffe2a8, 1.7f, 7, p.getLookAngle(), 0, eternia.power.Vfx.Theme.PHYSICAL.ordinal());
