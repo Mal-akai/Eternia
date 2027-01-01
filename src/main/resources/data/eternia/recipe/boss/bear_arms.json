@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TE",
+    "TS",
+    " S"
+  ],
+  "key": {
+    "T": "eternia:great_talon",
+    "E": "eternia:sleepless_eye",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:bear_arms",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:sheet_mushroom",
+    "S": "eternia:drumskin_cap",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:morel_helmet",
+    "count": 1
+  }
+}

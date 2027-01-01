@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:oiled_paper",
+    "minecraft:pink_petals",
+    "minecraft:pink_petals",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "eternia:petal_storm",
+    "count": 3
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:balanced_stone",
+    "S": "eternia:lucky_pebble"
+  },
+  "result": {
+    "id": "eternia:wobbly_boots",
+    "count": 1
+  }
+}

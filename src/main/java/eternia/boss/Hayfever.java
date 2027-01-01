@@ -37,12 +37,12 @@ public final class Hayfever extends Boss {
         else if (m == FLURRY) {
             if (k == 1) met = 0;
             if (t != null && (k < 11 || k > 16 && k < 23 || k > 28 && k < 35)) face(t.position(), 12);
-            if (k == 14 || k == 26 || k == 38) { playSound(SoundEvents.TRIDENT_THROW.value(), 1.4f, .8f + k * .01f); rush(look(), .35); sweep(w, 5.2, 28, .75, .15); }
+            if (k == 14 || k == 26 || k == 38) { playSound(SoundEvents.TRIDENT_THROW.value(), 1.4f, .8f + k * .01f); rush(look(), .35); sweep(w, 5.2, 36, .9, .15); }
             if (k == 40 && met >= 3) { playSound(SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, 1.5f, .7f); stun(70); }
         }
         else if (m == CROWS) {
             if (t != null) face(t.position(), 10);
-            if (k == 10) { playSound(SoundEvents.PARROT_IMITATE_PHANTOM, 2, .6f); for (LivingEntity e : foes(w, 24)) for (int i = 0; i < 4; i++) { int q = i; later(1 + i * 9, () -> { if (e.isAlive()) lob(w, new Vec3(e.getX(), floor(w, e.position()), e.getZ()).add(q == 0 ? Vec3.ZERO : scatter(2)), 1.7, 18, .7, ParticleTypes.SQUID_INK, null); }); } }
+            if (k == 10) { playSound(SoundEvents.PARROT_IMITATE_PHANTOM, 2, .6f); for (LivingEntity e : foes(w, 24)) for (int i = 0; i < 4; i++) { int q = i; later(1 + i * 9, () -> { if (e.isAlive()) lob(w, new Vec3(e.getX(), floor(w, e.position()), e.getZ()).add(q == 0 ? Vec3.ZERO : scatter(2)), 1.8, 16, .8, ParticleTypes.SQUID_INK, null); }); } }
         }
         else if (m == SHUFFLE) { if (k % 3 == 0) { LandBosses.bits(w, position().add(0, 1.8, 0), Blocks.HAY_BLOCK, 20, .8); playSound(SoundEvents.GRASS_BREAK, 2, .7f); } }
         else if (m == POSE) { if (k % 30 == 10) playSound(SoundEvents.SCAFFOLDING_STEP, .8f, .6f); }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:owlbear_down",
+    "S": "eternia:great_talon"
+  },
+  "result": {
+    "id": "eternia:hootenanny_boots",
+    "count": 1
+  }
+}
