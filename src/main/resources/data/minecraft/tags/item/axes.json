@@ -24,6 +24,22 @@
   {
    "id": "eternia_dragonkind:earth_axe",
    "required": false
+  },
+  {
+   "id": "#eternia:bosses/land_axes",
+   "required": false
+  },
+  {
+   "id": "#eternia:bosses/sea_axes",
+   "required": false
+  },
+  {
+   "id": "#eternia:bosses/deep_axes",
+   "required": false
+  },
+  {
+   "id": "#eternia:bosses/high_axes",
+   "required": false
   }
  ]
 }

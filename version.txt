@@ -1,1 +1,1 @@
-0.41 Statues of heroes
+0.42 Bosses

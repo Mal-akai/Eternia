@@ -5,6 +5,22 @@
     "eternia:delta_maw_fang",
     "eternia:lattice_shard",
     "eternia:dune_crown_tusk",
-    "eternia:sky_mantle_plume"
+    "eternia:sky_mantle_plume",
+    {
+      "id": "#eternia:bosses/land_trophies",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/sea_trophies",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/deep_trophies",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/high_trophies",
+      "required": false
+    }
   ]
 }
