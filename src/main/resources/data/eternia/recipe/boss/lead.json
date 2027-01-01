@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:drum_cord",
+    "eternia:drum_cord",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "id": "minecraft:lead",
+    "count": 2
+  }
+}

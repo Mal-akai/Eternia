@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:mirror_shard",
+    "minecraft:gunpowder",
+    "minecraft:gunpowder",
+    "eternia:stone_whisker"
+  ],
+  "result": {
+    "id": "eternia:smoke_and_mirrors",
+    "count": 4
+  }
+}

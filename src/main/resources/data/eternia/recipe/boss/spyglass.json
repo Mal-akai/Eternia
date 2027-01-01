@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G",
+    "C",
+    "C"
+  ],
+  "key": {
+    "G": "eternia:mirror_shard",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "minecraft:spyglass",
+    "count": 1
+  }
+}

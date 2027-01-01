@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:soul_wick",
+    "minecraft:honeycomb",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:wake_candle",
+    "count": 4
+  }
+}

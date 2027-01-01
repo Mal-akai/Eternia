@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCN",
+    " WN",
+    "S  "
+  ],
+  "key": {
+    "C": "eternia:grave_chitin",
+    "N": "eternia:coffin_nail",
+    "W": "eternia:soul_wick",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:undertakers_spade",
+    "count": 1
+  }
+}

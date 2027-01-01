@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:thunder_core",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "eternia:bottled_thunder",
+    "count": 4
+  }
+}
