@@ -137,6 +137,9 @@ public final class CityPlan {
     public static boolean undercity(int x,int z){return archive(x,z)||grotto(x,z);}
     public static boolean stair(int x,int z){return x>=-6&&x<=-5&&z>=21&&z<=32;}
     public static int stairDepth(int z){return z-20;}
+    /** The Quiet Door at the west end of the archive (docs/STORY.md), and the free floor in front of it. */
+    public static boolean quietDoor(int x,int z){return x==-29&&z>=26&&z<=30;}
+    public static boolean quietStep(int x,int z){return x>=-28&&x<=-25&&z>=25&&z<=31;}
     /** The openings through the city wall. */
     public static boolean gate(int x,int z){return z>=-4&&z<=3&&(x<-112||x>111)||x>=-4&&x<=3&&z>111;}
     public static boolean tower(int x,int z){return Math.abs(x)<=3&&Math.abs(z)<=3;}

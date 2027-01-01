@@ -15,6 +15,8 @@ import net.minecraft.util.Mth;
 /** A player's body with room for a hat, a skirt, a cloak, a ponytail and long ears. Where each part is painted: tools/generate_citizens.py. */
 final class CitizenModel extends HumanoidModel<CitizenModel.State> {
     static final class State extends HumanoidRenderState {
+        /** The player's story waits at them. */
+        boolean story;
         Look look = Look.of(0);
         int packed, act, id;
         boolean child;

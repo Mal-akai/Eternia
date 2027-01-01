@@ -79,6 +79,7 @@ final class Talk {
     private static List<TalkSync.Option> menu(ServerPlayer p, AbstractVillager v, Persona who) {
         var out = new ArrayList<TalkSync.Option>();
         if (v instanceof Citizen c) {
+            StoryTalk.menu(p, who, out);
             if (c.sells()) out.add(o("shop", "Show me your goods", "buy and sell"));
             switch (who.role()) {
                 case "cook" -> out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time"));
@@ -132,12 +133,14 @@ final class Talk {
         if (id.startsWith("ride:")) { ride(p, v, who, id.substring(5)); return; }
         if (id.startsWith("town:")) { String said = Citizen.town.answer(p, (Citizen) v, id.substring(5)); if (said != null) show(p, v, said); else { shut(p, v); ((Citizen) v).goodbye(p); } return; }
         if (id.startsWith("civic:")) { CivicTalk.pick(p, v, who, id); return; }
+        if (id.startsWith("plot")) { StoryTalk.pick(p, v, who, id); return; }
         if (id.startsWith("ask")) { ask(p, v, who, id); return; }
         switch (id) {
             case "bye" -> { if (v instanceof Citizen c) c.say(who.line("bye", r, you(p)), 60); var with = v; shut(p, with); if (with instanceof Citizen c) c.goodbye(p); }
             case "back" -> show(p, v, who.line("chat", r, you(p)));
             case "chat" -> {
-                String line = who.line("chat", r, you(p));
+                String echo = r.nextInt(3) == 0 && who.story() != null ? eternia.story.Story.echo(p, who.story().id()) : null;
+                String line = echo != null ? echo : who.line("chat", r, you(p));
                 if (Bonds.first(p, who.key(), "chat")) line = grown(p, v, who, Bonds.CHAT, line);
                 show(p, v, line);
             }
@@ -165,6 +168,7 @@ final class Talk {
             case "more" -> tell(p, v, page.story, page.part + 1);
             case "ways" -> {
                 var options = new ArrayList<TalkSync.Option>();
+                if (who.city().equals("veyr") && eternia.story.Story.place(p) != null) options.add(o("plot:way", "To my story", ""));
                 // Whoever waits for your message comes first.
                 if (Lines.favour(Bonds.favour(p).getStringOr("id", "")) instanceof Lines.Favour f && f.carries()) options.add(o("way:to_" + f.to(), "To " + title(f.to()), ""));
                 if (Civic.letter(p) instanceof Lines.Favour f) options.add(o("way:to_" + f.to(), "To " + title(f.to()), ""));
@@ -430,16 +434,20 @@ final class Talk {
         var l = p.level();
         var to = Citizen.town == null ? null : Citizen.town.place(l, (Citizen) v, place, 0);
         if (to == null) { show(p, v, "I don't know that one."); return; }
+        light(p, Citizen.town.route(l, p.blockPosition(), to));
+        int far = (int) Math.sqrt(p.blockPosition().distSqr(to));
+        show(p, v, place(Persona.of((Citizen) v), place) + "? {+Follow the lights.} It's **" + far + " blocks** " + side(to.getX() - p.getX(), to.getZ() - p.getZ()) + ".");
+    }
+    /** Lights the way along these points, for this player only. */
+    static void light(ServerPlayer p, List<net.minecraft.core.BlockPos> through) {
         var dots = new ArrayList<Vec3>();
         Vec3 at = p.position();
-        for (var q : Citizen.town.route(l, p.blockPosition(), to)) {
+        for (var q : through) {
             var next = Vec3.atBottomCenterOf(q);
             for (double d = 0, far = at.distanceTo(next); d < far; d += 1.5) dots.add(at.lerp(next, d / far).add(0, .4, 0));
             at = next;
         }
-        TRAILS.put(p.getUUID(), new Trail(dots, l.getGameTime() + 1200));
-        int far = (int) Math.sqrt(p.blockPosition().distSqr(to));
-        show(p, v, place(Persona.of((Citizen) v), place) + "? {+Follow the lights.} It's **" + far + " blocks** " + side(to.getX() - p.getX(), to.getZ() - p.getZ()) + ".");
+        TRAILS.put(p.getUUID(), new Trail(dots, p.level().getGameTime() + 1200));
     }
     static String side(double x, double z) { return Math.abs(x) > Math.abs(z) ? x > 0 ? "east" : "west" : z > 0 ? "south" : "north"; }
     /** The lights that lead there, seen only by the one who asked, brightest just ahead. */

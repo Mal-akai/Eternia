@@ -51,6 +51,7 @@ public final class Eternia {
         eternia.rewards.Rewards.register(bus);
         eternia.guide.Guide.register(bus);
         eternia.hunt.Hunts.register(bus);
+        eternia.story.Story.register(bus);
         eternia.fun.Fun.register(bus);
         eternia.death.Death.register(bus);
         eternia.soulbind.Soulbound.register();

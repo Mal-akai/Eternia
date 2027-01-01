@@ -2,6 +2,8 @@ package eternia.codex;
 
 import eternia.guide.Guide;
 import eternia.guide.Quest;
+import eternia.story.Plot;
+import eternia.story.Story;
 import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -20,10 +22,11 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The beginner guide, written for players who only skim. Quests: the whole game step by step, with the next step open.
+ * Story: what happened in the main story so far, and what to do now.
  * Keys: what every key does, from the player's own key settings. Help: short answers for when something goes wrong.
  */
 final class GuidePanel extends Screen {
-    private static final String[] TABS = {"Quests", "Keys", "Help"};
+    private static final String[] TABS = {"Quests", "Story", "Keys", "Help"};
     private static final int TOP = 26, GREEN = 0xff93dbb6, SKY = 0xff9fd0ff, CELL = 18;
     private int tab, scroll, max;
     /** The level and the step the player opened by hand; "" closes, null follows the next step. */
@@ -58,7 +61,7 @@ final class GuidePanel extends Screen {
         }
         g.enableScissor(0, TOP - 2, width, height);
         int y = TOP - scroll;
-        y = switch (tab) { case 0 -> quests(g, mx, my, y); case 1 -> keys(g, y); default -> help(g, y); };
+        y = switch (tab) { case 0 -> quests(g, mx, my, y); case 1 -> story(g, mx, my, y); case 2 -> keys(g, y); default -> help(g, y); };
         g.disableScissor();
         max = Math.max(0, y + scroll - height);
         scroll = Math.min(scroll, max);
@@ -196,6 +199,48 @@ final class GuidePanel extends Screen {
             : new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(i))));
     }
 
+    // ---- Story ----
+
+    /** The main story: what happened so far, and what to do now. */
+    private int story(GuiGraphicsExtractor g, int mx, int my, int y) {
+        var p = Minecraft.getInstance().player;
+        if (p == null) return y;
+        int w = width - 13, at = Story.chapterNumber(p);
+        for (int i = 0; i < Plot.CHAPTERS.size() && i <= at; i++) {
+            var c = Plot.CHAPTERS.get(i); boolean now = i == at, over = i < at;
+            g.fill(5, y, 5 + w, y + 17, 0xff2a2215);
+            g.text(font, Component.literal("Chapter " + (i + 1) + ": " + c.title()).withStyle(s -> s.withBold(true)), 10, y + 5, over ? GREEN : Codex.GOLD, true);
+            if (over) g.text(font, "✔", w - 7, y + 5, GREEN, false);
+            y = g.textWithWordWrap(font, text(c.about()), 10, y + 22, w - 14, Codex.MUTED, false) + 4;
+            for (var s : c.steps()) {
+                if (!Story.done(p, s.id())) break;
+                String pick = Story.pick(p, s.id());
+                y = note(g, "✔", GREEN, s.note() + s.choices().stream().filter(x -> x.id().equals(pick)).map(x -> " You said: **" + x.label() + ".**").findFirst().orElse(""), y, w);
+            }
+            if (!now) { y += 4; continue; }
+            var s = Story.step(p);
+            String goal = Story.watching(p) ? "**Listen.**" : s == null ? "This chapter starts in the city of **Veyr**, all by itself." : s.goal() + (s.count() > 0 ? " **" + Story.count(p) + " / " + s.count() + "**" : "");
+            y = note(g, "▸", Codex.GOLD, goal, y, w);
+            if (Story.watching(p)) continue;
+            String label = "Show me the way"; int bw = font.width(label) + 14, x = 20;
+            boolean hover = over(mx, my, x, y, bw, BUTTON_H);
+            g.fill(x, y, x + bw, y + BUTTON_H, hover ? 0xff4a3d22 : 0xff2a2215);
+            g.outline(x, y, bw, BUTTON_H, Codex.GOLD);
+            g.text(font, label, x + 7, y + 3, Codex.GOLD, false);
+            hit(x, y, bw, BUTTON_H, () -> { net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Story.Way()); Minecraft.getInstance().gui.setScreen(null); });
+            y += BUTTON_H + 6;
+        }
+        return at >= Plot.CHAPTERS.size() ? g.textWithWordWrap(font, text(Plot.NEXT), 10, y + 2, w - 14, Codex.CREAM, false) + 6 : y;
+    }
+    private int note(GuiGraphicsExtractor g, String mark, int color, String words, int y, int w) {
+        var t = text(words); int h = font.wordWrapHeight(t, w - 24) + 7;
+        g.fill(9, y, 5 + w, y + h, Codex.PANEL);
+        g.fill(9, y, 11, y + h, color);
+        g.text(font, mark, 15, y + 4, color, false);
+        g.textWithWordWrap(font, t, 27, y + 4, w - 24, Codex.CREAM, false);
+        return y + h + 2;
+    }
+
     // ---- Keys ----
 
     private static final String[][] KEYS = {
@@ -256,6 +301,7 @@ final class GuidePanel extends Screen {
         {"I have a Mythic power", "It has **4 charges**. **Sleep** to fill them. Every use adds **strain**: too much, and your power goes wrong. **Sit still** for a minute to calm down. {-With 0 charges it hurts you.}"},
         {"A present! A golden pig!", "**Present:** touch it. {+It is full of prizes!}\n**Golden pig:** hit it! Every hit drops treasure. **Hit 8** is the big one. It runs away after a while, so be quick."},
         {"What is the Gobbler?", "A **prize machine**. Put it down and **right-click** it with a **Lucky Token**. {+You always win something.} Get tokens from **presents**, the **golden pig** and by beating **5 monsters in a row**."},
+        {"Is there a story?", "Yes! It starts by itself in the city **Veyr**. Talk to people with a gold **!** over their head.\nClick **Story** up here to read what happened and what to do now. Type **/story** and {+lights show you the way}."},
         {"Where is the city?", "In a new world you start in **Veyr**. It is at **X 0, Z 0**. **Shops and stalls** stand round the tower, the **Guild** just west, the **forge** south. **Homes** are far west, the **palace** north, the **harbour** east. {+Monsters can't hurt you there, and you lose nothing if you die.} {-You can't dig or build there.} No city? Then your world is older than the city."},
         {"How do I join a Great House?", "Eight **Great Houses** stand beside the palace in **Veyr**. {+Anyone can join one.}\n**1.** Do a **favour** for **3 people** in the city. Right-click them and click **Can I help you?**\n**2.** Ask **Oswin Vale** in the palace to make you a **citizen**.\n**3.** Talk to the **Head** of a house and do the **first task**.\nThen do **house work** every day to rise from **Member** to **Fellow** and **Steward**. Each house gives you something: more crops, more ore, better forging. Type **/veyr** to see all eight."},
         {"The ground is shaking!", "An **earthquake**! {+Run to a flat, open place.} Stay away from cliffs. Is a mountain **smoking**? {-Run! It is a volcano.}"},

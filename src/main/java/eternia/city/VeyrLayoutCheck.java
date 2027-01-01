@@ -67,6 +67,8 @@ public final class VeyrLayoutCheck {
                 if(!l.getBlockState(at).getCollisionShape(l,at).isEmpty()&&l.getBlockState(at).getCollisionShape(l,at).max(net.minecraft.core.Direction.Axis.Y)>.1)throw new IllegalStateException(house+": something stands where its people do, "+at);
             }
         }
+        for(int z=26;z<=30;z+=2){var at=new BlockPos(-29,Capital.floor(l)-10,z);if(!l.getBlockState(at).is(z==28?net.minecraft.world.level.block.Blocks.MAGMA_BLOCK:net.minecraft.world.level.block.Blocks.REINFORCED_DEEPSLATE))throw new IllegalStateException("the Quiet Door is not at "+at);}
+        System.out.println("Veyr layout: "+eternia.story.Story.layout(l));
         int loose=l.getEntities(net.minecraft.world.entity.EntityTypes.ITEM,e->true).size();
         if(loose>0)System.out.println("Veyr layout: "+loose+" loose items on the ground");
         try{

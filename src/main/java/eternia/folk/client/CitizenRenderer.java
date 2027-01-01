@@ -23,7 +23,7 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
     private static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("eternia", "citizen"), "main");
     private static final int WIDE = 130, PAPER = 0xe8f4ead0, INK = 0xff3a2a1c;
     /** Bubbles are read from close by. */
-    private static final double HEARD = 20 * 20, NAMED = 9 * 9;
+    private static final double HEARD = 20 * 20, NAMED = 9 * 9, MARKED = 64 * 64;
 
     CitizenRenderer(EntityRendererProvider.Context c) { super(c, new CitizenModel(c.bakeLayer(LAYER)), .45f); }
 
@@ -46,6 +46,8 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
             if (page.with(c) && c.getMainHandItem().isDamageableItem()) { s.rightHandItemState.clear(); s.leftHandItemState.clear(); }   // a hammer or a spear would hide their face in the portrait
         }
         if (c.isSleeping()) { s.packed |= Wardrobe.ASLEEP; s.rightHandItemState.clear(); s.leftHandItemState.clear(); }
+        String waits = net.minecraft.client.Minecraft.getInstance().player == null ? "" : eternia.story.Story.target(net.minecraft.client.Minecraft.getInstance().player);
+        s.story = !waits.isEmpty() && s.distanceToCameraSq < MARKED && !(net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) && eternia.folk.StoryTalk.is(c, waits);
         if (!s.bubble.isEmpty()) s.nameTag = null;   // one thing at a time over their head
     }
     /** Names from close by and never through a wall, or a street would be nothing but names. */
@@ -58,6 +60,19 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
         if (s.act == Citizen.SIT) pose.translate(0, -.62 * s.scale, 0);
         super.submit(s, pose, out, camera);
         if (!s.bubble.isEmpty()) bubble(s, pose, out, camera);
+        else if (s.story) mark(s, pose, out, camera);
+        pose.popPose();
+    }
+    /** A gold "!" over whoever the player's story waits at, bobbing, and seen through walls. */
+    private void mark(CitizenModel.State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+        pose.pushPose();
+        pose.translate(0, s.boundingBoxHeight + (s.nameTag == null ? .95 : 1.25) + Math.sin(s.ageInTicks * .12) * .07, 0);
+        pose.rotate(camera.orientation);
+        pose.scale(.085f, -.085f, .085f);
+        var sign = Component.literal("!").withStyle(x -> x.withBold(true)).getVisualOrderText();
+        float x = -getFont().width(sign) / 2f;
+        out.submitText(pose, x, -4, sign, false, Font.DisplayMode.SEE_THROUGH, LightCoordsUtil.FULL_BRIGHT, 0xa0ffc63d, 0, 0);
+        out.submitText(pose, x, -4, sign, false, Font.DisplayMode.NORMAL, LightCoordsUtil.FULL_BRIGHT, 0xffffc63d, 0, 0);
         pose.popPose();
     }
     private void bubble(CitizenModel.State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {

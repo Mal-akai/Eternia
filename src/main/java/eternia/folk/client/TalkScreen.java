@@ -103,7 +103,7 @@ public final class TalkScreen extends Screen {
         var o = data.options().get(i);
         int x = optionX(i), y = optionY(i), w = optionW();
         g.fill(x, y, x + w, y + ROW - 2, over ? GOLD : 0xff6a4a2e);
-        int ink = over ? INK : 0xfffff0d0, room = w - 10 - font.width(o.label());
+        int ink = over ? INK : o.id().startsWith("plot:") ? 0xffffce71 : 0xfffff0d0, room = w - 10 - font.width(o.label());
         g.text(font, o.label(), x + 5, y + 3, ink, false);
         String hint = o.hint().isEmpty() || room < 24 ? "" : font.width(o.hint()) <= room - 6 ? o.hint() : "";
         if (!hint.isEmpty()) g.text(font, hint, x + w - 5 - font.width(hint), y + 3, over ? 0xff6a4a2e : PALE, false);

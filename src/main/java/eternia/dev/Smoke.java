@@ -44,6 +44,8 @@ public final class Smoke {
 
     /** The same for the people of Veyr: {@code PEOPLE_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean PEOPLE = System.getenv("PEOPLE_ONLY") != null;
+    /** The same for the main story: {@code STORY_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean STORY = System.getenv("STORY_ONLY") != null;
     /** The same for the land and the Chronicle: {@code LAND_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean LAND = System.getenv("LAND_ONLY") != null;
     /** The same for settlements: {@code SETTLE_ONLY=1 ./gradlew runServer -Psmoke}. */
@@ -56,6 +58,7 @@ public final class Smoke {
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
+        if (STORY) { LOG.info("Eternia smoke: {}", eternia.folk.StoryTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (LAND) { LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (SETTLE) { LOG.info("Eternia smoke: {}", eternia.settle.SettleTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line); e.getServer().halt(false); return; }
@@ -89,6 +92,7 @@ public final class Smoke {
         for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line);
         LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.settle.SettleTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.folk.StoryTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.evolution.EvolutionTest.test(e.getServer().overworld()));
         // Well away from spawn, where the client half builds its own set.
         LOG.info("Eternia smoke: {}", eternia.sites.Sites.test(e.getServer().overworld(), new net.minecraft.core.BlockPos(-3000, 64, -3000)));

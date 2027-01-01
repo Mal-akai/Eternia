@@ -7,6 +7,17 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# A story to follow: A Cold Morning — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules and how to add to it: [STORY.md](STORY.md).
+
+- **Chapter 1 of the main story.** Veyr never freezes. This morning, it did. It starts by itself in the city: **10 steps, 2 fights, 2 choices**, and a door that knocks back.
+- **You always know where to go:** a gold **!** over the person, **/story** lights the way, and a new **Story** page in the Codex Guide keeps what happened.
+- **Ember Rose:** frozen outside, burning inside. Hold it and the cold can't hurt you.
+- **Play it together:** a beaten creature counts for everyone on the same step nearby.
+- **People remember** what you did and what you chose.
+- For admins: **/story admin next** and **/story admin reset**, for yourself or any player.
+
 # Machines that smelt and craft for you — 1 Jan 2027
 
 Author: Claude. The second part, before GOD has chosen it: [AUTOMATION.md](AUTOMATION.md).
