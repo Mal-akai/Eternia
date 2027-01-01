@@ -47,7 +47,7 @@ public final class Smoke {
 
     /** The same for the people of Veyr: {@code PEOPLE_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean PEOPLE = System.getenv("PEOPLE_ONLY") != null;
-    /** The same for the main story: {@code STORY_ONLY=1 ./gradlew runServer -Psmoke}. */
+    /** The same for the stories: {@code STORY_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean STORY = System.getenv("STORY_ONLY") != null;
     /** The same for the land and the Chronicle: {@code LAND_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean LAND = System.getenv("LAND_ONLY") != null;

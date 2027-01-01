@@ -74,6 +74,8 @@ public final class Messages {
             if (!acts.isEmpty()) life = Math.max(life, 20000);
         }
         boolean same(Card c) { return voice == c.voice && title.equals(c.title) && sender.equals(c.sender) && text.getString().equals(c.text.getString()); }
+        /** What to do now in a story: only the newest counts, and it doesn't wait behind other news. */
+        boolean goal() { return voice == Voice.STORY && title.isEmpty() && sender.equals(voice.sender); }
         void lay(Font font, int most) {
             if (laid == most) return;
             laid = most;
@@ -149,7 +151,10 @@ public final class Messages {
         }
         for (var c : SHOWN) if (c.same(card) && c.age < c.life) { c.times++; c.age = Math.min(c.age, 400 + c.text.getString().length() * 14f); return; }
         for (var c : WAITING) if (c.same(card)) { c.times++; return; }
-        WAITING.add(card);
+        if (!card.goal()) { WAITING.add(card); return; }
+        WAITING.removeIf(Card::goal);
+        for (var c : SHOWN) if (c.goal()) c.life = Math.min(c.life, c.age);
+        WAITING.addFirst(card);
     }
 
     /** The chat keeps a copy, with the sender in front and a bar in their colour. Who has the chat closed doesn't see it. */

@@ -71,9 +71,11 @@ public final class Capital {
     public static boolean intersects(ServerLevel l,BlockPos p,int r){if(eternia.city.town.Town.near(l,p,r))return true;if(l.dimension()!=Level.OVERWORLD||!state(l).enabled)return false;int min=modern(l)?CityPlan.MIN:CityPlan.First.MIN,max=modern(l)?CityPlan.MAX:CityPlan.First.MAX;return p.getX()+r>=min&&p.getX()-r<=max&&p.getZ()+r>=min&&p.getZ()-r<=max;}
     public static boolean warm(ServerLevel l,BlockPos p){return l.dimension()==Level.OVERWORLD&&CityPlan.warm(p.getX(),p.getZ())&&state(l).enabled;}
     public static float warmth(ServerLevel l,BlockPos p){return l.dimension()==Level.OVERWORLD&&state(l).enabled?CityPlan.warmth(p.getX(),p.getZ()):0;}
+    /** To the plaza, from any world. */
+    public static void home(ServerPlayer p){ServerLevel l=p.level().getServer().overworld();p.teleportTo(l,.5,state(l).floor+1,-7.5,Set.of(),180,0,false);}   // the tower stands right behind them
     public static boolean arrive(ServerPlayer p){
         ServerLevel l=p.level().getServer().overworld();State s=state(l);if(!s.ready)return false;
-        p.teleportTo(l,.5,s.floor+1,-7.5,Set.of(),180,0,false);   // the tower stands right behind them
+        home(p);
         seen(p);
         Voice.CITY.say("Welcome to Veyr!", "**Guild and bank:** west of the plaza. **Shops:** all around it. **Forge:** south. **Homes:** far west. **Palace:** straight ahead, north.").from("The city above Avalon").to(p);
         return true;

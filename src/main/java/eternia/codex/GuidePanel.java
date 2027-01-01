@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * The beginner guide, written for players who only skim. Quests: the whole game step by step, with the next step open.
- * Story: what happened in the main story so far, and what to do now.
+ * Story: what happened in your stories so far, and what to do now.
  * Keys: what every key does, from the player's own key settings. Help: short answers for when something goes wrong.
  */
 final class GuidePanel extends Screen {
@@ -45,7 +45,7 @@ final class GuidePanel extends Screen {
 
     /** Marked text with the player's own keys filled in. */
     private static Component text(String s) {
-        var m = java.util.regex.Pattern.compile("%([A-Za-z0-9_.]+)%").matcher(s);
+        var m = java.util.regex.Pattern.compile("[%<](key\\.[A-Za-z0-9_.]+)[%>]").matcher(s);
         return Emphasis.CHAT.of(m.replaceAll(r -> java.util.regex.Matcher.quoteReplacement(key(r.group(1)))));
     }
 
@@ -201,7 +201,7 @@ final class GuidePanel extends Screen {
 
     // ---- Story ----
 
-    /** The main story and the side stories: what happened so far, and what to do now. */
+    /** The first story and the side stories: what happened so far, and what to do now. */
     private int story(GuiGraphicsExtractor g, int mx, int my, int y) {
         var p = Minecraft.getInstance().player;
         if (p == null) return y;
@@ -216,7 +216,7 @@ final class GuidePanel extends Screen {
     private int chapter(GuiGraphicsExtractor g, int mx, int my, int y, net.minecraft.world.entity.player.Player p, Plot.Tale tale, int i, int at) {
         int w = width - 13; var c = tale.chapters().get(i); boolean now = i == at, over = i < at;
         g.fill(5, y, 5 + w, y + 17, 0xff2a2215);
-        g.text(font, Component.literal((tale.side() ? "Side story: " : "Chapter " + (i + 1) + ": ") + c.title()).withStyle(s -> s.withBold(true)), 10, y + 5, over ? GREEN : tale.side() ? SKY : Codex.GOLD, true);
+        g.text(font, Component.literal((tale.side() ? "Side story: " : "Your first story: ") + c.title()).withStyle(s -> s.withBold(true)), 10, y + 5, over ? GREEN : tale.side() ? SKY : Codex.GOLD, true);
         if (over) g.text(font, "✔", w - 7, y + 5, GREEN, false);
         y = g.textWithWordWrap(font, text(c.about()), 10, y + 22, w - 14, Codex.MUTED, false) + 4;
         for (var s : c.steps()) {
@@ -226,7 +226,7 @@ final class GuidePanel extends Screen {
         }
         if (!now) return y;
         var s = Story.step(p, tale); boolean wait = Story.watching(p, tale);
-        String goal = wait ? "**Listen.**" : s == null ? "This chapter starts in the city of **Veyr**, all by itself." : s.goal() + (s.count() > 0 ? " **" + Story.count(p, tale) + " / " + s.count() + "**" : "");
+        String goal = wait ? "**Listen.**" : s == null ? "It starts in the city of **Veyr**, all by itself." : s.goal() + (s.count() > 0 ? " **" + Story.count(p, tale) + " / " + s.count() + "**" : "");
         y = note(g, "▸", Codex.GOLD, goal, y, w);
         if (wait) return y;
         String label = "Show me the way"; int bw = font.width(label) + 14, x = 20;
@@ -306,14 +306,14 @@ final class GuidePanel extends Screen {
         {"I have a Mythic power", "It has **4 charges**. **Sleep** to fill them. Every use adds **strain**: too much, and your power goes wrong. **Sit still** for a minute to calm down. {-With 0 charges it hurts you.}"},
         {"A present! A golden pig!", "**Present:** touch it. {+It is full of prizes!}\n**Golden pig:** hit it! Every hit drops treasure. **Hit 8** is the big one. It runs away after a while, so be quick."},
         {"What is the Gobbler?", "A **prize machine**. Put it down and **right-click** it with a **Lucky Token**. {+You always win something.} Get tokens from **presents**, the **golden pig** and by beating **5 monsters in a row**."},
-        {"Is there a story?", "Yes! It starts by itself in the city **Veyr**. **Side stories** wait in other cities. Talk to people with a gold **!** over their head.\nClick **Story** up here to read what happened and what to do now. Type **/story** and {+lights show you the way}."},
+        {"Is there a story?", "Yes! Your **first story** starts by itself in the city **Veyr** and shows you around. At the end you get a **Homelight**. **Side stories** wait in other cities. Talk to people with a gold **!** over their head.\nClick **Story** up here to read what happened and what to do now. Type **/story** and {+lights show you the way}."},
         {"Where is the city?", "In a new world you start in **Veyr**. It is at **X 0, Z 0**. **Shops and stalls** stand round the tower, the **Guild** just west, the **forge** south. **Homes** are far west, the **palace** north, the **harbour** east. {+Monsters can't hurt you there, and you lose nothing if you die.} {-You can't dig or build there.} No city? Then your world is older than the city."},
         {"How do I join a Great House?", "Eight **Great Houses** stand beside the palace in **Veyr**. {+Anyone can join one.}\n**1.** Do a **favour** for **3 people** in the city. Right-click them and click **Can I help you?**\n**2.** Ask **Oswin Vale** in the palace to make you a **citizen**.\n**3.** Talk to the **Head** of a house and do the **first task**.\nThen do **house work** every day to rise from **Member** to **Fellow** and **Steward**. Each house gives you something: more crops, more ore, better forging. Type **/veyr** to see all eight."},
         {"The ground is shaking!", "An **earthquake**! {+Run to a flat, open place.} Stay away from cliffs. Is a mountain **smoking**? {-Run! It is a volcano.}"},
         {"Someone keeps blocking!", "A block lasts **less than a second**. **Wait**, then hit. Or hit **while you fall** from a jump, or use an **axe**: their guard breaks **twice as fast**."},
         {"Can I fight my friend?", "Yes! Type **/duel** and their name. They click **ACCEPT**. {+Nobody dies and nobody loses items.} {-Without /duel it is a real fight, and the winner can take your things!}"},
         {"I am too hot or too cold", "Click **World**. The **Today** page tells you what is wrong. **Hot?** Find shade or water. **Cold?** Stand near a fire and wear leather."},
-        {"I am lost", "**Before you leave home**, press **F3** and write down your **X** and **Z**. Later, walk until the numbers are the same again."},
+        {"I am lost", "Do you have a **Homelight**? Hold it and **hold right-click**: {+it brings you home to Veyr}, once a day. You get it at the end of your **first story**. Lost it? **Garran** in Veyr makes you a new one.\n**Before you leave home**, press **F3** and write down your **X** and **Z**. Later, walk until the numbers are the same again."},
         {"What is my Word?", "A **secret power** deep in your soul. You learn its name after the **last step** of the guide. You can forget about it for now."},
     };
 
