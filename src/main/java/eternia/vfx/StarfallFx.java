@@ -34,9 +34,9 @@ final class StarfallFx {
             }
             return;
         }
-        if (t < 30) for (int i = 0; i < 3; i++) {                                    // the blast: a blue heart with two rosy ones behind it
+        if (t < 30) for (int i = 0; i < 3; i++) {                                    // the blast: the sky breaks into blue and violet shards, with a flare between them
             float k = (t - i * 2) / 26; if (k < 0 || k >= 1) continue; double a = i * 2.6 + s.yaw;
-            FxArt.facing(out, pose, s, FxArt.BOOM[i & 1], (int) (k * 13), i == 0 ? 0 : (float) Math.cos(a) * 4.5f, i == 0 ? 4 : 2.6f + i, i == 0 ? 0 : (float) Math.sin(a) * 4.5f, (i == 0 ? 10 : 6.5f) * (.6f + .4f * (float) Math.sqrt(k)), i, i == 0 ? 0x58d8ff : 0xe08cff, Math.min(1, (1 - k) * 2.2f));
+            FxArt.facing(out, pose, s, (i & 1) == 0 ? FxArt.air(eternia.power.Vfx.Theme.SPACE).sheet() : FxArt.air(eternia.power.Vfx.Theme.LIGHT).sheet(), 1 + (int) (k * 14), i == 0 ? 0 : (float) Math.cos(a) * 4.5f, i == 0 ? 4 : 2.6f + i, i == 0 ? 0 : (float) Math.sin(a) * 4.5f, (i == 0 ? 10 : 6.5f) * (.6f + .4f * (float) Math.sqrt(k)), i, i == 0 ? 0x58d8ff : 0xe08cff, Math.min(1, (1 - k) * 2.2f));
         }
         if (t < 20) { float k = t / 20, r = 3 + 21 * SpellFxRenderer.ease(k); FxArt.ring(out, pose, FxArt.SHOCK, 0, .3f, 0, FxArt.EAST, FxArt.SOUTH, r * .55f, r, 3, 0, 0x5fdcff, 1 - k * k); }
         if (t < 90) FxArt.flat(out, pose, FxArt.CRACKS, 0, .06f, 9 * Math.min(1, t / 5), s.yaw, 0x46c8ff, Math.min(1, (90 - t) / 50));

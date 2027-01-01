@@ -166,10 +166,11 @@ def lick(e, k, tones):
     if t > .4: m &= GRAIN[5] < 1.5 - 1.5 * t
     return cel(m, tones, 1 - np.hypot((xx - 16) / 9, (yy - 23) / 20) + .12 * np.sign(np.sin(xx * 1.4 + yy * .15)), (.36, .6, .8), .05)
 
+AIR = {'ice': 'frost', 'light': 'flare', 'darkness': 'wisp', 'air': 'gust', 'earth': 'dust', 'water': 'spray', 'lightning': 'static', 'thunder': 'pulse', 'acid': 'splat', 'psychic': 'spiral', 'poison': 'puff'}
 def puff(e, k, tones):
-    """A round cartoon cloud that opens and breaks up from k = 0 to 7."""
+    """What this breath leaves in the air, from k = 0 to 7: bubbles for poison, something else for every other one."""
     if e == 'fire': heat, a = art('boom_1', 3 + int(k * 2), 6, 4); return inked(heat, a, tones, .4, .5, 1.05)
-    heat, a = art('puff', 1 + int(k * 1.7), 4, 4, .2); lo, hi = np.percentile(heat[a > .3], (3, 98)) if (a > .3).any() else (0, 1); return inked(np.clip((heat - lo) / (hi - lo), 0, 1) * .95, a, tones, .3, .6)
+    heat, a = art(AIR[e], 1 + int(k * 1.7), 4, 4, .2 if e == 'poison' else 0); lo, hi = np.percentile(heat[a > .3], (3, 98)) if (a > .3).any() else (0, 1); return inked(np.clip((heat - lo) / (hi - lo), 0, 1) * .95, a, tones, .3, .6)
 
 def orb(k, tones):
     """A ball of gathered power: a white heart, currents that wind round it, a drawn edge."""
