@@ -1,3 +1,13 @@
+# Fair fights: no standing helpless — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#nobody-stands-helpless).
+
+- **Paralysis from a player lasts 1.5 seconds at most**, and a **dodge breaks it**. Slowness stops at level 3.
+- **A dodge in time slips curses too**, not only blows.
+- **Relics, spell scrolls and dragon swords cost breath** in a fight, like any skill.
+- **Skill explosions can't take you out in one burst** any more. Bombs still can.
+- **Fights with several players work:** when one falls, the fight goes on with the rest.
+
 # Fights that need skill — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#fights-between-players).

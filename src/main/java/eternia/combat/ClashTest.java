@@ -135,6 +135,23 @@ public final class ClashTest {
             for (int i = 0; i < 5; i++) { b.damageCooldownTime = 0; b.hurtServer(l, b.damageSources().indirectMagic(a, a), 10); }
             check("a burst is softened", b.getHealth() > 10 && b.getHealth() < 20, b.getHealth());
             check("the sum", Clash.softened(10, 0, 40) == 10 && Clash.softened(10, 15, 40) == 6.25f && Clash.softened(8, 20, 40) == 2, Clash.softened(10, 15, 40));
+            // Holds are short, don't follow one another, and a dodge slips them or breaks them.
+            var held = eternia.power.Status.PARALYSIS;
+            ready(Items.IRON_SWORD, Items.IRON_SWORD); hit(a, b);
+            b.addEffect(new net.minecraft.world.effect.MobEffectInstance(held, 100), a);
+            check("a hold is cut short", b.hasEffect(held) && b.getEffect(held).getDuration() == Clash.HOLD, b.getEffect(held));
+            check("a dodge breaks it", Moves.dash(b) && !b.hasEffect(held), b.getEffect(held)); b.tickCount += Moves.SAFE;
+            b.addEffect(new net.minecraft.world.effect.MobEffectInstance(held, 20), a); check("no second hold at once", !b.hasEffect(held), b.getEffect(held));
+            b.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, 100, 5), a);
+            check("nobody is slowed to a stop", b.getEffect(net.minecraft.world.effect.MobEffects.SLOWNESS).getAmplifier() == Clash.SLOWEST, b.getEffect(net.minecraft.world.effect.MobEffects.SLOWNESS));
+            ready(Items.IRON_SWORD, Items.IRON_SWORD); Moves.dash(b); b.tickCount += 2; b.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 100), a);
+            check("a dodge slips a curse", !b.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) && Guard.poise(b) == 100 - Moves.DASH + Moves.GAIN, Guard.poise(b));
+            // Three in a fight: it goes on with the one who is left.
+            ready(Items.IRON_SWORD, Items.IRON_SWORD);
+            var c = Mock.join(l, "third", at.getX() + 3.5, at.getY(), at.getZ() + .5);
+            Clash.meet(a, c); hit(a, b); check("two foes", Clash.foes(a, Clash.now(a, b)) == 2, Clash.foes(a, Clash.now(a, b)));
+            Clash.done(a, b); check("one fell, one is left", Clash.fighting(a), ""); Clash.done(a, c); check("both fell", !Clash.fighting(a), "");
+            Mock.leave(c);
             // What the loser is told fits what they did.
             var f = new Clash.Fight(); f.foe = a.getUUID(); f.struck = 5; f.took.put("quick blows", 20f);
             check("advice for somebody who never guards", Clash.advice(f).contains("just before"), Clash.advice(f));

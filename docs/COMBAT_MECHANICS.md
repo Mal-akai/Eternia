@@ -23,7 +23,7 @@ The guard bar under the crosshair is the fighter's **breath**. Against another p
 | | Cost of 100 |
 | --- | --- |
 | A full swing / a rushed one / one at thin air | 5 / up to 15 / 6 |
-| A skill | 16 |
+| A skill, a relic's power, a spell scroll, a dragon sword's power | 16 |
 | A heavy strike / one that misses / a fake | 14 / 20 / 6 |
 | A dodge (also outside fights) | 28, of which 20 come back if something would have hit |
 | Guarded blows | as below, under "Guards break" |
@@ -48,7 +48,17 @@ The guard bar under the crosshair is the fighter's **breath**. Against another p
 
 ### Nobody falls to one burst
 
-Within 2 seconds one player can take **half of another's full health**. Whatever goes beyond that counts a quarter. Bombs and blasts are left out, they are meant to be deadly.
+Within 2 seconds one player can take **half of another's full health**. Whatever goes beyond that counts a quarter. Bombs that somebody placed are left out, they are meant to be deadly. Explosions made by skills are not.
+
+### Nobody stands helpless
+
+- **Paralysis** from a player holds for 1.5 seconds at most, and not again for 5 seconds after. A dodge breaks it, as long as there is breath for one.
+- **Slowness** from a player goes no further than level 3, so there is always a way out.
+- A dodge in time slips curses and other harmful effects as well as blows.
+
+### More than two
+
+Everybody you trade blows with is in your fight. When one of them falls or leaves, the fight goes on with the others. One bar has to last for all of them, so several who take turns are dangerous, and the death screen says so.
 
 ### Nothing in the way
 

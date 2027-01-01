@@ -22,6 +22,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.neoforged.bus.api.EventPriority;
@@ -31,6 +35,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -59,6 +64,8 @@ public final class Clash {
     static final float MOST = .5f, REST = .25f;
     /** How near the other fighter has to be for leaving the game to count as running away. */
     static final double NEAR = 64;
+    /** The longest a player can be held in place in a fight, how long nobody can do it again, and the strongest slowness (0 is the first level). */
+    static final int HOLD = 30, FREE = 100, SLOWEST = 2;
     private static final String FLED = "eternia_fled";
 
     /** How one player's present fight is going. */
@@ -69,6 +76,10 @@ public final class Clash {
         /** The blow that is landing right now: whoever dies of it is dead before it is counted. */
         String coming = ""; float amount;
         final Deque<float[]> burst = new ArrayDeque<>();
+        /** Everybody they trade blows with, and until when. */
+        final Map<UUID, Integer> foes = new LinkedHashMap<>();
+        /** Until when nobody can hold them again. */
+        int free;
         int met() { return blocked + parried + dodged; }
     }
     private static final Map<ServerPlayer, Fight> FIGHTS = new WeakHashMap<>();
@@ -95,6 +106,7 @@ public final class Clash {
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) died(p); });
         bus.addListener(EventPriority.HIGHEST, (PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) left(p); });
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) returned(p); });
+        bus.addListener(EventPriority.LOW, Clash::held);
         bus.addListener(Clash::tick);
         Guard.listen(Clash::moved);
     }
@@ -112,7 +124,7 @@ public final class Clash {
     private static void note(ServerPlayer p, ServerPlayer foe) {
         var f = fight(p);
         if (f == null) { FIGHTS.put(p, f = new Fight()); f.since = now(p); p.setData(fighting, true); }
-        f.until = now(p) + LASTS; f.foe = foe.getUUID(); f.foeName = foe.getScoreboardName();
+        f.until = now(p) + LASTS; f.foes.put(foe.getUUID(), f.until); f.foe = foe.getUUID(); f.foeName = foe.getScoreboardName();
     }
     private static void tick(ServerTickEvent.Post e) {
         if (FIGHTS.isEmpty()) return;
@@ -122,6 +134,18 @@ public final class Clash {
             if (!x.getKey().isRemoved()) x.getKey().setData(fighting, false);
             return true;
         });
+    }
+    /** How many others this player trades blows with right now. */
+    static int foes(ServerPlayer p, Fight f) { int now = now(p); return (int) f.foes.values().stream().filter(x -> x > now).count(); }
+    /** One of the foes fell. The fight goes on while there are others. */
+    static void done(ServerPlayer p, ServerPlayer fallen) {
+        var f = fight(p);
+        if (f == null) return;
+        f.foes.remove(fallen.getUUID());
+        var server = p.level().getServer(); int now = now(p);
+        ServerPlayer next = null; int until = now;
+        for (var x : f.foes.entrySet()) if (x.getValue() > until && server.getPlayerList().getPlayer(x.getKey()) instanceof ServerPlayer o && o.isAlive()) { next = o; until = x.getValue(); }
+        if (next == null) over(p); else { f.foe = next.getUUID(); f.foeName = next.getScoreboardName(); f.until = until; }
     }
     /** Over and done with, for both. */
     static void over(ServerPlayer p) { if (FIGHTS.remove(p) != null) p.setData(fighting, false); }
@@ -152,7 +176,7 @@ public final class Clash {
     /** Nobody falls to one burst: the other has to live long enough to answer it. Bombs are meant to be deadly. */
     private static void soften(LivingDamageEvent.Pre e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getSource().getEntity() instanceof ServerPlayer by) || by == p
-            || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || e.getSource().is(DamageTypeTags.IS_EXPLOSION) || e.getNewDamage() <= 0) return;
+            || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) || bomb(e.getSource(), by) || e.getNewDamage() <= 0) return;
         meet(p, by);
         var f = fight(p);
         if (f == null) return;
@@ -163,6 +187,41 @@ public final class Clash {
         f.burst.add(new float[]{now, got});
         if (got < e.getNewDamage()) e.setNewDamage(got);
     }
+    /** Something that was set down and blew up, as opposed to a skill that ends in a bang. */
+    private static boolean bomb(DamageSource s, ServerPlayer by) { return s.is(DamageTypeTags.IS_EXPLOSION) && s.getDirectEntity() != null && s.getDirectEntity() != by; }
+
+    /**
+     * Skills that hold somebody in place are strong, but never a whole fight long: a dodge in time slips them, a hold
+     * lasts {@link #HOLD} ticks at most, a dodge breaks it, and after it nobody can hold them for a while.
+     */
+    private static void held(MobEffectEvent.Applicable e) {
+        if (shortening || !(e.getEntity() instanceof ServerPlayer p) || e.getEffectSource() == p || e.getResult() == MobEffectEvent.Applicable.Result.DO_NOT_APPLY) return;
+        var x = e.getEffectInstance();
+        if (x.getEffect().value().getCategory() != MobEffectCategory.HARMFUL) return;
+        if (e.getEffectSource() instanceof LivingEntity by && Moves.stepping(p) && !(by instanceof ServerPlayer o && !eternia.death.Zones.fair(p, o))) {
+            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+            Moves.slipped(p, by);
+            return;
+        }
+        boolean still = x.getEffect().equals(eternia.power.Status.PARALYSIS), slow = x.getEffect().equals(MobEffects.SLOWNESS) && x.getAmplifier() > SLOWEST && !Guard.reeling(p);
+        if (!still && !slow) return;
+        if (e.getEffectSource() instanceof ServerPlayer by && !p.isCreative()) meet(p, by);
+        var f = fight(p);
+        if (f == null) return;
+        int now = now(p);
+        if (still && f.free > now) {
+            e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+            if (e.getEffectSource() instanceof ServerPlayer by) Guard.say(by, "**Too soon!** They can't be held again yet", 0xffe07060);
+            return;
+        }
+        if (still) f.free = now + Math.min(HOLD, x.getDuration()) + FREE;
+        if (still && x.getDuration() <= HOLD) return;
+        e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+        shortening = true;
+        try { p.addEffect(new MobEffectInstance(x.getEffect(), still ? HOLD : x.getDuration(), still ? x.getAmplifier() : SLOWEST, x.isAmbient(), x.isVisible(), x.showIcon()), e.getEffectSource()); } finally { shortening = false; }
+        if (still) Guard.say(p, "**Held!** A dodge breaks it", 0xffffce71);
+    }
+    private static boolean shortening;
     static float softened(float damage, float had, float health) {
         float room = Math.max(0, health * MOST - had);
         return damage <= room ? damage : room + (damage - room) * REST;
@@ -212,7 +271,7 @@ public final class Clash {
         }
         var killer = p.getKillCredit() instanceof ServerPlayer k && k != p ? k : by;
         if (p.connection != null) PacketDistributor.sendToPlayer(p, new Recap(f == null || killer == null ? List.of() : lesson(f, killer.getScoreboardName(), killer)));
-        if (killer != null && f != null) { won(killer, p.getScoreboardName()); SLAIN.add(p.getUUID()); var k = fight(killer); if (k != null && p.getUUID().equals(k.foe)) over(killer); }
+        if (killer != null && f != null) { won(killer, p.getScoreboardName()); SLAIN.add(p.getUUID()); done(killer, p); }
         over(p);
     }
     private static final java.util.Set<UUID> SLAIN = new java.util.HashSet<>();
@@ -242,7 +301,8 @@ public final class Clash {
     /** Who did it, with what, how the defence went, and the one thing that would have helped most. */
     static List<Component> lesson(Fight f, String foe, ServerPlayer by) {
         var out = new ArrayList<Component>();
-        out.add(Voice.SYSTEMUS.ink("**" + foe + "** won" + (by == null ? "." : " with **" + health(by) + (by.getHealth() > 1 && by.getHealth() <= 2 ? " heart" : " hearts") + "** left.")));
+        int more = by == null ? 0 : (int) f.foes.entrySet().stream().filter(x -> !x.getKey().equals(by.getUUID()) && x.getValue() > now(by)).count();
+        out.add(Voice.SYSTEMUS.ink("**" + foe + (more > 0 ? " and " + more + (more > 1 ? " others" : " other") : "") + "** won" + (by == null ? "." : " with **" + health(by) + (by.getHealth() > 1 && by.getHealth() <= 2 ? " heart" : " hearts") + "** left.")));
         if (!f.took.isEmpty()) {
             var parts = new ArrayList<String>();
             f.took.entrySet().stream().sorted((a, b) -> Float.compare(b.getValue(), a.getValue())).limit(3).forEach(x -> parts.add(x.getKey() + " **" + hearts(x.getValue()) + "**"));
@@ -254,6 +314,7 @@ public final class Clash {
         return List.copyOf(out);
     }
     static String advice(Fight f) {
+        if (f.foes.size() > 1 && f.tired == 0) return "**fight one at a time.** Step back until they stand **behind each other**, and **dodge** with <" + Moves.KEY + "> when two swing at once.";
         if (f.tired > 0 || f.swings >= 6 && f.rushed * 2 > f.swings) return "don't rush. **Wait for your weapon to recharge** between swings, or you run out of breath.";
         if (f.heavies > 0 || f.took.getOrDefault("heavy strikes", 0f) > total(f) * .4f) return "a **heavy strike** breaks a guard. **Hit them quickly** while they wind up, or **dodge** with <" + Moves.KEY + ">.";
         if (f.broken > 0) return "don't only block. **Strike back** before your bar runs out.";
@@ -280,17 +341,20 @@ public final class Clash {
         return why == null || why.reason().getContents() instanceof TranslatableContents t && t.getKey().equals("disconnect.endOfStream");
     }
     static boolean risky(ServerPlayer p, Fight f) {
-        var server = p.level().getServer();
-        var by = server.getPlayerList().getPlayer(f.foe);
-        return server.isRunning() && p.isAlive() && !p.isCreative() && !p.isSpectator() && !Duel.fighting(p)
-            && by != null && by.isAlive() && by.level() == p.level() && by.distanceTo(p) <= NEAR;
+        return p.level().getServer().isRunning() && p.isAlive() && !p.isCreative() && !p.isSpectator() && !Duel.fighting(p) && close(p, f) != null;
+    }
+    /** The one of their foes who could still have struck them: the last to trade blows with them, if possible. */
+    private static ServerPlayer close(ServerPlayer p, Fight f) {
+        var all = new ArrayList<UUID>(); all.add(f.foe); f.foes.forEach((id, until) -> { if (until > now(p)) all.add(id); });
+        for (var id : all) if (p.level().getServer().getPlayerList().getPlayer(id) instanceof ServerPlayer by && by.isAlive() && by.level() == p.level() && by.distanceTo(p) <= NEAR) return by;
+        return null;
     }
     static void flee(ServerPlayer p, Fight f) {
-        var by = p.level().getServer().getPlayerList().getPlayer(f.foe);
+        var by = close(p, f);
         if (by == null) return;
         p.setHealth(0);
         p.die(p.damageSources().playerAttack(by));
-        saved(p).putString(FLED, f.foeName);
+        saved(p).putString(FLED, by.getScoreboardName());
     }
     static Fight now(ServerPlayer p, ServerPlayer foe) { meet(p, foe); return fight(p); }
     private static net.minecraft.nbt.CompoundTag saved(ServerPlayer p) {
