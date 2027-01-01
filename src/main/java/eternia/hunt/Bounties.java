@@ -281,8 +281,8 @@ public final class Bounties {
         int now = rank(d);
         for (int r = before + 1; r <= now; r++) Rewards.give(p, Rewards.satchel(Rewards.Tier.values()[Math.min(4, 1 + r / 2)]));
         if (now == before) return;
-        eternia.fun.Fun.cheer(p, "GUILD RANK " + RANKS[now] + "!", "Quests pay {+" + now * 10 + "% more coins} and your raven is **faster**.", 0x6fe08a);
-        Voice.GUILD.say("You are rank " + RANKS[now] + "!", "Signed and sealed. Every quest now pays {++" + now * 10 + "% coins}, your raven is back in **" + Ravens.trip(d) / 20 + " seconds**, and a **satchel** is enclosed.").to(p);
+        eternia.fun.Fun.cheer(p, "GUILD RANK " + RANKS[now] + "!", "Quests pay {+" + now * 10 + "% more coins}" + (Ravens.owned(d) ? " and your raven is **faster**." : "."), 0x6fe08a);
+        Voice.GUILD.say("You are rank " + RANKS[now] + "!", "Signed and sealed. Every quest now pays {++" + now * 10 + "% coins}" + (Ravens.owned(d) ? ", your raven is back in **" + Ravens.trip(d) / 20 + " seconds**," : "") + " and a **satchel** is enclosed.").to(p);
         board(p);
     }
 

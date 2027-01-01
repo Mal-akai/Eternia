@@ -1,3 +1,24 @@
+# A first story for new players: A Light to Carry — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. [STORY.md](STORY.md).
+
+- **New players start with a short story** that shows them around Veyr, about 10 minutes. Nobody leaves the city without a light, so you make your own lantern. Each of the **10 steps teaches one thing**: armour, your power, healing, what happens when you die, the smith, Guild quests.
+- **Homelight, the reward:** hold it up for 5 seconds and it **brings you home to Veyr**, once a day. You never lose it when you die, and it keeps the cold away. Not in a dead zone, and not while something bites you.
+- At the end Garran asks what you want to do first, gives you a tip for it, and **leaves you to it**.
+- It **replaces A Cold Morning** and the Ember Rose. The Empty Box in Ordel stays.
+- **What to do next in a story** no longer waits behind other messages: it comes first, and only the newest one shows.
+
+# Stories, hunts and messages with several players — 1 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Found by playing them with three players at once.
+
+- **Two treasure hunts at once** can both be dug up. Before, nobody could finish either one.
+- **Only the first one wins** now really means one winner, also when two people fight side by side.
+- **Invitations to a hunt or an event** show right away. They could come minutes late, after the hunt was over.
+- **Messages no longer cover** the key tips or the big words in the middle of a small screen.
+- When the staff take out a character you had to talk to, your quest **says so**, and no longer sends you to "?".
+- New players arrive in Veyr **side by side**, not inside each other.
+
 # Effects drawn like a cartoon — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
@@ -6,6 +27,17 @@ Author: Claude. Requested by GOD/Noxys.
 - **Dragon breath of all 12 elements** has the same shape as before, but far finer art: strands in the fire, cracks in the ice, stones, bubbles, foam. Your own breath as a half-dragon too.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
+
+# Make your own stories and treasure hunts — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Guide: [STORY_TOOLS.md](STORY_TOOLS.md).
+
+- **A new Stories page in the admin panel** (key I). No coding: buttons, and a box to write in.
+- **Your own characters:** place them anywhere, dress them, write what they say and what players can ask them.
+- **Your own quests:** talk, bring, fight, go and **find something hidden**, in any order, with coins, Guild points and items as a reward.
+- **Treasure hunts:** stand on a spot, write a riddle, invite everyone. Players hear **warmer** and **colder**, and **the first one to dig it up wins**.
+- **Special items:** give anything a name, a story, a shine and **powers**, and let a quest hand it out.
+- Players: **/quest** lights the way, and the **Story** page in the Codex shows what you are doing.
 
 # Spell effects in detailed pixel art — 1 Jan 2027
 

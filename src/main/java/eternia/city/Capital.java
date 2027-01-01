@@ -71,9 +71,22 @@ public final class Capital {
     public static boolean intersects(ServerLevel l,BlockPos p,int r){if(eternia.city.town.Town.near(l,p,r))return true;if(l.dimension()!=Level.OVERWORLD||!state(l).enabled)return false;int min=modern(l)?CityPlan.MIN:CityPlan.First.MIN,max=modern(l)?CityPlan.MAX:CityPlan.First.MAX;return p.getX()+r>=min&&p.getX()-r<=max&&p.getZ()+r>=min&&p.getZ()-r<=max;}
     public static boolean warm(ServerLevel l,BlockPos p){return l.dimension()==Level.OVERWORLD&&CityPlan.warm(p.getX(),p.getZ())&&state(l).enabled;}
     public static float warmth(ServerLevel l,BlockPos p){return l.dimension()==Level.OVERWORLD&&state(l).enabled?CityPlan.warmth(p.getX(),p.getZ()):0;}
+    /** To the plaza, from any world. */
+    public static void home(ServerPlayer p){stand(p,p.level().getServer().overworld());}
+    /** Where people arrive, side by side: several who came together stood inside each other and saw nothing but a face. */
+    private static final int[][] STAND={{0,0},{2,0},{-2,0},{4,0},{-4,0},{1,-2},{-1,-2},{3,-2},{-3,-2},{0,-4},{2,-4},{-2,-4},{4,-4},{-4,-4}};
+    private static void stand(ServerPlayer p,ServerLevel l){
+        double x=.5,y=state(l).floor+1,z=-7.5;
+        for(int[] s:STAND){
+            var box=p.getDimensions(net.minecraft.world.entity.Pose.STANDING).makeBoundingBox(.5+s[0],y,-7.5+s[1]);
+            if(l.players().stream().anyMatch(o->o!=p&&!o.isSpectator()&&o.getBoundingBox().intersects(box.inflate(.4)))||!l.noBlockCollision(p,box)||l.noBlockCollision(p,box.move(0,-.2,0)))continue;
+            x=.5+s[0];z=-7.5+s[1];break;
+        }
+        p.teleportTo(l,x,y,z,Set.of(),180,0,false);   // the tower stands right behind them
+    }
     public static boolean arrive(ServerPlayer p){
         ServerLevel l=p.level().getServer().overworld();State s=state(l);if(!s.ready)return false;
-        p.teleportTo(l,.5,s.floor+1,-7.5,Set.of(),180,0,false);   // the tower stands right behind them
+        home(p);
         seen(p);
         Voice.CITY.say("Welcome to Veyr!", "**Guild and bank:** west of the plaza. **Shops:** all around it. **Forge:** south. **Homes:** far west. **Palace:** straight ahead, north.").from("The city above Avalon").to(p);
         return true;
@@ -82,7 +95,7 @@ public final class Capital {
     static boolean offRoof(ServerPlayer p){
         ServerLevel l=p.level();if(p.getRespawnConfig()!=null||!veyr(l,p.blockPosition()))return false;
         int floor=state(l).floor;if(p.getY()<=floor+grade(l,p.getBlockX(),p.getBlockZ())+4)return false;
-        p.teleportTo(l,.5,floor+1,-7.5,Set.of(),180,0,false);
+        stand(p,l);
         return true;
     }
     private static final String ARRIVED="eternia_capital_arrived";
@@ -130,12 +143,12 @@ public final class Capital {
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e)->{
             if(e.getLevel() instanceof ServerLevel l&&e.loadedFromDisk()&&stale(l,e.getEntity())){e.setCanceled(true);return;}
             if(e.getLevel() instanceof ServerLevel l&&!e.loadedFromDisk()&&e.getEntity().entityTags().contains(RESIDENT)&&modern(l))e.getEntity().addTag(SETTLED);
-            if(e.getLevel() instanceof ServerLevel l&&e.getEntity().getType().getCategory()==MobCategory.MONSTER&&!e.getEntity().entityTags().contains(eternia.story.Story.FOE)&&zone(l,e.getEntity().blockPosition()))e.setCanceled(true);
+            if(e.getLevel() instanceof ServerLevel l&&e.getEntity().getType().getCategory()==MobCategory.MONSTER&&!eternia.maker.Quests.foe(e.getEntity())&&zone(l,e.getEntity().blockPosition()))e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e)->{
             if(e.getEntity() instanceof ServerPlayer p&&(generating(p.level())&&zone(p.level(),p.blockPosition())||eternia.city.town.Town.rising(p.level(),p.blockPosition())))e.setCanceled(true);   // walls grow around whoever watches a rebuild
             else if(e.getEntity().level() instanceof ServerLevel l&&zone(l,e.getEntity().blockPosition())&&
-                (e.getEntity().entityTags().contains(RESIDENT)||e.getEntity() instanceof ServerPlayer&&e.getSource().getEntity()!=null&&!e.getSource().getEntity().entityTags().contains(eternia.story.Story.FOE)))e.setCanceled(true);
+                (e.getEntity().entityTags().contains(RESIDENT)||e.getEntity() instanceof ServerPlayer&&e.getSource().getEntity()!=null&&!eternia.maker.Quests.foe(e.getSource().getEntity())))e.setCanceled(true);
             else if(e.getSource().getEntity() instanceof ServerPlayer p&&zone(p.level(),p.blockPosition())&&e.getEntity() instanceof ServerPlayer)e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.block.BreakBlockEvent e)->{
@@ -210,7 +223,7 @@ public final class Capital {
         }
         if(s.residents<CityPlan.LOTS)return;
         s.ready=true;s.setDirty();
-        for(var p:l.players())if(CityPlan.inside(p.getBlockX(),p.getBlockZ())&&!p.isSpectator())p.teleportTo(l,.5,s.floor+1,-7.5,Set.of(),180,0,false);
+        for(var p:l.players())if(CityPlan.inside(p.getBlockX(),p.getBlockZ())&&!p.isSpectator())stand(p,l);
         var server=l.getServer();
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),"setworldspawn 0 "+(s.floor+1)+" -8");
 

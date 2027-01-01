@@ -65,7 +65,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class Panel {
     private Panel() {}
     private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("EterniaAdmin");
-    static final List<String> TABS = List.of("Players", "Reports", "Undo", "Events", "Settings", "Server");
+    static final List<String> TABS = List.of("Players", "Reports", "Undo", "Events", "Stories", "Settings", "Server");
     /** How near "near you" is, for undoing. */
     static final int NEAR = 32;
     private static final Set<UUID> INSPECT = new HashSet<>();
@@ -82,7 +82,7 @@ public final class Panel {
         game.addListener(Panel::commands);
         game.addListener(EventPriority.HIGH, (ServerStartedEvent e) -> { Trail.open(e.getServer()); Trail.on(!Staff.of(e.getServer()).data.getBooleanOr("noTrail", false)); Party.opened(e.getServer()); });
         game.addListener((ServerStoppingEvent e) -> Undo.finish(e.getServer()));
-        game.addListener((ServerStoppedEvent e) -> { Trail.close(); Undo.clear(); Party.clear(); Keep.clear(); cleanIn = 0; INSPECT.clear(); LAST.clear(); REPORTED.clear(); });
+        game.addListener((ServerStoppedEvent e) -> { Trail.close(); Undo.clear(); Party.clear(); Keep.clear(); cleanIn = 0; INSPECT.clear(); LAST.clear(); REPORTED.clear(); StoryPages.clear(); });
         game.addListener((ServerTickEvent.Post e) -> {
             int t = e.getServer().getTickCount();
             Undo.tick(e.getServer());
@@ -122,8 +122,8 @@ public final class Panel {
         Staff.server(p).getCommands().performPrefixedCommand(p.createCommandSourceStack().withSource(ears), command);
         LOG.info("{}: /{}", p.getScoreboardName(), command);
         Component last = said.isEmpty() ? Component.literal("Done.") : said.getLast();
-        said.forEach(p::sendSystemMessage);
-        show(p, page, false, last);
+        said.stream().filter(m -> !m.getString().equals("Saved.")).forEach(p::sendSystemMessage);   // the panel says that one, and it would fill the chat
+        show(p, StoryPages.next(p, page), false, last);
         return last;
     }
     static void show(ServerPlayer p, String page, boolean open, Component notice) {
@@ -141,20 +141,21 @@ public final class Panel {
         if (part[0].equals("player") && staff.people().contains(id)) { tab = 0; title = staff.person(id).getStringOr("name", "?"); about = person(p, server, staff, id, rows); }
         else if (part[0].equals("copies") && online(server, id) != null) { tab = 0; title = staff.person(id).getStringOr("name", "?") + ": give back"; about = copies(online(server, id), rows); }
         else if (part[0].equals("who") && Trail.who(number(id)) != null) { tab = 2; var w = Trail.who(number(id)); title = "Undo " + w.name(); about = who(p, w, rows); }
+        else if (StoryPages.PARTS.contains(part[0])) { var made = StoryPages.page(p, part[0], id, rows); return new Show(open, made.page(), 4, List.of(0, staff.reports().size()), made.title(), made.about(), rows, notice, made.figure()); }
         else switch (tab) {
             case 1 -> { title = "Reports from players"; about = reports(staff, rows); page = "reports"; }
             case 2 -> { title = "Undo griefing"; about = undo(p, rows); page = "undo"; }
             case 3 -> { title = "Events"; about = events(server, rows); page = "events"; }
-            case 4 -> { title = "Settings"; about = settings(server, rows); page = "settings"; }
-            case 5 -> { title = "How the server is doing"; about = lag(server, rows); page = "server"; }
+            case 5 -> { title = "Settings"; about = settings(server, rows); page = "settings"; }
+            case 6 -> { title = "How the server is doing"; about = lag(server, rows); page = "server"; }
             default -> { title = "Players"; about = players(p, server, staff, rows); page = "players"; }
         }
-        return new Show(open, page, tab, List.of(0, staff.reports().size()), title, about, rows, notice);
+        return new Show(open, page, tab, List.of(0, staff.reports().size()), title, about, rows, notice, -1);
     }
     private static int number(String s) { try { return Integer.parseInt(s); } catch (NumberFormatException e) { return -1; } }
     private static ServerPlayer online(MinecraftServer s, String uuid) { try { return s.getPlayerList().getPlayer(UUID.fromString(uuid)); } catch (IllegalArgumentException e) { return null; } }
-    private static void head(List<Row> out, String name) { out.add(new Row(name, "", 0, "", "", PanelNet.HEAD)); }
-    private static void row(List<Row> out, String name, String end, String hint, String command, int flags) { out.add(new Row(name, end, PanelNet.PLAIN, hint, command, flags)); }
+    static void head(List<Row> out, String name) { out.add(new Row(name, "", 0, "", "", PanelNet.HEAD)); }
+    static void row(List<Row> out, String name, String end, String hint, String command, int flags) { out.add(new Row(name, end, PanelNet.PLAIN, hint, command, flags)); }
 
     static String ago(long time) {
         long m = (System.currentTimeMillis() - time) / 60_000;
@@ -453,6 +454,8 @@ public final class Panel {
             }
             return say(c.getSource(), "!There is no such setting.");
         }))));
+        // Characters, quests and special items: every button of those pages, as words after "make".
+        root.then(literal("make").then(argument("what", StringArgumentType.greedyString()).executes(c -> say(c.getSource(), StoryPages.run(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "what"))))));
         root.then(literal("difficulty").executes(c -> { var s = c.getSource().getServer(); var all = net.minecraft.world.Difficulty.values(); var next = all[(s.overworld().getDifficulty().ordinal() + 1) % all.length]; s.setDifficulty(next, true); return say(c.getSource(), "Difficulty: **" + next.getSerializedName() + "**"); }));
         root.then(literal("spawnhere").executes(c -> { var p = c.getSource().getPlayerOrException(); p.level().setRespawnData(net.minecraft.world.level.storage.LevelData.RespawnData.of(p.level().dimension(), p.blockPosition(), p.getYRot(), 0)); return say(c.getSource(), "New players start **here**."); }));
         root.then(literal("clean").executes(c -> { if (cleanIn > 0) return say(c.getSource(), "!Already counting down."); cleanIn = 30; for (var p : Staff.online(c.getSource().getServer())) Staff.tell(p, "{-Everything lying on the ground goes in 30 seconds.} Pick up what you need."); return say(c.getSource(), "In **30 seconds**."); }));

@@ -45,9 +45,11 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
             s.nameTag = null; s.bubble = java.util.List.of();   // the page says it all
             if (page.with(c) && c.getMainHandItem().isDamageableItem()) { s.rightHandItemState.clear(); s.leftHandItemState.clear(); }   // a hammer or a spear would hide their face in the portrait
         }
+        boolean panel = net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof eternia.admin.PanelScreen;
+        if (panel) { s.nameTag = null; s.bubble = java.util.List.of(); }   // they stand in the panel's own picture
         if (c.isSleeping()) { s.packed |= Wardrobe.ASLEEP; s.rightHandItemState.clear(); s.leftHandItemState.clear(); }
         var me = net.minecraft.client.Minecraft.getInstance().player;
-        s.story = me != null && s.distanceToCameraSq < MARKED && !(net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) && eternia.story.Story.targets(me).stream().anyMatch(id -> eternia.folk.StoryTalk.is(c, id));
+        s.story = me != null && !panel && s.distanceToCameraSq < MARKED && !(net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) && (c.made().isEmpty() ? eternia.story.Story.targets(me).stream().anyMatch(id -> eternia.folk.StoryTalk.is(c, id)) : eternia.maker.Quests.marked(me, c.made()));
         if (!s.bubble.isEmpty()) s.nameTag = null;   // one thing at a time over their head
     }
     /** Names from close by and never through a wall, or a street would be nothing but names. */

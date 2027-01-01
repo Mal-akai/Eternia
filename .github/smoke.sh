@@ -42,7 +42,7 @@ grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wil
 grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals: $(grep -o "dust jackals FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: people OK" smoke-server.log || fail "people of Veyr: $(grep -o "people FAILED.*" smoke-server.log | head -1)" smoke-server.log
-grep -q "Eternia smoke: story OK" smoke-server.log || fail "the main story: $(grep -o "story FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: story OK" smoke-server.log || fail "the stories: $(grep -o "story FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: ordel OK" smoke-server.log || fail "the city Ordel: $(grep -o "ordel FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: thessa OK" smoke-server.log || fail "the city Thessa: $(grep -o "thessa FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: land OK" smoke-server.log || fail "machines and rites that change the land: $(grep -o "land FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -67,6 +67,7 @@ grep -q "Eternia smoke: bodies OK" smoke-server.log || fail "bodies of dead play
 grep -q "Eternia smoke: soulbinding OK" smoke-server.log || fail "soulbinding: $(grep -o "soulbinding FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: hearts kept OK" smoke-server.log || fail "health after coming back: $(grep -o "hearts kept FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: admin tools OK" smoke-server.log || fail "admin panel: $(grep -o "admin tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: story tools OK" smoke-server.log || fail "characters and quests made in the admin panel: $(grep -o "story tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: playtest tools OK" smoke-server.log || fail "playtest menu: $(grep -o "playtest tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: guards and duels OK" smoke-server.log || fail "guards and duels: $(grep -o "guards and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: tribes OK" smoke-server.log || fail "piglin and hoglin instincts: $(grep -o "tribes FAILED.*" smoke-server.log | head -1)" smoke-server.log
