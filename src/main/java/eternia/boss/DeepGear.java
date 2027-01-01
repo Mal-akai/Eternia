@@ -25,7 +25,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -53,9 +52,11 @@ final class DeepGear {
     /** Runs {@code on} each tick until the time is up or it says no, then {@code what} if it never did. */
     private static void during(int ticks, java.util.function.BooleanSupplier on, Runnable what) { JOBS.add(new Job(clock + ticks, on, what)); }
 
+    static void turn() { clock++; for (Job j : List.copyOf(JOBS)) { boolean go = j.on.getAsBoolean(); if (!go || clock >= j.end) { JOBS.remove(j); if (go) j.what.run(); } } }
+
     static void register() {
         var bus = NeoForge.EVENT_BUS;
-        bus.addListener((ServerTickEvent.Post e) -> { clock++; for (Job j : List.copyOf(JOBS)) { boolean go = j.on.getAsBoolean(); if (!go || clock >= j.end) { JOBS.remove(j); if (go) j.what.run(); } } });
+        bus.addListener((ServerTickEvent.Post e) -> turn());
         bus.addListener(EventPriority.LOW, DeepGear::vein);
         bus.addListener(DeepGear::hurt);
         bus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) { remember(p); repay(p); } });
@@ -65,7 +66,7 @@ final class DeepGear {
     static void tell(ServerPlayer p, String what) { p.sendOverlayMessage(Component.literal(what)); }
     /** Whether this player may hurt that one: no friends, pets or bystanders in safe places. */
     private static boolean fair(ServerPlayer p, LivingEntity e) {
-        return e != p && e.isAlive() && !(e instanceof Prop) && !e.isAlliedTo(p) && !(e instanceof TamableAnimal pet && pet.isOwnedBy(p)) && !(e instanceof Player o && (o.isCreative() || o.isSpectator() || !p.canHarmPlayer(o)));
+        return BossItem.foe(p, e) && !(e instanceof Prop);
     }
     private static boolean enemy(ServerPlayer p, LivingEntity e) { return fair(p, e) && (e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof Player || e == p.getLastHurtByMob() || e == p.getLastHurtMob() || e instanceof Mob m && m.getTarget() == p); }
     private static boolean extra(ServerPlayer p, ServerLevel w, LivingEntity e, double amount, Element element) {

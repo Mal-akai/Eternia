@@ -58,7 +58,9 @@ final class DeepBosses {
         SEAM_RIPPER = b.item("seam_ripper", p -> new Item(p) {
             @Override public void appendHoverText(ItemStack s, TooltipContext c, net.minecraft.world.item.component.TooltipDisplay d, Consumer<net.minecraft.network.chat.Component> out, net.minecraft.world.item.TooltipFlag f) { BossItem.tell(out, "Two claws on a stick.", List.of("Breaking an ore takes up to 8 more", "of the same vein with it. Sneak to mine one.")); }
         }, () -> new Item.Properties().pickaxe(new ToolMaterial(net.minecraft.tags.BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1400, 9, 3, 16, BossSpec.mends("living_ore")), 1, -2.8f).rarity(Rarity.RARE));
-        gadget(b, "way_up", "One glove. Five fingers. All of them shovels.", List.of("Use underground: hold still for 3 seconds", "and dig straight up to the surface.", "Every 3 minutes."), 3600, DeepGear::surface);
+        b.item("way_up", p -> new BossItem(p, null, "One glove. Five fingers. All of them shovels.", List.of("Use underground: hold still for 3 seconds", "and dig straight up to the surface.", "Every 3 minutes."), 3600, false, DeepGear::surface) {
+            @Override boolean useful() { return false; }        // not in the open: DeepTest tries it
+        }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     }
     private static void peekaboo() {
         var b = BossSpec.of("peekaboo", "Peekaboo", "The Statue That Was Over There").body(Peekaboo::new, 1.9f, 3.9f).color(0x58e4d8)
@@ -79,6 +81,7 @@ final class DeepBosses {
                 "**Hit, count, stop.** Watch its temper bar: fight while it is yellow, **stop when it turns red**, wait a moment, go on. Hammering the button ends in an explosion that reaches 8 blocks. **Dodge** or **parry** it, and the toad is spent and stunned. Rain and water cool it faster.",
                 "Near volcanoes.", "**Bottled Temper** keeps the damage you take and throws it back at everyone around you.", "Volcanoes");
         BOTTLED_TEMPER = b.item("bottled_temper", p -> new BossItem(p, null, "Shake well.", List.of("Carried: fills up with the damage you take.", "Use: throws it all at the enemies", "within 6 blocks. Every 20 seconds."), 400, false, DeepGear::uncork) {
+            @Override boolean useful() { return false; }        // not before it has been filled: DeepTest tries it
             @Override public boolean isBarVisible(ItemStack s) { return DeepGear.temper(s) > 0; }
             @Override public int getBarWidth(ItemStack s) { return Math.round(13 * DeepGear.temper(s) / DeepGear.BOTTLE); }
             @Override public int getBarColor(ItemStack s) { return 0xff8a1c; }
@@ -104,7 +107,9 @@ final class DeepBosses {
             .codex("A cat as tall as a horse. **Everything it does happens twice:** 3 seconds after each attack, an **echo** makes the same one in the same place.",
                 "**Remember where it struck, and don't stand there 3 seconds later.** Your own hits land twice as well, so keep hitting. Dodge, guard or parry **an attack and then its echo**, and it trips over the difference and is stunned.",
                 "On the outer islands of the End.", "**Yesterday's Collar** takes you back to where you were 5 seconds ago, as healthy as you were.", "The End");
-        YESTERDAYS_COLLAR = b.special("yesterdays_collar", "You have worn this before.", List.of("Use: go back to where you were 5 seconds ago,", "with the health you had then.", "Every 90 seconds. Keep it with you."), 1800, DeepGear::back);
+        YESTERDAYS_COLLAR = b.item("yesterdays_collar", p -> new BossItem(p, null, "You have worn this before.", List.of("Use: go back to where you were 5 seconds ago,", "with the health you had then.", "Every 90 seconds. Keep it with you."), 1800, false, DeepGear::back) {
+            @Override boolean useful() { return false; }        // not before it has been carried for a while: DeepTest tries it
+        }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
         b.material("echo_fur", Rarity.UNCOMMON, "You pet it and feel it again a moment later."); b.material("twice_pearl", Rarity.UNCOMMON, "There is one of it. There is one of it.");
         b.weapon("double_take", 7.5, 1.9, 1200, Rarity.RARE, BossSpec.mends("twice_pearl"), "Hits first. Hits first.", List.of("Full hits land again one second later", "for 3.5 damage."), DeepGear::twice);
         b.item("leftovers", p -> new BossItem(p, null, "Didn't you just eat this?", List.of("Half of the time it is still there", "after you have eaten it."), 0, false, null) {

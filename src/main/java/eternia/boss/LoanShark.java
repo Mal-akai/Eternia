@@ -44,7 +44,7 @@ public final class LoanShark extends Boss {
     @Override protected double pace() { return under() ? .33 : .1; }
     @Override protected double near() { return 5; }
     @Override protected float turn() { return under() ? 14 : 5; }
-    @Override protected int rest() { return SURFACED + 14; }
+    @Override protected int rest() { return SURFACED + 8; }
     @Override protected boolean buoyant() { return !isInLava(); }
 
     @Override protected float struck(ServerLevel w, DamageSource source, float amount) {
@@ -92,13 +92,13 @@ public final class LoanShark extends Boss {
             dust(w, position(), 8, .9);
         } else if (m == LUNGE) {
             if (k == 1) { run.clear(); dust(w, position(), 80, 1.5); playSound(SoundEvents.PHANTOM_BITE, 3, .5f); setDeltaMovement(getDeltaMovement().add(0, .2, 0)); }
-            if (k <= 13) { rush(heading, .95); for (LivingEntity e : foes(w, 3)) if (getBoundingBox().inflate(.7, .3, .7).intersects(e.getBoundingBox()) && run.add(e.getUUID())) bite(w, e, 1.35, .9, false); } else halt();
+            if (k <= 13) { rush(heading, .95); for (LivingEntity e : foes(w, 3)) if (getBoundingBox().inflate(.7, .3, .7).intersects(e.getBoundingBox()) && run.add(e.getUUID())) bite(w, e, 1.7, .9, false); } else halt();
         } else if (m == BREACH) {
             if (k < 4) halt();
             if (k == 4) { state(0); to = t == null ? position() : t.position(); Vec3 d = to.subtract(position()).multiply(1, 0, 1); if (d.length() > 13) to = position().add(d.normalize().scale(13)); to = new Vec3(to.x, floor(w, to), to.z); landed = 0; mark(w, to, 3.4, 20); dust(w, position(), 90, 1.6); playSound(SoundEvents.DOLPHIN_JUMP, 3, .5f); setDeltaMovement(0, .78, 0); }
             if (k > 4 && landed == 0) {
                 Vec3 d = to.subtract(position()).multiply(1, 0, 1); int left = Math.max(1, 24 - k); setDeltaMovement(d.x / left, getDeltaMovement().y, d.z / left);
-                if (k > 14 && onGround() || k >= 30) { landed = k; halt(); for (LivingEntity e : foes(w, 5)) if (e.getBoundingBox().distanceToSqr(position()) < 3.5 * 3.5) bite(w, e, 1.5, .9, true); dust(w, position(), 130, 2.2); playSound(SoundEvents.GENERIC_EXPLODE.value(), 1, .9f); shake(w, 2, 0xffc0a0); }
+                if (k > 14 && onGround() || k >= 30) { landed = k; halt(); for (LivingEntity e : foes(w, 5)) if (e.getBoundingBox().distanceToSqr(position()) < 3.5 * 3.5) bite(w, e, 1.8, .9, true); dust(w, position(), 130, 2.2); playSound(SoundEvents.GENERIC_EXPLODE.value(), 1, .9f); shake(w, 2, 0xffc0a0); }
             }
             if (landed > 0) halt();
         } else if (m == SPIT) {
@@ -107,7 +107,7 @@ public final class LoanShark extends Boss {
             if (k == 13) { playSound(SoundEvents.CHAIN_BREAK, 3, .7f); if (t != null) for (int i = 0; i < 6; i++) { Vec3 at = t.position().add(i == 0 ? Vec3.ZERO : scatter(4)); at = new Vec3(at.x, floor(w, at), at.z); lob(w, at, 1.6, 16 + i * 4, .8, new ItemParticleOption(ParticleTypes.ITEM, Items.GOLD_INGOT), null); } }
         } else if (m == TAIL) {
             if (k == 1) { state(0); mark(w, position(), 4.2, 11); dust(w, position(), 60, 1.4); }
-            if (k == 12) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2, .5f); for (LivingEntity e : foes(w, 5)) if (e.position().subtract(position()).horizontalDistance() < 4.4 && Math.abs(e.getY() - getY()) < 2.5) bite(w, e, 1, 1.3, false); }
+            if (k == 12) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2, .5f); for (LivingEntity e : foes(w, 5)) if (e.position().subtract(position()).horizontalDistance() < 4.4 && Math.abs(e.getY() - getY()) < 2.5) bite(w, e, 1.3, 1.3, false); }
         }
     }
     @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() { return under() ? null : SoundEvents.DOLPHIN_AMBIENT; }

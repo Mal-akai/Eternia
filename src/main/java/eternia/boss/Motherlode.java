@@ -60,7 +60,7 @@ public final class Motherlode extends Boss {
         if (worn() > 0 && (pick || amount >= HARD) && source.getEntity() != null && !source.is(DamageTypeTags.IS_FIRE) && tickCount - chipped >= 10) {
             chipped = tickCount; Seam s = facing(source.getEntity().position()); chip(w, s);
         }
-        return (float) (amount * (1 - KEEPS * worn()));
+        return stunned() ? amount : (float) (amount * (1 - KEEPS * worn()));       // on its side it shows a soft belly
     }
     /** The seam on the side somebody stands: coal in front, redstone beside it, diamond behind. If that is gone, the next one. */
     Seam facing(Vec3 from) {
