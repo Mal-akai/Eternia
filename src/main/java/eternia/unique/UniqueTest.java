@@ -77,6 +77,7 @@ public final class UniqueTest {
     static boolean refused(String id, int n) { return !cast(id, n) && Uniques.refused(); }
     static float hit(LivingEntity by, LivingEntity at, float amount) {
         at.damageCooldownTime = 0; float was = at.getHealth();
+        if (at instanceof ServerPlayer one) eternia.combat.Clash.fresh(one);   // each blow by itself, not as a burst
         at.hurtServer(l, by instanceof ServerPlayer o ? l.damageSources().playerAttack(o) : l.damageSources().mobAttack(by), amount);
         return was - at.getHealth();
     }
