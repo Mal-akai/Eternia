@@ -1,0 +1,391 @@
+"""Sculpted bosses of crypts, ruins, cities and the sky. Written out by tools/bosses_high.py. All art here is original.
+
+Each function gives a Sculpt and its moves. Directions as in tools/sculpt.py: +y up, the boss faces -z, +x is its left.
+"""
+import math
+from sculpt import R, P, Sculpt, arc, clip, eyes, hump, lerp, ramp, CLAW, IVORY, MOSS, NOSE
+S, C, TAU, Z = math.sin, math.cos, math.tau, 'scale'
+BASE = {'claw': ('horn', CLAW), 'horn': ('horn', IVORY), 'nose': ('plate', NOSE), 'moss': ('leaf', MOSS)}
+GOLD = ('plate', ramp('3e2408 6e4410 a46c1c d29a34 f0c860 fdeaa4 fffbe0'))
+IRON = ('plate', ramp('14161a 26292f 3c4149 5a616a 7e868e a8afb4 d6dadb'))
+
+def hold(t, a, b, c, d):
+    """0 before a, 1 between b and c, 0 after d."""
+    return min(hump(t, a, b, 1e9), 1) if t < b else 1 if t <= c else hump(t, -1e9, c, d)
+def both(**parts): return parts
+def merge(*many):
+    out = {}
+    for m in many: out.update(m)
+    return out
+
+# ---------------------------------------------------------------- the Pallbearer: an undertaker beetle with three coffins
+def pallbearer():
+    a = Sculpt({**BASE, 'shell': ('plate', ramp('08090f 11141f 1d2233 2e364c 46526c 6c7c96 a8b6c8')), 'band': ('plate', ramp('4a1606 7e2a0a b4480f dc6c1c f49a40 fcc884')), 'joint': ('plate', ramp('0c0a0c 191518 2a2428 40383c 5c5256 7e7276')),
+                'hair': ('fur', ramp('5c3c10 84601c b08a30 d6b254 f0d68a fbeec0')), 'wood': ('bark', ramp('1c0f0a 33190f 4e2817 6c3c22 8c5532 ae7448 cc9a6a')), 'pale': ('bark', ramp('3c3228 5c4e3e 80705a a4937a c6b79c e4dac4')), 'iron': IRON, 'gold': GOLD,
+                'silk': ('fur', ramp('0a080e 15111b 231d2c 372e43 50455e 74688a')), 'hat': ('plate', ramp('06060a 0e0e15 191a24 2a2c39 434656 686c7e')), 'ribbon': ('plate', ramp('3c0a14 6c1422 9c2434 c84450 e88088')), 'bone': ('horn', IVORY),
+                'eye': ('eye', ramp('1a0e02 704c08 d8a41c ffdc58 fff6b8')), 'soul': ('glow', ramp('0c6c74 1ca4a4 48d8cc 98f8e4 e0fff8'))})
+    a.bone('root'); a.bone('body', 'root', (0, 20, 4)); a.bone('head', 'body', (0, 20, -18)); a.bone('hat', 'head', (0, 28, -24)); a.bone('feeler_{s}', 'head', (5, 24, -29)); a.bone('jaw_{s}', 'head', (4, 16, -32)); a.bone('load', 'body', (0, 33, 10)); a.bone('lamp', 'load', (0, 76, -12))
+    for i, (b, p) in enumerate((('coffin1', 'load'), ('coffin2', 'coffin1'), ('coffin3', 'coffin2'))): a.bone(b, p, (0, 33 + 11 * i, 10))
+    # Body: a deep round trunk under two wing cases, black with torn orange bands, and a fringe of gold hair.
+    a.body('body', [(0, 17, 30, 14, 12), (0, 18.6, 20, 27, 19), (0, 19, 6, 32, 21), (0, 19, -8, 29, 20), (0, 19, -16, 22, 16)], 'joint')
+    for z0, z1, w0, w1, h0, h1, m in ((-5, 4, 27, 34, 28, 32, 'shell'), (4, 9, 35, 36, 32, 33, 'band'), (9, 17, 36, 34, 33, 32, 'shell'), (17, 22, 34, 31, 32, 30, 'band'), (22, 30, 30, 20, 29.6, 24, 'shell')):
+        for x0, w, tilt, dy in ((.5, .2, 4, 0), (.5 + .17, .18, 24, -1.2), (.5 + .33, .16, 52, -4.4)):
+            ww = (w0 + w1) / 2; hh = (h0 + h1) / 2; x = (x0 - .5) * ww + .3; up = math.degrees(math.atan2(h0 - h1, z1 - z0)); q = (x, hh + dy, z0)
+            a.box('body', [x, hh + dy - 2.6, z0], [ww * w + 1.4, 2.8, z1 - z0 + .8], m, [up, 0, tilt], q, both=True, t=.5 if tilt < 20 else .1 if tilt < 40 else -.4)
+        a.box('body', [ww * .46, hh - 15, z0], [2.6, 9.5, z1 - z0 + .6], m, [0, 0, -6], both=True, t=-.5)
+    for i, (z, w, h) in enumerate(((27, 20, 15), (30.5, 15, 12), (34, 9, 8))): a.box('body', [-w / 2, 24 - i * 2 - h, z], [w, h, 4.4], 'band' if i == 1 else 'shell', [-14, 0, 0], t=.2)
+    a.box('body', [-.5, 31.6, -4], [1, 1.6, 30], 'joint', [-1, 0, 0], t=-1)
+    for z, l in ((-6, 5), (2, 6), (10, 6), (18, 5)): a.lock('body', (16.4, 20, z + 4), 8, l, 'hair', [0, 84, 0], both=True); a.lock('body', (15.6, 17, z + 7), 7, l, 'hair', [0, 80, 8], both=True, t=-.7)
+    # The collar: a broad dark shield with a hairy edge.
+    for w, h, z, l, t in ((26, 13, -18, 12, 0), (21, 17, -18.6, 12.4, .2), (15, 20, -17.6, 11, .5)): a.box('body', [-w / 2, 22 - h / 2, z], [w, h, l], 'shell', [-6, 0, 0], (0, 22, -12), t=t)
+    a.box('body', [-9, 31.3, -17.4], [18, 1.2, 1.6], 'gold'); [a.lock('body', (x, 30.6 - abs(x) * .55, -18.6), 5.4, 6, 'hair', [-18, x * 2.4, x * 2], both=x > 0) for x in (0, 5, 9.6)]
+    # Head: a blunt wedge with big mournful eyes, club feelers and ice-tong jaws.
+    a.body('head', [(0, 20, -16, 15, 13), (0, 20, -24, 16.6, 13), (0, 18.6, -31, 12, 9)], 'shell', t=.3); a.box('head', [-5, 13.4, -32.6], [10, 5, 6], 'joint', [14, 0, 0]); a.box('head', [-3, 20.6, -33.6], [6, 5, 4], 'band', [-18, 0, 0], t=.2)
+    a.box('head', [5.4, 18.4, -30], [5, 7, 7.4], 'eye', [0, -14, 10], both=True, slit=0); a.box('head', [6.6, 19.4, -30.5], [2.6, 3.6, 2], 'joint', [0, -14, 10], (7.9, 21.9, -26.3), both=True, t=-2); a.box('head', [4.8, 24.6, -31], [6.4, 2.4, 9], 'shell', [6, -14, -14], both=True, t=.9); a.box('head', [5.2, 17, -29.6], [5.6, 2, 7.4], 'joint', [0, -14, 10], both=True)
+    a.horn('feeler_{s}', arc((5, 24, -30), (.7, .9, -.8), (.8, .3, -.8), 4, 3), 1.5, 1.2, 'joint'); tip = arc((5, 24, -30), (.7, .9, -.8), (.8, .3, -.8), 4, 3)[-1]
+    for i in range(3): a.box('feeler_{s}', [tip[0] - 2.4 + i * 1.5, tip[1] - 2.2 + i * .5, tip[2] - 2 - i * 1.5], [4.2 - i * .3, 3.6, 1.7], 'band', [0, 32, 0], t=.3 * i)
+    a.horn('jaw_{s}', [(4, 15.4, -31), (8.6, 14.6, -37), (8, 14, -43), (2.6, 13.4, -47)], 4.2, 1.6, 'bone', t=-.3); [a.horn('jaw_{s}', [(x, 14.2, z), (x - 2.6, 14, z - .8)], 1.5, .8, 'bone') for x, z in ((7.8, -38.4), (7.4, -41.6))]
+    for i in range(3): a.lock('head', (3.2 * (i - 1), 15, -33.4), 3.4, 7 - abs(i - 1) * 1.5, 'silk', [-10, 0, 0])
+    # A mourner's top hat, a size too small, with a ribbon and a bone pin.
+    tilt = [-6, 0, -13]; q = (0, 28, -24)
+    for o, s, m, t in (([-8, 27.6, -32], [16, 1.6, 15], 'hat', .3), ([-9.4, 28, -29.6], [18.8, 1.2, 10], 'hat', 0), ([-5.2, 29, -29.6], [10.4, 13, 10.4], 'hat', 0), ([-5.8, 29.4, -30.2], [11.6, 3.2, 11.6], 'ribbon', 0), ([-5.8, 40.4, -30.2], [11.6, 2.2, 11.6], 'hat', .7)): a.box('hat', o, s, m, tilt, q, t=t)
+    a.box('hat', [3.6, 29, -31.4], [2, 5, 1.4], 'bone', tilt, q); a.lock('hat', (-3, 30, -18.4), 4, 12, 'ribbon', [22, 0, -8]); a.lock('hat', (1, 30, -18.2), 4, 9, 'ribbon', [28, 0, 6], t=-.5)
+    # Six legs. The front pair are spades, worn bright from the digging.
+    for n, hip, knee, foot, w in (('leg_m{s}', (13, 15, 2), (29, 21, 3), (36, 0, 5), 5.4), ('leg_b{s}', (12, 15, 16), (27, 21, 24), (33, 0, 35), 5.4)):
+        a.bone(n, 'body', hip); a.bone(n + '_low', n, knee); a.bar(n, hip, knee, w, w + 1.4, 'shell', 1); a.bar(n, lerp(hip, knee, .1), knee, w + 1.6, w * .7, 'shell', .4, t=.5); mid = lerp(knee, foot, .55)
+        a.bar(n + '_low', knee, mid, w * .8, w * .9, 'shell', .8, t=.2); a.bar(n + '_low', mid, foot, w * .5, w * .55, 'joint', .3, t=.5); a.box(n + '_low', [knee[0] - 3, knee[1] - 1.6, knee[2] - 3], [6, 4, 6], 'band', [0, 0, -30])
+        [a.horn(n + '_low', [lerp(knee, foot, k), [lerp(knee, foot, k)[0] + 3.4, lerp(knee, foot, k)[1] - .6, lerp(knee, foot, k)[2] + 1]], 1.3, .7, 'bone') for k in (.28, .46)]; [a.horn(n + '_low', [foot, (foot[0] + 3, .6, foot[2] + m * 2.6)], 1.4, .8, 'claw') for m in (-1, 1)]
+    a.bone('arm_{s}', 'body', (13, 15, -13)); a.bone('spade_{s}', 'arm_{s}', (25, 17, -22)); a.bar('arm_{s}', (12, 15, -12), (25, 17, -22), 7, 8, 'shell', 1.4); a.bar('arm_{s}', (13, 16, -13), (25, 18, -22), 8.6, 5, 'shell', .8, t=.6)
+    a.bar('spade_{s}', (25, 17, -22), (26, 8, -30), 7, 6.4, 'shell', 1, t=.2)
+    a.box('spade_{s}', [18, .6, -33.6], [15, 12, 3], 'iron', [-24, 0, 0], (25, 10, -31), t=.4); a.box('spade_{s}', [20, 3, -34.4], [11, 8, 1.6], 'iron', [-24, 0, 0], (25, 10, -31), t=1.3); [a.horn('spade_{s}', [(19 + i * 4.4, 1, -35.6), (19 + i * 4.6, -.4 if i % 3 else .4, -41)], 3, 1.6, 'iron', t=1) for i in range(4)]
+    # The load: three coffins, each worse than the one below, chained down, and a soul lamp on a crook.
+    def coffin(b, y, w, l, h, mat, yaw, z0, t):
+        q = (0, y, 10); r = [0, yaw, 0]
+        for k, (f, z, n) in enumerate(((.66, z0, .2), (.86, z0 + l * .16, .16), (1, z0 + l * .28, .22), (.88, z0 + l * .48, .22), (.72, z0 + l * .68, .32))):
+            a.box(b, [-w * f / 2, y, z], [w * f, h - 1.6, l * n + .4], mat, r, q, t=t); a.box(b, [-w * f / 2 - .9, y + h - 2, z - .2], [w * f + 1.8, 2, l * n + .8], mat, r, q, t=t + .9)
+        a.box(b, [-1, y + h - .6, z0 + 4], [2, 1, l * .5], 'gold', r, q); a.box(b, [-3.6, y + h - .6, z0 + 9], [7.2, 1, 2], 'gold', r, q)
+        [a.box(b, [w * .46, y + h * .4, z0 + l * k], [1.6, 2, 4], 'iron', r, q, both=True) for k in (.36, .62)]
+    coffin('coffin1', 33, 25, 46, 11, 'wood', 0, -12, 0); coffin('coffin2', 44, 21, 40, 10, 'pale', 9, -9, 0); coffin('coffin3', 54, 16, 31, 9, 'wood', -12, -5, .6)
+    for z in (-2, 20): [a.bar('load', p, q, 1.6, 1.6, 'iron', .3, t=.4, both=True) for p, q in (((17.6, 24, z), (14, 45, z)), ((14, 45, z), (9.6, 64, z * .7 + 2)), ((9.6, 64, z * .7 + 2), (0, 65, z * .6 + 3)))]
+    a.leaves('load', [-8, 32.6, -14], [7, 4, 6], 'moss', t=.3); a.leaves('load', [6, 32, 25], [8, 4, 7], 'moss')
+    a.body('load', [(-13, 34, 22, 3, 3), (-14, 60, 20, 2.6, 2.6), (-12, 74, 12, 2.4, 2.4)], 'wood'); a.horn('load', [(-12, 74, 12), (-9, 81, 4), (-4, 82, -6), (0, 78, -12)], 2.4, 1.6, 'wood', t=.4)
+    a.bar('lamp', (0, 78, -12), (0, 73, -12), 1, 1, 'iron'); a.box('lamp', [-3.6, 71.6, -15.6], [7.2, 1.8, 7.2], 'iron', t=.5); a.box('lamp', [-2.6, 65, -14.6], [5.2, 6.8, 5.2], 'soul'); [a.box('lamp', [x, 64.6, z], [1, 7.4, 1], 'iron') for x in (-3.3, 2.3) for z in (-15.3, -9.7)]; a.box('lamp', [-3.6, 63.6, -15.6], [7.2, 1.6, 7.2], 'iron')
+    # ---- moves
+    legs = ('leg_m{s}', 'leg_b{s}')
+    def alive(w): return {('feeler_{s}', R): lambda t: (8 * S(w * t * 2), 0, 5 * S(w * t + 1)), ('jaw_{s}', R): lambda t: (0, 6 + 5 * S(w * t * 2 + 1), 0), ('lamp', R): lambda t: (7 * S(w * t + .7), 0, 6 * S(w * t)), ('coffin2', R): lambda t: (0, 0, 1.4 * S(w * t)), ('coffin3', R): lambda t: (0, 2.5 * S(w * t + .5), 2 * S(w * t - .4)), ('hat', R): lambda t: (2 * S(w * t), 0, 2 * S(w * t + 1))}
+    w = TAU / 3.6; A = {}
+    A['idle'] = clip(3.6, True, merge(alive(w), {('body', P): lambda t: (0, .8 * S(w * t), 0), ('head', R): lambda t: (4 * S(w * t), 7 * S(w * t + .6), 0), ('spade_{s}', R): lambda t: (4 * S(w * t), 0, 0)}), .15)
+    def gait(pace, reach, lift):
+        v = TAU / pace; ch = merge(alive(v), {('body', P): lambda t: (0, 1 * abs(S(v * t)), 0), ('body', R): lambda t: (0, 0, 2.4 * S(v * t)), ('head', R): lambda t: (2 * S(2 * v * t), 0, 0)})
+        for s, m in (('l', 1), ('r', -1)):
+            for n, ph in (('leg_m', 0), ('leg_b', math.pi), ('arm_', math.pi)):
+                o = ph + (0 if m > 0 else math.pi); ch[n + s, R] = lambda t, o=o, m=m: (0, -m * reach * S(v * t + o), m * lift * max(0, C(v * t + o)))
+        return ch
+    A['walk'] = clip(1.1, True, gait(1.1, 18, 15), .07)
+    act = lambda l, ch: clip(l, False, merge(alive(TAU / 2), ch), .05)
+    A['swipe'] = act(1.3, {('arm_r', R): lambda t: (-20 * hump(t, 0, .45, .7), 60 * hump(t, 0, .45, .72) - 50 * hump(t, .5, .74, 1.3), 24 * hump(t, 0, .45, .9)), ('spade_r', R): lambda t: (-30 * hump(t, .1, .5, .9), 0, 0), ('body', R): lambda t: (0, 20 * hump(t, 0, .45, .72) - 22 * hump(t, .5, .74, 1.3), 0), ('head', R): lambda t: (0, -14 * hump(t, 0, .45, .72), 0)})      # lands at .7
+    A['slam'] = act(1.9, {('body', R): lambda t: (-30 * hump(t, 0, .85, 1.06) + 10 * hump(t, .95, 1.1, 1.7), 0, 0), ('body', P): lambda t: (0, 11 * hump(t, 0, .85, 1.08) - 4 * hump(t, 1, 1.12, 1.7), 0), ('arm_{s}', R): lambda t: (-62 * hump(t, 0, .8, 1.06) + 8 * hump(t, 1, 1.1, 1.5), 0, 18 * hump(t, 0, .8, 1.06)), ('load', R): lambda t: (14 * hump(t, .3, .9, 1.1) - 12 * hump(t, 1, 1.14, 1.6), 0, 0), ('leg_b{s}', R): lambda t: (0, 0, 10 * hump(t, 0, .8, 1.1))})      # 1.05
+    A['toss'] = act(1.7, {('body', R): lambda t: (16 * hump(t, 0, .6, .85) - 26 * hump(t, .7, .95, 1.5), 0, 0), ('coffin3', P): lambda t: (0, 60 * hump(t, .7, 1.1, 2.6), -50 * hump(t, .7, 1.1, 2.6)), ('coffin3', Z): lambda t: [1 - .999 * hump(t, .9, 1.02, 1e9) + .999 * hump(t, 1.4, 1.66, 1e9)] * 3, ('load', R): lambda t: (12 * hump(t, 0, .6, .85) - 20 * hump(t, .72, .95, 1.4), 0, 0)})      # .95
+    dig = lambda t: min(1, hump(t, .2, 1.0, 1e9)); up = lambda t: 1 - min(1, hump(t, 0, .7, 1e9)); paddle = lambda t: 34 * S(t * 22)
+    A['bury'] = act(1.2, {('root', P): lambda t: (0, -92 * dig(t), 0), ('body', R): lambda t: (26 * hump(t, 0, .5, 1.4), 0, 4 * S(t * 30)), ('arm_l', R): lambda t: (paddle(t), 0, 0), ('arm_r', R): lambda t: (-paddle(t), 0, 0)})
+    A['rise'] = act(1.3, {('root', P): lambda t: (0, -92 * up(t), 0), ('body', R): lambda t: (-34 * hump(t, 0, .5, 1.1), 0, 3 * S(t * 30) * up(t)), ('arm_{s}', R): lambda t: (-70 * hump(t, .1, .55, 1.1), 0, 20 * hump(t, .1, .55, 1.1))})
+    A['mourn'] = act(2.6, {('body', R): lambda t: (18 * hold(t, .2, .8, 1.8, 2.4), 0, 0), ('head', R): lambda t: (24 * hold(t, .2, .8, 1.8, 2.4), 0, 0), ('hat', P): lambda t: (0, 9 * hold(t, .4, .9, 1.8, 2.4), -7 * hold(t, .4, .9, 1.8, 2.4)), ('arm_r', R): lambda t: (-54 * hold(t, .3, .9, 1.8, 2.4), 34 * hold(t, .3, .9, 1.8, 2.4), 0), ('arm_l', R): lambda t: (-20 * abs(S(t * 8)) * hold(t, .6, .9, 1.8, 2.2), 0, 0)})      # digs a grave open
+    A['arrive'] = act(2.4, {('root', P): lambda t: (0, -96 * (1 - min(1, hump(t, 0, 1.3, 1e9))), 0), ('body', R): lambda t: (-22 * hump(t, .2, .9, 1.6), 0, 3 * S(t * 26) * (1 - min(1, hump(t, .6, 1.3, 1e9)))), ('head', R): lambda t: (20 * hump(t, 1.4, 1.8, 2.4), 0, 0), ('hat', P): lambda t: (0, 8 * hump(t, 1.4, 1.8, 2.4), -5 * hump(t, 1.4, 1.8, 2.4))})
+    d = lambda t: 1
+    A['stunned'] = clip(2, True, merge(alive(TAU / 2), {('body', P): lambda t: (0, -9, 0), ('body', R): lambda t: (6, 0, 5 * S(math.pi * t)), ('head', R): lambda t: (16, 12 * S(math.pi * t), 9 * S(math.pi * t)), ('leg_m{s}', R): lambda t: (0, 0, 24), ('leg_b{s}', R): lambda t: (0, 0, 24), ('arm_{s}', R): lambda t: (8, 24, 14), ('hat', R): lambda t: (16, 0, 18 * S(math.pi * t))}), .1)
+    f = lambda t: min(1, hump(t, .2, .9, 1e9)); c = lambda t: min(1, hump(t, .8, 1.5, 1e9))
+    A['death'] = clip(3, False, {('body', R): lambda t: (0, 0, 180 * f(t)), ('body', P): lambda t: (0, 16 * hump(t, .1, .5, .9) + 6 * f(t), 0), ('load', P): lambda t: (0, 30 * hump(t, .1, .45, 1), 0), ('load', Z): lambda t: [1 - .999 * min(1, hump(t, .5, .8, 1e9))] * 3, ('hat', P): lambda t: (0, 26 * hump(t, .1, .5, 1.2), -24 * f(t)), ('leg_m{s}', R): lambda t: (0, 0, 20 * f(t) + 46 * c(t) + 6 * S(t * 18) * (1 - c(t))), ('leg_b{s}', R): lambda t: (0, 0, 20 * f(t) + 46 * c(t) + 6 * S(t * 18 + 1) * (1 - c(t))), ('arm_{s}', R): lambda t: (0, 0, 60 * c(t)), ('root', Z): lambda t: [max(.02, 1 - min(1, hump(t, 2.6, 3, 1e9)))] * 3}, .07)
+    return a, A
+
+def grave():
+    """What the Pallbearer leaves of a wound: a mound with a crooked stone, lit from inside."""
+    a = Sculpt({**BASE, 'soil': ('leaf', ramp('120c08 231810 38271a 503927 6c4f37 8a6a4c')), 'stone': ('plate', ramp('1e2024 34373c 50545a 70757a 92979a b8bcbc dcdedb')), 'soul': ('glow', ramp('0c6c74 1ca4a4 48d8cc 98f8e4 e0fff8')), 'wood': ('bark', ramp('1c0f0a 33190f 4e2817 6c3c22 8c5532 ae7448'))})
+    a.bone('root'); a.bone('mound', 'root', (0, 0, 0)); a.bone('stone', 'mound', (0, 4, 8)); a.bone('hand', 'mound', (3, 4, -6))
+    for w, h, l, y, r in ((18, 4, 30, 0, 4), (14, 4, 24, 2.6, -5), (9, 3, 17, 5.4, 7)): a.box('mound', [-w / 2, y, -l / 2], [w, h, l], 'soil', [0, r, 0], t=y * .15)
+    for x, z, k in ((8, -9, 3.4), (-9, 3, 4), (7, 10, 3), (-7, -12, 3), (9.6, 2, 2.4)): a.box('mound', [x - k / 2, 0, z - k / 2], [k, k * .8, k], 'stone', [10, 30 * x, 12])
+    tilt = [-9, 6, 7]; q = (0, 4, 10)
+    for o, z, m, t in (([-7, 2, 9], [14, 17, 4], 'stone', 0), ([-5.4, 18, 9], [10.8, 3.4, 4], 'stone', .3), ([-3, 21, 9.2], [6, 1.8, 3.6], 'stone', .8), ([-8, 1, 8], [16, 4, 6], 'stone', -.4)): a.box('stone', o, z, m, tilt, q, t=t)
+    a.box('stone', [-1, 9, 8.6], [2, 8, 1], 'soul', tilt, q); a.box('stone', [-3.4, 13, 8.6], [6.8, 2, 1], 'soul', tilt, q); a.leaves('stone', [3, 16.6, 8.4], [5, 4, 5.4], 'moss', tilt)
+    a.box('mound', [-.6, 7.4, -8], [1.4, 1.4, 12], 'soul', [0, 20, 0]); a.box('mound', [-1, 7, -3], [7, 1.4, 1.4], 'soul', [0, 20, 0]); a.bar('mound', (-8, 3, -13), (-8, 15, -13), 1.4, 1.4, 'wood'); a.box('mound', [-9.8, 14, -15], [3.6, 4, 3.6], 'soul', t=.5)
+    for i in range(4): a.horn('hand', [(3 + i * 1.5 - 2, 5, -6), (3 + i * 1.8 - 2.4, 10 - abs(i - 1), -6.6), (3 + i * 1.7 - 2.3, 12.6 - abs(i - 1) * 1.3, -8.6)], 1.3, .8, 'horn')
+    b = lambda t: 1 + .03 * S(TAU * t / 1.2)
+    return a, {'idle': clip(1.2, True, {('mound', Z): lambda t: (b(t), 1 + .07 * S(TAU * t / 1.2), b(t)), ('hand', R): lambda t: (14 * S(TAU * t / 1.2), 0, 10 * S(TAU * t / 1.2 + 1))}, .1),
+               'arrive': clip(.6, False, {('root', P): lambda t: (0, -24 * (1 - min(1, hump(t, 0, .5, 1e9))), 0)}, .05), 'hurt': clip(.4, False, {('stone', R): lambda t: (0, 0, 9 * S(t * 40) * (1 - t / .4))}, .04)}
+
+# ---------------------------------------------------------------- Copycat: a stone cat that does whatever you just did
+GLYPHS = ('quick', 'heavy', 'guard', 'dodge')
+def copycat():
+    a = Sculpt({**BASE, 'stone': ('plate', ramp('2a2620 463f34 685e4c 8c7f66 afa083 cfc2a2 ece2c6')), 'old': ('bark', ramp('211e1a 3a352d 585043 7a705c 9c9078 bcb096')), 'gold': GOLD, 'blue': ('plate', ramp('0a1634 142a5c 204588 3466b4 5c90d4 98c0ec')), 'dark': ('plate', ramp('0c0a0a 1a1614 2c2622 433a33 5f5348')),
+                'rune': ('glow', ramp('7c3c04 c47410 f4b02c ffdc70 fff6cc')), 'glass': ('glow', ramp('4c8ca4 7cc0cc b4e6e4 e0fcf4 ffffff')), 'tooth': ('horn', IVORY), 'eye': ('eye', ramp('1c0c02 8c4a06 f4a81c ffe068 fffad0'))})
+    a.bone('root'); a.bone('body', 'root', (0, 28, 2)); a.bone('chest', 'body', (0, 30, -8)); a.bone('head', 'chest', (0, 40, -18)); a.bone('jaw', 'head', (0, 36, -25)); a.bone('ear_{s}', 'head', (6, 48, -21)); a.bone('tail1', 'body', (0, 32, 22)); a.bone('tail2', 'tail1', (0, 34, 36)); a.bone('tail3', 'tail2', (0, 48, 44)); a.bone('mirror', 'tail3', (0, 60, 40))
+    # Blocks of worn sandstone, cut to fit, with gold in the joints.
+    a.body('body', [(0, 28, 24, 15, 17), (0, 28.6, 14, 19, 20), (0, 28, 2, 18, 18)], 'stone'); a.body('chest', [(0, 28.6, 2, 19, 19), (0, 30, -8, 23, 24), (0, 31, -15, 19, 20)], 'stone', t=.1)
+    for z, w, y in ((20, 16, 37.4), (12, 18, 39), (4, 17, 38)): a.box('body', [-w / 2, y - 1.4, z - 3.6], [w, 2.6, 7], 'old', t=.6)
+    for z, w, h, b in ((8.4, 20.6, 21, 'body'), (-2.2, 21.4, 21.6, 'chest')): a.box(b, [-w / 2, 28.6 - h / 2, z], [w, h, 1.6], 'gold', t=-.2)
+    a.box('chest', [-10, 40.6, -14], [20, 2.6, 13], 'stone', [5, 0, 0], t=.9); a.leaves('chest', [3, 42, -9], [8, 3, 8], 'moss'); a.leaves('body', [-10.6, 36.4, 10], [7, 4, 9], 'moss', t=.3); a.fringe('body', 9.6, 38, 10, 19, 9, 'moss', 6)
+    for i, (x, y, z) in enumerate(((9.7, 30, 14), (9.9, 25, 17), (9.6, 33, 19))): a.box('body', [x - .4, y, z], [.9, 1.4, 5], 'rune', [30 * i, 0, 0], both=True)
+    # A collar of lapis and gold.
+    for i, (w, y, z, m) in enumerate(((21, 33, -18.6, 'gold'), (19, 30.4, -19, 'blue'), (16.4, 28, -19, 'gold'), (13, 25.6, -18.6, 'blue'), (9, 23.4, -18, 'gold'))): a.box('chest', [-w / 2, y, z + i * .2], [w, 2.8, 5], m, [-14, 0, 0], t=.3)
+    a.box('chest', [-3, 24, -20.4], [6, 7, 2], 'gold', [-14, 0, 0]); a.box('chest', [-1.8, 25.4, -21.2], [3.6, 4.4, 1.4], 'rune', [-14, 0, 0])
+    # Head: a cat's wedge under a striped headcloth, with a smile carved a little too wide.
+    a.body('head', [(0, 42, -15, 15, 15), (0, 42.4, -23, 17, 15.4), (0, 41, -28, 13, 12)], 'stone', t=.3); a.body('head', [(0, 39, -27, 10.6, 8), (0, 38.4, -32.6, 9, 6.6)], 'stone', t=.5); a.box('head', [-2, 40.4, -34.4], [4, 2.8, 2], 'dark'); a.bar('head', (0, 41, -33.2), (0, 48, -27.6), 3, 2.6, 'stone', t=1.2)
+    for m in (1, -1):
+        for i, (x, y, z, r) in enumerate(((1.7, 35.8, -36.4, 6), (4.6, 36.6, -35.4, 22), (7.4, 38.8, -32, 40), (9.6, 41.8, -28, 54))): a.box('head', [x * m - 2, y, z], [4, 2.8, 3], 'dark', [0, -30 * m * (i > 0), r * m]); [a.box('head', [x * m - 1.7 + k * 1.8, y + .7, z - .4], [1.5, 1.5, 2], 'tooth', [0, -30 * m * (i > 0), r * m], (x * m, y + 1.4, z + 1.5)) for k in (0, 1)]
+    a.box('head', [2.4, 42.6, -30], [5.2, 4, 3], 'dark', [0, -18, 14], both=True); a.box('head', [2.9, 43, -30.8], [4.2, 3, 2], 'eye', [0, -18, 14], both=True); a.box('head', [2, 46.4, -31], [7, 1.8, 4], 'stone', [8, -18, 18], both=True, t=1.3); [a.horn('head', [(5, 39 - i, -31.6), (13, 40 - i * 2.6, -33), (18, 39.4 - i * 4, -31)], .9, .6, 'gold', both=True) for i in range(3)]
+    for i, (w, y, z, l) in enumerate(((16, 49, -27, 12), (18, 47.4, -25, 13), (19.4, 45, -22, 12))): a.box('head', [-w / 2, y, z], [w, 2.4, l], 'blue' if i % 2 else 'gold', t=.4)
+    for i in range(7): a.box('head', [7.6 + min(i, 4) * .5, 45 - i * 3.3, -21.6], [3.4, 3.4, 10 - i * .5], 'gold' if i % 2 else 'blue', [0, 0, 5], both=True, t=.2)
+    a.horn('head', [(0, 50, -27), (0, 55, -30), (0, 58, -28), (0, 60, -31)], 2.4, 1.6, 'gold'); a.box('head', [-.9, 59, -33], [1.8, 1.8, 2.4], 'rune')
+    e = [-6, 0, -14]; q = (6, 49, -21)
+    for o, z, m, t in (([2, 48.6, -22.6], [11, 6, 4], 'stone', .2), ([3.4, 54, -22.6], [8.2, 4.6, 3.6], 'stone', .5), ([5, 58, -22.4], [5, 4, 3.2], 'old', .7), ([4.2, 50, -23.4], [6.6, 7.4, 1.2], 'dark', 0), ([11.4, 51, -23], [2.4, 2.8, 4.6], 'gold', 0)): a.box('ear_{s}', o, z, m, e, q, t=t)
+    a.body('jaw', [(0, 35.6, -24, 10, 4), (0, 35, -31.6, 7.4, 3)], 'stone', t=-.2); a.box('jaw', [-3, 36.4, -31.6], [6, 1, 7], 'dark'); [a.horn('jaw', [(2.6, 36, -31.4), (2.6, 39, -31.8)], 1.2, .7, 'tooth', both=True)]; a.box('jaw', [-1.6, 27.4, -29.4], [3.2, 8, 3.2], 'gold', [-8, 0, 0], t=.2)
+    # Square stone legs on broad paws.
+    for n, hip, knee, ank, w, par in (('leg_f{s}', (7.6, 29, -10), (8.4, 15, -10), (8.6, 4, -12), 9, 'chest'), ('leg_b{s}', (7, 28, 18), (8.2, 15, 14), (8.2, 4, 20), 10, 'body')):
+        a.bone(n, par, hip); a.bone(n + '_low', n, knee); a.bone(n + '_paw', n + '_low', ank); a.leg(n, (hip[0], hip[1] + 2, hip[2]), knee, w, w + 2.6, 'stone'); a.leg(n + '_low', (knee[0], knee[1] + 1, knee[2]), ank, w - 2, w - 1.4, 'stone', t=-.1); a.box(n + '_low', [knee[0] - w * .5, knee[1] - 5, knee[2] - w * .5], [w, 2.2, w], 'gold', t=.2); a.box(n + '_low', [knee[0] - w * .47, knee[1] - 8, knee[2] - w * .47], [w * .94, 2.2, w * .94], 'blue')
+        x, _, z = ank; a.box(n + '_paw', [x - 5.6, 0, z - 8], [11.2, 5, 13], 'stone', t=.2); a.box(n + '_paw', [x - 4.6, 4, z - 5], [9.2, 2.6, 9], 'stone', t=.7)
+        for i in range(4): a.box(n + '_paw', [x - 5.7 + i * 2.9, .2, z - 10], [2.6, 4, 3.4], 'stone', t=.6); a.horn(n + '_paw', arc((x - 4.4 + i * 2.9, 2, z - 10), (0, .1, -1), (0, -.8, -.6), 2, 1.4), 1.3, .7, 'gold')
+    # The tail carries a polished bronze mirror.
+    a.body('tail1', [(0, 32, 22, 6, 6), (0, 34, 36, 5, 5)], 'stone'); a.body('tail2', [(0, 34, 35, 5, 5), (0, 48, 44, 4.4, 4.4)], 'stone'); a.body('tail3', [(0, 47, 43.6, 4.2, 4.2), (0, 59, 41, 3.6, 3.6)], 'stone'); [a.box('tail2', [-3.2, 36 + i * 5, 34.6 + i * 3.2], [6.4, 1.8, 6], 'gold' if i % 2 else 'blue', [-32, 0, 0]) for i in range(3)]
+    for r, d, m, t in ((11, 2.4, 'gold', 0), (9, 3, 'dark', 0), (8, 3.6, 'glass', 0)):
+        for k in range(3): a.box('mirror', [-r, 70 - r * .42, 40 - d / 2], [2 * r, r * .84, d], m, [0, 0, 60 * k], (0, 70, 40), t=t + .2 * (k == 0))
+    a.horn('mirror', [(9, 76, 40), (14, 80, 40), (13, 86, 40)], 2.4, 1, 'gold', both=True); a.box('mirror', [-2.4, 57, 38], [4.8, 4, 4], 'gold')
+    # Three stones over its head show what it has learned. The game shows one sign on each.
+    for i in range(3):
+        x, y, z = (i - 1) * 15, 72 - abs(i - 1) * 3, -16; g = f'glyph{i}'; a.bone(g, 'root', (x, y, z)); a.box(g, [x - 5.6, y - 5.6, z], [11.2, 11.2, 2.4], 'old', t=-.6); a.box(g, [x - 4.8, y - 6.4, z + .2], [9.6, 12.8, 2], 'stone', t=-.4)
+        for k in GLYPHS: a.bone(f'{g}_{k}', g, (x, y, z))
+        b = f'{g}_quick'; a.box(b, [x - .9, y - 2, z - .8], [1.8, 7, 1], 'rune', [0, 0, 40], (x, y, z)); a.box(b, [x - 2.6, y - 2.6, z - .8], [5.2, 1.4, 1], 'rune', [0, 0, 40], (x, y, z)); a.box(b, [x - .7, y - 5, z - .8], [1.4, 2.6, 1], 'rune', [0, 0, 40], (x, y, z))
+        b = f'{g}_heavy'; a.box(b, [x - 3.8, y + .6, z - .8], [7.6, 4, 1], 'rune', [0, 0, 20], (x, y, z)); a.box(b, [x - .8, y - 5, z - .8], [1.6, 6, 1], 'rune', [0, 0, 20], (x, y, z))
+        b = f'{g}_guard'; a.box(b, [x - 3.8, y - .6, z - .8], [7.6, 4.6, 1], 'rune'); a.box(b, [x - 2.6, y - 3, z - .8], [5.2, 2.6, 1], 'rune'); a.box(b, [x - 1.2, y - 4.6, z - .8], [2.4, 1.8, 1], 'rune')
+        b = f'{g}_dodge'; [a.box(b, [x - 4 + 3.4 * j, y - .7, z - .8], [4.4, 1.5, 1], 'rune', [0, 0, 45 * m], (x - .2 + 3.4 * j, y, z)) for j in (0, 1) for m in (1, -1)]
+    tail = ('tail1', 'tail2', 'tail3')
+    def alive(w, k=1): return merge({(b, R): (lambda i: lambda t: (3 * S(w * t - i), k * 11 * S(w * t - i * .8), 0))(i) for i, b in enumerate(tail)}, {(f'glyph{i}', P): (lambda i: lambda t: (0, 1.4 * S(TAU / 2 * t + i), 0))(i) for i in range(3)})
+    w = TAU / 4; A = {}
+    A['idle'] = clip(4, True, merge(alive(w), {('chest', R): lambda t: (1.2 * S(w * t), 0, 0), ('head', R): lambda t: (2 * S(w * t), 9 * S(w * t + .6), 5 * S(w * t)), ('ear_l', R): lambda t: (0, 0, -16 * hump(t, 2, 2.15, 2.4)), ('ear_r', R): lambda t: (0, 0, 16 * hump(t, 2.5, 2.65, 2.9)), ('jaw', R): lambda t: (3 + 2 * S(w * t), 0, 0)}), .1)
+    def gait(pace, stride, lift):
+        v = TAU / pace; ch = merge(alive(v, .7), {('body', P): lambda t: (0, .7 * S(2 * v * t), 0), ('chest', R): lambda t: (1.5 * S(2 * v * t), 3 * S(v * t), 0), ('head', R): lambda t: (4 - 2 * S(2 * v * t), -3 * S(v * t), 0)})
+        for n, ph in (('leg_fl', 0), ('leg_br', .1), ('leg_fr', .5), ('leg_bl', .6)): o = ph * TAU; ch[n, R] = lambda t, o=o: (stride * S(v * t + o), 0, 0); ch[n + '_low', R] = lambda t, o=o: (lift * max(0, -C(v * t + o)), 0, 0); ch[n + '_paw', R] = lambda t, o=o: (-stride * .5 * S(v * t + o), 0, 0)
+        return ch
+    A['walk'] = clip(1, True, gait(1, 24, 30), .05); act = lambda l, ch: clip(l, False, merge(alive(TAU / 2), ch), .05)
+    A['quick'] = act(.7, {('leg_fr', R): lambda t: (-95 * hump(t, 0, .24, .5) + 24 * hump(t, .3, .42, .7), 0, 26 * hump(t, 0, .22, .34) - 30 * hump(t, .24, .4, .7)), ('leg_fr_low', R): lambda t: (40 * hump(t, 0, .18, .32), 0, 0), ('chest', R): lambda t: (-8 * hump(t, 0, .2, .4), -12 * hump(t, 0, .2, .34) + 16 * hump(t, .26, .4, .7), 0), ('head', R): lambda t: (6 * hump(t, 0, .3, .7), 0, 0)})     # .35
+    A['heavy'] = act(1.8, {('body', R): lambda t: (-34 * hump(t, 0, .9, 1.16) + 7 * hump(t, 1.06, 1.2, 1.7), 0, 0), ('body', P): lambda t: (0, 7 * hump(t, 0, .9, 1.16) - 4 * hump(t, 1.08, 1.2, 1.7), 0), ('leg_f{s}', R): lambda t: (-88 * hump(t, 0, .85, 1.14), 0, 8 * hump(t, 0, .85, 1.1)), ('leg_f{s}_low', R): lambda t: (50 * hump(t, 0, .6, 1.04), 0, 0), ('leg_b{s}', R): lambda t: (32 * hump(t, 0, .9, 1.16), 0, 0), ('jaw', R): lambda t: (26 * hump(t, .4, 1, 1.4), 0, 0), ('ear_{s}', R): lambda t: (-30 * hump(t, 0, .8, 1.3), 0, 0)})     # 1.15
+    g = lambda t: hold(t, 0, .3, 2, 2.3)
+    A['guard'] = act(2.3, {('mirror', P): lambda t: (0, -50 * g(t), -84 * g(t)), ('mirror', Z): lambda t: [1 + .7 * g(t)] * 3, ('mirror', R): lambda t: (0, 720 * g(t) ** .5, 0), ('tail3', R): lambda t: (-20 * g(t), 0, 0), ('body', P): lambda t: (0, -3 * g(t), 3 * g(t)), ('leg_f{s}', R): lambda t: (-26 * g(t), 0, 0), ('leg_f{s}_low', R): lambda t: (34 * g(t), 0, 0), ('leg_b{s}', R): lambda t: (-20 * g(t), 0, 0), ('leg_b{s}_low', R): lambda t: (30 * g(t), 0, 0), ('head', R): lambda t: (12 * g(t), 0, 0)})
+    A['dodge'] = act(.8, {('body', P): lambda t: (0, -6 * hump(t, 0, .12, .24) + 15 * hump(t, .14, .38, .68), 0), ('body', R): lambda t: (-14 * hump(t, .1, .28, .46) + 14 * hump(t, .36, .56, .8), 0, 0), ('leg_f{s}', R): lambda t: (-60 * hump(t, .1, .34, .7), 0, 0), ('leg_b{s}', R): lambda t: (54 * hump(t, .12, .32, .6), 0, 0), ('leg_b{s}_low', R): lambda t: (20 * hump(t, .1, .3, .6), 0, 0)})
+    A['laugh'] = act(1.8, {('head', R): lambda t: (-20 * hold(t, 0, .3, 1.4, 1.8) + 7 * S(t * 26) * hold(t, .2, .4, 1.4, 1.7), 0, 12 * S(t * 5)), ('jaw', R): lambda t: (22 * hold(t, 0, .3, 1.4, 1.8) + 10 * S(t * 26) * hold(t, .2, .4, 1.4, 1.7), 0, 0), ('chest', P): lambda t: (0, .8 * S(t * 26) * hold(t, .2, .4, 1.4, 1.7), 0)})
+    sit = {('body', R): lambda t: (-24, 0, 0), ('body', P): lambda t: (0, -6, 2), ('leg_b{s}', R): lambda t: (-50, 0, 0), ('leg_b{s}_low', R): lambda t: (70, 0, 0), ('leg_b{s}_paw', R): lambda t: (4, 0, 0), ('leg_f{s}', R): lambda t: (24, 0, 0), ('head', R): lambda t: (24, 0, 0)}
+    A['statue'] = clip(2, True, {k: v for k, v in sit.items()} | {(f'glyph{i}', Z): lambda t: [.001] * 3 for i in range(3)}, .5)
+    u = lambda t: 1 - min(1, hump(t, .7, 1.5, 1e9))
+    A['arrive'] = clip(2, False, merge({k: (lambda f: lambda t: tuple(v * u(t) for v in f(t)))(f) for k, f in sit.items()}, {('body', R): lambda t: (-24 * u(t), 0, 2.4 * S(t * 40) * hump(t, .1, .5, 1.1)), ('head', R): lambda t: (24 * u(t) - 20 * hump(t, 1.2, 1.5, 2), 0, 10 * S(t * 20) * hump(t, .9, 1.3, 1.8)), ('jaw', R): lambda t: (30 * hump(t, 1.2, 1.5, 2), 0, 0)}, {(f'glyph{i}', Z): (lambda i: lambda t: [max(.001, min(1, hump(t, 1.2 + i * .2, 1.5 + i * .2, 1e9)))] * 3)(i) for i in range(3)}), .05)
+    A['stunned'] = clip(2, True, merge(alive(TAU / 2), {('body', P): lambda t: (0, -12, 0), ('leg_f{s}', R): lambda t: (-62, 0, 16), ('leg_f{s}_low', R): lambda t: (14, 0, 0), ('leg_b{s}', R): lambda t: (-50, 0, 16), ('leg_b{s}_low', R): lambda t: (76, 0, 0), ('head', R): lambda t: (20, 16 * S(math.pi * t), 14 * S(math.pi * t + 1)), ('jaw', R): lambda t: (16, 0, 0), ('ear_{s}', R): lambda t: (0, 0, 30)}, {(f'glyph{i}', R): lambda t: (0, 180 * t, 0) for i in range(3)}), .1)
+    f = lambda t, a0: min(1, hump(t, a0, a0 + .5, 1e9)); D = {}
+    for i, (b, dx, dy, r) in enumerate((('head', 9, -34, 70), ('tail1', -6, -26, 50), ('leg_fl', 6, 0, 46), ('leg_fr', -6, 0, 40), ('leg_bl', 5, 0, -40), ('leg_br', -5, 0, -46), ('mirror', 16, -52, 80))):
+        D[b, R] = (lambda a0, r: lambda t: (r * f(t, a0), 0, r * .5 * f(t, a0)))(.3 + i * .12, r); D[b, P] = (lambda a0, x, y: lambda t: (x * f(t, a0), y * f(t, a0) ** 2, 0))(.3 + i * .12, dx, dy if 'leg' not in b else 0)
+    A['death'] = clip(3, False, merge(D, {('body', P): lambda t: (0, -18 * f(t, .9), 0), ('body', R): lambda t: (0, 0, 3 * S(t * 40) * hump(t, 0, .5, 1) + 10 * f(t, .9), 0)[:2] + (3 * S(t * 40) * hump(t, 0, .5, 1) + 10 * f(t, .9),), ('root', Z): lambda t: [max(.02, 1 - min(1, hump(t, 2.5, 3, 1e9)))] * 3}, {(f'glyph{i}', P): (lambda i: lambda t: (0, -66 * f(t, i * .15) ** 2, 0))(i) for i in range(3)}), .07)
+    return a, A
+
+# ---------------------------------------------------------------- Deadbolt: a pangolin that is also a safe
+def deadbolt():
+    a = Sculpt({**BASE, 'brass': ('plate', ramp('2c1a08 54340f 86581a b8842c dcae4c f4d482 fff2c0')), 'iron': IRON, 'steel': ('plate', ramp('20242c 383f4a 566070 7c8898 a6b0bc ccd4da f0f4f6')), 'hide': ('fur', ramp('2a1c18 46322a 684c40 8c6c5a b09078 d2b69a')), 'dark': ('plate', ramp('08080a 121216 1e1e24 2e2e36 44444e')), 'red': ('plate', ramp('3a0c0c 681616 9a2622 c84838 ec8060')),
+                'key': ('plate', ramp('5c3408 94600e cc9220 f0c03c fce480 fffac8')), 'glow': ('glow', ramp('a03c04 e07010 ffac30 ffdc78 fff8d0')), 'eye': ('eye', ramp('100804 503010 c88c28 ffd460 fff4c0'))})
+    a.bone('root'); a.bone('body', 'root', (0, 20, 2)); a.bone('neck', 'body', (0, 20, -18)); a.bone('head', 'neck', (0, 19, -28)); a.bone('tongue', 'head', (0, 15.6, -44)); a.bone('tail1', 'body', (0, 18, 22)); a.bone('tail2', 'tail1', (0, 14, 36)); a.bone('tail3', 'tail2', (0, 11, 50)); a.bone('weight', 'tail3', (0, 11, 62)); a.bone('dial', 'body', (0, 36, 2)); a.bone('ball', 'root', (0, 21, 0))
+    def scale(b, x, y, z, w, l, rot, m, t):
+        """One big overlapping plate with a raised middle and a rivet."""
+        q = (x, y, z); a.box(b, [x - w / 2, y - 1, z], [w, 2, l], m, rot, q, t=t); a.box(b, [x - w * .3, y - .2, z + .8], [w * .6, 1.8, l - 1], m, rot, q, t=t + .8); a.box(b, [x - .9, y + 1, z + l - 3.4], [1.8, 1.2, 1.8], 'iron', rot, q, t=1)
+    # The body under it, then seven rows of plates like the roof of a bank.
+    a.body('body', [(0, 18, 24, 17, 15), (0, 20, 12, 25, 23), (0, 20.6, 0, 27, 25), (0, 20, -12, 23, 22), (0, 19.6, -19, 16, 16)], 'hide', t=-.5)
+    rows = ((-22, 22, 30, 9), (-15, 27, 33, 10), (-7, 29.6, 34, 10), (1, 30, 33.8, 10), (8, 29, 32.4, 10), (15, 26, 29, 10), (21, 21, 25, 9))
+    for i, (z, w, h, l) in enumerate(rows):
+        r0 = w / 2; cy = h - r0
+        for k, g in enumerate((0, 30, 60, 90) if i % 2 == 0 else (15, 45, 75, 100)):
+            q = math.radians(g); x, y = S(q) * r0, cy + C(q) * r0
+            for m in ((1,) if g == 0 else (1, -1)): scale('body', x * m, y, z, w * .32, l, [9, 0, g * m], 'brass' if (i + k) % 3 else 'steel', .5 - g / 80)
+    # Dial and spokes of a vault door on its back.
+    for k in range(4): a.box('dial', [-8, 34.6, 2 - 3.3], [16, 2.4, 6.6], 'steel', [0, 45 * k, 0], (0, 35, 2), t=.2 * (k % 2)); a.box('dial', [-10.5, 37, .9], [21, 1.6, 2.2], 'key', [0, 45 * k, 0], (0, 35, 2))
+    a.box('dial', [-2.6, 36.6, -.6], [5.2, 4, 5.2], 'red', [0, 45, 0]); [a.box('dial', [10 * C(k * TAU / 8) - 1.5, 36.4, 2 + 10 * S(k * TAU / 8) - 1.5], [3, 3, 3], 'red', [0, 45 * k, 0]) for k in range(8)]
+    # Neck, and a narrow head with a keyhole between the eyes.
+    a.body('neck', [(0, 20, -17, 15, 15), (0, 19.4, -28, 11.6, 11.6)], 'hide', t=-.3)
+    for i, (z, w, y) in enumerate(((-28, 13, 25.4), (-22, 15, 27))): [scale('neck', x * m, y - abs(g) * .09, z, w * .46, 8, [7, 0, g * m], 'brass' if i else 'steel', .5 - g / 90) for x, g in ((0, 0), (w * .4, 42), (w * .5, 80)) for m in ((1,) if g == 0 else (1, -1))]
+    a.body('head', [(0, 19, -27, 11, 11), (0, 18.4, -33, 10, 9.6), (0, 16.6, -40, 6.6, 6.4), (0, 15.6, -46, 4.6, 4.4)], 'hide', t=.3); a.box('head', [-2, 14.6, -48], [4, 3, 2], 'nose')
+    for i, (z, w, y, l) in enumerate(((-41, 6.4, 20, 7), (-36, 8.6, 22.4, 8), (-31, 10.6, 24.4, 8))): a.box('head', [-w / 2, y - 1, z], [w, 2, l], 'brass', [22 - i * 7, 0, 0], t=.6); [a.box('head', [w * .36, y - 3.4, z + .6], [w * .4, 2, l - .6], 'steel', [20 - i * 6, 0, 48], both=True, t=.2)]
+    a.box('head', [-1.5, 21.8, -37.4], [3, 3, 2.4], 'dark', [-44, 0, 0]); a.box('head', [-.8, 19.6, -38.6], [1.6, 3, 2.4], 'dark', [-44, 0, 0]); eyes(a, 'head', 4.9, 18.8, -35.6, 2.2, socket='dark', yaw=-22); a.box('head', [5, 20.6, -31], [3, 5, 2], 'hide', [0, -30, -20], both=True)
+    # Its tongue is a key.
+    a.bar('tongue', (0, 15, -41), (0, 15, -62), 1.9, 1.9, 'key', .2); a.bar('tongue', (0, 15, -45), (0, 15, -47), 3.2, 3.2, 'key'); [a.box('tongue', [-.7, 10.6 + (i % 2), z], [1.4, 4.6 - (i % 2), 2.2], 'key', t=.5) for i, z in enumerate((-61.6, -58.4, -55))]
+    # Four stout legs; the front claws are long hooks.
+    for n, hip, knee, ank, w, cl in (('leg_f{s}', (9, 18, -13), (12, 9, -14), (12.4, 3, -16), 8.4, 6.4), ('leg_b{s}', (9, 17, 14), (12, 9, 12), (12, 3, 14), 9.6, 2.8)):
+        a.bone(n, 'body', hip); a.bone(n + '_low', n, knee); a.leg(n, hip, knee, w, w + 1.4, 'hide'); a.leg(n + '_low', (knee[0], knee[1] + 1, knee[2]), (ank[0], 1.6, ank[2]), w * .84, w * .9, 'hide', t=-.3)
+        x, _, z = ank; [a.box(n, [x + 1.2 - j * .8, 11 + j * 4, z - 3 + j * .6], [2.2, 6, 7.4], 'brass' if j else 'steel', [0, 0, -12], t=.4) for j in (0, 1)]; a.box(n + '_low', [x - 4.6, 0, z - 4], [9.2, 3.4, 9], 'hide', t=-.2); a.box(n + '_low', [x - 4.4, 3.4, z - 4.4], [8.8, 4.4, 2], 'steel', [-10, 0, 0], t=.3)
+        for i in range(3): a.horn(n + '_low', arc((x - 3 + i * 3, 2.4, z - 3.6), (0, .3, -1), (0, -.7, -.7), 4, cl / 3.4), 2.4, .9, 'steel', t=.3)
+    # Tail: plated to the end, where it drags a padlock the size of an anvil.
+    for b, p, q, w0, w1 in (('tail1', (0, 18, 21), (0, 14, 36), 17, 13), ('tail2', (0, 14, 35), (0, 11, 50), 13, 9), ('tail3', (0, 11, 49), (0, 11, 62), 9, 5)):
+        a.body(b, [(*p, w0, w0 * .8), (*q, w1, w1 * .8)], 'hide', t=-.4); up = math.degrees(math.atan2(p[1] - q[1], q[2] - p[2]))
+        for k in range(2):
+            x, y, z = lerp(p, q, k / 2); w = w0 + (w1 - w0) * k / 2; [scale(b, sx * w * .5 * m, y + w * (.42 if g == 0 else .22 if g < 60 else -.06), z, w * .5, 9, [up + 5, 0, g * m], 'brass' if (k + (g > 0)) % 2 else 'steel', .5 - g / 90) for sx, g in ((0, 0), (.8, 44), (1.02, 82)) for m in ((1,) if g == 0 else (1, -1))]
+    def padlock(b, c, k, turn=(0, 0, 0)):
+        """A padlock whose middle is at c; k = size."""
+        x, y, z = c; bx = lambda o, s, m, t=0: a.box(b, [c[i] + o[i] * k for i in range(3)], [v * k for v in s], m, turn, c, t=t)
+        bx((-5, -6, -2.6), (10, 9, 5.2), 'key'); bx((-5.6, -6.6, -2), (11.2, 2, 4), 'iron', .4); bx((-5.6, 1.6, -2), (11.2, 2, 4), 'iron', .6); bx((-1.5, -2.2, -3.1), (3, 3, 1), 'dark'); bx((-.8, -4.4, -3.1), (1.6, 3, 1), 'dark'); bx((-.5, -3.4, -3.4), (1, 3, 1), 'glow')
+        bx((-4, 3, -1.1), (2.2, 5, 2.2), 'steel', .3); bx((1.8, 3, -1.1), (2.2, 5, 2.2), 'steel', .3); bx((-3.4, 7, -1.1), (6.8, 2.2, 2.2), 'steel', .9)
+    padlock('weight', (0, 9, 69), 1.5, (0, 0, 0)); a.bar('weight', (0, 17, 69), (0, 12, 61), 2, 2, 'iron', .4)
+    for i, (x, y, z) in enumerate(((15.6, 20, -11), (-15.6, 20, -11), (15.6, 20, 11), (-15.6, 20, 11))): b = f'lock{i}'; a.bone(b, 'body', (x, y + 8, z)); padlock(b, (x * 1.05, y, z), .95, (0, -90 if x > 0 else 90, 0))
+    for z in (-11, 11): [a.box('body', [x0, y, z - 1.4], [3, 3, 2.8], 'iron', [0, 0, 30 * m], t=.6) for m in (1, -1) for x0, y in ((15 * m - 1.5, 27), (11.6 * m - 1.5, 31.6), (6 * m - 1.5, 34.4))]; a.box('body', [-4.6, 34, z - 1.4], [9.2, 2.6, 2.8], 'iron', t=.6)
+    # Rolled up: nothing but plates.
+    for k in range(4): a.box('ball', [-9, 21 - 17, -7], [18, 34, 14], 'hide', [45 * k, 0, 0], (0, 21, 0), t=-1)
+    for i in range(10):
+        g = i * 36
+        for x, w, rr, m in ((0, 13, 18, 'brass'), (10, 9, 15.6, 'steel'), (-10, 9, 15.6, 'steel')): a.box('ball', [x - w / 2, 21 + rr - 1.4, -6.4], [w, 2.8, 12.8], m if i % 3 else 'brass', [g, 0, 0], (0, 21, 0), t=.3); a.box('ball', [x - 1.4, 21 + rr + .8, -1.4], [2.8, 1.6, 2.8], 'iron', [g, 0, 0], (0, 21, 0), t=.8)
+    a.box('ball', [-15.4, 11, -10], [30.8, 20, 20], 'steel', [0, 0, 0], (0, 21, 0), t=-.5); a.box('ball', [-16.2, 15, -6], [32.4, 12, 12], 'key', [0, 0, 0], (0, 21, 0))
+    # ---- moves
+    HIDE = {('ball', Z): lambda t: [.001] * 3}; tails = ('tail1', 'tail2', 'tail3'); A = {}; away = lambda f: {(b, Z): (lambda t: [max(.001, 1 - f(t))] * 3) for b in ('body',)}
+    def alive(w, k=1): return merge(HIDE, {(b, R): (lambda i: lambda t: (0, k * 7 * S(w * t - i * .8), 0))(i) for i, b in enumerate(tails)}, {(f'lock{i}', R): (lambda i: lambda t: (0, 0, 4 * S(w * t + i)))(i) for i in range(4)}, {('tongue', Z): lambda t: (1, 1, .35 + .15 * S(2 * w * t)), ('weight', R): lambda t: (0, 0, 3 * S(w * t))})
+    w = TAU / 3.4
+    A['idle'] = clip(3.4, True, merge(alive(w), {('body', P): lambda t: (0, .5 * S(w * t), 0), ('neck', R): lambda t: (3 * S(w * t), 10 * S(w * t + .5), 0), ('head', R): lambda t: (5 * S(2 * w * t), 0, 0), ('dial', R): lambda t: (0, 20 * S(w * t), 0)}), .12)
+    v = TAU / 1.1; W = merge(alive(v, 1.2), {('body', R): lambda t: (0, 0, 3 * S(v * t)), ('body', P): lambda t: (0, .8 * abs(S(v * t)), 0), ('neck', R): lambda t: (4, 5 * S(v * t), 0)})
+    for n, ph in (('leg_fl', 0), ('leg_br', .1), ('leg_fr', .5), ('leg_bl', .6)): o = ph * TAU; W[n, R] = lambda t, o=o: (24 * S(v * t + o), 0, 0); W[n + '_low', R] = lambda t, o=o: (30 * max(0, -C(v * t + o)), 0, 0)
+    A['walk'] = clip(1.1, True, W, .06); act = lambda l, ch: clip(l, False, merge(alive(TAU / 2), ch), .05)
+    A['key'] = act(1.3, {('neck', R): lambda t: (-22 * hump(t, 0, .5, .72) + 10 * hump(t, .56, .72, 1.2), 0, 0), ('body', P): lambda t: (0, 0, 5 * hump(t, 0, .5, .7) - 7 * hump(t, .56, .7, 1.2)), ('tongue', Z): lambda t: (1, 1, .4 + 1.9 * hump(t, .54, .7, 1.1)), ('tongue', R): lambda t: (0, 0, 90 * hump(t, .7, .9, 1.25)), ('dial', R): lambda t: (0, 180 * min(1, hump(t, .6, .95, 1e9)), 0)})     # .7
+    A['tail'] = act(1.6, {('body', R): lambda t: (0, -26 * hump(t, 0, .6, .86) + 64 * hump(t, .74, 1, 1.55), 0), ('tail1', R): lambda t: (10 * hump(t, 0, .7, 1.3), -40 * hump(t, 0, .6, .84) + 56 * hump(t, .74, 1, 1.5), 0), ('tail2', R): lambda t: (8 * hump(t, 0, .7, 1.2), -26 * hump(t, 0, .6, .86) + 40 * hump(t, .78, 1.04, 1.5), 0), ('tail3', R): lambda t: (0, -20 * hump(t, 0, .6, .88) + 30 * hump(t, .8, 1.06, 1.5), 0)})     # .95
+    A['hammer'] = act(1.9, {('body', R): lambda t: (20 * hump(t, 0, .9, 1.2), 0, 0), ('tail1', R): lambda t: (50 * hump(t, 0, .9, 1.18) - 6 * hump(t, 1.1, 1.24, 1.7), 0, 0), ('tail2', R): lambda t: (52 * hump(t, .1, .95, 1.2), 0, 0), ('tail3', R): lambda t: (44 * hump(t, .1, 1, 1.22), 0, 0), ('weight', R): lambda t: (30 * hump(t, .2, 1, 1.22), 0, 0)})     # 1.2, over its own head
+    f = lambda t: min(1, hump(t, .1, .45, 1e9)); b0 = {('ball', Z): lambda t: [max(.001, f(t))] * 3, ('body', Z): lambda t: [max(.001, 1 - f(t))] * 3}
+    A['curl'] = act(.9, merge(b0, {('body', R): lambda t: (70 * f(t), 0, 0), ('ball', R): lambda t: (-240 * max(0, t - .4) ** 1.5, 0, 0), ('ball', P): lambda t: (0, 4 * hump(t, .3, .5, .7), 0)}))
+    A['roll'] = clip(.5, True, {('ball', Z): lambda t: [1] * 3, ('body', Z): lambda t: [.001] * 3, ('ball', R): lambda t: (720 * t if t < .5 else 0, 0, 0)}, .05); A['roll']['bones']['ball'][R]['0.5'] = [360., 0., 0.]
+    u = lambda t: 1 - min(1, hump(t, .1, .5, 1e9)); A['uncurl'] = act(.7, {('ball', Z): lambda t: [max(.001, u(t))] * 3, ('body', Z): lambda t: [max(.001, 1 - u(t))] * 3, ('body', R): lambda t: (50 * u(t), 0, 0)})
+    h = lambda t: hold(t, .2, .6, 1.9, 2.3)
+    A['lockin'] = act(2.3, {('body', R): lambda t: (-16 * h(t), 0, 0), ('body', P): lambda t: (0, 4 * h(t), 0), ('leg_f{s}', R): lambda t: (-50 * h(t), 0, 12 * h(t)), ('dial', R): lambda t: (0, 720 * min(1, hump(t, .3, 1.8, 1e9)), 0), ('dial', P): lambda t: (0, 3 * h(t), 0), ('head', R): lambda t: (-14 * h(t), 0, 0)})     # the ring closes at 1.0
+    j = lambda t: min(1, hump(t, 1.2, 1.9, 1e9))
+    A['relock'] = act(1.6, {**{(f'lock{i}', Z): (lambda i: lambda t: [max(.001, min(1, hump(t, .3 + .25 * i, .5 + .25 * i, 1e9)))] * 3)(i) for i in range(4)}, ('dial', R): lambda t: (0, -540 * min(1, hump(t, .2, 1.3, 1e9)), 0), ('body', R): lambda t: (0, 0, 4 * S(t * 30) * hump(t, 0, .7, 1.5))})
+    k0 = lambda t: 1 - min(1, hump(t, .9, 1.3, 1e9))
+    A['arrive'] = act(2, {('ball', Z): lambda t: [max(.001, k0(t))] * 3, ('body', Z): lambda t: [max(.001, 1 - k0(t))] * 3, ('ball', P): lambda t: (0, 0, 0), ('ball', R): lambda t: (6 * S(t * 30) * hump(t, 0, .5, 1), 0, 0), ('body', R): lambda t: (50 * k0(t), 0, 0), ('neck', R): lambda t: (-24 * hump(t, 1.2, 1.6, 2), 0, 0), ('tongue', Z): lambda t: (1, 1, .4 + 1.4 * hump(t, 1.3, 1.6, 1.95))})
+    A['asleep'] = clip(3, True, {('ball', Z): lambda t: (1, 1 + .02 * S(TAU * t / 3), 1), ('body', Z): lambda t: [.001] * 3}, .2)
+    A['stunned'] = clip(2, True, merge(alive(TAU / 2), {('body', P): lambda t: (0, -8, 0), ('leg_f{s}', R): lambda t: (-50, 0, 30), ('leg_b{s}', R): lambda t: (40, 0, 30), ('neck', R): lambda t: (16, 14 * S(math.pi * t), 0), ('head', R): lambda t: (10, 0, 14 * S(math.pi * t + 1)), ('tongue', Z): lambda t: (1, 1, 1.1), ('tongue', R): lambda t: (40, 0, 12 * S(math.pi * t)), ('dial', R): lambda t: (0, 180 * t, 0)}), .1)
+    e = lambda t, a0, l=.5: min(1, hump(t, a0, a0 + l, 1e9))
+    A['death'] = clip(3, False, merge(HIDE, {('body', R): lambda t: (0, 0, 176 * e(t, .6, .7)), ('body', P): lambda t: (0, 20 * hump(t, .5, .9, 1.3) + 1 * e(t, .9), 0), ('dial', P): lambda t: (0, 40 * e(t, .1, .5), 0), ('dial', R): lambda t: (0, 900 * e(t, 0, 1), 0), ('dial', Z): lambda t: [max(.001, 1 - e(t, .5, .3))] * 3, ('tongue', R): lambda t: (30 * e(t, .9), 0, 0), ('tongue', Z): lambda t: (1, 1, .4 + .8 * e(t, .9)), ('leg_f{s}', R): lambda t: (-30 * e(t, .9) + 6 * S(t * 20) * hump(t, 1, 1.4, 2), 0, 14), ('leg_b{s}', R): lambda t: (30 * e(t, .9) + 6 * S(t * 20 + 1) * hump(t, 1, 1.4, 2), 0, 14), ('root', Z): lambda t: [max(.02, 1 - e(t, 2.6, .4))] * 3}, {(f'lock{i}', Z): (lambda i: lambda t: [max(.001, 1 - e(t, .1 + i * .12, .2))] * 3)(i) for i in range(4)}), .07)
+    return a, A
+
+# ---------------------------------------------------------------- Coo d'Etat: a pigeon who took the crown, and his court
+FLOCK = 8
+def coo_detat():
+    a = Sculpt({**BASE, 'grey': ('fur', ramp('2c303a 434956 5f6776 7f8898 a2abb8 c4cbd4 e4e8ec')), 'dark': ('fur', ramp('101218 1c2028 2e343e 444c58 606a78 848e9c')), 'pale': ('fur', ramp('6e7684 949caa b8c0ca d8dde2 f0f2f4 ffffff')), 'green': ('scale', ramp('062a24 0e4a3a 1a7454 34a074 6cc89a b4ecc8')), 'plum': ('scale', ramp('240c34 42185a 6a2c86 964eb0 c080d2 e6baee')),
+                'pink': ('plate', ramp('5c1c20 8c3034 bc4c4c dc7868 f4a890 fcd4c0')), 'beak': ('horn', ramp('1c1a1c 322e30 4e484a 726a6a 9c9490')), 'white': ('plate', ramp('b8b0a4 d8d0c4 f0eae0 fffcf6')), 'gold': GOLD, 'gem': ('glow', ramp('8c0c1c c42434 f45858 ffa098 ffe4dc')), 'red': ('fur', ramp('340610 5c0c1a 8c1826 b82c34 dc5450 f49484')), 'fur': ('fur', ramp('8c8478 b8b0a2 dcd6ca f4f0e8 ffffff')), 'dot': ('fur', ramp('0c0c10 16161c 24242c 3a3a44')), 'eye': ('eye', ramp('2c0802 8c2408 f06418 ffa040 ffe4a8'))})
+    a.bone('root'); a.bone('body', 'root', (0, 24, 2)); a.bone('chest', 'body', (0, 28, -6)); a.bone('neck', 'chest', (0, 38, -11)); a.bone('head', 'neck', (0, 52, -14)); a.bone('jaw', 'head', (0, 50.4, -20)); a.bone('crown', 'head', (0, 58, -14)); a.bone('tail', 'body', (0, 23, 18)); a.bone('cape', 'body', (0, 38, 0))
+    # A proud round chest, carried well in front of everything else.
+    a.body('body', [(0, 22, 22, 9, 8), (0, 23.6, 14, 17, 15), (0, 25, 3, 23, 22), (0, 26, -4, 24, 23)], 'grey'); a.body('chest', [(0, 26, 0, 23, 22), (0, 27.6, -9, 23, 23), (0, 29, -15, 17, 18)], 'grey', t=.3); a.body('chest', [(0, 31.6, -8, 18, 18), (0, 33.6, -14.6, 14, 14)], 'plum', t=-.2)
+    for y, z, w, l, m, t in ((39, -18.6, 9, 8, 'plum', .3), (34.4, -21.4, 13, 9, 'plum', 0), (29, -22, 14, 9, 'grey', .6), (23.6, -20.6, 13, 8, 'grey', .3)): a.lock('chest', (0, y, z), w, l, m, [-16, 0, 0], t=t); a.lock('chest', (w * .55, y - .6, z + 2.4), w * .6, l, m, [-14, -38, 0], both=True, t=t - .4)
+    a.body('neck', [(0, 37, -10, 15, 15), (0, 44, -13, 11.6, 12), (0, 51, -14, 9.6, 9.6)], 'green', t=.2); [a.lock('neck', (x, y, -20.4 + abs(x) * .45 - (46 - y) * .12), 6, 6.4, 'green' if y > 42 else 'plum', [-12, -x * 8, 0], both=x > 0, t=.3) for y in (49, 44.6, 40) for x in (0, 4.6)]
+    # Small head, large opinion of itself.
+    a.body('head', [(0, 53, -9.6, 9, 9), (0, 53.4, -14, 11, 11), (0, 52.4, -18.4, 8.6, 8.4)], 'dark', t=.9); a.horn('head', [(0, 51.6, -19), (0, 51, -24), (0, 48.6, -27.4)], 4, 2.6, 'beak', t=.3); a.body('head', [(0, 53.4, -20, 5, 3.2), (0, 52.8, -22.6, 4, 2.4)], 'white'); a.bar('jaw', (0, 49.8, -18.6), (0, 49, -24), 3, 1.5, 'beak', t=-.6)
+    a.box('head', [4.5, 51.6, -17.6], [1.8, 4.4, 4.4], 'pink', [0, -8, 0], both=True); a.box('head', [5.3, 52.4, -16.8], [1.4, 2.8, 2.8], 'eye', [0, -8, 0], both=True, slit=0); a.box('head', [6, 53.2, -16], [.9, 1.2, 1.2], 'dot', [0, -8, 0], both=True); a.box('head', [3.6, 55.8, -18.6], [3.4, 1.6, 6], 'dark', [12, -10, -16], both=True, t=.3)
+    # The crown is a city wall in gold.
+    for k in range(4): a.box('crown', [-5.6, 57.4, -16.4], [11.2, 3.6, 4.8], 'gold', [0, 45 * k, 0], (0, 58, -14), t=.2 * (k % 2))
+    for k in range(8):
+        g = k * TAU / 8; x, z = 5.2 * S(g), -14 - 5.2 * C(g); a.box('crown', [x - 1.5, 60, z - 1.5], [3, 4.4 if k % 2 == 0 else 2.6, 3], 'gold', [0, 45 * k, 0], t=.3)
+        if k % 2 == 0: [a.box('crown', [x - 1.9 + d * 1.5, 64, z - 1.9 + e * 1.5], [1.1, 1.2, 1.1], 'gold', t=.8) for d in (0, 2) for e in (0, 2)]; a.box('crown', [x - .6 + S(g) * 1.2, 61.4, z - .6 - C(g) * 1.2], [1.2, 1.8, 1.2], 'gem')
+    a.box('crown', [-1.2, 58, -20.2], [2.4, 2.4, 1.4], 'gem', [0, 0, 45])
+    # A stolen banner for a cape, with a trim of somebody else's ermine.
+    for i in range(6):
+        x = -13 + i * 4.5; a.box('cape', [x, 41 - abs(i - 2.5) * 1.1, -2], [4.7, 1.2, 18], 'red', [-10, 0, (2.5 - i) * -9], (x + 2.3, 41, 1), t=.3 * (i % 2)); a.box('cape', [x - .2, 38 - abs(i - 2.5) * 1.1, 15], [5, 1.3, 17], 'red', [-22, 0, (2.5 - i) * -6], (x + 2.3, 38.6, 15), t=.3 * (i % 2) - .5); a.box('cape', [x - .4, 30.6 - abs(i - 2.5), 30], [5.4, 2.4, 3.6], 'fur', [-34, 0, 0], t=.2); a.box('cape', [x + 1.4, 32.2 - abs(i - 2.5), 31.4], [1.4, 1.4, 1.4], 'dot', [-34, 0, 0])
+    for k in range(7): g = math.radians(-96 + k * 32); x, z = 11.4 * S(g), -5 - 9.6 * C(g) + 3; a.box('chest', [x - 3, 37 + 1.6 * C(g), z - 3], [6, 4.6, 6], 'fur', [0, -math.degrees(g), 0], t=.2 * (k % 2)); a.box('chest', [x * 1.18 - .7, 38 + 1.6 * C(g), (z + 2) * 1.16 - 2.7], [1.4, 1.6, 1.4], 'dot', [0, -math.degrees(g), 0])
+    a.box('chest', [-3, 30.4, -24.6], [6, 6, 1.6], 'gold', [-10, 0, 45]); a.box('chest', [-1.4, 32, -25.4], [2.8, 2.8, 1.4], 'gem', [-10, 0, 45]); a.bar('chest', (4, 38, -17.4), (1, 35.6, -23.4), 1.3, 1.3, 'gold', .3, both=True)
+    # Wings with two black bars, folded at rest by the animation.
+    a.bone('wing_{s}', 'chest', (10.6, 35, -5)); a.bone('wing_{s}_tip', 'wing_{s}', (28, 36.4, -7)); a.bar('wing_{s}', (10, 35, -5), (28, 36.4, -7), 5, 5, 'grey', .6); a.bar('wing_{s}_tip', (28, 36.4, -7), (46, 35, -2), 3.6, 3.6, 'grey', .4)
+    for b, p0, q0, n, l0, l1, f0, f1 in (('wing_{s}', (11, 35, -4), (28, 36, -6), 4, 23, 25, 0, 6), ('wing_{s}_tip', (28, 36, -6), (46, 34.6, -1), 5, 26, 19, 10, 58)):
+        for i in range(n):
+            t = i / (n - 1); x, y, z = lerp(p0, q0, (i + .5) / n); l = l0 + (l1 - l0) * t; g = f0 + (f1 - f0) * t; w = 5.2; o = [x - w / 2, y - .5 - .2 * (i % 2), z]
+            a.box(b, o, [w, .6, l], 'dark' if b.endswith('tip') else 'pale', [0, g, 0], (x, y, z), t=.3 * (i % 2)); a.box(b, [o[0], o[1] - .1, z + l * .5], [w, .8, 2.6], 'dot', [0, g, 0], (x, y, z)); a.box(b, [o[0], o[1] + .3, z], [w, .8, l * .62], 'grey', [2, g, 0], (x, y, z), t=.3 * (i % 2)); a.box(b, [o[0], o[1] + .5, z + l * .34], [w, .7, 2.4], 'dot', [2, g, 0], (x, y, z)); a.box(b, [o[0], o[1] + 1, z - 1], [w, .9, l * .32], 'grey', [3, g, 0], (x, y, z), t=.9)
+    for i in range(7): g = (i - 3) * 11; a.box('tail', [-2.6, 22.4 + .2 * (i % 2), 17], [5.2, .6, 22], 'grey', [-6, g, 0], (0, 23, 16), t=.3 * (i % 2)); a.box('tail', [-2.6, 22.5 + .2 * (i % 2), 33], [5.2, .7, 4], 'dot', [-6, g, 0], (0, 23, 16))
+    a.body('tail', [(0, 23, 15, 12, 9), (0, 22.6, 24, 8, 5)], 'pale', t=-.3)
+    for n in ('leg_{s}',):
+        a.bone(n, 'body', (6, 17, 3)); a.bone(n + '_low', n, (6.6, 10, 5)); a.leg(n, (6, 20, 2), (6.6, 10, 5), 9, 10, 'grey', t=-.3); a.leg(n + '_low', (6.6, 10.6, 5), (6.8, 1, 2), 3.2, 3.2, 'pink')
+        for g, l in ((-28, 9), (4, 10.4), (34, 9), (180, 6)): q = math.radians(g); a.horn(n + '_low', [(6.8, 1.4, 2), (6.8 + S(q) * l * .6, 1.4, 2 - C(q) * l * .6), (6.8 + S(q) * l, .8, 2 - C(q) * l)], 2.4, 1.6, 'pink'); a.horn(n + '_low', [(6.8 + S(q) * l, .9, 2 - C(q) * l), (6.8 + S(q) * (l + 2.4), .2, 2 - C(q) * (l + 2.4))], 1.2, .7, 'beak')
+    a.box('leg_l_low', [4.6, 5, 2], [4.6, 2, 4.6], 'gold')
+    # The court, flying rings round him. Each one that takes a blow for him is hidden by the game.
+    a.bone('flock', 'root', (0, 34, 0))
+    for i in range(FLOCK):
+        g = i * TAU / FLOCK; x, z = 38 * S(g), -38 * C(g); y = 34 + 7 * S(i * 2.4); b = f'pg{i}'; a.bone(b, 'flock', (x, y, z)); k = ('grey', 'pale', 'grey', 'dark')[i % 4]; rot = [0, -math.degrees(g) + 90, 0]
+        bx = lambda o, s, m, t=0, q=rot, bb=b: a.box(bb, [x + o[0], y + o[1], z + o[2]], s, m, q, (x, y, z), t=t)
+        bx([-2.5, -2.4, -4], [5, 5, 9], k); bx([-2, -1.8, -5.6], [4, 4.4, 2], 'plum' if i % 2 else 'green'); bx([-1.8, 1, -7.6], [3.6, 3.6, 3.8], 'green', .2); bx([-.6, 1.6, -9.6], [1.2, 1.2, 2.2], 'beak'); bx([-2.1, 2.6, -6.6], [4.2, 1, 1], 'eye'); bx([-2, -.6, 4.6], [4, .8, 6], 'dark')
+        for m, sd in ((1, 'a'), (-1, 'b')): w = f'{b}{sd}'; a.bone(w, b, (x, y + 1.6, z)); a.box(w, [x + (2 if m > 0 else -11), y + 1.4, z - 3], [9, .7, 6.4], k, rot, (x, y, z), t=.4); a.box(w, [x + (8 if m > 0 else -15), y + 1.4, z - 1.6], [7, .6, 4.6], 'dark', rot, (x, y, z))
+    # ---- moves
+    A = {}; fold = {('wing_{s}', R): lambda t: (0, -74, 4), ('wing_{s}_tip', R): lambda t: (0, -18, 0), ('wing_{s}', P): lambda t: (-2.6, -3, 2)}
+    def court(speed=.25, beat=3.):
+        ch = {('flock', R): None}
+        for i in range(FLOCK):
+            ch[f'pg{i}a', R] = (lambda i: lambda t: (0, 0, 38 * S(TAU * beat * t + i)))(i); ch[f'pg{i}b', R] = (lambda i: lambda t: (0, 0, -38 * S(TAU * beat * t + i)))(i); ch[f'pg{i}', P] = (lambda i: lambda t: (0, 2 * S(TAU * t + i), 0))(i)
+        del ch['flock', R]; return ch
+    def alive(w): return merge(court(), fold, {('cape', R): lambda t: (2 * S(w * t - 1), 0, 1.5 * S(w * t)), ('tail', R): lambda t: (3 * S(w * t), 0, 0), ('crown', R): lambda t: (1.5 * S(w * t + 1), 0, 2 * S(w * t))})
+    jerk = lambda t, per: ((t / per) % 1 < .5) * 1.0
+    A['idle'] = clip(3, True, merge(alive(TAU / 3), {('chest', Z): lambda t: [1 + .035 * max(0, S(TAU * t / 1.5))] * 3, ('head', R): lambda t: (0, 26 * (hold(t, .4, .5, 1, 1.1) - hold(t, 1.6, 1.7, 2.3, 2.4)), 8 * hold(t, .4, .5, 1, 1.1)), ('neck', P): lambda t: (0, 0, -1.5 * max(0, S(TAU * t / 1.5)))}), .1)
+    v = TAU / .7; A['walk'] = clip(.7, True, merge(alive(v), {('neck', P): lambda t: (0, -.8 * S(2 * v * t), -5 * S(2 * v * t)), ('neck', R): lambda t: (6 * S(2 * v * t), 0, 0), ('head', R): lambda t: (-6 * S(2 * v * t), 0, 0), ('leg_l', R): lambda t: (30 * S(v * t), 0, 0), ('leg_r', R): lambda t: (-30 * S(v * t), 0, 0), ('leg_l_low', R): lambda t: (40 * max(0, -C(v * t)), 0, 0), ('leg_r_low', R): lambda t: (40 * max(0, C(v * t)), 0, 0), ('body', R): lambda t: (0, 4 * S(v * t), 4 * S(v * t))}), .035)
+    act = lambda l, ch: clip(l, False, merge(alive(TAU / 1.5), ch), .05)
+    pk = lambda t, at: hump(t, at - .22, at, at + .24)
+    A['peck'] = act(1.5, {('neck', R): lambda t: (-18 * hump(t, 0, .25, .4) + 72 * pk(t, .5) + 72 * pk(t, 1), 0, 0), ('head', R): lambda t: (10 * pk(t, .5) + 10 * pk(t, 1), 0, 0), ('body', R): lambda t: (16 * pk(t, .5) + 16 * pk(t, 1), 0, 0), ('neck', P): lambda t: (0, 0, -5 * pk(t, .5) - 5 * pk(t, 1))})     # .5 and 1.0
+    o = lambda t, l: hold(t, .1, .4, l - .5, l - .1)
+    def flap(t, l, hz, amp): return {}
+    def winged(l, hz, amp, ch): return act(l, merge({('wing_{s}', R): lambda t: (0, -74 * (1 - o(t, l)), 4 - o(t, l) * (14 + amp * S(TAU * hz * t))), ('wing_{s}_tip', R): lambda t: (0, -18 * (1 - o(t, l)), -o(t, l) * amp * .7 * S(TAU * hz * t - 1)), ('wing_{s}', P): lambda t: (-2.6 * (1 - o(t, l)), -3 * (1 - o(t, l)), 2 * (1 - o(t, l)))}, ch))
+    A['gust'] = winged(2.8, 2.5, 44, {('body', R): lambda t: (-20 * o(t, 2.8), 0, 0), ('neck', R): lambda t: (16 * o(t, 2.8), 0, 0), ('body', P): lambda t: (0, 3 * abs(S(TAU * 1.25 * t)) * o(t, 2.8), 0)})
+    A['coo'] = act(1.6, {('chest', Z): lambda t: [1 + .3 * hump(t, .1, .8, 1.1)] * 3, ('neck', R): lambda t: (34 * hump(t, .1, .8, 1.3), 0, 0), ('head', R): lambda t: (-24 * hump(t, .7, .9, 1.4), 0, 0), ('jaw', R): lambda t: (20 * hump(t, .7, .9, 1.4), 0, 0), ('tail', R): lambda t: (-20 * hump(t, .1, .8, 1.3), 0, 0)})     # .9
+    A['takeoff'] = winged(1.2, 3.4, 56, {('leg_{s}', R): lambda t: (40 * hump(t, .3, 1, 1e9), 0, 0), ('body', P): lambda t: (0, -5 * hump(t, 0, .2, .4), 0)})
+    fly = {('wing_{s}', R): lambda t: (0, 0, -14 - 42 * S(TAU * t / .5)), ('wing_{s}_tip', R): lambda t: (0, 0, -30 * S(TAU * t / .5 - 1)), ('wing_{s}', P): lambda t: (0, 0, 0)}
+    A['soar'] = clip(.5, True, merge(alive(TAU / .5), fly, {('body', P): lambda t: (0, 2 * S(TAU * t / .5), 0), ('body', R): lambda t: (10, 0, 0), ('leg_{s}', R): lambda t: (60, 0, 0), ('neck', R): lambda t: (26, 0, 0)}), .05)
+    A['dive'] = clip(.4, True, merge(alive(TAU / .4), {('wing_{s}', R): lambda t: (0, -52, -18), ('wing_{s}_tip', R): lambda t: (0, -20, -8), ('body', R): lambda t: (64, 0, 5 * S(TAU * t / .4)), ('neck', R): lambda t: (-24, 0, 0), ('leg_{s}', R): lambda t: (30, 0, 0)}), .05)
+    A['feast'] = clip(.8, True, merge(alive(TAU / .8), {('neck', R): lambda t: (64 + 16 * S(TAU * t / .4), 0, 0), ('body', R): lambda t: (20, 0, 0), ('head', R): lambda t: (10 + 10 * S(TAU * t / .4 + 1), 0, 0), ('tail', R): lambda t: (-14, 12 * S(TAU * t / .8), 0)}), .05)
+    A['arrive'] = clip(1.8, False, merge(alive(TAU / 1.8), {('root', P): lambda t: (0, 200 * (1 - min(1, hump(t, 0, 1.1, 1e9))), 60 * (1 - min(1, hump(t, 0, 1.1, 1e9)))), ('wing_{s}', R): lambda t: (0, -74 * min(1, hump(t, 1.1, 1.5, 1e9)), -(14 + 44 * S(TAU * 3 * t)) * (1 - min(1, hump(t, 1, 1.4, 1e9)))), ('leg_{s}', R): lambda t: (-30 * (1 - min(1, hump(t, .9, 1.1, 1e9))), 0, 0), ('chest', Z): lambda t: [1 + .2 * hump(t, 1.2, 1.5, 1.8)] * 3}), .05)
+    A['stunned'] = clip(2, True, merge(alive(math.pi), {('body', P): lambda t: (0, -9, 0), ('body', R): lambda t: (4, 0, 7 * S(math.pi * t)), ('leg_{s}', R): lambda t: (-60, 0, 20), ('leg_{s}_low', R): lambda t: (20, 0, 0), ('head', R): lambda t: (14 * S(math.pi * 2 * t), 0, 16 * S(math.pi * t)), ('crown', R): lambda t: (10, 0, 24), ('crown', P): lambda t: (-2, 0, 0), ('wing_{s}', R): lambda t: (0, -46, 22)}), .1)
+    e = lambda t, a0, l=.5: min(1, hump(t, a0, a0 + l, 1e9))
+    A['death'] = clip(3, False, merge(alive(TAU / 3), {('body', R): lambda t: (-88 * e(t, .4, .6), 0, 0), ('body', P): lambda t: (0, 10 * hump(t, .1, .4, .8) - 9 * e(t, .5), 8 * e(t, .4)), ('leg_{s}', R): lambda t: (-20 * e(t, .6) + 8 * S(t * 18) * hump(t, .8, 1.2, 1.8), 0, 10), ('crown', P): lambda t: (0, 30 * hump(t, .2, .7, 1.5), -22 * e(t, .3, .9)), ('crown', R): lambda t: (200 * e(t, .3, 1), 0, 0), ('wing_{s}', R): lambda t: (0, -74 + 74 * e(t, .3), 4), ('flock', P): lambda t: (0, 180 * e(t, .2, 1.6), 0), ('flock', Z): lambda t: [1 + 1.6 * e(t, .2, 1.6)] * 3, ('root', Z): lambda t: [max(.02, 1 - e(t, 2.6, .4))] * 3}), .07)
+    return a, A
+
+# ---------------------------------------------------------------- Kettledrum: an ape who plays the storm
+def kettledrum():
+    a = Sculpt({**BASE, 'fur': ('fur', ramp('0c1220 16203a 24345a 365080 4e70a6 7498c6 a8c4e0')), 'back': ('fur', ramp('3c4658 5a6880 8292aa acbaca d2dce4 f2f6f8')), 'skin': ('plate', ramp('14141e 22232f 343746 4c5062 6c7286 949aaa')), 'bronze': ('plate', ramp('2c1408 582c10 8c4c1c bc7630 e0a450 f8d48c fff4d0')), 'green': ('plate', ramp('0c2e2c 184c48 2c746c 4c9c90 84c6b6 c0e8dc')), 'drum': ('plate', ramp('6c5438 94784e bc9e6e dcc294 f0deb8 fcf4de')), 'rope': ('fur', ramp('4a2c14 74481e a06c30 c8954c e8c078')),
+                'cloud': ('leaf', ramp('2a3040 434c60 626e86 8894aa b0bac8 d8dee6')), 'volt': ('glow', ramp('1c6ce0 4ca8fc 98dcff dcf6ff ffffff')), 'rod': ('horn', ramp('4a2010 7c3c1c b0622c d88c48 f4bc7c ffe8c0')), 'tooth': ('horn', IVORY), 'eye': ('eye', ramp('04102c 1454b8 5cc4ff d0f4ff ffffff'))})
+    a.bone('root'); a.bone('body', 'root', (0, 24, 6)); a.bone('chest', 'body', (0, 34, 2)); a.bone('head', 'chest', (0, 50, -12)); a.bone('jaw', 'head', (0, 47, -18)); a.bone('storm', 'chest', (0, 60, 8)); a.bone('drum', 'chest', (0, 36, -14))
+    a.body('body', [(0, 22, 10, 21, 18), (0, 25, 4, 23, 20)], 'fur'); a.body('chest', [(0, 30, 6, 25, 20), (0, 37, 1, 33, 25), (0, 44, -5, 36, 23), (0, 48, -9, 26, 16)], 'fur')
+    for y, z, w, l, t in ((52, 4, 26, 15, .6), (45, 10, 24, 15, .2), (37, 13, 21, 15, 0), (29, 14.6, 17, 12, -.3)): a.box('chest', [-w / 2, y - l * .7, z], [w, l, 4], 'back', [18, 0, 0], t=t); a.lock('chest', (0, y - l * .5, z + 4.6), w, 9, 'back', [18, 0, 0], t=t); a.lock('chest', (w * .5, y - l * .4, z + 2), 8, 10, 'back', [14, 50, 0], both=True, t=t - .4)
+    a.box('chest', [-9, 26, -12], [18, 12, 3], 'skin', [18, 0, 0]); [a.box('chest', [x, 28.6 + 4.4 * j, -13.4 + j * 1.2], [6.4, 3.8, 2.4], 'skin', [18, 0, 0], both=True, t=.8) for x in (.5,) for j in (0, 1)]
+    # One great kettledrum, slung across the chest: a bronze bowl, green clasps and a pale skin that shines when it is struck.
+    dr = lambda o, z, m, rot, t=0: a.box('drum', o, z, m, [-6, 0, rot], (0, 36, -14), t=t)
+    for k in range(4): dr([-13.6, 30.4, -19], [27.2, 11.2, 9], 'bronze', 45 * k, .2 * (k % 2)); dr([-14.6, 30, -20.4], [29.2, 12, 2.6], 'bronze', 45 * k, .9 + .2 * (k % 2)); dr([-12.4, 30.8, -21.2], [24.8, 10.4, 1.6], 'drum', 45 * k, .2 * (k % 2))
+    for k in range(12): g = k * TAU / 12; x, y = 14.4 * S(g), 36 + 14.4 * C(g); a.box('drum', [x - 1.1, y - 1.1, -21], [2.2, 2.2, 7.4], 'rope' if k % 3 else 'green', [0, 0, -30 * k], t=.3)
+    dr([-7, 35.2, -21.8], [14, 1.6, .8], 'volt', 0); dr([-7, 35.2, -21.8], [14, 1.6, .8], 'volt', 60); dr([-7, 35.2, -21.8], [14, 1.6, .8], 'volt', 120); dr([-2.4, 33.6, -22], [4.8, 4.8, 1], 'bronze', 45, .6)
+    a.bar('chest', (17, 51, -6), (11, 44, -15), 3, 2.6, 'rope', .4, both=True); a.bar('chest', (17, 30, -2), (12, 31, -14), 3, 2.6, 'rope', .4, both=True)
+    # Heavy brow, flat nose, fangs, and hair that stands on end.
+    a.body('head', [(0, 53, -8, 15, 15), (0, 53.6, -15, 16, 15), (0, 52, -19, 12, 11)], 'fur', t=.3); a.box('head', [-7.4, 54.6, -23], [14.8, 3.6, 7], 'skin', [10, 0, 0], t=.9); a.box('head', [-5.4, 48.6, -22.4], [10.8, 7, 5], 'skin', t=.2); a.body('head', [(0, 48.6, -19, 10, 6.6), (0, 48, -24, 8.6, 5.6)], 'skin', t=.6)
+    a.box('head', [-2.8, 50.6, -26.2], [5.6, 2.8, 3], 'skin', [-12, 0, 0], t=1.2); a.box('head', [.7, 50.8, -26.9], [1.4, 1.2, .8], 'skin', both=True, t=-2); a.box('head', [2, 52.4, -23], [3.6, 2.2, 2], 'eye', [0, -12, -12], both=True, slit=0); a.box('head', [7.6, 50, -15], [2.4, 5, 4], 'skin', [0, -16, 0], both=True)
+    a.body('jaw', [(0, 45.6, -17, 10.6, 4.4), (0, 45, -24, 8.6, 3.8)], 'skin', t=-.1); a.horn('jaw', arc((3, 46, -25), (.2, 1, -.2), (.1, 1, .2), 3, 1.5), 1.7, .8, 'tooth', both=True); a.horn('head', [(3.6, 46.4, -26), (3.6, 43.6, -26.2)], 1.3, .7, 'tooth', both=True); [a.lock('jaw', (x, 44, -23 + abs(x) * .7), 4.4, 6 - abs(x) * .4, 'back', [-14, -x * 9, 0], both=x > 0) for x in (0, 4)]
+    for x, n, l, o in ((0, 5, 3, 0), (3, 4, 3, .4), (6, 4, 2.6, .9)): p = arc((x, 59, -15), (o, 1, -.3), (o * .8, .8, .9), n, l); a.horn('head', p, 3.4, 1.4, 'back', both=x > 0); a.horn('head', [p[-2], p[-1]], 1.2, .8, 'volt', both=x > 0)
+    # It carries its weather on its shoulders: a cloud, copper rods and what jumps between them.
+    for x, y, z, w, h, l, t in ((-19, 53, -2, 16, 9, 16, 0), (3, 53, -2, 16, 9, 16, -.2), (-12, 57, 4, 24, 10, 14, .4), (-22, 51, 6, 13, 9, 13, -.7), (9, 51, 7, 13, 9, 13, -.5), (-8, 63, 2, 16, 7, 12, 1)): a.leaves('storm', [x, y, z], [w, h, l], 'cloud', [4 * S(x), 8 * S(x + z), 0], t)
+    for x, z, h in ((7, 9, 20), (15, 5, 15)): a.bar('storm', (x, 56, z), (x * 1.3, 62 + h * .8, z + 4), 2, 2, 'rod', .3, both=True); a.box('storm', [x * 1.3 - 2, 61 + h * .8, z + 2], [4, 4, 4], 'rod', [20, 45, 0], both=True, t=.6)
+    for p, q in (((9.1, 77, 13), (4, 73, 12)), ((4, 73, 12), (1, 77.6, 13)), ((1, 77.6, 13), (-4, 73.4, 12)), ((-4, 73.4, 12), (-9.1, 77, 13)), ((9.1, 77, 13), (14, 77.6, 11)), ((14, 77.6, 11), (19.4, 74, 9)), ((-9.1, 77, 13), (-14, 72, 11)), ((-14, 72, 11), (-19.4, 74, 9))): a.bar('storm', p, q, 1.1, 1.1, 'volt', .2)
+    for x, z, l in ((-14, 2, 7), (12, 3, 6), (-4, 15, 8), (16, 14, 6)): a.bar('storm', (x, 54, z), (x + 2, 54 - l * .6, z), 1, 1, 'volt'); a.bar('storm', (x + 2, 54 - l * .6, z), (x - .6, 53 - l, z), .9, .9, 'volt')
+    # Arms like trunks, with mallets for fists; short bowed legs.
+    a.bone('arm_{s}', 'chest', (19, 46, -4)); a.bone('arm_{s}_low', 'arm_{s}', (26, 27, -6)); a.bone('fist_{s}', 'arm_{s}_low', (25, 9, -11)); a.leg('arm_{s}', (19, 48, -4), (26, 26, -6), 15, 16, 'fur', t=.2); a.leg('arm_{s}_low', (26, 28, -6), (25, 9, -11), 14, 14, 'fur'); a.box('arm_{s}', [15, 46, -12], [14, 6, 16], 'back', [0, 0, 20], t=.3)
+    [a.lock('arm_{s}_low', (x, y, z), 8, 10, 'back', [12, r, 0], t=-.3) for x, y, z, r in ((33, 27, -4, 80), (28, 27, 2, 20))]
+    for y in (14, 19): a.box('arm_{s}_low', [17.4, y, -17.6], [15.6, 3, 15.6], 'bronze', [-14, 0, 0], (25, y + 1, -9.6), t=.3); a.box('arm_{s}_low', [23, y + .6, -18.6], [3.6, 1.8, 2], 'volt', [-14, 0, 0], (25, y + 1, -9.6))
+    a.box('fist_{s}', [18, 0, -19], [14, 10, 13], 'skin', t=.2); [a.box('fist_{s}', [18.2 + i * 3.5, .2, -21.4], [3.2, 6, 4], 'skin', t=.7) for i in range(4)]; a.box('fist_{s}', [15.4, 2, -17.6], [4, 4.4, 7], 'skin', t=.4)
+    a.bone('leg_{s}', 'body', (9, 20, 9)); a.bone('leg_{s}_low', 'leg_{s}', (13, 11, 4)); a.leg('leg_{s}', (9, 22, 9), (13, 10, 4), 13, 15, 'fur'); a.leg('leg_{s}_low', (13, 12, 4), (12.4, 3, 9), 10, 11, 'fur', t=-.3); a.box('leg_{s}_low', [7.4, 0, -2], [10.6, 4.4, 15], 'skin'); [a.box('leg_{s}_low', [7.4 + i * 2.7, 0, -5.4], [2.5, 3.6, 4], 'skin', t=.6) for i in range(4)]
+    # ---- moves
+    A = {}; e = lambda t, a0, l=.5: min(1, hump(t, a0, a0 + l, 1e9))
+    def alive(w): return {('storm', P): lambda t: (0, 1.2 * S(w * t), 0), ('storm', R): lambda t: (0, 3 * S(w * t + 1), 2 * S(w * t)), ('jaw', R): lambda t: (3 + 3 * S(w * t), 0, 0)}
+    w = TAU / 3.2
+    A['idle'] = clip(3.2, True, merge(alive(w), {('chest', R): lambda t: (2 * S(w * t), 0, 0), ('head', R): lambda t: (-2 * S(w * t), 9 * S(w * t * 1 + .6), 0), ('arm_{s}', R): lambda t: (-2 * S(w * t), 0, 1.5 * S(w * t)), ('body', P): lambda t: (0, .6 * S(w * t), 0)}), .12)
+    v = TAU / .9; W = merge(alive(v), {('body', P): lambda t: (0, 1.6 * S(2 * v * t), 0), ('chest', R): lambda t: (5 + 3 * S(2 * v * t), 7 * S(v * t), 0), ('head', R): lambda t: (-5, -6 * S(v * t), 0)})
+    for s0, m in (('l', 1), ('r', -1)): o = 0 if m > 0 else math.pi; W['arm_' + s0, R] = lambda t, o=o: (26 * S(v * t + o), 0, 0); W[f'arm_{s0}_low', R] = lambda t, o=o: (-24 * max(0, C(v * t + o)), 0, 0); W['leg_' + s0, R] = lambda t, o=o: (26 * S(v * t + o + math.pi), 0, 0); W[f'leg_{s0}_low', R] = lambda t, o=o: (26 * max(0, -C(v * t + o + math.pi)), 0, 0)
+    A['walk'] = clip(.9, True, W, .05); act = lambda l, ch: clip(l, False, merge(alive(TAU / 1.6), ch), .05)
+    up = lambda t, l: hold(t, 0, .3, l - .5, l)
+    def stand(l): return {('body', R): lambda t: (-10 * up(t, l), 0, 0), ('chest', R): lambda t: (-22 * up(t, l), 0, 0), ('head', R): lambda t: (16 * up(t, l), 0, 0), ('leg_{s}', R): lambda t: (10 * up(t, l), 0, 0), ('body', P): lambda t: (0, 3 * up(t, l), 0)}
+    # One beat on one drum: 0.3 s. The game plays it once for every beat of the tune.
+    for s0, m in (('l', 1), ('r', -1)):
+        o = 'r' if s0 == 'l' else 'l'; k = lambda t: 1 - hump(t, 0, .1, .3)
+        A['beat_' + s0] = clip(.3, False, merge(alive(TAU / 1.6), {('body', R): lambda t: (-10, 0, 0), ('chest', R): lambda t, m=m: (-24 + 5 * hump(t, 0, .1, .3), -m * 7 * hump(t, 0, .1, .3), 0), ('head', R): lambda t: (18 - 8 * hump(t, 0, .1, .3), 0, 0), ('leg_{s}', R): lambda t: (10, 0, 0), ('body', P): lambda t: (0, 3, 0),
+            ('arm_' + s0, R): lambda t, m=m: (-52 - 8 * k(t), m * (-6 + 34 * k(t)), m * 14), (f'arm_{s0}_low', R): lambda t, m=m: (-96, m * (-30 + 20 * k(t)), 0), ('arm_' + o, R): lambda t, m=m: (-60, -m * 28, -m * 14), (f'arm_{o}_low', R): lambda t, m=m: (-96, -m * -10, 0), ('drum', Z): lambda t: (1 + .14 * hump(t, .06, .12, .3),) * 2 + (1 - .3 * hump(t, .06, .12, .3),), ('storm', P): lambda t: (0, 4 * hump(t, 0, .12, .3), 0)}), .03)
+    A['ready'] = act(1, merge(stand(2), {('arm_{s}', R): lambda t: (-60 * e(t, 0, .4), 28 * e(t, 0, .4), 14 * e(t, 0, .4)), ('arm_{s}_low', R): lambda t: (-96 * e(t, 0, .4), 0, 0)}))
+    A['swat'] = act(1.3, {('chest', R): lambda t: (0, -30 * hump(t, 0, .42, .66) + 34 * hump(t, .5, .7, 1.2), 0), ('arm_r', R): lambda t: (-40 * hump(t, 0, .5, 1), 46 * hump(t, 0, .42, .68) - 50 * hump(t, .52, .74, 1.2), 54 * hump(t, 0, .42, .9)), ('arm_r_low', R): lambda t: (-50 * hump(t, 0, .42, .68), 0, 0), ('head', R): lambda t: (0, 18 * hump(t, 0, .42, .66) - 16 * hump(t, .5, .7, 1.2), 0)})     # .65
+    A['slam'] = act(1.7, {('body', R): lambda t: (-24 * hump(t, 0, .7, .98) + 14 * hump(t, .88, 1.04, 1.6), 0, 0), ('chest', R): lambda t: (-20 * hump(t, 0, .7, .98) + 20 * hump(t, .88, 1.04, 1.6), 0, 0), ('arm_{s}', R): lambda t: (-165 * hump(t, 0, .7, 1.02) + 4 * hump(t, 1, 1.1, 1.6), 0, 8 * hump(t, 0, .7, 1)), ('arm_{s}_low', R): lambda t: (-30 * hump(t, 0, .6, .95), 0, 0), ('head', R): lambda t: (16 * hump(t, 0, .7, .98) - 16 * hump(t, .9, 1.04, 1.6), 0, 0), ('jaw', R): lambda t: (26 * hump(t, .4, .9, 1.3), 0, 0)})     # 1.0
+    A['leap'] = act(1.6, {('body', P): lambda t: (0, -9 * hump(t, 0, .35, .55) - 7 * hump(t, 1.2, 1.3, 1.6), 0), ('body', R): lambda t: (16 * hump(t, 0, .35, .6) - 26 * hump(t, .5, .9, 1.25), 0, 0), ('arm_{s}', R): lambda t: (40 * hump(t, 0, .35, .6) - 160 * hump(t, .5, .95, 1.26), 0, 16 * hump(t, .4, .9, 1.25)), ('leg_{s}', R): lambda t: (-30 * hump(t, 0, .35, .6) + 46 * hump(t, .5, .8, 1.2), 0, 0), ('leg_{s}_low', R): lambda t: (50 * hump(t, 0, .35, .55) + 20 * hump(t, .5, .8, 1.2), 0, 0)})     # off .5, down 1.25
+    A['hurl'] = act(1.5, {('chest', R): lambda t: (-14 * hump(t, 0, .6, .86) + 20 * hump(t, .74, .92, 1.4), 24 * hump(t, 0, .6, .84) - 20 * hump(t, .74, .92, 1.4), 0), ('arm_l', R): lambda t: (-190 * hump(t, 0, .5, .9) - 60 * hump(t, .74, .94, 1.4), 0, 20 * hump(t, 0, .5, .9)), ('arm_l_low', R): lambda t: (-60 * hump(t, 0, .6, .84), 0, 0), ('storm', R): lambda t: (0, 0, 14 * hump(t, .2, .5, .9))})     # .85
+    A['arrive'] = act(2.2, merge({k: (lambda f: lambda t: tuple(x * hump(t, .9, 1.2, 2.1) for x in f(1)))(f) for k, f in stand(2).items() if k != ('body', P)}, {('body', P): lambda t: (0, -10 * (1 - e(t, .5, .5)), 0), ('arm_{s}', R): lambda t: (-20 * (1 - e(t, .5, .5)) - 150 * hump(t, .9, 1.3, 2), 0, 40 * hump(t, .9, 1.3, 2)), ('jaw', R): lambda t: (34 * hump(t, 1, 1.3, 2), 0, 0), ('storm', Z): lambda t: [1 + .4 * hump(t, .9, 1.3, 2.1)] * 3, ('leg_{s}', R): lambda t: (-30 * (1 - e(t, .5, .5)), 0, 0), ('leg_{s}_low', R): lambda t: (50 * (1 - e(t, .5, .5)), 0, 0)}))
+    A['stunned'] = clip(2, True, merge({('storm', P): lambda t: (0, 4 + 3 * S(math.pi * t), 0), ('storm', Z): lambda t: [.7] * 3}, {('body', P): lambda t: (0, -9, 2), ('body', R): lambda t: (-12, 0, 3 * S(math.pi * t)), ('leg_{s}', R): lambda t: (-64, 0, 14), ('leg_{s}_low', R): lambda t: (34, 0, 0), ('chest', R): lambda t: (26, 8 * S(math.pi * t), 0), ('head', R): lambda t: (18, 16 * S(math.pi * t + .6), 12 * S(math.pi * t)), ('jaw', R): lambda t: (18, 0, 0), ('arm_{s}', R): lambda t: (-12, 0, 16), ('arm_{s}_low', R): lambda t: (-20, 0, 0)}), .1)
+    A['death'] = clip(3, False, {('body', R): lambda t: (-20 * hump(t, 0, .6, 1.1) + 84 * e(t, .9, .5), 0, 0), ('body', P): lambda t: (0, -12 * e(t, .9, .5), 0), ('chest', R): lambda t: (-16 * hump(t, 0, .6, 1.1), 0, 6 * S(t * 24) * hump(t, 0, .4, 1)), ('arm_{s}', R): lambda t: (-70 * hump(t, .1, .6, 1.1) - 100 * e(t, 1, .5), 0, 24 * e(t, 1, .5)), ('head', R): lambda t: (-40 * e(t, 1, .5), 0, 0), ('jaw', R): lambda t: (30 * hump(t, .1, .6, 1.4), 0, 0), ('storm', P): lambda t: (0, 50 * e(t, .6, 1.2), 0), ('storm', Z): lambda t: [max(.001, 1 + .5 * hump(t, .3, .8, 1.2) - e(t, 1, .8))] * 3, ('leg_{s}', R): lambda t: (16 * e(t, .9), 0, 0), ('root', Z): lambda t: [max(.02, 1 - e(t, 2.6, .4))] * 3}, .07)
+    return a, A
+
+ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum)
