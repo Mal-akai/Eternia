@@ -15,6 +15,28 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "eternia:champions_belt"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternia:chitin_knuckles"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "eternia:rainbow_chitin",
           "modifier": [
             {

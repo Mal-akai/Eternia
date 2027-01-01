@@ -15,6 +15,28 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "eternia:pocket_storm"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternia:bottled_bolt"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "eternia:storm_jelly",
           "modifier": [
             {

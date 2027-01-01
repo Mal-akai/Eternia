@@ -15,6 +15,28 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "eternia:finn_fin"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternia:ice_breaker"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "eternia:icebound_tooth",
           "modifier": [
             {

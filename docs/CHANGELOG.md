@@ -1,3 +1,28 @@
+# Five bosses of the land — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md). More are on the way.
+
+- **Hayfever, the Scarecrow King** (plains). He hides among **straw men**. Find the one that moves.
+- **Hogwash, the Truffle Baron** (forests). He eats and **grows**. Dodge his charge and he loses it all.
+- **Kermudgeon, the Grump of the Bog** (swamps). Everything makes him grumpier. **Parry his tongue** and it ends in a knot.
+- **Prickly Pete, the Desert Gunslinger** (deserts). Wait until his **flowers open**. In a duel, dodge when he says **DRAW**.
+- **Old Wobbly, the Tower of Stones** (mountains). **Heavy strikes** knock stones out of him.
+- **Each leaves a special item** that is never used up, for every player who fought: vanish, charge, a frog's tongue, a long shot, a stamp that throws foes into the air.
+- **30 new items**: materials, trophies, five weapons and five things to eat or use, with recipes.
+- They come by themselves, near you, from the second day on. A message tells you where. **Calm until you hit them.**
+
+# Five bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
+
+- **Gulpepper, the Bottomless** (rivers). It **swallows you whole**. Hit it from the inside, or feed it something **nasty**.
+- **Voltaire, the Shocking Truth** (oceans). It electrifies the **whole sea**. Jump on its **jelly pads** or stay in your **boat**.
+- **Southpaw** (beaches). A shrimp who **boxes**. Watch the **glove that swells**.
+- **Brrtha, the Cold Shoulder** (snowy forests). **Heavy strikes** crack her ice, and so does a wall.
+- **Finn, Not a Dolphin** (ice plains). A shark that swims **through the ground**. **Step out of the circle** and it lies there.
+- **Each leaves a special item** for every player who fought: a giant gulp, jumping lightning, a glove that hits twice, plates of ice, a dive under the ground.
+- **30 new items**: materials, trophies, a fishing rod, skates, a scarf against the cold, a blizzard in a globe and more, with recipes.
+
 # One way to fight, against anything — 1 Jan 2027
 
 Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).

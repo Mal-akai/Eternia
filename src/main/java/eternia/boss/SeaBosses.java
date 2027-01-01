@@ -37,7 +37,7 @@ final class SeaBosses {
     }
 
     private static void gulpepper() {
-        var b = BossSpec.of("gulpepper", "Gulpepper", "The Bottomless").body(Gulpepper::new, 2.6f, 2.2f).color(0xffc040)
+        var b = BossSpec.of("gulpepper", "Gulpepper", "The Bottomless").body(Gulpepper::new, 2.6f, 2.2f).color(0xffc040).swims()
             .arrives(Place.water(h -> h.is(Tags.Biomes.IS_RIVER), 2), "Something swallowed a boat", "A mouth with a fish around it lies in the river to the **{way}**.")
             .codex("A catfish that is mostly mouth, with an old fishing rod stuck in its back. It is not evil, only hungry.",
                 "When it breathes in, **throw it something nasty**: rotten flesh, a pufferfish, a spider eye, gunpowder, or best of all **lit TNT**. It gets sick and lies there. If it swallows you, **hit it three times from the inside**.",
@@ -45,13 +45,14 @@ final class SeaBosses {
         b.special("spit_take", "Still a little damp. Do not ask.", List.of("Right click: breathe in for 1.5 seconds, pulling foes in and swallowing shots", "Then it all comes out: 9 damage, and 4 more for each shot (up to 4)", "Ready again after 20 seconds"), 400, SeaGear::spitTake);
         b.material("gulpepper_whisker", Rarity.UNCOMMON, "It still twitches when a fish swims by.");
         b.material("second_stomach", Rarity.UNCOMMON, "For dessert.");
+        b.material("lucky_lure", Rarity.RARE, "Forty anglers want it back.");
         b.item("whisker_rod", SeaGear.WhiskerRod::new, () -> new Item.Properties().durability(320).enchantable(8).rarity(Rarity.UNCOMMON));
         b.item("hearty_gumbo", p -> new BossItem(p, null, "Nobody has ever asked what is in it twice.", List.of("Regeneration II for 8 seconds", "Resistance for 20 seconds"), 0, false, null),
             () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).usingConvertsTo(net.minecraft.world.item.Items.BOWL).food(new FoodProperties.Builder().nutrition(10).saturationModifier(1).alwaysEdible().build(),
                 Consumables.defaultFood().onConsume(new ApplyStatusEffectsConsumeEffect(List.of(new MobEffectInstance(MobEffects.REGENERATION, 160, 1), new MobEffectInstance(MobEffects.RESISTANCE, 400, 0)))).build()));
     }
     private static void voltaire() {
-        var b = BossSpec.of("voltaire", "Voltaire", "The Shocking Truth").body(Voltaire::new, 3.2f, 4.6f).color(0x3cc8ff)
+        var b = BossSpec.of("voltaire", "Voltaire", "The Shocking Truth").body(Voltaire::new, 3.2f, 4.6f).color(0x3cc8ff).swims()
             .arrives(Place.water(h -> h.is(Tags.Biomes.IS_OCEAN), 4), "The sea is humming", "Blue light drifts under the waves to the **{way}**.")
             .codex("A storm fell into the sea one day and liked it there. Now it drifts, hums, and lets go of its lightning when it gets bored.",
                 "Before it lets go it sheds **pads of jelly**. Jump on one: **whoever touches neither water nor ground is safe**, and so is anyone in a **boat**. If it catches nobody, it **shorts itself out** and can be hit.",
@@ -59,6 +60,7 @@ final class SeaBosses {
         b.special("live_wire", "Do not lick.", List.of("Right click at a foe within 14 blocks: 11 damage", "It jumps to up to 3 more, 20% weaker each time", "Ready again after 8 seconds"), 160, SeaGear::liveWire);
         b.material("storm_jelly", Rarity.UNCOMMON, "It wobbles in time with the thunder.");
         b.material("stinging_thread", Rarity.UNCOMMON, "Hold it by the other end. No, the other one.");
+        b.material("pocket_storm", Rarity.RARE, "It rains a little whenever you lie.");
         b.charge("jelly_pad", "A very small, very bouncy island.", List.of("Right click: sets a pad down on ground or water for 30 seconds", "Throws up whoever lands on it, unless they sneak", "No harm from falling onto it"), 10, SeaGear::jellyPad);
         b.charge("bottled_bolt", "Shake well. Actually, don't.", List.of("Right click: lightning where you look, up to 24 blocks away", "13 damage to foes within 2.6 blocks, half a second later"), 40, SeaGear::bottledBolt);
     }
@@ -71,6 +73,7 @@ final class SeaBosses {
         b.weapon("left_hook", SeaGear.HOOK, 1.8, 1400, Rarity.EPIC, BossSpec.mends("chitin"), "The right one is still undefeated.", List.of("Every third patient strike on the same foe bangs again for 60% more", "A rushed strike starts the count over"), SeaGear::leftHook);
         b.material("rainbow_chitin", Rarity.UNCOMMON, "It has colours only shrimps can see. You will have to trust them.");
         b.material("champions_tape", Rarity.UNCOMMON, "Holds together hands, egos and most furniture.");
+        b.material("champions_belt", Rarity.RARE, "Undefeated until you.");
         b.weapon("chitin_knuckles", 7.5, 3, 700, Rarity.RARE, BossSpec.mends("chitin"), "Float like a shrimp, sting like a bigger shrimp.", List.of("Very fast", "Every patient strike gives back 2% of your Stamina"), SeaGear::knuckles);
         b.charge("smelling_salts", "On your feet! Nine... nine and a half...", List.of("Right click: gives back 35% of your Stamina", "Ends slowness, weakness, dizziness, blindness and darkness"), 300, SeaGear::smellingSalts);
     }
@@ -83,6 +86,7 @@ final class SeaBosses {
         b.special("cold_shoulder", "For people who talk to you before breakfast.", List.of("Right click: three plates of ice for 60 seconds", "Each takes 60% off one blow and slows whoever struck it", "Ready again after 75 seconds"), 1500, SeaGear::coldShoulder);
         b.material("frost_wool", Rarity.UNCOMMON, "Warm on one side. Guess which side is out.");
         b.material("glacier_shard", Rarity.UNCOMMON, "It has not melted in ten thousand years and is not starting now.");
+        b.material("frozen_horn", Rarity.RARE, "Blow into it and somewhere a window ices over.");
         SCARF = b.item("brrthas_scarf", p -> new BossItem(p, null, "Knitted by nobody knows whom. With hooves, maybe.", List.of("Carry it: the cold can't tire, freeze or hurt you"), 0, false, null), () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
         b.special("snow_globe", "There is a tiny Brrtha inside. She is waving.", List.of("Right click: a blizzard where you look, for 10 seconds", "Slows foes within 6 blocks and does 2 damage a second", "Ready again after 45 seconds"), 900, SeaGear::snowGlobe);
     }
@@ -95,6 +99,7 @@ final class SeaBosses {
         b.special("thin_ice", "You are on it.", List.of("Right click: 1.2 seconds under the ground, fast, and nothing touches you", "Then you burst out: 15 damage to foes within 3 blocks, and up they go", "Ready again after 25 seconds"), 500, SeaGear::thinIce);
         b.material("icebound_tooth", Rarity.UNCOMMON, "It grows back. His, not yours.");
         b.material("shark_hide", Rarity.UNCOMMON, "Smooth one way, rude the other.");
+        b.material("finn_fin", Rarity.RARE, "Hold it over your head in the snow and watch people run.");
         ICE_BREAKER = b.weapon("ice_breaker", 20, 1.2, 1100, Rarity.RARE, BossSpec.mends("icebound"), "So, do you come here often?", List.of("A patient strike slows your foe for 3 seconds", "30% more damage to slowed foes"), SeaGear::iceBreaker);
         SKATES = b.item("ice_skates", Skates::new, () -> new Item.Properties().humanoidArmor(ArmorMaterials.IRON, ArmorType.BOOTS).durability(480).repairable(BossSpec.mends("shark")).rarity(Rarity.RARE));
     }

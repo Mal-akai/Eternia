@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  T",
+    " PT",
+    "H  "
+  ],
+  "key": {
+    "T": "eternia:sticky_tongue",
+    "P": "eternia:grump_pearl",
+    "H": "eternia:bog_hide"
+  },
+  "result": {
+    "id": "eternia:tongue_lash",
+    "count": 1
+  }
+}

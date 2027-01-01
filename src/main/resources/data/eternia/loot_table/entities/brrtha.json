@@ -15,6 +15,28 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "eternia:frozen_horn"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternia:brrthas_scarf"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "eternia:frost_wool",
           "modifier": [
             {

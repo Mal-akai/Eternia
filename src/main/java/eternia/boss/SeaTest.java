@@ -124,7 +124,7 @@ public final class SeaTest {
             LivingEntity one = a.golem(0, 4), two = a.golem(3, 7); p.setLastHurtMob(one);
             // A golem is nobody's foe until you strike it; two husks are.
             two.discard(); var husk = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); husk.setNoAi(true); husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500); husk.setHealth(500); husk.snapTo(a.spot(2, 7)); a.w.addFreshEntity(husk);
-            use(a, p, "live_wire"); double first = 1000 - one.getHealth(), second = 500 - husk.getHealth(); check(first >= SeaGear.WIRE * .9 && second > 0 && second < first, "the wire did " + first + " and " + second); done.add("wire");
+            rest(one, husk); use(a, p, "live_wire"); double first = 1000 - one.getHealth(), second = husk.getMaxHealth() - husk.getHealth(); check(first >= SeaGear.WIRE * .9 && second > 0 && second < first, "the wire did " + first + " and " + second); done.add("wire");
             rest(one, husk); use(a, p, "bottled_bolt"); pass(12); check(1000 - one.getHealth() > 9, "the bolt did " + (1000 - one.getHealth())); done.add("bolt");
             rest(one, husk); use(a, p, "spit_take"); pass(SeaGear.GULP + 1); check(1000 - one.getHealth() > 7, "the spit take did " + (1000 - one.getHealth())); done.add("spit");
             rest(one, husk); one.snapTo(a.spot(0, 2)); use(a, p, "thin_ice"); pass(5); check(SeaGear.under(p), "not under the ground"); float had = p.getHealth(); p.damageCooldownTime = 0; p.hurtServer(a.w, a.w.damageSources().mobAttack(one), 6); check(p.getHealth() == had, "hurt under the ground"); pass(25);

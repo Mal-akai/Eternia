@@ -2,8 +2,6 @@ package eternia.boss;
 
 import eternia.artisans.PlayerPoints;
 import eternia.power.Element;
-import eternia.power.Hit;
-import eternia.progress.Might;
 import eternia.vfx.SpellFx;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -33,7 +31,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -71,14 +68,12 @@ public final class SeaGear {
     // ---- who and how hard --------------------------------------------------------------------------------------
     /** Somebody this player may hurt with it, and means to: monsters, whoever they fight, and players only where players can be hurt. */
     private static boolean foe(ServerPlayer p, LivingEntity e) {
-        if (e == p || !Boss.fair(e) || e instanceof JellyPad || e == p.getVehicle() || p.isAlliedTo(e) || e instanceof TamableAnimal t && t.isOwnedBy(p)) return false;
-        if (e instanceof Player o) return p.canHarmPlayer(o) && (o == p.getLastHurtByMob() || o == p.getLastHurtMob());
+        if (!BossItem.foe(p, e) || !Boss.fair(e) || e instanceof JellyPad || e == p.getVehicle()) return false;
+        if (e instanceof Player o) return (o == p.getLastHurtByMob() || o == p.getLastHurtMob());
         return e instanceof Enemy || e == p.getLastHurtMob() || e == p.getLastHurtByMob();
     }
     private static List<LivingEntity> foes(ServerPlayer p, Vec3 at, double r) { return p.level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r), e -> foe(p, e) && e.getBoundingBox().distanceToSqr(at) < r * r); }
-    private static boolean hurt(ServerPlayer p, LivingEntity e, double amount, Element element) {
-        var s = p.level().damageSources().indirectMagic(p, p); Hit.of(s).element(element); return e.hurtServer(p.level(), s, Might.later(p, e, (float) amount));
-    }
+    private static boolean hurt(ServerPlayer p, LivingEntity e, double amount, Element element) { return BossItem.harm(p, e, (float) amount, element); }
     private static Vec3 middle(Entity e) { return e.position().add(0, e.getBbHeight() * .5, 0); }
     private static boolean open(ServerPlayer p, Vec3 a, Vec3 b) { return p.level().clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS; }
     private static void sound(ServerPlayer p, Vec3 at, SoundEvent s, float volume, float pitch) { p.level().playSound(null, at.x, at.y, at.z, s, SoundSource.PLAYERS, volume, pitch); }
@@ -145,6 +140,7 @@ public final class SeaGear {
     static boolean liveWire(ServerPlayer p, ServerLevel w, ItemStack s) {
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
         LivingEntity at = foes(p, eye, FIRST).stream().filter(e -> { Vec3 to = middle(e).subtract(eye); return to.normalize().dot(look) > .9 && open(p, eye, middle(e)); }).max(Comparator.comparingDouble(e -> middle(e).subtract(eye).normalize().dot(look) - e.distanceTo(p) / 200)).orElse(null);
+        if (at == null) at = BossItem.aim(p, FIRST);      // somebody peaceful, but clearly meant
         if (at == null) { say(p, "Look at a foe within **14 blocks**."); return false; }
         Set<LivingEntity> been = new HashSet<>(); Vec3 from = eye.add(look.scale(.6)).add(0, -.3, 0); double amount = WIRE;
         for (int i = 0; i < JUMPS && at != null; i++) {

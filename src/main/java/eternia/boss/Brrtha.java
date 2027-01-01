@@ -29,7 +29,7 @@ final class Brrtha extends Boss {
     private static final List<Move> MOVES = List.of(GORE, STOMP, PAW, CHARGE, REFREEZE);
     /** All four plates: left shoulder 1, right shoulder 2, brow 4, back 8. */
     static final int WHOLE = 15, CHIPS = 6, BARE = 320; static final float THROUGH = .35f;
-    private int since, chips, bare; private Vec3 heading = Vec3.ZERO; private final Set<UUID> run = new HashSet<>();
+    private int since, chips, bare, far; private Vec3 heading = Vec3.ZERO; private final Set<UUID> run = new HashSet<>();
 
     Brrtha(EntityType<? extends Boss> type, Level level) { super(type, level); state(WHOLE); }
     @Override protected List<Move> moves() { return MOVES; }
@@ -55,10 +55,11 @@ final class Brrtha extends Boss {
         } else if (m == PAW) {
             halt(); if (k < 22 && t != null) face(t.position(), 10);
             if (k == 1) playSound(SoundEvents.GOAT_SCREAMING_PREPARE_RAM, 2, .5f);
-            if (k == 22) { heading = look(); line(w, position(), heading, 20, 10); }
+            if (k == 22) { heading = look(); far = net.minecraft.util.Mth.clamp((int) ((t == null ? 20 : t.position().subtract(position()).horizontalDistance() + 7) / .68), 16, CHARGE.ticks()); line(w, position(), heading, far * .68, 10); }
             if (k % 7 == 0) dust(w, ahead(1.6), 14, .5);
         } else if (m == CHARGE) {
             rush(heading, .68); dust(w, position(), 8, 1); ram(w, run, 1.4, 1.5); if (k % 4 == 0) playSound(SoundEvents.RAVAGER_STEP, 1.5f, .8f);
+            if (floor(w, ahead(2.8)) < getY() - 2.5) { halt(); begin(NONE); return; }      // not over the edge
             if (horizontalCollision && k > 2) {      // straight into something solid
                 playSound(SoundEvents.GOAT_RAM_IMPACT, 3, .5f); crack(w); stun(60);
             }
@@ -69,7 +70,7 @@ final class Brrtha extends Boss {
             if (k == 18 || k == 32 || k == 44 || k == 56) { state(state() | 1 << (k == 18 ? 0 : k == 32 ? 1 : k == 44 ? 2 : 3)); playSound(SoundEvents.GLASS_PLACE, 2, .6f); }
         }
     }
-    @Override protected void ended(ServerLevel w, Move m) { if (m == PAW) { run.clear(); begin(CHARGE); } else if (m == REFREEZE) { bare = 0; chips = 0; } }
+    @Override protected void ended(ServerLevel w, Move m) { if (m == PAW) { run.clear(); begin(CHARGE, far); } else if (m == REFREEZE) { bare = 0; chips = 0; } }
 
     /** One plate comes off. */
     void crack(ServerLevel w) {

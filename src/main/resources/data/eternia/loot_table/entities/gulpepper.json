@@ -15,6 +15,28 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "eternia:lucky_lure"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternia:whisker_rod"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.15
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "eternia:gulpepper_whisker",
           "modifier": [
             {

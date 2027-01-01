@@ -490,25 +490,25 @@ G, I = Group('sea'), icons()
 def it(id, name, kinds=''): return {id: (name, I[id], kinds)}
 
 G.boss('gulpepper', 'Gulpepper', gulpepper, {
-    **it('spit_take', 'Spit Take', 'hand trophy'), **it('gulpepper_whisker', 'Gulpepper Whisker'), **it('second_stomach', 'Second Stomach'), **it('whisker_rod', 'Whisker Rod', 'hand'), **it('hearty_gumbo', 'Hearty Gumbo')},
-    [('spit_take', 1, 1), ('gulpepper_whisker', 2, 4), ('second_stomach', 1, 3), ('minecraft:cod', 6, 12), ('minecraft:salmon', 4, 8), ('minecraft:emerald', 3, 7), ('minecraft:nautilus_shell', 1, 2, .6)],
+    **it('spit_take', 'Spit Take', 'hand'), **it('gulpepper_whisker', 'Gulpepper Whisker'), **it('second_stomach', 'Second Stomach'), **it('lucky_lure', 'Lucky Lure', 'trophy'), **it('whisker_rod', 'Whisker Rod', 'hand'), **it('hearty_gumbo', 'Hearty Gumbo')},
+    [('spit_take', 1, 1), ('lucky_lure', 1, 1), ('whisker_rod', 1, 1, .15), ('gulpepper_whisker', 2, 4), ('second_stomach', 1, 3), ('minecraft:cod', 6, 12), ('minecraft:salmon', 4, 8), ('minecraft:emerald', 3, 7), ('minecraft:nautilus_shell', 1, 2, .6)],
     [shaped('whisker_rod', ['  S', ' SW', 'S W'], S='minecraft:stick', W='gulpepper_whisker'), shapeless('hearty_gumbo', 'minecraft:bowl', 'second_stomach', 'minecraft:carrot', 'minecraft:brown_mushroom', 'minecraft:kelp', count=3)])
 G.boss('voltaire', 'Voltaire', voltaire, {
-    **it('live_wire', 'Live Wire', 'hand trophy'), **it('storm_jelly', 'Storm Jelly'), **it('stinging_thread', 'Stinging Thread'), **it('jelly_pad', 'Jelly Pad'), **it('bottled_bolt', 'Bottled Bolt')},
-    [('live_wire', 1, 1), ('storm_jelly', 4, 8), ('stinging_thread', 3, 6), ('minecraft:prismarine_shard', 8, 16), ('minecraft:prismarine_crystals', 6, 12), ('minecraft:heart_of_the_sea', 1, 1, .5)],
+    **it('live_wire', 'Live Wire', 'hand'), **it('storm_jelly', 'Storm Jelly'), **it('stinging_thread', 'Stinging Thread'), **it('pocket_storm', 'Pocket Storm', 'trophy'), **it('jelly_pad', 'Jelly Pad'), **it('bottled_bolt', 'Bottled Bolt')},
+    [('live_wire', 1, 1), ('pocket_storm', 1, 1), ('bottled_bolt', 1, 1, .15), ('storm_jelly', 4, 8), ('stinging_thread', 3, 6), ('minecraft:prismarine_shard', 8, 16), ('minecraft:prismarine_crystals', 6, 12), ('minecraft:heart_of_the_sea', 1, 1, .5)],
     [shapeless('jelly_pad', 'storm_jelly', 'minecraft:slime_ball', 'minecraft:kelp', count=4), shapeless('bottled_bolt', 'stinging_thread', 'minecraft:glass_bottle', 'minecraft:copper_ingot', count=2)],
     props={'jellypad': ('Jelly Pad', jellypad)})
 G.boss('southpaw', 'Southpaw', southpaw, {
-    **it('left_hook', 'The Left Hook', 'swords trophy'), **it('rainbow_chitin', 'Rainbow Chitin'), **it('champions_tape', "Champion's Tape"), **it('chitin_knuckles', 'Chitin Knuckles', 'swords'), **it('smelling_salts', 'Smelling Salts')},
-    [('left_hook', 1, 1), ('rainbow_chitin', 5, 9), ('champions_tape', 2, 5), ('minecraft:gold_ingot', 6, 12), ('minecraft:prismarine_crystals', 3, 8), ('minecraft:bell', 1, 1, .35)],
+    **it('left_hook', 'The Left Hook', 'swords'), **it('rainbow_chitin', 'Rainbow Chitin'), **it('champions_tape', "Champion's Tape"), **it('champions_belt', "Champion's Belt", 'trophy'), **it('chitin_knuckles', 'Chitin Knuckles', 'swords'), **it('smelling_salts', 'Smelling Salts')},
+    [('left_hook', 1, 1), ('champions_belt', 1, 1), ('chitin_knuckles', 1, 1, .15), ('rainbow_chitin', 5, 9), ('champions_tape', 2, 5), ('minecraft:gold_ingot', 6, 12), ('minecraft:prismarine_crystals', 3, 8), ('minecraft:bell', 1, 1, .35)],
     [shaped('chitin_knuckles', ['CCC', 'TIT'], C='rainbow_chitin', T='champions_tape', I='minecraft:iron_ingot'), shapeless('smelling_salts', 'champions_tape', 'minecraft:glass_bottle', 'minecraft:sugar', count=3)], repairs={'chitin': ['rainbow_chitin']})
 G.boss('brrtha', 'Brrtha', brrtha, {
-    **it('cold_shoulder', 'Cold Shoulder', 'hand trophy'), **it('frost_wool', 'Frost Wool'), **it('glacier_shard', 'Glacier Shard'), **it('brrthas_scarf', "Brrtha's Scarf"), **it('snow_globe', 'Snow Globe')},
-    [('cold_shoulder', 1, 1), ('frost_wool', 4, 8), ('glacier_shard', 3, 6), ('minecraft:beef', 6, 12), ('minecraft:leather', 4, 9), ('minecraft:diamond', 1, 3)],
+    **it('cold_shoulder', 'Cold Shoulder', 'hand'), **it('frost_wool', 'Frost Wool'), **it('glacier_shard', 'Glacier Shard'), **it('frozen_horn', 'Frozen Horn', 'trophy'), **it('brrthas_scarf', "Brrtha's Scarf"), **it('snow_globe', 'Snow Globe')},
+    [('cold_shoulder', 1, 1), ('frozen_horn', 1, 1), ('brrthas_scarf', 1, 1, .15), ('frost_wool', 4, 8), ('glacier_shard', 3, 6), ('minecraft:beef', 6, 12), ('minecraft:leather', 4, 9), ('minecraft:diamond', 1, 3)],
     [shaped('brrthas_scarf', ['WWW', 'W W'], W='frost_wool'), shaped('snow_globe', [' G ', 'GSG', 'PPP'], G='minecraft:glass', S='glacier_shard', P='minecraft:spruce_planks')])
 G.boss('finn', 'Finn', finn, {
-    **it('thin_ice', 'Thin Ice', 'hand trophy'), **it('icebound_tooth', 'Icebound Tooth'), **it('shark_hide', 'Frozen Shark Hide'), **it('ice_breaker', 'Ice Breaker', 'swords'), **it('ice_skates', 'Ice Skates', 'foot_armor')},
-    [('thin_ice', 1, 1), ('icebound_tooth', 3, 6), ('shark_hide', 3, 6), ('minecraft:blue_ice', 4, 10), ('minecraft:salmon', 4, 9), ('minecraft:diamond', 1, 3)],
+    **it('thin_ice', 'Thin Ice', 'hand'), **it('icebound_tooth', 'Icebound Tooth'), **it('shark_hide', 'Frozen Shark Hide'), **it('finn_fin', 'Fin of Finn', 'trophy'), **it('ice_breaker', 'Ice Breaker', 'swords'), **it('ice_skates', 'Ice Skates', 'foot_armor')},
+    [('thin_ice', 1, 1), ('finn_fin', 1, 1), ('ice_breaker', 1, 1, .15), ('icebound_tooth', 3, 6), ('shark_hide', 3, 6), ('minecraft:blue_ice', 4, 10), ('minecraft:salmon', 4, 9), ('minecraft:diamond', 1, 3)],
     [shaped('ice_breaker', [' T ', 'TTT', ' S '], T='icebound_tooth', S='minecraft:stick'), shaped('ice_skates', ['H H', 'H H', 'T T'], H='shark_hide', T='icebound_tooth')], repairs={'icebound': ['icebound_tooth'], 'shark': ['shark_hide']})
 # Sculpted, and waiting for their fights: waddlesworth (with penguard), octavian, chip (logjam), meltdown (snowball), nightcap.
 

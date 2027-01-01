@@ -40,8 +40,8 @@ final class Voltaire extends Boss {
     /** The top of the water, or the ground where there is none. */
     @Override protected double floor(ServerLevel w, Vec3 at) { return surface(w, at); }
     static double surface(ServerLevel w, Vec3 at) {
-        var q = new BlockPos.MutableBlockPos(net.minecraft.util.Mth.floor(at.x), net.minecraft.util.Mth.floor(at.y) + 5, net.minecraft.util.Mth.floor(at.z));
-        for (int i = 0; i < 20; i++, q.move(0, -1, 0)) {
+        var q = new BlockPos.MutableBlockPos(net.minecraft.util.Mth.floor(at.x), net.minecraft.util.Mth.floor(at.y) + 13, net.minecraft.util.Mth.floor(at.z));
+        for (int i = 0; i < 30; i++, q.move(0, -1, 0)) {
             if (!eternia.world.Loaded.at(w, q)) return at.y;
             var f = w.getFluidState(q); if (!f.isEmpty() && w.getFluidState(q.above()).isEmpty()) return q.getY() + f.getHeight(w, q);
             var shape = w.getBlockState(q).getCollisionShape(w, q); if (!shape.isEmpty() && w.getBlockState(q.above()).getCollisionShape(w, q.above()).isEmpty()) return q.getY() + shape.max(net.minecraft.core.Direction.Axis.Y);
@@ -52,7 +52,7 @@ final class Voltaire extends Boss {
     @Override protected Move pick(ServerLevel w, LivingEntity t, double dist, double up) {
         since++;
         if (since >= (share() < .5f ? 3 : 4)) { since = 0; return SHED; }
-        if (dist < 4.6 && up < 4) return LASH;
+        if (dist < 4.8 && Math.abs(up) < 4) return LASH;
         return dist < 24 && random.nextInt(3) > 0 ? BOLT : null;
     }
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
@@ -73,12 +73,12 @@ final class Voltaire extends Boss {
         later(lead, () -> {
             eternia.vfx.SpellFx.spawn(w, p.add(0, 14, 0), eternia.vfx.SpellFx.ARC, SPARK, .6f, 7, new Vec3(0, -1, 0), 14); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y + .4, p.z, 30, .8, .4, .8, .3);
             w.playSound(null, BlockPos.containing(p), SoundEvents.LIGHTNING_BOLT_IMPACT, getSoundSource(), 1.2f, 1.3f);
-            for (LivingEntity e : foes(w, 30)) if (e.getBoundingBox().distanceToSqr(p) < 1.9 * 1.9) harm(w, e, 1.1, eternia.power.Element.LIGHTNING);
+            for (LivingEntity e : foes(w, 30)) if (e.position().subtract(p).horizontalDistance() < 1.9 + e.getBbWidth() * .5 && e.getY() < p.y + 3 && e.getY() > p.y - 9) harm(w, e, 1.1, eternia.power.Element.LIGHTNING);
         });
     }
     private void pad(ServerLevel w, Vec3 at) { JellyPad.put(w, new Vec3(at.x, surface(w, at) + .02, at.z), JellyPad.LASTS); }
     /** In a boat, on a pad, or in the air: whatever does not touch the water or the ground. */
-    static boolean grounded(LivingEntity e) { return !e.isPassenger() && (e.isInWater() || e.onGround()) && !JellyPad.under(e); }
+    static boolean grounded(LivingEntity e) { return !e.isPassenger() && (e.isInWater() || e.onGround() || !e.level().getFluidState(e.blockPosition()).isEmpty()) && !JellyPad.under(e); }
 
     private void charge(ServerLevel w, int k) {
         if (k <= LETS_GO) gauge("Get off the water and the ground! Jelly carries you", (double) k / LETS_GO, BossEvent.BossBarColor.BLUE); else gauge(null, 0, BossEvent.BossBarColor.BLUE);
@@ -98,7 +98,8 @@ final class Voltaire extends Boss {
         if (now() != CHARGE) gauge(null, 0, BossEvent.BossBarColor.BLUE);
         // It keeps its distance, so that nobody ends up inside the bell.
         if (now() == NONE && getTarget() != null) { Vec3 off = position().subtract(getTarget().position()).multiply(1, 0, 1); if (off.length() < 3.4 && off.length() > .05) setDeltaMovement(getDeltaMovement().add(off.normalize().scale(.06))); }
-        double want = surface(w, position()) + .1 - getY(); Vec3 v = getDeltaMovement(); setDeltaMovement(v.x, net.minecraft.util.Mth.clamp(want * .25, -.5, .5), v.z);
+        double top = surface(w, position()); if (getTarget() != null && getTarget().getY() < top - 2 && now() != SHED) top = Math.max(top - 12, getTarget().getY());      // it sinks after divers
+        double want = top + .1 - getY(); Vec3 v = getDeltaMovement(); setDeltaMovement(v.x, net.minecraft.util.Mth.clamp(want * .25, -.5, .5), v.z);
     }
     @Override protected void arriving(ServerLevel w, int k) { if (k % 3 == 0) w.sendParticles(ParticleTypes.SPLASH, getX(), getY() + .5, getZ(), 40, 1.6, .3, 1.6, .2); if (k == 3) playSound(SoundEvents.GENERIC_SPLASH, 3, .5f); if (k == 30) playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 1.5f, 1.6f); }
     @Override protected SoundEvent getAmbientSound() { return SoundEvents.GLOW_SQUID_AMBIENT; }

@@ -35,11 +35,53 @@ While it uses a house's own attack it stands still, so that is a good time to hi
 
 *Provisional:* its name, every number, the homes, the place and the loot.
 
+## Bosses of the land
+
+All of them keep the rules every boss keeps: calm until hit, 320 health and attack 7 against one player, 60% more health for each further fighter (up to 4), nothing in the world breaks, and they heal when everybody has left. Circles and lines on the floor show what is coming. **Each asks for another skill.** Names, numbers and items are Claude's and *provisional*.
+
+| Boss | Where | What only this one does | What beats it | Prize |
+| --- | --- | --- | --- | --- |
+| **Hayfever**, the Scarecrow King | plains, sunflower plains, meadows | Hides among three straw men who look like him | Find the one that **sways and whose eyes glow**. Meet all three of his jabs with your **guard** | **The Last Straw**: everything forgets you, unseen and fast for 5 seconds |
+| **Hogwash**, the Truffle Baron | forests | Eats giant truffles in the middle of the fight, 10% bigger and 15% stronger each, up to 3 | **Dodge** his charge or stand before a tree: stunned, and he loses all he ate. Smash the truffles first | **Hog Wild**: charge 9 blocks through everybody |
+| **Kermudgeon**, the Grump of the Bog | swamps | Has a mood. Every blow makes him grumpier, and at 100% he throws a tantrum of five jumps | **Parry** his tongue: a knot, stunned, and calm again | **Frog in My Throat**: a tongue that pulls a foe to you, or you to a wall |
+| **Prickly Pete**, the Desert Gunslinger | deserts, badlands | Challenges you to a duel and draws when he likes. Spines out: blows do 60% less and prick back | **Wait** for the volley, then hit him while his flowers are open. **Dodge** at DRAW | **High Noon**: shoot whoever you look at, 24 blocks |
+| **Old Wobbly**, the Tower of Stones | hills, stony peaks, meadows, high savannas | Loses stones, gets smaller, faster and softer, and stacks himself up again | **Heavy strikes** and plunges knock a stone out. Step aside when he falls over | **The Tipping Point**: throws every foe within 6 blocks into the air |
+
+Each also leaves two materials, a trophy (counts as an apex part in smithing), things from its home, and in 15 of 100 fights a weapon that can also be made from the materials: Royal Hayfork, Tusk Cleaver, Tongue Lash, Spine Saber, Cairn Hammer. Five things to use up are made from the rest: Crow Call, Truffle Stew, Leap Cream, Bloom Water, Stone Soup. Every group gets one prize per fighter, up to 4.
+
+## Bosses of water and ice
+
+The same rules as on land. Voltaire floats on the water and sinks after divers; **bring a boat**. Names, numbers and items are Claude's and *provisional*.
+
+| Boss | Where | What only this one does | What beats it | Prize |
+| --- | --- | --- | --- | --- |
+| **Gulpepper**, the Bottomless | rivers | Breathes everything in and **swallows a fighter whole** for 4.5 seconds | Let it breathe in something **nasty** (rotten flesh, pufferfish, spider eye, gunpowder, lit TNT), or hit it **3 times from the inside** | **Spit Take**: pull foes in, swallow shots, blow it all back |
+| **Voltaire**, the Shocking Truth | oceans | Puts everything that touches **water or ground** within 22 blocks under power, and sheds **bouncing jelly pads** first | Be **in the air, on a pad or in a boat** when it lets go. If it catches nobody it shorts itself out | **Live Wire**: lightning that jumps to 4 foes |
+| **Southpaw**, Undefeated Since Breakfast | beaches | **Boxes**: the glove that swells comes next. A Balance bar | Parries count 2, guards and dodges 1; at 6 it sees stars. Meeting the **big swing** does it at once (that one breaks a guard) | **The Left Hook**: every third patient strike bangs again for 60% |
+| **Brrtha**, the Cold Shoulder | snowy forests, slopes | Wears four **plates of ice** (65% less harm) and **freezes them back on** | **Heavy strikes**, plunges, explosions, or luring her charge into something solid: one plate each. A heavy strike also stops the freezing | **Cold Shoulder**: three plates, each takes 60% off a blow |
+| **Finn**, Not a Dolphin | ice plains, ice spikes, frozen shores | **Swims through solid ground**. Only the fin shows (65% less harm) | **Step out of the circle** when it dives: it misses and lies there | **Thin Ice**: 1.2 seconds under the ground, untouchable, then burst out |
+
+Each leaves two materials, a trophy (an apex part in smithing), things from its home, and in 15 of 100 fights one of the things made from its materials. Made from the materials: Whisker Rod, Hearty Gumbo, Jelly Pad, Bottled Bolt, Chitin Knuckles, Smelling Salts, Brrtha's Scarf (the cold can't tire or freeze you), Snow Globe, Ice Breaker, Ice Skates (water freezes under your feet). What Gulpepper can't stomach is the item tag `eternia:boss/nasty`. Code: `SeaBosses`, `SeaGear`, one class per fight; launch check `SeaTest`.
+
+## Where bosses turn up
+
+Once a minute, each player has a 1 in 4 chance that one of the bosses that fit the place comes out of the ground 18 to 48 blocks away. A player waits half a day (10 minutes) for any other boss and a day for the same one, and never meets one within 160 blocks of another. None come on the first day of a world.
+
+## Making a boss
+
+1. **The fight** is a class that extends `Boss`: list its `moves()`, `pick` one, and `act` it out tick by tick with the tools there (`hit`, `crush`, `sweep`, `line`, `mark`, `lob`, `ring`, `ram`, `prop`, `stun`, `gauge`...). `answered` tells it that somebody guarded, parried or dodged it; `struck` changes what a blow does. `state()` is a number the clients know too.
+2. **Everything else** is one `BossSpec` in the class of its group (`LandBosses`, `SeaBosses`, `DeepBosses`, `HighBosses`): size, health, where it lives, its messages, its Codex page, its items. `special` is the prize with a right click, `charge` is used up, `material` is what things are made of, `weapon` strikes. Registration, renderer, creative tab, Codex, playtest menu and `/boss summon` follow from it.
+3. **The files** come from a script of its group, `tools/bosses_<group>.py`: `G.boss(id, name, build, items, loot, recipes)`. The model is built with `sculpt.py`, item pictures with `Icon`. Run it, and commit what it writes. Each clip has the name of its move, and every boss needs `idle`, `walk`, `arrive`, `stunned` and `death`.
+4. **The launch test** plays every boss by itself: files, calm, each move, a minute of fight, stun, reset, items, loot. `BOSS_ONLY=1 ./gradlew runServer -Psmoke` runs only that, in about 40 seconds.
+
+Keep them even: health 320, attack 7, 150 to 230 points of harm a minute against somebody who just stands there. Give each something no other boss does, and a way to beat it that a player can learn.
+
 ## Commands (operators)
 
-- `/boss summon rentfree`
+- `/boss summon <name>`, `/boss stun`, `/boss hurt` (halves its health), `/boss move <name>`
+- `/boss wake` lets every player meet a boss again at once
 - `/boss evict` breaks its house, `/boss home <cottage|bell|teapot|none>`, `/boss move <name>`
 
 ## Files
 
-`eternia.boss`: `Rentfree` (the fight), `Vacancy` (an empty home, also the Mobile Home), `Bosses` (registration, where it comes, the item), `BossTest` (launch check "bosses OK"). Art: `tools/generate_bosses.py` writes the model, texture, animations, item, loot and names. All original.
+`eternia.boss`: `Boss`, `BossSpec`, `BossItem`, `Prop`, `Place` (what all share), `Rentfree` (the fight), `Vacancy` (an empty home, also the Mobile Home), `Bosses` (registration, where it comes, the item), `BossTest` (launch check "bosses OK"). Art: `tools/generate_bosses.py` writes the model, texture, animations, item, loot and names. The others: `tools/boss_kit.py` and one script a group. All original.

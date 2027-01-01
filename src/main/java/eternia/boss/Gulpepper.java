@@ -53,7 +53,7 @@ final class Gulpepper extends Boss {
         if (m != FULL) halt();
         if (m == SLAP) {
             if (k == 1) { mark(w, position(), 4.6, 14); playSound(SoundEvents.FISH_SWIM, 2, .5f); }
-            if (k == 14) { strike(w, position(), 4.6, 1.1, 1.1); splash(w, position(), 60, 2.5); playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 2, .6f); shake(w, 1, 0xd8e0b0); }
+            if (k == 14) { strike(w, position(), 4.6, 1.3, 1.1); splash(w, position(), 60, 2.5); playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 2, .6f); shake(w, 1, 0xd8e0b0); }
         } else if (m == INHALE) inhale(w, k, t);
         else if (m == GULP) {
             if (k < 4 && t != null) face(t.position(), 12);
@@ -105,7 +105,7 @@ final class Gulpepper extends Boss {
         gauge("Somebody is inside! Hit it from in there: " + (KICKS - kicks) + " more", 1 - (double) kicks / KICKS, BossEvent.BossBarColor.GREEN);
         for (Entity e : getPassengers()) if (e instanceof LivingEntity l) {
             l.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 50, 0, false, false));
-            if (k % 20 == 15) harm(w, l, .35, eternia.power.Element.WATER);
+            if (k % 20 == 15) harm(w, l, .5, eternia.power.Element.WATER);
         }
         if (k % 14 == 0) playSound(SoundEvents.SLIME_SQUISH, 1.3f, .5f);
         if (k >= 89) begin(SPIT);
