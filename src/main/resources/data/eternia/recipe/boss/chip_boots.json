@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:gnawed_timber",
+    "S": "eternia:beaver_oil"
+  },
+  "result": {
+    "id": "eternia:chip_boots",
+    "count": 1
+  }
+}

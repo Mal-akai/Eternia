@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:rude_quill",
+    "S": "eternia:doubtful_fillet",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:buster_leggings",
+    "count": 1
+  }
+}

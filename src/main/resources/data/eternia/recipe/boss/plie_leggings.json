@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:silk_ribbon",
+    "S": "eternia:swan_quill",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:plie_leggings",
+    "count": 1
+  }
+}

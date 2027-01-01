@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:red_shell",
+    "S": "eternia:secret_spice",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:thermidor_helmet",
+    "count": 1
+  }
+}

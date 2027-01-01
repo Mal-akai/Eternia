@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:island_shell",
+    "S": "eternia:stubborn_coconut",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:atoll_chestplate",
+    "count": 1
+  }
+}

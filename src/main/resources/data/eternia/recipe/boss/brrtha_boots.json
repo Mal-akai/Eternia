@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:frost_wool",
+    "S": "eternia:glacier_shard"
+  },
+  "result": {
+    "id": "eternia:brrtha_boots",
+    "count": 1
+  }
+}
