@@ -2,6 +2,7 @@ package eternia.city.town;
 
 import eternia.text.Voice;
 import com.mojang.logging.LogUtils;
+import eternia.city.Builders;
 import eternia.city.Capital;
 import eternia.folk.Citizen;
 import eternia.text.Emphasis;
@@ -25,7 +26,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.TicketType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -90,9 +90,7 @@ public abstract class Town {
     static final int SKIRT = 32;
     /** How far from its middle a cut for the river can reach into a hillside. */
     private static final int VALLEY = 40;
-    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SKIP_ON_PLACE;
-    private static final long BUDGET = 8_000_000L;
-    private static final TicketType HOLD = new TicketType(200L, TicketType.FLAG_LOADING);
+    private static final long LEAST = 1_000_000L, BUDGET = 8_000_000L;
 
     enum Phase { SEARCH, BUILD, JOIN, READY, NONE }
     static final class State extends SavedData {
@@ -205,6 +203,8 @@ public abstract class Town {
     /** Once for all cities, after they are in {@link #ALL}. */
     public static void register() {
         for (var t : ALL) eternia.playtest.TestMenu.add("World", "Visit " + t.name, t.about() + " A new world needs a few minutes to build it.", t.id + " visit", eternia.playtest.TestMenu.CLOSE);
+        // Drawing a plan takes up to a third of a second, so it is done beside the game, before the first city needs it.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStartedEvent e) -> Thread.ofPlatform().daemon().name("Eternia city plans").start(() -> ALL.forEach(Town::plan)));
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> { var l = e.getServer().overworld(); for (var t : ALL) if (t.tick(l)) break; });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0 || p.isSpectator() || !(at(p.level(), p.blockPosition()) instanceof Town t) || !t.ready(p.level())) return;
@@ -243,6 +243,11 @@ public abstract class Town {
     private BlockState[] palette;
     private int palettes = -1;
 
+    /** Whether a city of this world is still looked for or built. */
+    public static boolean working(ServerLevel l) {
+        for (var t : ALL) { var phase = t.state(l).phase; if (phase != Phase.READY && phase != Phase.NONE) return true; }
+        return false;
+    }
     /** @return true while there is work left, so that the next city waits. */
     boolean tick(ServerLevel l) {
         var s = state(l);
@@ -252,7 +257,7 @@ public abstract class Town {
         if (Capital.generating(l) || l.getServer().getTickCount() < 200) return true;
         if (s.phase == Phase.SEARCH) {
             if (search == null || search.l != l) search = new Search(l);
-            if (search.step(System.nanoTime() + BUDGET)) { search.settle(s); search = null; s.setDirty(); }
+            if (search.step(System.nanoTime() + Builders.budget(l.getServer(), LEAST, BUDGET))) { search.settle(s); search = null; s.setDirty(); }
             return true;
         }
         build(l, s);
@@ -287,12 +292,12 @@ public abstract class Town {
     }
 
     private void build(ServerLevel l, State s) {
-        long until = System.nanoTime() + BUDGET;
-        var all = chunks(s); var source = l.getChunkSource();
-        for (int i = s.cursor; i < Math.min(all.size(), s.cursor + 6); i++) if (l.getServer().getTickCount() % 20 == 0 || i == s.cursor) source.addTicketWithRadius(HOLD, all.get(i), 1);
+        long until = System.nanoTime() + Builders.budget(l.getServer(), LEAST, BUDGET);
+        var all = chunks(s);
+        for (int i = s.cursor; i < Math.min(all.size(), s.cursor + Builders.ahead(l.getServer())); i++) if (l.getServer().getTickCount() % 20 == 0 || i == s.cursor) Builders.ask(l, all.get(i).x(), all.get(i).z());
         while (s.cursor < all.size() && System.nanoTime() < until) {
             var c = all.get(s.cursor);
-            for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) if (source.getChunkNow(c.x() + a, c.z() + b) == null) { source.addTicketWithRadius(HOLD, c, 1); return; }
+            if (!Builders.there(l, c.x(), c.z())) return;
             if (s.phase == Phase.BUILD) chunk(l, s, c); else join(l, s, c);
             s.cursor++; s.setDirty();
         }
@@ -315,7 +320,7 @@ public abstract class Town {
     }
     private boolean inPlan(State s, int x, int z) { return plan().c.in(s.px(x, z), s.pz(x, z)); }
     private static boolean solid(ServerLevel l, BlockPos at) { var s = l.getBlockState(at); return !s.is(BlockTags.LEAVES) && !s.is(BlockTags.LOGS) && s.isCollisionShapeFullBlock(l, at); }
-    private static void set(ServerLevel l, BlockPos at, BlockState b) { if (l.getBlockState(at) != b) l.setBlock(at, b, FLAGS); }
+    private static void set(ServerLevel l, BlockPos at, BlockState b) { if (l.getBlockState(at) != b) Builders.lay(l, at, b); }
 
     private void column(ServerLevel l, State s, int x, int z) {
         var c = plan().c; var blocks = palette(s.turn); var p = new BlockPos.MutableBlockPos();

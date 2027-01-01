@@ -40,7 +40,6 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class Capital {
     private Capital(){}
     static final String RESIDENT="eternia_capital_resident", BANKER="eternia_capital_banker";
-    private static final int FLAGS=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE|Block.UPDATE_SKIP_ON_PLACE;
     static final class State extends SavedData {
         static final SavedDataType<State> TYPE=new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia","capital"),State::new,CompoundTag.CODEC.xmap(State::load,State::save),null);
         boolean decided,enabled,ready,neighborhood;
@@ -139,7 +138,7 @@ public final class Capital {
             if(!(e.getEntity() instanceof AbstractVillager v)||v instanceof eternia.folk.Citizen c&&!c.slot.isEmpty()||!(v.level() instanceof ServerLevel l)||!v.entityTags().contains(RESIDENT)||v.tickCount%100!=0)return;   // citizens walk about
             var d=v.getPersistentData();int x=d.getIntOr("capital_home_x",v.getBlockX()),z=d.getIntOr("capital_home_z",v.getBlockZ());
             if(!veyr(l,v.blockPosition())||Math.abs(v.getBlockX()-x)>24||Math.abs(v.getBlockZ()-z)>24){
-                var pos=new BlockPos(x,state(l).floor+grade(l,x,z)+1,z);if(l.dimension()==Level.OVERWORLD&&l.isLoaded(pos))v.snapTo(x+.5,pos.getY(),z+.5,180,0);
+                var pos=new BlockPos(x,state(l).floor+grade(l,x,z)+1,z);if(l.dimension()==Level.OVERWORLD&&eternia.world.Loaded.at(l, pos))v.snapTo(x+.5,pos.getY(),z+.5,180,0);
             }
         });
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e)->{
@@ -205,28 +204,32 @@ public final class Capital {
     static void tick(ServerLevel l){
         State s=state(l);if(!s.enabled)return;
         if(s.ready){if(s.neighborhood&&l.getGameTime()%100==0)guildAnimals(l,s.floor);return;}
-        // Keep each tick bounded by columns and elapsed wall time. At most a single new chunk per batch.
-        long until=System.nanoTime()+8_000_000L;
+        // Nobody can play before Veyr stands, so it may take a good part of the tick. Land is asked for ahead and never waited for.
+        long until=System.nanoTime()+Builders.budget(l.getServer(),8_000_000L,20_000_000L);
         if(s.cursor<CityPlan.COLUMNS){
-            int firstTile=s.cursor/256;
-            for(int n=0;n<256&&s.cursor<CityPlan.COLUMNS;n++){
+            if(l.getServer().getTickCount()%20==0)for(int i=1;i<=Builders.ahead(l.getServer());i++)if(s.cursor+i*256<CityPlan.COLUMNS)Builders.ask(l,CityPlan.x(s.cursor+i*256)>>4,CityPlan.z(s.cursor+i*256)>>4);
+            while(s.cursor<CityPlan.COLUMNS&&System.nanoTime()<until){
                 int x=CityPlan.x(s.cursor),z=CityPlan.z(s.cursor);
-                if(n>0&&(s.cursor/256!=firstTile||System.nanoTime()>until))break;
-                column(l,s.floor,x,z);archive(l,s.floor,x,z);grotto(l,s.floor,x,z);s.cursor++;
+                if(!Builders.there(l,x>>4,z>>4))break;
+                do{x=CityPlan.x(s.cursor);z=CityPlan.z(s.cursor);column(l,s.floor,x,z);archive(l,s.floor,x,z);grotto(l,s.floor,x,z);s.cursor++;}while(s.cursor%256!=0&&System.nanoTime()<until);
+                s.setDirty();
             }
-            s.setDirty();return;
+            return;
         }
-        if(s.residents<CityPlan.LOTS){
+        while(s.residents<CityPlan.LOTS&&System.nanoTime()<until){
             int a=s.residents%CityPlan.TILES-CityPlan.TILES/2,b=s.residents/CityPlan.TILES-CityPlan.TILES/2;
-            int x=a*16+8,z=b*16+8;if(CityPlan.inside(x,z)&&CityPlan.anchor(x,z))resident(l,s.floor,x,z);s.residents++;s.setDirty();return;
+            int x=a*16+8,z=b*16+8;
+            if(CityPlan.inside(x,z)&&CityPlan.anchor(x,z)){if(!Builders.there(l,x>>4,z>>4))return;resident(l,s.floor,x,z);}
+            s.residents++;s.setDirty();
         }
+        if(s.residents<CityPlan.LOTS)return;
         s.ready=true;s.setDirty();
         for(var p:l.players())if(CityPlan.inside(p.getBlockX(),p.getBlockZ())&&!p.isSpectator())stand(p,l);
         var server=l.getServer();
         server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),"setworldspawn 0 "+(s.floor+1)+" -8");
 
     }
-    static void set(ServerLevel l,int x,int y,int z,Block block){l.setBlock(new BlockPos(x,y,z),block.defaultBlockState(),FLAGS);}
+    static void set(ServerLevel l,int x,int y,int z,Block block){Builders.lay(l,new BlockPos(x,y,z),block.defaultBlockState());}
     static void column(ServerLevel l,int y,int x,int z){column(l,y,x,z,0,0);}
     static void column(ServerLevel l,int baseY,int logicalX,int logicalZ,int offsetX,int offsetZ){
         int x=logicalX+offsetX,z=logicalZ+offsetZ;
@@ -280,7 +283,7 @@ public final class Capital {
             if(b<=10&&r>=9&&r<48){
                 int h=r>=32?2:r>=19?1:0;
                 for(int k=1;k<=h;k++)set(l,x,y+k,z,Building.block("veyr_ashlar"));
-                l.setBlock(new BlockPos(x,y+h+1,z),Blocks.SMOOTH_SANDSTONE_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH),FLAGS);
+                Builders.lay(l,new BlockPos(x,y+h+1,z),Blocks.SMOOTH_SANDSTONE_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
             }else if(b>=11&&a>=4&&a<=11)set(l,x,y+1,z,Building.block("veyr_limestone"));
             if(b==13&&(a==3||a==12)){for(int h=1;h<=3;h++)set(l,x,y+h,z,Building.block("limestone_column"));set(l,x,y+4,z,Building.block("limestone_column_capital"));}
             if(b==13&&a>=3&&a<=12)set(l,x,y+5,z,Building.block("veyr_frieze"));
@@ -293,9 +296,9 @@ public final class Capital {
         if(lot==CityPlan.Lot.TRAINING){
             // Safe-city exercise court: non-combat targets, seating, shade and water.
             set(l,x,y,z,Blocks.PACKED_MUD);
-            if(b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+1,z),Building.facing("cedar_bench",Direction.SOUTH),FLAGS);
+            if(b==3&&a>=4&&a<=11)Builders.lay(l,new BlockPos(x,y+1,z),Building.facing("cedar_bench",Direction.SOUTH));
             if((a==3||a==12)&&b==3)for(int h=1;h<=3;h++)set(l,x,y+h,z,Building.block("limestone_column"));
-            if(b==3&&a>=3&&a<=12)l.setBlock(new BlockPos(x,y+4,z),Building.facing("cedar_pergola",Direction.EAST),FLAGS);
+            if(b==3&&a>=3&&a<=12)Builders.lay(l,new BlockPos(x,y+4,z),Building.facing("cedar_pergola",Direction.EAST));
             if(a==3&&b==8)set(l,x,y+1,z,Building.block("limestone_fountain_basin"));
             if(b==11&&a>=4&&a<=11){set(l,x,y+1,z,Blocks.HAY_BLOCK);set(l,x,y+2,z,Blocks.TARGET);}
             return;
@@ -317,7 +320,7 @@ public final class Capital {
         }
         if(lot==CityPlan.Lot.PARK||lot==CityPlan.Lot.GARDEN||lot==CityPlan.Lot.FARM){
             if(lot==CityPlan.Lot.FARM&&a>=4&&a<=11&&b>=4&&b<=11){
-                if(a==8&&b==7){set(l,x,y,z,Blocks.DIRT);Quarters.scarecrow(pen);}else if(a==8)set(l,x,y,z,Blocks.WATER);else {set(l,x,y,z,Blocks.FARMLAND);var crop=(CropBlock)switch(CityPlan.homeStyle(logicalX,logicalZ)){case 1->Blocks.CARROTS;case 2->Blocks.POTATOES;case 3->Blocks.BEETROOTS;default->Blocks.WHEAT;};l.setBlock(new BlockPos(x,y+1,z),crop.getStateForAge(crop.getMaxAge()),FLAGS);}
+                if(a==8&&b==7){set(l,x,y,z,Blocks.DIRT);Quarters.scarecrow(pen);}else if(a==8)set(l,x,y,z,Blocks.WATER);else {set(l,x,y,z,Blocks.FARMLAND);var crop=(CropBlock)switch(CityPlan.homeStyle(logicalX,logicalZ)){case 1->Blocks.CARROTS;case 2->Blocks.POTATOES;case 3->Blocks.BEETROOTS;default->Blocks.WHEAT;};Builders.lay(l,new BlockPos(x,y+1,z),crop.getStateForAge(crop.getMaxAge()));}
             }else if(lot==CityPlan.Lot.FARM)Quarters.farmyard(pen,a,b);
             else{
                 boolean formal=lot==CityPlan.Lot.GARDEN;
@@ -328,7 +331,7 @@ public final class Capital {
                     for(int h=5;h<=9;h++){
                         int radius=h==5?2:h<=7?4:h==8?3:1;
                         if(dx*dx+dz*dz<=radius*radius+1&&(dx!=0||dz!=0||h>7))
-                            l.setBlock(new BlockPos(x,y+h,z),Blocks.JUNGLE_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true),FLAGS);
+                            Builders.lay(l,new BlockPos(x,y+h,z),Blocks.JUNGLE_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true));
                     }
                     if((Math.abs(dx)+Math.abs(dz)<=2)&&(dx==0||dz==0)&&(dx!=0||dz!=0))set(l,x,y+5,z,Blocks.JUNGLE_LOG);
                 }else{
@@ -338,8 +341,8 @@ public final class Capital {
                         set(l,x,y+4,z,Building.block("limestone_column_capital"));
                     }
                     if((a==3||a==12)&&b>=3&&b<=12|| (b==3||b==12)&&a>=3&&a<=12){
-                        l.setBlock(new BlockPos(x,y+5,z),Building.facing("cedar_pergola",b==3||b==12?Direction.EAST:Direction.NORTH),FLAGS);
-                        if((a+b)%2==0)l.setBlock(new BlockPos(x,y+6,z),Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true),FLAGS);
+                        Builders.lay(l,new BlockPos(x,y+5,z),Building.facing("cedar_pergola",b==3||b==12?Direction.EAST:Direction.NORTH));
+                        if((a+b)%2==0)Builders.lay(l,new BlockPos(x,y+6,z),Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT,true));
                     }
                     if(a>=6&&a<=9&&b>=6&&b<=9){
                         boolean rim=a==6||a==9||b==6||b==9;
@@ -351,7 +354,7 @@ public final class Capital {
                 }
                 if((a==5||a==10)&&b>=3&&b<=12|| (b==5||b==10)&&a>=3&&a<=12)set(l,x,y,z,Building.block("veyr_limestone"));
                 else if((a+b)%3==0&&(a!=8||b!=8))plant(l,x,y+1,z,gardenPlant(logicalX,logicalZ));
-                if((a==4||a==12)&&b==8)l.setBlock(new BlockPos(x,y+1,z),Building.facing("cedar_bench",a==4?Direction.EAST:Direction.WEST),FLAGS);
+                if((a==4||a==12)&&b==8)Builders.lay(l,new BlockPos(x,y+1,z),Building.facing("cedar_bench",a==4?Direction.EAST:Direction.WEST));
                 if(a==4&&b==4)set(l,x,y+1,z,Building.block("clay_amphora"));
             }
             return;
@@ -384,7 +387,7 @@ public final class Capital {
             }
             if(b==2&&a>=3&&a<=12)set(l,x,y+5,z,Building.block("veyr_frieze"));
             if(!home&&b==2&&(a==7||a==8))set(l,x,y+4,z,Building.block(a==7?"limestone_arch_left":"limestone_arch_right"));
-            if(!home&&b==2&&a>=3&&a<=12)l.setBlock(new BlockPos(x,y+6,z),Building.facing("limestone_cornice",pen.dir(Direction.NORTH)),FLAGS);
+            if(!home&&b==2&&a>=3&&a<=12)Builders.lay(l,new BlockPos(x,y+6,z),Building.facing("limestone_cornice",pen.dir(Direction.NORTH)));
             if(tall&&a>=3&&a<=12&&b>=2&&b<=12){
                 set(l,x,y+5,z,Building.block(b<=3?"veyr_ashlar":"veyr_limestone"));
                 if(b==2)set(l,x,y+6,z,Building.block("limestone_balustrade"));
@@ -392,14 +395,14 @@ public final class Capital {
             if(tall&&a==13&&b>=5&&b<=10){
                 if(b<=9){
                     int h=b-4;
-                    l.setBlock(new BlockPos(x,y+h,z),Blocks.SMOOTH_SANDSTONE_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,pen.dir(Direction.SOUTH)),FLAGS);
+                    Builders.lay(l,new BlockPos(x,y+h,z),Blocks.SMOOTH_SANDSTONE_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,pen.dir(Direction.SOUTH)));
                     for(int fill=1;fill<h;fill++)set(l,x,y+fill,z,Building.block("veyr_ashlar"));
                 }else set(l,x,y+5,z,Building.block("veyr_ashlar"));
             }
             // Each roof course climbs half a block. Rounded tile ridge and overhanging eaves.
             int distance=Math.min(a-2,13-a),ridge=top+distance/2;
-            if(distance==5)l.setBlock(new BlockPos(x,y+ridge,z),Building.facing("terracotta_roof_ridge",pen.dir(Direction.NORTH)),FLAGS);
-            else if(distance%2==0)l.setBlock(new BlockPos(x,y+ridge,z),Building.facing("terracotta_roof_slope",a<8?pen.dir(Direction.EAST):pen.dir(Direction.WEST)),FLAGS);
+            if(distance==5)Builders.lay(l,new BlockPos(x,y+ridge,z),Building.facing("terracotta_roof_ridge",pen.dir(Direction.NORTH)));
+            else if(distance%2==0)Builders.lay(l,new BlockPos(x,y+ridge,z),Building.facing("terracotta_roof_slope",a<8?pen.dir(Direction.EAST):pen.dir(Direction.WEST)));
             else set(l,x,y+ridge,z,Building.block("terracotta_roof_tile"));
             if((b==4||b==12)&&a>=3&&a<=12)for(int h=top;h<ridge;h++)set(l,x,y+h,z,plaster);
         }
@@ -412,8 +415,8 @@ public final class Capital {
             }
             if(tall&&(a==4||a==11)&&b==3){set(l,x,y+6,z,Building.block("ceramic_flower_box"));plant(l,x,y+7,z,a==4?"bougainvillea":"white_jasmine");}
             if((a==5||a==10)&&b==3){set(l,x,y+1,z,Building.block("ceramic_flower_box"));plant(l,x,y+2,z,gardenPlant(logicalX,logicalZ));}
-            if(b==3&&(a==6||a==9))l.setBlock(new BlockPos(x,y+3,z),Building.facing("cedar_shutter",pen.dir(Direction.NORTH)),FLAGS);
-            if(b==3&&(a==4||a==11))for(int h=2;h<=4;h++)l.setBlock(new BlockPos(x,y+h,z),Blocks.VINE.defaultBlockState().setValue(BlockStateProperties.SOUTH,true),FLAGS);
+            if(b==3&&(a==6||a==9))Builders.lay(l,new BlockPos(x,y+3,z),Building.facing("cedar_shutter",pen.dir(Direction.NORTH)));
+            if(b==3&&(a==4||a==11))for(int h=2;h<=4;h++)Builders.lay(l,new BlockPos(x,y+h,z),Blocks.VINE.defaultBlockState().setValue(BlockStateProperties.SOUTH,true));
             if(a==11&&b==3)set(l,x,y+1,z,Building.block("clay_amphora"));
         }
         if(lot==CityPlan.Lot.GUILD_YARD){
@@ -428,7 +431,7 @@ public final class Capital {
             if(b==6&&a==11)set(l,x,y+1,z,Building.block("clay_amphora"));
             if(a==8&&b==7)set(l,x,y+5,z,Building.block("bronze_pendant"));
         }
-        if((lot==CityPlan.Lot.BAKERY||lot==CityPlan.Lot.MARKET||lot==CityPlan.Lot.GRIBBLE)&&b==3&&a>=4&&a<=11)l.setBlock(new BlockPos(x,y+4,z),Building.facing("striped_awning",pen.dir(Direction.NORTH)),FLAGS);
+        if((lot==CityPlan.Lot.BAKERY||lot==CityPlan.Lot.MARKET||lot==CityPlan.Lot.GRIBBLE)&&b==3&&a>=4&&a<=11)Builders.lay(l,new BlockPos(x,y+4,z),Building.facing("striped_awning",pen.dir(Direction.NORTH)));
         if(lot==CityPlan.Lot.GRIBBLE){
             if(a==8&&b==8){set(l,x,y+4,z,Building.block("bronze_pendant"));for(int h=5;h<=7;h++)set(l,x,y+h,z,Blocks.SPRUCE_FENCE);}
             if(a>=6&&a<=9&&b>=6&&b<=9){int ridge=top+Math.min(a-2,13-a)/2;set(l,x,y+ridge,z,Blocks.GLASS);}
@@ -451,9 +454,9 @@ public final class Capital {
     }
     static void bed(ServerLevel l,int x,int y,int z,String color,boolean head,Direction towards){
         var block=bedBlock(color);
-        if(block==null){l.setBlock(new BlockPos(x,y,z),Building.facing("ivory_settee",towards),FLAGS);return;}
-        l.setBlock(new BlockPos(x,y,z),block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,towards)
-            .setValue(net.minecraft.world.level.block.BedBlock.PART,head?net.minecraft.world.level.block.state.properties.BedPart.HEAD:net.minecraft.world.level.block.state.properties.BedPart.FOOT),FLAGS);
+        if(block==null){Builders.lay(l,new BlockPos(x,y,z),Building.facing("ivory_settee",towards));return;}
+        Builders.lay(l,new BlockPos(x,y,z),block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,towards)
+            .setValue(net.minecraft.world.level.block.BedBlock.PART,head?net.minecraft.world.level.block.state.properties.BedPart.HEAD:net.minecraft.world.level.block.state.properties.BedPart.FOOT));
     }
     /** Original subterranean public reading hall, built column-wise after the surface.
      *  Full stone shell isolates it from natural lava and caves. */
@@ -478,7 +481,7 @@ public final class Capital {
         if(CityPlan.stair(logicalX,logicalZ)){
             int step=y-CityPlan.stairDepth(logicalZ);
             for(int h=y-12;h<step;h++)set(l,x,h,z,Blocks.DEEPSLATE_BRICKS);
-            l.setBlock(new BlockPos(x,step,z),Blocks.POLISHED_DEEPSLATE_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH),FLAGS);
+            Builders.lay(l,new BlockPos(x,step,z),Blocks.POLISHED_DEEPSLATE_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH));
             for(int h=step+1;h<=step+3;h++)set(l,x,h,z,Blocks.AIR);
             return;
         }
@@ -608,7 +611,7 @@ public final class Capital {
     static void guildAnimals(ServerLevel l,int y){
         var at=new BlockPos(-24,y+1,-24);
         // Creatures of a chunk load after its blocks. Looking too early finds nobody and adds a second pair of dogs that is saved for good.
-        if(!l.isLoaded(at)||!l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.containing(at).pack())||!l.getBlockState(new BlockPos(-24,y+2,-21)).is(Building.block("cedar_table")))return;
+        if(!eternia.world.Loaded.at(l, at)||!l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.containing(at).pack())||!l.getBlockState(new BlockPos(-24,y+2,-21)).is(Building.block("cedar_table")))return;
         var room=new net.minecraft.world.phys.AABB(-30,y,-30,-17,y+8,-17);
         for(int i=0;i<2;i++){
             String tag="eternia_capital_dog_"+i;
@@ -627,7 +630,7 @@ public final class Capital {
     private static void sit(net.minecraft.world.entity.animal.wolf.Wolf dog){dog.setOrderedToSit(true);dog.setInSittingPose(true);}
     private static final String[] GARDEN_PLANTS={"monstera","parlor_palm","trailing_ivy","bougainvillea","olive_shrub","young_cypress","lavender","white_jasmine","hibiscus","garden_hosta"};
     static String gardenPlant(int x,int z){return GARDEN_PLANTS[Math.floorMod(x*29+z*17,GARDEN_PLANTS.length)];}
-    static void plant(ServerLevel l,int x,int y,int z,String id){l.setBlock(new BlockPos(x,y,z),eternia.world.SpiritGarden.decoration(id),FLAGS);}
+    static void plant(ServerLevel l,int x,int y,int z,String id){Builders.lay(l,new BlockPos(x,y,z),eternia.world.SpiritGarden.decoration(id));}
     static void resident(ServerLevel l,int baseY,int x,int z){
         int y=baseY+CityPlan.grade(x,z);
         var lot=CityPlan.lot(x,z);

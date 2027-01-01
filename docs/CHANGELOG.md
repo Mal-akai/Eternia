@@ -51,6 +51,17 @@ Author: Claude. Requested by GOD/Noxys. Rules and numbers: [COMBAT_MECHANICS.md]
 - **Leaving in the middle of a fight counts as losing it.** A lost connection does not.
 - **No more waiting at somebody's bed:** 10 safe seconds after a player killed you.
 
+# Ready for a server — 1 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Found with 30 test players on a real server. Guide: [SERVER_SETUP.md](SERVER_SETUP.md).
+
+- **A new setup guide** for people who never ran a server.
+- **The six cities of a new world are ready in 2 to 5 minutes**, without freezing the server. The window of the server says when players can join.
+- **Nobody is kicked for flying** any more, whatever the server's settings say.
+- **Doors, chests and beds near the middle of Veyr** work for every player, not only for the admin.
+- **Freezes of up to one second** when someone reached new land are gone.
+- **A busy server helps itself:** when it falls behind, fewer wild creatures appear until it runs well again.
+
 # A first story for new players: A Light to Carry — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. [STORY.md](STORY.md).

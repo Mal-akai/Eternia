@@ -321,7 +321,7 @@ final class Springs {
     private static boolean harvestHome(ServerPlayer p, double power) {
         var l = p.level(); int n = 0;
         if (p.mayBuild()) for (BlockPos q : BlockPos.betweenClosed(p.blockPosition().offset(-9, -3, -9), p.blockPosition().offset(9, 3, 9))) {
-            if (n >= 96 || !l.isLoaded(q)) continue;
+            if (n >= 96 || !eternia.world.Loaded.at(l, q)) continue;
             var s = l.getBlockState(q); if (!(s.getBlock() instanceof net.minecraft.world.level.block.CropBlock c) || !c.isMaxAge(s) || !l.mayInteract(p, q)) continue;
             var at = q.immutable(); if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.block.BreakBlockEvent(l, at, s, p)).isCanceled()) continue;
             var seed = s.getCloneItemStack(l, at, false); boolean sown = false;
