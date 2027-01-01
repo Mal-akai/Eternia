@@ -21,7 +21,7 @@ public enum PowerRarity {
         public String label(){return rarity.label+(status.startsWith("CONFIRMED")?"":" (draft)");}
     }
     private static JsonObject ratings;
-    private static JsonObject ratings() {
+    private static synchronized JsonObject ratings() {
         if(ratings==null) {
             try(var stream=PowerRarity.class.getResourceAsStream("/eternia/registry/power_rarities.json")){
                 ratings=stream==null?new JsonObject():JsonParser.parseReader(new InputStreamReader(stream,StandardCharsets.UTF_8)).getAsJsonObject();
@@ -36,7 +36,13 @@ public enum PowerRarity {
         try{return new Rating(valueOf(o.get("rarity").getAsString().toUpperCase(Locale.ROOT)),o.get("status").getAsString());}
         catch(Exception ex){return null;}
     }
-    public static Rating ability(String id){return find("abilities",id);}
+    /** Asked many times a tick for every player (see Buffs), so each answer is kept. */
+    private static final java.util.Map<String,java.util.Optional<Rating>> ABILITIES=new java.util.concurrent.ConcurrentHashMap<>();
+    public static Rating ability(String id){
+        var known=ABILITIES.get(id);
+        if(known==null){known=java.util.Optional.ofNullable(find("abilities",id));if(known.isPresent())ABILITIES.put(id,known);}
+        return known.orElse(null);
+    }
     public static Rating skill(String id){return find("skills",id);}
     public static String label(Rating rating){return rating==null?"Unrated":rating.label();}
 }

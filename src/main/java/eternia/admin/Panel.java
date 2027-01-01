@@ -102,7 +102,7 @@ public final class Panel {
             if (e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND) history(p, e.getFace() == null ? e.getPos() : e.getPos().relative(e.getFace()));
             e.setCanceled(true);
         });
-        Staff.register(); Keep.register(); Party.register();
+        Staff.register(); Keep.register(); Party.register(); eternia.city.Builders.register();
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) PanelClient.install(bus);
     }
 
@@ -330,7 +330,7 @@ public final class Panel {
             row(rows, c.n + " things, most of them " + c.most, world(c.level.dimension().identifier().toString()) + " " + x + ", " + z, "Click to go there as a ghost. **Players > Go back** returns you.", "admin spot " + c.level.dimension().identifier() + " " + x + " " + z, PanelNet.CLOSE);
         }
         String how = ms < 35 ? "{+Runs well.}" : ms < 50 ? "**Nearly full.**" : "{-Too slow:} everything lags.";
-        return how + " **" + String.format(Locale.ROOT, "%.0f", ms) + "** of 50 ms used per tick, worst " + worst / 1_000_000 + ".\nMemory **" + used + "** of " + most + " MB  •  **" + entities + "** creatures and things  •  " + Trail.size() + " changes remembered";
+        return how + " **" + String.format(Locale.ROOT, "%.0f", ms) + "** of 50 ms used per tick, worst " + worst / 1_000_000 + "." + (server.isDedicatedServer() && Breather.held(ms) > 0 ? " Fewer wild creatures appear until it runs well." : "") + "\nMemory **" + used + "** of " + most + " MB  •  **" + entities + "** creatures and things  •  " + Trail.size() + " changes remembered";
     }
 
     /** The story of one block, in the chat. */

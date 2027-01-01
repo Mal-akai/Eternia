@@ -103,7 +103,7 @@ final class Arrival {
         int bad = 0;
         for (int x = -4; x <= 4; x += 4) for (int z = -4; z <= 4; z += 4) {
             BlockPos q = at.offset(x, 0, z);
-            if (!w.isLoaded(q)) return false;
+            if (!eternia.world.Loaded.at(w, q)) return false;
             q = top(w, q); boolean off = Math.abs(q.getY() - at.getY()) > 3 || !w.getFluidState(q.below()).isEmpty();
             if (!Seasons.natural(w, q) || off && (x == 0 && z == 0 || ++bad > 3)) return false;
         }

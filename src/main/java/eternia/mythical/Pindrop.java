@@ -324,7 +324,7 @@ public final class Pindrop extends MythicalBeast {
         if (k == 11) {
             Vec3 way = mark.subtract(position()).multiply(1, 0, 1); if (way.length() > 32) way = way.normalize().scale(32);
             from = position(); Vec3 at = from.add(way); mark = new Vec3(at.x, surface(new Vec3(at.x, mark.y, at.z)), at.z);
-            if (!w.isLoaded(BlockPos.containing(mark))) { begin(Move.NONE); return; }
+            if (!eternia.world.Loaded.at(w, BlockPos.containing(mark))) { begin(Move.NONE); return; }
             sound(SoundEvents.WARDEN_ROAR, 4, .9f); quakeDust(w, 6); SpellFx.spawn(w, mark.add(0, .1, 0), SpellFx.CIRCLE, WARN, 6, 18, null, 0);
         }
         if (from == null) { begin(Move.NONE); return; }
