@@ -82,6 +82,7 @@ public final class BossTest {
         try {
             // Every item that does something does it, and every weapon strikes.
             c.snapTo(mid.x, mid.y, mid.z + 18, 0, 0);
+            var wall = BlockPos.containing(mid.x + 4, mid.y + 1.6, mid.z - 9); w.setBlockAndUpdate(wall, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());      // something solid to look at
             for (var i : spec.items) {
                 LivingEntity dummy = EntityTypes.IRON_GOLEM.create(w, EntitySpawnReason.COMMAND); ((net.minecraft.world.entity.Mob) dummy).setNoAi(true); dummy.setNoGravity(true); dummy.snapTo(mid.x + 4, mid.y, mid.z - 2.5, 0, 0); w.addFreshEntity(dummy);
                 one.snapTo(mid.x + 4, mid.y, mid.z + .2, 180, 0); one.setYHeadRot(180); one.setOnGround(true); one.setHealth(10); var stack = i.get().getDefaultInstance(); one.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
@@ -89,7 +90,7 @@ public final class BossTest {
                 else if (i.get() instanceof BossItem.Weapon weapon) { float before = dummy.getHealth(); weapon.strike(one, dummy, true); one.attack(dummy); check(dummy.getHealth() < before, i.getId().getPath() + " does nothing"); }
                 dummy.discard(); one.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY); one.removeAllEffects(); one.setDeltaMovement(Vec3.ZERO);
             }
-            check(idle.isEmpty(), "these items did nothing:" + idle); c.snapTo(mid.x, mid.y, mid.z, 0, 0);
+            w.removeBlock(wall, false); check(idle.isEmpty(), "these items did nothing:" + idle); c.snapTo(mid.x, mid.y, mid.z, 0, 0);
             c.provoke(one); c.provoke(two); c.damageCooldownTime = 0; c.hurtServer(w, w.damageSources().genericKill(), Float.MAX_VALUE); for (int i = 0; i < 90 && !c.isRemoved(); i++) turn(c); }
         finally { eternia.dev.Mock.leave(one); eternia.dev.Mock.leave(two); }
         check(c.isRemoved(), "it does not die");

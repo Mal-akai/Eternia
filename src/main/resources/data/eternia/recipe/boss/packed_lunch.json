@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:beaver_oil",
+    "minecraft:bread",
+    "minecraft:apple",
+    "eternia:gnawed_timber"
+  ],
+  "result": {
+    "id": "eternia:packed_lunch",
+    "count": 3
+  }
+}

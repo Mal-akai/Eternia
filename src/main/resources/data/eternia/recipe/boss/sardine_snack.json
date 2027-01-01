@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:crown_sardine",
+    "minecraft:iron_nugget",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "eternia:sardine_snack",
+    "count": 3
+  }
+}

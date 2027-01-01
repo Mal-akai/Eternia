@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T",
+    "T",
+    "S"
+  ],
+  "key": {
+    "T": "eternia:needle_tooth",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:toothpick",
+    "count": 1
+  }
+}

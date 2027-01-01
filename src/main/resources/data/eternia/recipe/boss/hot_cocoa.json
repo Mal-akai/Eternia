@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:coal_eye",
+    "minecraft:cocoa_beans",
+    "minecraft:milk_bucket",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia:hot_cocoa",
+    "count": 3
+  }
+}

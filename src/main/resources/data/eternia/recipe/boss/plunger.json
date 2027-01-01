@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:suction_cup",
+    "minecraft:stick",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:plunger",
+    "count": 3
+  }
+}

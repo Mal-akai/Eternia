@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:grumpy_ink",
+    "minecraft:glass_bottle",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "eternia:ink_bomb",
+    "count": 3
+  }
+}

@@ -60,7 +60,7 @@ public final class SeaGear {
     private static final class Task { final ServerPlayer by; final IntPredicate each; int k; Task(ServerPlayer by, IntPredicate each) { this.by = by; this.each = each; } }
     private static final List<Task> TASKS = new ArrayList<>();
     /** Runs every tick, counting from 1, for as long as it says true and its player is alive and in the same world. */
-    private static void go(ServerPlayer p, IntPredicate each) { ServerLevel w = p.level(); TASKS.add(new Task(p, k -> p.isAlive() && !p.hasDisconnected() && p.level() == w && each.test(k))); }
+    static void go(ServerPlayer p, IntPredicate each) { ServerLevel w = p.level(); TASKS.add(new Task(p, k -> p.isAlive() && !p.hasDisconnected() && p.level() == w && each.test(k))); }
     @SubscribeEvent static void tick(ServerTickEvent.Post e) { pass(); }
     static void pass() { for (Task t : List.copyOf(TASKS)) if (!t.each.test(++t.k)) TASKS.remove(t); }
     @SubscribeEvent static void stopped(ServerStoppedEvent e) { TASKS.clear(); UNDER.clear(); PLATES.clear(); HOOKS.clear(); }
@@ -72,22 +72,22 @@ public final class SeaGear {
         if (e instanceof Player o) return (o == p.getLastHurtByMob() || o == p.getLastHurtMob());
         return e instanceof Enemy || e == p.getLastHurtMob() || e == p.getLastHurtByMob();
     }
-    private static List<LivingEntity> foes(ServerPlayer p, Vec3 at, double r) { return p.level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r), e -> foe(p, e) && e.getBoundingBox().distanceToSqr(at) < r * r); }
-    private static boolean hurt(ServerPlayer p, LivingEntity e, double amount, Element element) { return BossItem.harm(p, e, (float) amount, element); }
-    private static Vec3 middle(Entity e) { return e.position().add(0, e.getBbHeight() * .5, 0); }
-    private static boolean open(ServerPlayer p, Vec3 a, Vec3 b) { return p.level().clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS; }
-    private static void sound(ServerPlayer p, Vec3 at, SoundEvent s, float volume, float pitch) { p.level().playSound(null, at.x, at.y, at.z, s, SoundSource.PLAYERS, volume, pitch); }
+    static List<LivingEntity> foes(ServerPlayer p, Vec3 at, double r) { return p.level().getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r), e -> foe(p, e) && e.getBoundingBox().distanceToSqr(at) < r * r); }
+    static boolean hurt(ServerPlayer p, LivingEntity e, double amount, Element element) { return BossItem.harm(p, e, (float) amount, element); }
+    static Vec3 middle(Entity e) { return e.position().add(0, e.getBbHeight() * .5, 0); }
+    static boolean open(ServerPlayer p, Vec3 a, Vec3 b) { return p.level().clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS; }
+    static void sound(ServerPlayer p, Vec3 at, SoundEvent s, float volume, float pitch) { p.level().playSound(null, at.x, at.y, at.z, s, SoundSource.PLAYERS, volume, pitch); }
     private static void arc(ServerLevel w, Vec3 a, Vec3 b) { SpellFx.spawn(w, a, SpellFx.ARC, 0x3cc8ff, .45f, 8, b.subtract(a).normalize(), (float) a.distanceTo(b)); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 14, .3, .4, .3, .2); }
-    private static ParticleOptions bits(net.minecraft.world.level.block.Block b) { return new BlockParticleOption(ParticleTypes.BLOCK, b.defaultBlockState()); }
-    private static void say(ServerPlayer p, String text) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(text)); }
+    static ParticleOptions bits(net.minecraft.world.level.block.Block b) { return new BlockParticleOption(ParticleTypes.BLOCK, b.defaultBlockState()); }
+    static void say(ServerPlayer p, String text) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(text)); }
     /** Where the player looks, on something solid, at most so far away. */
-    private static Vec3 spot(ServerPlayer p, double far, boolean water) {
+    static Vec3 spot(ServerPlayer p, double far, boolean water) {
         Vec3 eye = p.getEyePosition(); var hit = p.level().clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(far)), ClipContext.Block.COLLIDER, water ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE, p)); Vec3 at = hit.getLocation();
         return new Vec3(at.x, hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? Place.floor(p.level(), at, 2, 16) : at.y, at.z);
     }
 
     /** The same, but under the feet of the foe you look at, if there is one. */
-    private static Vec3 aim(ServerPlayer p, double far) {
+    static Vec3 aim(ServerPlayer p, double far) {
         Vec3 eye = p.getEyePosition(), to = eye.add(p.getLookAngle().scale(far));
         return p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().expandTowards(to.subtract(eye)).inflate(1), e -> foe(p, e) && e.getBoundingBox().inflate(.3).clip(eye, to).isPresent() && open(p, eye, middle(e))).stream()
             .min(Comparator.comparingDouble(e -> e.distanceToSqr(p))).map(Entity::position).orElseGet(() -> spot(p, far, true));
