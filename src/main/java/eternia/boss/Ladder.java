@@ -95,7 +95,7 @@ public final class Ladder {
         all.putInt(id, all.getIntOr(id, 0) + 1); kept.put(WINS, all); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
         var got = new ArrayList<String>(); String points = PlayerPoints.award(p, first ? points(level) : points(level) / 3); if (!points.isEmpty()) got.add(points);
         if (first) { int n = coins(level); Rewards.give(p, new ItemStack(com.eternia.glory.GloryMod.GOD_COIN.get(), n)); got.add("{+" + n + " God Coin" + (n == 1 ? "" : "s") + "}"); }
-        var bag = satchel(level, first); Rewards.give(p, Rewards.satchel(bag)); got.add("{+" + bag.title() + " Satchel}");
+        var bag = satchel(level, first); Rewards.give(p, Rewards.satchel(bag)); got.add("a {+" + bag.title() + " Satchel}");
         (PlayerPoints.systemus(p) ? Voice.SYSTEMUS : Voice.SOUL).say(first ? "First win: " + name : name + " beaten again", "**Level " + level + ".** You get " + String.join(", ", got.subList(0, got.size() - 1)) + (got.size() > 1 ? " and " : "") + got.getLast() + ".").to(p);
     }
 

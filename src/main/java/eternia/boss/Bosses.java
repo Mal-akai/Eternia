@@ -55,7 +55,7 @@ public final class Bosses {
     private static final DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS = DeferredRegister.create(net.minecraft.core.registries.Registries.CREATIVE_MODE_TAB, "eternia");
 
     public static final DeferredHolder<EntityType<?>, EntityType<Rentfree>> RENTFREE = ENTITIES.registerEntityType("rentfree", Rentfree::new, MobCategory.MONSTER,
-        b -> b.sized(2.6f, 3.4f).eyeHeight(2.2f).clientTrackingRange(10).updateInterval(1));
+        b -> b.sized(2.6f, 3.4f).eyeHeight(2.2f).nameTagOffset(5f).clientTrackingRange(10).updateInterval(1));
     public static final DeferredHolder<EntityType<?>, EntityType<Vacancy>> VACANCY = ENTITIES.registerEntityType("vacancy", Vacancy::new, MobCategory.MISC,
         b -> b.sized(2.4f, 3f).fireImmune().clientTrackingRange(8).updateInterval(1));
 

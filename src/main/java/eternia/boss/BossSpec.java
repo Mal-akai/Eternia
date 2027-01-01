@@ -57,7 +57,7 @@ public final class BossSpec {
     public <T extends Boss> BossSpec body(EntityType.EntityFactory<T> maker, float width, float height) {
         this.width = width; this.height = height; shadow = width * .6f;
         @SuppressWarnings("unchecked") var make = (EntityType.EntityFactory<Boss>) (EntityType.EntityFactory<?>) maker;
-        type = Bosses.ENTITIES.registerEntityType(id, make, MobCategory.MONSTER, b -> { b.sized(width, height).eyeHeight(height * .75f).clientTrackingRange(10).updateInterval(1); return fireproof ? b.fireImmune() : b; });
+        type = Bosses.ENTITIES.registerEntityType(id, make, MobCategory.MONSTER, b -> { b.sized(width, height).eyeHeight(height * .75f).nameTagOffset(height * 1.25f).clientTrackingRange(10).updateInterval(1); return fireproof ? b.fireImmune() : b; });
         return this;
     }
     /**
