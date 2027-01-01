@@ -223,6 +223,9 @@ public final class Fun {
 
     /** Big words on the player's screen. */
     public static Item minikin(String kind) { return MINIKIN_ITEMS.get(kind).get(); }
+    /** Something nice from above, or a golden pig to chase, near this player (eternia.admin events). */
+    public static boolean present(ServerPlayer p) { return Present.send(p, false); }
+    public static boolean goldie(ServerPlayer p) { return Goldie.send(p); }
     public static void cheer(ServerPlayer p, String title, String line, int color) { if (p.connection != null) PacketDistributor.sendToPlayer(p, new Cheer(title, line, color)); }
 
     // ---- commands ---------------------------------------------------------------------------------------------------

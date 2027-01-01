@@ -63,6 +63,7 @@ public final class Eternia {
         eternia.race.DemonLook.register(bus);
         eternia.race.Physiology.register();
         eternia.artisans.Daps.install();
+        eternia.admin.Panel.register(bus);
         eternia.playtest.Playtest.register(bus);   // temporary: the playtest menu
         eternia.dev.Smoke.install();
         if (Boolean.getBoolean("eternia.swordshots")) eternia.dev.SwordShots.install();

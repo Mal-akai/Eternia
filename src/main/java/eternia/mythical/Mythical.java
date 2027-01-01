@@ -290,6 +290,8 @@ public final class Mythical {
             .then(Commands.literal("move").then(move))
             .then(Commands.literal("wake").executes(c -> { for (Arrival.Kind who : Arrival.ALL) Ledger.of(c.getSource().getLevel()).wake(who.beast()); c.getSource().sendSuccess(() -> Component.literal("The mythical beasts can come again."), true); return 1; })));
     }
+    /** Every beast that /mythical summon knows. */
+    public static java.util.List<String> names() { return java.util.Arrays.stream(Arrival.ALL).map(Arrival.Kind::name).toList(); }
     private static int each(ServerLevel w, Consumer<MythicalBeast> work) {
         var awake = new java.util.ArrayList<MythicalBeast>();
         for (var e : w.getAllEntities()) if (e instanceof MythicalBeast a && a.isAlive()) awake.add(a);

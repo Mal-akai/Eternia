@@ -63,6 +63,7 @@ grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(gre
 grep -q "Eternia smoke: bodies OK" smoke-server.log || fail "bodies of dead players: $(grep -o "bodies FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: soulbinding OK" smoke-server.log || fail "soulbinding: $(grep -o "soulbinding FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: hearts kept OK" smoke-server.log || fail "health after coming back: $(grep -o "hearts kept FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: admin tools OK" smoke-server.log || fail "admin panel: $(grep -o "admin tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: playtest tools OK" smoke-server.log || fail "playtest menu: $(grep -o "playtest tools FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: guards and duels OK" smoke-server.log || fail "guards and duels: $(grep -o "guards and duels FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: tribes OK" smoke-server.log || fail "piglin and hoglin instincts: $(grep -o "tribes FAILED.*" smoke-server.log | head -1)" smoke-server.log
@@ -160,6 +161,7 @@ if part 2; then
   grep -q "Eternia smoke: enchanting by hand OK" smoke-client.log || fail "a traced pattern did not enchant the item on the screen" smoke-client.log
   grep -q "Eternia smoke: playtest menu OK" smoke-client.log || fail "the playtest menu did not open with its key" smoke-client.log
   grep -q "Eternia smoke: playtest button OK" smoke-client.log || fail "a playtest button did nothing" smoke-client.log
+  grep -q "Eternia smoke: admin panel OK" smoke-client.log || fail "the admin panel did not open with its key" smoke-client.log
   grep -q "Eternia smoke: science after Study .*studying f1" smoke-client.log || fail "the Study button on the Science page: $(grep -o "science after.*" smoke-client.log | head -1)" smoke-client.log
   grep -q "Eternia smoke: hoist OK" smoke-client.log || fail "riding the hoist: $(grep -o "hoist FAILED.*" smoke-client.log | head -1)" smoke-client.log
   grep -q "Eternia smoke: airship OK" smoke-client.log || fail "flying the airship: $(grep -o "airship FAILED.*" smoke-client.log | head -1)" smoke-client.log

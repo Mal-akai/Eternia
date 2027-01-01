@@ -308,7 +308,7 @@ public final class Progress {
     /** What a skill costs this player now. */
     static int cost(ServerPlayer p, Ability a) { return MasteryRules.cost(a.cost(), Mastery.level(p, a.id()), Buffs.percent(p, Buffs.Kind.THRIFT)); }
 
-    static void cast(ServerPlayer p, int slot) { cast(p, slot, null); }
+    static void cast(ServerPlayer p, int slot) { eternia.admin.Trail.as(p, () -> cast(p, slot, null)); }
 
     static void cast(ServerPlayer p, int slot, ServerPlayer signer) {
         var slots = slots(p);

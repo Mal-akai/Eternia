@@ -466,9 +466,9 @@ public final class SmokeClient {
             case 209 -> { LOG.info("Eternia smoke: playtest menu {}", eternia.playtest.TestClient.show(0, "") >= 8 ? "OK" : "FAILED"); log(mc, "88-playtest-reset"); }
             case 210 -> { eternia.playtest.TestClient.show(3, ""); log(mc, "89-playtest-abilities"); }
             case 211 -> { eternia.playtest.TestClient.show(1, "god coin"); click(mc, 150, 68); log(mc, "90-playtest-pressed"); }
-            case 212 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); }
+            case 212 -> { LOG.info("Eternia smoke: playtest button {}", eternia.playtest.TestClient.said().contains("64") ? "OK" : "FAILED"); log(mc, "91-playtest-done"); mc.gui.screen().onClose(); key(mc, InputConstants.KEY_I); } // and the admin panel opens with its own key
             // A Neutrino Bomb in real land: before, the wave coming, what it leaves, and the hole in the middle.
-            case 213 -> { if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "gamemode creative"); op(mc, "time set noon"); op(mc, "weather clear"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::woods)); }
+            case 213 -> { LOG.info("Eternia smoke: admin panel {}", eternia.admin.PanelClient.said().startsWith("players") ? "OK" : "FAILED"); log(mc, "91b-admin"); if (mc.gui.screen() != null) mc.gui.screen().onClose(); op(mc, "gamemode creative"); op(mc, "time set noon"); op(mc, "weather clear"); mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(eternia.science.ScienceTest::woods)); }
             case 217 -> log(mc, "92-before");
             case 218 -> mc.getSingleplayerServer().execute(() -> mc.getSingleplayerServer().getPlayerList().getPlayers().forEach(p -> eternia.science.ScienceTest.wave(p, 120)));
             case 219 -> log(mc, "93-wave");

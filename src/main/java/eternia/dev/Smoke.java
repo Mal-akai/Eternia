@@ -36,6 +36,9 @@ public final class Smoke {
     /** The same for the playtest menu: {@code PLAYTEST_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean PLAYTEST = System.getenv("PLAYTEST_ONLY") != null;
 
+    /** The same for the admin panel: {@code ADMIN_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean ADMIN = System.getenv("ADMIN_ONLY") != null;
+
     /** The same for death and bodies: {@code DEATH_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean BODIES = System.getenv("DEATH_ONLY") != null;
 
@@ -59,6 +62,7 @@ public final class Smoke {
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
         if (STORY) { LOG.info("Eternia smoke: {}", eternia.folk.StoryTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
+        if (ADMIN) { LOG.info("Eternia smoke: {}", eternia.admin.AdminTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (LAND) { LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (SETTLE) { LOG.info("Eternia smoke: {}", eternia.settle.SettleTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line); e.getServer().halt(false); return; }
@@ -293,6 +297,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.unique.FourthLawTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.unique.LastLawTest.test(e.getServer().overworld()));
             if (ABILITIES) { LOG.info("Eternia smoke: {}", eternia.progress.BuffTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.progress.MightTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
+            LOG.info("Eternia smoke: {}", eternia.admin.AdminTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.test(e.getServer().overworld()));
             if (PLAYTEST) { LOG.info("Eternia smoke: {}", eternia.playtest.PlaytestTest.sweep(e.getServer().overworld())); e.getServer().halt(false); return; }
             LOG.info("Eternia smoke: {}", eternia.death.DeathTest.test(e.getServer().overworld()));

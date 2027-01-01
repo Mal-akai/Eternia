@@ -177,28 +177,12 @@ public final class Playtest {
         root.then(Commands.literal(name).executes(c -> run(c.getSource(), work)));
     }
 
-    /** Lets go of everything an ability holds in the world: shadows, contracts, bodies, flags. */
-    static void letGo(ServerPlayer p) {
-        eternia.unique.Uniques.leave(p);
-        if (Mythic.held(p) != null) Mythic.grant(p, null);
-    }
-
-    static void heal(ServerPlayer p) {
-        p.removeAllEffects();
-        eternia.world.Exposure.set(p, 0);
-        p.setHealth(p.getMaxHealth());
-        p.getFoodData().setFoodLevel(20); p.getFoodData().setSaturation(20);
-        p.clearFire(); p.setTicksFrozen(0); p.setAirSupply(p.getMaxAirSupply());
-        PlayerPoints.fill(p);
-        PlayerPoints.restoreTao(p, 1);
-        Mythic.rested(p);
-        Progress.recharged(p);
-    }
+    static void heal(ServerPlayer p) { eternia.admin.Snapshot.heal(p); }
 
     private static boolean skip(ServerPlayer p) { return Creation.complete(p, 0, Creation.BACKGROUNDS.getFirst().id()); }
 
     private static void fresh(ServerPlayer p) {
-        letGo(p);
+        eternia.admin.Snapshot.letGo(p);
         PlaytestRace.strip(p);
         PlayerPoints.startOver(p, true);
         p.setData(Progress.SLOTTED, new ArrayList<>(List.of("", "", "")));
@@ -214,7 +198,7 @@ public final class Playtest {
         String race = eternia.race.Physiology.race(p);
         var mythic = Mythic.held(p);
         var old = PlayerPoints.journal(p).copy();
-        letGo(p);
+        eternia.admin.Snapshot.letGo(p);
         if (eternia.race.Physiology.ghost(p) || race.equals("demon")) PlaytestRace.strip(p);
         PlayerPoints.startOver(p, false);
         var j = PlayerPoints.journal(p);
