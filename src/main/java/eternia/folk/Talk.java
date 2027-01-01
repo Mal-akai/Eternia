@@ -502,6 +502,7 @@ final class Talk {
         if (kind == 1 && there != null) return Lines.pick(Lines.strings(here, who.city()), r);
         if (kind == 1 && !who.village() && r.nextInt(5) == 0) { var known = Town.ALL.stream().filter(t -> t.ready(l)).toList(); if (!known.isEmpty()) return Lines.pick(Lines.strings(Lines.CITIES.get(known.get(r.nextInt(known.size())).id).getAsJsonObject("news"), "veyr"), r); }
         if (r.nextInt(6) == 0 && eternia.land.Chronicle.gossip(l, r) instanceof String told) return told;
+        if (r.nextInt(6) == 0 && !who.village() && eternia.statue.Statues.gossip(l, who.city(), r) instanceof String told) return told;
         if (r.nextInt(6) == 0 && eternia.settle.Settle.gossip(l, r) instanceof String told) return told;
         if (kind == 1 && !who.village()) return Lines.pick(Lines.strings(from, "veyr"), r);
         return kind == 0 ? Lines.pick(all, r) : Lines.pick(Lines.strings(here, "always"), r);

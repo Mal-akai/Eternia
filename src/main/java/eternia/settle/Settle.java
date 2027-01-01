@@ -105,6 +105,8 @@ public final class Settle {
         var s = all.get(r.nextInt(all.size())); String b = s.book.get(r.nextInt(3) > 0 ? s.book.size() - 1 : r.nextInt(s.book.size()));
         return "Have you heard of **" + s.name + "**" + (s.ownerName.isEmpty() ? "" : ", where " + s.ownerName + " settled") + "? " + b.substring(b.indexOf('|') + 1);
     }
+    /** The settlement, a Village or more, that is proud of this player as its founder or a friend: its number and its name. Null if there is none. */
+    public static java.util.Map.Entry<Integer, String> proud(ServerLevel l, java.util.UUID player) { for (var s : Settlements.of(l).all) if (!s.ruined && s.stage > 0 && s.friend(player)) return java.util.Map.entry(s.id, s.name); return null; }
     /** How far this player's own settlement has come: 0 a camp to 3 a city, or -1 without one. */
     public static int stage(ServerPlayer p) { var s = Settlements.owned(p.level(), p.getUUID()); return s == null ? -1 : s.stage; }
 

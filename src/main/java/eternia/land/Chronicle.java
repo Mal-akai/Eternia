@@ -80,6 +80,7 @@ public final class Chronicle extends SavedData {
         while (c.deeds.size() > MOST) c.deeds.removeFirst();
         c.setDirty();
         for (var p : l.getServer().getPlayerList().getPlayers()) Voice.WORLD.say("The world remembers", text).to(p);
+        eternia.statue.Statues.deed(l, kind, who, name, text, brief, day);
     }
     public static void deed(ServerPlayer p, String kind, String text, String brief) { if (!eternia.dev.Mock.is(p)) deed(p.level(), kind, p.getUUID(), p.getGameProfile().name(), text, brief); }
 

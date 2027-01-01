@@ -55,6 +55,8 @@ public final class Capital {
     /** True where the walled city with its quarters stands, so that CityPlan describes what is there. False in worlds that still have the first Veyr. */
     public static boolean modern(ServerLevel l){return state(l).layout>1;}
     private static boolean within(State s,int x,int z){return s.layout>1?CityPlan.inside(x,z):CityPlan.First.inside(x,z);}
+    /** The first block over the ground here, once the walled city is there; null before that. */
+    public static BlockPos over(ServerLevel l,int x,int z){return ready(l)&&modern(l)?new BlockPos(x,floor(l)+grade(l,x,z)+1,z):null;}
     static int floor(ServerLevel l){return state(l).floor;}
     /** In front of the Quiet Door, at the west end of the archive under the library. Null where the walled Veyr does not stand. */
     public static BlockPos quietDoor(ServerLevel l){return ready(l)&&modern(l)?new BlockPos(-27,floor(l)-11,28):null;}
