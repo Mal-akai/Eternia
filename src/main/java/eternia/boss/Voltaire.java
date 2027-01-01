@@ -34,7 +34,7 @@ final class Voltaire extends Boss {
     Voltaire(EntityType<? extends Boss> type, Level level) { super(type, level); setNoGravity(true); }
     @Override protected List<Move> moves() { return MOVES; }
     @Override protected double pace() { return .2; }
-    @Override protected double near() { return 3.2; }
+    @Override protected double near() { return 4.3; }
     @Override protected boolean buoyant() { return false; }
     @Override protected boolean safe(ServerLevel w) { Vec3 q = ahead(3); return !w.getFluidState(BlockPos.containing(q.x, floor(w, q) - .5, q.z)).isEmpty(); }
     /** The top of the water, or the ground where there is none. */
@@ -96,6 +96,8 @@ final class Voltaire extends Boss {
     }
     @Override protected void always(ServerLevel w) {
         if (now() != CHARGE) gauge(null, 0, BossEvent.BossBarColor.BLUE);
+        // It keeps its distance, so that nobody ends up inside the bell.
+        if (now() == NONE && getTarget() != null) { Vec3 off = position().subtract(getTarget().position()).multiply(1, 0, 1); if (off.length() < 3.4 && off.length() > .05) setDeltaMovement(getDeltaMovement().add(off.normalize().scale(.06))); }
         double want = surface(w, position()) + .1 - getY(); Vec3 v = getDeltaMovement(); setDeltaMovement(v.x, net.minecraft.util.Mth.clamp(want * .25, -.5, .5), v.z);
     }
     @Override protected void arriving(ServerLevel w, int k) { if (k % 3 == 0) w.sendParticles(ParticleTypes.SPLASH, getX(), getY() + .5, getZ(), 40, 1.6, .3, 1.6, .2); if (k == 3) playSound(SoundEvents.GENERIC_SPLASH, 3, .5f); if (k == 30) playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 1.5f, 1.6f); }

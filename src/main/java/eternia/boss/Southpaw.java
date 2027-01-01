@@ -34,7 +34,7 @@ final class Southpaw extends Boss {
     Southpaw(EntityType<? extends Boss> type, Level level) { super(type, level); }
     @Override protected List<Move> moves() { return MOVES; }
     @Override protected double pace() { return .23; }
-    @Override protected double near() { return 2.9; }
+    @Override protected double near() { return 3.2; }
     @Override protected int rest() { return share() < .4f ? 9 : 15; }
     @Override protected float turn() { return 13; }
 
@@ -58,7 +58,7 @@ final class Southpaw extends Boss {
         int left = at - k; if (left > 12 && !heavy || left < -4) return;
         if (left > 2 && t != null) face(t.position(), heavy && left < 7 ? 2 : 14);
         if (left == 7) playSound(SoundEvents.ARMOR_EQUIP_TURTLE.value(), 1.2f, heavy ? .6f : 1.4f);
-        if (left >= 0 && left < 3 && (t == null || t.position().subtract(position()).horizontalDistance() > 2.2)) rush(look(), heavy ? .65 : .4); else halt();
+        if (left >= 0 && left < 3 && (t == null || t.position().subtract(position()).horizontalDistance() > 2.8)) rush(look(), heavy ? .65 : .4); else halt();
         if (left != 0) return;
         Vec3 glove = ahead(2.6).add(0, 1.6, 0);
         if (heavy) { for (LivingEntity e : along(w, position(), look(), 4.6, .9)) crush(w, e, times, 1.6); } else sweep(w, 3.9, 38, times, .45);
