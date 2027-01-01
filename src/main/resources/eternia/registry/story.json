@@ -48,7 +48,7 @@
    ]
   }
  ],
- "next": "From here on, nobody tells you what to do. {+Go where you like.} Need an idea? Press <key.eternia.character> and click **Guide**. And whatever happens, your **Homelight** brings you home.",
+ "next": "From here on, nobody tells you what to do. {+Go where you like.} Need an idea? Press <key.eternia.character> and click **Library**, then **Guide**. And whatever happens, your **Homelight** brings you home.",
  "echoes": {
   "garran": [{"after": "light", "pick": "explore", "say": "Back already? Tell me what you saw. {+Start with the biggest thing.}"}, {"after": "light", "pick": "build", "say": "So? Does it have a roof yet? {-A roof is the part on top.}"}, {"after": "light", "pick": "fight", "say": "Still in one piece. {+I had a bet with Rhen about that.} Dinner's on him."}],
   "willa": [{"after": "flame", "say": "Is my rose still burning? {+Give it a nice view now and then.}"}],

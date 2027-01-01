@@ -44,6 +44,7 @@ public final class Smoke {
 
     /** The same for dust jackals: {@code JACKAL_ONLY=5 ./gradlew runServer -Psmoke} runs it five times, because they are unpredictable. */
     private static final boolean JACKALS = System.getenv("JACKAL_ONLY") != null;
+    private static final boolean CREATURES = System.getenv("DISCOVERY_ONLY") != null;   // pages of creatures
 
     /** The same for the people of Veyr: {@code PEOPLE_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean PEOPLE = System.getenv("PEOPLE_ONLY") != null;
@@ -75,6 +76,7 @@ public final class Smoke {
         if (SETTLE) { LOG.info("Eternia smoke: {}", eternia.settle.SettleTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line); e.getServer().halt(false); return; }
         if (DEMONS || PLAYTEST || BODIES || ABILITIES || FIGHTS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
+        if (CREATURES) { LOG.info("Eternia smoke: {}", eternia.codex.DiscoveryTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (JACKALS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); for (int i = Integer.parseInt(System.getenv("JACKAL_ONLY")); i > 0; i--) LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         MessageTest.listen();
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
@@ -89,6 +91,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.artisans.ConnectionsTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.fun.FunTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.guide.GuideTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.codex.DiscoveryTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.forging.WorkshopTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.science.ScienceTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.world.NatureTest.test(e.getServer().overworld()));

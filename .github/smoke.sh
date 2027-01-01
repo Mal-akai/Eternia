@@ -34,6 +34,7 @@ grep -q "Eternia smoke: material connections OK" smoke-server.log || fail "mater
 grep -q "Eternia smoke: hunts OK" smoke-server.log || fail "monster parts, recipes or bounties failed: $(grep -o "hunts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: instant fun OK" smoke-server.log || fail "instant fun: $(grep -o "instant fun FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: guide OK" smoke-server.log || fail "beginner guide: $(grep -o "guide FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: discovery OK" smoke-server.log || fail "creature discovery: $(grep -o "discovery FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: nature OK" smoke-server.log || fail "native flora and regional soil" smoke-server.log
 grep -q "Eternia smoke: workshop OK" smoke-server.log || fail "smithing and automation" smoke-server.log
 grep -q "Eternia smoke: science OK" smoke-server.log || fail "mana physics or research: $(grep -o "Science: .*" smoke-server.log | head -1)" smoke-server.log
@@ -156,7 +157,9 @@ if part 1; then
   grep -q "Eternia smoke: skill glyphs OK" smoke-client.log || fail "new skill glyph IDs or atlas missing" smoke-client.log
   grep -q "Eternia smoke: skill tabs OK" smoke-client.log || fail "the Ability, Tao and Physical tabs ignore clicks" smoke-client.log
   grep -q "Eternia smoke: soul tree cards OK" smoke-client.log || fail "soul tree: $(grep -o "soul tree cards FAILED.*" smoke-client.log | head -1)" smoke-client.log
-  grep "Eternia smoke: bestiary" smoke-client.log | grep -q ", 0 missing" || fail "bestiary: $(grep -o "Eternia smoke: bestiary.*" smoke-client.log | head -1)" smoke-client.log
+  grep "Eternia smoke: discovery page" smoke-client.log | grep -q ", 0 missing" || fail "creature pages: $(grep -o "Eternia smoke: discovery page.*" smoke-client.log | head -1)" smoke-client.log
+  grep "Eternia smoke: discovery page" smoke-client.log | grep -q "showing a secret" || fail "a creature nobody met shows its page, or its card ignores clicks" smoke-client.log
+  grep -q "No portrait of" smoke-client.log && fail "a creature has no picture in the Codex: $(grep -o "No portrait of.*" smoke-client.log | head -1)" smoke-client.log
   grep -q "Eternia smoke: guide tab Help OK" smoke-client.log || fail "the beginner guide's tabs ignore clicks" smoke-client.log
   grep -q "Eternia smoke: drew eternia:textures/entity/graybox_dragon" smoke-client.log || fail "model renderer never drew the placeholder dragon" smoke-client.log
   grep -q "Eternia smoke: drew worn wings" smoke-client.log || fail "worn Dragonkind wings were never drawn" smoke-client.log

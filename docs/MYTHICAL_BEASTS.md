@@ -223,6 +223,6 @@ It has 40,000 health and 60 attack, like its peers.
 
 - Extend `eternia.mythical.MythicalBeast`, which has the energy, moves, boss bars, body parts and the world's ledger (one at a time, rest after defeat). `Aurelith` is the example.
 - Give it a line in `Arrival` with its chance and its hour (any time, a storm, sunrise, or night), and a biome tag for its home.
-- Register it in `Mythical` (and in `Mythical.all()`, which Ascension counts), add it to `Bestiary` and `TestMenu`, and its renderer in `MythicalClient`.
+- Register it in `Mythical` (and in `Mythical.all()`, which Ascension counts), add it to `Bestiary` (its id first, and the Codex draws its picture by itself) and `TestMenu`, and its renderer in `MythicalClient`.
 - Draw it in `tools/generate_mythical_beasts.py`, `tools/generate_mythical_fire.py` for the beasts of fire, or `tools/generate_mythical_bone.py` for Pindrop, which write the model, texture, glow levels, animations, item icons, recipe and loot. All art must be original.
 - Add its check to `MythicalTest`, which the server launch test runs.
