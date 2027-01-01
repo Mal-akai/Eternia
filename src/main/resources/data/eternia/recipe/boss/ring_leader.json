@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " SS",
+    " S ",
+    "B  "
+  ],
+  "key": {
+    "S": "eternia:world_scale",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:ring_leader",
+    "count": 1
+  }
+}

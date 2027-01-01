@@ -365,6 +365,83 @@ def ballerina_hat():
     for x in (10, 22): a.ball(x, 21, 1.6, 1.6, tone(BAL, 'pink'), t=.6)
     return a
 
+# ---------------------------------------------------------------- Lighthouse: the lamp is on your head, so somebody is home
+BEA = {'white': M('7c8494 a4acb8 ccd2d8 eceef0 ffffff'), 'red': M(RED), 'rock': M('1c2428 343e44 56626a 7c8a90 a8b4b6'), 'weed': M('0c2c1c 18502c 2c7c40 54a85c 94d488', 'leaf'), 'iron': M(COAL), 'lamp': M('e08c10 ffc038 fff0a0 ffffff', 'glow'), 'brass': M(GOLD), 'barn': M('7c7868 a8a48c d0ccb4 f4f0dc')}
+def round8(a, bone, y, h, w, mat, cz=0, **k):
+    for i in range(4): d = w * .414; e = i * .04; a.box(bone, [-w / 2, y - e, cz - d / 2], [w, h + 2 * e, d], mat, [0, 45 * i, 0], [0, y, cz], **k)
+def keeper():
+    a = frame(BEA); round8(a, 'head', 29.4, 2.6, 11.4, 'white'); round8(a, 'head', 31.8, 1.2, 13.2, 'iron', t=.5); round8(a, 'head', 33, 4.4, 5.4, 'lamp'); round8(a, 'head', 37.2, 1.2, 10.4, 'red'); round8(a, 'head', 38.4, 1.6, 7.4, 'red', t=.4); round8(a, 'head', 39.8, 1.4, 3.6, 'red', t=.8); a.bar('head', (0, 41, 0), (0, 44.4, 0), .7, .7, 'iron')
+    for g, pt in around(8, 4.4, 33): a.bar('head', pt, (pt[0], 37.4, pt[2]), .7, .7, 'iron')
+    for g, pt in around(10, 6, 33): a.bar('head', pt, (pt[0], 35, pt[2]), .5, .5, 'brass')
+    [a.box('body', [-5.2, y, -3.2], [10.4, 3, 6.4], m, t=.2) for y, m in ((21, 'red'), (18, 'white'), (15, 'red'), (12.2, 'white'))]; a.box('body', [-1.7, 13, -3.6], [3.4, 5, 1], 'iron'); a.box('body', [-1.2, 13, -3.9], [2.4, 4.4, .8], 'lamp')
+    pad(a, 'rock', 7.4, 4.8, 24.4); a.box('arm_{s}', [5, 25.6, -3], [5, 2.4, 5], 'rock', [0, 20, 12], t=.4); a.leaves('arm_{s}', [3.4, 25.4, -3.4], [6, 2.4, 7], 'weed'); cuff(a, 11.8, 4, 'rock'); a.box('arm_{s}', [8.4, 13, -2], [1.4, 1.4, 1.4], 'barn')
+    belt(a, 'brass'); [a.bar('waist', (x, 12, -3), (x * 1.2, 6, -3.8), 1, 1, 'weed') for x in (-4, -1.4, 2.4, 4.4)]; a.leaves('waist', [-5.4, 9, -3.4], [10.8, 3, 6.8], 'weed'); a.box('boot_{s}', [-1.4, 0, -4.4], [6.6, 3, 7.4], 'rock', [0, 6, 0]); sock(a, 3, 4, 'rock', t=.4); a.box('boot_{s}', [.6, 1.4, -5], [1.6, 1.6, 1], 'barn'); return a
+def keeper_hat():
+    a = Icon(); a.poly([(6, 27), (26, 27), (27, 31), (5, 31)], tone(BEA, 'white'), bulge=3); a.limb([(4, 26), (28, 26)], 2.6, tone(BEA, 'iron')); a.poly([(10, 13), (22, 13), (22, 25), (10, 25)], tone(BEA, 'lamp'), bulge=5, t=1); [a.limb([(x, 13), (x, 25)], 1.4, tone(BEA, 'iron')) for x in (9, 16, 23)]; a.poly([(6, 13), (11, 6), (16, 3.6), (21, 6), (26, 13)], tone(BEA, 'red'), bulge=5); a.limb([(16, 4), (16, 0.6)], 1.4, tone(BEA, 'iron')); return a
+
+# ---------------------------------------------------------------- Twins: one green ear, one purple ear, and an argument
+TWI = {'fur': M('6084a4 8cb0c8 b8d8e4 e0f4f4 ffffff', 'fur'), 'dusk': M('1c1834 302a54 4c447c 706aa8 9c98d0', 'fur'), 'green': M('0c4c48 147c6c 24b08c 5ce0b0 b0ffd8', 'fur'), 'plum': M('3c0c5c 641890 9830cc c868f4 ecb8ff', 'fur'), 'glowg': M('18c878 48f0a0 a0ffd0 f0fff8', 'glow'), 'glowp': M('9030e8 c060ff e4a8ff fff0ff', 'glow'), 'nose': M(COAL)}
+def twins():
+    a = frame(TWI); hood(a, 'fur', 11.4, 6.6, 30.8); a.box('head', [-5.7, 24, 2.6], [11.4, 7, 3.4], 'dusk', t=.3); a.box('head', [-2.2, 30.6, -8.6], [4.4, 2.6, 4], 'fur', t=.6); a.box('head', [-.8, 32.2, -9.2], [1.6, 1.4, 1], 'nose')
+    for m, f, g, l in ((1, 'green', 'fur', 'glowg'), (-1, 'plum', 'dusk', 'glowp')):
+        a.box('head', [m * 3.9 - 2, 33, -1.6], [4, 3.6, 2], g, [0, 0, -12 * m]); a.box('head', [m * 4.5 - 1.4, 36, -1.5], [2.8, 3, 1.8], f, [0, 0, -14 * m]); a.box('head', [m * 3.9 - 1, 33.6, -2], [2, 4, .6], l, [0, 0, -12 * m]); a.box('head', [m * 3.4 - 1.1, 31.6, -6.4], [2.2, 1, .8], l, [0, 0, 18 * m]); a.lock('head', (m * 5.6, 29, -4), 3, 6, f, [8, 0, 10 * m])
+        a.round(a.bar, 'arm_l' if m > 0 else 'arm_r', (m * 6.2, 24.2, 3), (m * 6.2, 24.2, -3), 6.8, 4, f, 0); [a.lock('arm_l' if m > 0 else 'arm_r', (m * (5 + 1.6 * i), 23, 3.3), 2.6, 5, f, [-16, 0, 6 * m * i]) for i in range(3)]
+        for i, (p, q, w) in enumerate((((0, 11, 3), (m * 4, 8, 9), 3.2), ((m * 4, 8, 9), (m * 7, 11, 15), 5), ((m * 7, 11, 15), (m * 8, 17, 19), 3.6))): a.round(a.bar, 'waist', p, q, w, w, (g, f, l)[i], .8)
+    frill(a, 'body', 10, 4.6, 23.6, 4, 5, 'fur', 26, 0, 3.6); a.round(a.bar, 'body', (0, 23.4, 3.6), (0, 23.4, -3.8), 9.4, 2.6, 'plum', 0, t=.3); a.box('body', [1, 14, -4.4], [3, 9, 1], 'plum', [4, 0, 6]); a.box('body', [-3.4, 16, -4.3], [3, 7, 1], 'green', [4, 0, -6])
+    cuff(a, 13, 2.4, 'fur', t=.4); belt(a, 'dusk'); toes(a, 'glowg', w=1.3); sock(a, 4.6, 2.4, 'fur', t=.4); return a
+def twins_hat():
+    a = Icon(); a.poly([(3, 14), (3, 3), (10, 9)], tone(TWI, 'plum'), bulge=3); a.poly([(29, 14), (29, 3), (22, 9)], tone(TWI, 'green'), bulge=3); a.ball(16, 18, 12, 10.6, tone(TWI, 'fur')); a.poly([(4, 15), (16, 9), (16, 28), (8, 27)], tone(TWI, 'dusk'), bulge=4)
+    a.limb([(6.6, 17), (12, 19)], 2.4, tone(TWI, 'glowp'), t=1); a.limb([(20, 19), (25.4, 17)], 2.4, tone(TWI, 'glowg'), t=1); a.ball(16, 23.6, 3.8, 3.2, tone(TWI, 'fur'), t=.6); a.ball(16, 22.6, 1.7, 1.3, tone(TWI, 'nose'), t=-.5); return a
+
+# ---------------------------------------------------------------- Mammoth: tusks to the elbow
+MAM = {'wool': M('38190f 5c2e1a 86482a b06c42 d49868', 'fur'), 'dark': M('20100b 38201a 543328 744c3c 98705c', 'fur'), 'skin': M('34201c 5a3c34 845c50 ac8272 d0aa98'), 'ice': M('3585bd 58abd9 8accec bce6f8 f4fcff', 'horn'), 'snow': M(SNOW), 'cloth': M(RED), 'gold': M(GOLD), 'rune': M('28a0e8 64ccff b0ecff ffffff', 'glow')}
+def mammoth():
+    a = frame(MAM); hood(a, 'wool', 12.6, 7.6, 31); a.round(a.bar, 'head', (0, 35.6, 3.4), (0, 35.6, -3.4), 8.4, 4, 'wool', 0, t=.5); [a.lock('head', (x, 35, -5.6), 2.6, 6, 'dark', [-14, 0, x * 4]) for x in (-3, 0, 3)]; a.box('head', [-3.4, 37.2, -3], [6.8, 1.4, 6.4], 'snow')
+    for m in (1, -1): a.horn('head', arc((m * 5.4, 26.4, -5), (m * .5, -.7, -.9), (-m * .4, .9, -.45), 8, 2.1), 2.6, .8, 'ice', t=.4); a.box('head', [m * 5.4 - 1.8, 25.6, -6], [3.6, 3.4, 3], 'skin'); a.box('head', [m * 8 - 1.8, 25, -1], [3.6, 7, 1.2], 'wool', [0, -24 * m, 10 * m], t=.4)
+    for i, (y, w) in enumerate(((29.4, 3.6), (27, 3.1))): a.box('head', [-w / 2, y - 2.4 * 0, -8.2 - i * .7], [w, 2.6, 2.6], 'skin', [10, 0, 0], t=.3 - .2 * i)
+    a.box('body', [-4.8, 14, -3.2], [9.6, 7, 6.4], 'cloth'); a.box('body', [-4.9, 13.4, -3.3], [9.8, 1, 6.6], 'gold'); a.box('body', [-1.4, 16, -3.8], [2.8, 2.8, 1], 'rune', [0, 0, 45]); frill(a, 'body', 12, 4.8, 24, 4, 6.4, 'wool', 22, 0, 3.8); pad(a, 'wool', 7.6, 5, 24.6, t=.3); a.box('arm_{s}', [3.4, 26.8, -2.6], [5.6, 1.2, 5.2], 'snow')
+    for k in range(3): a.lock('arm_{s}', (8.9, 24, -2.2 + 2.2 * k), 2.8, 7, 'dark', [0, 90, 0], t=.3)
+    [a.horn('arm_{s}', [(7, 27, z), (8.4, 30, z), (9.4, 32.6, z + .4)], 1.8, .7, 'ice') for z in (-1.4, 1.6)]; cuff(a, 11.8, 3, 'dark', t=.4); belt(a, 'gold'); frill(a, 'waist', 12, 4.8, 12, 3.6, 8, 'wool', -12, 0, 3); sock(a, 1, 6, 'dark', t=.3); a.box('boot_{s}', [-1.5, 0, -4], [6.8, 2, 7.2], 'dark'); [a.box('boot_{s}', [x, 0, -4.9], [1.7, 1.6, 1.4], 'snow') for x in (-.9, 1.1, 3.1)]; return a
+def mammoth_hat():
+    a = Icon(); w = tone(MAM, 'wool'); a.poly([(5, 20), (4, 10), (10, 4), (16, 2), (22, 4), (28, 10), (27, 20), (21, 23), (11, 23)], w, bulge=6, grain=1.6); a.poly([(9, 6), (16, 1), (23, 6), (16, 9)], tone(MAM, 'snow'), bulge=3)
+    a.limb([(16, 12), (16, 20), (17, 28)], [6, 4], tone(MAM, 'skin')); [a.ball(16 + m * 6.4, 13, 1.7, 1.9, tone(MAM, 'rune'), t=.6) for m in (-1, 1)]; [a.limb([(16 + m * 6, 18), (16 + m * 11, 25), (16 + m * 8, 30)], [4.4, 1.4], tone(MAM, 'ice')) for m in (-1, 1)]; return a
+
+# ---------------------------------------------------------------- World serpent: he comes up your back and looks where you look
+SRP = {'scale': M('0c4434 146c50 209870 44c494 88e8c0', 'scale'), 'belly': M('8c6414 c0942c e8c45c fce498 fffbdc', 'scale'), 'fin': M('7c1c54 b43078 e85ca0 ff9cc8 ffd8ec', 'web'), 'eye': M('440c0c a86010 f0b020 ffe060 fffad0', 'eye'), 'coral': M('a8300c e0581c ff9048 ffc890 ffeccc', 'horn'), 'ivory': M(IVORY, 'horn'), 'red': M(RED), 'white': M(SNOW), 'glass': M('38b8e0 80e4ff d0faff ffffff', 'glow')}
+def serpent():
+    a = frame(SRP); hood(a, 'scale', 12, 7, 31); a.box('head', [-4.6, 30, -9.4], [9.2, 3, 6], 'scale', [-6, 0, 0], t=.3); a.box('head', [-3.2, 32.4, -10], [1.4, 1, 1], 'scale', both=True, t=-2); [a.horn('head', [(x, 30.4, z), (x, 28.2, z - .3)], 1.1, .4, 'ivory', both=True) for x, z in ((4, -8.6), (4.2, -6.4), (1.4, -9))]
+    a.box('head', [4.6, 32, -5.6], [1.6, 2.4, 2.8], 'eye', both=True, slit=0); a.box('head', [4, 34.2, -6], [2.6, 1.1, 3.8], 'scale', [0, 0, -14], both=True, t=.8); [a.horn('head', arc((x, 34, z), (x * .1, 1, .5), (x * .12, .5, 1), 4, 1.5), 1.5, .5, 'coral', both=x > 0) for x, z in ((0, -2), (2.6, -1))]; a.horn('head', [(2.4, 36.6, 0), (3.4, 39, -.4)], .9, .4, 'coral', both=True)
+    for k in (-1, 0, 1): a.box('head', [5.6, 27 + 2 * k, -.6], [.7, 4, 7 - abs(k)], 'fin', [18 * k, 36, 0], (5.8, 29, -.6), both=True, rays=3)
+    a.horn('head', arc((4, 30.6, -9), (1, -.2, -.3), (.8, -.3, 1), 6, 1.9), .7, .3, 'coral', both=True)
+    a.box('body', [-3, 12.6, -3.8], [6, 10.4, 1.2], 'belly', t=.2); [a.box('body', [-3.1, y, -4], [6.2, .5, .6], 'belly', t=-1.6) for y in (14.6, 17, 19.4)]; [a.box('body', [-.4, 13 + 3.4 * i, 2.8], [.8, 4, 4 + i * .5], 'fin', [-16, 0, 0], rays=3) for i in range(3)]; pad(a, 'scale', 7.2, 4.4, t=.2); a.box('arm_{s}', [8.8, 18, -3], [.7, 8, 7], 'fin', [0, 0, 30], (9, 24, 0), rays=4); cuff(a, 12.4, 2.4, 'belly'); [a.box('arm_{s}', [8.1, 19 - 2.6 * i, -1], [.8, 1.3, 1.3], 'glass') for i in range(2)]
+    # His own tail for a belt, and he is still eating it.
+    n = 14; pt = lambda g: (S(g) * 6.5, 11.6, -C(g) * 5); [a.round(a.bar, 'waist', pt(.5 + i * 5.6 / n), pt(.5 + (i + 1) * 5.6 / n), 3 - i * .12, 3 - i * .12, 'scale', .6, t=.2 * (i % 2)) for i in range(n)]; a.box('waist', [1, 9.6, -7.2], [5, 3.6, 4], 'scale', [0, 20, 0], t=.5); a.box('waist', [4.4, 11.6, -7.4], [1, 1.2, 1], 'eye', [0, 20, 0], slit=0); a.box('waist', [-4, 8.4, -6.8], [5, 5, .8], 'fin', [0, 0, 20], rays=3)
+    flipper(a, 'coral', 'fin', 7); sock(a, 3.6, 3, 'scale', t=.3); return a
+def serpent_hat():
+    a = Icon(); k = tone(SRP, 'scale'); [a.limb([(16 + x, 9), (16 + x * 1.6, 1.4)], [2.6, 1], tone(SRP, 'coral')) for x in (-5, 0, 5)]; [a.poly([(16 + m * 10, 10), (16 + m * 15.4, 6), (16 + m * 15.4, 22), (16 + m * 10, 20)], tone(SRP, 'fin'), bulge=2) for m in (-1, 1)]; a.poly([(5, 16), (8, 7), (16, 5), (24, 7), (27, 16), (23, 24), (9, 24)], k, bulge=6, grain=1.4); a.poly([(9, 19), (23, 19), (22, 26), (10, 26)], k, bulge=4, t=.6)
+    [(a.ball(16 + m * 6.6, 14, 2.7, 2.4, tone(SRP, 'eye'), t=.8), a.ball(16 + m * 6.6, 14, .7, 1.9, k, t=-4, edge=0), a.ball(16 + m * 2.4, 20.6, .9, .7, k, t=-4, edge=0), a.poly([(16 + m * 5, 25), (16 + m * 3, 25), (16 + m * 4, 30)], tone(SRP, 'ivory'), bulge=1.4)) for m in (-1, 1)]; return a
+
+# ---------------------------------------------------------------- Kraken: you wear him. He thinks it is the other way round
+KRK = {'skin': M('181c50 283078 3c4ca4 5c74cc 8ca4ec'), 'cup': M('a03c10 d8641c f89440 ffc080 ffe4c0'), 'spot': M('10a8c0 30e0e0 90ffe8 e8ffff', 'glow'), 'eye': M('3c1404 a85c10 e88010 ffcc40 fff8c8', 'eye'), 'barn': M('5c6460 88928c b4beb4 dce4d8 ffffff'), 'wood': M(WOOD, 'bark'), 'sail': M('8c8068 b4a88c d8ceb4 f4ecd8 ffffff'), 'iron': M(COAL), 'gold': M(GOLD)}
+def arm_of(a, bone, pts, w0, w1, side=-1, cups=True, **k):
+    n = len(pts) - 1
+    for i in range(n):
+        w = w0 + (w1 - w0) * i / n; p, q = pts[i], pts[i + 1]; a.round(a.bar, bone, p, q, w, w, 'skin', .6, t=.25 * (i % 2), **k)
+        if cups: c = [(p[j] + q[j]) / 2 for j in range(3)]; a.box(bone, [c[0] - w * .3, c[1] - w * .3, c[2] + side * w * .5 - .3], [w * .6, w * .6, .8], 'cup', **k)
+def kraken():
+    a = frame(KRK); hood(a, 'skin', 12.4, 7.4, 31); a.round(a.bar, 'head', (0, 35, 3), (0, 40, 7), 10, 9, 'skin', 1, t=.2); a.round(a.bar, 'head', (0, 40, 7), (0, 44, 11), 7, 6, 'skin', 1, t=.4); a.box('head', [3, 41, 9], [6, 5, .8], 'skin', [0, 0, 24], both=True, t=1)
+    a.box('head', [3, 30.2, -6.6], [3.4, 3, 1.6], 'eye', both=True, slit=0); a.box('head', [2.4, 32.8, -7.2], [4.6, 1.3, 2.4], 'skin', [0, 0, -14], both=True, t=.7); [a.box('head', [x, y, z], [1.3, 1.3, .8], 'spot', [0, 0, 45]) for x, y, z in ((-3, 37, -1.6), (2, 38.4, -.6), (.4, 35.6, -2.6))]; a.box('head', [5.6, 34, 1], [1.8, 2, 2], 'barn'); a.box('head', [-7, 31, 2], [1.6, 1.6, 1.6], 'barn')
+    a.bar('head', (-3, 39, 5), (-7, 49, 3), 1.3, 1.3, 'wood'); a.bar('head', (-9, 44.6, 1), (-3, 46.4, 5), .8, .8, 'wood'); a.box('head', [-8.6, 41, 2.6], [5, 4.6, .5], 'sail', [0, -24, 18], (-6, 45, 3))
+    for m in (1, -1): arm_of(a, 'head', arc((m * 4.6, 26.6, -5.4), (m * .4, -1, -.3), (m * .9, .3, -.3), 5, 2), 1.9, .8)
+    arm_of(a, 'body', [(-4, 23, -3.4), (-1, 19.6, -4), (2, 17, -4), (4.4, 13.6, -3.6)], 3, 2); arm_of(a, 'body', [(4, 23, 3.4), (1, 19, 4.2), (-2.4, 16, 4.2), (-3.6, 12.4, 5)], 3, 1.8, 1); pad(a, 'skin', 7.4, 4.6, 24.4); [a.box('arm_{s}', [5 + 1.9 * (i % 2), 26.2, -2.4 + 1.9 * i], [1.6, .9, 1.6], 'cup') for i in range(3)]
+    arm_of(a, 'arm_{s}', [(8, 23, 1), (9.4, 19, 2), (9, 15.6, 3.6), (10.4, 13, 5.4)], 2.4, 1, 1); cuff(a, 12, 2.4, 'gold'); belt(a, 'gold')
+    for i in range(7): g = i * math.tau / 7 + .3; x, z = S(g), -C(g); arm_of(a, 'waist', [(x * 4.4, 12, z * 3), (x * 6, 8.4, z * 4.4), (x * 6.6, 5, z * 5), (x * 8.6, 2.8, z * 7)], 2.6, 1.1, -1 if z < 0 else 1)
+    sock(a, 0, 6, 'skin', t=.2); a.box('boot_{s}', [-.8, 0, -4.8], [5.4, 2, 2.4], 'skin'); [a.box('boot_{s}', [x, .6, -5.3], [1.4, 1.2, .8], 'cup') for x in (-.4, 1.4, 3.2)]; return a
+def kraken_hat():
+    a = Icon(); k = tone(KRK, 'skin'); a.limb([(9, 10), (5, 1)], 2, tone(KRK, 'wood')); a.poly([(3, 2), (9, 1), (10, 7), (5, 8)], tone(KRK, 'sail'), bulge=2); a.poly([(8, 21), (7, 11), (13, 3), (19, 1), (25, 5), (25, 14), (24, 21)], k, bulge=6); [a.ball(16 + m * 4.8, 17, 2.9, 2.5, tone(KRK, 'eye'), t=.7) for m in (-1, 1)]; [a.ball(16 + m * 4.8, 17, .8, 2, k, t=-4, edge=0) for m in (-1, 1)]
+    for x, e in ((6, 1.6), (12, 9), (20, 23), (26, 30.4)): a.limb([(x, 20), (x + (e - x) * .3, 26), (e, 30)], [4.2, 1.8], k); a.ball(x + (e - x) * .25, 25, 1.2, 1.2, tone(KRK, 'cup'), edge=0)
+    [a.ball(x, y, 1.2, 1.2, tone(KRK, 'spot'), t=1) for x, y in ((14, 8), (19, 6), (20, 11))]; return a
+
 def add(g):
     def four(mats, hat, main, trim, glove=None, c=None, l=None, b=None, leg=None, shoe=None):
         t = lambda k: tone(mats, k) if k else None
@@ -387,5 +464,11 @@ def add(g):
     g.armour('tuskwell', ('Walrus Helm', 'Walrus Plate', 'Walrus Tassets', 'Walrus Sabatons'), knight, skin('steel', 'steel', 'hide', 'steel', 'gold', 'steel', 'steel'), four(KNI, knight_hat, 'steel', 'gold', None, lambda a: a.limb([(16, 9), (16, 23)], 2, tone(KNI, 'gold')).limb([(10.6, 14), (21.4, 14)], 2, tone(KNI, 'gold')), studs(KNI, 'steel', knees, 2.8), None, 'hide', 'steel'), 'walrus_ivory', 'knightly_whisker')
     g.armour('thermidor', ('Very Tall Toque', 'Chef\'s Whites', 'Apron and Tail', 'Shell Clogs'), chef, skin('white', 'white', 'dark', 'shell', 'dark', 'shell'), four(CHE, chef_hat, 'white', 'shell', 'shell', studs(CHE, 'gold', ((13, 12), (19, 12), (13, 16), (19, 16), (13, 20), (19, 20)), 1.3), None, None, 'dark', 'shell'), 'red_shell', 'secret_spice', leather)
     g.armour('plie', ('Opening Night Tiara', 'Borrowed Wings', 'Tutu', 'Pointe Shoes'), ballerina, skin('pink', 'down', 'down', 'pink', 'pink', 'down'), four(BAL, ballerina_hat, 'pink', 'silver', 'down', ruff(BAL, 'down'), rags(BAL, 'tulle', 6), studs(BAL, 'silver', ((8, 12), (21, 9)), 1.5), 'down', 'pink'), 'silk_ribbon', 'swan_quill', gold)
+    dia = 'minecraft:diamond'
+    g.armour('beamer', ('Light on Top', 'Tower Coat', 'Low Tide Trousers', 'Rocks for Shoes'), keeper, skin('red', 'white', 'rock', 'rock', 'brass', 'rock', 'white'), four(BEA, keeper_hat, 'red', 'white', 'rock', studs(BEA, 'lamp', ((16, 12), (16, 15), (16, 18)), 2), None, studs(BEA, 'barn', tips, 2), 'rock'), 'stubborn_brick', 'lens_shard', dia)
+    g.armour('aurora', ('Two Left Ears', 'Both Their Coats', 'Twin Tails', 'Quick Quiet Paws'), twins, skin('fur', 'dusk', 'dusk', 'fur', 'plum', 'green'), four(TWI, twins_hat, 'fur', 'plum', 'green', ruff(TWI, 'plum'), rags(TWI, 'green'), studs(TWI, 'glowg', tips, 1.5), 'dusk', 'fur'), 'aurora_fur', 'boris_fur', dia)
+    g.armour('woolworth', ('Tusks Out', 'Coat of Ages', 'Shaggy Breeches', 'Stompers'), mammoth, skin('wool', 'wool', 'dark', 'dark', 'gold', 'dark'), four(MAM, mammoth_hat, 'wool', 'gold', 'dark', ruff(MAM, 'dark'), rags(MAM, 'wool'), studs(MAM, 'snow', tips, 2.4), 'dark'), 'mammoth_wool', 'ice_tusk', dia)
+    g.armour('jormungarry', ('Serpent Crown', 'Serpent Mail', 'Snake Eating Belt', 'World Steppers'), serpent, skin('scale', 'scale', 'scale', 'scale', 'belly', 'belly'), four(SRP, serpent_hat, 'scale', 'belly', 'fin', studs(SRP, 'belly', chest3, 3), rags(SRP, 'fin'), studs(SRP, 'fin', tips, 2.6)), 'world_scale', 'rude_fin', dia)
+    g.armour('kraig', ('Head of Hands', 'Hug of the Deep', 'Seven More Legs', 'Sucker Steps'), kraken, skin('skin', 'skin', 'skin', 'skin', 'gold', 'cup'), four(KRK, kraken_hat, 'skin', 'gold', 'cup', studs(KRK, 'cup', ((11, 11), (14, 14), (17, 17), (20, 20)), 1.8), rags(KRK, 'skin', 12), studs(KRK, 'cup', tips, 2)), 'clingy_sucker', 'deep_ink', dia)
     for id, b in g.bosses.items():
         if 'armour' in b: b['repairs'][id] = [next(v for k, v in b['recipes'][-1]['key'].items() if k == 'M')]

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BS",
+    " S"
+  ],
+  "key": {
+    "B": "eternia:stubborn_brick",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:door_knocker",
+    "count": 1
+  }
+}

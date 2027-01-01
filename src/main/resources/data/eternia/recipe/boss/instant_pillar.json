@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:ice_tusk",
+    "minecraft:packed_ice",
+    "minecraft:bucket"
+  ],
+  "result": {
+    "id": "eternia:instant_pillar",
+    "count": 3
+  }
+}
