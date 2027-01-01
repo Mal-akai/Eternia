@@ -14,7 +14,7 @@ def skirt(a, n, y, w, l, mat, r=4.4, zr=2.8, lean=-14, t=0.):
 def cuffs(a, bone, x, y, w, l, mat, t=0.):
     for r in range(4): a.lock(bone, (x + 2.9 * S(r * 1.57), y, 2.9 * C(r * 1.57)), w, l, mat, [-14, r * 90 + 180, 0], t=t)
 def dome(a, mat, t=0.): a.round(a.bar, 'head', (0, 30.6, 5), (0, 30.8, -4.8), 11, 7.4, mat, 0, t=t)
-SETS = {}
+SETS = {}; HATS = {}; SPLIT = {}                                 # armour_deep_high.py adds to these
 def worn(id, mats, skin, names): return lambda build: SETS.setdefault(id, [names, build, {k: v for k, v in skin.items()}, mats])
 
 # ---------------------------------------------------------------- Motherlode
@@ -162,6 +162,7 @@ def escargone():
 # ---------------------------------------------------------------- pictures of the hats; the rest are coats, trousers and shoes in the set's own paint
 def hat(id):
     a = Icon(); m = SETS[id][3]; t = lambda k: tone(m, k)
+    if id in HATS: return HATS[id](a, t)
     both = lambda f: [f(-1, lambda v: 16 - v), f(1, lambda v: 16 + v)]
     if id == 'motherlode':
         a.ball(16, 17, 12, 10.6, t('fur'), grain=1.4); a.poly([(5, 21), (27, 21), (25, 29), (16, 26), (7, 29)], t('fur'), bulge=3, t=-.6); [a.limb([(16 + 3 * S(k), 19 - 3 * C(k)), (16 + 8.4 * S(k), 19 - 8 * C(k))], [3, 1.2], t('pink'), t=.3) for k in [i * math.tau / 9 for i in range(9)]]; a.ball(16, 19, 4.2, 3.8, t('pink'), t=.6); a.dots([(14, 19), (18, 19)], t('fur'), 0); a.ball(16, 7, 4, 3.4, t('gold')); return a.ball(16, 7, 2.2, 2, t('lamp'), t=1)
@@ -187,8 +188,9 @@ def halves(a):
         if tones is tone(ETTIN, 'hide'): c = tone(ETTIN, 'teal' if i < 16 else 'red'); a.px[i, j] = (c, min(len(c) - 1, v))
     for y in (10, 14, 18, 22): a.limb([(14.4, y), (17.6, y + 1)], 1, tone(ETTIN, 'gold'), t=1, edge=0)
     return a
+SPLIT['second_opinion'] = halves
 def icons(id):
-    m = SETS[id][3]; main, trim, glove, shoe = (tone(m, k) for k in LOOKS[id]); split = halves if id == 'second_opinion' else None
+    m = SETS[id][3]; main, trim, glove, shoe = (tone(m, k) for k in LOOKS[id]); split = SPLIT.get(id)
     return [hat(id), coat(main, trim, glove, split), trousers(tone(m, LEGS.get(id, LOOKS[id][0])), trim, split), shoes(shoe, trim)]
 MADE = {'motherlode': ('mole_velvet', 'living_ore'), 'peekaboo': ('watchful_stone', 'borrowed_grin'), 'hothead': ('cooled_temper', 'toad_bellows'), 'loan_shark': ('repossessed_hide', 'gold_tooth'), 'deja_vu': ('echo_fur', 'twice_pearl'), 'second_opinion': ('stubborn_hide', 'split_horn'), 'soul_mate': ('soul_lace', 'tarnished_vow'), 'florence': ('nightshade_petal', 'bandage_vine'), 'escargone': ('void_slime', 'half_eaten_blade')}
 LEATHER = {k: 'minecraft:leather' for k in ('motherlode', 'deja_vu', 'soul_mate', 'florence', 'escargone')} | {'loan_shark': 'minecraft:gold_ingot', 'second_opinion': 'minecraft:gold_ingot'}

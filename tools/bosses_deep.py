@@ -9,7 +9,9 @@ from boss_kit import ASSETS, Group, cooked, shaped, shapeless
 from bosses_deep_items import ICONS
 from bosses_deep_more import night_bell, escargone, florence, second_opinion, soul_mate
 from bosses_deep_more_items import ICONS as MORE
-ICONS = {**ICONS, **MORE}
+from bosses_deep_high import smelvin, hot_potato, deadline, hangover, stale_bottle, checkmate, pawn
+import bosses_deep_high_items as HIGH
+ICONS = {**ICONS, **MORE, **{k: f for k, f in vars(HIGH).items() if callable(f) and getattr(f, '__module__', '') == HIGH.__name__}}
 from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, clip, eyes, hump, lerp, limbs, ramp, CLAW, IVORY, MOSS, NOSE
 from creatures_deep import shard
 from deep_kit import S, C, TAU, Z, act, ease, hold, ring, shown
@@ -322,6 +324,32 @@ G.boss('escargone', 'Snailed It', escargone,
     [shaped('sticky_fingers', ['B', 'B', 'V'], B='half_eaten_blade', V='void_slime'), shaped('lost_and_found', ['VBV', 'VCV', 'VVV'], V='void_slime', B='half_eaten_blade', C='minecraft:chest')],
     repairs={'half_eaten_blade': ['half_eaten_blade']})
 
-import armour_deep; armour_deep.wardrobe(G)
+G.boss('hangover', 'Hangover', hangover,
+    items(hair_of_the_bat=('Hair of the Bat', 'hand'), ice_bag=('Ice Bag', 'trophy'), night_fluff=('Night Fluff', ''), sore_tooth=('Sore Tooth', ''), last_call=('Last Call', 'swords'), one_for_the_road=('One for the Road', '')),
+    [('hair_of_the_bat', 1, 1), ('ice_bag', 1, 1), ('night_fluff', 3, 5), ('sore_tooth', 2, 4), ('minecraft:pointed_dripstone', 6, 14), ('minecraft:raw_copper', 8, 18), ('minecraft:glass_bottle', 3, 8), ('minecraft:honey_bottle', 1, 3), ('minecraft:diamond', 1, 3), ('last_call', 1, 1, .15)],
+    [shaped('last_call', [' G', 'TG', 'S '], G='minecraft:glass', T='sore_tooth', S='minecraft:stick'), shaped('one_for_the_road', ['T', 'F', 'B'], T='sore_tooth', F='night_fluff', B='minecraft:glass_bottle')],
+    props={'stale_bottle': ('Stale Bottle', stale_bottle)}, repairs={'sore_tooth': ['sore_tooth']})
+G.boss('smelvin', 'Smelvin', smelvin,
+    items(strike_while_hot=('Strike While Hot', 'hand'), seal_of_approval=('Seal of Approval', 'trophy'), undying_ember=('Undying Ember', ''), star_slag=('Star Slag', ''), anvil_dropper=('Anvil Dropper', 'axes'), pocket_forge=('Pocket Forge', '')),
+    [('strike_while_hot', 1, 1), ('seal_of_approval', 1, 1), ('undying_ember', 2, 4), ('star_slag', 3, 5), ('minecraft:iron_ingot', 10, 24), ('minecraft:gold_ingot', 6, 14), ('minecraft:coal_block', 2, 5), ('minecraft:diamond', 2, 5), ('minecraft:netherite_scrap', 1, 2, .5), ('anvil_dropper', 1, 1, .15)],
+    [shaped('anvil_dropper', ['SAS', ' W ', ' W '], S='star_slag', A='minecraft:anvil', W='minecraft:stick'), shaped('pocket_forge', ['SSS', 'SES', 'BBB'], S='star_slag', E='undying_ember', B='minecraft:bricks')],
+    repairs={'star_slag': ['star_slag']})
+G.boss('hot_potato', 'Hot Potato', hot_potato,
+    items(pass_it_on=('Pass It On', 'hand'), last_fuse=('Last Fuse', 'trophy'), fireproof_peel=('Fireproof Peel', ''), magma_starch=('Magma Starch', ''), masher=('Masher', 'axes'), twice_baked=('Twice Baked', '')),
+    [('pass_it_on', 1, 1), ('last_fuse', 1, 1), ('fireproof_peel', 3, 5), ('magma_starch', 2, 4), ('twice_baked', 2, 4), ('minecraft:baked_potato', 8, 20), ('minecraft:gunpowder', 6, 14), ('minecraft:magma_cream', 3, 8), ('minecraft:diamond', 2, 5), ('minecraft:ancient_debris', 1, 2, .5), ('masher', 1, 1, .15)],
+    [shaped('masher', ['MPM', ' S ', ' S '], M='magma_starch', P='fireproof_peel', S='minecraft:blaze_rod'), shapeless('twice_baked', 'magma_starch', 'minecraft:baked_potato', 'minecraft:baked_potato', 'minecraft:magma_cream', count=2)],
+    repairs={'fireproof_peel': ['fireproof_peel']})
+G.boss('deadline', 'Deadline', deadline,
+    items(five_more_minutes=('Five More Minutes', 'hand'), stopped_watch=('Stopped Watch', 'trophy'), grave_silk=('Grave Silk', ''), hour_sand=('Hour Sand', ''), overtime=('Overtime', 'axes'), snooze_button=('Snooze Button', '')),
+    [('five_more_minutes', 1, 1), ('stopped_watch', 1, 1), ('grave_silk', 3, 5), ('hour_sand', 2, 4), ('minecraft:clock', 1, 3), ('minecraft:gold_ingot', 8, 20), ('minecraft:soul_sand', 6, 14), ('minecraft:diamond', 3, 6), ('minecraft:ancient_debris', 1, 2), ('minecraft:wither_skeleton_skull', 1, 1, .5), ('overtime', 1, 1, .15)],
+    [shaped('overtime', ['DDH', '  S', ' S '], D='minecraft:diamond', H='hour_sand', S='minecraft:blaze_rod'), shaped('snooze_button', ['GRG', 'GCG', 'H H'], G='minecraft:gold_ingot', R='minecraft:redstone_block', C='minecraft:clock', H='hour_sand')],
+    repairs={'hour_sand': ['hour_sand']})
+G.boss('checkmate', 'Checkmate', checkmate,
+    items(castling=('Castling', 'hand'), fallen_crown=('Fallen Crown', 'trophy'), chequered_ivory=('Chequered Ivory', ''), royal_void=('Royal Void', ''), queens_gambit=("Queen's Gambit", 'swords'), promotion=('Promotion', '')),
+    [('castling', 1, 1), ('fallen_crown', 1, 1), ('chequered_ivory', 3, 6), ('royal_void', 2, 4), ('promotion', 2, 3), ('minecraft:ender_pearl', 6, 14), ('minecraft:shulker_shell', 2, 5), ('minecraft:diamond', 4, 9), ('minecraft:netherite_ingot', 1, 2), ('minecraft:enchanted_golden_apple', 1, 1, .5), ('queens_gambit', 1, 1, .15)],
+    [shaped('queens_gambit', ['I', 'V', 'S'], I='chequered_ivory', V='royal_void', S='minecraft:end_rod'), shapeless('promotion', 'chequered_ivory', 'royal_void', 'minecraft:gold_ingot', 'minecraft:golden_apple', count=2)],
+    props={'pawn': ('Pawn', pawn)}, repairs={'chequered_ivory': ['chequered_ivory']})
+
+import armour_deep, armour_deep_high; armour_deep.wardrobe(G)
 
 if __name__ == '__main__': G.main(); ghost()

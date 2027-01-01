@@ -81,6 +81,33 @@ final class DeepArmour {
                 DeepGear.sound(w, p, SoundEvents.SHULKER_HURT_CLOSED, 1, 1.2f); return amount * .5f;
             }
         });
+        wear("hangover", "Handle with care. And quietly.", new BossArmour.Trick("Falls don't hurt you, and your hits", "do 20% more while you are in the air.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { return source.is(DamageTypeTags.IS_FALL) ? 0 : amount; }
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return p.onGround() || p.isInWater() ? amount : amount * 1.2f; }
+        });
+        wear("smelvin", "Forged by him, for somebody his size.", new BossArmour.Trick("What you wear and hold mends itself, and", "a hit on you heats your next full hit: 25% more.") {
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { if (ready(p, "mending", 60)) for (var s : net.minecraft.world.entity.EquipmentSlot.values()) { var i = p.getItemBySlot(s); if (i.isDamaged()) i.setDamageValue(i.getDamageValue() - 1); } }
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.getEntity() != null && source.getEntity() != p) p.getPersistentData().putLong("eternia_wear_forged", w.getGameTime() + 100); return amount; }
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { if (!full || p.getPersistentData().getLongOr("eternia_wear_forged", 0) <= w.getGameTime()) return amount; p.getPersistentData().remove("eternia_wear_forged"); w.sendParticles(ParticleTypes.LAVA, foe.getX(), foe.getY() + 1, foe.getZ(), 6, .2, .3, .2, 0); return amount * 1.25f; }
+        });
+        wear("hot_potato", "Jacket potato.", new BossArmour.Trick("Every 12 seconds, whoever hits you by hand gets a hot potato:", "2 seconds later it bursts for a full hit, 3 blocks wide.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
+                if (!source.isDirect() || !(source.getEntity() instanceof LivingEntity e) || e == p || !ready(p, "potato", 240)) return amount;
+                DeepGear.sound(w, e, SoundEvents.TNT_PRIMED, 1.2f, 1.3f); DeepGear.during(40, () -> { w.sendParticles(ParticleTypes.FLAME, e.getX(), e.getY() + e.getBbHeight() + .5, e.getZ(), 2, .1, .1, .1, .01); return e.isAlive() && p.isAlive() && e.level() == p.level(); }, () -> DeepestGear.burst(p, w, e, 1)); return amount;
+            }
+        });
+        wear("deadline", "Cut to the minute.", new BossArmour.Trick("Below 40% health you have all the time in the world:", "hits on you do 25% less, and foes within 6 blocks are slow.") {
+            private boolean late(ServerPlayer p) { return p.getHealth() < p.getMaxHealth() * .4f; }
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { if (late(p)) for (LivingEntity e : BossItem.foes(p, 6)) e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 1, false, false), p); }
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { return late(p) ? amount * .75f : amount; }
+        });
+        wear("checkmate", "Always one move ahead.", new BossArmour.Trick("Take turns. After a hit on you, your next full hit does 25% more.", "After your full hit, the next hit on you does 20% less.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.getEntity() == null || source.getEntity() == p) return amount; boolean mine = turn(p, w) == 1; turn(p, w, 2); return mine ? amount * .8f : amount; }
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { if (!full) return amount; boolean mine = turn(p, w) == 2; turn(p, w, 1); return mine ? amount * 1.25f : amount; }
+            /** Who moved last: 1 its wearer, 2 somebody else, 0 nobody in the last 6 seconds. */
+            private int turn(ServerPlayer p, ServerLevel w) { return Math.abs(w.getGameTime() - p.getPersistentData().getLongOr("eternia_wear_turn_at", -1000)) < 120 ? p.getPersistentData().getIntOr("eternia_wear_turn", 0) : 0; }
+            private void turn(ServerPlayer p, ServerLevel w, int who) { p.getPersistentData().putInt("eternia_wear_turn", who); p.getPersistentData().putLong("eternia_wear_turn_at", w.getGameTime()); }
+        });
     }
 
     private static boolean sees(LivingEntity e, Vec3 at) { return Vec3.directionFromRotation(0, e.getYHeadRot()).dot(at.subtract(e.position()).multiply(1, 0, 1).normalize()) > .2; }

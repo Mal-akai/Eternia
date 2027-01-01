@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:chequered_ivory",
+    "S": "eternia:royal_void",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:checkmate_helmet",
+    "count": 1
+  }
+}
