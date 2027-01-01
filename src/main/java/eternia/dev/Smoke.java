@@ -51,6 +51,8 @@ public final class Smoke {
     private static final boolean STORY = System.getenv("STORY_ONLY") != null;
     /** The same for the land and the Chronicle: {@code LAND_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean LAND = System.getenv("LAND_ONLY") != null;
+    /** And for the bosses: {@code BOSS_ONLY=1 ./gradlew runServer -Psmoke}. */
+    private static final boolean BOSSES = System.getenv("BOSS_ONLY") != null;
     /** The same for fights between players: {@code FIGHT_ONLY=1 ./gradlew runServer -Psmoke}. */
     private static final boolean FIGHTS = System.getenv("FIGHT_ONLY") != null;
     /** The same for settlements: {@code SETTLE_ONLY=1 ./gradlew runServer -Psmoke}. */
@@ -63,6 +65,7 @@ public final class Smoke {
         // it in singleplayer. Pre-confirm so the automated client can open the test world without a click.
         if (e.getServer().getWorldData() instanceof net.minecraft.world.level.storage.PrimaryLevelData data) data.withConfirmedWarning(true);
         if (Boolean.getBoolean("eternia.demonlook")) return;
+        if (BOSSES) { run(e.getServer(), "forceload add ~-32 ~-32 ~32 ~32"); LOG.info("Eternia smoke: {}", eternia.boss.BossTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.boss.SeaTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (STORY) { LOG.info("Eternia smoke: {}", eternia.folk.StoryTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (ADMIN) { LOG.info("Eternia smoke: {}", eternia.admin.AdminTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.admin.StoryToolsTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (LAND) { LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.statue.StatueTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
@@ -90,6 +93,7 @@ public final class Smoke {
         run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16");   // the lair test below needs these chunks awake
         LOG.info("Eternia smoke: {}", eternia.mythical.MythicalTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.boss.BossTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.boss.SeaTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.mimic.MimicTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.LifeTest.test(e.getServer().overworld()));

@@ -9,26 +9,28 @@ T = {'skin': ramp('1a2018 2b3524 414f33 5d6f45 7d8f5a a0ad77 c5cc9c'), 'lip': ra
      'hide': ramp('0c1a2c 16304c 23496e 366a94 64a0c4 b0d8ea'), 'dark': ramp('08060c 14101a 241c2e 3a3048 54486a 746890'), 'amber': ramp('6a3406 a8600c e0921c ffc040 ffe488 fffbe0'), 'glass': ramp('5a7484 88a4b2 b4ccd6 d6e8ee f0fafc ffffff')}
 
 class Icon:
-    """A 16x16 picture from parts. Every part is lit from the upper left and keeps a dark edge."""
-    def __init__(self): self.im = Image.new('RGBA', (16, 16))
+    """A 32x32 picture from parts, whose corners are given on a 16x16 grid. Every part is lit from the upper left and keeps a dark edge."""
+    def __init__(self): self.im = Image.new('RGBA', (32, 32))
+    def image(self): return self.im
     def part(self, tones, *shapes, t=0, rim=1, grain=0):
-        m = Image.new('L', (16, 16)); d = ImageDraw.Draw(m); tones = T[tones]; top = len(tones) - 1
+        m = Image.new('L', (32, 32)); d = ImageDraw.Draw(m); tones = T[tones]; top = len(tones) - 1
         for s in shapes:
-            if s[0] == 'o': d.ellipse(s[1], fill=255)
-            elif s[0] == 'l': d.line(s[1], fill=255, width=s[2] if len(s) > 2 else 1)
-            elif s[0] == 'r': d.rectangle(s[1], fill=255)
-            else: d.polygon(s[1], fill=255)
-        on = lambda x, y: 0 <= x < 16 and 0 <= y < 16 and m.getpixel((x, y)) > 0
-        for y in range(16):
-            for x in range(16):
+            if s[0] == 'o': b = s[1]; d.ellipse((b[0] * 2, b[1] * 2, b[2] * 2 + 1, b[3] * 2 + 1), fill=255)
+            elif s[0] == 'l': q = [(x * 2 + .5, y * 2 + .5) for x, y in s[1]]; w = 2 * (s[2] if len(s) > 2 else 1); d.line(q, fill=255, width=w, joint='curve'); [d.ellipse((x - w / 2 + .5, y - w / 2 + .5, x + w / 2 - .5, y + w / 2 - .5), fill=255) for x, y in q]
+            elif s[0] == 'r': b = s[1]; d.rectangle((b[0] * 2, b[1] * 2, b[2] * 2 + 1, b[3] * 2 + 1), fill=255)
+            else: d.polygon([(x * 2 + .5, y * 2 + .5) for x, y in s[1]], fill=255)
+        on = lambda x, y: 0 <= x < 32 and 0 <= y < 32 and m.getpixel((x, y)) > 0
+        for y in range(32):
+            for x in range(32):
                 if not on(x, y): continue
-                a = next(k for k in range(1, 17) if not on(x - k, y - k)); b = next(k for k in range(1, 17) if not on(x + k, y + k)); v = 1 + (top - 1.2) * (b / (a + b)) + t + (rnd(x, y, grain) - .5) * (1.6 if grain else .5)
+                a = next(k for k in range(1, 34) if not on(x - k, y - k)); b = next(k for k in range(1, 34) if not on(x + k, y + k)); v = 1 + (top - 1.2) * (b / (a + b)) + t + (rnd(x // 2, y // 2, grain) - .5) * (1.6 if grain else .5)
                 if rim and not (on(x + 1, y) and on(x, y + 1)): v = min(v, .6 + .5 * (t > 0))
                 elif rim and not (on(x - 1, y) and on(x, y - 1)): v = max(v - .3, top - 1.6 + t)
                 self.im.putpixel((x, y), tones[max(0, min(top, round(v)))])
         return self
     def dots(self, tones, n, *at):
-        for p in at: self.im.putpixel(p, T[tones][n])
+        for x, y in at:
+            for i, j, k in ((0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 1)): self.im.putpixel((x * 2 + i, y * 2 + j), T[tones][max(0, n - k)])
         return self
 
 def icons():
@@ -64,10 +66,10 @@ def icons():
     new('thin_ice').part('ice', p((2, 13), (4, 6), (11, 1), (11, 7), (14, 13))).part('ice', p((6, 7), (10, 3), (10, 12), (5, 12)), t=1, rim=0).part('hide', r(1, 13, 14, 14)).dots('volt', 5, (3, 4), (13, 5), (2, 9))
     new('ice_breaker').part('wood', l((1, 14), (5, 10), w=2)).part('hide', p((3, 8), (8, 13), (7, 14), (2, 9))).part('ice', p((5, 9), (12, 1), (15, 0), (14, 4), (7, 11)), t=.4).part('ice', p((7, 5), (6, 3), (9, 4)), p((11, 9), (13, 9), (11, 6)), t=.8)
     new('ice_skates').part('hide', p((3, 1), (8, 1), (8, 7), (13, 9), (13, 11), (3, 11))).part('snow', r(3, 1, 8, 2), t=.3).part('steel', p((1, 13), (14, 13), (15, 11), (14, 14), (2, 14)), t=.5).part('steel', r(4, 11, 5, 13), r(10, 11, 11, 13)).dots('cloth', 3, (7, 4), (6, 6), (8, 8))
-    return {k: v.im for k, v in out.items()}
+    return out
 
 if __name__ == '__main__':
     import sys
     a = icons(); s = Image.new('RGB', (10 * 104, (len(a) + 9) // 10 * 104), (60, 58, 64))
-    for i, im in enumerate(a.values()): b = im.resize((96, 96), 0); s.paste(b, (i % 10 * 104 + 4, i // 10 * 104 + 4), b)
+    for i, ic in enumerate(a.values()): b = ic.im.resize((96, 96), 0); s.paste(b, (i % 10 * 104 + 4, i // 10 * 104 + 4), b)
     s.save(sys.argv[1])

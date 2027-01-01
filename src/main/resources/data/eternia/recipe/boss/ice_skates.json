@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "H H",
+    "H H",
+    "T T"
+  ],
+  "key": {
+    "H": "eternia:shark_hide",
+    "T": "eternia:icebound_tooth"
+  },
+  "result": {
+    "id": "eternia:ice_skates",
+    "count": 1
+  }
+}

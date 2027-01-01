@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Bosses of oceans, rivers, beaches and frozen lands: models, textures and moves. See docs/BOSSES.md.
 
-Run: python3 tools/bosses_sea.py [id ...]   (needs Pillow). Built with the kit in sculpt.py. All art here is original.
+Run: python3 tools/bosses_sea.py [id ...]   (needs Pillow). Built with sculpt.py and boss_kit.py. All art here is original.
 One model pixel is one texture pixel is 1/16 block, +y is up, a boss faces -z, +x is its left.
 """
-import json, math, sys
-from pathlib import Path
+import math
+from boss_kit import DATA, Group, shaped, shapeless, write
+from bosses_sea_items import icons
 from sculpt import R, P, Sculpt, arc, clip, hump, lerp, limbs, ramp, CLAW, IVORY, MOSS, NOSE
 
-ASSETS = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/eternia'
 S, C, TAU, Z = math.sin, math.cos, math.tau, 'scale'
 BASE = {'claw': ('horn', CLAW), 'ivory': ('horn', IVORY), 'nose': ('plate', NOSE), 'moss': ('leaf', MOSS)}
 GUM = ('plate', ramp('3a0f1e 66202f 983f4a c46a6c e39c94 f8cdbd'))
@@ -116,7 +116,7 @@ def voltaire():
     M['bolt'] = act(1.1, {**sway(w, 4), ('crown', Z): lambda t: (1 + .9 * hold(t, 0, .5, .6, .8),) * 3, ('bell', R): lambda t: (16 * hold(t, .1, .5, .7, 1.1), 0, 0), ('core', Z): lambda t: (1 + .3 * hold(t, 0, .5, .6, .8),) * 3})
     lim = lambda t: hold(t, 0, .5, 4.4, 5)
     M['stunned'] = act(5., {**sway(TAU / 1.6, 3), ('bell', P): lambda t: (0, -30 * lim(t) + 2 * S(t * 4) * lim(t), 0), ('bell', Z): lambda t: (1 + (.12 + .02 * S(t * 4)) * lim(t), 1 - (.22 + .03 * S(t * 4)) * lim(t), 1 + (.12 + .02 * S(t * 4)) * lim(t)), ('bell', R): lambda t: (4 * S(t * 3) * lim(t), 0, 14 * lim(t)), **flare(lim, 82), **{(f'arm{i}', Z): (lambda t: (1, 1 - .6 * lim(t), 1)) for i in range(4)}})
-    M['arrive'] = act(2.6, {**sway(w, 8), ('root', P): lambda t: (0, -84 * (1 - ease(t, 0, 1.6)), 0), ('bell', R): lambda t: (0, 180 * (1 - ease(t, 0, 2)), 0), ('core', Z): lambda t: (1 + .6 * hump(t, 1.5, 1.9, 2.5),) * 3})
+    M['arrive'] = act(2., {**sway(w, 8), ('root', P): lambda t: (0, -84 * (1 - ease(t, 0, 1.3)), 0), ('bell', R): lambda t: (0, 180 * (1 - ease(t, 0, 1.6)), 0), ('core', Z): lambda t: (1 + .6 * hump(t, 1.5, 1.9, 2.5),) * 3})
     M['death'] = act(3., {**sway(w, 5), ('bell', P): lambda t: (0, 8 * hump(t, 0, .4, .9) - 40 * ease(t, .6, 2), 0), ('bell', Z): lambda t: (1 + .3 * ease(t, .8, 2), 1 - .72 * ease(t, .8, 2.2), 1 + .3 * ease(t, .8, 2)), ('bell', R): lambda t: (0, 0, 12 * ease(t, .4, 1.6)), ('core', Z): lambda t: (max(.02, 1 + .6 * hump(t, 0, .4, .8) - ease(t, .8, 1.4)),) * 3, **{(f'{n}', Z): (lambda t: (1, 1 - .8 * ease(t, .8, 2), 1)) for n in ['arm%d' % i for i in range(4)] + ['thread%d' % i for i in range(8)]}})
     return a, M
 
@@ -486,21 +486,32 @@ def nightcap():
     M['death'] = act(3., {**al(w, .6), ('root', R): lambda t: (0, 0, 166 * ease(t, .3, 1.3)), ('root', P): lambda t: (0, 10 * hump(t, .2, .8, 1.6) + 14 * ease(t, .6, 1.4), 0), ('jaw', R): lambda t: (40 * ease(t, .8, 1.4), 0, 0), ('lure', Z): lambda t: (max(.02, 1 - ease(t, 1.2, 2.2)),) * 3})
     return a, M
 
-ALL = {f.__name__: f for f in (gulpepper, voltaire, jellypad, southpaw, brrtha, finn, waddlesworth, penguard, octavian, chip, logjam, meltdown, snowball, nightcap)}
+G, I = Group('sea'), icons()
+def it(id, name, kinds=''): return {id: (name, I[id], kinds)}
 
-def write(path, obj): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj, separators=(',', ':')) + '\n')
-def draw(cid):
-    """Model, texture, what shines in the dark, and moves of one boss."""
-    a, moves = ALL[cid](); tex, shine = a.sheet(); names = set(a.by)
-    for k, m in moves.items():
-        lost = set(m['bones']) - names
-        if lost: raise ValueError(f'{cid} {k} moves bones it lacks: {lost}')
-    out = ASSETS / 'textures/entity/boss'; out.mkdir(parents=True, exist_ok=True); tex.save(out / f'{cid}.png', optimize=True); glow = out / f'{cid}_glow.png'
-    if shine: shine.save(glow, optimize=True)
-    else: glow.unlink(missing_ok=True)
-    write(ASSETS / f'geo/boss/{cid}.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': f'geometry.eternia.{cid}', 'texture_width': tex.width, 'texture_height': tex.height}, 'bones': a.bones}]})
-    write(ASSETS / f'animations/boss/{cid}.animation.json', {'format_version': '1.8.0', 'animations': moves})
-    return len(a.boxes), tex.size
+G.boss('gulpepper', 'Gulpepper', gulpepper, {
+    **it('spit_take', 'Spit Take', 'hand trophy'), **it('gulpepper_whisker', 'Gulpepper Whisker'), **it('second_stomach', 'Second Stomach'), **it('whisker_rod', 'Whisker Rod', 'hand'), **it('hearty_gumbo', 'Hearty Gumbo')},
+    [('spit_take', 1, 1), ('gulpepper_whisker', 2, 4), ('second_stomach', 1, 3), ('minecraft:cod', 6, 12), ('minecraft:salmon', 4, 8), ('minecraft:emerald', 3, 7), ('minecraft:nautilus_shell', 1, 2, .6)],
+    [shaped('whisker_rod', ['  S', ' SW', 'S W'], S='minecraft:stick', W='gulpepper_whisker'), shapeless('hearty_gumbo', 'minecraft:bowl', 'second_stomach', 'minecraft:carrot', 'minecraft:brown_mushroom', 'minecraft:kelp', count=3)])
+G.boss('voltaire', 'Voltaire', voltaire, {
+    **it('live_wire', 'Live Wire', 'hand trophy'), **it('storm_jelly', 'Storm Jelly'), **it('stinging_thread', 'Stinging Thread'), **it('jelly_pad', 'Jelly Pad'), **it('bottled_bolt', 'Bottled Bolt')},
+    [('live_wire', 1, 1), ('storm_jelly', 4, 8), ('stinging_thread', 3, 6), ('minecraft:prismarine_shard', 8, 16), ('minecraft:prismarine_crystals', 6, 12), ('minecraft:heart_of_the_sea', 1, 1, .5)],
+    [shapeless('jelly_pad', 'storm_jelly', 'minecraft:slime_ball', 'minecraft:kelp', count=4), shapeless('bottled_bolt', 'stinging_thread', 'minecraft:glass_bottle', 'minecraft:copper_ingot', count=2)],
+    props={'jellypad': ('Jelly Pad', jellypad)})
+G.boss('southpaw', 'Southpaw', southpaw, {
+    **it('left_hook', 'The Left Hook', 'swords trophy'), **it('rainbow_chitin', 'Rainbow Chitin'), **it('champions_tape', "Champion's Tape"), **it('chitin_knuckles', 'Chitin Knuckles', 'swords'), **it('smelling_salts', 'Smelling Salts')},
+    [('left_hook', 1, 1), ('rainbow_chitin', 5, 9), ('champions_tape', 2, 5), ('minecraft:gold_ingot', 6, 12), ('minecraft:prismarine_crystals', 3, 8), ('minecraft:bell', 1, 1, .35)],
+    [shaped('chitin_knuckles', ['CCC', 'TIT'], C='rainbow_chitin', T='champions_tape', I='minecraft:iron_ingot'), shapeless('smelling_salts', 'champions_tape', 'minecraft:glass_bottle', 'minecraft:sugar', count=3)], repairs={'chitin': ['rainbow_chitin']})
+G.boss('brrtha', 'Brrtha', brrtha, {
+    **it('cold_shoulder', 'Cold Shoulder', 'hand trophy'), **it('frost_wool', 'Frost Wool'), **it('glacier_shard', 'Glacier Shard'), **it('brrthas_scarf', "Brrtha's Scarf"), **it('snow_globe', 'Snow Globe')},
+    [('cold_shoulder', 1, 1), ('frost_wool', 4, 8), ('glacier_shard', 3, 6), ('minecraft:beef', 6, 12), ('minecraft:leather', 4, 9), ('minecraft:diamond', 1, 3)],
+    [shaped('brrthas_scarf', ['WWW', 'W W'], W='frost_wool'), shaped('snow_globe', [' G ', 'GSG', 'PPP'], G='minecraft:glass', S='glacier_shard', P='minecraft:spruce_planks')])
+G.boss('finn', 'Finn', finn, {
+    **it('thin_ice', 'Thin Ice', 'hand trophy'), **it('icebound_tooth', 'Icebound Tooth'), **it('shark_hide', 'Frozen Shark Hide'), **it('ice_breaker', 'Ice Breaker', 'swords'), **it('ice_skates', 'Ice Skates', 'foot_armor')},
+    [('thin_ice', 1, 1), ('icebound_tooth', 3, 6), ('shark_hide', 3, 6), ('minecraft:blue_ice', 4, 10), ('minecraft:salmon', 4, 9), ('minecraft:diamond', 1, 3)],
+    [shaped('ice_breaker', [' T ', 'TTT', ' S '], T='icebound_tooth', S='minecraft:stick'), shaped('ice_skates', ['H H', 'H H', 'T T'], H='shark_hide', T='icebound_tooth')], repairs={'icebound': ['icebound_tooth'], 'shark': ['shark_hide']})
+# Sculpted, and waiting for their fights: waddlesworth (with penguard), octavian, chip (logjam), meltdown (snowball), nightcap.
 
 if __name__ == '__main__':
-    for cid in sys.argv[1:] or ALL: print(cid, *draw(cid))
+    G.main()
+    write(DATA / 'tags/item/boss/nasty.json', {'replace': False, 'values': ['minecraft:' + i for i in 'tnt tnt_minecart pufferfish poisonous_potato spider_eye fermented_spider_eye rotten_flesh magma_block gunpowder fire_charge wither_rose lava_bucket blaze_powder'.split()]})
