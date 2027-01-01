@@ -1,5 +1,6 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -128,7 +129,7 @@ final class Automation {
             if (!(level instanceof ServerLevel l) || !(by instanceof ServerPlayer p)) return;
             String no = eternia.settle.Settle.keeps(p, at, 24);
             Works.of(l).program(at, new Works.Program(no == null ? "0,0" : KEPT, p.getStringUUID()));
-            if (no != null) p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(no));
+            if (no != null) Voice.SCIENCE.line(no).to(p);
         }
         @Override void work(BlockState s, ServerLevel l, BlockPos at) { run(l, at, Works.of(l)); }
         /** Why it does nothing, or null. */

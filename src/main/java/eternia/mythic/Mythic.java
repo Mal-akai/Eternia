@@ -1,5 +1,6 @@
 package eternia.mythic;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.progress.Abilities;
 import eternia.progress.Ability;
@@ -147,7 +148,7 @@ public final class Mythic {
             j.putString("retiredWorldOrderGift", gift);
             j.putBoolean("worldOrderReplacement", true);
             j.remove("gift");
-            p.sendSystemMessage(Component.literal("Your Time, Space or Reality ability has been retired for redesign. Open /gifts for a free replacement."));
+            Voice.SYSTEMUS.say("I am taking an ability back", "Time, Space and Reality are being rebuilt. Type **/gifts** for a {+free replacement}.").to(p);
         }
         var keys = new ArrayList<>(p.getData(Progress.SLOTTED));
         if (keys.stream().anyMatch(Mythic::retired)) {
@@ -156,7 +157,7 @@ public final class Mythic {
         }
         if (retired(old) || retired(gift)) PlayerPoints.save(p);
         if (p.getData(Pocket.ITEMS).stream().anyMatch(s -> !s.isEmpty()))
-            p.sendSystemMessage(Component.literal("Your stored pocket items are safe. Use /eternia_mythic recover to move them into your inventory."));
+            Voice.SYSTEMUS.say("Your pocket is safe", "Type **/eternia_mythic recover** to move what was in it into your bags.").to(p);
     }
 
     private static void recoveryCommands(RegisterCommandsEvent e) {
@@ -262,7 +263,7 @@ public final class Mythic {
         PlayerPoints.journal(p).putString("mythic", w == null ? "" : w.id());
         save(p);
         if (w != null) {
-            p.sendSystemMessage(Component.literal("SYSTEMUS • You have been granted " + w.name() + ", a Mythic ability of " + w.authority() + ".").withColor(0xffce71));
+            Voice.SYSTEMUS.say("MYTHIC: " + w.name(), "I have never handed this to anyone. You now hold an authority of **" + w.authority() + "**.").to(p);
             for (String s : skills(p)) Progress.autoSlot(p, s);
         }
         Progress.sync(p);
@@ -325,7 +326,7 @@ public final class Mythic {
         if (use.overclocked()) {
             int cost = 0;
             for (int i = 0; i < use.missing(); i++) cost += d(6);
-            p.sendSystemMessage(Component.literal("OVERCLOCK • " + w.overclock() + ": " + cost + " health.").withColor(0xff6677));
+            Voice.DANGER.say(w.overclock(), "{-It cost you " + cost + " health.}").from("Overclock").to(p);
             bleed(p, cost);
             if (!p.isAlive()) return;
         }
@@ -351,9 +352,9 @@ public final class Mythic {
 
     private static void rankUp(ServerPlayer p, int before) {
         var w = held(p); int now = rank(p);
-        p.sendSystemMessage(Component.literal("SYSTEMUS • " + w.name() + " reaches Rank " + Strain.roman(now) + ".").withColor(0xffce71));
+        Voice.SYSTEMUS.say(w.name() + ": Rank " + Strain.roman(now), "It obeys you a little more.").to(p);
         for (Skill s : w.skills()) if (s.rank() > before && s.rank() <= now) {
-            p.sendSystemMessage(Component.literal("You learned " + s.name() + ".").withColor(0xffce71));
+            Voice.SYSTEMUS.say("New skill: " + s.name(), "").to(p);
             Progress.autoSlot(p, s.id());
         }
         Progress.sync(p);
@@ -368,14 +369,14 @@ public final class Mythic {
         var st = state(p);
         st.putInt("charges", Strain.CHARGES); st.putInt("strain", 0); st.putInt("getaways", 0);
         save(p);
-        p.sendSystemMessage(Component.literal("Long rest • " + held(p).name() + " is fully charged and its strain is gone.").withColor(0xff9fe3a8));
+        Voice.SOUL.say("You slept like a stone", "**" + held(p).name() + "** is {+fully charged}, and its strain is gone.").from("Long rest").to(p);
     }
 
     static void shortRest(ServerPlayer p) {
         int was = strain(p);
         if (held(p) == null || was == 0) return;
         strain(p, Strain.relieve(was, d(4)));
-        p.sendSystemMessage(Component.literal("Short rest • " + held(p).meter() + " eases from " + was + " to " + strain(p) + ".").withColor(0xff9fe3a8));
+        Voice.SOUL.say("You catch your breath", "**" + held(p).meter() + "** eases from " + was + " to {+" + strain(p) + "}.").from("Short rest").to(p);
     }
 
     static final int SHORT_REST = 1200;

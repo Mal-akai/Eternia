@@ -1,5 +1,6 @@
 package eternia.rewards;
 
+import eternia.text.Voice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -108,10 +109,10 @@ public final class FateCache extends Block {
         if (!f.line.isEmpty()) {
             ChatFormatting c = good ? ChatFormatting.GOLD : f.kind == Kind.DOOM ? ChatFormatting.DARK_RED : ChatFormatting.LIGHT_PURPLE;
             SatchelItem.title(p, Component.literal(good ? "JACKPOT" : f.kind == Kind.DOOM ? "DOOM" : "PRANKED").withStyle(c, ChatFormatting.BOLD), Component.literal(f.line).withStyle(c));
-            p.sendSystemMessage(Component.literal("Fate Cache: " + f.line).withStyle(c, ChatFormatting.BOLD));
+            (good ? Voice.COIN : f.kind == Kind.DOOM ? Voice.DANGER : Voice.SOUL).line(f.line).from("Fate").to(p);
         }
         if (f.name.equals("mythic") || f.name.equals("relic"))
-            l.getServer().getPlayerList().broadcastSystemMessage(Component.literal("★ Fate smiled on " + p.getName().getString() + ": " + f.line).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+            Voice.WORLD.say("Fate smiled on " + p.getName().getString(), f.line).toAll(l.getServer());
         f.run.run(l, at, p);
     }
 

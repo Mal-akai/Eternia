@@ -1,7 +1,7 @@
 package eternia.settle;
 
+import eternia.text.Voice;
 import eternia.folk.Citizen;
-import eternia.text.Emphasis;
 import eternia.world.Loaded;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,7 +49,7 @@ final class Life {
     /** The founder and friends who are in the game now. */
     static List<ServerPlayer> players(ServerLevel l, Settlement s) { return l.getServer().getPlayerList().getPlayers().stream().filter(p -> s.friend(p.getUUID())).toList(); }
     static boolean near(ServerLevel l, Settlement s) { return Loaded.column(l, s.banner); }
-    static void tell(ServerLevel l, Settlement s, String line) { for (var p : players(l, s)) p.sendSystemMessage(Emphasis.CHAT.of("**" + s.name + ":** " + line)); }
+    static void tell(ServerLevel l, Settlement s, String line) { for (var p : players(l, s)) Voice.CITY.line(line).from(s.name).to(p); }
     private static void both(ServerLevel l, Settlement s, String line) { s.tell(line); tell(l, s, line); }
 
     // ---- a second ----
@@ -123,7 +123,7 @@ final class Life {
     static Settlement.Person arrive(ServerLevel l, Settlement s) {
         var p = new Settlement.Person(); p.n = s.nextPerson++; if (s.stage > 0 && p.n % 5 == 4) p.role = "child";
         s.people.add(p); Settlers.assign(l, s);
-        if (s.clock > 0) both(l, s, "{+" + Settlers.name(l, s, p) + " moved in.} You are **" + s.people.size() + "** now.");
+        if (s.clock > 0) both(l, s, "{+" + Settlers.name(l, s, p) + " moved in.} **" + s.people.size() + (s.people.size() == 1 ? " person** lives" : " people** live") + " here now.");
         return p;
     }
     static void leave(ServerLevel l, Settlement s) {

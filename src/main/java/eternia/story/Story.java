@@ -1,5 +1,6 @@
 package eternia.story;
 
+import eternia.text.Voice;
 import eternia.city.Capital;
 import eternia.city.Citizens;
 import eternia.city.town.Town;
@@ -26,7 +27,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -173,7 +173,7 @@ public final class Story {
         var c = chapter(p, tale); if (c == null || begun(p, tale)) return;
         save(p, tale, t -> t.putBoolean("begun", true));
         Fun.cheer(p, c.title().toUpperCase(java.util.Locale.ROOT), c.about(), GOLD);
-        p.sendSystemMessage(Emphasis.CHAT.of("**Chapter " + (chapterNumber(p, tale) + 1) + ": " + c.title() + ".** " + c.about()));
+        Voice.STORY.say(c.title(), c.about()).from("Chapter " + (chapterNumber(p, tale) + 1)).to(p);
         sound(p, SoundEvents.BELL_BLOCK, .6f, .7f);
         goal(p, tale);
     }
@@ -183,7 +183,7 @@ public final class Story {
         if (!begun(p, tale)) {   // a side story begins with the first word about it
             var c = chapter(p, tale);
             Fun.cheer(p, c.title().toUpperCase(java.util.Locale.ROOT), c.about(), GOLD);
-            p.sendSystemMessage(Emphasis.CHAT.of("**A side story: " + c.title() + ".** " + c.about()));
+            Voice.STORY.say(c.title(), c.about()).from("A side story").to(p);
         }
         save(p, tale, t -> {
             t.putBoolean("begun", true); t.remove("n"); t.remove("mask");
@@ -208,16 +208,15 @@ public final class Story {
         Bounties.esteem(p, c.guild());
         Rewards.give(p, Rewards.satchel(Rewards.Tier.valueOf(c.satchel())));
         Fun.cheer(p, tale.side() ? "STORY DONE!" : "CHAPTER " + chapterNumber(p, tale) + " DONE!", "**" + c.title() + "**", GOLD);
-        p.sendSystemMessage(Emphasis.CHAT.of((tale.side() ? "**Story done: " : "**Chapter done: ") + c.title() + "!** {+You got " + Money.format(c.coins()) + ", " + c.guild() + " Guild points and a satchel.}"));
-        if (!tale.side() && chapter(p, tale) == null) p.sendSystemMessage(Emphasis.CHAT.of(Plot.NEXT));
+        Voice.STORY.say(c.title(), "{+You got " + Money.format(c.coins()) + ", " + c.guild() + " Guild points and a satchel.}").from(tale.side() ? "The story is told" : "The chapter closes").to(p);
+        if (!tale.side() && chapter(p, tale) == null) Voice.STORY.say("", Plot.NEXT).to(p);
         String name = p.getGameProfile().name();
         eternia.land.Chronicle.first(p, "story:" + c.id(), "**" + name + "** was the **first** to " + c.deed() + ".", c.brief());
     }
     /** What to do now, with a button that lights the way. */
     private static void goal(ServerPlayer p, Plot.Tale tale) {
         var s = step(p, tale); if (s == null) return;
-        p.sendSystemMessage(Emphasis.CHAT.of("**Story:** ").append(Emphasis.CHAT.of(s.goal())).append(" ")
-            .append(Component.literal("[SHOW ME THE WAY]").withStyle(x -> x.withBold(true).withColor(0x6fe08a).withClickEvent(new ClickEvent.RunCommand("/story")))));
+        Voice.STORY.say("", s.goal()).button("SHOW ME THE WAY", "/story").to(p);
     }
     private static void more(ServerPlayer p, Plot.Tale tale, Plot.Step s, String what) {
         int n = count(p, tale);
@@ -280,9 +279,9 @@ public final class Story {
             case "knock" -> sound(p, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, .9f, .5f);
             default -> sound(p, SoundEvents.WARDEN_AMBIENT, .4f, .5f);
         }
-        if (!b.say().isEmpty()) p.sendSystemMessage(Component.empty().withStyle(x -> x.withItalic(true).withColor(0xd8d0c0)).append(Emphasis.CHAT.of(b.say())));
+        if (!b.say().isEmpty()) Voice.STORY.say("", Component.empty().withStyle(x -> x.withItalic(true)).append(Voice.STORY.ink(b.say()))).from("").to(p);
         if (!b.voice().isEmpty()) {
-            p.sendSystemMessage(Component.literal("Somewhere below: ").withStyle(x -> x.withBold(true).withColor(0xff8a4b)).append(Component.literal("\"" + b.voice().replace("{you}", p.getGameProfile().name()) + "\"").withStyle(x -> x.withBold(false).withColor(0xffc9a0))));
+            Voice.DANGER.say("", "\"" + b.voice().replace("{you}", p.getGameProfile().name()) + "\"").from("Somewhere below").crest("voice").to(p);
             sound(p, SoundEvents.FIRE_AMBIENT, .8f, .6f);
         }
         if (at + 1 >= s.scene().size()) { BEATS.remove(key(p, tale)); advance(p, tale); return; }
@@ -379,21 +378,21 @@ public final class Story {
     public static void way(ServerPlayer p, Plot.Tale tale) {
         var c = chapter(p, tale);
         if (c == null) {
-            p.sendSystemMessage(Emphasis.CHAT.of(tale.side() ? "You know how this one ends." : Plot.NEXT));
-            for (var t : Plot.TALES) if (t.side() && chapter(p, t) != null) { var x = chapter(p, t); p.sendSystemMessage(Emphasis.CHAT.of("**Somebody else has a story:** " + x.steps().getFirst().goal() + " " + road(p, x.city()))); }
+            Voice.STORY.say("", tale.side() ? "You know how this one ends." : Plot.NEXT).to(p);
+            for (var t : Plot.TALES) if (t.side() && chapter(p, t) != null) { var x = chapter(p, t); Voice.STORY.say("Somebody else has a story", x.steps().getFirst().goal() + " " + road(p, x.city())).to(p); }
             return;
         }
-        if (watching(p, tale)) { p.sendSystemMessage(Emphasis.CHAT.of("**Wait.** Listen.")); return; }
-        if (stage == null && !stands(p.level().getServer().overworld(), c.city())) { p.sendSystemMessage(Emphasis.CHAT.of("This story happens in the city of **" + Town.called(c.city()) + "**. {-It doesn't stand in this world yet.}")); return; }
+        if (watching(p, tale)) { Voice.STORY.say("Wait. Listen", "").to(p); return; }
+        if (stage == null && !stands(p.level().getServer().overworld(), c.city())) { Voice.STORY.say("A story for another day", "It happens in **" + Town.called(c.city()) + "**, and {-that city doesn't stand in this world yet.}").to(p); return; }
         var s = step(p, tale);
-        if (!inside(p, c.city())) { p.sendSystemMessage(Emphasis.CHAT.of((s == null ? "Your story starts in **" + Town.called(c.city()) + "**. " : s.goal() + " ") + road(p, c.city()))); return; }
+        if (!inside(p, c.city())) { Voice.STORY.say("", (s == null ? "Your story starts in **" + Town.called(c.city()) + "**. " : s.goal() + " ") + road(p, c.city())).to(p); return; }
         if (s == null) { begin(p, tale); return; }
         var to = place(p, tale);
         if (to == null) { goal(p, tale); return; }
         StoryTalk.light(p, path(p, c.city(), to));
         int n = count(p, tale);
-        p.sendSystemMessage(Emphasis.CHAT.of("**Story:** " + s.goal() + (s.count() > 0 && n > 0 ? " (" + n + " of " + s.count() + ")" : "")
-            + (to.closerToCenterThan(p.position(), 7) ? " {+It's right here.}" : " {+Follow the lights:} **" + (int) Math.sqrt(p.blockPosition().distSqr(to)) + " blocks**.")));
+        Voice.STORY.say("", s.goal() + (s.count() > 0 && n > 0 ? " (" + n + " of " + s.count() + ")" : "")
+            + (to.closerToCenterThan(p.position(), 7) ? " {+It's right here.}" : " {+Follow the lights:} **" + (int) Math.sqrt(p.blockPosition().distSqr(to)) + " blocks**.")).to(p);
     }
     /** How far the city of a story is from here, and how to travel there. */
     private static String road(ServerPlayer p, String city) {

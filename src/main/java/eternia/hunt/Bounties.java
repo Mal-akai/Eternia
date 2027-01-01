@@ -1,5 +1,6 @@
 package eternia.hunt;
 
+import eternia.text.Voice;
 import eternia.rewards.Rewards;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -188,7 +189,7 @@ public final class Bounties {
         CompoundTag d = board(p);
         if (pos != null && Ravens.owned(d) && !d.getBooleanOr("fresh", false) && !Ravens.carries(p)) {
             Rewards.give(p, new ItemStack(Ravens.WHISTLE.get()));
-            p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("Lost your whistle? The Guild gives you **a new Raven Whistle**."));
+            Voice.GUILD.say("Lost your whistle?", "It happens. Here is **a new Raven Whistle**. The bird never liked the old one.").to(p);
         }
         var rows = new ArrayList<BountySync.Row>();
         for (int i = 0; i < SLOTS.length; i++) {
@@ -262,13 +263,13 @@ public final class Bounties {
         Rewards.give(p, Rewards.satchel(g.reward()));
         int pay = coins(p, d, g), points = POINTS[g.reward().ordinal()];
         eternia.economy.Money.reward(p, pay);
-        p.sendSystemMessage(Component.literal("Quest paid: " + g.name() + ". You earned 1 " + g.reward().title() + " Satchel, " + eternia.economy.Money.format(pay) + " and " + points + (points == 1 ? " Guild point!" : " Guild points!")).withStyle(g.reward().color));
+        Voice.GUILD.say("Paid: " + g.name(), "Clean work. Enclosed: **" + eternia.economy.Money.format(pay) + "**, a **" + g.reward().title() + " Satchel** and {++" + points + (points == 1 ? " Guild point}." : " Guild points}.")).to(p);
         if (slot == STORY) d.putInt("tale", d.getIntOr("tale", 0) + 1);
         esteem(p, d, points);
         if (slot == STORY) {   // the next letter comes at once
             board(p);
             Goal next = goal(d, STORY);
-            p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(next != null ? "The tale goes on: **" + next.name() + "**." : "{+You finished the tale!}"));
+            Voice.GUILD.say(next != null ? "The tale goes on" : "The end of the tale", next != null ? "Your next quest: **" + next.name() + "**." : "{+You finished it.} They will tell this one in the hall.").to(p);
         }
         Ravens.earn(p, d);
     }
@@ -281,7 +282,7 @@ public final class Bounties {
         for (int r = before + 1; r <= now; r++) Rewards.give(p, Rewards.satchel(Rewards.Tier.values()[Math.min(4, 1 + r / 2)]));
         if (now == before) return;
         eternia.fun.Fun.cheer(p, "GUILD RANK " + RANKS[now] + "!", "Quests pay {+" + now * 10 + "% more coins} and your raven is **faster**.", 0x6fe08a);
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("{+You are Guild rank " + RANKS[now] + "!} You got a **satchel**, **" + now * 10 + "% more coins** for every quest, and a raven that is back in **" + Ravens.trip(d) / 20 + " seconds**."));
+        Voice.GUILD.say("You are rank " + RANKS[now] + "!", "Signed and sealed. Every quest now pays {++" + now * 10 + "% coins}, your raven is back in **" + Ravens.trip(d) / 20 + " seconds**, and a **satchel** is enclosed.").to(p);
         board(p);
     }
 

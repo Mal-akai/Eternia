@@ -1,11 +1,11 @@
 package eternia.artisans;
 
+import eternia.text.Voice;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -89,7 +89,7 @@ public final class Daps {
     }
     static int profile(ServerPlayer p){
         var d=Meditation.journal(p);
-        p.sendSystemMessage(Component.literal("Dap profile • "+d.getLongOr("daps",0L)+" completed • "+d.getLongOr("resonantDaps",0L)+" resonant").withColor(0xffce71));
+        Voice.SYSTEMUS.say("Your daps, for the record", "**"+d.getLongOr("daps",0L)+"** completed, **"+d.getLongOr("resonantDaps",0L)+"** of them resonant.").to(p);
         return 1;
     }
     private Daps(){}

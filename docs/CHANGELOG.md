@@ -7,6 +7,16 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# Messages that feel real — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules and how to add one: [MESSAGES.md](MESSAGES.md).
+
+- **Messages are no longer lines in the chat.** They slide in at the side of the screen, each from somebody: a **sealed letter** from the Guild, a **herald** of the city, a **page of your story**, a voice **within you**, a person **with their face**.
+- **11 senders**, each with their own frame, sound and way of talking. About **240 messages are rewritten**.
+- **Great events** (a volcano wakes, winter falls) stand over the sky, without a frame.
+- **Answer with a key:** **X** for the first button, **Shift + X** for the second. No need to open the chat.
+- **Missed one?** Open the chat, every message is kept there.
+
 # A side story in Ordel: The Empty Box — 1 Jan 2027
 
 Author: Claude, before GOD has chosen it. [STORY.md](STORY.md).

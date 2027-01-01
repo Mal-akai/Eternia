@@ -1,12 +1,12 @@
 package eternia.guide;
 
+import eternia.text.Voice;
 import com.eternia.dungeons.DungeonClearLedger;
 import com.eternia.dungeons.DungeonRarity;
 import com.mojang.serialization.Codec;
 import eternia.artisans.PlayerPoints;
 import eternia.progress.Packages;
 import eternia.progress.Progress;
-import eternia.text.Emphasis;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -17,7 +17,6 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -163,10 +162,8 @@ public final class Guide {
         // One message, however many steps an old character finishes at once.
         var last = Quest.of(steps.getLast());
         var next = next(done);
-        p.sendSystemMessage(Emphasis.CHAT.of((steps.size() == 1 ? "{+Done: " + last.title() + "!} " : "{+" + steps.size() + " guide steps done!} ")
-            + (next == null ? "**You finished the whole guide!**" : "Next: **" + next.title() + "**. Press "))
-            .append(next == null ? Component.empty() : Component.keybind("key.eternia.character").withStyle(net.minecraft.ChatFormatting.BOLD))
-            .append(next == null ? "" : " and click Guide."));
+        Voice.STORY.say(steps.size() == 1 ? "Done: " + last.title() : steps.size() + " steps done!", next == null ? "{+You finished the whole guide.} The rest you write yourself."
+            : "Next: **" + next.title() + "**. Press <key.eternia.character> and click **Guide**.").from("Traveller's guide").to(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, .5f, 1.4f);
     }
 }

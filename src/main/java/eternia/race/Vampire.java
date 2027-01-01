@@ -1,5 +1,6 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.evolution.Step;
 import eternia.text.Emphasis;
@@ -149,7 +150,7 @@ public final class Vampire {
         j.putInt(DRUNK, drunk);
         PlayerPoints.save(p);
         if (drunk >= needed()) { become(p); return; }
-        if (drunk == 1) p.sendSystemMessage(Emphasis.CHAT.of("The blood wakes something in you. Drink from **" + needed() + " people** to become a **vampire**."));
+        if (drunk == 1) Voice.SOUL.say("It tastes like a memory", "The blood wakes something in you. Drink from **" + needed() + " people** to become a **vampire**.").to(p);
         hint(p, "Blood: **" + drunk + " of " + needed() + "**");
     }
 
@@ -168,8 +169,8 @@ public final class Vampire {
         var l = (ServerLevel) p.level();
         l.sendParticles(ParticleTypes.CRIMSON_SPORE, p.getX(), p.getY() + 1, p.getZ(), 60, .4, .8, .4, 0);
         l.playSound(null, p.blockPosition(), SoundEvents.BAT_TAKEOFF, SoundSource.PLAYERS, 1, .6f);
-        p.sendSystemMessage(Emphasis.CHAT.of("Your heart slows, and the night turns bright. You are a **vampire**.\n{+Stronger, faster and tougher}, and you {+see in the dark}.\n"
-            + "{-Sunlight burns you} without a **helmet**. {-Only blood feeds you.}\n**To drink:** sneak, **stand still** and use an **empty hand** on a villager or illager. {+Feeding regenerates you.}"));
+        Voice.SOUL.say("Your heart slows. The night turns bright", "You are a **vampire**: {+stronger, faster and tougher}, and you {+see in the dark}.\n"
+            + "{-Sunlight burns you} without a **helmet**. {-Only blood feeds you.}\n**To drink:** sneak, **stand still** and use an **empty hand** on a villager or illager.").to(p);
     }
 
     /** For testing: straight from any of humankind's bodies. */

@@ -1,7 +1,6 @@
 package eternia.race;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
+import eternia.text.Voice;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -41,7 +40,7 @@ public final class Wish {
         j.putString("wishSkill", e.id);
         eternia.artisans.PlayerPoints.save(p);
         String name = e.id.substring(5).replace('_', ' ');
-        p.sendSystemMessage(Component.literal("Humanity's Wish answers you: a " + e.rarity + " bonus skill, " + Character.toUpperCase(name.charAt(0)) + name.substring(1) + "! Unlock it in Codex > Racial.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+        Voice.SYSTEMUS.say("Humanity's Wish is heard", "A **" + e.rarity + "** bonus skill: {+" + Character.toUpperCase(name.charAt(0)) + name.substring(1) + "}. Unlock it in **Codex > Racial**.").to(p);
     }
 
     public static String test() {

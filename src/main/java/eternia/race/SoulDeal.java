@@ -1,7 +1,7 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
-import eternia.text.Emphasis;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
@@ -57,7 +57,7 @@ final class SoulDeal {
         if (!(t instanceof ServerPlayer o)) return Demon.refuse(p, "**Look at a player or villager.** Sneak to change your offer.");
         if (gift(o) != null) return Demon.refuse(p, "{-That soul is already promised.}");
         var g = offer(p);
-        Consent.ask(p, o, "**" + p.getScoreboardName() + "** offers a **SOUL DEAL**.\nYou get " + g.text + " **until you die**.\n{-When you die, they take all your Tao.}", by -> {
+        Consent.ask(p, o, "**I offer you a soul deal.** You get " + g.text + " **until you die**.\n{-When you die, I take all your Tao.}", by -> {
             if (gift(o) == null && Demon.is(by)) sign(by, o, g);
         });
         return true;
@@ -70,8 +70,8 @@ final class SoulDeal {
         PlayerPoints.save(o);
         Physiology.passives(o, Physiology.race(o));
         DemonArts.show(o, ParticleTypes.SOUL_FIRE_FLAME, 30, SoundEvents.BOOK_PAGE_TURN, .6f);
-        o.sendSystemMessage(Emphasis.CHAT.of("Signed. " + g.text + " until you die."));
-        by.sendSystemMessage(Emphasis.CHAT.of("**" + o.getScoreboardName() + "** signed. {+Their soul is yours when they die.}"));
+        Voice.SOUL.say("Signed", g.text + " until you die. The ink is still warm.").from("The contract").to(o);
+        Voice.SOUL.say(o.getScoreboardName() + " signed", "{+Their soul is yours when they die.}").from("The contract").to(by);
     }
 
     private static boolean haggle(ServerPlayer p, Villager v) {
@@ -84,7 +84,7 @@ final class SoulDeal {
         v.heal(v.getMaxHealth());
         Demon.feed(p, VILLAGER * share(p));
         DemonArts.show(v, ParticleTypes.SOUL_FIRE_FLAME, 20, SoundEvents.VILLAGER_YES, .7f);
-        p.sendSystemMessage(Emphasis.CHAT.of("The villager signs. {+Better prices for you}, and {+" + VILLAGER * share(p) + " essence}."));
+        Voice.SOUL.say("The villager signs", "{+Better prices for you}, and {+" + VILLAGER * share(p) + " essence}. They didn't read it.").from("The contract").to(p);
         return true;
     }
 
@@ -97,7 +97,7 @@ final class SoulDeal {
             j.remove(SIGNED); j.remove(HOLDER);
             PlayerPoints.save(o);
             int tao = eternia.life.Souls.of(o).drain(Integer.MAX_VALUE / 4);
-            o.sendSystemMessage(Emphasis.CHAT.of("{-Your soul deal is collected.} All your Tao is gone, and the gift with it."));
+            Voice.SOUL.say("Time to pay", "{-Your soul deal is collected.} All your Tao is gone, and the gift with it.").from("The contract").to(o);
             pay(server, holder, COLLECT + tao, o.getScoreboardName());
         } else if (dead instanceof Villager v && v.entityTags().contains(SOLD)) pay(server, v.getPersistentData().getStringOr(HOLDER, ""), VILLAGER, "a villager");
     }
@@ -115,7 +115,7 @@ final class SoulDeal {
         essence *= share(p);
         Demon.feed(p, essence);
         PlayerPoints.restoreMana(p, PlayerPoints.manaMax(p));
-        p.sendSystemMessage(Emphasis.CHAT.of("You collect " + what + ": {+" + essence + " essence and full Mana}."));
+        Voice.SOUL.say("A debt is settled", "You collect " + what + ": {+" + essence + " essence and full Mana}.").from("The contract").to(p);
     }
     /** Whoever signed and died while the demon was away. */
     static void settle(ServerPlayer p) {

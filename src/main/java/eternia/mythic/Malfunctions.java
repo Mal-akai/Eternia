@@ -1,5 +1,6 @@
 package eternia.mythic;
 
+import eternia.text.Voice;
 import static eternia.mythic.Mythic.*;
 
 import eternia.power.Status;
@@ -136,8 +137,8 @@ public final class Malfunctions {
         r("Art Department Error", "You have been assigned completely random colours.", p -> flag(p, "colours", 5 * MINUTE)), // art
         r("Inappropriate Timing", "A triumphant fanfare plays whenever something bad happens to you.", p -> flag(p, "fanfare", 5 * MINUTE)),
         r("Fourth Wall", "For six seconds, you see what you should not.", Malfunctions::fourthWall),
-        r("Mandatory Commercial Break", "We'll be right back after these messages.", p -> { vanish(p, 120); p.sendSystemMessage(Component.literal(ADS[d(ADS.length) - 1]).withColor(0xffe066)); }),
-        r("Continuity Error", "A small part of your past has been rewritten.", p -> { int k = d(PASTS.length) - 1; p.sendSystemMessage(Component.literal(PASTS[k]).withColor(0xff7ab8)); if (k == 3) flag(p, "nickname", 10 * MINUTE); }),
+        r("Mandatory Commercial Break", "We'll be right back after these messages.", p -> { vanish(p, 120); Voice.COIN.say("", ADS[d(ADS.length) - 1]).from("And now, a word from our sponsor").to(p); }),
+        r("Continuity Error", "A small part of your past has been rewritten.", p -> { int k = d(PASTS.length) - 1; Voice.SOUL.say("You remember it differently", PASTS[k]).to(p); if (k == 3) flag(p, "nickname", 10 * MINUTE); }),
         r("Running Gag", "You recover 1 charge. And here it comes again...", p -> {
             state(p).putInt("charges", Math.min(Strain.CHARGES, charges(p) + 1));
             int last = state(p).getIntOr("last", 0);
@@ -159,7 +160,7 @@ public final class Malfunctions {
         var name = Component.literal(good ? m.name().toUpperCase(java.util.Locale.ROOT) + "!" : m.name()).withColor(good ? 0xffce71 : w.color());
         boolean big = m.name().length() <= 14;
         eternia.rewards.SatchelItem.title(p, big ? name : Component.empty(), !big ? name : m.line().length() <= 34 ? Component.literal(m.line()).withColor(0xeee6cd) : Component.empty());
-        p.sendSystemMessage(Component.literal(w.authority() + " malfunction " + roll + " • " + m.name() + ": ").withColor(good ? 0xffce71 : w.color()).append(Component.literal(m.line()).withColor(0xeee6cd)));
+        Voice.SYSTEMUS.say(m.name(), m.line()).from(w.authority() + " malfunction, roll " + roll).to(p);
         sound(p, good ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.ILLUSIONER_MIRROR_MOVE, .8f, good ? 1f : .7f);
         ((ServerLevel) p.level()).sendParticles(good ? ParticleTypes.TOTEM_OF_UNDYING : ParticleTypes.WITCH, p.getX(), p.getY() + 1, p.getZ(), 30, .5, .7, .5, .1);
         m.effect().accept(p);
@@ -177,7 +178,7 @@ public final class Malfunctions {
         long due = state(p).getLongOr("due", 0L);
         if (due == 0 || now(p) < due) return;
         state(p).remove("due");
-        p.sendSystemMessage(Component.literal("Past you sends their regards.").withColor(held(p).color()));
+        Voice.FOLK.say("", "Past you sends their regards.").by(p).from("Past you").to(p);
         strike(p, held(p), d(17));
     }
 
@@ -263,7 +264,7 @@ public final class Malfunctions {
     private static void spoilers(ServerPlayer p) {
         int next = d(20);
         state(p).putInt("fated", next);
-        p.sendSystemMessage(Component.literal("Spoilers: \"" + PROPHECIES[d(PROPHECIES.length) - 1] + "\" Also, your next malfunction is " + held(p).malfunctions().get(next - 1).name() + ".").withColor(0xf0c674));
+        Voice.SOUL.say("Spoilers", "\"" + PROPHECIES[d(PROPHECIES.length) - 1] + "\" Also, your next malfunction is **" + held(p).malfunctions().get(next - 1).name() + "**.").to(p);
     }
 
     private static void embrace(ServerPlayer p) {
@@ -274,7 +275,7 @@ public final class Malfunctions {
             Vec3 at = e.position().add(Math.sin(a) * far, 0, Math.cos(a) * far);
             if (!Distance.fits(p, at)) continue;
             Distance.go(p, at);
-            p.sendSystemMessage(Component.literal("You are hugging " + name(e) + ". It's lasting too long.").withColor(0x9fb4ff));
+            Voice.SOUL.say("This hug is lasting too long", "You are hugging **" + name(e) + "**. Neither of you knows how to stop.").to(p);
             return;
         }
     }
@@ -315,7 +316,7 @@ public final class Malfunctions {
         var all = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(48), e -> e != p && e.isAlive() && Distance.threatens(p, e));
         for (var e : all) e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120, 0, false, false));
         String near = all.stream().min(Comparator.comparingDouble(e -> e.distanceToSqr(p))).map(e -> " The closest is " + name(e) + ", " + Math.round(e.distanceTo(p)) + " blocks away.").orElse("");
-        p.sendSystemMessage(Component.literal("Someone is holding a keyboard. They can see " + all.size() + " dangerous creature" + (all.size() == 1 ? "" : "s") + " around you." + near).withColor(0xff7ab8));
+        Voice.SOUL.say("Someone is holding a keyboard", "They can see **" + all.size() + "** dangerous creature" + (all.size() == 1 ? "" : "s") + " around you." + near).to(p);
     }
 
     /** Everyone within 32 blocks. */

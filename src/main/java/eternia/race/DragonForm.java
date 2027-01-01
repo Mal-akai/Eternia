@@ -1,5 +1,6 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.power.Hit;
 import eternia.progress.Mastery;
@@ -124,7 +125,7 @@ public final class DragonForm {
         show(p, 60);
         l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.PLAYERS, 1.2f, .9f);
         Physiology.act(p, "presence");
-        p.sendSystemMessage(Emphasis.CHAT.of("**YOU ARE A DRAGON for " + ticks / 20 + " seconds.** {+Fly freely}, {++30% health}, {+stronger bite, breath and tail}. {-You do not fit through doors.} Cast again to change back."));
+        Voice.SOUL.say("YOU ARE A DRAGON", "**For " + ticks / 20 + " seconds.** {+Fly freely}, {++30% health}, {+stronger bite, breath and tail}. {-You do not fit through doors.} Cast again to change back.").to(p);
         return true;
     }
 

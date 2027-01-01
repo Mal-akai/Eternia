@@ -1,0 +1,1 @@
+{"required": true, "minVersion": "0.8", "package": "eternia.text.mixin", "compatibilityLevel": "JAVA_25", "client": ["ChatCopyMixin"], "injectors": {"defaultRequire": 1}}

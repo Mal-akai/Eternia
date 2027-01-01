@@ -1,5 +1,6 @@
 package com.eternia.glory;
 
+import eternia.text.Voice;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -377,7 +378,7 @@ public final class CoinFlipManager {
    private static void manualReveal(MinecraftServer server, CoinFlipManager.Pending flip) {
       ServerPlayer player = server.getPlayerList().getPlayer(flip.playerId);
       if (player != null) {
-         player.sendSystemMessage(Component.literal("§6✦ §eGod Coin: §6" + (flip.heads ? "HEADS" : "TAILS")), false);
+         Voice.COIN.say(flip.heads ? "Heads!" : "Tails!", "").from("The God Coin lands").to(player);
       }
 
       for (ServerPlayer viewer : flip.level.players()) {

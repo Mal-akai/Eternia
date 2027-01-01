@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import eternia.item.ItemEssence;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -45,8 +46,7 @@ final class Sight {
             i.setGlowingTag(true); lit.add(i); items++;
         }
         ACTIVE.put(p.getUUID(), new Active(level.getGameTime() + ticks, kind, lit));
-        p.sendSystemMessage(Component.literal((kind == Kind.TAO ? "Soul Sight: " : "Magic Sense: ") + auras + " auras and " + items
-            + " charged items around you. Look at a creature to read its aura.").withColor(kind == Kind.TAO ? 0xff4cbcb0 : 0xff8aa6ff));
+        Voice.SOUL.say(kind == Kind.TAO ? "Your other eyes open" : "The air hums", "**" + auras + "** aura" + (auras == 1 ? "" : "s") + " and **" + items + "** charged item" + (items == 1 ? "" : "s") + " around you. **Look at a creature** to read it.").to(p);
         return true;
     }
 

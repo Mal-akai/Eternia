@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import com.google.gson.JsonObject;
 import eternia.artisans.PlayerPoints;
 import eternia.artisans.PlayerWord;
@@ -143,8 +144,7 @@ public final class Packages {
         j.putInt("abilityForm", next.form());
         j.putInt("packageMastery", 0);
         PlayerPoints.save(p);
-        p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " has evolved into " + next.name() + "."
-            + (next.passive() == null ? "" : " " + next.passive().text)).withColor(0xffce71));
+        Voice.SYSTEMUS.say("Evolved: " + next.name(), "**" + pack.name() + "** was only the beginning." + (next.passive() == null ? "" : " " + next.passive().text)).to(p);
         p.level().playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.2f);
         Progress.sync(p);
         eternia.guide.Guide.mark(p, "evolve");
@@ -339,10 +339,10 @@ public final class Packages {
         int after = tier(p), level = level(p);
         if (level > was) p.sendOverlayMessage(Component.literal(pack.name() + " is now level " + level).withColor(0xffce71));
         if (level == AbilityLevel.MAX && was < level)
-            p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " has reached level 100." + (next(pack) == null ? "" : " It can evolve into " + next(pack).name() + ": open Skills in the Codex.")).withColor(0xffce71));
+            Voice.SYSTEMUS.say(pack.name() + ": level 100", next(pack) == null ? "The top. Enjoy the view." : "It can evolve into {+" + next(pack).name() + "}. Open **Skills** in the Codex.").to(p);
         if (after > before) {
             for (String learned : skills(p)) if (!had.contains(learned)) {
-                p.sendSystemMessage(Component.literal("SYSTEMUS • " + pack.name() + " is level " + level + ": you learned " + Abilities.ALL.get(learned).name() + " [" + PowerRarity.label(PowerRarity.skill(learned)) + "].").withColor(0xffce71));
+                Voice.SYSTEMUS.say("New skill: " + Abilities.ALL.get(learned).name(), "**" + PowerRarity.label(PowerRarity.skill(learned)) + "**. " + pack.name() + " is now **level " + level + "**.").to(p);
                 Progress.autoSlot(p, learned);
             }
             Progress.sync(p);

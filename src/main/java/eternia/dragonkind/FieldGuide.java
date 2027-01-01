@@ -1,5 +1,6 @@
 package eternia.dragonkind;
 
+import eternia.text.Voice;
 import java.util.List;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -53,7 +54,7 @@ final class FieldGuide {
         var persisted=data.getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
         if(persisted.getBooleanOr(MARK,false))return;
         if(p.getInventory().getFreeSlot()<0){
-            p.sendSystemMessage(Component.literal("Make room and use /dragonbook for your field guide."));
+            Voice.STORY.say("A field guide, and no hands free", "**Make room**, then type **/dragonbook**.").from("Dragon field guide").to(p);
             return;
         }
         issue(p);
@@ -64,12 +65,12 @@ final class FieldGuide {
         boolean paid=persisted.getBooleanOr(MARK,false)&&!p.isCreative();
         var hand=p.getMainHandItem();
         if(p.isSpectator()||paid&&!hand.is(Items.BOOK)){
-            p.sendSystemMessage(Component.literal("Hold a plain book to bind a replacement."));return 0;
+            Voice.STORY.say("It needs blank pages", "Hold a **plain book** to bind a new one.").from("Dragon field guide").to(p);return 0;
         }
         if(paid&&hand.getCount()==1)p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,book());
         else {
             if(p.getInventory().getFreeSlot()<0||!p.addItem(book())){
-                p.sendSystemMessage(Component.literal("Make room for your field guide."));return 0;
+                Voice.STORY.say("No room in your bags", "**Make room** for the field guide first.").from("Dragon field guide").to(p);return 0;
             }
             if(paid)hand.shrink(1);
         }

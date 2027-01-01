@@ -1,5 +1,6 @@
 package eternia.creation;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -74,7 +75,7 @@ public final class WhiteRoom {
         PlayerPoints.save(p);
         figure(room);
         p.teleportTo(room, 0.5, FLOOR + 0.1, 0.5, Set.of(), 0f, 0f, false);
-        p.sendSystemMessage(Component.literal("You wake standing on water that has no bottom. Far across it, a vast figure made of stars stands in the water. Walk to him.").withColor(0xffeee6cd));
+        Voice.WORLD.say("You wake on bottomless water", "Far across it stands a vast figure made of stars. **Walk to him.**").to(p);
         return true;
     }
 

@@ -68,6 +68,7 @@ public final class Smoke {
         if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line); e.getServer().halt(false); return; }
         if (DEMONS || PLAYTEST || BODIES || ABILITIES) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         if (JACKALS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); for (int i = Integer.parseInt(System.getenv("JACKAL_ONLY")); i > 0; i--) LOG.info("Eternia smoke: {}", eternia.creature.JackalTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
+        MessageTest.listen();
         LOG.info("Eternia smoke: {}", eternia.rewards.LootTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.rewards.Rewards.dailyTest(e.getServer().overworld()));
         run(e.getServer(), "forceload add ~ ~");
@@ -309,6 +310,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.race.DragonFormTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.race.DemonTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.power.KeptHealth.test(e.getServer().overworld()));
+            LOG.info("Eternia smoke: {}", MessageTest.result());
             if (DEMONS) e.getServer().halt(false);
         }
         if (!lairsTested && eternia.dragonkind.LairTest.ready(e.getServer().overworld())) {

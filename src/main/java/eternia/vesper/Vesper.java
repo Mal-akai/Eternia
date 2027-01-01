@@ -1,5 +1,6 @@
 package eternia.vesper;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.economy.Money;
 import eternia.creation.Creation;
@@ -114,15 +115,14 @@ public final class Vesper {
         if(f.kind()==Fates.Kind.DEATH) {
             // Persist first. Wipe after item use completes, so the consumed bottle cannot reappear in the new inventory.
             PlayerPoints.journal(p).putBoolean(FATAL,true); PlayerPoints.save(p);
-            p.sendSystemMessage(Component.literal("THE FINAL DRAUGHT • Your incarnation has ended.").withStyle(ChatFormatting.DARK_RED,ChatFormatting.BOLD));
+            Voice.DANGER.say("Your incarnation has ended", "You drank it to the last drop.").from("The Final Draught").to(p);
             return;
         }
         var current=owned(p);
         boolean fresh=current.add(f.id());
         PlayerPoints.journal(p).putString(RECORD,String.join(",",current));PlayerPoints.save(p);
         enforce(p,current);
-        p.sendSystemMessage(Component.literal("GRIBBLE • "+f.name()+" — "+f.description()+(fresh?" (Permanent)":" (Already part of your soul.)"))
-            .withStyle(f.kind()==Fates.Kind.CURSE?ChatFormatting.RED:ChatFormatting.LIGHT_PURPLE));
+        Voice.SOUL.say(f.name(), f.description()+(fresh?" **It is yours for life.**":" It was already part of your soul.")).from("Gribble's bottle").to(p);
     }
     static Identifier modifier(Fates.Fate f,int index) {return Identifier.fromNamespaceAndPath("eternia","vesper_"+f.id()+"_"+index);}
     static void enforce(ServerPlayer p,Set<String> current) {
@@ -191,8 +191,7 @@ public final class Vesper {
     private static void greet(PlayerInteractEvent.EntityInteract e) {
         if (!(e.getEntity() instanceof ServerPlayer p)||e.getHand()!=InteractionHand.MAIN_HAND
             ||!(e.getTarget() instanceof AbstractVillager trader)||!trader.entityTags().contains(MERCHANT)||!trader.isAlive())return;
-        p.sendSystemMessage(Component.literal("Gribble: ").withStyle(ChatFormatting.GOLD)
-            .append(Component.literal(GREETINGS[p.getRandom().nextInt(GREETINGS.length)]).withStyle(ChatFormatting.WHITE)));
+        Voice.FOLK.say("", GREETINGS[p.getRandom().nextInt(GREETINGS.length)]).from("Gribble").to(p);
     }
     private static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(command("gribble"));
@@ -203,8 +202,8 @@ public final class Vesper {
         return literal(root)
             .then(literal("fate").executes(c->{
                 var p=c.getSource().getPlayerOrException();var ids=owned(p);
-                p.sendSystemMessage(Component.literal(ids.isEmpty()?"You have no fates from Gribble's Grabables.":"Permanent fates of your incarnation:"));
-                for(String id:ids){var f=Fates.find(id);p.sendSystemMessage(Component.literal(f.name()+" — "+f.description()));}
+                Voice.SOUL.say(ids.isEmpty()?"No fate from a bottle yet":"What the bottles made of you", ids.isEmpty()?"Gribble would be happy to change that.":"These stay for your whole life:").from("Gribble's Grabables").to(p);
+                for(String id:ids){var f=Fates.find(id);Voice.SOUL.say(f.name(), f.description()).from("Gribble's Grabables").to(p);}
                 return 1;
             }))
             .then(literal("summon").requires(s->s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))

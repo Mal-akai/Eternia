@@ -1,5 +1,6 @@
 package eternia.story;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
@@ -17,7 +18,7 @@ import net.minecraft.world.level.Level;
 final class EmberRose extends Item {
     EmberRose(Properties p) { super(p); }
     @Override public InteractionResult use(Level l, Player p, InteractionHand hand) {
-        if (p instanceof ServerPlayer s) { s.sendSystemMessage(Emphasis.CHAT.of("The rose leans towards its roots. " + Story.veyr(s))); s.getCooldowns().addCooldown(p.getItemInHand(hand), 20); }
+        if (p instanceof ServerPlayer s) { Voice.STORY.say("The rose leans to its roots", Story.veyr(s)).icon(s.getItemInHand(hand)).from("Ember Rose").to(s); s.getCooldowns().addCooldown(p.getItemInHand(hand), 20); }
         return InteractionResult.SUCCESS;
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> lines, TooltipFlag flag) {

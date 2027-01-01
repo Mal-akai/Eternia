@@ -1,6 +1,6 @@
 package eternia.mythical;
 
-import eternia.text.Emphasis;
+import eternia.text.Voice;
 import eternia.world.Seasons;
 import java.util.List;
 import java.util.function.Supplier;
@@ -81,7 +81,7 @@ final class Arrival {
             BlockPos at = top(w, p.blockPosition().offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
             if (!w.isPositionEntityTicking(at) || !w.getBiome(at).is(k.home()) || !(k == PINDROP ? squeezes(w, at) : fits(w, at))) continue;
             if (arrive(k, w, Vec3.atBottomCenterOf(at)) == null) return false;
-            for (var q : w.players()) if (q.position().distanceTo(Vec3.atCenterOf(at)) < HEARD) q.sendSystemMessage(Emphasis.CHAT.of(k.sign + way(q.position(), at) + "**.").withColor(0xb9a7ff));
+            for (var q : w.players()) if (q.position().distanceTo(Vec3.atCenterOf(at)) < HEARD) Voice.WORLD.line(k.sign + way(q.position(), at) + "**.").to(q);
             return true;
         }
         return false;

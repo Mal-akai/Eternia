@@ -1,5 +1,6 @@
 package eternia.land;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.List;
@@ -78,7 +79,7 @@ public final class Chronicle extends SavedData {
         c.deeds.add(new Deed(kind, id, name, day, text, brief));
         while (c.deeds.size() > MOST) c.deeds.removeFirst();
         c.setDirty();
-        for (var p : l.getServer().getPlayerList().getPlayers()) p.sendSystemMessage(Emphasis.CHAT.of("**The world remembers:** " + text));
+        for (var p : l.getServer().getPlayerList().getPlayers()) Voice.WORLD.say("The world remembers", text).to(p);
     }
     public static void deed(ServerPlayer p, String kind, String text, String brief) { if (!eternia.dev.Mock.is(p)) deed(p.level(), kind, p.getUUID(), p.getGameProfile().name(), text, brief); }
 

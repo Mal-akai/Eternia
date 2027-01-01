@@ -1,5 +1,6 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -141,7 +142,7 @@ final class Atom extends SavedData {
         double now = Math.max(0, had + (rate - MENDS) / 60);
         dose(p, now);
         if (rate > .3 && p.tickCount % 60 < 20) p.sendOverlayMessage(Emphasis.CHAT.of("{-Radiation!} **" + sieverts(rate) + " a minute**, you have taken **" + sieverts(now) + "**. {+Get away, or behind solid walls.}"));
-        for (double step : new double[]{1, 2, 4, 6}) if (had < step && now >= step) p.sendSystemMessage(Emphasis.CHAT.of(warning(step)));
+        for (double step : new double[]{1, 2, 4, 6}) if (had < step && now >= step) Voice.SCIENCE.line(warning(step)).from("Dosimeter").to(p);
         sicken(p, now);
     }
     private static String warning(double step) {
@@ -263,7 +264,7 @@ final class Atom extends SavedData {
             ManaField.of(l).scorch(l, at, 10);
             l.explode(null, at.getX() + .5, at.getY() + 1, at.getZ() + .5, 7, Level.ExplosionInteraction.NONE);
             l.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, true, at.getX() + .5, at.getY() + 2, at.getZ() + .5, 120, 1.5, 3, 1.5, .08);
-            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < 128 * 128) p.sendSystemMessage(Emphasis.CHAT.of("{-MELTDOWN!} The land within **48 blocks** of X " + at.getX() + ", Z " + at.getZ() + " is **radioactive**. Get away, and stay away for a while."));
+            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < 128 * 128) Voice.DANGER.say("MELTDOWN!", "The land within **48 blocks** of X " + at.getX() + ", Z " + at.getZ() + " is {-radioactive}. **Get away, and stay away for a while.**").to(p);
         }
         @Override String report(BlockState s, ServerLevel l, BlockPos at) {
             var r = of(l).core(at);
@@ -302,9 +303,9 @@ final class Atom extends SavedData {
             eternia.world.Disasters.hold(l, at, 2);
             tell(l, at, "{-" + s.getBlock().getName().getString() + " counting down} at **X " + at.getX() + ", Y " + at.getY() + ", Z " + at.getZ() + "**! **30 seconds.** {+Use it with an empty hand to stop it.}");
             var bomb = (Bomb) s.getBlock();
-            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < bomb.hears() * bomb.hears() && bomb.advice(p, at) instanceof String line) p.sendSystemMessage(Emphasis.CHAT.of(line));
+            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < bomb.hears() * bomb.hears() && bomb.advice(p, at) instanceof String line) Voice.DANGER.line(line).to(p);
         }
-        private static void tell(ServerLevel l, BlockPos at, String text) { for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < Math.pow(heard(l, at), 2)) p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+        private static void tell(ServerLevel l, BlockPos at, String text) { for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < Math.pow(heard(l, at), 2)) Voice.DANGER.line(text).to(p); }
         /** How far its warnings go: as far as its harm. */
         double hears() { return 256; }
         /** One more line for each who hears it start, or null. */

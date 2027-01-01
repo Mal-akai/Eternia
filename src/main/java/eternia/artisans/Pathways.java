@@ -1,5 +1,6 @@
 package eternia.artisans;
 
+import eternia.text.Voice;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -39,7 +40,7 @@ public final class Pathways {
                     var server=c.getSource().getServer();var db=Meditation.get(server);
                     if(db.systemus)return 0;
                     db.systemus=true;db.setDirty();
-                    server.getPlayerList().broadcastSystemMessage(Component.literal("SYSTEMUS • The One has answered. A new age begins. Monarch attachment is now active.").withColor(0xffce71),false);
+                    Voice.WORLD.say("The One has answered", "**A new age begins.** Every soul may now bear a {+Monarch}.").toAll(server);
                     for(var player:server.getPlayerList().getPlayers()){Meditation.journal(player);Energy.sync(player);}return 1;
                 }))
                 .then(literal("dormant").requires(c->c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c->{

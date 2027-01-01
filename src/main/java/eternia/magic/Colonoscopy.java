@@ -1,6 +1,6 @@
 package eternia.magic;
 
-import eternia.text.Emphasis;
+import eternia.text.Voice;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -61,7 +61,7 @@ public final class Colonoscopy {
         if (sick) p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 0));
         String report = seen == 1 && !greater ? last : seen + (seen == 1 ? " patient" : " patients") + (greater ? ", {+" + flushed + (flushed == 1 ? " effect" : " effects") + " flushed}" : "") + ", {+" + found + (found == 1 ? " thing" : " things") + " found}";
         // In chat: a skill that levels up writes over the line above the hotbar.
-        p.sendSystemMessage(Emphasis.CHAT.of(report + (sick ? "  {-You lost your appetite}" : "")));
+        Voice.SYSTEMUS.say("I have looked. I wish I hadn't", report + (sick ? "  {-You lost your appetite}" : "")).to(p);
     }
 
     /** Good effects without an end belong to what a creature is, so they stay. */

@@ -1,5 +1,6 @@
 package eternia.hunt;
 
+import eternia.text.Voice;
 import eternia.creation.Creation;
 import eternia.creation.WhiteRoom;
 import eternia.fun.Fun;
@@ -137,7 +138,7 @@ public final class Ravens {
         d.putLong("back", now(p) + trip);
         var b = bird(p);
         (b == null ? show(p, Raven.PERCH) : b).leave();
-        p.sendSystemMessage(Emphasis.CHAT.of("{+Quest done!} " + name(d) + " takes the news to the Guild. Your reward is here in **" + trip / 20 + " seconds**."));
+        Voice.GUILD.say("Quest done!", "**" + name(d) + "** is off to the Guild with your proof. {+Your reward is here in " + trip / 20 + " seconds.}").to(p);
         return true;
     }
 
@@ -154,7 +155,7 @@ public final class Ravens {
                 d.remove("fresh");
                 Rewards.give(p, new ItemStack(WHISTLE.get()));
                 Fun.cheer(p, "YOUR OWN RAVEN!", "Use the {+Raven Whistle} to get quests **anywhere**.", 0xb684de);
-                p.sendSystemMessage(Emphasis.CHAT.of("{+The Guild gave you a raven!} It **brings new quests**, **takes the proof** when you finish one, and **comes back with your reward**. **Right-click the whistle** to see your quests. **Sneak + right-click** to send the bird off to rest."));
+                Voice.GUILD.say("This raven is yours now", "It **brings quests** and **fetches your rewards**. **Right-click the whistle** for your quests, **sneak + right-click** to let the bird rest. It bites. That means it likes you.").to(p);
             }
             int paid = 0;
             for (int i = 0; i < Bounties.SLOTS.length; i++) if (d.getIntOr("state" + i, 0) == Bounties.SENT) { Bounties.pay(p, d, i); paid++; }

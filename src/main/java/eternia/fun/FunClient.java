@@ -47,6 +47,7 @@ final class FunClient {
         else if (CHEERS.size() > 2) CHEERS.removeLast();   // never a long queue: the newest matters more
         CHEERS.add(c);
     }
+    static boolean cheering() { return !CHEERS.isEmpty(); }
     static void hint(Coach.Hint h) { hint = h; hintAt = System.currentTimeMillis(); }
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker partial) {

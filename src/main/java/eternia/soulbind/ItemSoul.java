@@ -1,5 +1,6 @@
 package eternia.soulbind;
 
+import eternia.text.Voice;
 import eternia.fun.Fun;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -126,7 +127,7 @@ public final class ItemSoul {
 
     static void say(ServerPlayer p, ItemStack s, int when) {
         var d = data(s);
-        if (d.contains("name")) p.sendSystemMessage(net.minecraft.network.chat.Component.literal("<" + name(s) + "> ").withColor(0x7ff0e0).append(net.minecraft.network.chat.Component.literal(Mood.of(d).lines[when]).withColor(0xe8f6f4)));
+        if (d.contains("name")) Voice.FOLK.say("", Mood.of(d).lines[when]).from(name(s)).icon(s).to(p);
     }
     private static final String[] NAMES = {"Gerald", "Mildred", "Biscuit", "Big Dave", "Sir Pokes", "Ophelia", "Crumb", "Thunder Barry", "Pebble", "Aunt Vex", "Mortimer", "Duchess", "Kevin", "Old Tom", "Clementine", "Grimsby", "Pickles", "Lady Clank", "Bartholomew", "Moss", "Tuesday", "Brunhilda", "Socks", "The Professor"};
 
