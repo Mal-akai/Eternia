@@ -160,6 +160,10 @@ public final class Citizen extends AbstractVillager {
     /** One stroke of work at this place, for a town that builds. */
     public void strike(BlockPos at) { getLookControl().setLookAt(net.minecraft.world.phys.Vec3.atCenterOf(at)); swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true); }
     public void tell(String line) { if (!talking()) say(line, 70); }
+    /** What they do in a practice fight, see {@link eternia.combat.Spar}. */
+    public void spar(int act) { if (isSleeping() || act() == SIT) stand(); partner = null; route.clear(); act(act); }
+    /** Words over their head, whatever they are doing. */
+    public void call(String line, int ticks) { say(line, ticks); }
     boolean roams() { return ROAMS.contains(who.role()); }
     boolean sells() { return Lines.at("roles", who.role()) != null && !Lines.strings(Lines.role(who), "trades").isEmpty(); }
 
@@ -182,6 +186,7 @@ public final class Citizen extends AbstractVillager {
         super.customServerAiStep(l);
         if (bubbleLeft > 0 && --bubbleLeft == 0) entityData.set(BUBBLE, "");
         if (waveLeft > 0 && --waveLeft == 0 && act() == WAVE) act(STAND);
+        if (eternia.combat.Spar.tick(this)) { eternia.combat.Spar.settle(this); return; }
         if (talking()) { attend(); return; }
         if (!made().isEmpty()) { if ((tickCount + getId()) % 20 == 0 && MadeFolk.check(l, this) instanceof String call) stand(l, call); return; }
         if (isTrading()) { getNavigation().stop(); getLookControl().setLookAt(getTradingPlayer(), 30, 30); return; }
@@ -355,7 +360,7 @@ public final class Citizen extends AbstractVillager {
     /** A few words with whoever stands close, when a player is there to hear them. */
     private void gossip(ServerLevel l) {
         if (l.getNearestPlayer(this, 18) == null) return;
-        for (var c : l.getEntitiesOfClass(Citizen.class, getBoundingBox().inflate(4, 1, 4), c -> c != this && c.made().isEmpty() && c.partner == null && !c.talking() && c.route.isEmpty() && !c.isSleeping() && !c.isTrading())) {
+        for (var c : l.getEntitiesOfClass(Citizen.class, getBoundingBox().inflate(4, 1, 4), c -> c != this && c.made().isEmpty() && c.act() < eternia.combat.Spar.READY && c.partner == null && !c.talking() && c.route.isEmpty() && !c.isSleeping() && !c.isTrading())) {
             var all = Lines.lists("exchanges", who.city());
             script = all.get(getRandom().nextInt(all.size())); step = 0; partner = c; c.partner = this; c.script = List.of(); c.step = 0;
             converse(l);
@@ -390,7 +395,7 @@ public final class Citizen extends AbstractVillager {
     static void forget(UUID p) { GREETED.remove(p); }
 
     @Override public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (hand != InteractionHand.MAIN_HAND || act() >= eternia.combat.Spar.READY) return InteractionResult.PASS;   // in a practice fight the button raises the guard
         if (player instanceof ServerPlayer p) Talk.open(p, this);
         return InteractionResult.SUCCESS;
     }
@@ -426,7 +431,7 @@ public final class Citizen extends AbstractVillager {
         return false;
     }
     void slapped(ServerPlayer p) {
-        if (bubbleLeft > 40) return;
+        if (bubbleLeft > 40 || act() >= eternia.combat.Spar.READY) return;
         if (isSleeping()) stand();
         say(getRandom().nextBoolean() ? "Hey! What was that for?!" : "Guards! GUARDS!", 60);
         if (!p.isCreative() && Bonds.points(p, who.key()) > 0) Bonds.add(p, who.key(), -2);

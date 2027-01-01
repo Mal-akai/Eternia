@@ -47,7 +47,7 @@ public final class DemonTest {
         p.setHealth(p.getMaxHealth()); PlayerPoints.fill(p);
     }
     private static float struck(LivingEntity who, net.minecraft.world.damagesource.DamageSource by, float amount) {
-        who.setHealth(who.getMaxHealth()); who.damageCooldownTime = 0;
+        who.setHealth(who.getMaxHealth()); who.damageCooldownTime = 0; if (who instanceof ServerPlayer p) eternia.combat.Clash.fresh(p);
         float before = who.getHealth();
         who.hurtServer((ServerLevel) who.level(), by, amount);
         return before - who.getHealth();

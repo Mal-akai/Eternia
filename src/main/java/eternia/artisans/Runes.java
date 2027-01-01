@@ -135,6 +135,8 @@ final class Runes {
             stack.set(DataComponents.CUSTOM_DATA,CustomData.of(data));name(stack,f);
             tell(p,f.title+" • "+f.cost+" Mana");return;
         }
+        String tired=eternia.combat.Clash.tired(p);
+        if(tired!=null){p.sendOverlayMessage(Component.literal(tired));return;}
         var journal=Meditation.journal(p);long now=Meditation.clock(p);
         boolean gift=stack.is(SCROLL.get());
         var db=Meditation.get(p);
@@ -153,6 +155,7 @@ final class Runes {
         int cost=f.cost+5*(rank-1);
         if(!gift&&!canMagik(p,f,cost)){tell(p,"Need "+cost+" personal Mana and "+supplement(p,f,cost)+" ambient Magikas.");return;}
         if(!manifest(p,f,rank,gift)){tell(p,"No valid target or effect already active.");return;}
+        eternia.combat.Clash.cast(p);
         journal.putLong("ready_"+f,now+f.delay);
         if(gift){
             db.scrolls.remove(id);stack.shrink(1);

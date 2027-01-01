@@ -219,7 +219,7 @@ public final class Guard {
         s.caught = true;
         if (src.getEntity() instanceof ServerPlayer by) Clash.meet(p, by);
         if (parry) { parry(p, s, src); return; }
-        if (Moves.heavy(src)) { smashed(p, Moves.striking()); return; }
+        if (Moves.heavy(src) || Spar.heavy(src)) { smashed(p, Moves.striking()); return; }
         did(p, "guard");
         if (sword(p)) wear(p, s, src, cost(p, src, e.getBlockedDamage()));    // shields hold for as long as vanilla lets them
     }
@@ -231,8 +231,8 @@ public final class Guard {
         p.getCooldowns().addCooldown(shield, SHIELD_DOWN);
         p.stopUsingItem();
         sound(p, SoundEvents.SHIELD_BREAK.value(), 1, .8f);
-        say(p, "**Shield knocked down!** Get away", 0xffe07060); say(by, "**Shield down!** Strike", 0xffeac27c);
-        did(p, "smashed"); did(by, "guard_break");
+        say(p, "**Shield knocked down!** Get away", 0xffe07060); did(p, "smashed");
+        if (by != null) { say(by, "**Shield down!** Strike", 0xffeac27c); did(by, "guard_break"); }
     }
 
     private static float cost(ServerPlayer p, DamageSource src, float damage) {
