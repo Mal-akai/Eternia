@@ -150,7 +150,7 @@ public final class ScienceTest {
             particles(l, a, p);
             garden(l, a, p);
             stars(l, a, p);
-            automation(l, a);
+            automation(l, a); making(l, a);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
@@ -204,6 +204,38 @@ public final class ScienceTest {
         frame.discard();
         for (var q : java.util.List.of(iron, empty, hopper, oven, from)) { box.apply(q).clearContent(); put(l, q, Blocks.AIR); }
         for (int i = 0; i < 6; i++) put(l, b.east(i), Blocks.AIR);
+    }
+
+    /** The Arc Furnace smelts, the Assembler makes what it was shown, and a Blower brings each only what it can use. */
+    private static void making(ServerLevel l, BlockPos a) {
+        var oven = a.above(20); var bench = oven.east(3); var works = new Works(); var real = Works.of(l);
+        java.util.function.Function<BlockPos, net.minecraft.world.Container> box = q -> (net.minecraft.world.Container) l.getBlockEntity(q);
+        for (var q : java.util.List.of(oven, bench)) { put(l, q, q == oven ? Science.ARC_FURNACE.get() : Science.ASSEMBLER.get()); put(l, q.above(), Blocks.DROPPER); put(l, q.below(), Blocks.BARREL); }
+        var furnace = Science.ARC_FURNACE.get(); var maker = Science.ASSEMBLER.get();
+        box.apply(oven.above()).setItem(0, new ItemStack(Items.DIRT)); box.apply(oven.above()).setItem(1, new ItemStack(Items.RAW_IRON, 20));
+        works.charge(oven, 1e6);
+        check(furnace.run(l, oven, works) == 10 && box.apply(oven.below()).countItem(Items.IRON_INGOT) == 10 && box.apply(oven.above()).countItem(Items.DIRT) == 1, "a megawatt smelts 10 a second: " + box.apply(oven.below()).getItem(0));
+        works.charge(oven, 6e4); check(furnace.run(l, oven, works) == 0 && near(works.cut(oven), 6e4, 1), "a little power is saved up");
+        works.charge(oven, 6e4); check(furnace.run(l, oven, works) == 1 && near(works.cut(oven), 2e4, 1), "and used: " + works.cut(oven));
+        for (int i = 0; i < 27; i++) box.apply(oven.below()).setItem(i, new ItemStack(Items.DIRT, 64));
+        works.charge(oven, 1e6); check(furnace.run(l, oven, works) == 0 && works.stored(oven) == 1e6, "a full barrel costs nothing: " + works.stored(oven));
+        check(furnace.wants(l, oven, new ItemStack(Items.RAW_GOLD, 5)) == 5 && furnace.wants(l, oven, new ItemStack(Items.OAK_LOG)) == 0 && furnace.wants(l, oven, new ItemStack(Items.REDSTONE)) == 0, "it asks for raw metal only");
+
+        // Shown an iron door: 6 ingots make 3. Shown an ingot twice: from nuggets, then from a block, or the other way round.
+        check(Automation.Assembler.learn(l, bench, new ItemStack(Items.BEDROCK), real).startsWith("{-") && maker.wants(l, bench, new ItemStack(Items.IRON_INGOT)) == 0, "nobody makes bedrock");
+        String one = Automation.Assembler.learn(l, bench, new ItemStack(Items.IRON_INGOT), real), two = Automation.Assembler.learn(l, bench, new ItemStack(Items.IRON_INGOT), real);
+        check(!one.equals(two) && one.contains("way 1 of"), "two ways to an ingot: " + one + " / " + two);
+        String said = Automation.Assembler.learn(l, bench, new ItemStack(Items.IRON_DOOR), real);
+        check(said.contains("3 Iron Door") && said.contains("6 Iron Ingot"), "what it says: " + said);
+        check(maker.wants(l, bench, new ItemStack(Items.IRON_INGOT, 64)) == 48 && maker.wants(l, bench, new ItemStack(Items.GOLD_INGOT)) == 0, "it asks for eight doors' worth");
+        box.apply(bench.above()).setItem(0, new ItemStack(Items.IRON_INGOT, 13)); works.charge(bench, 2e5);
+        check(maker.run(l, bench, works) == 2 && box.apply(bench.below()).countItem(Items.IRON_DOOR) == 6 && box.apply(bench.above()).countItem(Items.IRON_INGOT) == 1 && near(works.stored(bench), 1e5, 1), "two rounds of doors: " + box.apply(bench.below()).getItem(0) + ", " + works.stored(bench));
+        // A cake gives its buckets back.
+        Automation.Assembler.learn(l, bench, new ItemStack(Items.CAKE), real); var top = box.apply(bench.above()); top.clearContent();
+        int k = 0; for (var x : new net.minecraft.world.item.Item[] {Items.MILK_BUCKET, Items.MILK_BUCKET, Items.MILK_BUCKET}) top.setItem(k++, new ItemStack(x));
+        top.setItem(k++, new ItemStack(Items.SUGAR, 2)); top.setItem(k++, new ItemStack(Items.EGG)); top.setItem(k, new ItemStack(Items.WHEAT, 3));
+        check(maker.run(l, bench, works) == 1 && box.apply(bench.below()).countItem(Items.CAKE) == 1 && box.apply(bench.below()).countItem(Items.BUCKET) == 3 && top.isEmpty(), "cake and three buckets");
+        for (var q : java.util.List.of(oven, bench)) { for (var o : java.util.List.of(q.above(), q.below())) { box.apply(o).clearContent(); put(l, o, Blocks.AIR); } put(l, q, Blocks.AIR); }
     }
 
     /** Shaft power, wheels, the pump, the lathe and the boiler. */

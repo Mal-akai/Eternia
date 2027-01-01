@@ -15,6 +15,16 @@ Author: Claude. Requested by GOD/Noxys.
 - **Ice** leaves snowflakes, **water** curling waves, **lightning** jumping sparks, **earth** banks of dust, **wind** curls, **light** flares, **darkness** shadow flames, **sound** broken rings, **acid** dripping splats, **psychic** spirals, **gravity** ringed planets, **space** shards of sky, **healing** leaves, **punches** a hard white star, and **fire** curling smoke.
 - Dragon breath and shooting stars follow the same rule.
 
+# Machines that smelt and craft for you — 1 Jan 2027
+
+Author: Claude. The second part, before GOD has chosen it: [AUTOMATION.md](AUTOMATION.md).
+
+- **Arc Furnace** (technology Computers): smelts anything a furnace does, **without fuel**. Up to **10 things a second** at 1 MW.
+- **Assembler** (Computers): **use an item on its side and it keeps making that item**. Show it again for another recipe.
+- Put a dropper on top and a barrel underneath. A **Blower brings each machine only what it needs**.
+- Together with the Drill Rig, ore in the ground turns into finished things while you do something else.
+- "Give me the mining machines" in the playtest menu now gives these too.
+
 # Change the land, and the world remembers — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
