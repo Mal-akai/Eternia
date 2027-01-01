@@ -81,6 +81,10 @@ Fitted on 30 Dec 2026 so that **each age comes within reach at the next stage of
 - A dragon file in `config/eternia_dragonkind/dragons` that nobody changed gets the new numbers. One with its own numbers keeps them.
 - **Mythical Beasts** come after the Titan: 40,000 health, 60 attack, for about six full souls. See [MYTHICAL_BEASTS.md](MYTHICAL_BEASTS.md).
 
+## Bosses
+
+Every boss has a level from 1 to 100, fitted to the same growth: 5 is a player without points, 55 one with every rank, 100 a free soul with 10,000 Tao. See [the ladder](BOSSES.md#the-ladder).
+
 ## Dragon weapons, armour and wings
 
 They came from a game with thousands of health. **A dragon sword did 106 damage, enough to kill every player in one blow**, and its cast did up to 480 for 5,000 Mana.

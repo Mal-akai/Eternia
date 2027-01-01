@@ -115,7 +115,7 @@ final class Bestiary {
             + "\n**Where to find it:** at **night** in **swamps, mangrove swamps and pale gardens**. {-Very rare}, and only one lives at a time. It is calm until it hears you within 20 blocks, or you hurt it.",
             Pindrop.HEALTH, facts(Pindrop.HEALTH, number(Pindrop.ATTACK), 0, "Very rare, one at a time", "Calm until it hears you")));
         out.add(new Entry(Section.BOSS, "Rentfree",
-            "**The House Hunter.** A giant hermit crab that wears buildings. While it has a house, {-every hit lands on the house}. The house also fights: the **cottage** throws embers, the **bell** sends rings along the floor (jump), the **teapot** pours boiling tea (walk around it)."
+            "**Level " + eternia.boss.Ladder.RENTFREE + ". The House Hunter.** A giant hermit crab that wears buildings. While it has a house, {-every hit lands on the house}. The house also fights: the **cottage** throws embers, the **bell** sends rings along the floor (jump), the **teapot** pours boiling tea (walk around it)."
             + "\n**How to beat it:** {+break its house, then hit the soft crab}. It takes 50% more damage and runs for one of its **two spare houses**. {+Smash the spare ones first} and it has nowhere to go. Make it dash into a wall to crack its house faster."
             + "\n**Where to find it:** on **beaches**, from the second day on. A message says when one digs itself out. Bring **iron armor and a good sword**. It is a fair fight alone, and gets tougher with every friend."
             + "\n**Prize:** the **Mobile Home**. Hide in a house for 3 seconds and take 80% less damage.",
