@@ -1,3 +1,13 @@
+# A first story for new players: A Light to Carry — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. [STORY.md](STORY.md).
+
+- **New players start with a short story** that shows them around Veyr, about 10 minutes. Nobody leaves the city without a light, so you make your own lantern. Each of the **10 steps teaches one thing**: armour, your power, healing, what happens when you die, the smith, Guild quests.
+- **Homelight, the reward:** hold it up for 5 seconds and it **brings you home to Veyr**, once a day. You never lose it when you die, and it keeps the cold away. Not in a dead zone, and not while something bites you.
+- At the end Garran asks what you want to do first, gives you a tip for it, and **leaves you to it**.
+- It **replaces A Cold Morning** and the Ember Rose. The Empty Box in Ordel stays.
+- **What to do next in a story** no longer waits behind other messages: it comes first, and only the newest one shows.
+
 # Effects drawn like a cartoon — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

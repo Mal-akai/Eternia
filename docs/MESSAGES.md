@@ -37,6 +37,9 @@ Voice.WORLD.say("A mountain smokes", "The volcano to the **south** is awake.").t
 - The first two buttons can be pressed with **X** and **Shift + X** (Answer A Message in the controls), or clicked while
   the chat is open.
 
+- A STORY message without a title, under its own sender, says **what to do now**. It goes ahead of everything that waits, and
+  takes the place of the one before.
+
 ## What stays where it was
 
 - Replies to a command (`sendSuccess`) stay in the chat: whoever types there reads there.
