@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OOO",
+    "VLV",
+    " V "
+  ],
+  "key": {
+    "O": "eternia:living_ore",
+    "V": "eternia:mole_velvet",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:way_up",
+    "count": 1
+  }
+}

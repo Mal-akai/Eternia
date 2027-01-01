@@ -3,11 +3,12 @@
 
 Run: python3 tools/bosses_deep.py [id ...]   (needs Pillow). Built with the kit in tools/sculpt.py.
 """
-import json, math, sys
-from pathlib import Path
+import math
+from PIL import Image
+from boss_kit import ASSETS, Group, cooked, shaped, shapeless
+from bosses_deep_items import ICONS
 from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, clip, eyes, hump, lerp, limbs, ramp, CLAW, IVORY, MOSS, NOSE
 from creatures_deep import shard
-ASSETS = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/eternia'
 S, C, TAU, Z = math.sin, math.cos, math.tau, 'scale'
 
 def ease(t, a, b): x = max(0, min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x)
@@ -135,7 +136,7 @@ def peekaboo():
 def hothead():
     a = Sculpt({'skin': ('scale', ramp('1a0f0e 2f1a17 4a2a22 6b3f30 8f5a42 b57e5c d9aa80')), 'rock': ('plate', ramp('100d10 1f1a1e 322b30 4a4146 675c60 887c7e b0a4a2')), 'belly': ('plate', ramp('6a2c14 94481e c07030 e09a4c f4c47c ffe6b4')), 'sac': ('glow', ramp('b02c04 e05408 ff8420 ffb444 ffe080 fff8d0')), 'lava': ('glow', ramp('a02404 dc4c08 ff8418 ffc040 fff0a0')),
                 'mouth': ('plate', ramp('2c0a0c 541418 882a2a b84c44 dc8070')), 'tongue': ('plate', ramp('7a1828 aa2c3c d85058 f48880 ffc0b0')), 'claw': ('horn', CLAW), 'nose': ('plate', NOSE), 'eye': ('eye', ramp('140602 c03c04 ff9a18 ffd858 fff8c0'))})
-    a.bone('root'); a.bone('body', 'root', (0, 12, 6)); a.bone('head', 'body', (0, 20, -10)); a.bone('jaw', 'head', (0, 16, -8)); a.bone('tongue', 'head', (0, 17, -12)); a.bone('sac', 'body', (0, 12, -14)); a.bone('crater', 'body', (0, 30, 8)); a.bone('lid_{s}', 'head', (11, 30, -14))
+    a.bone('root'); a.bone('body', 'root', (0, 12, 6)); a.bone('head', 'body', (0, 20, -10)); a.bone('jaw', 'head', (0, 16, -8)); a.bone('tongue', 'head', (0, 17, -12)); a.bone('heat', 'body', (0, 12, -14)); a.bone('sac', 'heat', (0, 12, -14)); a.bone('crater', 'body', (0, 30, 8)); a.bone('lid_{s}', 'head', (11, 30, -14))
     a.body('body', [(0, 13, 24, 24, 16), (0, 16.6, 12, 40, 27), (0, 16.6, 0, 42, 27), (0, 15, -12, 34, 21)], 'skin'); a.box('body', [-16, 1.6, -14], [32, 5, 32], 'belly', t=-.6); a.box('body', [-19, 4, -8], [38, 4, 24], 'skin', t=-.8)
     # The mountain: rings of rock up to a crater with lava in it, and streams that found their way down.
     for i, (y, w, l, t) in enumerate(((25, 38, 34, -.1), (29, 31, 28, .1), (33.4, 24, 22, .3), (37.6, 18, 17, .5))): a.leg('crater', (0, y + 2.8, 7), (0, y - 2.6, 7), w, l, 'rock', .1, t=t)
@@ -265,20 +266,51 @@ def deja_vu():
     m['death'] = act(3, {**down(lambda t: 1.6 * e(t)), ('root', R): lambda t: (0, 0, 84 * ease(t, .5, 1.1)), ('root', P): lambda t: (0, 7 * ease(t, .5, 1.1), 0), ('head', R): lambda t: (20 * e(t), 0, 0), ('halo', R): lambda t: (0, 0, 900 * t * t / 3), ('halo', Z): lambda t: (1 + .6 * ease(t, 1.4, 2) - 1.59 * ease(t, 2, 2.6),) * 3, ('body', Z): lambda t: (max(.02, 1 - ease(t, 2.5, 3)),) * 3})
     return a, m
 
-BOSSES = {f.__name__: f for f in (motherlode, peekaboo, hothead, loan_shark, deja_vu)}
-# Every boss has idle, walk, arrive, stunned and death; these borrow a move for one of them.
-ALIAS = {'motherlode': {'arrive': 'rise', 'stunned': 'dazed'}, 'peekaboo': {'arrive': 'peek', 'stunned': 'caught'}, 'hothead': {'arrive': 'hop', 'stunned': 'vent'}, 'loan_shark': {'arrive': 'breach', 'stunned': 'beached'}, 'deja_vu': {'arrive': 'yowl', 'stunned': 'dazed'}}
-def write(path, obj): path.parent.mkdir(parents=True, exist_ok=True); path.write_text(json.dumps(obj, separators=(',', ':')) + '\n')
-def draw(cid):
-    a, moves = BOSSES[cid](); tex, shine = a.sheet(); names = set(a.by)
-    for k, m in moves.items():
-        lost = set(m['bones']) - names; assert not lost - {'jaw', 'ear_l', 'ear_r'}, (cid, k, lost); m['bones'] = {b: v for b, v in m['bones'].items() if b in names}
-    for k, v in ALIAS[cid].items(): moves[k] = moves[v]
-    out = ASSETS / 'textures/entity/boss'; out.mkdir(parents=True, exist_ok=True); tex.save(out / f'{cid}.png', optimize=True)
-    if shine: shine.save(out / f'{cid}_glow.png', optimize=True)
-    write(ASSETS / f'geo/boss/{cid}.geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{'description': {'identifier': f'geometry.eternia.{cid}', 'texture_width': tex.width, 'texture_height': tex.height}, 'bones': a.bones}]})
-    write(ASSETS / f'animations/boss/{cid}.animation.json', {'format_version': '1.8.0', 'animations': moves})
-    return len(a.boxes), tex.size
+# ---------------------------------------------------------------- what each of them needs besides its body
+def with_clips(build, names, more=lambda m: {}):
+    """A boss borrows some of its moves for the clips every boss has; more adds still poses laid over the body."""
+    def made():
+        a, m = build(); m.update({k: m[v] for k, v in names.items()}); m.update(more(m)); return a, m
+    return made
+SEAMS = ('seam_coal', 'seam_red', 'seam_gem')
+worn = lambda m: {'shards': m['stomp'], **{f'wear_{k}': shown(SEAMS, [s for i, s in enumerate(SEAMS) if k >> i & 1]) for k in range(8)}}
+def heats(m): return {f'heat_{k}': clip(1, True, {('heat', Z): (lambda f: lambda t: (1 + f, 1 + f, 1 + 1.4 * f))(k * .05 - .06)}, 1) for k in range(6)}
+def hollow():
+    a, m = peekaboo(); return a, {'idle': m['hide']}
+def ghost():
+    """The cat's echo: the same coat in the End's colours, with every other pixel missing."""
+    im = Image.open(ASSETS / 'textures/entity/boss/deja_vu.png').convert('RGBA'); tones = ramp('1a0a34 34186a 5a2ea4 8a54dc b88cff dcc8ff f4ecff')
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, al = im.getpixel((x, y)); im.putpixel((x, y), (0, 0, 0, 0) if not al or (x + y) % 2 else tones[min(6, round((r * .3 + g * .59 + b * .11) ** .7 / 255 ** .7 * 6 + .8))])
+    im.save(ASSETS / 'textures/entity/boss/deja_vu_echo.png', optimize=True)
 
-if __name__ == '__main__':
-    for cid in sys.argv[1:] or BOSSES: print(cid, *draw(cid))
+G = Group('deep')
+def items(**k): return {i: (name, ICONS[i](), kinds) for i, (name, kinds) in k.items()}
+G.boss('motherlode', 'Motherlode', with_clips(motherlode, {'arrive': 'rise', 'stunned': 'dazed'}, worn),
+    items(nose_that_knows=('The Nose That Knows', 'trophy'), living_ore=('Living Ore', ''), mole_velvet=('Mole Velvet', ''), seam_ripper=('Seam Ripper', 'pickaxes'), way_up=('Way Up', '')),
+    [('nose_that_knows', 1, 1), ('living_ore', 3, 5), ('mole_velvet', 2, 4), ('minecraft:coal', 6, 14), ('minecraft:redstone', 6, 14), ('minecraft:raw_gold', 2, 6), ('minecraft:diamond', 1, 3), ('minecraft:emerald', 1, 2, .5)],
+    [shaped('seam_ripper', ['OOO', 'VSV', ' S '], O='living_ore', V='mole_velvet', S='minecraft:stick'), shaped('way_up', ['OOO', 'VLV', ' V '], O='living_ore', V='mole_velvet', L='minecraft:leather')],
+    repairs={'living_ore': ['living_ore']})
+G.boss('peekaboo', 'Peekaboo', with_clips(peekaboo, {'arrive': 'peek', 'stunned': 'caught'}),
+    items(peekaboo_hands=('Peekaboo Hands', 'trophy'), watchful_stone=('Watchful Stone', ''), borrowed_grin=('Borrowed Grin', ''), turn_around=('Turn Around', 'swords'), boo_horn=('Boo Horn', '')),
+    [('peekaboo_hands', 1, 1), ('watchful_stone', 3, 5), ('borrowed_grin', 1, 2), ('minecraft:cobbled_deepslate', 8, 20), ('minecraft:glow_lichen', 2, 6), ('minecraft:echo_shard', 1, 2, .5), ('minecraft:ender_eye', 1, 2, .5)],
+    [shaped('turn_around', ['W', 'W', 'G'], W='watchful_stone', G='borrowed_grin'), shaped('boo_horn', ['WGW', 'WHW'], W='watchful_stone', G='borrowed_grin', H='minecraft:goat_horn')],
+    props={'hollow_statue': ('Hollow Statue', hollow)}, repairs={'watchful_stone': ['watchful_stone']})
+G.boss('hothead', 'Hothead', with_clips(hothead, {'arrive': 'hop', 'stunned': 'vent'}, heats),
+    items(bottled_temper=('Bottled Temper', 'trophy'), cooled_temper=('Cooled Temper', ''), toad_bellows=('Toad Bellows', ''), boiling_point=('Boiling Point', 'axes'), hothead_chili=('Hothead Chili', '')),
+    [('bottled_temper', 1, 1), ('cooled_temper', 3, 5), ('toad_bellows', 1, 2), ('hothead_chili', 1, 2), ('minecraft:magma_block', 4, 10), ('minecraft:obsidian', 2, 6), ('minecraft:magma_cream', 2, 5), ('minecraft:fire_charge', 2, 6)],
+    [shaped('boiling_point', ['TT', 'TB', ' S'], T='cooled_temper', B='toad_bellows', S='minecraft:blaze_rod'), shapeless('hothead_chili', 'cooled_temper', 'minecraft:magma_cream', 'minecraft:red_mushroom', 'minecraft:cooked_beef', 'minecraft:bowl', count=2)],
+    repairs={'cooled_temper': ['cooled_temper']})
+G.boss('loan_shark', 'Loan Shark', with_clips(loan_shark, {'arrive': 'breach', 'stunned': 'beached'}),
+    items(shady_contract=('Shady Contract', 'trophy'), gold_tooth=('Gold Tooth', ''), repossessed_hide=('Repossessed Hide', ''), interest_rate=('Interest Rate', 'swords'), debt_collector=('Debt Collector', 'hand')),
+    [('shady_contract', 1, 1), ('gold_tooth', 3, 6), ('repossessed_hide', 2, 4), ('minecraft:gold_ingot', 6, 16), ('minecraft:emerald', 2, 6), ('minecraft:gilded_blackstone', 2, 6), ('minecraft:netherite_scrap', 1, 1, .35)],
+    [shaped('interest_rate', ['TT', 'TT', 'HS'], T='gold_tooth', H='repossessed_hide', S='minecraft:stick'), shaped('debt_collector', ['TTT', ' C ', 'HCH'], T='gold_tooth', C='minecraft:iron_chain', H='repossessed_hide')],
+    repairs={'gold_tooth': ['gold_tooth']})
+G.boss('deja_vu', 'Déjà Vu', with_clips(deja_vu, {'arrive': 'yowl', 'stunned': 'dazed'}),
+    items(yesterdays_collar=("Yesterday's Collar", 'trophy'), echo_fur=('Echo Fur', ''), twice_pearl=('Twice Pearl', ''), double_take=('Double Take', 'swords'), leftovers=('Leftovers', '')),
+    [('yesterdays_collar', 1, 1), ('echo_fur', 2, 4), ('twice_pearl', 2, 4), ('leftovers', 2, 4), ('minecraft:ender_pearl', 2, 6), ('minecraft:chorus_fruit', 4, 10), ('minecraft:phantom_membrane', 1, 3), ('minecraft:shulker_shell', 1, 2, .5)],
+    [shaped('double_take', ['P ', 'PP', 'FS'], P='twice_pearl', F='echo_fur', S='minecraft:end_rod'), shapeless('leftovers', 'echo_fur', 'minecraft:chorus_fruit', 'minecraft:cooked_salmon', 'minecraft:cooked_cod', count=4)],
+    repairs={'twice_pearl': ['twice_pearl']})
+
+if __name__ == '__main__': G.main(); ghost()

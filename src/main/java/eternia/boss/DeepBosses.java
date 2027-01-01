@@ -1,8 +1,114 @@
 package eternia.boss;
 
-/** The bosses of caves, the Nether and the End. Each one is made here as a {@link BossSpec}; its fight is a class of its own. */
+import java.util.List;
+import java.util.function.Consumer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+/** The bosses of caves, volcanoes, the Nether and the End. Each one is made here as a {@link BossSpec}; its fight is a class of its own, and what its items do is in {@link DeepGear}. */
 final class DeepBosses {
     private DeepBosses() {}
+    static DeferredItem<? extends Item> SEAM_RIPPER, BOTTLED_TEMPER, YESTERDAYS_COLLAR;
+    static BossSpec.PropType HOLLOW;
+    static DeferredHolder<EntityType<?>, EntityType<DejaVu.Echo>> ECHO;
+    static DeferredHolder<EntityType<?>, EntityType<DeepGear.Glimpse>> GLIMPSE;
+
+    /** An item made from a boss that is used again and again. */
+    private static DeferredItem<BossItem> gadget(BossSpec b, String id, String joke, List<String> lines, int wait, BossItem.Use use) { return b.item(id, p -> new BossItem(p, null, joke, lines, wait, false, use), () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE)); }
+    private static Item.Properties food(int nutrition, float saturation, MobEffectInstance... effects) {
+        var eat = Consumables.defaultFood(); if (effects.length > 0) eat.onConsume(new ApplyStatusEffectsConsumeEffect(List.of(effects)));
+        return new Item.Properties().food(new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).alwaysEdible().build(), eat.build());
+    }
+
     /** Called before the registries close. */
-    static void all() { }
+    static void all() {
+        motherlode(); peekaboo(); hothead(); loanShark(); dejaVu(); DeepGear.register();
+        ECHO = Bosses.ENTITIES.registerEntityType("deja_vu_echo", DejaVu.Echo::new, MobCategory.MISC, b -> b.sized(1.8f, 2.9f).noSave().noSummon().fireImmune().clientTrackingRange(8).updateInterval(1));
+        GLIMPSE = Bosses.ENTITIES.registerEntityType("ore_glimpse", DeepGear.Glimpse::new, MobCategory.MISC, b -> b.noLootTable().sized(0, 0).noSave().noSummon().clientTrackingRange(4).updateInterval(20));
+        if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) DeepClient.install(ModLoadingContext.get().getActiveContainer().getEventBus());
+    }
+
+    private static void motherlode() {
+        var b = BossSpec.of("motherlode", "Motherlode", "The Walking Vein").body(Motherlode::new, 2.7f, 2.7f).color(0xffb040)
+            .arrives(Place.near(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK)).when((w, p, at) -> at.getY() < 45 && !w.canSeeSky(at)), "Something is digging", "**Something big is digging** to the **{way}**. Bring a **pickaxe**.")
+            .codex("A mole as big as a cart, wearing **three seams of ore** it dug through: coal in front, redstone in the middle, diamond at the back. Each seam soaks up part of every hit and gives it an attack.",
+                "**Mine it.** A **pickaxe** chips a seam off in 4 hits, and that stuns it. **Where you stand decides which seam:** front, side or back. Coal gone, no more fire. Redstone gone, no more charge. Diamond gone, no more crystals. When it digs in, **watch the crumbs and step away when they stop.**",
+                "In caves, below height 45.", "**The Nose That Knows** shows the nearest ores through solid rock.", "Caves");
+        b.special("nose_that_knows", "It is still sniffing.", List.of("Use: the nearest ores within 20 blocks", "shine through the rock for 10 seconds.", "Every 60 seconds."), 1200, DeepGear::sniff);
+        b.material("living_ore", Rarity.UNCOMMON, "It rolls back together when nobody looks."); b.material("mole_velvet", Rarity.UNCOMMON, "Softer than anything that lives under a rock should be.");
+        SEAM_RIPPER = b.item("seam_ripper", p -> new Item(p) {
+            @Override public void appendHoverText(ItemStack s, TooltipContext c, net.minecraft.world.item.component.TooltipDisplay d, Consumer<net.minecraft.network.chat.Component> out, net.minecraft.world.item.TooltipFlag f) { BossItem.tell(out, "Two claws on a stick.", List.of("Breaking an ore takes up to 8 more", "of the same vein with it. Sneak to mine one.")); }
+        }, () -> new Item.Properties().pickaxe(new ToolMaterial(net.minecraft.tags.BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1400, 9, 3, 16, BossSpec.mends("living_ore")), 1, -2.8f).rarity(Rarity.RARE));
+        gadget(b, "way_up", "One glove. Five fingers. All of them shovels.", List.of("Use underground: hold still for 3 seconds", "and dig straight up to the surface.", "Every 3 minutes."), 3600, DeepGear::surface);
+    }
+    private static void peekaboo() {
+        var b = BossSpec.of("peekaboo", "Peekaboo", "The Statue That Was Over There").body(Peekaboo::new, 1.9f, 3.9f).color(0x58e4d8)
+            .arrives(Place.near(x -> x.is(BiomeTags.IS_OVERWORLD)).when((w, p, at) -> at.getY() < 8), "Was that statue there before?", "**A statue** stands to the **{way}**. It was not there a moment ago. **Don't blink.**")
+            .codex("A statue with its hands over its eyes. **It only moves while nobody looks.** Looked at, it is stone, and hits hardly mark it.",
+                "**Turn your back, listen for the scrape, then turn round at once.** Caught with its face uncovered, it is helpless for 4 seconds and takes **twice the damage**. If you stare for too long it puts out the light and comes from behind. At half its health it hides between two hollow copies.",
+                "In the deepest caves, below height 8.", "**Peekaboo Hands:** cover your eyes, and nothing can see you.", "Deep caves");
+        HOLLOW = b.prop("hollow_statue", 1.9f, 3.9f, 2, () -> Blocks.DEEPSLATE_TILES, true);
+        b.special("peekaboo_hands", "If you can't see them, they can't see you.", List.of("Use: you are blind and invisible for 4 seconds,", "and monsters forget you. Hitting ends it.", "Every 40 seconds. Bosses are not fooled."), 800, DeepGear::hide);
+        b.material("watchful_stone", Rarity.UNCOMMON, "It blinks when you don't."); b.material("borrowed_grin", Rarity.UNCOMMON, "Somebody will want that back.");
+        b.weapon("turn_around", 9, 1.6, 1200, Rarity.RARE, BossSpec.mends("watchful_stone"), "Made you look.", List.of("Full hits do 4 more damage", "to anyone who is not facing you."), DeepGear::backstab);
+        gadget(b, "boo_horn", "Works on everybody. Once.", List.of("Use: BOO! Enemies within 8 blocks are thrown back,", "slowed, and monsters lose track of you.", "Every 30 seconds."), 600, DeepGear::boo);
+    }
+    private static void hothead() {
+        var b = BossSpec.of("hothead", "Hothead", "The Boiling Toad").body(Hothead::new, 2.7f, 2.6f).fireproof().color(0xff8a1c)
+            .arrives(Place.near(x -> x.is(BiomeTags.IS_OVERWORLD)).when((w, p, at) -> eternia.world.Volcanoes.near(w, at, 260) && at.getY() > 50), "The mountain croaked", "**Something hot and very cross** sits to the **{way}**.")
+            .codex("A toad with a volcano on its back and no patience at all. **Every hit heats it up.** Cold, it shrugs off a good part of each hit. **Hot, it takes nearly twice as much.** At the boil it **blows up**.",
+                "**Hit, count, stop.** Watch its temper bar: fight while it is yellow, **stop when it turns red**, wait a moment, go on. Hammering the button ends in an explosion that reaches 8 blocks. **Dodge** or **parry** it, and the toad is spent and stunned. Rain and water cool it faster.",
+                "Near volcanoes.", "**Bottled Temper** keeps the damage you take and throws it back at everyone around you.", "Volcanoes");
+        BOTTLED_TEMPER = b.item("bottled_temper", p -> new BossItem(p, null, "Shake well.", List.of("Carried: fills up with the damage you take.", "Use: throws it all at the enemies", "within 6 blocks. Every 20 seconds."), 400, false, DeepGear::uncork) {
+            @Override public boolean isBarVisible(ItemStack s) { return DeepGear.temper(s) > 0; }
+            @Override public int getBarWidth(ItemStack s) { return Math.round(13 * DeepGear.temper(s) / DeepGear.BOTTLE); }
+            @Override public int getBarColor(ItemStack s) { return 0xff8a1c; }
+        }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+        b.material("cooled_temper", Rarity.UNCOMMON, "It said it was fine. It was not fine."); b.material("toad_bellows", Rarity.UNCOMMON, "Squeeze it and it swears.");
+        b.weapon("boiling_point", 11, 1.1, 1300, Rarity.RARE, BossSpec.mends("cooled_temper"), "It was calm when you picked it up.", List.of("Every 5th full hit in a row bursts into flames", "and burns everything around the target."), DeepGear::boil);
+        b.item("hothead_chili", p -> new BossItem(p, null, "The bowl is the mild part.", List.of("Fire Resistance for 6 minutes,", "Strength for 1 minute."), 0, false, null), () -> food(9, .8f, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 7200), new MobEffectInstance(MobEffects.STRENGTH, 1200)).rarity(Rarity.RARE));
+    }
+    private static void loanShark() {
+        var b = BossSpec.of("loan_shark", "Loan Shark", "He Knows Where You Live").body(LoanShark::new, 2.6f, 2.4f).in(Level.NETHER).fireproof().color(0xffd040)
+            .arrives(Place.near(x -> x.is(BiomeTags.IS_NETHER)), "You have a payment due", "**A fin in the ground** is coming from the **{way}**. It wears a hat.")
+            .codex("A shark in a hat that **swims through solid ground**. The health it bites off is only **a loan**.",
+                "**Hit it within 10 seconds and you get the health back.** Too late, and it keeps it with interest. Nothing reaches it while only the fin shows. **Guard its bite** and it lies on dry land, helpless. Parry it for even longer. When it leaps, dodge: that one goes through a guard.",
+                "Anywhere in the Nether.", "**Shady Contract:** 6 hearts right now. Pay them back later, or by hitting things.", "The Nether");
+        b.special("shady_contract", "Nobody has ever read page two.", List.of("Use: heals 6 hearts at once. You then owe 7:", "half a heart goes every 2 seconds, and your", "hits pay it off. Every 90 seconds."), 1800, DeepGear::sign);
+        b.material("gold_tooth", Rarity.UNCOMMON, "It bit the last dentist."); b.material("repossessed_hide", Rarity.UNCOMMON, "It used to belong to somebody who was late.");
+        b.weapon("interest_rate", 9.5, 1.5, 1300, Rarity.RARE, BossSpec.mends("gold_tooth"), "Small print on every tooth.", List.of("Each full hit on an enemy", "heals you by half a heart."), DeepGear::interest);
+        gadget(b, "debt_collector", "It always finds you.", List.of("Use: hooks whoever you look at within 16 blocks", "and pulls them to you. Something too heavy", "pulls you instead. Every 10 seconds."), 200, DeepGear::collect);
+    }
+    private static void dejaVu() {
+        var b = BossSpec.of("deja_vu", "Déjà Vu", "The Cat That Walked Past Twice").body(DejaVu::new, 1.9f, 2.9f).in(Level.END).color(0xb060ff)
+            .arrives(Place.near(x -> x.is(BiomeTags.IS_END)).when((w, p, at) -> at.getX() * (double) at.getX() + at.getZ() * (double) at.getZ() > 600 * 600), "Didn't that cat just walk past?", "**A black cat** walked past to the **{way}**. Then it walked past again.")
+            .codex("A cat as tall as a horse. **Everything it does happens twice:** 3 seconds after each attack, an **echo** makes the same one in the same place.",
+                "**Remember where it struck, and don't stand there 3 seconds later.** Your own hits land twice as well, so keep hitting. Dodge, guard or parry **an attack and then its echo**, and it trips over the difference and is stunned.",
+                "On the outer islands of the End.", "**Yesterday's Collar** takes you back to where you were 5 seconds ago, as healthy as you were.", "The End");
+        YESTERDAYS_COLLAR = b.special("yesterdays_collar", "You have worn this before.", List.of("Use: go back to where you were 5 seconds ago,", "with the health you had then.", "Every 90 seconds. Keep it with you."), 1800, DeepGear::back);
+        b.material("echo_fur", Rarity.UNCOMMON, "You pet it and feel it again a moment later."); b.material("twice_pearl", Rarity.UNCOMMON, "There is one of it. There is one of it.");
+        b.weapon("double_take", 7.5, 1.9, 1200, Rarity.RARE, BossSpec.mends("twice_pearl"), "Hits first. Hits first.", List.of("Full hits land again one second later", "for 3.5 damage."), DeepGear::twice);
+        b.item("leftovers", p -> new BossItem(p, null, "Didn't you just eat this?", List.of("Half of the time it is still there", "after you have eaten it."), 0, false, null) {
+            @Override public ItemStack finishUsingItem(ItemStack s, Level level, LivingEntity e) { ItemStack was = s.copy(), left = super.finishUsingItem(s, level, e); return !level.isClientSide() && e instanceof ServerPlayer p && !p.isCreative() && level.getRandom().nextBoolean() ? was : left; }
+        }, () -> food(7, .8f).stacksTo(16).rarity(Rarity.RARE));
+    }
 }

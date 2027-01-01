@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    " C ",
+    "HCH"
+  ],
+  "key": {
+    "T": "eternia:gold_tooth",
+    "C": "minecraft:iron_chain",
+    "H": "eternia:repossessed_hide"
+  },
+  "result": {
+    "id": "eternia:debt_collector",
+    "count": 1
+  }
+}

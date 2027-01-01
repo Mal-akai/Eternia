@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "eternia:turn_around",
+    "eternia:interest_rate",
+    "eternia:double_take"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cooled_temper",
+    "minecraft:magma_cream",
+    "minecraft:red_mushroom",
+    "minecraft:cooked_beef",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "eternia:hothead_chili",
+    "count": 2
+  }
+}

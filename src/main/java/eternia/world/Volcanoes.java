@@ -88,6 +88,8 @@ public final class Volcanoes {
     }
     static void load(ListTag list, List<Site> into) { for (var t : list) if (t instanceof CompoundTag c) into.add(Site.load(c)); }
     static ListTag save(List<Site> all) { ListTag l = new ListTag(); for (Site s : all) l.add(s.save()); return l; }
+    /** Whether there is a volcano, awake or asleep, within so many blocks. */
+    public static boolean near(ServerLevel l, net.minecraft.core.BlockPos p, double within) { return nearest(l, p, within) != null; }
     static List<Site> sites(ServerLevel l) { return Seasons.state(l).volcanoes; }
 
     static Site nearest(ServerLevel l, BlockPos p, double within) {
