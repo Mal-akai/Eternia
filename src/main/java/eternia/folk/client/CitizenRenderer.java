@@ -46,8 +46,8 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
             if (page.with(c) && c.getMainHandItem().isDamageableItem()) { s.rightHandItemState.clear(); s.leftHandItemState.clear(); }   // a hammer or a spear would hide their face in the portrait
         }
         if (c.isSleeping()) { s.packed |= Wardrobe.ASLEEP; s.rightHandItemState.clear(); s.leftHandItemState.clear(); }
-        String waits = net.minecraft.client.Minecraft.getInstance().player == null ? "" : eternia.story.Story.target(net.minecraft.client.Minecraft.getInstance().player);
-        s.story = !waits.isEmpty() && s.distanceToCameraSq < MARKED && !(net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) && eternia.folk.StoryTalk.is(c, waits);
+        var me = net.minecraft.client.Minecraft.getInstance().player;
+        s.story = me != null && s.distanceToCameraSq < MARKED && !(net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) && eternia.story.Story.targets(me).stream().anyMatch(id -> eternia.folk.StoryTalk.is(c, id));
         if (!s.bubble.isEmpty()) s.nameTag = null;   // one thing at a time over their head
     }
     /** Names from close by and never through a wall, or a street would be nothing but names. */

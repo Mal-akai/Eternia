@@ -2,6 +2,7 @@ package eternia.story;
 
 import eternia.city.Capital;
 import eternia.city.Citizens;
+import eternia.city.town.Town;
 import eternia.creature.Creatures;
 import eternia.economy.Money;
 import eternia.folk.StoryTalk;
@@ -79,174 +80,201 @@ public final class Story {
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("eternia");
-    /** "chapter" and "step" by number, "begun", "n" and "mask" (how far the step is), "beat" (from 1, in a scene), "picks" (answers by step). */
+    /** Per story "chapter" and "step" by number, "begun", "n" and "mask" (how far the step is), "beat" (from 1, in a scene), "picks" (answers by step); and "focus". */
     private static final Supplier<AttachmentType<CompoundTag>> DATA = ATTACHMENTS.register("story",
         () -> AttachmentType.builder(() -> new CompoundTag()).serialize(CompoundTag.CODEC.fieldOf("story")).copyOnDeath().sync((holder, to) -> holder == to, ByteBufCodecs.COMPOUND_TAG).build());
     public static final DeferredItem<Item> ROSE = ITEMS.registerItem("ember_rose", EmberRose::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
 
-    /** Client to server: show me the way. */
-    public record Way() implements CustomPacketPayload {
+    /** Client to server: show me the way of this story. */
+    public record Way(String tale) implements CustomPacketPayload {
         public static final Type<Way> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "story_way"));
-        static final StreamCodec<io.netty.buffer.ByteBuf, Way> CODEC = StreamCodec.unit(new Way());
+        static final StreamCodec<io.netty.buffer.ByteBuf, Way> CODEC = ByteBufCodecs.stringUtf8(64).map(Way::new, Way::tale);
         @Override public Type<Way> type() { return TYPE; }
     }
 
     /** When the next moment of a scene comes, and who held sneak a tick ago. */
-    private static final Map<UUID, Long> BEATS = new HashMap<>();
+    private static final Map<String, Long> BEATS = new HashMap<>();
+    private static String key(Player p, Plot.Tale tale) { return p.getUUID() + tale.id(); }
     private static final Map<UUID, Boolean> DOWN = new HashMap<>();
     private static final Map<String, List<BlockPos>> TRAILS = new HashMap<>();
     /** Launch test only: where things are, in a world without Veyr. */
     public static Function<String, BlockPos> stage;
     /** Launch test only: what a few seconds of play do, without waiting for a scene. */
-    public static void pass(ServerPlayer p) { p.tickCount = 0; BEATS.replace(p.getUUID(), 0L); tick(p); fights(p.level()); }
+    public static void pass(ServerPlayer p) { p.tickCount = 0; for (var t : Plot.TALES) BEATS.replace(key(p, t), 0L); tick(p); fights(p.level()); }
 
     public static void register(IEventBus bus) {
         ATTACHMENTS.register(bus);
         ITEMS.register(bus);
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(Way.TYPE, Way.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) way(p); }));
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(Way.TYPE, Way.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) for (var t : Plot.TALES) if (t.id().equals(m.tale())) { if (begun(p, t)) focus(p, t); way(p, t); } }));
         var game = NeoForge.EVENT_BUS;
         game.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) tick(p); });
         game.addListener((ServerTickEvent.Post e) -> { if (e.getServer().getTickCount() % 20 == 0) fights(e.getServer().overworld()); });
         game.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity().entityTags().contains(FOE) && e.getEntity().level() instanceof ServerLevel l) beaten(l, e.getEntity()); });
         game.addListener((EntityJoinLevelEvent e) -> { if (e.loadedFromDisk() && e.getEntity().entityTags().contains(FOE)) e.setCanceled(true); });
-        game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { BEATS.remove(e.getEntity().getUUID()); DOWN.remove(e.getEntity().getUUID()); });
+        game.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { for (var t : Plot.TALES) BEATS.remove(key(e.getEntity(), t)); DOWN.remove(e.getEntity().getUUID()); });
         game.addListener(Story::commands);
         TestMenu.add("World", "Story: next step", "Finishes the step you are on, with everything it gives.", "story admin next", TestMenu.CLOSE);
-        TestMenu.add("World", "Story: start over", "Forgets the whole story, and starts chapter 1.", "story admin reset", TestMenu.CLOSE);
+        TestMenu.add("World", "Story: start over", "Forgets every story, and starts chapter 1.", "story admin reset", TestMenu.CLOSE);
+        for (var t : Plot.TALES) if (t.side()) TestMenu.add("World", "Side story: " + t.chapters().getFirst().title(), "In " + Town.called(t.chapters().getFirst().city()) + ". Starts it over.", "story admin side " + t.id(), TestMenu.CLOSE);
     }
 
     // ---- where a player is. Works on both sides; a client only knows its own ----
 
-    private static CompoundTag data(Player p) { return p.getData(DATA); }
-    public static int chapterNumber(Player p) { return data(p).getIntOr("chapter", 0); }
+    private static CompoundTag data(Player p, Plot.Tale tale) { return p.getData(DATA).getCompoundOrEmpty(tale.id()); }
+    public static int chapterNumber(Player p, Plot.Tale tale) { return data(p, tale).getIntOr("chapter", 0); }
     /** The chapter a player is in or can begin, or null after the last one. */
-    public static Plot.Chapter chapter(Player p) { int c = chapterNumber(p); return c < Plot.CHAPTERS.size() ? Plot.CHAPTERS.get(c) : null; }
-    public static boolean begun(Player p) { return data(p).getBooleanOr("begun", false); }
-    public static int stepNumber(Player p) { return data(p).getIntOr("step", 0); }
+    public static Plot.Chapter chapter(Player p, Plot.Tale tale) { int c = chapterNumber(p, tale); return c < tale.chapters().size() ? tale.chapters().get(c) : null; }
+    /** Whether a player has done anything of this chapter. A side story can be taken up without it. */
+    public static boolean begun(Player p, Plot.Tale tale) { return data(p, tale).getBooleanOr("begun", false); }
+    public static int stepNumber(Player p, Plot.Tale tale) { return data(p, tale).getIntOr("step", 0); }
     /** The step a player is on, or null outside a chapter. */
-    public static Plot.Step step(Player p) { var c = chapter(p); int s = stepNumber(p); return c != null && begun(p) && s < c.steps().size() ? c.steps().get(s) : null; }
+    public static Plot.Step step(Player p, Plot.Tale tale) { var c = chapter(p, tale); int s = stepNumber(p, tale); return c != null && (tale.side() || begun(p, tale)) && s < c.steps().size() ? c.steps().get(s) : null; }
     /** The step is done and its scene is playing. */
-    public static boolean watching(Player p) { return data(p).getIntOr("beat", 0) > 0; }
+    public static boolean watching(Player p, Plot.Tale tale) { return data(p, tale).getIntOr("beat", 0) > 0; }
     /** What a player can do something about just now, or null. */
-    private static Plot.Step now(Player p) { return watching(p) ? null : step(p); }
+    private static Plot.Step now(Player p, Plot.Tale tale) { return watching(p, tale) ? null : step(p, tale); }
     /** How much of the step is done. */
-    public static int count(Player p) { var s = step(p); return s == null ? 0 : s.kind().equals("trail") ? Integer.bitCount(data(p).getIntOr("mask", 0)) : data(p).getIntOr("n", 0); }
-    public static String pick(Player p, String step) { return data(p).getCompoundOrEmpty("picks").getStringOr(step, ""); }
-    /** The person of Veyr to talk to now, by their id, or "". */
-    public static String target(Player p) { var s = now(p); return s != null && s.kind().equals("talk") ? s.to() : ""; }
+    public static int count(Player p, Plot.Tale tale) { var s = step(p, tale); return s == null ? 0 : s.kind().equals("trail") ? Integer.bitCount(data(p, tale).getIntOr("mask", 0)) : data(p, tale).getIntOr("n", 0); }
+    public static String pick(Player p, Plot.Tale tale, String step) { return data(p, tale).getCompoundOrEmpty("picks").getStringOr(step, ""); }
+    /** The story that waits at this person of a city, by their id, the main one first; or null. */
+    public static Plot.Tale waits(Player p, String who) {
+        for (var t : Plot.TALES) { var s = now(p, t); if (s != null && s.kind().equals("talk") && s.to().equals(who)) return t; }
+        return null;
+    }
+    /** Everyone a story waits at, by their ids. */
+    public static List<String> targets(Player p) { return Plot.TALES.stream().map(t -> now(p, t)).filter(s -> s != null && s.kind().equals("talk")).map(Plot.Step::to).toList(); }
     /** What is done, including the step whose scene is playing. */
-    public static boolean done(Player p, String step) {
-        int c = chapterNumber(p);
-        for (int i = 0; i < Plot.CHAPTERS.size() && i <= c; i++) { var steps = Plot.CHAPTERS.get(i).steps(); for (int k = 0; k < steps.size(); k++) if (steps.get(k).id().equals(step)) return i < c || k < stepNumber(p) || k == stepNumber(p) && watching(p); }
+    public static boolean done(Player p, Plot.Tale tale, String step) {
+        int c = chapterNumber(p, tale);
+        for (int i = 0; i < tale.chapters().size() && i <= c; i++) { var steps = tale.chapters().get(i).steps(); for (int k = 0; k < steps.size(); k++) if (steps.get(k).id().equals(step)) return i < c || k < stepNumber(p, tale) || k == stepNumber(p, tale) && watching(p, tale); }
         return false;
     }
+    /** The story the lights lead along: the one last taken up, as long as it goes on. */
+    public static Plot.Tale focus(Player p) {
+        String id = p.getData(DATA).getStringOr("focus", "");
+        for (var t : Plot.TALES) if (t.id().equals(id) && begun(p, t)) return t;
+        return Plot.MAIN;
+    }
+    private static void focus(ServerPlayer p, Plot.Tale tale) { if (focus(p) == tale) return; var t = p.getData(DATA).copy(); t.putString("focus", tale.id()); p.setData(DATA, t); }
     /** Something this person says because of what the player did, or null. */
     public static String echo(ServerPlayer p, String who) {
-        var fit = Plot.ECHOES.getOrDefault(who, List.of()).stream().filter(e -> done(p, e.after()) && (e.pick().isEmpty() || e.pick().equals(pick(p, e.after())))).toList();
+        var fit = Plot.ECHOES.getOrDefault(who, List.of()).stream().filter(e -> Plot.TALES.stream().anyMatch(t -> done(p, t, e.after()) && (e.pick().isEmpty() || e.pick().equals(pick(p, t, e.after()))))).toList();
         return fit.isEmpty() ? null : fit.get(p.getRandom().nextInt(fit.size())).say();
     }
-    private static void save(ServerPlayer p, java.util.function.Consumer<CompoundTag> change) { var t = data(p).copy(); change.accept(t); p.setData(DATA, t); }
-    public static void forget(ServerPlayer p) { p.removeData(DATA); BEATS.remove(p.getUUID()); DOWN.remove(p.getUUID()); }
+    private static void save(ServerPlayer p, Plot.Tale tale, java.util.function.Consumer<CompoundTag> change) { var all = p.getData(DATA).copy(); var t = all.getCompoundOrEmpty(tale.id()).copy(); change.accept(t); all.put(tale.id(), t); p.setData(DATA, all); }
+    public static void forget(ServerPlayer p) { p.removeData(DATA); for (var t : Plot.TALES) BEATS.remove(key(p, t)); DOWN.remove(p.getUUID()); }
+    public static final DeferredItem<Item> LOAF = ITEMS.registerItem("barrow_loaf", BarrowLoaf::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(10).saturationModifier(.9f).build()));
     public static boolean holdsRose(Player p) { return p.getMainHandItem().is(ROSE.get()) || p.getOffhandItem().is(ROSE.get()); }
 
     // ---- a step is done ----
 
     /** Begins the chapter that waits for this player. */
-    static void begin(ServerPlayer p) {
-        var c = chapter(p); if (c == null || begun(p)) return;
-        save(p, t -> t.putBoolean("begun", true));
+    static void begin(ServerPlayer p, Plot.Tale tale) {
+        var c = chapter(p, tale); if (c == null || begun(p, tale)) return;
+        save(p, tale, t -> t.putBoolean("begun", true));
         Fun.cheer(p, c.title().toUpperCase(java.util.Locale.ROOT), c.about(), GOLD);
-        p.sendSystemMessage(Emphasis.CHAT.of("**Chapter " + (chapterNumber(p) + 1) + ": " + c.title() + ".** " + c.about()));
+        p.sendSystemMessage(Emphasis.CHAT.of("**Chapter " + (chapterNumber(p, tale) + 1) + ": " + c.title() + ".** " + c.about()));
         sound(p, SoundEvents.BELL_BLOCK, .6f, .7f);
-        goal(p);
+        goal(p, tale);
     }
     /** Finishes the step of this name, if the player is on it. {@code pick} is their answer, or "". */
-    public static void finish(ServerPlayer p, String id, String pick) {
-        var s = now(p); if (s == null || !s.id().equals(id)) return;
-        save(p, t -> {
-            t.remove("n"); t.remove("mask");
+    public static void finish(ServerPlayer p, Plot.Tale tale, String id, String pick) {
+        var s = now(p, tale); if (s == null || !s.id().equals(id)) return;
+        if (!begun(p, tale)) {   // a side story begins with the first word about it
+            var c = chapter(p, tale);
+            Fun.cheer(p, c.title().toUpperCase(java.util.Locale.ROOT), c.about(), GOLD);
+            p.sendSystemMessage(Emphasis.CHAT.of("**A side story: " + c.title() + ".** " + c.about()));
+        }
+        save(p, tale, t -> {
+            t.putBoolean("begun", true); t.remove("n"); t.remove("mask");
             if (!pick.isEmpty()) { var picks = t.getCompoundOrEmpty("picks").copy(); picks.putString(id, pick); t.put("picks", picks); }
             if (!s.scene().isEmpty()) t.putInt("beat", 1);
         });
+        focus(p, tale);
         if (!s.gives().isEmpty()) Rewards.give(p, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(s.gives()))));
         sound(p, SoundEvents.EXPERIENCE_ORB_PICKUP, .5f, 1.4f);
-        if (s.scene().isEmpty()) advance(p); else BEATS.put(p.getUUID(), p.level().getGameTime() + s.scene().getFirst().after());
+        if (s.scene().isEmpty()) advance(p, tale); else BEATS.put(key(p, tale), p.level().getGameTime() + s.scene().getFirst().after());
     }
-    private static void advance(ServerPlayer p) {
-        var c = chapter(p); if (c == null) return;
-        boolean last = stepNumber(p) + 1 >= c.steps().size();
-        save(p, t -> {
+    private static void advance(ServerPlayer p, Plot.Tale tale) {
+        var c = chapter(p, tale); if (c == null) return;
+        boolean last = stepNumber(p, tale) + 1 >= c.steps().size();
+        save(p, tale, t -> {
             t.remove("beat");
             if (last) { t.putInt("chapter", t.getIntOr("chapter", 0) + 1); t.putInt("step", 0); t.remove("begun"); }
             else t.putInt("step", t.getIntOr("step", 0) + 1);
         });
-        if (!last) { goal(p); return; }
+        if (!last) { goal(p, tale); return; }
         Money.reward(p, c.coins());
         Bounties.esteem(p, c.guild());
         Rewards.give(p, Rewards.satchel(Rewards.Tier.valueOf(c.satchel())));
-        Fun.cheer(p, "CHAPTER " + chapterNumber(p) + " DONE!", "**" + c.title() + "**", GOLD);
-        p.sendSystemMessage(Emphasis.CHAT.of("**Chapter done: " + c.title() + "!** {+You got " + Money.format(c.coins()) + ", " + c.guild() + " Guild points and a satchel.}"));
-        if (chapter(p) == null) p.sendSystemMessage(Emphasis.CHAT.of(Plot.NEXT));
+        Fun.cheer(p, tale.side() ? "STORY DONE!" : "CHAPTER " + chapterNumber(p, tale) + " DONE!", "**" + c.title() + "**", GOLD);
+        p.sendSystemMessage(Emphasis.CHAT.of((tale.side() ? "**Story done: " : "**Chapter done: ") + c.title() + "!** {+You got " + Money.format(c.coins()) + ", " + c.guild() + " Guild points and a satchel.}"));
+        if (!tale.side() && chapter(p, tale) == null) p.sendSystemMessage(Emphasis.CHAT.of(Plot.NEXT));
         String name = p.getGameProfile().name();
-        eternia.land.Chronicle.first(p, "story:" + c.id(), "**" + name + "** was the **first** to hear what knocks under Veyr.", "first heard what knocks under Veyr");
+        eternia.land.Chronicle.first(p, "story:" + c.id(), "**" + name + "** was the **first** to " + c.deed() + ".", c.brief());
     }
     /** What to do now, with a button that lights the way. */
-    private static void goal(ServerPlayer p) {
-        var s = step(p); if (s == null) return;
+    private static void goal(ServerPlayer p, Plot.Tale tale) {
+        var s = step(p, tale); if (s == null) return;
         p.sendSystemMessage(Emphasis.CHAT.of("**Story:** ").append(Emphasis.CHAT.of(s.goal())).append(" ")
             .append(Component.literal("[SHOW ME THE WAY]").withStyle(x -> x.withBold(true).withColor(0x6fe08a).withClickEvent(new ClickEvent.RunCommand("/story")))));
     }
-    private static void more(ServerPlayer p, Plot.Step s, String what) {
-        int n = count(p);
-        if (n >= s.count()) finish(p, s.id(), ""); else p.sendOverlayMessage(Emphasis.CHAT.of("**" + n + " of " + s.count() + "** " + what));
+    private static void more(ServerPlayer p, Plot.Tale tale, Plot.Step s, String what) {
+        int n = count(p, tale);
+        if (n >= s.count()) finish(p, tale, s.id(), ""); else p.sendOverlayMessage(Emphasis.CHAT.of("**" + n + " of " + s.count() + "** " + what));
     }
 
     // ---- every tick ----
 
     private static void tick(ServerPlayer p) {
         if (!p.hasData(DATA) && p.tickCount % 40 != 0 || p.isSpectator() || !p.isAlive()) return;
-        if (watching(p)) { scene(p); return; }
-        var s = step(p);
+        for (var t : Plot.TALES) tick(p, t);
+    }
+    private static void tick(ServerPlayer p, Plot.Tale tale) {
+        if (watching(p, tale)) { scene(p, tale); return; }
+        var s = step(p, tale);
+        var c = chapter(p, tale);
         if (s == null) {
-            if (p.tickCount % 40 == 0 && p.tickCount > SETTLED && !eternia.dev.Mock.is(p) && !Boolean.getBoolean("eternia.smoke") && chapter(p) != null && !eternia.creation.Creation.pending(p) && inVeyr(p)) begin(p);
+            if (p.tickCount % 40 == 0 && p.tickCount > SETTLED && !eternia.dev.Mock.is(p) && !Boolean.getBoolean("eternia.smoke") && c != null && !eternia.creation.Creation.pending(p) && inside(p, c.city())) begin(p, tale);
             return;
         }
         var l = p.level();
         switch (s.kind()) {
-            case "trail" -> { if (p.tickCount % 10 == 0 && here(p)) {
-                var spots = trail(l, s);
+            case "trail" -> { if (p.tickCount % 10 == 0 && here(p, c.city())) {
+                var spots = trail(l, c.city(), s); boolean frost = !s.trace().equals("grain");
+                var dust = frost ? ParticleTypes.SNOWFLAKE : new net.minecraft.core.particles.DustParticleOptions(0xe8c052, 1.3f);
                 for (int i = 0; i < spots.size(); i++) {
-                    if ((data(p).getIntOr("mask", 0) >> i & 1) > 0) continue;
+                    if ((data(p, tale).getIntOr("mask", 0) >> i & 1) > 0) continue;
                     var at = Vec3.atBottomCenterOf(spots.get(i));
                     double d = at.distanceToSqr(p.position());
                     if (d < SPOT * SPOT) {
                         int bit = 1 << i;
-                        save(p, t -> t.putInt("mask", t.getIntOr("mask", 0) | bit));
-                        sound(p, SoundEvents.GLASS_BREAK, .6f, 1.5f);
-                        l.sendParticles(p, ParticleTypes.SNOWFLAKE, true, true, at.x, at.y + .3, at.z, 40, .6, .3, .6, .08);
-                        more(p, s, "cold spots found");
+                        save(p, tale, t -> t.putInt("mask", t.getIntOr("mask", 0) | bit));
+                        sound(p, frost ? SoundEvents.GLASS_BREAK : SoundEvents.CROP_BREAK, .8f, 1.5f);
+                        l.sendParticles(p, dust, true, true, at.x, at.y + .3, at.z, 40, .6, .3, .6, .08);
+                        more(p, tale, s, frost ? "cold spots found" : "heaps of grain found");
                         return;
                     }
-                    if (d < 64 * 64) { l.sendParticles(p, ParticleTypes.SNOWFLAKE, true, true, at.x, at.y + .2, at.z, 14, .8, .1, .8, .01); l.sendParticles(p, ParticleTypes.END_ROD, true, true, at.x, at.y + 1.4, at.z, 3, .1, .8, .1, 0); }
+                    if (d < 64 * 64) { l.sendParticles(p, dust, true, true, at.x, at.y + .2, at.z, 14, .8, .1, .8, .01); l.sendParticles(p, ParticleTypes.END_ROD, true, true, at.x, at.y + 1.4, at.z, 3, .1, .8, .1, 0); }
                 }
             } }
-            case "go" -> { if (p.tickCount % 10 == 0 && near(p, s, DOOR)) finish(p, s.id(), ""); }
+            case "go" -> { if (p.tickCount % 10 == 0 && near(p, c.city(), s, DOOR)) finish(p, tale, s.id(), ""); }
             case "knock" -> {
                 boolean down = p.isShiftKeyDown(), was = Boolean.TRUE.equals(DOWN.put(p.getUUID(), down));
-                if (down && !was && near(p, s, DOOR)) {
-                    save(p, t -> t.putInt("n", t.getIntOr("n", 0) + 1));
+                if (down && !was && near(p, c.city(), s, DOOR)) {
+                    save(p, tale, t -> t.putInt("n", t.getIntOr("n", 0) + 1));
                     sound(p, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, .5f, 1.2f);
-                    more(p, s, "knocks");
+                    more(p, tale, s, "knocks");
                 }
             }
             default -> { }
         }
     }
-    private static void scene(ServerPlayer p) {
-        var s = step(p); long now = p.level().getGameTime();
-        int at = data(p).getIntOr("beat", 1) - 1;
-        if (s == null || at >= s.scene().size()) { advance(p); return; }
-        if (now < BEATS.computeIfAbsent(p.getUUID(), x -> now + 40)) return;
+    private static void scene(ServerPlayer p, Plot.Tale tale) {
+        var s = step(p, tale); long now = p.level().getGameTime();
+        int at = data(p, tale).getIntOr("beat", 1) - 1;
+        if (s == null || at >= s.scene().size()) { advance(p, tale); return; }
+        if (now < BEATS.computeIfAbsent(key(p, tale), x -> now + 40)) return;
         var b = s.scene().get(at);
         if (!b.sound().isEmpty()) switch (b.sound()) {
             case "knock" -> sound(p, SoundEvents.ZOMBIE_ATTACK_WOODEN_DOOR, .9f, .5f);
@@ -257,9 +285,9 @@ public final class Story {
             p.sendSystemMessage(Component.literal("Somewhere below: ").withStyle(x -> x.withBold(true).withColor(0xff8a4b)).append(Component.literal("\"" + b.voice().replace("{you}", p.getGameProfile().name()) + "\"").withStyle(x -> x.withBold(false).withColor(0xffc9a0))));
             sound(p, SoundEvents.FIRE_AMBIENT, .8f, .6f);
         }
-        if (at + 1 >= s.scene().size()) { BEATS.remove(p.getUUID()); advance(p); return; }
-        save(p, t -> t.putInt("beat", at + 2));
-        BEATS.put(p.getUUID(), now + s.scene().get(at + 1).after());
+        if (at + 1 >= s.scene().size()) { BEATS.remove(key(p, tale)); advance(p, tale); return; }
+        save(p, tale, t -> t.putInt("beat", at + 2));
+        BEATS.put(key(p, tale), now + s.scene().get(at + 1).after());
     }
     private static void sound(ServerPlayer p, Holder<SoundEvent> s, float volume, float pitch) {
         if (p.connection != null) p.connection.send(new ClientboundSoundPacket(s, SoundSource.PLAYERS, p.getX(), p.getY(), p.getZ(), volume, pitch, p.getRandom().nextLong()));
@@ -268,59 +296,74 @@ public final class Story {
 
     // ---- places ----
 
-    private static boolean here(ServerPlayer p) { return stage != null || p.level().dimension() == Level.OVERWORLD && Capital.ready(p.level()) && Capital.modern(p.level()); }
-    private static boolean inVeyr(ServerPlayer p) { return here(p) && (stage != null || Capital.zone(p.level(), p.blockPosition()) && Math.abs(p.getX()) < 160 && Math.abs(p.getZ()) < 160); }
-    private static BlockPos spot(ServerLevel l, String what) {
+    /** Whether the city of a story stands in this world and the player is in the same one. */
+    private static boolean here(ServerPlayer p, String city) { return stage != null || p.level().dimension() == Level.OVERWORLD && stands(p.level(), city); }
+    private static boolean stands(ServerLevel l, String city) { var t = Town.of(city); return t != null ? t.ready(l) : Capital.ready(l) && Capital.modern(l); }
+    private static boolean inside(ServerPlayer p, String city) {
+        if (!here(p, city) || stage != null) return stage != null;
+        var t = Town.of(city);
+        return t != null ? t.zone(p.level(), p.blockPosition()) : Capital.zone(p.level(), p.blockPosition()) && Math.abs(p.getX()) < 160 && Math.abs(p.getZ()) < 160;
+    }
+    private static BlockPos spot(ServerLevel l, String city, String what) {
         if (stage != null) return stage.apply(what);
+        var t = Town.of(city); if (t != null) return t.spot(l, what);
         return switch (what) { case "door" -> Capital.quietDoor(l); case "garden" -> Citizens.spot(l, "to_willa"); default -> Citizens.spot(l, what); };
     }
-    private static boolean near(ServerPlayer p, Plot.Step s, double far) {
-        if (!here(p)) return false;
-        var at = spot(p.level(), s.at());
+    private static List<BlockPos> walk(ServerLevel l, String city, BlockPos from, BlockPos to) { var t = Town.of(city); return t != null ? t.walk(l, from, to) : Citizens.walk(l, from, to); }
+    private static boolean near(ServerPlayer p, String city, Plot.Step s, double far) {
+        if (!here(p, city)) return false;
+        var at = spot(p.level(), city, s.at());
         return at != null && Math.abs(p.getY() - at.getY()) < 4 && at.distToCenterSqr(p.getX(), at.getY() + .5, p.getZ()) < far * far;
     }
-    /** The cold spots between two places, spread evenly along the streets. */
-    static List<BlockPos> trail(ServerLevel l, Plot.Step s) {
+    /** Room for a player here, with ground under it. Not half inside a stair, where nobody would see the heap. */
+    private static boolean clear(ServerLevel l, BlockPos q) {
+        return l.getBlockState(q).getCollisionShape(l, q).isEmpty() && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() && !l.getBlockState(q.below()).getCollisionShape(l, q.below()).isEmpty();
+    }
+    /** The spots of a trail between two places, spread evenly along the streets. */
+    static List<BlockPos> trail(ServerLevel l, String city, Plot.Step s) {
         if (stage != null) return java.util.stream.IntStream.range(0, s.count()).mapToObj(i -> stage.apply("spot" + i)).toList();
-        var old = TRAILS.get(s.id()); if (old != null && old.getFirst().getY() == Citizens.floor(l)) return old.subList(1, old.size());
-        var from = spot(l, s.from()); var to = spot(l, s.to());
+        var from = spot(l, city, s.from()); var to = spot(l, city, s.to());
+        var old = TRAILS.get(s.id()); if (old != null && old.getFirst().equals(from)) return old.subList(1, old.size());   // a client can open another world, where it is elsewhere
         var way = new ArrayList<BlockPos>(); way.add(from);
-        var via = s.via().isEmpty() ? from : spot(l, s.via());
-        if (via != from) way.addAll(Citizens.walk(l, from, via));
-        way.addAll(Citizens.walk(l, via, to));
+        var via = s.via().isEmpty() ? from : spot(l, city, s.via());
+        if (via != from) way.addAll(walk(l, city, from, via));
+        way.addAll(walk(l, city, via, to));
         // Under the open sky and where the street really is: not through a wall, on a stall or in somebody's kitchen.
         var open = new ArrayList<BlockPos>(); var any = new ArrayList<BlockPos>();
-        boolean known = true;
+        boolean known = true; var town = Town.of(city);
         for (int i = 1; i < way.size(); i++) {
             var a = Vec3.atBottomCenterOf(way.get(i - 1)); var b = Vec3.atBottomCenterOf(way.get(i));
             for (double d = 0, far = a.distanceTo(b); d < far; d++) {
                 var q = BlockPos.containing(a.lerp(b, d / far)); any.add(q);
                 if (!l.hasChunkAt(q)) { known = false; continue; }
-                var stand = Citizens.near(l, q.getX(), q.getZ());
-                if (Math.max(Math.abs(stand.getX() - q.getX()), Math.abs(stand.getZ() - q.getZ())) < 2 && l.canSeeSky(stand)) open.add(stand);
+                var stand = town != null ? town.near(l, q.getX(), q.getZ()) : Citizens.near(l, q.getX(), q.getZ());
+                if (Math.max(Math.abs(stand.getX() - q.getX()), Math.abs(stand.getZ() - q.getZ())) < 2 && l.canSeeSky(stand) && clear(l, stand)) open.add(stand);
             }
         }
         var line = known && open.size() >= s.count() * 4 ? open : any;
         var out = new ArrayList<BlockPos>();
-        out.add(new BlockPos(0, Citizens.floor(l), 0));   // whose Veyr this is: a client can open another world
+        out.add(from);
         for (int n = 1; n <= s.count(); n++) out.add(line.get((int) ((line.size() - 1) * (n - .5) / s.count())));
         if (known) TRAILS.put(s.id(), out);
         return out.subList(1, out.size());
     }
     /** Where the player has to go now, or null: nowhere, or not in this world. */
-    public static BlockPos place(ServerPlayer p) {
-        var s = now(p); if (s == null || !here(p)) return null;
-        var l = p.level();
+    public static BlockPos place(ServerPlayer p, Plot.Tale tale) {
+        var s = now(p, tale); var c = chapter(p, tale); if (s == null || !here(p, c.city())) return null;
+        var l = p.level(); var t = Town.of(c.city());
         return switch (s.kind()) {
-            case "talk" -> stage != null ? stage.apply(s.to()) : Citizens.whereabouts(l, s.to());
-            case "trail" -> { var spots = trail(l, s); for (int i = 0; i < spots.size(); i++) if ((data(p).getIntOr("mask", 0) >> i & 1) == 0) yield spots.get(i); yield null; }
-            default -> spot(l, s.at());
+            case "talk" -> stage != null ? stage.apply(s.to()) : t != null ? t.whereabouts(l, s.to()) : Citizens.whereabouts(l, s.to());
+            case "trail" -> { var spots = trail(l, c.city(), s); for (int i = 0; i < spots.size(); i++) if ((data(p, tale).getIntOr("mask", 0) >> i & 1) == 0) yield spots.get(i); yield null; }
+            default -> spot(l, c.city(), s.at());
         };
     }
+    /** For the guards: a place of the story the player follows, if it is in this city. */
+    public static boolean leads(ServerPlayer p, String city) { var t = focus(p); var c = chapter(p, t); return c != null && c.city().equals(city) && place(p, t) != null; }
     /** The points on the way there, down or up the library stairs where it needs them. */
-    private static List<BlockPos> path(ServerPlayer p, BlockPos to) {
+    private static List<BlockPos> path(ServerPlayer p, String city, BlockPos to) {
         var l = p.level();
         if (stage != null) return List.of(to);
+        if (!city.equals("veyr")) return walk(l, city, p.blockPosition(), to);
         int under = Citizens.floor(l) - 3; var stairs = Capital.archiveStairs(l);
         boolean below = p.getY() < under, down = to.getY() < under;
         if (below && down) return List.of(to);
@@ -330,19 +373,36 @@ public final class Story {
         else out.addAll(Citizens.walk(l, p.blockPosition(), to));
         return out;
     }
+    /** Lights the way of the story last taken up. */
+    public static void way(ServerPlayer p) { way(p, focus(p)); }
     /** Lights the way and says what to do. */
-    public static void way(ServerPlayer p) {
-        if (chapter(p) == null) { p.sendSystemMessage(Emphasis.CHAT.of(Plot.NEXT)); return; }
-        if (watching(p)) { p.sendSystemMessage(Emphasis.CHAT.of("**Wait.** Listen.")); return; }
-        if (stage == null && !Capital.modern(p.level())) { p.sendSystemMessage(Emphasis.CHAT.of("The story happens in the city of **Veyr**. {-This world doesn't have it.}")); return; }
-        if (!inVeyr(p)) { p.sendSystemMessage(Emphasis.CHAT.of((step(p) == null ? "Your story starts in **Veyr**. " : step(p).goal() + " ") + veyr(p))); return; }
-        if (!begun(p)) { begin(p); return; }
-        var to = place(p);
-        if (to == null) { goal(p); return; }
-        StoryTalk.light(p, path(p, to));
-        var s = step(p); int n = count(p);
+    public static void way(ServerPlayer p, Plot.Tale tale) {
+        var c = chapter(p, tale);
+        if (c == null) {
+            p.sendSystemMessage(Emphasis.CHAT.of(tale.side() ? "You know how this one ends." : Plot.NEXT));
+            for (var t : Plot.TALES) if (t.side() && chapter(p, t) != null) { var x = chapter(p, t); p.sendSystemMessage(Emphasis.CHAT.of("**Somebody else has a story:** " + x.steps().getFirst().goal() + " " + road(p, x.city()))); }
+            return;
+        }
+        if (watching(p, tale)) { p.sendSystemMessage(Emphasis.CHAT.of("**Wait.** Listen.")); return; }
+        if (stage == null && !stands(p.level().getServer().overworld(), c.city())) { p.sendSystemMessage(Emphasis.CHAT.of("This story happens in the city of **" + Town.called(c.city()) + "**. {-It doesn't stand in this world yet.}")); return; }
+        var s = step(p, tale);
+        if (!inside(p, c.city())) { p.sendSystemMessage(Emphasis.CHAT.of((s == null ? "Your story starts in **" + Town.called(c.city()) + "**. " : s.goal() + " ") + road(p, c.city()))); return; }
+        if (s == null) { begin(p, tale); return; }
+        var to = place(p, tale);
+        if (to == null) { goal(p, tale); return; }
+        StoryTalk.light(p, path(p, c.city(), to));
+        int n = count(p, tale);
         p.sendSystemMessage(Emphasis.CHAT.of("**Story:** " + s.goal() + (s.count() > 0 && n > 0 ? " (" + n + " of " + s.count() + ")" : "")
             + (to.closerToCenterThan(p.position(), 7) ? " {+It's right here.}" : " {+Follow the lights:} **" + (int) Math.sqrt(p.blockPosition().distSqr(to)) + " blocks**.")));
+    }
+    /** How far the city of a story is from here, and how to travel there. */
+    private static String road(ServerPlayer p, String city) {
+        var t = Town.of(city); if (t == null) return veyr(p);
+        var l = p.level().getServer().overworld();
+        if (!t.ready(l)) return "The city of **" + Town.called(city) + "** isn't built yet.";
+        if (p.level() != l) return "**" + Town.called(city) + "** is **in another world**. Go back to the Overworld.";
+        var at = t.middle(l);
+        return "**" + Town.called(city) + "** is **" + (int) Math.hypot(at.getX() - p.getX(), at.getZ() - p.getZ()) + " blocks " + StoryTalk.side(at.getX() - p.getX(), at.getZ() - p.getZ()) + "** of here." + t.way(l);
     }
     /** How far Veyr is from here. */
     static String veyr(ServerPlayer p) {
@@ -355,21 +415,26 @@ public final class Story {
 
     /** Keeps a few creatures at every place where somebody is on a fight, and sends the others away. */
     private static void fights(ServerLevel l) {
+        var fights = new HashMap<Plot.Step, List<ServerPlayer>>();
+        for (var t : Plot.TALES) fights.putAll(fights(l, t));
+        for (var p : l.players()) if (p.tickCount % 100 < 20) for (var f : l.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(96), m -> m.entityTags().contains(FOE)))
+            if (fights.entrySet().stream().noneMatch(e -> f.entityTags().contains(tag(e.getKey().id())) && e.getValue().stream().anyMatch(q -> q.distanceToSqr(f) < GONE * GONE))) { l.sendParticles(ParticleTypes.POOF, f.getX(), f.getY() + .4, f.getZ(), 8, .3, .3, .3, 0); f.discard(); }
+    }
+    private static Map<Plot.Step, List<ServerPlayer>> fights(ServerLevel l, Plot.Tale tale) {
         var at = new HashMap<Plot.Step, List<ServerPlayer>>();
-        for (var p : l.players()) { var s = now(p); if (s != null && s.kind().equals("fight") && p.isAlive() && !p.isSpectator() && here(p)) at.computeIfAbsent(s, k -> new ArrayList<>()).add(p); }
+        for (var p : l.players()) { var s = now(p, tale); if (s != null && s.kind().equals("fight") && p.isAlive() && !p.isSpectator() && here(p, chapter(p, tale).city())) at.computeIfAbsent(s, k -> new ArrayList<>()).add(p); }
         for (var e : at.entrySet()) {
-            var s = e.getKey(); var centre = spot(l, s.at()); if (centre == null) continue;
-            var here = e.getValue().stream().filter(p -> near(p, s, FIGHT)).toList();
+            var s = e.getKey(); String city = chapter(e.getValue().getFirst(), tale).city(); var centre = spot(l, city, s.at()); if (centre == null) continue;
+            var here = e.getValue().stream().filter(p -> near(p, city, s, FIGHT)).toList();
             if (here.isEmpty()) continue;
             if (l.getDifficulty() == Difficulty.PEACEFUL) {   // nothing can live there: it melts by itself
-                for (var p : here) { save(p, t -> t.putInt("n", t.getIntOr("n", 0) + 1)); more(p, s, "gone"); }
+                for (var p : here) { save(p, tale, t -> t.putInt("n", t.getIntOr("n", 0) + 1)); more(p, tale, s, "gone"); }
                 continue;
             }
-            int left = here.stream().mapToInt(p -> s.count() - count(p)).max().orElse(0), alive = foes(l, centre, s.id()).size();
+            int left = here.stream().mapToInt(p -> s.count() - count(p, tale)).max().orElse(0), alive = foes(l, centre, s.id()).size();
             if (alive < Math.min(AT_ONCE, left)) send(l, s, centre, here.get(l.getRandom().nextInt(here.size())));
         }
-        for (var p : l.players()) if (p.tickCount % 100 < 20) for (var f : l.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(96), m -> m.entityTags().contains(FOE)))
-            if (at.entrySet().stream().noneMatch(e -> f.entityTags().contains(tag(e.getKey().id())) && e.getValue().stream().anyMatch(q -> q.distanceToSqr(f) < GONE * GONE))) { l.sendParticles(ParticleTypes.POOF, f.getX(), f.getY() + .4, f.getZ(), 8, .3, .3, .3, 0); f.discard(); }
+        return at;
     }
     private static String tag(String step) { return FOE + "_" + step; }
     public static List<Mob> foes(ServerLevel l, BlockPos at, String step) { return l.getEntitiesOfClass(Mob.class, new AABB(at).inflate(GONE), m -> m.isAlive() && m.entityTags().contains(tag(step))); }
@@ -383,7 +448,7 @@ public final class Story {
             m.setPersistenceRequired();
             l.addFreshEntity(m);
             m.setTarget(at);
-            l.sendParticles(s.foe().equals("rime_bud") ? ParticleTypes.SNOWFLAKE : ParticleTypes.LAVA, m.getX(), m.getY() + .3, m.getZ(), 12, .3, .2, .3, .05);
+            l.sendParticles(switch (s.foe()) { case "rime_bud" -> ParticleTypes.SNOWFLAKE; case "coal_crawler" -> ParticleTypes.LAVA; default -> ParticleTypes.POOF; }, m.getX(), m.getY() + .3, m.getZ(), 12, .3, .2, .3, .05);
             return;
         }
         m.discard();
@@ -397,14 +462,16 @@ public final class Story {
         }
         return false;
     }
-    /** For the check of a real Veyr: every place of the story is there, can be stood on and has room for its fight. */
-    public static String layout(ServerLevel l) {
+    /** The same as a line of words, for a command. */
+    public static String checked(ServerLevel l, String city) { try { return layout(l, city); } catch (IllegalStateException e) { return e.getMessage(); } }
+    /** For the check of a real city: every place of the story is there, can be stood on and has room for its fight. */
+    public static String layout(ServerLevel l, String city) {
         var out = new StringBuilder("story places OK:");
-        for (var c : Plot.CHAPTERS) for (var s : c.steps()) {
-            var all = s.kind().equals("talk") ? List.of(Citizens.spot(l, "to_" + s.to())) : s.kind().equals("trail") ? trail(l, s) : List.of(spot(l, s.at()));
+        for (var tale : Plot.TALES) for (var c : tale.chapters()) if (c.city().equals(city)) for (var s : c.steps()) {
+            var all = s.kind().equals("talk") ? List.of(spot(l, city, "to_" + s.to())) : s.kind().equals("trail") ? trail(l, city, s) : List.of(spot(l, city, s.at()));
             for (int i = 0; i < all.size(); i++) {
                 var q = all.get(i);
-                if (Citizens.near(l, q.getX(), q.getZ()) == null || !l.getBlockState(q).getCollisionShape(l, q).isEmpty() || !l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty() || l.getBlockState(q.below()).getCollisionShape(l, q.below()).isEmpty())
+                if (!clear(l, q))
                     throw new IllegalStateException("story: nobody can stand at " + q + " for " + s.id() + ": " + l.getBlockState(q.below()) + ", " + l.getBlockState(q) + ", " + l.getBlockState(q.above()));
                 if (i > 0 && q.distSqr(all.get(i - 1)) < 36) throw new IllegalStateException("story: cold spots at " + all.get(i - 1) + " and " + q + " are too close");
             }
@@ -419,11 +486,11 @@ public final class Story {
         return out.toString();
     }
     private static void beaten(ServerLevel l, LivingEntity foe) {
-        for (var p : List.copyOf(l.players())) {
-            var s = now(p);
+        for (var p : List.copyOf(l.players())) for (var tale : Plot.TALES) {
+            var s = now(p, tale);
             if (s == null || !s.kind().equals("fight") || !foe.entityTags().contains(tag(s.id())) || p.distanceToSqr(foe) > CREDIT * CREDIT) continue;
-            save(p, t -> t.putInt("n", t.getIntOr("n", 0) + 1));
-            more(p, s, "beaten");
+            save(p, tale, t -> t.putInt("n", t.getIntOr("n", 0) + 1));
+            more(p, tale, s, "beaten");
         }
     }
 
@@ -433,21 +500,31 @@ public final class Story {
         var admin = Commands.literal("admin").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
         admin.then(Commands.literal("next").executes(c -> next(c.getSource(), c.getSource().getPlayerOrException())).then(Commands.argument("player", EntityArgument.player()).executes(c -> next(c.getSource(), EntityArgument.getPlayer(c, "player")))));
         admin.then(Commands.literal("reset").executes(c -> reset(c.getSource(), c.getSource().getPlayerOrException())).then(Commands.argument("player", EntityArgument.player()).executes(c -> reset(c.getSource(), EntityArgument.getPlayer(c, "player")))));
+        var side = Commands.literal("side");
+        for (var t : Plot.TALES) if (t.side()) side.then(Commands.literal(t.id()).executes(c -> side(c.getSource(), c.getSource().getPlayerOrException(), t)).then(Commands.argument("player", EntityArgument.player()).executes(c -> side(c.getSource(), EntityArgument.getPlayer(c, "player"), t))));
+        admin.then(side);
         e.getDispatcher().register(Commands.literal("story").executes(c -> { way(c.getSource().getPlayerOrException()); return 1; }).then(admin));
     }
     private static int next(CommandSourceStack from, ServerPlayer p) {
-        String name = p.getGameProfile().name();
-        if (chapter(p) == null) { from.sendFailure(Component.literal(name + " has finished every chapter.")); return 0; }
-        if (!begun(p)) begin(p);
-        else if (watching(p)) { BEATS.remove(p.getUUID()); advance(p); }
-        else { var s = step(p); finish(p, s.id(), s.choices().isEmpty() ? "" : s.choices().getFirst().id()); }
-        var s = step(p);
-        from.sendSuccess(() -> Component.literal("Story of " + name + ": " + (s == null ? "chapter done" : "step " + (stepNumber(p) + 1) + " of " + chapter(p).steps().size() + ", " + s.id() + (watching(p) ? ", scene playing" : ""))), true);
+        String name = p.getGameProfile().name(); var tale = focus(p);
+        if (chapter(p, tale) == null) { from.sendFailure(Component.literal(name + " has finished every chapter.")); return 0; }
+        if (!tale.side() && !begun(p, tale)) begin(p, tale);
+        else if (watching(p, tale)) { BEATS.remove(key(p, tale)); advance(p, tale); }
+        else { var s = step(p, tale); finish(p, tale, s.id(), s.choices().isEmpty() ? "" : s.choices().getFirst().id()); }
+        var s = step(p, tale);
+        from.sendSuccess(() -> Component.literal("Story of " + name + ": " + (s == null ? "chapter done" : "step " + (stepNumber(p, tale) + 1) + " of " + chapter(p, tale).steps().size() + ", " + s.id() + (watching(p, tale) ? ", scene playing" : ""))), true);
         return 1;
     }
     private static int reset(CommandSourceStack from, ServerPlayer p) {
-        forget(p); begin(p);
-        from.sendSuccess(() -> Component.literal("The story of " + p.getGameProfile().name() + " starts over."), true);
+        forget(p); begin(p, Plot.MAIN);
+        from.sendSuccess(() -> Component.literal("Every story of " + p.getGameProfile().name() + " starts over."), true);
+        return 1;
+    }
+    /** Starts a side story over and makes it the one {@code next} and the lights follow. */
+    private static int side(CommandSourceStack from, ServerPlayer p, Plot.Tale tale) {
+        save(p, tale, t -> { for (String k : List.copyOf(t.keySet())) t.remove(k); t.putBoolean("begun", true); });
+        focus(p, tale); BEATS.remove(key(p, tale)); goal(p, tale);
+        from.sendSuccess(() -> Component.literal("Side story " + tale.chapters().getFirst().title() + " starts for " + p.getGameProfile().name() + "."), true);
         return 1;
     }
 }

@@ -1,0 +1,48 @@
+{
+ "_doc": "A side story in Ordel, docs/STORY.md. It has nothing to do with the main story. To take it out, delete this file and its name in Plot.SIDES.",
+ "chapters": [
+  {
+   "id": "empty_box", "title": "The Empty Box", "city": "ordel", "about": "A sealed box in Ordel has been empty for thirty years. Now it rattles.",
+   "deed": "find out what is in Ordel's empty box", "brief": "looked into the empty box",
+   "coins": 80, "guild": 2, "satchel": "COMMON",
+   "steps": [
+    {"id": "box_rattles", "kind": "talk", "to": "rysa", "goal": "Talk to **Rysa Fenn** in Ordel's grain store.", "option": "Is that box... rattling?",
+     "pages": ["That's **Fen Barrow's box**. It's empty. It's been sealed and empty for **thirty years**. I dust it on Mondays.", "He was Reserve Steward after the Long Winter. He wanted us to remember what empty looks like. So it can't **rattle**. {-Empty things don't rattle.} That's the whole point of them.", "And there's a hole in the corner. And **grain** on the floor. Old grain, grey as a mouse. It isn't on my list. {-Everything is on my list.}"],
+     "done": "I'll follow the grain", "reply": "Please. Quietly. If people hear I've lost grain from an **empty** box, I'll have to fill in a form that doesn't exist.",
+     "note": "**Fen Barrow's box** is famous for being empty. It rattles, and old grain is falling out of it."},
+    {"id": "box_grain", "kind": "trail", "trace": "grain", "from": "reserve", "to": "mill", "count": 5, "goal": "**Follow the grain** through Ordel. Step on all **5 heaps**.",
+     "note": "Somebody carried the grain over the bridge, all the way **to the mill**."},
+    {"id": "box_mill", "kind": "talk", "to": "brin", "goal": "Ask **Brin Pell**, the miller, about the grain.", "option": "Is this your grain?",
+     "pages": ["Mine? No! Look at it. It's so thin it's embarrassed. I wouldn't sell that to a goose.", "But something's been dragging it under my floor all week. I thought it was mice. {-Mice don't click.}", "**Grit Ticks!** Nasty little pebbles with legs. They love one thing in this world, and it's grain older than they are."],
+     "done": "I'll get them out", "reply": "Lovely! They're **right here**. Mind the wheel. The wheel won't mind you.",
+     "note": "**Grit Ticks** stole the grain and hid it under the mill."},
+    {"id": "box_ticks", "kind": "fight", "at": "mill", "foe": "grit_tick", "count": 5, "goal": "Clear **5 Grit Ticks** out of the mill.",
+     "scene": [{"wait": 30, "say": "Under the last one lies a small heap of grey grain. {+You pick up every bit.}"}],
+     "note": "You cleared the mill and took back the grain."},
+    {"id": "box_seed", "kind": "talk", "to": "jassa", "goal": "Show the grain to **Jassa Wold** in the seed house.", "option": "What kind of grain is this?",
+     "pages": ["Oh. Oh, hello, you. ...I've only ever seen a drawing of it. This is **Barrow's rye**.", "It died out in the **Long Winter**. Everybody ate their seed. You do, when the children are hungry. {-And then there's nothing to plant.}", "It's ugly and it tastes like rope. {+And it grows in snow.} If there had been one sack of it left that spring...", "So why would there be seed in a box that everyone knows is empty? Look **under the bottom**, dear. A stubborn man's box has two."],
+     "done": "I'll look", "reply": "Then come and tell me I was right. Or don't. I'll know by the weather.",
+     "note": "It is **Barrow's rye**. It grows in snow, and everybody thought it was gone."},
+    {"id": "box_bottom", "kind": "talk", "to": "rysa", "goal": "Tell **Rysa** to look under the bottom of the box.", "option": "Look under the bottom",
+     "pages": ["Under the... Oh. **Oh.** There's a second bottom. I've been dusting the first one for nine years.", "A bag of seed, and a note. \"They asked if there was grain left. I said the box was empty. They threw turnips. If I'd told them, they'd have eaten it, and I wouldn't have blamed them. **This is for April.** F.B.\"", "But they found other seed that April. Somebody sent some. So he never needed it. And he never told anyone. {-He let them call him the meanest man in Ordel for the rest of his life.}"],
+     "ask": "It's in all the books. Mean old Barrow and his empty box. What do I do with this?",
+     "choices": [
+      {"id": "tell", "label": "Tell everybody", "reply": "Then I'll tell Ternwick it's a **secret**. That's the fastest way. {+Take a cup of the grain to Olla, the baker.} He should get a loaf out of it, at least."},
+      {"id": "keep", "label": "Keep his secret", "reply": "He never asked for thanks. ...All right. But I'm moving him off the shelf marked 'mean'. {+Take a cup of the grain to Olla, the baker.} Tell her it's from a friend."}],
+     "note": "Barrow hid the last seed and said the box was empty, so that there would be a **spring**. He never told anyone."},
+    {"id": "box_loaf", "kind": "talk", "to": "olla", "goal": "Bring a cup of the grain to **Olla Reed**, the baker.", "option": "Can you bake this?",
+     "pages": ["One cup? Of THAT? Give me a minute. I need to lie down. ...Right. Give me the cup.", "Jassa gets the rest, for planting. That's the rule with seed: {+you never eat all of it.}", "There! It came out like a roof tile. It might be the best thing I've ever made. Take **one bite a day**. I've cut it four times now and it's still whole. I think it's just that stubborn."],
+     "done": "Thank you, Olla", "reply": "Chew slowly. Chew **very** slowly.", "gives": "eternia:barrow_loaf",
+     "scene": [{"wait": 50, "say": "Up on the High Steps, somebody put **one grain** back into the box."}, {"wait": 60, "say": "It doesn't rattle any more. {+But it isn't empty.}"}],
+     "note": "Olla baked **Barrow's Loaf**. Take one bite a day, and it is never used up."}
+   ]
+  }
+ ],
+ "echoes": {
+  "rysa": [{"after": "box_bottom", "pick": "tell", "say": "People come to see the box now. They ask what's in it. I say, 'April'. {+Most of them cry. One of them bought a postcard.}"}, {"after": "box_bottom", "pick": "keep", "say": "Somebody called Barrow mean yesterday. I said, 'Hm.' {+It was a very loud hm.}"}],
+  "brin": [{"after": "box_ticks", "say": "No more clicking under the floor! I miss it a bit. {-No, I don't.}"}],
+  "jassa": [{"after": "box_bottom", "say": "Barrow's rye is up. Three fingers high, in the cold corner. {+It looks furious.} It's perfect."}],
+  "olla": [{"after": "box_loaf", "say": "I tried to bake another one. It came out normal. {-I've never been so disappointed by good bread.}"}],
+  "ternwick": [{"after": "box_bottom", "pick": "tell", "say": "I have a new one about Barrow. It's a secret. {+I've told it eleven times.}"}]
+ }
+}

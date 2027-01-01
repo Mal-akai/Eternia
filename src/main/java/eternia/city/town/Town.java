@@ -176,6 +176,14 @@ public abstract class Town {
         }
         return p;
     }
+    /** For the stories: a place a guard knows, one of the plan by its name, or where the person "to_<id>" works. Null until the city is there. */
+    public BlockPos spot(ServerLevel l, String what) { var at = folk.place(l, null, what, 0); return at != null ? at : at(l, what, true); }
+    public BlockPos whereabouts(ServerLevel l, String id) { return folk.whereabouts(l, id); }
+    public List<BlockPos> walk(ServerLevel l, BlockPos from, BlockPos to) { return folk.route(l, from, to); }
+    public BlockPos near(ServerLevel l, int x, int z) { var s = state(l); return stand(l, new int[] {s.px(x, z), s.pz(x, z)}); }
+    /** The middle of the city, and how travellers come here. */
+    public BlockPos middle(ServerLevel l) { var s = state(l); return new BlockPos(s.x, s.floor, s.z); }
+    public String way(ServerLevel l) { return road(l); }
     /** Puts a player down before this place, looking at its door. */
     public boolean arrive(ServerPlayer p, String place) {
         ServerLevel l = p.level().getServer().overworld();
@@ -204,7 +212,7 @@ public abstract class Town {
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> { for (var t : ALL) e.getDispatcher().register(Commands.literal(t.id)
             .executes(c -> { var l = c.getSource().getServer().overworld(); c.getSource().sendSuccess(() -> Emphasis.CHAT.of(t.status(l)), false); return 1; })
             .then(Commands.literal("visit").requires(c -> c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c -> t.arrive(c.getSource().getPlayerOrException(), t.landing("veyr")) ? 1 : 0))
-            .then(Commands.literal("check").requires(c -> c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c -> { var l = c.getSource().getServer().overworld(); String said = t.check(l) + "\n" + t.folk.roll(l); c.getSource().sendSuccess(() -> Component.literal(said), false); return 1; }))); });
+            .then(Commands.literal("check").requires(c -> c.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).executes(c -> { var l = c.getSource().getServer().overworld(); String said = t.check(l) + "\n" + t.folk.roll(l) + "\n" + eternia.story.Story.checked(l, t.id); c.getSource().sendSuccess(() -> Component.literal(said), false); return 1; }))); });
         Townsfolk.register();
     }
     /** How to get here, in a few words. */

@@ -201,36 +201,41 @@ final class GuidePanel extends Screen {
 
     // ---- Story ----
 
-    /** The main story: what happened so far, and what to do now. */
+    /** The main story and the side stories: what happened so far, and what to do now. */
     private int story(GuiGraphicsExtractor g, int mx, int my, int y) {
         var p = Minecraft.getInstance().player;
         if (p == null) return y;
-        int w = width - 13, at = Story.chapterNumber(p);
-        for (int i = 0; i < Plot.CHAPTERS.size() && i <= at; i++) {
-            var c = Plot.CHAPTERS.get(i); boolean now = i == at, over = i < at;
-            g.fill(5, y, 5 + w, y + 17, 0xff2a2215);
-            g.text(font, Component.literal("Chapter " + (i + 1) + ": " + c.title()).withStyle(s -> s.withBold(true)), 10, y + 5, over ? GREEN : Codex.GOLD, true);
-            if (over) g.text(font, "✔", w - 7, y + 5, GREEN, false);
-            y = g.textWithWordWrap(font, text(c.about()), 10, y + 22, w - 14, Codex.MUTED, false) + 4;
-            for (var s : c.steps()) {
-                if (!Story.done(p, s.id())) break;
-                String pick = Story.pick(p, s.id());
-                y = note(g, "✔", GREEN, s.note() + s.choices().stream().filter(x -> x.id().equals(pick)).map(x -> " You said: **" + x.label() + ".**").findFirst().orElse(""), y, w);
-            }
-            if (!now) { y += 4; continue; }
-            var s = Story.step(p);
-            String goal = Story.watching(p) ? "**Listen.**" : s == null ? "This chapter starts in the city of **Veyr**, all by itself." : s.goal() + (s.count() > 0 ? " **" + Story.count(p) + " / " + s.count() + "**" : "");
-            y = note(g, "▸", Codex.GOLD, goal, y, w);
-            if (Story.watching(p)) continue;
-            String label = "Show me the way"; int bw = font.width(label) + 14, x = 20;
-            boolean hover = over(mx, my, x, y, bw, BUTTON_H);
-            g.fill(x, y, x + bw, y + BUTTON_H, hover ? 0xff4a3d22 : 0xff2a2215);
-            g.outline(x, y, bw, BUTTON_H, Codex.GOLD);
-            g.text(font, label, x + 7, y + 3, Codex.GOLD, false);
-            hit(x, y, bw, BUTTON_H, () -> { net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Story.Way()); Minecraft.getInstance().gui.setScreen(null); });
-            y += BUTTON_H + 6;
+        int w = width - 13;
+        for (var tale : Plot.TALES) {
+            int at = Story.chapterNumber(p, tale);
+            for (int i = 0; i < tale.chapters().size() && i <= at; i++) y = chapter(g, mx, my, y, p, tale, i, at) + 4;
+            if (!tale.side() && at >= tale.chapters().size()) y = g.textWithWordWrap(font, text(Plot.NEXT), 10, y + 2, w - 14, Codex.CREAM, false) + 8;
         }
-        return at >= Plot.CHAPTERS.size() ? g.textWithWordWrap(font, text(Plot.NEXT), 10, y + 2, w - 14, Codex.CREAM, false) + 6 : y;
+        return y;
+    }
+    private int chapter(GuiGraphicsExtractor g, int mx, int my, int y, net.minecraft.world.entity.player.Player p, Plot.Tale tale, int i, int at) {
+        int w = width - 13; var c = tale.chapters().get(i); boolean now = i == at, over = i < at;
+        g.fill(5, y, 5 + w, y + 17, 0xff2a2215);
+        g.text(font, Component.literal((tale.side() ? "Side story: " : "Chapter " + (i + 1) + ": ") + c.title()).withStyle(s -> s.withBold(true)), 10, y + 5, over ? GREEN : tale.side() ? SKY : Codex.GOLD, true);
+        if (over) g.text(font, "✔", w - 7, y + 5, GREEN, false);
+        y = g.textWithWordWrap(font, text(c.about()), 10, y + 22, w - 14, Codex.MUTED, false) + 4;
+        for (var s : c.steps()) {
+            if (!Story.done(p, tale, s.id())) break;
+            String pick = Story.pick(p, tale, s.id());
+            y = note(g, "✔", GREEN, s.note() + s.choices().stream().filter(x -> x.id().equals(pick)).map(x -> " You said: **" + x.label() + ".**").findFirst().orElse(""), y, w);
+        }
+        if (!now) return y;
+        var s = Story.step(p, tale); boolean wait = Story.watching(p, tale);
+        String goal = wait ? "**Listen.**" : s == null ? "This chapter starts in the city of **Veyr**, all by itself." : s.goal() + (s.count() > 0 ? " **" + Story.count(p, tale) + " / " + s.count() + "**" : "");
+        y = note(g, "▸", Codex.GOLD, goal, y, w);
+        if (wait) return y;
+        String label = "Show me the way"; int bw = font.width(label) + 14, x = 20;
+        boolean hover = over(mx, my, x, y, bw, BUTTON_H);
+        g.fill(x, y, x + bw, y + BUTTON_H, hover ? 0xff4a3d22 : 0xff2a2215);
+        g.outline(x, y, bw, BUTTON_H, Codex.GOLD);
+        g.text(font, label, x + 7, y + 3, Codex.GOLD, false);
+        hit(x, y, bw, BUTTON_H, () -> { net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new Story.Way(tale.id())); Minecraft.getInstance().gui.setScreen(null); });
+        return y + BUTTON_H + 4;
     }
     private int note(GuiGraphicsExtractor g, String mark, int color, String words, int y, int w) {
         var t = text(words); int h = font.wordWrapHeight(t, w - 24) + 7;
@@ -301,7 +306,7 @@ final class GuidePanel extends Screen {
         {"I have a Mythic power", "It has **4 charges**. **Sleep** to fill them. Every use adds **strain**: too much, and your power goes wrong. **Sit still** for a minute to calm down. {-With 0 charges it hurts you.}"},
         {"A present! A golden pig!", "**Present:** touch it. {+It is full of prizes!}\n**Golden pig:** hit it! Every hit drops treasure. **Hit 8** is the big one. It runs away after a while, so be quick."},
         {"What is the Gobbler?", "A **prize machine**. Put it down and **right-click** it with a **Lucky Token**. {+You always win something.} Get tokens from **presents**, the **golden pig** and by beating **5 monsters in a row**."},
-        {"Is there a story?", "Yes! It starts by itself in the city **Veyr**. Talk to people with a gold **!** over their head.\nClick **Story** up here to read what happened and what to do now. Type **/story** and {+lights show you the way}."},
+        {"Is there a story?", "Yes! It starts by itself in the city **Veyr**. **Side stories** wait in other cities. Talk to people with a gold **!** over their head.\nClick **Story** up here to read what happened and what to do now. Type **/story** and {+lights show you the way}."},
         {"Where is the city?", "In a new world you start in **Veyr**. It is at **X 0, Z 0**. **Shops and stalls** stand round the tower, the **Guild** just west, the **forge** south. **Homes** are far west, the **palace** north, the **harbour** east. {+Monsters can't hurt you there, and you lose nothing if you die.} {-You can't dig or build there.} No city? Then your world is older than the city."},
         {"How do I join a Great House?", "Eight **Great Houses** stand beside the palace in **Veyr**. {+Anyone can join one.}\n**1.** Do a **favour** for **3 people** in the city. Right-click them and click **Can I help you?**\n**2.** Ask **Oswin Vale** in the palace to make you a **citizen**.\n**3.** Talk to the **Head** of a house and do the **first task**.\nThen do **house work** every day to rise from **Member** to **Fellow** and **Steward**. Each house gives you something: more crops, more ore, better forging. Type **/veyr** to see all eight."},
         {"The ground is shaking!", "An **earthquake**! {+Run to a flat, open place.} Stay away from cliffs. Is a mountain **smoking**? {-Run! It is a volcano.}"},
