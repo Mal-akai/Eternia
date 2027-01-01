@@ -29,6 +29,8 @@ public final class Minion extends Mob implements Animated {
     }
     private static final EntityDataAccessor<Integer> POSE = SynchedEntityData.defineId(Minion.class, EntityDataSerializers.INT);
     private static final String[] POSES = {"idle", "walk", "slide"};
+    /** Those that can do more than walk and slide. */
+    private static final java.util.Map<String, String[]> MORE = java.util.Map.of("krakarm", new String[]{"idle", "slam", "hold"}, "boris", new String[]{"idle", "walk", "bite", "pounce", "curtain", "crouch", "dash", "stunned"});
     private final String id; private Boss boss; private int left = 1200;
     /** For its boss: what it is doing, for how many ticks more, where to, and how much it still takes. */
     int job, ticks, blows; Vec3 heading = Vec3.ZERO; final java.util.Set<java.util.UUID> hit = new java.util.HashSet<>();
@@ -71,5 +73,5 @@ public final class Minion extends Mob implements Animated {
     @Override public String modelName() { return "boss/" + id; }
     @Override public String texturePath() { return "textures/entity/boss/" + id + ".png"; }
     @Override public String glowPath() { return "textures/entity/boss/" + id + "_glow.png"; }
-    @Override public void animate(Animator.Layer body, float ticks) { body.play(id.equals("snowball") && entityData.get(POSE) > 0 ? "walk" : POSES[entityData.get(POSE)], ticks); }
+    @Override public void animate(Animator.Layer body, float ticks) { body.play(id.equals("snowball") && entityData.get(POSE) > 0 ? "walk" : MORE.getOrDefault(id, POSES)[entityData.get(POSE)], ticks); }
 }

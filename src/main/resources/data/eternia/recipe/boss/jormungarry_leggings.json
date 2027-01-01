@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:world_scale",
+    "S": "eternia:rude_fin",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:jormungarry_leggings",
+    "count": 1
+  }
+}

@@ -37,7 +37,7 @@ Measured with a scripted player that backs away from every move and never uses a
 | 1-10 | **1** Hayfever, **2** Rentfree, **4** Bill, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
 | 11-30 | **12** The Raccoonteur, **13** Prickly Pete, **14** Meltdown, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **28** Weathercock, **29** Bumbershoot, **30** Finn |
 | 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **40** Cumulonimbaa, **42** Thermidor, **43** Loan Shark, **44** Curfew, **46** Buster, **48** Checkmate, **50** Plié, **52** Ding Bat, **54** Sir Tuskwell |
-| 56-100 | **56** Gustav, **58** Atoll, **62** Nightcap, **67** Déjà Vu |
+| 56-100 | **56** Gustav, **58** Atoll, **62** Nightcap, **66** Old Beamer, **67** Déjà Vu, **70** Aurora & Boris, **74** Woolworth, **78** Jormungarry, **82** Kraig |
 
 `/boss ladder` lists them in the game.
 
@@ -155,6 +155,11 @@ The same rules as on land. Voltaire floats on the water and sinks after divers; 
 | **Sir Tuskwell**, Knight of the Ice Floe | snowy plains, frozen shores, by day | **Jousts**. His shield stops 50% from the front | **Sprint at him and strike as you meet**: he falls for 6.5 seconds. Or let him run into a wall | **Full Tilt**: charge 13 blocks with a lance of ice |
 | **Thermidor**, Chef of the Day | beaches, stony shores, mangroves, at night | **Cooks in the middle of the fight**. Each dinner makes his blows 15% stronger (three at most) and heals 5% | **Knock the pot over**: you get his dinner, he loses what he ate and is stunned | **Chef's Kiss**: dinner, Strength and Regeneration for your side |
 | **Plié**, Prima Ballerina | cherry groves, meadows, frozen rivers | A **circle of light** wanders about. Blows from the dark lose 75% | **Stand in the light**. Seven blows from there stun her. If nobody joins her she bows and heals | **Spotlight**: a circle where your side is strong and foes are weak |
+| **Old Beamer**, The Lighthouse That Left | beaches, stony shores, at night | A burning **beam** sweeps to and fro. His stone stops 50% of every blow. From half health: two beams | **Guard or parry the light**. A guard counts one, a parry two, and three dazzle him | **High Beam**: two seconds of burning light |
+| **Aurora & Boris**, The Northern Lights, in Two Parts | snowy forests and plains, at night | Two foxes, one life. Only the one who **shines** can be hurt, and they pass it on | When they crouch on both sides of you, **step out of the line**: they run into each other | **Northern Lights**: two foxes of light run through your foes |
+| **Woolworth**, The Last Ice Age | snowy plains, slopes, ice spikes, by day | A **blizzard** nothing stops but a pillar of ice. His wool stops 40%. From half health your pillar breaks | **Hide behind a pillar**, and let him **charge into one** | **Cold Snap**: your own small blizzard |
+| **Jormungarry**, The World Serpent (Small World) | deep oceans | Swims a **ring** round you and pulls it tight. From half health the water pulls you in | **Dive out of it**, or land **five blows from the inside** and he chokes on his own tail | **Full Circle**: a ring of water that drags foes together |
+| **Kraig the Kraken**, Hands Everywhere | beaches, stony shores, windswept hills, at night | **Six arms** slam down round you while his head stops 90%. From half health they also grab | **Cut all six arms** and he is stunned. Dodge or strike the arm to get free | **The Seventh Arm**: one of his, on your side |
 
 Each leaves two materials, a trophy (an apex part in smithing), things from its home, and in 15 of 100 fights one of the things made from its materials. Made from the materials: Whisker Rod, Hearty Gumbo, Jelly Pad, Bottled Bolt, Chitin Knuckles, Smelling Salts, Brrtha's Scarf (the cold can't tire or freeze you), Snow Globe, Ice Breaker, Ice Skates (water freezes under your feet), Tuxedo (swim much faster), Sardine Sceptre, Tin of Sardines, Pocket Anchor, Ink Bomb, Grappling Plunger (pulls you to a wall), Buck Axe, Packed Lunch, Carrot Rapier, Avalanche Ball, Hot Cocoa, Headlamp (see in the dark), Toothpick, Glow Jar. What Gulpepper can't stomach is the item tag `eternia:boss/nasty`. Code: `SeaBosses`, `SeaGear`, `SeaToys`, one class per fight; small helpers that a boss orders about are `Minion`; launch check `SeaTest`. A charge asks `Boss.cliff` before each step. From the third five: Prickle Mace, Prickle Bomb, Risky Sushi, Shellback (blows from behind do 40% less), Palm Reader, Coconut Bomb, Plumed Helm (faster while you sprint), Icicle Lance, Thrown Gauntlet (a duel: other monsters forget you), Claw Cracker, Boiling Soup, Lobster Roll, Dancing Slippers (jump higher, softer falls), Quill Fencer, Feather Fan.
 
@@ -179,6 +184,11 @@ The same rules as the sets of the land: each boss drops what its set is made of,
 | **Sir Tuskwell** | a walrus knight's plate | Hits while you sprint do 25% more; no knockback while you sprint |
 | **Thermidor** | a very tall toque, one claw | Fire and lava can't hurt you; full hits set foes on fire |
 | **Plié** | tiara, tutu, borrowed wings | Faster, falls don't hurt, blows do 20% less while you sprint |
+| **Old Beamer** | a lamp room with the light on, a striped coat, rocks for shoes | Every 10 seconds, whoever strikes you by hand takes 11 damage and is blind for 3 seconds |
+| **Aurora & Boris** | one green ear, one purple, two tails | Full hits take turns: green heals you by 2 hearts, purple does 9 more damage |
+| **Woolworth** | a mammoth hood with ice tusks, a coat of ages | Below half health blows do 30% less, and foes within 6 blocks are slow |
+| **Jormungarry** | a serpent crown, a belt that eats itself | Every fourth full hit in a row, a ring of water does 16 damage within 4 blocks |
+| **Kraig** | his head on yours, arms everywhere | Every 8 seconds, whoever strikes you by hand is held for 1.5 seconds. You do 20% more to foes who can hardly move |
 
 ## Bosses of dungeons, cities and storms
 
