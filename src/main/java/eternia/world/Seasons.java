@@ -63,7 +63,7 @@ public final class Seasons {
         static final SavedDataType<State> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "living_world"), State::new,
             CompoundTag.CODEC.xmap(State::load, State::save), null);
         long offsetDays, epoch, turned, climateEnd, lastSeason = Long.MIN_VALUE; int wetTicks;
-        String climate = ""; boolean disasters = true, skillWeather = true, wreckBuilds = false, powers = true;
+        String climate = ""; public boolean disasters = true, skillWeather = true, wreckBuilds = false, powers = true;
         final java.util.LinkedHashMap<Long, SoilMoisture.Cell> soil = new java.util.LinkedHashMap<>();
         final java.util.List<Volcanoes.Site> volcanoes = new java.util.ArrayList<>();
         final java.util.List<Influences.Influence> influences = new java.util.ArrayList<>();

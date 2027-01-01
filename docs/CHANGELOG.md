@@ -7,6 +7,18 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# Tools for running a server — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. The guide: [ADMIN.md](ADMIN.md).
+
+- **Press I or type `/admin`** (operators only): one panel with players, reports, undo, events, settings and how the server is doing.
+- **Undo griefing in one click:** the server remembers for 7 days who broke, burned or placed what, and who took things from which chest.
+- **Give back lost things:** copies of every player make themselves, also just before they die.
+- **Events:** call everyone together, five monster waves, a boss, a mythical beast, double points, presents. Everyone is brought back home afterwards.
+- **Settings without files:** PvP, monsters, TNT, disasters, invited players only and more.
+- Watch someone unseen, look in their bag, free them when stuck, freeze, mute, kick, ban.
+- **For players:** `/report` and what is wrong. The staff sees it at once, or when they next join.
+
 # Every element leaves something of its own — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
