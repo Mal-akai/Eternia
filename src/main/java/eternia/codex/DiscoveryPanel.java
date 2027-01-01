@@ -66,6 +66,12 @@ final class DiscoveryPanel extends Screen {
                 g.text(font, pages.get(i).title(), at[0] + 6, at[1] + 4, hover ? Codex.GOLD : Codex.CREAM, false);
             } else card(g, pages.get(i), at[0], at[1], at[2], hover);
         }
+        // Levels and ranks go over the pictures, which are painted last in their layer.
+        g.nextStratum();
+        for (int i = 0; i < pages.size(); i++) {
+            int[] at = place(i); var e = pages.get(i);
+            if (at[1] + at[3] >= TOP && at[1] <= height && !e.section().advice() && known(e)) g.text(font, e.corner(), at[0] + 4, at[1] + 4, e.rank().color, true);
+        }
         g.disableScissor();
         if (gridMax() > 0) bar(g, width - 4, TOP, height - TOP - 4, grid, gridMax(), height - TOP - 4);
     }
@@ -102,7 +108,6 @@ final class DiscoveryPanel extends Screen {
         g.fillGradient(x + 1, y + 1, x + w - 1, y + 1 + high, known ? INK : MIST, known ? INK_LOW : MIST_LOW);
         Portrait.draw(g, e.id(), x + 2, y + 2, w - 4, high - 2, !known, false);
         g.outline(x, y, w, tall, hover ? Codex.GOLD : known ? e.rank().color & 0x00ffffff | 0x70000000 : 0xff2a2215);
-        if (known) g.text(font, e.corner(), x + 4, y + 4, e.rank().color, true);
         String name = known ? e.title() : "? ? ?"; int longest = 0;
         for (String word : name.split(" ")) longest = Math.max(longest, font.width(word));
         if (longest > w - 4) {   // one long word: smaller, rather than broken in two
