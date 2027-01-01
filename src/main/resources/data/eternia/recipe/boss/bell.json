@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BCB",
+    "B B"
+  ],
+  "key": {
+    "B": "eternia:bell_bronze",
+    "C": "eternia:cracked_clapper"
+  },
+  "result": {
+    "id": "minecraft:bell",
+    "count": 1
+  }
+}

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "eternia:checkmate_chestplate"
+    "eternia:checkmate_chestplate",
+    "eternia:dingbat_chestplate"
   ]
 }

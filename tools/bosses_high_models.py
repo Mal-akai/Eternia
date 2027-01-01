@@ -767,4 +767,70 @@ def checkmate():
     A['death'] = clip(3, False, {('root', R): lambda t: (0, 0, 8 * S(9 * t) * hump(t, 0, .5, 1) + 88 * ease(t, .9, 1.5) - 10 * hump(t, 1.5, 1.65, 1.85)), ('root', P): lambda t: (0, 20 * ease(t, .9, 1.5), 0), ('crown', P): lambda t: (24 * ease(t, 1.3, 2), 26 * hump(t, 1.3, 1.6, 2), 0), ('pawn_l', R): lambda t: (88 * ease(t, .2, .7), 0, 0), ('pawn_r', R): lambda t: (88 * ease(t, .4, .9), 0, 0), ('root', Z): lambda t: [max(.02, 1 - ease(t, 2.6, 3))] * 3}, .06)
     return a, A
 
-ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum, weathercock, curfew, cumulonimbaa, raccoonteur, moomentum, bill, checkmate)
+# ---------------------------------------------------------------- Ding Bat: a blind old bat who wears his church bell
+def ring8(a, bone, y, h, r, mat, c=(0, 0), **k):
+    """One course of something round: a square and the same square turned by half a corner."""
+    for q, f in ((0, .93), (45, .93)): a.box(bone, [c[0] - r * f, y, c[1] - r * f], [2 * r * f, h, 2 * r * f], mat, [0, q, 0], (c[0], y, c[1]), **{**k, 't': k.get('t', 0) + q * .004})
+def dingbat():
+    a = Sculpt({**BASE, 'bronze': ('plate', ramp('2c1408 522a10 84481a b87030 dc9c4c f4cc84 fff0c4')), 'verdi': ('plate', ramp('0c2a28 18443e 2a6a5c 48967e 78c0a2 b0e2c6')), 'fur': ('fur', ramp('1c0a14 341424 54243a 7a3a54 a25a72 cc8898')), 'mane': ('fur', ramp('5a5258 847a80 aea4a6 d2cac8 eee8e4 ffffff')), 'skin': ('fur', ramp('48181e 742c34 a44c50 cc7674 eaa49c fccec4')), 'web': ('fur', ramp('14060e 260e1a 40182a 602840 824058 a86478')), 'bone': ('horn', ramp('2a141c 48242e 6e3c46 965c62 be8a88')),
+                'glass': ('plate', ramp('04060a 0a1018 141e2c 24344a 4a6488 a0c0e0')), 'gold': GOLD, 'fang': ('horn', ramp('a89878 d0c4a4 f0e8d0 ffffff')), 'sound': ('glow', ramp('a86418 e09830 ffd070 fff0c0'))})
+    a.bone('root'); a.bone('body', 'root', (0, 44, 0)); a.bone('bell', 'body', (0, 44, 0)); a.bone('clap', 'bell', (0, 34, 0)); a.bone('head', 'body', (0, 48, -3)); a.bone('jaw', 'head', (0, 50, -10)); a.bone('ear_{s}', 'head', (5, 60, -3)); a.bone('wing_{s}', 'body', (9, 46, 2)); a.bone('tip_{s}', 'wing_{s}', (33, 56, 2)); a.bone('foot_{s}', 'bell', (5, 18, 0))
+    # The bell: a wide lip, a waist, a shoulder. Green where the rain got to it, and a long crack down one side.
+    for y, h, r, m, t in ((12, 2.6, 17.6, 'bronze', .5), (14.4, 3, 16.4, 'bronze', -.2), (17.2, 1.4, 16.2, 'gold', .2), (18.4, 5, 14.6, 'bronze', 0), (23.2, 5, 13.2, 'bronze', .1), (28, 1.4, 13.4, 'gold', .2), (29.2, 5, 12.2, 'bronze', .2), (34, 4, 11.4, 'bronze', .3), (37.8, 1.4, 11.8, 'gold', .3), (39, 3.4, 10.2, 'bronze', .4), (42.2, 2.4, 8, 'verdi', .3)): ring8(a, 'bell', y, h, r, m, t=t)
+    for g, y, w, h in ((20, 30, 5, 7), (75, 19, 7, 6), (140, 33, 6, 6), (200, 21, 6, 8), (250, 31, 5, 8), (310, 18.6, 7, 5)):
+        r = 13.4 + (30 - y) * .18; x, z = r * S(math.radians(g)), -r * C(math.radians(g)); a.box('bell', [x - w / 2, y, z - .8], [w, h, 1.6], 'verdi', [0, -g, 0], (x, y, z), t=.2)
+    crack = [(3, 12, -17.2), (5, 17, -16.6), (2.6, 21, -15), (5, 25, -14), (3.4, 29, -13.4)]
+    for p, q in zip(crack, crack[1:]): a.bar('bell', p, q, 1.1, 1.1, 'glass', .3)
+    for g in (-34, 34, 146, 214): x, z = 14.2 * S(math.radians(g)), -14.2 * C(math.radians(g)); a.box('bell', [x - 2, 21, z - 1], [4, 4, 2], 'gold', [0, -g, 45], (x, 23, z), t=.4)
+    ring8(a, 'clap', 10, 5, 3.6, 'bronze', t=-.3); ring8(a, 'clap', 8.8, 7.4, 2.4, 'bronze', t=.1); a.box('clap', [-1, 15, -1], [2, 20, 2], 'bronze', t=-.6)
+    for z in (-2.4, 0, 2.4): a.horn('foot_{s}', [(5 + z * .5, 14, z * .4), (5.6 + z, 9, -1 + z * .2), (6 + z * 1.4, 5.6, -3)], 2, .9, 'skin')
+    # A white ruff like an old canon's, and the head of a very old bat.
+    for r, (rad, y, l, n) in enumerate(((7.4, 47, 6, 12), (9.4, 44.6, 7, 14))):
+        for k in range(n): g = k * TAU / n + r * .22; x, z = rad * S(g), -rad * .9 * C(g); a.horn('body', [(x * .6, y + 2, z * .6), (x, y + 1, z), (x * 1.34, y - l * .6, z * 1.34)], 5, 2.4, 'mane', .7, t=.25 * (k % 2) - .2 * r)
+    a.body('head', [(0, 54, 5, 12, 12), (0, 55, -2, 14.6, 14), (0, 53.6, -8, 12, 11), (0, 51.6, -12, 7.6, 6)], 'fur'); [a.lock('head', (x, 62.4, -3 + abs(x) * .3), 4, 6 - abs(x) * .4, 'mane', [-26, x * 9, 0], t=.3) for x in (-4, 0, 4)]; [a.lock('head', (x, 52, -9.6), 4, 8, 'mane', [12, x * 8, x * 2], t=.1) for x in (-5.4, 5.4)]
+    a.box('head', [-2.8, 52, -16], [5.6, 4, 3.4], 'skin', t=.3); a.box('head', [-1.7, 55.4, -15.6], [3.4, 3, 2.2], 'skin', [-16, 0, 0], t=.7); a.box('head', [.6, 53, -16.4], [1.2, 1.3, 1], 'glass', both=True)
+    a.box('jaw', [-3, 47.6, -14], [6, 2.2, 7], 'fur', t=-.2); a.box('jaw', [-2.2, 49.4, -13.2], [4.4, .7, 5.6], 'skin', t=-.8); a.horn('head', [(2, 50.6, -14.2), (2, 47, -14.6)], 1.3, .6, 'fang', both=True)
+    # Round smoked glasses on a gold wire. He has not seen anything since the tower fell.
+    for q in (0, 45): a.box('head', [1.2, 54.4, -13.2], [6.6, 6.6, 1.4], 'gold', [0, 0, q], (4.5, 57.7, -12.6), both=True); a.box('head', [1.8, 55, -13.7], [5.4, 5.4, 1.2], 'glass', [0, 0, q], (4.5, 57.7, -13), both=True, t=.3)
+    a.box('head', [5, 58.6, -14], [1.4, 1.4, .8], 'mane', both=True, t=1); a.box('head', [-1.4, 58, -13.4], [2.8, 1, 1], 'gold'); a.box('head', [7.2, 57.4, -12.6], [.9, 1, 11], 'gold', both=True)
+    # Ears like two sails.
+    N = 9
+    for k in range(N):
+        u, v = k / N, (k + 1) / N; at = lambda q: (4.6 + 12 * q ** 1.25, 59 + 27 * q); (x0, y0), (x1, y1) = at(u), at(v); g = math.degrees(math.atan2(x1 - x0, y1 - y0)); l = math.hypot(x1 - x0, y1 - y0) + .9; w = 4.4 + 7.4 * S(math.pi * min(1, .12 + u * .95)) ** .8
+        for o, ww, z, d, m, t in ((0, w, -2.2, 2.2, 'fur', .1), (-.2, w * .68, -2.9, 1.2, 'skin', .3), (-.2, w * .16, -3.3, .8, 'skin', -.8)): a.box('ear_{s}', [x0 + o - ww / 2, y0, z + 2 * u], [ww, l, d], m, [0, 0, -g], (x0, y0, z), t=t - .1 * (k % 2))
+    a.box('ear_{s}', [13.4, 71, -3], [1.2, 4.4, 4.4], 'gold', [0, 0, -14], t=.3)
+    # Wings: an arm, a wrist with a claw, and skin between long fingers.
+    a.bar('wing_{s}', (8, 46, 2), (20, 51, 2), 5, 5, 'fur', 1); a.bar('wing_{s}', (20, 51, 2), (33, 56, 2), 3.4, 3.4, 'bone', 1, t=.3); a.horn('tip_{s}', [(33, 56, 2), (35, 60, 0), (34, 63, -3)], 2.2, .8, 'fang')
+    def skin(b, org, rays, z, n=5):
+        for i, ((g0, l0), (g1, l1)) in enumerate(zip(rays, rays[1:])):
+            g = (g0 + g1) / 2; l = (l0 + l1) / 2; w = 2 * l * math.sin(math.radians(abs(g1 - g0)) / 2) * 1.16
+            for k in range(n): u0, u1 = k / n, (k + 1) / n; ww = max(2.6, w * (u0 + u1) / 2 * (1.06 if k < n - 1 else .8)); a.box(b, [org[0] + l * u0 - .3, org[1] - ww / 2, z + .1 * i + .08 * (k % 2)], [l / n + .6, ww, .8], 'web', [0, 0, g], org, t=.3 * ((i + k) % 2) - .12 * k + .2)
+        for i, (g, l) in enumerate(rays): a.box(b, [org[0], org[1] - .8, z - .6 + .1 * i], [l, 1.6, 1.8], 'bone', [0, 0, g], org, t=.2)
+    skin('tip_{s}', (33, 56, 2), [(30, 30), (4, 36), (-24, 36), (-52, 32), (-80, 27)], 2); skin('wing_{s}', (20, 51, 2), [(18, 13), (-26, 21), (-62, 23), (-96, 19)], 3, 4)
+    A = {}
+    def air(per, amp=26, up=10):
+        w = TAU / per; return {('wing_{s}', R): lambda t: (0, up + amp * S(w * t), 6 * S(w * t)), ('tip_{s}', R): lambda t: (0, amp * .8 * S(w * t - .8), 0), ('body', P): lambda t: (0, 3 - 2.6 * S(w * t), 0), ('clap', R): lambda t: (8 * S(w * t * .5), 0, 10 * C(w * t * .5)), ('foot_{s}', R): lambda t: (8 * S(w * t - 1), 0, 0), ('ear_{s}', R): lambda t: (4 * S(w * t - 1), 0, 3 * S(w * t))}
+    def two(per): return air(per)   # the clapper swings at half the pace, so loops last two flaps
+    A['idle'] = clip(2.4, True, merge(air(1.2), {('ear_l', R): lambda t: (0, 24 * hump(t, .3, .6, 1.1), 0), ('ear_r', R): lambda t: (0, -24 * hump(t, 1.3, 1.6, 2.1), 0)}), .06); A['walk'] = clip(1.6, True, merge(air(.8, 32), {('body', R): lambda t: (14, 0, 0), ('head', R): lambda t: (-10, 0, 0)}), .05)
+    act = lambda l, ch: clip(l, False, merge(air(l / max(1, round(l / .9))), ch), .05)
+    A['swoop'] = act(1.3, {('body', R): lambda t: (-26 * hump(t, 0, .4, .62) + 62 * hold(t, .5, .68, .95, 1.2), 0, 0), ('wing_{s}', R): lambda t: (0, -36 * hump(t, 0, .4, .6) + 58 * hold(t, .5, .66, .95, 1.2), 0), ('foot_{s}', R): lambda t: (-50 * hold(t, .5, .66, .95, 1.2), 0, 0), ('jaw', R): lambda t: (30 * hold(t, .5, .6, .95, 1.1), 0, 0)})     # .6 to .95
+    A['toll'] = act(1.9, {('bell', R): lambda t: (0, 0, 30 * hump(t, .1, .5, .8) - 34 * hump(t, .7, .95, 1.25) + 30 * hump(t, 1.15, 1.45, 1.8)), ('clap', R): lambda t: (0, 0, -60 * hump(t, .1, .55, .8) + 64 * hump(t, .7, 1, 1.25) - 60 * hump(t, 1.15, 1.5, 1.8)), ('head', R): lambda t: (-14 * hold(t, .1, .4, 1.5, 1.8), 0, 0), ('ear_{s}', R): lambda t: (30 * hold(t, .1, .4, 1.5, 1.8), 0, 0)})     # .8 and 1.4
+    A['screech'] = act(1.9, {('body', R): lambda t: (-22 * hump(t, .1, .6, .9) + 20 * hold(t, .7, .85, 1.4, 1.7), 0, 0), ('head', R): lambda t: (0, 26 * S(TAU * (t - .8) / .9) * hold(t, .7, .8, 1.5, 1.7), 0), ('jaw', R): lambda t: (44 * hold(t, .7, .8, 1.5, 1.7), 0, 0), ('wing_{s}', R): lambda t: (0, -24 * hold(t, .5, .8, 1.4, 1.7), 0)})     # .8, 1.1 and 1.4
+    hark = lambda t: hold(t, .2, .9, 6.3, 6.8)
+    A['listen'] = act(7, {('wing_{s}', R): lambda t: (0, 10 * hark(t), 0), ('ear_{s}', Z): lambda t: [1 + .45 * hark(t)] * 3, ('ear_l', R): lambda t: (0, 30 * S(t * 2.1) * hark(t), 0), ('ear_r', R): lambda t: (0, 30 * S(t * 2.7 + 1) * hark(t), 0), ('head', R): lambda t: (8 * hark(t), 34 * S(t * 1.3) * hark(t), 10 * S(t * .9) * hark(t)), ('body', R): lambda t: (sum(50 * hump(t, 1.55 + 1.4 * i, 1.95 + 1.4 * i, 2.3 + 1.4 * i) for i in range(4)), 0, 0)})     # four dives, landing at 2, 3.4, 4.8 and 6.2
+    A['arrive'] = clip(2, False, merge(air(1), {('root', P): lambda t: (0, 150 * (1 - ease(t, 0, 1.5)), 0), ('bell', R): lambda t: (0, 0, 20 * S(t * 9) * (1 - ease(t, 1.2, 2)))}), .05)
+    A['stunned'] = clip(2, True, {('body', P): lambda t: (0, -12, 0), ('body', R): lambda t: (0, 0, 7 * S(math.pi * t)), ('head', P): lambda t: (0, -4, 0), ('head', R): lambda t: (16, 20 * S(math.pi * t), 8 * S(TAU * t)), ('jaw', R): lambda t: (20, 0, 0), ('ear_{s}', R): lambda t: (20, 0, -46 + 6 * S(TAU * t)), ('wing_{s}', R): lambda t: (0, 20, -38 + 3 * S(math.pi * t)), ('tip_{s}', R): lambda t: (0, 20, -20), ('foot_{s}', P): lambda t: (0, 8, -6), ('clap', P): lambda t: (0, 8, 0)}, .1)
+    A['death'] = clip(3, False, {('body', P): lambda t: (0, -12 * ease(t, .2, .9), 0), ('head', P): lambda t: (0, -26 * ease(t, .9, 1.7), 0), ('ear_{s}', R): lambda t: (0, 0, -60 * ease(t, .2, 1)), ('ear_{s}', Z): lambda t: [1 - .7 * ease(t, 1, 1.8)] * 3, ('wing_{s}', R): lambda t: (0, 30 * ease(t, .2, 1), -50 * ease(t, .2, 1)), ('wing_{s}', Z): lambda t: [1 - .9 * ease(t, .9, 1.8)] * 3, ('bell', R): lambda t: (0, 0, 12 * S(t * 12) * (1 - ease(t, .6, 2.4))), ('foot_{s}', P): lambda t: (0, 10 * ease(t, .2, .8), 0), ('clap', P): lambda t: (0, 8 * ease(t, .2, .8), 0), ('root', Z): lambda t: [max(.02, 1 - ease(t, 2.5, 3))] * 3}, .05)
+    return a, A
+
+def bellpost():
+    """A chapel bell on a leaning frame. Ring it, and he comes for it."""
+    a = Sculpt({'wood': ('fur', ramp('1e140c 36261a 543c28 755640 96765a b89a7c')), 'bronze': ('plate', ramp('2c1408 522a10 84481a b87030 dc9c4c f4cc84 fff0c4')), 'stone': ('plate', ramp('24262b 363a40 4c5158 686e74 888e92 aab0b2')), 'rope': ('fur', ramp('5a4020 86663a b49258 d8bc84 f0dcb0'))})
+    a.bone('root'); a.bone('bell', 'root', (0, 27, 0))
+    for s in (1, -1): a.bar('root', (s * 9, 0, 0), (s * 7.6, 29, 0), 2.6, 2.6, 'wood', .4); a.box('root', [s * 9 - 3, 0, -3], [6, 2.6, 6], 'stone', [0, 20 * s, 0]); a.bar('root', (s * 8, 20, 0), (s * 3, 27.6, 0), 1.6, 1.6, 'wood', .2, t=.3)
+    a.box('root', [-11, 28, -1.7], [22, 3, 3.4], 'wood', [0, 0, 3], t=.4)
+    for y, h, r, t in ((11, 1.8, 6.6, .5), (12.6, 3, 5.6, 0), (15.4, 4.4, 4.8, .1), (19.6, 3, 4.2, .3), (22.4, 1.6, 2.8, .5)): ring8(a, 'bell', y, h, r, 'bronze', t=t)
+    a.box('bell', [-1, 23.6, -1], [2, 4.4, 2], 'wood'); ring8(a, 'bell', 8.8, 2.8, 1.7, 'bronze', t=-.3); a.box('bell', [-.5, 2, -.5], [1, 7, 1], 'rope'); a.box('bell', [-1, 1, -1], [2, 2, 2], 'rope', t=.4)
+    return a, {'idle': clip(3, True, {('bell', R): lambda t: (3 * S(TAU * t / 3 + 1), 0, 7 * S(TAU * t / 3))}, .1)}
+
+ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum, weathercock, curfew, cumulonimbaa, raccoonteur, moomentum, bill, checkmate, dingbat)

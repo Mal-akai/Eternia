@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " BB",
+    " CB",
+    "S  "
+  ],
+  "key": {
+    "B": "eternia:bell_bronze",
+    "C": "eternia:cracked_clapper",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:bat_out_of_bell",
+    "count": 1
+  }
+}

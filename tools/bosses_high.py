@@ -394,6 +394,37 @@ G.boss('checkmate', 'Checkmate', M.checkmate, {
      shapeless('minecraft:quartz', 'checkered_marble', count=4)],
     repairs={'checkered_marble': ['checkered_marble']})
 
+# ---------------------------------------------------------------- Ding Bat
+BRONZ = ramp('2c1408 522a10 84481a b87030 dc9c4c f4cc84 fff0c4'); VERDI = ramp('0c2a28 18443e 2a6a5c 48967e 78c0a2 b0e2c6'); PLUM = ramp('1c0a14 341424 54243a 7a3a54 a25a72 cc8898'); EAR = ramp('48181e 742c34 a44c50 cc7674 eaa49c fccec4')
+def belly(a, x, y, s, t=0.):
+    """A church bell, its crown at the top."""
+    a.ball(x, y + 9.6 * s, 2.3 * s, 2.2 * s, BRONZ, t=t - .6); a.poly([(x - 8 * s, y + 8 * s), (x - 5.6 * s, y + 4.6 * s), (x - 4.6 * s, y - 3 * s), (x - 2.6 * s, y - 6.4 * s), (x + 2.6 * s, y - 6.4 * s), (x + 4.6 * s, y - 3 * s), (x + 5.6 * s, y + 4.6 * s), (x + 8 * s, y + 8 * s)], BRONZ, bulge=5 * s, contrast=4.4, t=t); a.limb([(x - 5.4 * s, y + 4 * s), (x + 5.4 * s, y + 4 * s)], 1.2 * s, GOLD, t=.4); a.limb([(x - 4.6 * s, y - 2.6 * s), (x + 4.6 * s, y - 2.6 * s)], 1.1 * s, GOLD, t=.4); return a
+def wing(a, pts, t=0.): return a.poly(pts, PLUM, bulge=2, t=t)
+def dinner():
+    a = Icon(); a.limb([(16, 9), (16, 1.6)], 3, WOOD); a.ball(16, 2, 2.2, 1.8, WOOD, t=.4); belly(a, 16, 18, 1.15); [a.limb([(x, y), (x + d, y + e)], 1.3, LAMP, t=.3) for x, y, d, e in ((4, 10, -2, -3), (28, 10, 2, -3), (2.6, 18, -2, 0), (29.4, 18, 2, 0))]; return a
+def batbell():
+    a = Icon(); a.limb([(3, 29), (19, 13)], 2.8, WOOD); a.limb([(3, 29), (7, 25)], 3.4, PLUM, t=.2); wing(a, [(18, 14), (9, 13), (6, 6), (11, 8), (13, 3), (17, 7), (20, 10)]); wing(a, [(19, 14), (20, 23), (27, 27), (25, 21), (30, 19), (26, 15), (22, 12)], -.3); b = Icon(); belly(b, 16, 16, 1)
+    a.ball(22, 10, 6.4, 6.4, BRONZ, t=-.1); a.poly([(15.6, 9), (22, 3), (29, 1), (31, 3), (29, 10), (23, 16.4)], BRONZ, bulge=5, contrast=4.4); a.limb([(20, 5.4), (26.6, 12)], 1.5, GOLD, t=.4); a.limb([(17, 8), (24, 15)], 1.3, GOLD, t=.3); return a.ball(30, 2, 1.6, 1.6, BRONZ, t=.6)
+def hushp():
+    a = Icon(); a.poly([(5, 20), (27, 20), (24, 30), (8, 30)], MARB, bulge=3, t=-.2); [a.poly([(6 + 5 * k, 20.4), (8.5 + 5 * k, 20.4), (9.6 + 3.9 * k, 29.6), (8 + 3.9 * k, 29.6)], ramp('5a0c14 8c1a20 bc3430 e0604c f4a084'), bulge=1, edge=0) for k in range(4)]; CRUST = ramp('5a2c0c 8c4c14 c07c24 e4ac48 f8d888 fff4c8')
+    for x, y, r in ((10, 17, 5), (21.6, 16.6, 5.2), (16, 11.4, 5.4)): a.ball(x, y, r, r * .9, CRUST); a.dots([(int(x) - 2, int(y) - 1), (int(x) + 1, int(y) + 1), (int(x) + 2, int(y) - 2)], CRUST, 1)
+    a.limb([(16, 2), (16, 5)], 1.2, LAMP); return spark(a, 27, 6, 4, LAMP)
+def bbronze():
+    a = Icon(); a.poly([(3, 20), (8, 8), (17, 4), (27, 9), (29, 17), (23, 20), (19, 27), (9, 28)], BRONZ, bulge=5, contrast=4.6); a.poly([(9, 9), (16, 5), (19, 8), (12, 12)], VERDI, bulge=1, t=.3, edge=0); a.poly([(21, 11), (26, 11), (27, 16), (23, 17)], VERDI, bulge=1, edge=0); a.limb([(5, 19), (13, 16), (20, 19)], 1.4, GOLD, t=.4); return a.limb([(8, 24), (14, 21)], 1, BRONZ, t=-1.4, edge=0)
+def clapper():
+    a = Icon(); a.ball(16, 4, 3.6, 3.4, BRONZ, t=.3); a.ball(16, 4, 1.4, 1.4, BRONZ, t=-1.5, edge=0); a.limb([(16, 7), (16, 19)], [3, 4], BRONZ); a.ball(16, 23, 7.4, 7, BRONZ, t=.1); a.limb([(12, 18), (15, 22), (13, 25), (16, 29)], 1, EBON, edge=0); a.limb([(10, 20), (21.6, 20)], 1.3, GOLD, t=.3); return spark(a, 26, 10, 5, LAMP)
+def bfluff():
+    a = Icon(); [a.ball(16 + 7 * math.sin(k * .9), 17.6 - 6.4 * math.cos(k * .9), 5.4, 5, PLUM, t=.35 * math.cos(k * .9)) for k in range(7)]; a.ball(16, 17, 7, 6.4, PLUM, t=.5); [a.limb([(x, y), (x + dx, y + dy)], [2.4, .8], PLUM, t=.5) for x, y, dx, dy in ((8, 11, -3, -4), (17, 7, 1, -5), (25, 12, 4, -3), (26, 21, 4, 2), (6, 21, -4, 2), (18, 27, 2, 3))]; [a.limb([(11 + 5 * k, 14 + k % 2), (10 + 6 * k, 18)], [2, 1], PLUM, t=1.1, edge=0) for k in range(3)]; return a
+
+G.boss('dingbat', 'Ding Bat', M.dingbat, {
+    'dinner_bell': ('Dinner Bell', dinner(), ''), 'bat_out_of_bell': ('Bat Out of Bell', batbell(), 'swords'), 'hush_puppy': ('Hush Puppy', hushp(), ''),
+    'bell_bronze': ('Bell Bronze', bbronze(), ''), 'cracked_clapper': ('Cracked Clapper', clapper(), 'trophy'), 'belfry_fluff': ('Belfry Fluff', bfluff(), '')},
+    [('dinner_bell', 1, 1), ('bat_out_of_bell', 1, 1, .15), ('bell_bronze', 10, 16), ('cracked_clapper', 1, 2), ('belfry_fluff', 5, 9), ('minecraft:bell', 1, 2), ('minecraft:gold_ingot', 10, 18), ('minecraft:diamond', 3, 7), ('minecraft:emerald', 4, 9)],
+    [shaped('bat_out_of_bell', [' BB', ' CB', 'S  '], B='bell_bronze', C='cracked_clapper', S='minecraft:stick'),
+     shapeless('hush_puppy', 'cracked_clapper', 'minecraft:wheat', 'minecraft:wheat', 'belfry_fluff', count=4),
+     shaped('minecraft:bell', ['BBB', 'BCB', 'B B'], B='bell_bronze', C='cracked_clapper')],
+    {'dingbat_bell': ('Chapel Bell', M.bellpost)}, {'bell_bronze': ['bell_bronze']})
+
 import armour_high; armour_high.add(G)
 
 if __name__ == '__main__': G.main()

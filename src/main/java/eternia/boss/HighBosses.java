@@ -19,14 +19,14 @@ public final class HighBosses {
     static final int HIGH = 110;
     private static final Place.Test SUBURBS = (w, p, at) -> Capital.intersects(w, at, SUBURB) && !Capital.intersects(w, at, 8);
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, CHECKMATE;
-    static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT;
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, CHECKMATE, DINGBAT;
+    static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL, CHAPEL;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); checkmate();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); checkmate(); dingbat();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -198,6 +198,24 @@ public final class HighBosses {
         b.material("captured_pawn", Rarity.COMMON, "It did its best.");
         b.armour("It looks good from both sides.", new BossArmour.Trick("Full hits do 12% more damage to foes", "who have more health than you.") {
             @Override protected float hit(net.minecraft.server.level.ServerPlayer p, net.minecraft.server.level.ServerLevel w, net.minecraft.world.entity.LivingEntity foe, float amount, boolean full) { return full && foe.getHealth() > p.getHealth() ? amount * 1.12f : amount; }
+        });
+    }
+    private static void dingbat() {
+        var b = DINGBAT = BossSpec.of("dingbat", "Ding Bat", "He heard you the first time").level(52).body(DingBat::new, 2.4f, 4.6f).color(0xffb048).dull()
+            .arrives(Place.land(x -> x.is(BiomeTags.IS_FOREST)).when(Place.NIGHT), "A bell is ringing where there is no church", "**Ding Bat** hangs about in the woods, to the **{way}**.")
+            .codex("A bat as big as a cart, in the bell he was born under. He is blind, and his ears are longer than your arms.",
+                "**Three bells** hang round him. When he **listens**, he dives at the **loudest** of you, four times. **Only a bell is louder: ring one and get away from it.** He crashes into it and is **stunned for 5.5 seconds**. In a group, whoever **sneaks** is hardly heard. **Jump over the rings** of his own bell.",
+                "**In forests, at night.**",
+                "**Dinner Bell** calls monsters together, then goes off.", "Forests, at night");
+        CHAPEL = b.prop("dingbat_bell", 1.2f, 2, 1, () -> Blocks.BELL, false);
+        DINNER = b.special("dinner_bell", "Come and get it.", List.of("Use: a bell rings up to 12 blocks ahead.", "Monsters within 14 blocks run to it. After 4", "seconds it does " + (int) b.gear(9) + " damage within 4 blocks.", "Bosses stay, but get hurt. Every 40 seconds."), 800, HighGear::dine);
+        b.weapon("bat_out_of_bell", 1.0, 1600, Rarity.RARE, BossSpec.mends("bell_bronze"), "Gone when the morning comes.", List.of("Full swings while you sneak", "do " + (int) b.gear(5) + " more damage."), HighGear::quiet);
+        b.charge("hush_puppy", "Crunchy, golden, and nobody heard you eat it.", List.of("Use: unseen for 12 seconds, and", "monsters within 24 blocks forget you."), 60, HighGear::hush);
+        b.material("bell_bronze", Rarity.UNCOMMON, "Tap it and the whole room listens.");
+        b.material("cracked_clapper", Rarity.RARE, "The part that does the talking.");
+        b.material("belfry_fluff", Rarity.COMMON, "Warm, purple and a little holy.");
+        b.armour("You could hear a pin drop. Three fields away.", new BossArmour.Trick("Sneak, and foes within 20 blocks", "glow through walls.") {
+            @Override protected void worn(net.minecraft.server.level.ServerPlayer p, net.minecraft.server.level.ServerLevel w) { if (p.isShiftKeyDown()) for (var e : HighGear.foes(p, p.position(), 20)) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 25, 0, false, false)); }
         });
     }
     /** The hour around sunrise and sunset. */

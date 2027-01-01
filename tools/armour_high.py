@@ -43,7 +43,40 @@ def squares(x0, y0, n, m, s=2.6):
         return a
     return deco
 
+# ---------------------------------------------------------------- Ding Bat: a bell for a cuirass, his glasses, and ears to listen with
+BELFRY = {'bronze': M('2c1408 522a10 84481a b87030 dc9c4c f4cc84 fff0c4'), 'verdi': M('0c2a28 18443e 2a6a5c 48967e 78c0a2 b0e2c6'), 'plum': M('1c0a14 341424 54243a 7a3a54 a25a72 cc8898', 'fur'), 'mane': M('5a5258 847a80 aea4a6 d2cac8 eee8e4 ffffff', 'fur'), 'skin': M('48181e 742c34 a44c50 cc7674 eaa49c fccec4', 'fur'), 'glass': M('04060a 0a1018 141e2c 24344a 4a6488 a0c0e0'), 'gold': CHESS['gold'], 'web': M('14060e 260e1a 40182a 602840 824058 a86478', 'fur')}
+def belfry():
+    a = frame(BELFRY); TAU = 2 * math.pi
+    a.box('head', [-4.8, 27.6, -4.8], [9.6, 5.2, 9.6], 'plum'); a.box('head', [-4.9, 23.8, -.6], [9.8, 4.2, 5.5], 'plum', t=-.3); a.box('head', [-3.8, 32.4, -3.8], [7.6, 1.2, 7.6], 'plum', t=.3); [a.lock('head', (x, 33.4, -4.4), 3, 3, 'mane', [-20, x * 8, 0]) for x in (-2.4, 0, 2.4)]
+    for q in (0, 45): a.box('head', [.5, 26.4, -5.4], [3.9, 3.9, .9], 'gold', [0, 0, q], (2.45, 28.35, -5), both=True); a.box('head', [.9, 26.8, -5.8], [3.1, 3.1, .8], 'glass', [0, 0, q], (2.45, 28.35, -5.4), both=True, t=.3)
+    a.box('head', [3, 29, -6], [.9, .9, .5], 'mane', both=True, t=1)
+    N = 6
+    for k in range(N):
+        u, v = k / N, (k + 1) / N; at = lambda q: (3.4 + 5 * q ** 1.2, 32 + 12 * q); (x0, y0), (x1, y1) = at(u), at(v); g = math.degrees(math.atan2(x1 - x0, y1 - y0)); l = math.hypot(x1 - x0, y1 - y0) + .6; w = 2.2 + 3.4 * S(math.pi * min(1, .15 + u * .95)) ** .8
+        a.box('head', [x0 - w / 2, y0, -1], [w, l, 1.4], 'plum', [0, 0, -g], (x0, y0, -1), both=True, t=.1); a.box('head', [x0 - w * .34 - .1, y0, -1.5], [w * .68, l, .8], 'skin', [0, 0, -g], (x0, y0, -1), both=True, t=.3 - .2 * (k % 2))
+    # The bell, worn: shoulder, waist and a wide lip over the hips.
+    def course(b, y, h, r, mat, t=0): a.box(b, [-r, y, -r * .74], [2 * r, h, 1.48 * r], mat, t=t); a.box(b, [-r * .8, y + .02, -r * .9], [1.6 * r, h - .04, 1.8 * r], mat, t=t + .2)
+    for y, h, r, m, t in ((21.4, 2.2, 4.5, 'verdi', .2), (18.4, 3, 4.8, 'bronze', .2), (17.4, 1, 5.1, 'gold', .2), (14.2, 3.2, 5, 'bronze', 0), (13.2, 1, 5.3, 'gold', .1)): course('body', y, h, r, m, t)
+    for y, h, r, m, t in ((10.8, 2.4, 5.4, 'bronze', -.1), (8.8, 2, 5.9, 'bronze', .1), (7.6, 1.2, 6.4, 'bronze', .5)): course('waist', y, h, r, m, t)
+    for k in range(12): g = k * TAU / 12; x, z = 4.6 * S(g), -3.6 * C(g); a.horn('body', [(x * .7, 24.6, z * .7), (x, 24, z), (x * 1.3, 21, z * 1.35)], 2.6, 1.2, 'mane', .7, t=.3 * (k % 2))
+    for m, n in ((1, 'l'), (-1, 'r')):
+        b = f'arm_{n}'; a.box(b, [m * 6 - 2.8, 21.6, -2.8], [5.6, 3, 5.6], 'plum'); a.box(b, [m * 6 - 3, 20.8, -3], [6, 1, 6], 'gold'); a.box(b, [m * 6 - 2.7, 12.6, -2.7], [5.4, 2.6, 5.4], 'bronze', t=.2); a.box(b, [m * 6 - 2.9, 15, -2.9], [5.8, .8, 5.8], 'gold')
+        # A folded wing behind each shoulder.
+        for i, (gg, l) in enumerate(((8, 15), (24, 14), (42, 11))): a.box('body', [m * 3 - 1.7, 23 - l, 3.4 + .3 * i], [3.4, l, .7], 'web', [6, 0, -m * gg], (m * 3, 23, 3.6), t=.2 * i - .1); a.box('body', [m * 3 - .4, 23 - l, 3.9 + .3 * i], [.8, l, .7], 'skin', [6, 0, -m * gg], (m * 3, 23, 3.6), t=-.4)
+        q = f'leg_{n}'; a.box(q, [m * 2 - 2.3, 4.6, -2.9], [4.6, 2.8, 1], 'bronze', t=.2); f = f'boot_{n}'; a.box(f, [m * 2 - 2.6, 0, -3], [5.2, 2.6, 5.8], 'bronze'); a.box(f, [m * 2 - 2.8, 2.5, -2.8], [5.6, .9, 5.6], 'gold'); a.box(f, [m * 2 - 2.5, 3.4, -2.5], [5, 2, 5], 'plum', t=.2); [a.horn(f, [(m * 2 + z, 1, -2.8), (m * 2 + z * 1.2, .5, -4.6)], 1.2, .5, 'skin') for z in (-1.6, 0, 1.6)]
+    return a
+def ears():
+    a = Icon(); p, sk, gl, au = (tone(BELFRY, k) for k in ('plum', 'skin', 'glass', 'gold'))
+    for m in (1, -1): x = lambda v: 16 + m * v; a.poly([(x(2), 16), (x(3), 7), (x(9), 0), (x(11), 7), (x(8), 16)], p, bulge=2); a.poly([(x(4), 14), (x(5), 7), (x(8.6), 3), (x(9), 8), (x(7), 14)], sk, bulge=1, t=.2, edge=0)
+    a.poly([(6, 28), (5, 18), (9, 13), (16, 11), (23, 13), (27, 18), (26, 28), (21, 29), (20, 24), (12, 24), (11, 29)], p, bulge=4)
+    for x in (10.6, 21.4): a.ball(x, 20, 4.6, 4.4, au, t=.2); a.ball(x, 20, 3.2, 3, gl, t=.3, edge=0); a.dots([(int(x) + 1, 18)], gl, 5)
+    return a.limb([(14, 19.6), (18, 19.6)], 1.2, au, t=.3)
+
 def add(g):
     w, b, au, fe = (tone(CHESS, k) for k in ('white', 'black', 'gold', 'felt'))
     g.armour('checkmate', ("Knight's Helm", "Knight's Board", "Knight's Tassets", "Knight's Bases"), knight, dict(head='black', chest='felt', sleeve='black', glove='white', belt='felt', leg='felt', shoe='black'),
              [helm(), coat(fe, au, b, squares(10.8, 9, 4, 5)), trousers(fe, au, squares(8.2, 8.4, 6, 2)), shoes(b, au)], 'checkered_marble', 'captured_pawn', 'minecraft:gold_ingot')
+    br, pl, ma, go = (tone(BELFRY, k) for k in ('bronze', 'plum', 'mane', 'gold'))
+    def cuirass(a): a.poly([(9.6, 26), (11, 20), (11.4, 12), (13, 9), (19, 9), (20.6, 12), (21, 20), (22.4, 26)], br, bulge=4, t=.3); a.limb([(11, 20), (21, 20)], 1.3, go, t=.4); a.limb([(11.6, 13.4), (20.4, 13.4)], 1.3, go, t=.4); [a.limb([(10 + 3 * k, 6), (9.4 + 3.3 * k, 9.6)], [3, 1.2], ma, t=.2 * (k % 2)) for k in range(5)]; return a
+    g.armour('dingbat', ("Ringer's Ears", "Ringer's Bell", "Ringer's Skirt", "Ringer's Claws"), belfry, dict(head='plum', chest='bronze', sleeve='plum', glove='bronze', belt='bronze', leg='plum', shoe='plum'),
+             [ears(), coat(pl, go, pl, cuirass), trousers(pl, go, lambda a: a.poly([(7, 5), (25, 5), (27, 13), (5, 13)], br, bulge=3, t=.2)), shoes(br, go)], 'bell_bronze', 'belfry_fluff', 'minecraft:copper_ingot')
