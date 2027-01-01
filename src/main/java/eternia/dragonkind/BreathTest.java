@@ -39,22 +39,25 @@ public final class BreathTest {
     private static boolean testing, colored;
 
     private static net.minecraft.server.level.ServerPlayer waiting;
-    private static int wait;
+    private static int wait; static int tries;
+    /** The client has drawn a dragon's breath. */
+    public static volatile boolean drawn;
     /** Runs it in two seconds, once the other tests have put the player back and the land there is loaded. */
-    public static void soon(net.minecraft.server.level.ServerPlayer player) { waiting = player; wait = 40; }
+    public static void soon(net.minecraft.server.level.ServerPlayer player) { waiting = player; wait = 40; tries = 0; }
 
     /** Starts one: high above the player, a fire dragon breathes on one husk while another stands beside the cone. */
     private static void begin(net.minecraft.server.level.ServerPlayer player) {
         var w = (ServerLevel) player.level();
         Vec3 at = new Vec3(player.getX(), Math.min(w.getMaxY() - 20, player.getY() + 60), player.getZ());
-        int before = small(w, player);
-        eternia.race.Physiology.act(player, "breath");
-        boolean own = small(w, player) == before + 1;
+        if (tries == 0) {
+            int before = small(w, player);
+            eternia.race.Physiology.act(player, "breath");
+            eternia.dev.Smoke.LOG.info("Eternia smoke: half-dragon breath drawn once: {}", small(w, player) == before + 1);
+        }
         victim = husk(w, at); bystander = husk(w, at.add(12, 0, 0));
         testing = cue(w, "fire", 1, "reaver", at.add(0, 0, 13), at.add(0, 1.6, 0)) && victim != null && bystander != null;
         colored = false;
         if (testing) dragon.setNoGravity(true);
-        eternia.dev.Smoke.LOG.info("Eternia smoke: half-dragon breath drawn once: {}", own);
         if (!testing) eternia.dev.Smoke.LOG.error("Eternia smoke: dragon breath FAILED: could not set the scene");
     }
     private static int small(ServerLevel w, net.minecraft.server.level.ServerPlayer p) {
@@ -79,5 +82,7 @@ public final class BreathTest {
             : bystander.getHealth() < bystander.getMaxHealth() ? "it hurt someone beside the cone" : dragon.beamColor() != 0 || dragon.action() != 0 ? "it never stopped (tick " + time + ", action " + dragon.action() + ", removed " + dragon.getRemovalReason() + ", health " + dragon.getHealth() + ")" : null;
         if (wrong == null) eternia.dev.Smoke.LOG.info("Eternia smoke: dragon breath OK"); else eternia.dev.Smoke.LOG.error("Eternia smoke: dragon breath FAILED: {}", wrong);
         bystander.discard(); victim.discard(); clear();
+        // A slow computer can miss the whole breath between two pictures: breathe again until it was seen.
+        if (wrong == null && !drawn && net.neoforged.fml.loading.FMLEnvironment.getDist().isClient() && ++tries < 6 && !w.players().isEmpty()) { waiting = w.players().getFirst(); wait = 20; }
     }
 }
