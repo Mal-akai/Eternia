@@ -122,11 +122,11 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **18 new items**: trade places with a foe, leave exploding footsteps, send arrows home, three weapons, three things to use, and materials with recipes.
 - The Raccoonteur takes the place of the vindicator in **new** bandit camps.
 
-# Checkmate, a boss for players who have grown — 1 Jan 2027
+# Knightmare, a boss for players who have grown — 1 Jan 2027
 
 Author: Claude. Requested by GOD: bosses must be tough, and each stronger than the last. **Level 48 of 100.** Everything about him: [BOSSES.md](BOSSES.md).
 
-- **Checkmate** (hills and mountains, at night). A stone chess knight. The ground becomes a **chessboard**, and five times **one colour blows up**. **Stand on a square without a circle.**
+- **Knightmare** (hills and mountains, at night). A stone chess knight. The ground becomes a **chessboard**, and five times **one colour blows up**. **Stand on a square without a circle.**
 - **6 new items**: a knight's jump over everything, a sword that hits harder while you are losing, and materials with recipes.
 - **The first armour set from this group of bosses**: full hits do 12% more to foes with more health than you.
 

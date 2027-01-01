@@ -5,11 +5,11 @@
     "M M"
   ],
   "key": {
-    "M": "eternia:checkered_marble",
+    "M": "eternia:castle_marble",
     "S": "eternia:captured_pawn"
   },
   "result": {
-    "id": "eternia:checkmate_boots",
+    "id": "eternia:knightmare_boots",
     "count": 1
   }
 }

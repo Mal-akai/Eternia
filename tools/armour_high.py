@@ -7,7 +7,7 @@ S, C = math.sin, math.cos
 def M(line, kind='plate'): return (kind, ramp(line))
 def tone(mats, k): return mats[k][1]
 
-# ---------------------------------------------------------------- Checkmate: a horse's head for a helmet, one side white and one side black
+# ---------------------------------------------------------------- Knightmare: a horse's head for a helmet, one side white and one side black
 CHESS = {'white': M('6e6250 968a72 beb294 ddd3b8 f1ead6 fbf8ec ffffff'), 'black': M('08070c 121019 1f1b2a 302a3e 463e56 665d78 958ca6'), 'felt': M('0e2a1c 164430 226046 34805e 52a27c 84c6a2', 'fur'), 'gold': M('6b3c0c 9c6114 cf9224 f0bf48 fce48c fff8cf'), 'eye': M('5a1404 a8340c f0782c ffbe60 fff0c0', 'eye')}
 def knight():
     a = frame(CHESS); side = ((1, 'white', 'black'), (-1, 'black', 'white'))
@@ -99,8 +99,8 @@ def bowler():
 
 def add(g):
     w, b, au, fe = (tone(CHESS, k) for k in ('white', 'black', 'gold', 'felt'))
-    g.armour('checkmate', ("Knight's Helm", "Knight's Board", "Knight's Tassets", "Knight's Bases"), knight, dict(head='black', chest='felt', sleeve='black', glove='white', belt='felt', leg='felt', shoe='black'),
-             [helm(), coat(fe, au, b, squares(10.8, 9, 4, 5)), trousers(fe, au, squares(8.2, 8.4, 6, 2)), shoes(b, au)], 'checkered_marble', 'captured_pawn', 'minecraft:gold_ingot')
+    g.armour('knightmare', ("Knight's Helm", "Knight's Board", "Knight's Tassets", "Knight's Bases"), knight, dict(head='black', chest='felt', sleeve='black', glove='white', belt='felt', leg='felt', shoe='black'),
+             [helm(), coat(fe, au, b, squares(10.8, 9, 4, 5)), trousers(fe, au, squares(8.2, 8.4, 6, 2)), shoes(b, au)], 'castle_marble', 'captured_pawn', 'minecraft:gold_ingot')
     br, pl, ma, go = (tone(BELFRY, k) for k in ('bronze', 'plum', 'mane', 'gold'))
     def cuirass(a): a.poly([(9.6, 26), (11, 20), (11.4, 12), (13, 9), (19, 9), (20.6, 12), (21, 20), (22.4, 26)], br, bulge=4, t=.3); a.limb([(11, 20), (21, 20)], 1.3, go, t=.4); a.limb([(11.6, 13.4), (20.4, 13.4)], 1.3, go, t=.4); [a.limb([(10 + 3 * k, 6), (9.4 + 3.3 * k, 9.6)], [3, 1.2], ma, t=.2 * (k % 2)) for k in range(5)]; return a
     g.armour('dingbat', ("Ringer's Ears", "Ringer's Bell", "Ringer's Skirt", "Ringer's Claws"), belfry, dict(head='plum', chest='bronze', sleeve='plum', glove='bronze', belt='bronze', leg='plum', shoe='plum'),

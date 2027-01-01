@@ -5,12 +5,12 @@
     "I I"
   ],
   "key": {
-    "M": "eternia:checkered_marble",
+    "M": "eternia:castle_marble",
     "S": "eternia:captured_pawn",
     "I": "minecraft:gold_ingot"
   },
   "result": {
-    "id": "eternia:checkmate_helmet",
+    "id": "eternia:knightmare_helmet",
     "count": 1
   }
 }

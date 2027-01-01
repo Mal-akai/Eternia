@@ -28,7 +28,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternia:checkered_marble",
+          "name": "eternia:castle_marble",
           "modifier": [
             {
               "type": "minecraft:set_count",

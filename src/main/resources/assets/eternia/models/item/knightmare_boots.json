@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "eternia:item/boss/checkered_marble"
+    "layer0": "eternia:item/boss/knightmare_boots"
   }
 }

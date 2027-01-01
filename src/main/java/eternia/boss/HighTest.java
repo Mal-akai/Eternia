@@ -38,7 +38,7 @@ final class HighTest {
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
         boolean ok = true;
         try {
-            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> checkmate(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> gear(w, at))) {
+            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> knightmare(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> gear(w, at))) {
                 try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
                 clear(w, at);
             }
@@ -186,14 +186,14 @@ final class HighTest {
         String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.SENDER::get); return "Bill" + s;
     }
 
-    private static String checkmate(ServerLevel w, BlockPos at) {
-        Checkmate b = start(w, at, HighBosses.CHECKMATE, Checkmate.class); LivingEntity foe = dummy(w, at, 5); blow(w, b, foe, 5);
+    private static String knightmare(ServerLevel w, BlockPos at) {
+        Knightmare b = start(w, at, HighBosses.KNIGHTMARE, Knightmare.class); LivingEntity foe = dummy(w, at, 5); blow(w, b, foe, 5);
         for (boolean plays : new boolean[]{false, true}) {
             check(until(b, foe, 1500, () -> b.now().id().equals("board")) > 0, "he never lays his board"); near(foe, b.position().add(0, 0, 5)); foe.setHealth(1000); float[] got = {0};
-            until(b, foe, 170, () -> { if (b.bad(foe.position()) == plays) near(foe, Checkmate.beside(foe.position())); got[0] = Math.max(got[0], 1000 - foe.getHealth()); return b.stunned() || !b.now().id().equals("board"); });
+            until(b, foe, 170, () -> { if (b.bad(foe.position()) == plays) near(foe, Knightmare.beside(foe.position())); got[0] = Math.max(got[0], 1000 - foe.getHealth()); return b.stunned() || !b.now().id().equals("board"); });
             check(plays ? got[0] == 0 && b.stunned() : got[0] > 5 && !b.stunned(), (plays ? "the safe squares" : "the wrong squares") + " cost " + got[0] + ", stunned " + b.stunned()); until(b, foe, 200, () -> !b.stunned());
         }
-        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.GAMBIT::get); return "Checkmate" + s;
+        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.GAMBIT::get); return "Knightmare" + s;
     }
 
     private static String dingbat(ServerLevel w, BlockPos at) {
@@ -218,7 +218,7 @@ final class HighTest {
     }
 
     private static String gear(ServerLevel w, BlockPos at) {
-        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.CHECKMATE, HighBosses.DINGBAT, HighBosses.GUSTAV)) for (var i : b.items) {
+        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.KNIGHTMARE, HighBosses.DINGBAT, HighBosses.GUSTAV)) for (var i : b.items) {
             var id = BuiltInRegistries.ITEM.getKey(i.get()); check(HighTest.class.getResource("/assets/eternia/items/" + id.getPath() + ".json") != null, "no picture for " + id);
         }
         ServerPlayer p = Mock.join(w, "high", at.getX() + .5, at.getY(), at.getZ() + .5);

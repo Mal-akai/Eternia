@@ -6,12 +6,12 @@
     "MMM"
   ],
   "key": {
-    "M": "eternia:checkered_marble",
+    "M": "eternia:castle_marble",
     "S": "eternia:captured_pawn",
     "I": "minecraft:gold_ingot"
   },
   "result": {
-    "id": "eternia:checkmate_chestplate",
+    "id": "eternia:knightmare_chestplate",
     "count": 1
   }
 }

@@ -703,8 +703,8 @@ def parcel():
     a.box('box', [-7, 0, -6], [14, 13, 12], 'card'); a.box('box', [-7.4, 5, -6.4], [14.8, 2.6, 12.8], 'tape'); a.box('box', [-1.4, -.3, -6.5], [2.8, 13.6, 13], 'tape', t=.3); a.box('box', [2, 8, -6.9], [4.4, 3.6, .8], 'paper'); a.box('box', [2.8, 9, -7.1], [2.8, .8, .6], 'ink'); [a.box('box', [x, 13, -2], [5, 2.4, 4], 'tape', [0, 0, r], t=.6) for x, r in ((-5, 20), (0, -20))]; a.bar('box', (5, 13, 3), (7, 17, 4), 1, 1, 'ink'); a.box('box', [6, 16.4, 3], [2, 2, 2], 'fuse')
     return a, {'idle': clip(.8, True, {('box', R): lambda t: (360 * t / .8, 0, 0)}, .05)}
 
-# ---------------------------------------------------------------- Checkmate: a chess knight as tall as a house, white on one side and black on the other
-def checkmate():
+# ---------------------------------------------------------------- Knightmare: a chess knight as tall as a house, white on one side and black on the other
+def knightmare():
     a = Sculpt({**BASE, 'white': ('plate', ramp('6e6250 968a72 beb294 ddd3b8 f1ead6 fbf8ec ffffff')), 'black': ('plate', ramp('08070c 121019 1f1b2a 302a3e 463e56 665d78 958ca6')), 'felt': ('fur', ramp('0e2a1c 164430 226046 34805e 52a27c 84c6a2')), 'gold': GOLD,
                 'eye': ('eye', ramp('5a1404 a8340c f0782c ffbe60 fff0c0')), 'rune': ('glow', ramp('7a2a08 c8581a ff9a3c ffd080 fff4d8'))})
     a.bone('root'); a.bone('body', 'root', (0, 4, 0)); a.bone('neck', 'body', (0, 37, 2)); a.bone('head', 'neck', (0, 66, -2)); a.bone('jaw', 'head', (0, 62, -14)); a.bone('ear_{s}', 'head', (4, 76, 0)); a.bone('crown', 'head', (0, 84, -2)); a.bone('pawn_{s}', 'root', (30, 26, -8))
@@ -891,4 +891,4 @@ def gustav():
     A['death'] = clip(3, False, merge(blow(3, 2, 2), {**{(f'ring{i}', Z): (lambda t, i=i: [max(.02, 1 - ease(t, .2 + .16 * i, .9 + .16 * i))] * 3) for i in range(N)}, ('face', Z): lambda t: [max(.02, 1 - ease(t, 1.3, 2))] * 3, ('hat', P): lambda t: (0, 20 * hump(t, .8, 1.4, 1.9) - 66 * ease(t, 1.5, 2.3), 0), ('hat', R): lambda t: (0, 300 * ease(t, .9, 2.3), 0), ('hand_{s}', P): lambda t: (0, 8 * hump(t, .2, .8, 1.4) - 36 * ease(t, 1.3, 2.1), 0), ('junk', P): lambda t: (0, -28 * ease(t, .7, 1.4), 0), ('junk2', P): lambda t: (0, -14 * ease(t, .6, 1.2), 0), ('junk', R): lambda t: (0, -300 * ease(t, 0, 1.3), 0), ('junk2', R): lambda t: (0, -500 * ease(t, 0, 1.2), 0), ('root', Z): lambda t: [max(.02, 1 - ease(t, 2.6, 3))] * 3}), .05)
     return a, A
 
-ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum, weathercock, curfew, cumulonimbaa, raccoonteur, moomentum, bill, checkmate, dingbat, gustav)
+ALL = (pallbearer, grave, copycat, deadbolt, coo_detat, kettledrum, weathercock, curfew, cumulonimbaa, raccoonteur, moomentum, bill, knightmare, dingbat, gustav)

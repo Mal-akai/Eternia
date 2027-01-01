@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "eternia:item/boss/checkmate_chestplate"
+    "layer0": "eternia:item/boss/knightmare_helmet"
   }
 }

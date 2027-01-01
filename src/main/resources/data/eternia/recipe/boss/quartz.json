@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "eternia:checkered_marble"
+    "eternia:castle_marble"
   ],
   "result": {
     "id": "minecraft:quartz",

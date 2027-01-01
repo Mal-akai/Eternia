@@ -359,7 +359,7 @@ G.boss('bill', 'Bill', M.bill, {
      shapeless('minecraft:name_tag', 'golden_stamp', 'red_tape')],
     {'bill_parcel': ('Parcel', M.parcel)}, {'postage_feather': ['postage_feather']})
 
-# ---------------------------------------------------------------- Checkmate
+# ---------------------------------------------------------------- Knightmare
 MARB = ramp('6e6250 968a72 beb294 ddd3b8 f1ead6 ffffff'); EBON = ramp('08070c 161322 2a2438 443c56 665d78 958ca6'); BAIZE = ramp('0e2a1c 164430 226046 34805e 52a27c 84c6a2')
 def board(a, x, y, s, n=4, t=0.):
     for i in range(n):
@@ -385,14 +385,14 @@ def mking():
 def cpawn():
     a = Icon(); a.limb([(4, 24), (28, 15)], 1, EBON, edge=0); a.poly([(3, 16), (7, 13), (11, 27), (7, 29)], EBON, bulge=2.4, t=.2); a.limb([(8, 21), (20, 16)], [7, 5], EBON, t=.2); a.limb([(19, 11), (22, 20)], 2.4, EBON, t=.8); a.ball(25, 14, 5, 5, EBON, t=.3); a.limb([(15, 14.6), (17, 20.6)], 1, MARB, edge=0); return a.dots([(23, 11), (24, 11), (23, 12)], EBON, 5)
 
-G.boss('checkmate', 'Checkmate', M.checkmate, {
+G.boss('knightmare', 'Knightmare', M.knightmare, {
     'knights_gambit': ("Knight's Gambit", gambit(), ''), 'pawns_revenge': ("Pawn's Revenge", revenge(), 'swords'), 'opening_move': ('Opening Move', opening(), ''),
-    'checkered_marble': ('Checkered Marble', cmarble(), ''), 'missing_king': ('The Missing King', mking(), 'trophy'), 'captured_pawn': ('Captured Pawn', cpawn(), '')},
-    [('knights_gambit', 1, 1), ('pawns_revenge', 1, 1, .15), ('checkered_marble', 10, 16), ('missing_king', 1, 2), ('captured_pawn', 4, 8), ('minecraft:quartz', 8, 16), ('minecraft:gold_ingot', 8, 14), ('minecraft:diamond', 3, 6), ('minecraft:emerald', 4, 9)],
-    [shaped('pawns_revenge', [' MM', 'PKM', 'SP '], M='checkered_marble', K='missing_king', P='captured_pawn', S='minecraft:stick'),
+    'castle_marble': ('Castle Marble', cmarble(), ''), 'missing_king': ('The Missing King', mking(), 'trophy'), 'captured_pawn': ('Captured Pawn', cpawn(), '')},
+    [('knights_gambit', 1, 1), ('pawns_revenge', 1, 1, .15), ('castle_marble', 10, 16), ('missing_king', 1, 2), ('captured_pawn', 4, 8), ('minecraft:quartz', 8, 16), ('minecraft:gold_ingot', 8, 14), ('minecraft:diamond', 3, 6), ('minecraft:emerald', 4, 9)],
+    [shaped('pawns_revenge', [' MM', 'PKM', 'SP '], M='castle_marble', K='missing_king', P='captured_pawn', S='minecraft:stick'),
      shapeless('opening_move', 'missing_king', 'captured_pawn', 'captured_pawn', 'minecraft:sugar', count=4),
-     shapeless('minecraft:quartz', 'checkered_marble', count=4)],
-    repairs={'checkered_marble': ['checkered_marble']})
+     shapeless('minecraft:quartz', 'castle_marble', count=4)],
+    repairs={'castle_marble': ['castle_marble']})
 
 # ---------------------------------------------------------------- Ding Bat
 BRONZ = ramp('2c1408 522a10 84481a b87030 dc9c4c f4cc84 fff0c4'); VERDI = ramp('0c2a28 18443e 2a6a5c 48967e 78c0a2 b0e2c6'); PLUM = ramp('1c0a14 341424 54243a 7a3a54 a25a72 cc8898'); EAR = ramp('48181e 742c34 a44c50 cc7674 eaa49c fccec4')

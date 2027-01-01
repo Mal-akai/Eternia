@@ -17,7 +17,7 @@ import net.minecraft.world.phys.Vec3;
  * The knight of a chess set nobody put away. What no other beast does: he lays a board over the whole field, and every time
  * he stamps, one colour of it goes off. Whoever reads five calls in a row, each quicker than the last, has beaten him at it.
  */
-public final class Checkmate extends Boss {
+public final class Knightmare extends Boss {
     private static final Move PAWNS = new Move("pawns", 26), GALLOP = new Move("gallop", 36), FILES = new Move("files", 48), BOARD = new Move("board", 160);
     private static final List<Move> MOVES = List.of(PAWNS, GALLOP, FILES, BOARD);
     /** The ticks at which a colour goes off, how wide a square is, how far round somebody squares are shown, and ticks between two boards. */
@@ -25,7 +25,7 @@ public final class Checkmate extends Boss {
 
     private int clock, colour; private boolean hurt, seen; private Vec3 from = Vec3.ZERO, corner = Vec3.ZERO, land = Vec3.ZERO;
 
-    public Checkmate(EntityType<? extends Boss> type, Level level) { super(type, level); }
+    public Knightmare(EntityType<? extends Boss> type, Level level) { super(type, level); }
     @Override protected List<Move> moves() { return MOVES; }
     @Override protected double near() { return 3.6; }
     @Override protected double pace() { return .19; }

@@ -2,12 +2,12 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "eternia:boss_checkmate"
+        "texture": "eternia:boss_knightmare"
       }
     ],
     "humanoid_leggings": [
       {
-        "texture": "eternia:boss_checkmate"
+        "texture": "eternia:boss_knightmare"
       }
     ]
   }

@@ -36,7 +36,7 @@ Measured with a scripted player that backs away from every move and never uses a
 | --- | --- |
 | 1-10 | **1** Hayfever, **2** Rentfree, **4** Bill, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
 | 11-30 | **12** The Raccoonteur, **13** Prickly Pete, **14** Meltdown, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **28** Weathercock, **29** Bumbershoot, **30** Finn |
-| 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **40** Cumulonimbaa, **42** Thermidor, **43** Loan Shark, **44** Curfew, **46** Buster, **48** Checkmate, **50** Plié, **52** Ding Bat, **54** Sir Tuskwell |
+| 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **40** Cumulonimbaa, **42** Thermidor, **43** Loan Shark, **44** Curfew, **46** Buster, **48** Knightmare, **50** Plié, **52** Ding Bat, **54** Sir Tuskwell |
 | 56-100 | **56** Gustav, **58** Atoll, **62** Nightcap, **66** Old Beamer, **67** Déjà Vu, **70** Aurora & Boris, **74** Woolworth, **78** Jormungarry, **82** Kraig |
 
 `/boss ladder` lists them in the game.
@@ -207,7 +207,7 @@ The same rules. The first three **never leave their room**, and the Weathercock 
 | **The Raccoonteur** | by the fire of a new bandit camp | Hides in one of three barrels, and they change places 4 times (6 below half health) | **Watch his barrel and smash it**: stunned for 5 seconds. A wrong one blows up. Two wrong ones, or 4.5 seconds gone: he jumps out at you | **Shell Game**: change places with a foe, 20 blocks |
 | **Moomentum** | on land, at dawn and dusk | No patience: every spot you stand on blows up 2 seconds later, for almost 4 seconds of steps | **Keep moving, never turn back over your own path.** Nobody hit: stunned for 5 seconds | **Trailblazer**: your own steps blow up under your foes for 5 seconds |
 | **Bill** | outside the walls of a city, in the rain | Three parcels that follow you | **Hit them back.** All three: stunned for 5 seconds, and each one hurts him | **Return to Sender**: arrows turn round for 5 seconds |
-| **Checkmate** | on hills and mountains, at night | Lays a chessboard over the field. Five times, each faster, one colour of it blows up | **Stand on a square without a circle.** Nobody hit: stunned for 5.5 seconds. His second jump hits harder than the first | **Knight's Gambit**: jump 10 blocks over everything and land on your foes |
+| **Knightmare** | on hills and mountains, at night | Lays a chessboard over the field. Five times, each faster, one colour of it blows up | **Stand on a square without a circle.** Nobody hit: stunned for 5.5 seconds. His second jump hits harder than the first | **Knight's Gambit**: jump 10 blocks over everything and land on your foes |
 | **Ding Bat** | in forests, at night | Blind: when he listens, he dives at the loudest player four times | **Ring one of the three bells and get away from it**: he crashes into it, stunned for 5.5 seconds. In a group, sneaking makes you quiet. Jump over the rings of his own bell | **Dinner Bell**: calls monsters together, then goes off |
 | **Gustav** | in plains, savannas, deserts and badlands, while it rains | A tornado in a bowler hat. He takes a breath, and the whole field is a storm but for his eye, which wanders | **Run into the eye and walk along in it** for 5 seconds. Nobody hit: stunned for 5.5 seconds | **Eye of the Storm**: a storm turns round you for 6 seconds and drags foes along |
 
@@ -221,7 +221,7 @@ The same rules as the sets of the land (`tools/armour_high.py`).
 
 | Set | Looks like | All four pieces |
 | --- | --- | --- |
-| **Checkmate** | a horse's head, one half white and one half black, and a chessboard on the chest | Full hits do 12% more to foes with more health than you |
+| **Knightmare** | a horse's head, one half white and one half black, and a chessboard on the chest | Full hits do 12% more to foes with more health than you |
 | **Ding Bat** | his glasses, his ears and his bell | Sneak, and foes within 20 blocks glow through walls |
 | **Gustav** | a bowler, a tailcoat, a monocle and a moustache | Items and experience within 12 blocks fly to you |
 
