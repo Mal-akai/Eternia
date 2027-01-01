@@ -1,3 +1,19 @@
+# Ten more bosses of the land, the last five for the strong — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Rollo, the Ball Boy** (badlands). A beetle who serves balls of clay. **Hit them back.**
+- **Helia, Her Radiance** (sunflower plains). When she shines, **hide behind a hedge**.
+- **Queen Beatrix, Her Buzzesty** (flower forests, meadows). Her swarm hunts you. **Lead it into her.**
+- **Tollbert, the Bridge Troll** (birch and oak forests). He heals all the time, until you **burn him**. Emeralds help too.
+- **Escargoliath, the Slow Doom** (swamps, old forests). He never stops. **Jump and hit his eyes.**
+- **Basil, the Stone Stare** (stony peaks). **Don't look at him**, or look with your guard up.
+- **Hill Billy, the Hill Giant** (windswept hills). He lifts a foot: **hit the other leg**.
+- **Miss Placed, the Lost Cat** (dark forests by night). She isn't where you see her. **Follow her shadow.**
+- **Barkimedes, the Old Wood** (old forests). A ring of thorns closes in. **Cut it** before you hit him.
+- **Three's a Crowd, the Chimera** (savannas). Three heads, three breaths. **Hit the one that breathes in.**
+- **60 new items** and **ten more sets of armour**, 40 pieces, each set with a trick for wearing all four.
+
 # Five more bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    " Q ",
+    "FSF"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "Q": "eternia:queens_stinger",
+    "F": "eternia:royal_fuzz",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:the_bees_knees",
+    "count": 1
+  }
+}

@@ -51,6 +51,16 @@ All of them keep the rules every boss keeps: calm until hit, 320 health and atta
 | **Bumbershoot**, the Lonely Parasol | cherry groves, meadows, flower forests | Nothing gets through his front, and shots come back | **Get behind him** (50% more). Dodge his stab and he is stuck | **Rain Check**: turns shots round, 40% less damage for 3 seconds, slow falling |
 | **Madame Snapdragon**, the Hungry Garden | jungles | Rooted to the spot, and she swallows people for a second and a half | **Hit her while she chews**, or dodge out. Step in after a bite | **Big Bite**: 14 damage up to 5 blocks away, heals 2 hearts |
 | **Maestro Morel**, the Fungus Symphony | dark forests, pale gardens, mushroom fields | Keeps a beat, once a second. Blows on it do 50% more, off it 40% less | **Five hits on the beat** in a row stun him | **Earworm**: foes within 10 blocks dance, slowed and weaker, for 5 seconds |
+| **Rollo**, the Ball Boy | badlands | Serves a ball of clay at you, faster each time. His shell stops 40% | **Hit the ball back** or parry it. Two returns, three once he is half beaten, leave him on his back | **The Ball Is in Your Court**: a ball of clay, 11 damage to all within 16 blocks ahead |
+| **Helia**, Her Radiance | sunflower plains, plains, flower forests, by day | Shines on everybody in sight for two seconds | **Hide behind one of her hedges**, or any wall. If nobody saw her shine she is stunned | **A Place in the Sun**: a beam, 12 damage up to 24 blocks away |
+| **Queen Beatrix**, Her Buzzesty | flower forests, meadows, cherry groves, birch forests, by day | Sends a swarm after one of you. It can't be hit. Leaves honey that slows | **Lead the swarm into her** and she is stunned | **Bee Yourself**: 8 damage and poison to a foe within 20 blocks and those around it |
+| **Tollbert**, the Bridge Troll | birch and oak forests | Heals 1% a second | **Burn him** and he can't for 12 seconds. **Smash his lantern** beside him to stun him too. Drop an emerald when he shouts and he lets you be | **Walk It Off**: 6 hearts in 12 seconds |
+| **Escargoliath**, the Slow Doom | swamps, old forests | Never stops coming, leaves slime that slows, spins about in his shell when hurt | **Jump and hit his eyes**, or shoot them. With both shut he is stunned | **Slippery When Wet**: very fast for 6 seconds, foes near you stick |
+| **Basil**, the Stone Stare | stony peaks, windswept hills, stony shores | Stares: whoever looks back turns to stone for a moment and takes 150% of his attack. Poison pools | **Look away**, or look with your **guard up** for a second to send it back and stun him | **Stone Cold Stare**: 15 damage, and your foe can barely move for 4 seconds |
+| **Hill Billy**, the Hill Giant | windswept hills, meadows, groves | Stomps and clubs through guards, throws pieces of his hill | When he lifts a foot, **hit the other leg** twice and he topples | **Put Your Foot Down**: 16 damage and a throw to all within 7 blocks |
+| **Miss Placed**, the Lost Cat | dark forests, pale gardens, taigas, by night | You see her three blocks from where she is. Comes out behind you | **Her shadow and footprints** show the true place. Three true hits break the trick and stun her | **Cat out of the Bag**: appear behind a foe within 20 blocks, 14 damage |
+| **Barkimedes**, the Old Wood | old forests, dark forests, jungles | A ring of briars closes in on the fight | **Cut four briars**: the ring withers and he is stunned. Fire goes through his bark | **Eureka!**: all your other boss items are ready again |
+| **Three's a Crowd**, the Chimera | savannas, wooded badlands, jagged peaks | Three breaths: fire, frost, poison. Below half, one follows the other | **Hit the head that breathes in** twice, from its own side. Choke all three to stun them | **Three-Way Split**: 18 damage of fire, frost and poison to all in front of you |
 
 ### Armour from the bosses of the land
 
@@ -68,6 +78,16 @@ Each boss drops what its set is made of: about two fights for all four pieces, w
 | **Bumbershoot** | umbrella hat and robe | Shots do 40% less; sneak to fall slowly |
 | **Madame Snapdragon** | a bonnet with teeth, leaves | Whoever you defeat heals you 2 hearts and feeds you |
 | **Maestro Morel** | tall morel hat, tailcoat | Each full hit within 2 seconds of the last does 4% more, up to 20% |
+| **Rollo** | a horned headband, a shell on the back | Hits from behind do 50% less to you |
+| **Helia** | a crown of petals, a sunflower on the chest | Whoever hits you by hand burns for 4 seconds, and fire does 50% less to you |
+| **Queen Beatrix** | crown, feelers, wings and a cape | You and your friends within 12 blocks run and dig faster |
+| **Tollbert** | a piece of his bridge, planks, a lantern | Below half your hearts you heal half a heart a second, unless you burn |
+| **Escargoliath** | eyes on stalks, shells on back and shoulders | Nothing slows you, and whoever hits you by hand is slowed for 3 seconds |
+| **Basil** | a stone mask with a frill of leaves | Stand still for a second and you take 40% less. Nothing pushes you |
+| **Hill Billy** | a straw hat with a house on it, overalls | Falls don't hurt you, they hurt foes within 5 blocks of where you land |
+| **Miss Placed** | ears, whiskers, a tail and a name tag | 25% of blows miss you |
+| **Barkimedes** | a crown of leaves, glasses, a bookshelf in the chest | On grass, dirt, leaves or wood you heal half a heart every 2 seconds |
+| **Three's a Crowd** | a lion's mane, a goat on one shoulder, a dragon on the other | After 8 seconds without a blow, the next one does 60% less |
 
 Each also leaves two materials, a trophy (counts as an apex part in smithing), things from its home, and in 15 of 100 fights a weapon that can also be made from the materials: Royal Hayfork, Tusk Cleaver, Tongue Lash, Spine Saber, Cairn Hammer. Five things to use up are made from the rest: Crow Call, Truffle Stew, Leap Cream, Bloom Water, Stone Soup. Every group gets one prize per fighter, up to 4.
 

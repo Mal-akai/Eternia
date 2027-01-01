@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "eternia:sun_petal",
+    "eternia:toasted_seed",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "eternia:sunscreen",
+    "count": 2
+  }
+}

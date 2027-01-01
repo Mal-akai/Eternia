@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:troll_hide",
+    "S": "eternia:old_bridge_stone",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:tollbert_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:royal_fuzz",
+    "S": "eternia:royal_jelly",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:beatrix_leggings",
+    "count": 1
+  }
+}

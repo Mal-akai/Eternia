@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:cooked_mutton",
+    "eternia:lions_share",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "eternia:three_course_meal",
+    "count": 3
+  }
+}

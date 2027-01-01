@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:spiral_shell",
+    "S": "eternia:doom_slime",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:escargoliath_helmet",
+    "count": 1
+  }
+}

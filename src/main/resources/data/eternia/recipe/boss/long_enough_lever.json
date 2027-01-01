@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HTH",
+    " AH",
+    "G  "
+  ],
+  "key": {
+    "H": "eternia:old_heartwood",
+    "T": "eternia:tree_focals",
+    "A": "minecraft:diamond_axe",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:long_enough_lever",
+    "count": 1
+  }
+}

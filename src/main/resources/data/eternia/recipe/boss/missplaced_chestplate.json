@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:shadow_fur",
+    "S": "eternia:somebodys_key",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:missplaced_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BTB",
+    " S "
+  ],
+  "key": {
+    "B": "eternia:old_bridge_stone",
+    "T": "eternia:toll_box",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:no_trespassing",
+    "count": 1
+  }
+}

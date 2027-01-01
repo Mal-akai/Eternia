@@ -218,7 +218,7 @@ public final class Rentfree extends Monster implements Animated {
             for (int i = 0; i < 40 && at == null; i++) {
                 double a = random.nextDouble() * Math.PI * 2, r = i < 25 ? 9 + random.nextDouble() * 6 : 4 + random.nextDouble() * 6;
                 Vec3 q = new Vec3(getX() + Math.cos(a) * r, 0, getZ() + Math.sin(a) * r); q = new Vec3(q.x, floor(w, q), q.z);
-                if (Math.abs(q.y - getY()) < 3 && w.getFluidState(BlockPos.containing(q).below()).isEmpty() && w.getFluidState(BlockPos.containing(q)).isEmpty()) { Vec3 f = q; if (taken.stream().allMatch(o -> o.distanceTo(f) > 6)) at = q; }
+                if (Math.abs(q.y - getY()) < 3 && w.isPositionEntityTicking(BlockPos.containing(q)) && w.getFluidState(BlockPos.containing(q).below()).isEmpty() && w.getFluidState(BlockPos.containing(q)).isEmpty()) { Vec3 f = q; if (taken.stream().allMatch(o -> o.distanceTo(f) > 6)) at = q; }
             }
             if (at == null) at = position();
             Vacancy v = Bosses.VACANCY.get().create(w, EntitySpawnReason.EVENT); if (v == null) continue;
