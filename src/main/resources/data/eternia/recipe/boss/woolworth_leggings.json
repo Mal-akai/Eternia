@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:mammoth_wool",
+    "S": "eternia:ice_tusk",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:woolworth_leggings",
+    "count": 1
+  }
+}

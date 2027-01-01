@@ -67,7 +67,7 @@ final class Beamer extends Elder {
         for (int i = 0; i < (furious() ? 2 : 1); i++) ray(w, at - way * 48 * i, k); if (k % 6 == 0) playSound(SoundEvents.BEACON_AMBIENT, 2, 1.6f);
     }
     private void ray(ServerLevel w, double yaw, int k) {
-        Vec3 d = Vec3.directionFromRotation(0, (float) yaw), lamp = lamp(), foot = position().add(d.scale(REACH)); if (k % 2 == 0) { Vec3 to = foot.subtract(lamp); SpellFx.spawn(w, lamp, SpellFx.BEAM, 0xfff0a0, .55f, 4, to.normalize(), (float) to.length()); for (int j = 3; j < REACH; j += 2) { Vec3 q = position().add(d.scale(j)); w.sendParticles(ParticleTypes.FLAME, q.x, q.y + .2, q.z, 1, .15, .05, .15, .005); } }
+        Vec3 d = Vec3.directionFromRotation(0, (float) yaw), lamp = lamp(), foot = position().add(d.scale(REACH)); if (k % 2 == 0) { Vec3 to = foot.subtract(lamp); SpellFx.spawn(w, lamp, SpellFx.BEAM, 0xfff0a0, .85f, 4, to.normalize(), (float) to.length()); for (int j = 3; j < REACH; j += 2) { Vec3 q = position().add(d.scale(j)); w.sendParticles(ParticleTypes.FLAME, q.x, q.y + .2, q.z, 1, .15, .05, .15, .005); } }
         for (LivingEntity e : along(w, position(), d, REACH, .75)) {
             if (tickCount - burnt.getOrDefault(e.getUUID(), -99) < 16 || !hasLineOfSight(e)) continue; burnt.put(e.getUUID(), tickCount); if (hit(w, e, 1.1, 0)) e.igniteForSeconds(3);
         }

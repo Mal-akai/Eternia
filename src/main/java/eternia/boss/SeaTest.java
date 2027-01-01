@@ -257,7 +257,7 @@ public final class SeaTest {
         var p = Mock.join(a.w, "tailor", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
         try {
             for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); LivingEntity foe = a.golem(0, 3); p.setLastHurtMob(foe); var two = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); two.setNoAi(true); two.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); two.setHealth(1000); two.snapTo(a.spot(2, 4)); a.w.addFreshEntity(two); var hand = a.w.damageSources().mobAttack(foe);
-            for (String set : List.of("gulpepper", "voltaire", "southpaw", "brrtha", "finn", "waddlesworth", "octavian", "chip", "meltdown", "nightcap", "buster", "atoll", "tuskwell", "thermidor", "plie")) {
+            for (String set : List.of("gulpepper", "voltaire", "southpaw", "brrtha", "finn", "waddlesworth", "octavian", "chip", "meltdown", "nightcap", "buster", "atoll", "tuskwell", "thermidor", "plie", "beamer", "aurora", "woolworth", "jormungarry", "kraig")) {
                 for (var t : BossArmour.SLOTS) {
                     String id = set + "_" + t.getName(); var i = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", id)).getDefaultInstance(); check(i.getItem() instanceof BossArmour.Piece, "no " + id); p.setItemSlot(t.getSlot(), i);
                     check(SeaTest.class.getResource("/data/eternia/recipe/boss/" + id + ".json") != null, id + " has no recipe"); check(i.isValidRepairItem(new ItemStack(Items.STICK)) == false, id + " is mended with a stick");
@@ -281,6 +281,11 @@ public final class SeaTest {
                     case "tuskwell" -> { near(k.hit(p, a.w, foe, 20, true), 20, "standing"); p.setSprinting(true); near(k.hit(p, a.w, foe, 20, true), 25, "charging"); }
                     case "thermidor" -> { k.hit(p, a.w, foe, 10, true); check(foe.isOnFire() && k.hurt(p, a.w, a.w.damageSources().lava(), 9) == 0, "no heat"); foe.clearFire(); }
                     case "plie" -> { p.setSprinting(true); near(k.hurt(p, a.w, hand, 10), 8, "dancing"); check(k.hurt(p, a.w, a.w.damageSources().fall(), 9) == 0, "she fell"); }
+                    case "beamer" -> { k.hurt(p, a.w, hand, 5); pass(4); near(1000 - foe.getHealth(), 10, "the dazzled one lost"); check(foe.hasEffect(MobEffects.BLINDNESS), "not blind"); }
+                    case "aurora" -> { p.setHealth(5); near(k.hit(p, a.w, foe, 10, true), 10, "green"); near(p.getHealth(), 9, "green left"); near(k.hit(p, a.w, foe, 10, true), 18, "purple"); }
+                    case "woolworth" -> { near(k.hurt(p, a.w, hand, 10), 10, "healthy"); p.setHealth(4); near(k.hurt(p, a.w, hand, 10), 7, "hurt"); k.worn(p, a.w); check(foe.hasEffect(MobEffects.SLOWNESS), "no cold"); }
+                    case "jormungarry" -> { for (int i = 0; i < 3; i++) k.hit(p, a.w, foe, 10, true); pass(4); check(foe.getHealth() == 1000, "a ring too soon"); k.hit(p, a.w, foe, 10, true); pass(4); near(1000 - foe.getHealth(), 14, "the ring"); }
+                    case "kraig" -> { near(k.hit(p, a.w, foe, 10, true), 10, "free"); k.hurt(p, a.w, hand, 5); near(k.hit(p, a.w, foe, 10, true), 12, "held"); }
                     default -> { }
                 }
                 done++;
