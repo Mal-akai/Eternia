@@ -140,6 +140,134 @@ def puff(name, seed):
         pics.append(small(gaussian_filter(heat, 3), gaussian_filter(a, 3), n, n))
     save(name, pics, 4)
 
+# ---- what each element leaves in the air: a picture of its own for every one, never one cloud in other colours ----
+class Ink:
+    """A small drawing table, 32 across from the middle (-16 to 16), y down. Later shapes cover earlier ones; heat is the tone."""
+    N, K = 128, 4
+    def __init__(self): n = self.N * self.K; self.h, self.m = Image.new('L', (n, n), 90), Image.new('L', (n, n)); self.dh, self.dm = ImageDraw.Draw(self.h), ImageDraw.Draw(self.m); self.u = n / 32.
+    def _p(self, pts): return [((x + 16) * self.u, (y + 16) * self.u) for x, y in pts]
+    def poly(self, pts, heat): q = self._p(pts); self.dm.polygon(q, fill=255); self.dh.polygon(q, fill=int(255 * heat))
+    def disc(self, x, y, r, heat):
+        if r > .05: q = [v for pt in self._p([(x - r, y - r), (x + r, y + r)]) for v in pt]; self.dm.ellipse(q, fill=255); self.dh.ellipse(q, fill=int(255 * heat))
+    def hole(self, pts): self.dm.polygon(self._p(pts), fill=0)
+    def stroke(self, pts, w0, w1, heat, mark=True):
+        """A brush stroke, from one width to another, or with a width for every point."""
+        q = self._p(pts); n = len(q)
+        for i, (x, y) in enumerate(q):
+            r = (w0[i] if isinstance(w0, list) else w0 + (w1 - w0) * i / max(1, n - 1)) * self.u / 2
+            if r < .6: continue
+            for d, f in ((self.dm, 255), (self.dh, int(255 * heat))) if mark else ((self.dh, int(255 * heat)),):
+                d.ellipse([x - r, y - r, x + r, y + r], fill=f)
+                if i: d.line([q[i - 1], (x, y)], fill=f, width=max(1, round(2 * r)))
+    def done(self):
+        h, m = np.asarray(self.h) / 255., np.asarray(self.m) / 255.; return small(gaussian_filter(h, 1.5), gaussian_filter(m, 5.5), self.N, self.N)
+
+def polar(r, a, x=0, y=0): return x + r * np.cos(a), y + r * np.sin(a)
+def turned(pts, a, x=0, y=0, s=1.): c, d = np.cos(a) * s, np.sin(a) * s; return [(x + p * c - q * d, y + p * d + q * c) for p, q in pts]
+def curl(x, y, r, turns, a, flip=1, n=40): return [polar(r * (1 - .86 * i / n), a + flip * turns * 6.283 * i / n, x, y) for i in range(n + 1)]
+def leave(t, late=.55): return 1 - S(t, late, 1.)
+
+def air(name):
+    """Sixteen pictures of one of them, from its birth to its end."""
+    T = 2 * np.pi; pics = []; g0 = sum(map(ord, name))
+    for f in range(16):
+        t = (f + .5) / 16; g = np.random.default_rng(g0); k = Ink(); grow = min(1, (t / .22)) ** .6; end = leave(t); R = lambda a, b: g.uniform(a, b)
+        if name == 'frost':                                             # a frost flower: six feathered arms that break off and drift apart
+            for i in range(6):
+                a = T * i / 6 + .25 + .25 * t; off = 6 * S(t, .5, 1); L = 13 * grow * (.55 + .45 * end); cx, cy = polar(off, a)
+                arm = [(0, 0), (L * .3, -1.5 * end - .2), (L, 0), (L * .3, 1.5 * end + .2)]
+                for q, z in ((.38, .42), (.62, .32)):
+                    for sd in (-1, 1): bx, by = polar(L * q, a, cx, cy); k.poly(turned([(0, -.75 * end), (L * z, 0), (0, .75 * end), (-.6, 0)], a + sd * .95, bx, by), .6)
+                k.poly(turned(arm, a, cx, cy), .74); k.poly(turned([(0, 0), (L * .3, -1.5 * end), (L, 0)], a, cx, cy), .95)
+            if t < .6: k.poly([polar(3.2 * grow, T * i / 6 + .25 + T / 12) for i in range(6)], .9)
+        elif name == 'static':                                          # short forked sparks that jump to a new place every other picture
+            h = np.random.default_rng(g0 + f // 2)
+            for i in range(5):
+                a = T * (i + h.uniform(-.3, .3)) / 5; r0 = 2.5 + 5 * t; p = [polar(r0 + j * (1.3 + .8 * grow), a + h.uniform(-.3, .3) * (1 if j % 2 else -1), 0, 0) for j in range(5)]
+                k.stroke(p, 2.1 * end + .5, .8 * end + .5, .62); k.stroke(p, 1.1 * end, .5 * end, .98)
+                b = p[2]; q = [b, polar(3, a + .9, *b), polar(4.6, a + .5, *b)]; k.stroke(q, 1.7 * end + .4, .9 * end + .4, .62); k.stroke(q, .8 * end, .4 * end, .98)
+        elif name == 'spray':                                           # the crest of a wave curling over, foam on its back, drops ahead of it
+            a = -.5 + 1.5 * t; r = 12 * grow; w = end
+            out = [polar(r, T * (.47 + .62 * i / 40) + a) for i in range(41)]; inn = [polar(r * (.98 - .62 * np.sin(np.pi * min(1, i / 30)) ** .8 * w - .02), T * (.47 + .62 * i / 40) + a, .5, .6) for i in range(41)]
+            k.poly(out + inn[::-1], .46); mid = [((x0 * .55 + x1 * .45), (y0 * .55 + y1 * .45)) for (x0, y0), (x1, y1) in zip(out, inn)]; k.poly(out + mid[::-1], .62); k.stroke(mid[6:34], .2, .9 * w, .78, False)
+            for i in range(9): x, y = out[6 + i * 4]; k.disc(x, y, (1.9 - .1 * abs(i - 5)) * w * R(.8, 1.15), .96)
+            for i in range(7): x, y = polar(r * R(.5, 1.0) + 5 * t, a + R(.2, 1.6)); k.disc(x, y + 7 * t * t, R(.6, 1.3) * end, .7)
+        elif name == 'dust':                                            # kicked-up dust: a low rolling bank with scrolls in it, flat underneath, pebbles over it
+            L = [(-10, 4.6), (-5.2, 6.6), (.5, 7.6), (6, 6.2), (10.6, 4.2)]
+            for pas in range(2):
+                for i, (x, r) in enumerate(L):
+                    x *= .6 + .45 * grow; r = r * grow * (1 - .75 * S(t, .45 + .08 * (i % 3), 1)); y = 8 - r * .72 - 2 * t
+                    if pas == 0: k.disc(x, y, r, .42)
+                    else: k.disc(x - r * .12, y - r * .2, r * .74, .60); k.stroke(curl(x + .1 * r, y - .05 * r, r * .5, 1.15, 2.4 + i, 1 if i % 2 else -1), .9 * end + .1, .3, .33, False)
+            k.hole([(-16, 8.6), (16, 8.6), (16, 16), (-16, 16)])
+            for i in range(6): x = R(-11, 11); y = 2 - R(6, 13) * 4 * t * (1 - t) * 1.1; z = R(.7, 1.4) * end; k.poly(turned([(-z, -z * .6), (z * .3, -z), (z, .2 * z), (-.2 * z, z)], R(0, 6) + 5 * t, x, y), .5)
+        elif name == 'gust':                                            # wind: long strokes that end in a curl, running on and letting go of their tails
+            for i, (y, z, r, v) in enumerate(((-6, 4, 4.2, -1), (1, 8, 5, -1), (8, 2, 3.4, 1))):
+                line = [(-15 + (z + 15) * j / 30, y + .8 * np.sin(j / 6 + i)) for j in range(31)]; c = [(z + np.sin(v * 0 + th) * r * (1 - .8 * th / 7.5), y + v * r - v * np.cos(th) * r * (1 - .8 * th / 7.5) - v * r * 0) for th in np.linspace(0, 7.5, 46)]
+                p = line + c; lo, hi = int(len(p) * S(t, .4, 1.05)), int(len(p) * min(1, .15 + t * 2)); p = p[lo:hi]
+                if len(p) > 3: k.stroke(p, .5, 2.5 * end + .4, .5); k.stroke(p, .2, 1.2 * end + .2, .9)
+        elif name == 'flare':                                           # light: a fan of long and short rays round a bright heart that opens
+            r0 = 6.5 * S(t, .3, 1)
+            for z, e in ((1, .58), (.72, .97)):
+                for i in range(12):
+                    a = T * i / 12 + .3 * t; L = (15.5 if i % 3 == 0 else 9.5) * grow * (.55 + .45 * end) * (.5 + .5 * z); w = (.17 if i % 3 == 0 else .2) * z * (.25 + .75 * end); b = max(r0, 3.6 * grow)
+                    if L > b: k.poly([polar(r0 if r0 > 1 else 0, a), polar(b, a - w * 1.5), polar(L, a), polar(b, a + w * 1.5)], e)
+            if r0 < 3: k.disc(0, 0, 4.6 * grow, .97); k.hole([polar(r0, T * q / 20) for q in range(20)]) if r0 > .2 else None
+            for i in range(5): x, y = polar(R(7, 13) * (.6 + .5 * t), R(0, T)); z = R(1.2, 2.1) * np.sin(np.pi * t); k.poly([(x, y - z * 1.6), (x + z * .6, y), (x, y + z * 1.6), (x - z * .6, y)], .98)
+        elif name == 'wisp':                                            # darkness: claws of shadow, thick in the middle and sharp at both ends, that climb, hook over and tear
+            for i, (x, v, h, fat) in enumerate(((-7, -1, 17, 4.6), (1.5, 1, 25, 6.2), (8, 1, 14, 4), (-2.5, -1, 11, 3.4))):
+                h *= grow; n = 44; p = []; lo = S(t, .4, 1)
+                for j in range(n + 1): u = j / n; th = max(0, u - .55) / .45; p.append((x + v * (2.2 * np.sin(u * 4.5 + 3.5 * t + i) * u + 6.5 * th * th), 14 - 5 * t - h * (u if u < .8 else .8 + .2 * np.sin((u - .8) / .2 * 2.6) * .5)))
+                w = [max(0., fat * np.sin(np.pi * (j / n) ** .75) ** 1.7 * (1 + .22 * np.sin(j * .55 + 2 * i)) * (1 - .9 * lo) * (1 - .55 * lo * (1 + np.sin(j * .9 + i)))) for j in range(n + 1)]
+                k.stroke(p, w, 0, .40); k.stroke([(a - v * .5, b) for a, b in p], [q * .42 for q in w], 0, .58, False)
+        elif name == 'pulse':                                           # sound: broken rings running outward
+            for i in range(3):
+                u = t * 1.35 - i * .22
+                if not 0 < u < 1: continue
+                r = 2 + 13 * u; w = 2.6 * (1 - u) + .35
+                for j in range(4): a = T * j / 4 + i * .8; p = [polar(r, a + (q / 20 - .5) * 1.12) for q in range(21)]; k.stroke(p, w, w, .55); k.stroke(p, w * .4, w * .4, .95)
+        elif name == 'hit':                                             # a blow: a hard jagged star, hollow in a moment
+            n = 8; far = [(1. if i % 2 else .66) * R(.8, 1.) for i in range(n)]; r = 15.5 * grow * (1 + .1 * t); lean = [R(-.14, .14) for _ in range(n)]
+            star = lambda z, low: [polar(r * z * (far[j // 2] if j % 2 == 0 else low), T * (j + (2 * lean[j // 2] if j % 2 == 0 else 0)) / (2 * n)) for j in range(2 * n)]
+            for z, e in ((1, .5), (.8, .74), (.6, .97)): k.poly(star(z, .36), e)
+            o = S(t, .42, .95)
+            if o > .05:                                                 # it splits into the tips of its rays
+                k.hole([polar(15 * o ** 1.3, T * q / 24) for q in range(24)])
+        elif name == 'splat':                                           # acid: a thrown splash, fat drips running down from it, eaten through by holes
+            far = [R(.55, 1.) for _ in range(9)]; r = 12.5 * grow; drop = 7 * S(t, .15, 1); rim = []
+            for q in range(108):
+                u = q / 12; i = int(u); c = (1 - np.cos(T * (u - i))) / 2; a = T * u / 9; z = r * (.50 + (far[i] - .42) * c ** 2.2); x, y = polar(z, a); rim.append((x, y * .8 + (drop * far[i] * c ** 3 if y > 0 else 0)))
+            k.poly(rim, .46); k.poly([(x * .74 - .7, y * .7 - .9) for x, y in rim], .62); k.stroke([polar(4.3 * grow, a, -.4, -.2) for a in np.linspace(3.3, 4.9, 12)], [1.5 * grow * np.sin(np.pi * (j + .5) / 12) for j in range(12)], 0, .97)
+            for i in range(5): a = R(-2.9, -.2); x, y = polar(r * R(.75, 1.15), a); y += 12 * t * t; z = R(.7, 1.4) * end; k.poly([(x, y - 2.4 * z), (x + z, y), (x + .6 * z, y + z), (x - .6 * z, y + z), (x - z, y)], .7)
+            for i in range(7): x, y = polar(R(1, 7), R(0, T)); z = R(1.6, 4.2) * S(t, .38 + .05 * i, 1.0) * 1.5; k.hole([polar(z, T * q / 16, x, y) for q in range(16)])
+        elif name == 'petals':                                          # healing and nature: leaves carried round and up
+            for i in range(7):
+                a = T * i / 7 + 1.6 * t; r = (4 + 8.5 * t ** .7) * R(.75, 1.15); x, y = polar(r, a); y = y * .75 - 4 * t; z = R(3.6, 5.2) * grow * (.35 + .65 * end); b = a + 1.1 + .5 * np.sin(6 * t + i)
+                leaf = [(z * (2 * q / 12 - 1), .46 * z * np.sin(np.pi * q / 12) ** .8) for q in range(13)]; k.poly(turned(leaf + [(p, -q) for p, q in leaf[::-1]], b, x, y), .5); k.poly(turned(leaf, b, x, y), .74); k.stroke(turned([(-z * .8, 0), (z * .8, 0)], b, x, y), .45, .3, .95, False)
+        elif name == 'spiral':                                          # mind: a turning hypnotic spiral
+            for a0, e in ((0, .52), (np.pi, .92)):
+                lo = S(t, .5, 1); p = [polar(14 * grow * u, a0 + 11 * u - 7 * t) for u in np.linspace(.04 + .9 * lo, 1, 90)]; k.stroke(p, .7, 3.0 * end + .2, e)
+        elif name == 'orbit':                                           # gravity: a dark heavy ball with a tilted ring and little moons
+            r = 6.2 * grow * (1 - .8 * S(t, .6, 1)); ring = lambda q, s=1.: turned([(13.5 * s * np.cos(q) * grow, 4.1 * s * np.sin(q) * grow)], -.38)[0]
+            w = 1.7 * end + .15; k.stroke([ring(q) for q in np.linspace(np.pi, T, 30)], w, w, .6); k.disc(0, 0, r, .40); k.disc(-r * .22, -r * .25, r * .66, .54); k.disc(-r * .4, -r * .42, r * .24, .92)
+            k.stroke([ring(q) for q in np.linspace(0, np.pi, 30)], w, w, .78)
+            for i in range(3): x, y = ring(T * i / 3 + 5 * t, 1.08); k.disc(x, y, (1.7 - .3 * i) * (.3 + .7 * end), .95)
+        elif name == 'rift':                                            # space: a pane of the sky broken into splinters, stars between them
+            cuts = [T * i / 8 + R(-.2, .2) for i in range(8)]
+            for i in range(8):
+                a0, a1 = cuts[i], cuts[(i + 1) % 8] + (T if i == 7 else 0); mid = (a0 + a1) / 2; off = .5 + 7.5 * t ** 1.3; r1, r2 = R(7, 11) * grow, R(7, 11) * grow; z = .3 + .7 * end; x, y = polar(off, mid); spin = R(-1, 1) * t
+                p = turned([(0, 0), polar(r1, a0), polar(r2, a1)], spin, x, y, z); k.poly(p, (.42, .56, .7)[i % 3]); c = [(p[0][0] * .6 + p[1][0] * .4, p[0][1] * .6 + p[1][1] * .4), p[1], (p[1][0] * .7 + p[2][0] * .3, p[1][1] * .7 + p[2][1] * .3)]; k.poly(c, .95)
+            for i in range(4): x, y = polar(R(5, 13), R(0, T)); z = R(1.4, 2.6) * np.sin(np.pi * min(1, t * 1.2)) + .01; k.poly([polar(z if j % 2 == 0 else z * .28, T * j / 8 - np.pi / 2, x, y) for j in range(8)], .98)
+        elif name == 'smoke':                                           # the smoke of fire: ribbons that rise from a thin tail, swell, and roll over at the top
+            for i, (x, v, h, fat) in enumerate(((3.5, 1, 15, 5), (-4, -1, 18, 5.6), (0, 1, 25, 7.5))):
+                h *= grow; lo = S(t, .35, 1); body = [(x + v * 2.4 * np.sin(u * 5.2 + 2.5 * t + i) * (1 - .4 * u), 14 - 2 * t - h * u) for u in np.linspace(0, .72, 30)]; bx, by = body[-1]; r = h * .17
+                roll = [(bx + v * r * (1 - np.cos(th)) * (1 - .09 * th), by - r * np.sin(th) * (1 - .09 * th)) for th in np.linspace(.1, 4.6, 26)]; p = body + roll; n = len(p)
+                w = [max(0., fat * grow * ((j / 30) ** .8 if j < 30 else 1 - .62 * (j - 30) / 26) * (1 - S(t, .3 + .45 * j / n, .55 + .45 * j / n))) for j in range(n)]
+                k.stroke(p, w, 0, .42); k.stroke([(a - .1 * q, b - .16 * q) for (a, b), q in zip(p, w)], [q * .6 for q in w], 0, .57, False); k.stroke([(a + .1 * q, b + .1 * q) for (a, b), q in zip(p[12:], w[12:])], [q * .12 for q in w[12:]], 0, .33, False)
+        pics.append(k.done())
+    save(name, pics, 4)
+AIR = ('frost', 'static', 'spray', 'dust', 'gust', 'flare', 'wisp', 'pulse', 'hit', 'splat', 'petals', 'spiral', 'orbit', 'rift', 'smoke')
+
 # ---- lightning ----
 def jag(g, a, b, rough, depth=7):
     p = [np.array(a, float), np.array(b, float)]; amp = np.linalg.norm(p[1] - p[0]) * rough
@@ -405,6 +533,7 @@ ALL = {'seals': lambda: seals('seals'), 'swirl': lambda: swirl('swirl', 16), 'ci
        'fire_0': lambda: fire('fire_0', 2, .18), 'fire_1': lambda: fire('fire_1', 5, .13), 'boom_0': lambda: boom('boom_0', 1), 'boom_1': lambda: boom('boom_1', 4), 'puff': lambda: puff('puff', 3),
        'bolt': lambda: bolt('bolt', 8), 'zap': lambda: zap('zap', 5), 'splash': lambda: splash('splash', 6), 'slash': lambda: slash('slash', 7), 'shock': lambda: shock('shock', 9), 'surge': lambda: surge('surge', 10),
        'beam': lambda: beam('beam', 12), 'ice': lambda: ice('ice', 13), 'rock': lambda: rock('rock', 14), 'cracks': lambda: cracks('cracks', 15)}
+ALL.update({n: (lambda n=n: air(n)) for n in AIR})
 def one(n): ALL[n]()
 if __name__ == '__main__':
     with Pool(4) as p: p.map(one, sys.argv[1:] or list(ALL), chunksize=1)

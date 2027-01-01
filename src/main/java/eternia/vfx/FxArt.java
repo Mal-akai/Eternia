@@ -22,9 +22,19 @@ final class FxArt {
         float v(int frame) { return (float) (frame / cols % rows) / rows; }
     }
     static final Sheet[] FIRE = {new Sheet("fire_0", 8, 4), new Sheet("fire_1", 8, 4)}, BOOM = {new Sheet("boom_0", 6, 4), new Sheet("boom_1", 6, 4)};
-    static final Sheet PUFF = new Sheet("puff", 4, 4), BOLT = new Sheet("bolt", 8, 1), ZAP = new Sheet("zap", 4, 2), SPLASH = new Sheet("splash", 4, 4),
+    static final Sheet BOLT = new Sheet("bolt", 8, 1), ZAP = new Sheet("zap", 4, 2), SPLASH = new Sheet("splash", 4, 4),
         SLASH = new Sheet("slash", 1, 4), SHOCK = new Sheet("shock", 1, 1), SURGE = new Sheet("surge", 1, 1), BEAM = new Sheet("beam", 1, 1),
         ICE = new Sheet("ice", 4, 1), ROCK = new Sheet("rock", 1, 1), CRACKS = new Sheet("cracks", 1, 1), SWIRL = new Sheet("swirl", 1, 1);
+    /** What an element leaves in the air where others would leave a cloud: a picture of its own for each. {@code foot}: how far its middle stands over the ground, in half pictures; {@code many} and {@code big} beside the round puff; {@code thick}: how solid at least; {@code rolls}: any way up will do. */
+    record Air(Sheet sheet, float foot, float many, float big, float thick, boolean rolls) { Air(String name, float foot, float many, float big, float thick, boolean rolls) { this(new Sheet(name, 4, 4), foot, many, big, thick, rolls); } }
+    private static final Air FUMES = new Air("smoke", .8f, .7f, 1.15f, .75f, false), FROST = new Air("frost", .55f, .9f, .85f, .9f, true), STATIC = new Air("static", .5f, .8f, 1.1f, .95f, true), SPRAY = new Air("spray", .5f, .8f, 1, .9f, false),
+        DUST = new Air("dust", .5f, .8f, 1.3f, .85f, false), GUST = new Air("gust", .5f, .7f, 1.3f, .85f, false), FLARE = new Air("flare", .6f, .7f, 1, .95f, true), WISP = new Air("wisp", .8f, .8f, 1.3f, .9f, false),
+        PULSE = new Air("pulse", .6f, .6f, 1.15f, .9f, true), HIT = new Air("hit", .6f, .35f, 1.2f, .9f, true), BUBBLES = new Air("puff", .68f, 1, 1, .55f, false), PETALS = new Air("petals", .5f, .8f, 1.1f, .95f, false),
+        SPIRAL = new Air("spiral", .7f, .55f, 1, .9f, true), ORBIT = new Air("orbit", .7f, .6f, 1, .95f, false), RIFT = new Air("rift", .6f, .8f, 1.1f, .95f, true), SPLAT = new Air("splat", .6f, .75f, 1, .9f, false);
+    static Air air(Theme t) { return switch (t) { case FIRE -> FUMES; case ICE -> FROST; case LIGHTNING -> STATIC; case WATER -> SPRAY; case EARTH -> DUST; case WIND -> GUST; case LIGHT, TAO -> FLARE; case DARK -> WISP; case SOUND -> PULSE; case PHYSICAL -> HIT; case POISON -> BUBBLES; case HEALING, NATURE -> PETALS; case PSYCHIC -> SPIRAL; case GRAVITY -> ORBIT; case SPACE -> RIFT; case ACID -> SPLAT; }; }
+    private static final int SOOT = 0x4b4340;
+    /** Its colour: smoke is soot and dust is sand, whatever the spell's colour. */
+    static int airTone(Theme t, int rgb) { return switch (t) { case FIRE -> SOOT; case EARTH -> Glow.mix(rgb, 0xcfb89c, .85f); case DARK -> 0x4a4850; default -> rgb; }; }
     static final Sheet[] CIRCLES = {new Sheet("circle_0", 1, 1), new Sheet("circle_1", 1, 1)};
     static final Sheet SEALS = new Sheet("seals", 4, 4);
     /** The sign of an element, for the heart of its magic circle. */
@@ -72,7 +82,7 @@ final class FxArt {
     }
 
     /** One flame or cloud of a crowd: where its foot is, how high and wide, which picture of which sheet, how thick. */
-    record Card(float x, float y, float z, float w, float h, int sheet, int frame, boolean flip, float lean, float a) {}
+    record Card(float x, float y, float z, float w, float h, int sheet, int frame, boolean flip, float lean, float roll, float a) {}
     /** A crowd of standing pictures that face the viewer, the far ones first. */
     static void crowd(SubmitNodeCollector out, PoseStack pose, SpellFxRenderer.State s, Sheet[] sheets, java.util.List<Card> cards, int rgb) {
         cards.sort(java.util.Comparator.comparingDouble(c -> -Math.hypot(s.ex - c.x, s.ez - c.z)));
@@ -82,7 +92,8 @@ final class FxArt {
                 for (var c : cards) {
                     if (c.sheet != which) continue; float a = c.a * near(s, c.x, c.y + c.h / 2, c.z, c.h * .7f); if (a <= .01f) continue;
                     float ax = s.ex - c.x, az = s.ez - c.z, m = Math.max(.01f, (float) Math.sqrt(ax * ax + az * az)), rx = az / m * c.w / 2, rz = -ax / m * c.w / 2; int col = SpellFxRenderer.argb(rgb, a);
-                    quad(b, p, sheets[which], c.frame, c.flip, c.x + rx * c.lean, c.y + c.h / 2, c.z + rz * c.lean, rx, 0, rz, rx * c.lean, c.h / 2, rz * c.lean, col, col);
+                    if (c.roll != 0) { float cos = (float) Math.cos(c.roll), sin = (float) Math.sin(c.roll); quad(b, p, sheets[which], c.frame, c.flip, c.x, c.y + c.h / 2, c.z, rx * cos, c.h / 2 * sin, rz * cos, -rx * sin, c.h / 2 * cos, -rz * sin, col, col); }
+                    else quad(b, p, sheets[which], c.frame, c.flip, c.x + rx * c.lean, c.y + c.h / 2, c.z + rz * c.lean, rx, 0, rz, rx * c.lean, c.h / 2, rz * c.lean, col, col);
                 }
             });
         }
@@ -95,19 +106,20 @@ final class FxArt {
             int q = i + s.seed * 31; float d = (float) Math.sqrt((i + .3f) / n), at = d * full * .95f; if (at > spread) continue;
             double turn = i * 2.399963 + s.seed; float age = Math.clamp((spread - at) / Math.max(.5f, full * .25f), 0, 1), end = Math.clamp((s.life - s.t - 5 * rnd(q, 5)) / 6, 0, 1);
             float h = tall * (1.25f - .55f * d) * (.7f + .6f * rnd(q, 1)) * (.35f + .65f * age) * (.4f + .6f * end);
-            cards.add(new Card((float) Math.cos(turn) * at, -h * .04f, (float) Math.sin(turn) * at, h * .8f, h, i & 1, ((int) (s.t / 2) * 2 + (int) (rnd(q, 2) * 32)) % 32, rnd(q, 3) < .5f, (rnd(q, 4) - .5f) * .4f, a * age * end));
+            cards.add(new Card((float) Math.cos(turn) * at, -h * .04f, (float) Math.sin(turn) * at, h * .8f, h, i & 1, ((int) (s.t / 2) * 2 + (int) (rnd(q, 2) * 32)) % 32, rnd(q, 3) < .5f, (rnd(q, 4) - .5f) * .4f, 0, a * age * end));
         }
         crowd(out, pose, s, FIRE, cards, rgb);
     }
-    /** Balls of smoke on and over the ground, rolling outward as they swell; {@code again}: new ones keep coming. */
+    /** What the spell's element leaves in the air ({@link #air}), on and over the ground, spreading outward as it swells; {@code again}: more keeps coming. */
     static void smoke(SubmitNodeCollector out, PoseStack pose, SpellFxRenderer.State s, int n, float x, float y, float z, float from, float to, float r, float rise, float age, float lasts, boolean again, int rgb, float a) {
+        var theme = SpellFxRenderer.theme(s.style); var air = air(theme); n = Math.max(2, Math.round(n * air.many)); r *= air.big; a = Math.min(1, a * air.thick / .55f); rgb = airTone(theme, rgb);
         var cards = new java.util.ArrayList<Card>(n);
         for (int i = 0; i < n; i++) {
             int q = i + s.seed * 17; float k = age / lasts; k = again ? (k + rnd(q, 6)) % 1 : k * (.85f + .3f * rnd(q, 6)); if (k < 0 || k >= 1) continue;
             double turn = Math.PI * 2 * (i + .7 * rnd(q, 7)) / n; float d = from + (to - from) * (again ? (float) Math.sqrt(rnd(q, 8)) : SpellFxRenderer.ease(k) * (.75f + .3f * rnd(q, 8))), w = r * (.7f + .7f * rnd(q, 9)) * (.7f + .5f * k) * 2;
-            cards.add(new Card(x + (float) Math.cos(turn) * d, y - w * .32f + rise * k, z + (float) Math.sin(turn) * d, w, w, 0, (int) (k * 16), rnd(q, 10) < .5f, 0, a * Math.min(1, k * 8)));
+            cards.add(new Card(x + (float) Math.cos(turn) * d, y + w * (air.foot - 1) / 2 + rise * k, z + (float) Math.sin(turn) * d, w, w, 0, (int) (k * 16), rnd(q, 10) < .5f, 0, air.rolls ? rnd(q, 11) * 6.283f : 0, a * Math.min(1, k * 8)));
         }
-        crowd(out, pose, s, new Sheet[]{PUFF}, cards, rgb);
+        crowd(out, pose, s, new Sheet[]{air.sheet}, cards, rgb);
     }
 
     /** A lightning bolt from one point to another, forked, drawn anew every other tick. */

@@ -7,6 +7,14 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# Every element leaves something of its own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- The round cloud that came with every spell in another colour is gone. **Only poison keeps its bubbles.**
+- **Ice** leaves snowflakes, **water** curling waves, **lightning** jumping sparks, **earth** banks of dust, **wind** curls, **light** flares, **darkness** shadow flames, **sound** broken rings, **acid** dripping splats, **psychic** spirals, **gravity** ringed planets, **space** shards of sky, **healing** leaves, **punches** a hard white star, and **fire** curling smoke.
+- Dragon breath and shooting stars follow the same rule.
+
 # Change the land, and the world remembers — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

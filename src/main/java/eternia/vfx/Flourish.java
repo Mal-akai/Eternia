@@ -24,7 +24,6 @@ final class Flourish {
     private Flourish() {}
     private static final Identifier GLOW = SpellFxRenderer.GLOW, STREAK = SpellFxRenderer.STREAK, STAR = SpellFxRenderer.tex("sparkle");
     /** Smoke of a real fire. */
-    private static final int SOOT = 0x4b4340;
     private static int shown, second;
 
     /** A new frame: every effect may have a show again. */
@@ -126,7 +125,7 @@ final class Flourish {
                     if (kind == SpellFx.FAN) { if (t < 14) FxArt.smoke(out, pose, s, (int) (7 * amount + 2), fx * at, .5f, fz * at, 0, size * .4f, size * .11f, .5f, t, 14, false, rgb, .55f); } if (kind == SpellFx.FAN) spray(fx, fz, (int) (30 * amount));
                 }
                 case SpellFx.STRIKE -> { impact(0, .3f, 0, size * 2, t); }
-                case SpellFx.FLAME -> { glow(0, 1, 0, size * 1.3f, deep, .45f * end * in); ground(size * 1.15f, .8f); FxArt.smoke(out, pose, s, (int) (8 * amount), 0, 2.2f + size * .25f, 0, 0, size * .7f, .6f + size * .12f, 2.4f, t, 30, true, SOOT, .5f * end * in); impact(0, .5f, 0, size * .26f, t); motes(size, 4.5f, (int) (26 * amount), end); }
+                case SpellFx.FLAME -> { glow(0, 1, 0, size * 1.3f, deep, .45f * end * in); ground(size * 1.15f, .8f); FxArt.smoke(out, pose, s, (int) (8 * amount), 0, 2.2f + size * .25f, 0, 0, size * .7f, .6f + size * .12f, 2.4f, t, 30, true, rgb, .5f * end * in); impact(0, .5f, 0, size * .26f, t); motes(size, 4.5f, (int) (26 * amount), end); }
                 case SpellFx.FROST -> { ground(size * 1.15f, .6f); hoop(.1f, size * SpellFxRenderer.ease(Math.min(1, t / 8)), .8f * end); impact(0, .6f, 0, size * .4f, t); twinkles(size, 3, (int) (14 * amount), end); FxArt.smoke(out, pose, s, (int) (9 * amount), 0, .3f, 0, size * .3f, size * 1.1f, .5f + size * .09f, .3f, t, 22, false, rgb, .4f); }
                 case SpellFx.STORM -> {
                     ground(size * 1.2f, .7f * flicker()); glow(0, 8, 0, size * 1.6f, deep, .5f * end * flicker());
@@ -184,16 +183,21 @@ final class Flourish {
                 case WATER -> { float dx = s.ex - x, dz = s.ez - z, n = Math.max(.1f, (float) Math.hypot(dx, dz));      // a smaller, paler splash stands a step in front of the large one
                     for (int i = 0; i < 2; i++) FxArt.facing(out, pose, s, FxArt.SPLASH, (int) (age / (lasts + 3) * 16) + i, x + dx / n * .4f * i, y + r * (.55f - .14f * i), z + dz / n * .4f * i, r * (1.15f - .4f * i), 0, i == 0 ? rgb : Glow.mix(rgb, 0xffffff, .35f), .95f); mist(x, y, z, r, age, lasts, .3f); }
                 case LIGHTNING -> { if (age < 10) for (int i = 0; i < 2; i++) FxArt.facing(out, pose, s, FxArt.ZAP, Math.min(7, (int) (age * .8f) + i), x, y, z, r * (1.5f - .45f * i), rnd((int) (age / 2) + i * 9, 101) * 6.283f, rgb, 1 - age / 10); mist(x, y, z, r, age, lasts, .25f); }
-                case EARTH -> { FxArt.smoke(out, pose, s, (int) (6 + 6 * amount), x, .3f + (low ? 0 : y - r * .3f), z, r * .1f, r * 1.3f, r * .34f, r * .3f, age, lasts + 6, false, FxArt.stone(rgb), .8f); chunks(x, y, z, r, age, (int) (9 + 9 * amount), FxArt.ROCK); }
+                case EARTH -> { FxArt.smoke(out, pose, s, (int) (6 + 6 * amount), x, .3f + (low ? 0 : y - r * .3f), z, r * .1f, r * 1.3f, r * .34f, r * .3f, age, lasts + 6, false, rgb, .6f); chunks(x, y, z, r, age, (int) (9 + 9 * amount), FxArt.ROCK); }
                 case ICE -> { mist(x, y, z, r, age, lasts, .5f); chunks(x, y, z, r, age, (int) (8 + 9 * amount), FxArt.ICE); }
-                case PHYSICAL, SOUND, WIND, HEALING, NATURE -> mist(x, y, z, r, age, lasts, .55f);
-                default -> {
-                    FxArt.facing(out, pose, s, FxArt.BOOM[pick], frame, x, y, z, r * 1.25f, (seed & 7) * .785f * (big ? 0 : 1), dark ? 0x4a4850 : rgb, 1);
+                case SOUND, WIND, HEALING, NATURE -> mist(x, y, z, r, age, lasts, .55f);
+                case FIRE -> {
+                    FxArt.facing(out, pose, s, FxArt.BOOM[pick], frame, x, y, z, r * 1.25f, (seed & 7) * .785f * (big ? 0 : 1), rgb, 1);
                     if (big && amount >= 1) for (int i = 0; i < 4; i++) {   // smaller ones break out of it a moment later
                         float late = age - 1.5f - i * 1.1f, turn = i * 1.7f + seed, d = r * .75f; if (late < 0) continue;
-                        FxArt.facing(out, pose, s, FxArt.BOOM[1 - pick], (int) (late / (lasts * .8f) * 24), x + (float) Math.cos(turn) * d, y + r * .22f * (i & 1), z + (float) Math.sin(turn) * d, r * (.5f + .12f * i), turn, dark ? 0x4a4850 : rgb, 1);
+                        FxArt.facing(out, pose, s, FxArt.BOOM[1 - pick], (int) (late / (lasts * .8f) * 24), x + (float) Math.cos(turn) * d, y + r * .22f * (i & 1), z + (float) Math.sin(turn) * d, r * (.5f + .12f * i), turn, rgb, 1);
                     }
-                    if (age > 3) FxArt.smoke(out, pose, s, (int) (4 + 3 * amount), x, y + r * .3f, z, r * .2f, r * .85f, r * .3f, r * .7f, age - 3, lasts + 8, false, theme == Theme.FIRE ? SOOT : deep, .5f);
+                    if (age > 3) FxArt.smoke(out, pose, s, (int) (4 + 3 * amount), x, y + r * .3f, z, r * .2f, r * .85f, r * .3f, r * .7f, age - 3, lasts + 8, false, rgb, .5f);
+                }
+                default -> {                                                // one large picture of the element itself, smaller ones thrown out of it
+                    var air = FxArt.air(theme); float k = age / (lasts + 2); int tone = FxArt.airTone(theme, rgb);
+                    if (k < 1) FxArt.facing(out, pose, s, air.sheet(), (int) (k * 16), x, y + r * .15f, z, r * (1 + .25f * k), air.rolls() ? (seed & 7) * .785f : 0, tone, 1);
+                    mist(x, y, z, r, age, lasts, .55f);
                 }
             }
         }
@@ -218,7 +222,7 @@ final class Flourish {
             var cards = new java.util.ArrayList<FxArt.Card>(); int n = (int) (7 + 5 * amount);
             for (int i = 0; i < n; i++) {
                 double turn = Math.PI * 2 * i / n + t * .03; float d = size * (.38f + .22f * rnd(i, 121)), h = (1.9f + 1.1f * rnd(i, 122)) * (.8f + .2f * size);
-                cards.add(new FxArt.Card((float) Math.cos(turn) * d, -.1f, (float) Math.sin(turn) * d, h * .62f, h, i & 1, (int) (t * 1.3f + rnd(i, 123) * 32) % 32, rnd(i, 124) < .5f, 0, a * .85f));
+                cards.add(new FxArt.Card((float) Math.cos(turn) * d, -.1f, (float) Math.sin(turn) * d, h * .62f, h, i & 1, (int) (t * 1.3f + rnd(i, 123) * 32) % 32, rnd(i, 124) < .5f, 0, 0, a * .85f));
             }
             FxArt.crowd(out, pose, s, FxArt.FIRE, cards, rgb);
         }
