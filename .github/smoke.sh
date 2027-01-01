@@ -40,6 +40,7 @@ grep -q "Eternia smoke: science OK" smoke-server.log || fail "mana physics or re
 grep -q "Eternia smoke: dragon builds OK" smoke-server.log || fail "dragon builds: $(grep -o "dragon builds FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wild dragons and lairs: $(grep -o "wild dragons and lairs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: boss ladder OK" smoke-server.log || fail "levels of the bosses: $(grep -o "boss ladder FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals: $(grep -o "dust jackals FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: people OK" smoke-server.log || fail "people of Veyr: $(grep -o "people FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: story OK" smoke-server.log || fail "the stories: $(grep -o "story FAILED.*" smoke-server.log | head -1)" smoke-server.log

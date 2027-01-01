@@ -119,11 +119,11 @@ public final class Bosses {
         for (ServerPlayer p : List.copyOf(w.players())) if (p.isAlive() && !p.isSpectator() && w.getRandom().nextInt(ONE_IN) == 0 && free(w, p)) come(w, p);
     }
     private static boolean free(ServerLevel w, ServerPlayer p) { return w.getGameTime() >= p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(ANY, 0) && w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(APART, 96, APART), Bosses::is).isEmpty(); }
-    /** One of those that fit here turns up near this player, in no particular order. */
+    /** One of those that fit here turns up near this player, most often one near their own strength. */
     private static void come(ServerLevel w, ServerPlayer p) {
         var all = new java.util.ArrayList<BossSpec>(); BossSpec.each(b -> { if (b.place != null && b.dimension == w.dimension()) all.add(b); });
         if (w.dimension() == Level.OVERWORLD) all.add(null);          // Rentfree, who was here before there were specs
-        java.util.Collections.shuffle(all, new java.util.Random(w.getRandom().nextLong()));
+        int mine = Ladder.strength(p); var turn = new java.util.HashMap<BossSpec, Double>(); for (BossSpec b : all) turn.put(b, Ladder.order(b == null ? Ladder.RENTFREE : b.level(), mine, w.getRandom().nextDouble())); all.sort(java.util.Comparator.comparingDouble(turn::get));
         for (BossSpec b : all) if (b == null ? meet(w, p) != null : meet(w, p, b) != null) return;
     }
     private static void note(ServerPlayer p, String key, long until, ServerLevel w) {
@@ -136,7 +136,7 @@ public final class Bosses {
         BlockPos at = b.place.find(b, w, p, w.getRandom()); if (at == null || !w.isPositionEntityTicking(at)) return null;
         Boss it = arrive(w, Vec3.atBottomCenterOf(at), b); if (it == null) return null;
         note(p, key, w.getGameTime() + AGAIN, w);
-        for (var q : w.players()) if (q.position().distanceTo(it.position()) < HEARD) Voice.WORLD.say(b.title, b.words.replace("{way}", way(q.position(), at))).to(q);
+        for (var q : w.players()) if (q.position().distanceTo(it.position()) < HEARD) Voice.WORLD.say(b.title, b.words.replace("{way}", way(q.position(), at)) + Ladder.verdict(b.level(), q)).to(q);
         return it;
     }
     /** Puts a boss here, with its entrance. For a room that keeps one, call {@link Boss#hold} on it after. */
@@ -157,7 +157,7 @@ public final class Bosses {
             Rentfree c = arrive(w, Vec3.atBottomCenterOf(at)); if (c == null) return null;
             note(p, NEXT, now + AGAIN, w);
             for (var q : w.players()) if (q.position().distanceTo(c.position()) < HEARD)
-                Voice.WORLD.say("A house just walked past", "**Something is house hunting** on the beach to the **" + way(q.position(), at) + "**.").to(q);
+                Voice.WORLD.say("A house just walked past", "**Something is house hunting** on the beach to the **" + way(q.position(), at) + "**." + Ladder.verdict(Ladder.RENTFREE, q)).to(q);
             return c;
         }
         return null;
@@ -191,6 +191,7 @@ public final class Bosses {
         BossSpec.each(b -> summon.then(Commands.literal(b.id).executes(c -> arrive(c.getSource().getLevel(), c.getSource().getPosition(), b) == null ? 0 : 1)));
         event.getDispatcher().register(Commands.literal("boss").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(summon)
+            .then(Commands.literal("ladder").executes(c -> { var steps = Ladder.steps(); c.getSource().sendSuccess(() -> Component.literal("Level and boss: " + String.join(", ", steps)), false); return steps.size(); }))
             .then(Commands.literal("stun").executes(c -> others(c.getSource().getLevel(), b -> b.stun(100))))
             .then(Commands.literal("hurt").executes(c -> others(c.getSource().getLevel(), b -> b.setHealth(b.getHealth() * .5f))))
             .then(Commands.literal("wake").executes(c -> { for (var p : c.getSource().getServer().getPlayerList().getPlayers()) { var kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); for (String k : List.copyOf(kept.keySet())) if (k.startsWith("eternia_boss_next") || k.equals(NEXT)) kept.remove(k); } return 1; }))
