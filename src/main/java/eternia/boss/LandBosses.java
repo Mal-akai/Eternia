@@ -36,10 +36,10 @@ final class LandBosses {
     private LandBosses() {}
     private static Predicate<Holder<Biome>> is(net.minecraft.tags.TagKey<Biome> tag) { return b -> b.is(tag); }
 
-    static BossSpec.PropType strawMan, truffle;
+    static BossSpec.PropType strawMan, truffle, sprout;
 
     /** Called before the registries close. */
-    static void all() { fields(); forests(); swamps(); deserts(); mountains(); }
+    static void all() { fields(); forests(); swamps(); deserts(); mountains(); savannas(); taigas(); groves(); jungles(); mushrooms(); }
 
     private static void fields() {
         var b = BossSpec.of("hayfever", "Hayfever", "The Scarecrow King").body(Hayfever::new, 1.5f, 3.6f).color(0xffc94f)
@@ -151,6 +151,101 @@ final class LandBosses {
             if (!full) return; for (LivingEntity e : foes(p, 8)) if (e != foe && e.distanceTo(foe) < 3) harm(p, e, 6, Element.EARTH); bits(w, foe.position().add(0, .2, 0), Blocks.STONE, 30, 1); sound(w, p, SoundEvents.MACE_SMASH_GROUND, .8f, .9f);
         });
         b.charge("stone_soup", "It really does only need the stone.", List.of("Use: eat it. 40% less damage", "for 30 seconds."), 40, (p, w, s) -> { give(p, MobEffects.RESISTANCE, 600, 1); p.getFoodData().eat(6, .6f); sound(w, p, SoundEvents.STONE_PLACE, 1, .6f); return true; });
+    }
+
+    private static void savannas() {
+        var b = BossSpec.of("dandelion", "Dandelion", "The Mane Event").body(Dandelion::new, 2f, 2.7f).color(0xffd84a)
+            .arrives(Place.land(is(Tags.Biomes.IS_SAVANNA)), "The grass is purring", "**A lion with a flower for a mane** is sunbathing to the **{way}**.")
+            .codex("A lion whose mane is a **dandelion clock**. While he wears it, {-blows do half}. When he roars, the seeds fly off and grow into **four flowers**.",
+                "{+stomp the flowers}. One hit each. Get all four and he is **stunned with shame**, and stays bare. Every flower you miss {-heals him}, and his mane grows back.",
+                "in **savannas**. Calm until you hit him.", "**Make a Wish**. Blow every foe near you away, and heal 3 hearts.", "Savannas");
+        sprout = b.prop("dandelion_sprout", .9f, 1.1f, 1, () -> Blocks.DANDELION, true);
+        b.special("make_a_wish", "If you say it out loud it still works.", List.of("Use: foes within 8 blocks are blown away", "and you heal 3 hearts. Every 30 seconds."), 600, (p, w, s) -> {
+            for (LivingEntity e : foes(p, 8)) { Vec3 d = e.position().subtract(p.position()).multiply(1, 0, 1); d = d.lengthSqr() < .01 ? p.getLookAngle() : d.normalize(); harm(p, e, 3, Element.WIND); if (!Bosses.is(e)) Boss.shove(e, d.scale(1.7).add(0, .5, 0)); }
+            p.heal(6); w.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 90, .4, .4, .4, .35); w.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 40, .4, .4, .4, .4); sound(w, p, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 1.6f, .8f); return true;
+        });
+        b.material("dandelion_fluff", Rarity.UNCOMMON, "Do not sneeze.");
+        b.material("sunny_pelt", Rarity.UNCOMMON, "Still warm on the side that faced south.");
+        b.material("dent_de_lion", Rarity.RARE, "It means lion's tooth. Somebody had to check.");
+        b.weapon("the_pride", 15, 1.6, 950, Rarity.RARE, BossSpec.mends("dandelion"), "Comes before the fall. Usually yours.", List.of("A full hit roars: foes within 4 blocks", "hit 20% weaker for 4 seconds."), (p, w, foe, full) -> { if (!full) return; for (LivingEntity e : foes(p, 4)) give(e, MobEffects.WEAKNESS, 80, 0, p); w.sendParticles(ParticleTypes.END_ROD, foe.getX(), foe.getY() + 1, foe.getZ(), 10, .3, .4, .3, .1); });
+        b.charge("dandelion_tea", "Served at noon, on the warm rock.", List.of("Use: run and dig faster for 2 minutes."), 20, (p, w, s) -> { give(p, MobEffects.SPEED, 2400, 1); give(p, MobEffects.HASTE, 2400, 1); sound(w, p, SoundEvents.GENERIC_DRINK.value(), 1, 1.1f); return true; });
+    }
+
+    private static void taigas() {
+        var b = BossSpec.of("hootenanny", "Hootenanny", "The Night Owlbear").body(Hootenanny::new, 2.1f, 3.9f).color(0xffc022)
+            .arrives(Place.land(x -> x.is(Tags.Biomes.IS_TAIGA) || x.is(Biomes.GROVE)), "Something turned its head all the way round", "**Two yellow eyes** are looking at you from the **{way}**.")
+            .codex("Half owl, half bear, all night shift. She only sees **what moves**.",
+                "{+stand still when her eyes glow}. Don't walk, don't hit. {-Whoever moves is pounced on}. If nobody does, she **nods off** for 4 seconds.",
+                "in **taigas and snowy groves**. Calm until you hit her.", "**Hoo's There?**. See everybody within 40 blocks through walls.", "Taigas and groves");
+        b.special("hoos_there", "It's always an owl.", List.of("Use: everyone within 40 blocks glows through", "walls for 15 seconds. Every 30 seconds."), 600, (p, w, s) -> {
+            for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(40), e -> e != p && e.isAlive() && !(e instanceof net.minecraft.world.entity.decoration.ArmorStand) && !e.isSpectator())) e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300, 0, false, false));
+            give(p, MobEffects.NIGHT_VISION, 400, 0); sound(w, p, SoundEvents.NOTE_BLOCK_FLUTE.value(), 2, .5f); return true;
+        });
+        b.material("owlbear_down", Rarity.UNCOMMON, "The softest part of a very bad evening.");
+        b.material("great_talon", Rarity.UNCOMMON, "Opens letters, doors and bears.");
+        b.material("sleepless_eye", Rarity.RARE, "It blinks when you are not looking. You are always looking.");
+        b.weapon("bear_arms", 19, 1.05, 1050, Rarity.RARE, BossSpec.mends("hootenanny"), "A right, according to the bear.", List.of("A full hit does 6 more to a creature", "that is not after you yet."), (p, w, foe, full) -> { if (full && foe instanceof Mob m && m.getTarget() != p && !Bosses.is(foe)) { foe.damageCooldownTime = 0; harm(p, foe, 6, Element.NONE); w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY() + 1, foe.getZ(), 16, .3, .4, .3, .3); } });
+        b.charge("warm_milk", "With honey, and one feather.", List.of("Use: heals for 10 seconds, fills you up, and you", "feel rested: no phantoms for 3 nights."), 20, (p, w, s) -> { give(p, MobEffects.REGENERATION, 200, 1); p.getFoodData().eat(8, .8f); p.resetStat(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.TIME_SINCE_REST)); sound(w, p, SoundEvents.GENERIC_DRINK.value(), 1, .9f); return true; });
+    }
+
+    private static void groves() {
+        var b = BossSpec.of("bumbershoot", "Bumbershoot", "The Lonely Parasol").body(Bumbershoot::new, 1.6f, 4.3f).color(0xff6aa8)
+            .arrives(Place.land(x -> x.is(Biomes.CHERRY_GROVE) || x.is(Biomes.MEADOW) || x.is(Biomes.FLOWER_FOREST)), "Somebody forgot an umbrella", "**A parasol on one leg** is hopping about to the **{way}**.")
+            .codex("He was left on a bench a hundred years ago and has been angry ever since. **Nothing gets through his front**, and {-he sends arrows and spells back}.",
+                "{+get behind him}. He turns slowly, and blows in his back do 50% more. When he folds up to stab, **dodge or step aside**: he gets {+stuck in the ground}. Shots work while he floats.",
+                "in **cherry groves, meadows and flower forests**. Calm until you hit him.", "**Rain Check**. Every shot near you turns round, and you float for 10 seconds.", "Cherry groves");
+        b.special("rain_check", "Good for one rainy day, every day.", List.of("Use: shots within 10 blocks fly back, you float", "and take 40% less damage for 3 seconds. Every 20 seconds."), 400, (p, w, s) -> {
+            for (var x : w.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, p.getBoundingBox().inflate(10), x -> x.getOwner() != p)) { x.setDeltaMovement(x.getDeltaMovement().scale(-1.2)); x.setOwner(p); x.needsSync = true; }
+            give(p, MobEffects.SLOW_FALLING, 200, 0); give(p, MobEffects.RESISTANCE, 60, 1); w.sendParticles(ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY() + 2, p.getZ(), 50, 1.4, .6, 1.4, .1); sound(w, p, SoundEvents.SHIELD_BLOCK.value(), 1, 1.4f); return true;
+        });
+        b.material("oiled_paper", Rarity.UNCOMMON, "Rain hates this one trick.");
+        b.material("parasol_rib", Rarity.UNCOMMON, "Bends, does not break, holds a grudge.");
+        b.material("wooden_sandal", Rarity.RARE, "Just the one. There was only ever the one.");
+        b.weapon("parasol_blade", 13, 1.9, 850, Rarity.RARE, BossSpec.mends("bumbershoot"), "Looks like rain.", List.of("A full hit in the back does 5 more."), (p, w, foe, full) -> { Vec3 to = p.position().subtract(foe.position()).multiply(1, 0, 1); if (full && to.lengthSqr() > .01 && to.normalize().dot(Vec3.directionFromRotation(0, foe.getYRot())) < -.3) { foe.damageCooldownTime = 0; harm(p, foe, 5, Element.NONE); w.sendParticles(ParticleTypes.CHERRY_LEAVES, foe.getX(), foe.getY() + 1.2, foe.getZ(), 12, .3, .4, .3, .1); } });
+        b.charge("petal_storm", "Spring, all at once.", List.of("Use: petals cut every foe within 8 blocks", "and slow them for 4 seconds."), 60, (p, w, s) -> {
+            var all = foes(p, 8); if (all.isEmpty()) return false; for (LivingEntity e : all) { harm(p, e, 7, Element.WIND); give(e, MobEffects.SLOWNESS, 80, 1, p); }
+            w.sendParticles(ParticleTypes.CHERRY_LEAVES, p.getX(), p.getY() + 1.5, p.getZ(), 200, 4, 1.4, 4, .2); sound(w, p, SoundEvents.CHERRY_LEAVES_BREAK, 2, .7f); return true;
+        });
+    }
+
+    private static void jungles() {
+        var b = BossSpec.of("snapdragon", "Madame Snapdragon", "The Hungry Garden").body(Snapdragon::new, 2.2f, 4.4f).color(0xff5ab0)
+            .arrives(Place.land(is(Tags.Biomes.IS_JUNGLE)), "The flowers are wearing lipstick", "**A flower as big as a house** is licking its lips to the **{way}**.")
+            .codex("A lady, a garden and a mouth. She can't walk, but she {-eats people}: inside her you are chewed for a second and a half.",
+                "{+hit her while she chews}. Three good hits, yours or a friend's, and she chokes, **spits you out** and is stunned. A **dodge** slips out too. Her bite reaches 6 blocks and her vines 5, so step in **right after a bite**.",
+                "in **jungles**. Calm until you hit her.", "**Big Bite**. Take 14 damage out of whoever stands in front of you, and heal 2 hearts.", "Jungles");
+        b.special("big_bite", "Chew before you swallow.", List.of("Use: bites whoever you look at, up to 5 blocks", "away, and heals you 2 hearts. Every 8 seconds."), 160, (p, w, s) -> {
+            LivingEntity e = aim(p, 5); if (e == null) return false; harm(p, e, 14, Element.NONE); p.heal(4); bits(w, e.position().add(0, 1, 0), Blocks.PEONY, 30, .3); w.sendParticles(ParticleTypes.CRIT, e.getX(), e.getY() + 1, e.getZ(), 14, .3, .3, .3, .2); sound(w, p, SoundEvents.EVOKER_FANGS_ATTACK, 1.6f, .7f); return true;
+        });
+        b.material("velvet_petal", Rarity.UNCOMMON, "Bruises easily. So did the last gardener.");
+        b.material("sticky_nectar", Rarity.UNCOMMON, "Sweet, slow and full of regret.");
+        b.material("madames_pearls", Rarity.RARE, "She insists they are real. Nobody argued twice.");
+        b.weapon("garden_shears", 12, 2.1, 850, Rarity.RARE, BossSpec.mends("snapdragon"), "For deadheading.", List.of("A full hit heals you half a heart."), (p, w, foe, full) -> { if (full) { p.heal(1); w.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 2.1, p.getZ(), 1, .2, .1, .2, 0); } });
+        b.charge("nectar_bomb", "Free samples. Very free.", List.of("Use: throws nectar at whoever you look at, up to", "16 blocks away. Foes near it are stuck for 1.5 seconds."), 40, (p, w, s) -> {
+            LivingEntity t = aim(p, 16); if (t == null) return false; for (LivingEntity e : foes(p, 22)) if (e.distanceTo(t) < 3.5) { harm(p, e, 4, Element.WATER); if (!Bosses.is(e)) give(e, MobEffects.SLOWNESS, 30, 6, p); }
+            w.sendParticles(ParticleTypes.LANDING_HONEY, t.getX(), t.getY() + 1, t.getZ(), 90, 1.4, .8, 1.4, .1); sound(w, p, SoundEvents.HONEY_BLOCK_BREAK, 2, .7f); w.playSound(null, t.blockPosition(), SoundEvents.HONEY_BLOCK_BREAK, SoundSource.PLAYERS, 2, .6f); return true;
+        });
+    }
+
+    private static void mushrooms() {
+        var b = BossSpec.of("morel", "Maestro Morel", "The Fungus Symphony").body(Morel::new, 1.4f, 4.4f).color(0x58ffa0)
+            .arrives(Place.land(x -> x.is(Biomes.DARK_FOREST) || x.is(Biomes.MUSHROOM_FIELDS) || x.is(Biomes.PALE_GARDEN)), "Someone is tuning a tree", "**A mushroom in a tailcoat** is raising his baton to the **{way}**.")
+            .codex("He conducts whatever is near, and now that is you. A drum beats **once a second**.",
+                "{+hit him on the beat}. The bar turns **green** and says NOW: those hits do **50% more**, others {-40% less}. **Four in a row** and he loses count, stunned. Jump over the rings of his drum.",
+                "in **dark forests, pale gardens and mushroom fields**. Calm until you hit him.", "**Earworm**. Every foe within 10 blocks has to dance for 5 seconds.", "Dark forests and mushroom fields");
+        b.special("earworm", "You are humming it now. Sorry.", List.of("Use: foes within 10 blocks dance: they hop, walk", "slowly and hit 20% weaker for 5 seconds. Every 25 seconds."), 500, (p, w, s) -> {
+            var all = foes(p, 10); if (all.isEmpty()) return false;
+            for (LivingEntity e : all) { give(e, MobEffects.SLOWNESS, 100, 1, p); give(e, MobEffects.WEAKNESS, 100, 0, p); if (!Bosses.is(e)) Boss.shove(e, new Vec3(0, .5, 0)); w.sendParticles(ParticleTypes.NOTE, e.getX(), e.getEyeY() + .6, e.getZ(), 6, .4, .2, .4, 1); }
+            for (float n : new float[]{1, 1.26f, 1.5f}) sound(w, p, SoundEvents.NOTE_BLOCK_BANJO.value(), 2, n); return true;
+        });
+        b.material("sheet_mushroom", Rarity.UNCOMMON, "Hums in C. Smells in B flat.");
+        b.material("drumskin_cap", Rarity.UNCOMMON, "Bouncy, and a little offended.");
+        b.material("first_baton", Rarity.RARE, "He never missed a beat. Until today.");
+        b.weapon("tuning_fork", 14, 1.7, 900, Rarity.RARE, BossSpec.mends("morel"), "Everything is a little flat afterwards.", List.of("Every fourth full hit rings out:", "8 damage to all foes within 4 blocks of it."), (p, w, foe, full) -> {
+            if (!full) return; var kept = p.getPersistentData(); int n = kept.getIntOr("eternia_tuning", 0) + 1; kept.putInt("eternia_tuning", n % 4); sound(w, p, SoundEvents.NOTE_BLOCK_CHIME.value(), 1, .6f + .3f * n); if (n < 4) return;
+            for (LivingEntity e : foes(p, 9)) if (e.distanceTo(foe) < 4) { e.damageCooldownTime = 0; harm(p, e, 8, Element.SOUND); } w.sendParticles(ParticleTypes.NOTE, foe.getX(), foe.getEyeY(), foe.getZ(), 20, 1.4, .6, 1.4, 1); sound(w, p, SoundEvents.BELL_BLOCK, 2, 1.4f);
+        });
+        b.charge("mushroom_march", "Left, right, left, mushroom.", List.of("Use: hit harder and run faster", "for 45 seconds."), 20, (p, w, s) -> { give(p, MobEffects.STRENGTH, 900, 0); give(p, MobEffects.SPEED, 900, 0); sound(w, p, SoundEvents.NOTE_BLOCK_SNARE.value(), 2, 1); return true; });
     }
 
     // ---- small things ---------------------------------------------------------------------------------------------

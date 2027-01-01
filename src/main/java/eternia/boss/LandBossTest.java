@@ -43,6 +43,21 @@ final class LandBossTest {
             // Stones come out one by one, he gets lower, and he puts them back.
             Wobbly o = come(w, at, "wobbly"); double tall = o.getBbHeight(); blow(o, foe, 1); o.knock(w, true); check(o.stones() == 4 && o.getBbHeight() < tall - .4, "a stone out left " + o.stones() + " and a height of " + o.getBbHeight());
             for (int q = 0; q < 3; q++) o.knock(w, true); check(o.stones() == 1 && o.stunned(), "the last stone left him standing"); turn(o, 100); o.begin(move(o, "restack")); turn(o, 58); check(o.stones() == 3, "he stacked up to " + o.stones()); o.discard();
+            // His mane halves blows and comes off when he roars; the flowers he sowed bring it back, or shame him when they are all stomped.
+            foe.snapTo(at.x, at.y, at.z + 5, 0, 0); Dandelion l = come(w, at, "dandelion"); blow(l, foe, 1); had = l.getHealth(); blow(l, foe, 20); lost = had - l.getHealth(); check(lost > 7 && lost < 11, "under his mane a blow of 20 did " + lost);
+            l.begin(move(l, "roar")); turn(l, 40); check(l.state() == 1 && l.props(w).size() >= 3, "his roar sowed " + l.props(w).size()); had = l.getHealth(); blow(l, foe, 20); check(had - l.getHealth() > 19, "bare, a blow of 20 did " + (had - l.getHealth()));
+            had = l.getHealth(); for (i = 0; i < 260 && l.state() == 1; i++) { turn(l, 1); foe.setHealth(1000); } check(l.state() == 0 && l.getHealth() > had && l.props(w).isEmpty(), "his mane never grew back");
+            l.begin(move(l, "roar")); turn(l, 40); for (var q : l.props(w)) q.hurtServer(w, w.damageSources().mobAttack(foe), 5); check(l.stunned() && l.state() == 1, "no shame without his flowers"); l.discard();
+            // Nobody stirs and she nods off; whoever hits her while she looks is pounced on.
+            Hootenanny n = come(w, at, "hootenanny"); blow(n, foe, 1); n.begin(move(n, "stare")); turn(n, 86); check(n.stunned(), "she did not nod off"); turn(n, 95); n.begin(move(n, "stare")); turn(n, 40); blow(n, foe, 1); check(n.now().id().equals("swoop"), "hit while she looked, she did " + n.now()); n.discard();
+            // Nothing through his front, more in his back, and a stab that misses leaves him stuck.
+            Bumbershoot u = come(w, at, "bumbershoot"); blow(u, foe, 1); u.setYRot(0); foe.snapTo(at.x, at.y, at.z + 3, 0, 0); had = u.getHealth(); blow(u, foe, 20); check(had == u.getHealth(), "a blow came through his front");
+            foe.snapTo(at.x, at.y, at.z - 3, 0, 0); blow(u, foe, 20); check(had - u.getHealth() > 25, "in his back a blow of 20 did " + (had - u.getHealth())); u.begin(move(u, "poke")); turn(u, 3); u.answered(p, "dodge"); turn(u, 14); check(u.stunned(), "dodged, he was not stuck"); u.discard();
+            // She swallows, and blows from inside or out make her choke.
+            Snapdragon g = come(w, at, "snapdragon"); foe.snapTo(at.x, at.y, at.z + 4.4, 0, 0); blow(g, foe, 1); g.setYRot(0); foe.damageCooldownTime = 0; g.begin(move(g, "gulp")); turn(g, 21); check(foe.getVehicle() == g && g.now().id().equals("chew"), "she did not swallow: " + g.now());
+            for (int q = 0; q < 3; q++) blow(g, foe, 12); check(g.stunned() && foe.getVehicle() == null, "three good blows did not free anyone"); turn(g, 80); foe.snapTo(at.x, at.y, at.z + 4.4, 0, 0); g.setYRot(0); foe.damageCooldownTime = 0; g.begin(move(g, "gulp")); turn(g, 60); check(foe.getVehicle() == null, "she never lets go"); g.discard();
+            // On the beat is more, off it is less, and four in a row end the concert.
+            foe.snapTo(at.x, at.y, at.z + 5, 0, 0); Morel z = come(w, at, "morel"); blow(z, foe, 1); z.tickCount = 2000; check(z.onBeat() && z.beat(p) && z.beat(p), "2000 is no beat"); z.tickCount = 2010; check(!z.onBeat() && !z.beat(p), "2010 is a beat"); z.tickCount = 2020; for (int q = 0; q < 4; q++) { check(!z.stunned(), "stunned after " + q); z.beat(p); } check(z.stunned(), "no bravo"); z.discard();
             return "land bosses OK";
         } finally { eternia.dev.Mock.leave(p); if (foe != null) foe.discard(); w.getEntitiesOfClass(Boss.class, new AABB(floor).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard); }
     }

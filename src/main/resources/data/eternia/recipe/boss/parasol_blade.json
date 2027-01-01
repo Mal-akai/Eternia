@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  I",
+    "PI ",
+    "WP "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "eternia:oiled_paper",
+    "W": "eternia:wooden_sandal"
+  },
+  "result": {
+    "id": "eternia:parasol_blade",
+    "count": 1
+  }
+}

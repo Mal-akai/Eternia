@@ -1,3 +1,15 @@
+# Five more bosses of the land — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Dandelion, the Mane Event** (savannas). A lion whose mane is a dandelion clock. He blows it off and it grows back, unless you **stomp his flowers**.
+- **Hootenanny, the Night Owlbear** (taigas). When her eyes glow, **don't move**.
+- **Bumbershoot, the Lonely Parasol** (cherry groves, meadows). Nothing gets through his front. **Get behind him**.
+- **Madame Snapdragon, the Hungry Garden** (jungles). She swallows you. **Hit her from the inside**.
+- **Maestro Morel, the Fungus Symphony** (dark forests, mushroom fields). **Hit on the beat**, and four in a row stun him.
+- **30 new items**: a special one per boss, materials, trophies, five weapons with tricks of their own and five things to drink, throw or use.
+- **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
+
 # Five bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md). More are on the way.

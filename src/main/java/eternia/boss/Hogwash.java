@@ -36,7 +36,7 @@ public final class Hogwash extends Boss {
         since++;
         if (since > 3 && state() < FULL && props(w).isEmpty()) { since = 0; grow(w); }
         if (up > 3) return WALLOW;
-        if (dist > 5) return random.nextInt(4) == 0 ? WALLOW : PAW;
+        if (dist > 5) { int roll = random.nextInt(100); return roll < 40 ? PAW : roll < 60 ? WALLOW : null; }
         if (dist < 3.6) return random.nextInt(100) < 65 ? GORE : random.nextBoolean() ? PAW : WALLOW;
         return null;
     }

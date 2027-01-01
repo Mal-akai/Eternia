@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:milk_bucket",
+    "minecraft:honey_bottle",
+    "eternia:owlbear_down"
+  ],
+  "result": {
+    "id": "eternia:warm_milk",
+    "count": 3
+  }
+}
