@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    " S ",
+    "SHS"
+  ],
+  "key": {
+    "S": "eternia:iron_spine",
+    "H": "eternia:cactus_heart"
+  },
+  "result": {
+    "id": "eternia:spine_saber",
+    "count": 1
+  }
+}

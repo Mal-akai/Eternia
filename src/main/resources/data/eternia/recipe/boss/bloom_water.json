@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "eternia:desert_bloom",
+    "minecraft:cactus"
+  ],
+  "result": {
+    "id": "eternia:bloom_water",
+    "count": 2
+  }
+}

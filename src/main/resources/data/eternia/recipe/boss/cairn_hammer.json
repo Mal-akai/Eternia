@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BCB",
+    "BSB",
+    " S "
+  ],
+  "key": {
+    "B": "eternia:balanced_stone",
+    "C": "eternia:humming_core",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:cairn_hammer",
+    "count": 1
+  }
+}
