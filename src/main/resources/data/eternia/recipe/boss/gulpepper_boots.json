@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:gulpepper_whisker",
+    "S": "eternia:second_stomach"
+  },
+  "result": {
+    "id": "eternia:gulpepper_boots",
+    "count": 1
+  }
+}

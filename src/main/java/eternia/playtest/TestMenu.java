@@ -148,7 +148,7 @@ public final class TestMenu {
         String far = "execute rotated ~ 0 positioned ^ ^ ^16 run ", near = "execute rotated ~ 0 positioned ^ ^1 ^6 run ";
         put(e, "Rentfree, the house crab", "Boss. Calm until you hit it.", near.replace("^ ^1 ^6", "^ ^ ^9") + "boss summon rentfree", CLOSE);
         put(e, "Rentfree: break its house", "It runs for the nearest spare one.", "boss evict", CLOSE);
-        for (var b : eternia.boss.BossSpec.all()) put(e, b.name + ", " + Character.toLowerCase(b.epithet.charAt(0)) + b.epithet.substring(1), "Boss. Calm until you hit it.", "execute rotated ~ 0 positioned ^ ^ ^9 run boss summon " + b.id, CLOSE);
+        for (var b : eternia.boss.BossSpec.all().stream().sorted(java.util.Comparator.comparingInt(eternia.boss.BossSpec::level)).toList()) put(e, b.name + ", " + Character.toLowerCase(b.epithet.charAt(0)) + b.epithet.substring(1), "Boss, level " + b.level() + ". Calm until you hit it.", "execute rotated ~ 0 positioned ^ ^ ^9 run boss summon " + b.id, CLOSE);
         put(e, "Boss: stun it", "It lies still and takes more damage.", "boss stun", CLOSE);
         put(e, "Bosses: let them come again", "No more waiting for the next one.", "boss wake");
         put(e, "Aurelith, the crystal dragon", "Use open ground.", far + "mythical summon aurelith", CLOSE);

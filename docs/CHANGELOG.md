@@ -1,3 +1,10 @@
+# Armour from the bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: loot related to each boss. Every set: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-water-and-ice).
+
+- **Fifteen armour sets, 60 pieces**, made from what the sea and ice bosses drop: a palm tree hat, a shark's jaw, a tutu, boxing gloves, a lobster chef's whites and ten more.
+- **Wear all four pieces** of one set for its trick. Meltdown's brings you back from **one deadly blow every 5 minutes**. Thermidor's makes you **fireproof**. Finn's makes your **first hit 40% stronger**.
+
 # Five more bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
@@ -21,6 +28,17 @@ Author: Claude. Requested by GOD: every mob and boss listed, "blacked out until 
 - **Minecraft's own creatures have pages too**, 82 new ones, and so do the people of the cities, the Xenari, rune golems, Goldie and the Reaper.
 - **The Codex has two tabs.** **Player**: Character, Racial, Skills, Spells, Soul Tree, Soul. **Library**: Guide, Discovery, World, Science.
 - **New characters start with an empty Discovery page**, and a death keeps it.
+
+# Bosses have levels, 1 to 100 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, each new one stronger, and worth it. Everything about it: [BOSSES.md](BOSSES.md#the-ladder).
+
+- **Every boss has its own level.** Health goes from 320 to 12,000 and attack from 7 to 36. Higher ones also rest less.
+- **Being far below a boss makes your hits weaker,** so diamond gear alone no longer beats most of them.
+- **Winning pays points:** 23 to 320 Physical **and** Magika Points for a first win, 1 to 6 God Coins and a satchel up to Mythic. Later wins pay a third of the points.
+- **You see the level over a calm boss,** in the message when it turns up and in the Codex, with how it compares to you.
+- **Weapons and armour from a boss** are as good as its level. Some from low bosses were far too strong and do less now.
+- **New command:** `/boss ladder`.
 
 # Five bosses of the land — 1 Jan 2027
 

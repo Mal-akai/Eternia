@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:needle_tooth",
+    "S": "eternia:lantern_gland",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:nightcap_helmet",
+    "count": 1
+  }
+}

@@ -69,6 +69,8 @@ final class Bestiary {
      */
     record Entry(String id, Section section, String title, String text, double health, List<Fact> facts) {
         Rank rank() { return Rank.of(health); }
+        /** What stands in the corner of its card: a boss's level, or the letter of its health. */
+        String corner() { return facts.stream().filter(f -> f.label().equals(LEVEL)).map(f -> "Lv " + f.value().replaceAll("^\\*\\*(\\d+).*", "$1")).findFirst().orElse(rank().name()); }
         /** Where to look for it, the one thing a page says before it is discovered. */
         String home() { return facts.stream().filter(f -> f.label().equals(HOME)).map(Fact::value).findFirst().orElse("Unknown"); }
     }
@@ -126,12 +128,12 @@ final class Bestiary {
             + "\n**Where to find it:** at **night** in **swamps, mangrove swamps and pale gardens**. {-Very rare}, and only one lives at a time. It is calm until it hears you within 20 blocks, or you hurt it.",
             Pindrop.HEALTH, facts(Pindrop.HEALTH, number(Pindrop.ATTACK), 0, "Very rare, one at a time", "Calm until it hears you")));
         out.add(new Entry("rentfree", Section.BOSS, "Rentfree",
-            "**The House Hunter.** A giant hermit crab that wears buildings. While it has a house, {-every hit lands on the house}. The house also fights: the **cottage** throws embers, the **bell** sends rings along the floor (jump), the **teapot** pours boiling tea (walk around it)."
+            "**Level " + eternia.boss.Ladder.RENTFREE + ". The House Hunter.** A giant hermit crab that wears buildings. While it has a house, {-every hit lands on the house}. The house also fights: the **cottage** throws embers, the **bell** sends rings along the floor (jump), the **teapot** pours boiling tea (walk around it)."
             + "\n**How to beat it:** {+break its house, then hit the soft crab}. It takes 50% more damage and runs for one of its **two spare houses**. {+Smash the spare ones first} and it has nowhere to go. Make it dash into a wall to crack its house faster."
             + "\n**Where to find it:** on **beaches**, from the second day on. A message says when one digs itself out. Bring **iron armor and a good sword**. It is a fair fight alone, and gets tougher with every friend."
             + "\n**Prize:** the **Mobile Home**. Hide in a house for 3 seconds and take 80% less damage.",
-            Rentfree.HEALTH, facts(Rentfree.HEALTH, number(Rentfree.ATTACK), 0, "Beaches", "Calm until you hit it or its houses")));
-        for (var b : eternia.boss.BossSpec.all()) out.add(new Entry(b.id, Section.BOSS, b.name, b.page(), b.health(), facts(b.health(), number(b.attack()), 0, b.lives(), "Calm until you hit it")));
+            Rentfree.HEALTH, levelled(eternia.boss.Ladder.RENTFREE, facts(Rentfree.HEALTH, number(Rentfree.ATTACK), 0, "Beaches", "Calm until you hit it or its houses"))));
+        for (var b : eternia.boss.BossSpec.all()) out.add(new Entry(b.id, Section.BOSS, b.name, b.page(), b.health(), levelled(b.level(), facts(b.health(), number(b.attack()), 0, b.lives(), "Calm until you hit it"))));
         dragons(out);
         var byName = new LinkedHashMap<String, Roster.Def>();
         for (var d : Roster.ALL.values()) byName.put(d.name(), d);
@@ -204,6 +206,8 @@ final class Bestiary {
             stats.getBaseValue(Attributes.ARMOR), "Overworld, in the dark", archer ? "{-Shoots arrows on sight}" : "{-Attacks on sight}"));
     }
 
+    static final String LEVEL = "Level";
+    private static List<Fact> levelled(int level, List<Fact> facts) { facts.addFirst(new Fact(LEVEL, "**" + level + "** of 100")); return facts; }
     private static List<Fact> facts(double health, String damage, double armor, String home, String temper) {
         var out = new ArrayList<Fact>();
         out.add(new Fact("Health", "**" + number(health) + "**" + (health < 1000 ? " (" + number(Math.ceil(health) / 2) + "\u2665)" : "")));

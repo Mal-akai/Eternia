@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:rude_quill",
+    "S": "eternia:doubtful_fillet"
+  },
+  "result": {
+    "id": "eternia:buster_boots",
+    "count": 1
+  }
+}

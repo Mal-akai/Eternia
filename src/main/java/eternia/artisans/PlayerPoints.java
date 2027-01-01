@@ -129,6 +129,9 @@ public final class PlayerPoints {
         for (int i = 0; i < worth; i++) { d(p).remove(kind.next); Training.exercise(p, kind); }
         return true;
     }
+    /** Points of both kinds at once, such as for a boss. A free soul gets Tao in their place, one without a Monarch half as many Physical Points for the Magika. Says what came of it. */
+    public static String award(ServerPlayer p, int each) { return Training.award(p, each); }
+    public static int naturalPoints(ServerPlayer p) { return Cultivation.natural(d(p)); }
     /** Launch test for how points are earned. */
     public static String testTraining(ServerPlayer p) { return Training.test(p); }
     /** Death: this share (0 to 1) of the Tao held now stays with the body. Returns how much. */

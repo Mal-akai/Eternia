@@ -102,7 +102,7 @@ final class DiscoveryPanel extends Screen {
         g.fillGradient(x + 1, y + 1, x + w - 1, y + 1 + high, known ? INK : MIST, known ? INK_LOW : MIST_LOW);
         Portrait.draw(g, e.id(), x + 2, y + 2, w - 4, high - 2, !known, false);
         g.outline(x, y, w, tall, hover ? Codex.GOLD : known ? e.rank().color & 0x00ffffff | 0x70000000 : 0xff2a2215);
-        if (known) g.text(font, e.rank().name(), x + 4, y + 4, e.rank().color, true);
+        if (known) g.text(font, e.corner(), x + 4, y + 4, e.rank().color, true);
         String name = known ? e.title() : "? ? ?"; int longest = 0;
         for (String word : name.split(" ")) longest = Math.max(longest, font.width(word));
         if (longest > w - 4) {   // one long word: smaller, rather than broken in two

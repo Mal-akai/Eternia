@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:walrus_ivory",
+    "S": "eternia:knightly_whisker",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:tuskwell_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:stubborn_snow",
+    "S": "eternia:coal_eye",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:meltdown_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:frost_wool",
+    "S": "eternia:glacier_shard",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:brrtha_chestplate",
+    "count": 1
+  }
+}

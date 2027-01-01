@@ -32,7 +32,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Armour made from a boss: four pieces that guard alike in every set, and one trick for whoever wears all four.
+ * Armour made from a boss: four pieces that guard better the higher the boss stands on the Ladder, and one trick for whoever wears all four.
  * Made through {@link BossSpec#armour}. The pieces are drawn by ArmourLayer, their files come from tools/boss_armour.py.
  */
 public final class BossArmour {
@@ -51,6 +51,10 @@ public final class BossArmour {
         protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return amount; }
         /** Nothing knocks its wearer back. */
         protected boolean steady() { return false; }
+        /** The same, but only at some moments. */
+        protected boolean steady(ServerPlayer p) { return steady(); }
+        /** Its wearer is about to die: true if something else happens instead. It must give back some health. */
+        protected boolean saves(ServerPlayer p, ServerLevel w) { return false; }
         /** Its wearer defeated somebody. */
         protected void beat(ServerPlayer p, ServerLevel w, LivingEntity foe) { }
         /** Its wearer finished a meal. */
@@ -67,7 +71,9 @@ public final class BossArmour {
     }
 
     static void make(BossSpec boss, String joke, Trick trick) {
-        var material = new ArmorMaterial(28, new EnumMap<>(Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 6, ArmorType.CHESTPLATE, 7, ArmorType.HELMET, 3, ArmorType.BODY, 9)), 14, SoundEvents.ARMOR_EQUIP_LEATHER, 1.5f, 0f, BossSpec.mends(boss.id),
+        if (!boss.placed()) throw new IllegalStateException(boss.id + " needs its level before its armour");
+        int k = Ladder.plate(boss.level());
+        var material = new ArmorMaterial(28 + 7 * k, new EnumMap<>(Map.of(ArmorType.BOOTS, 3 + k / 2, ArmorType.LEGGINGS, 6 + k / 2, ArmorType.CHESTPLATE, 7 + Math.min(k, 1), ArmorType.HELMET, 3 + k / 2, ArmorType.BODY, 9 + k)), 14, SoundEvents.ARMOR_EQUIP_LEATHER, 1.5f + k, k == 2 ? .1f : 0f, BossSpec.mends(boss.id),
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("eternia", "boss_" + boss.id)));
         for (ArmorType t : SLOTS) boss.item(boss.id + "_" + t.getName(), p -> new Piece(p, boss, joke, trick), () -> new Item.Properties().humanoidArmor(material, t).rarity(Rarity.RARE));
     }
@@ -79,13 +85,14 @@ public final class BossArmour {
         return all;
     }
     static void listen() {
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && of(p) instanceof Trick t && t.steady()) e.setCanceled(true); });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && of(p) instanceof Trick t && t.steady(p)) e.setCanceled(true); });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 10 == 0 && p.isAlive() && !p.isSpectator() && of(p) instanceof Trick t) t.worn(p, p.level()); });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, (LivingIncomingDamageEvent e) -> {
             if (!(e.getEntity().level() instanceof ServerLevel w) || e.isCanceled()) return;
             if (e.getSource().isDirect() && e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity() && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && of(p) instanceof Trick t) e.setAmount(t.hit(p, w, e.getEntity(), e.getAmount(), p.getAttackStrengthScale(.5f) > .8f));
             if (e.getEntity() instanceof ServerPlayer p && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && of(p) instanceof Trick t) { float n = t.hurt(p, w, e.getSource(), e.getAmount()); if (n <= 0) e.setCanceled(true); else e.setAmount(n); }
         });
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && of(p) instanceof Trick t && t.saves(p, p.level())) e.setCanceled(true); });
         NeoForge.EVENT_BUS.addListener((LivingDeathEvent e) -> { if (e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity() && of(p) instanceof Trick t) t.beat(p, p.level(), e.getEntity()); });
         NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish e) -> { if (e.getEntity() instanceof ServerPlayer p && e.getItem().has(DataComponents.FOOD) && of(p) instanceof Trick t) t.ate(p, p.level()); });
     }
