@@ -1,7 +1,22 @@
 {
   "replace": false,
   "values": [
+    "eternia:gulpepper_helmet",
+    "eternia:voltaire_helmet",
+    "eternia:southpaw_helmet",
+    "eternia:brrtha_helmet",
+    "eternia:finn_helmet",
+    "eternia:waddlesworth_helmet",
+    "eternia:octavian_helmet",
+    "eternia:chip_helmet",
+    "eternia:meltdown_helmet",
     "eternia:headlamp",
-    "eternia:plumed_helm"
+    "eternia:nightcap_helmet",
+    "eternia:buster_helmet",
+    "eternia:atoll_helmet",
+    "eternia:plumed_helm",
+    "eternia:tuskwell_helmet",
+    "eternia:thermidor_helmet",
+    "eternia:plie_helmet"
   ]
 }

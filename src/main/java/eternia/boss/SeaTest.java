@@ -30,7 +30,7 @@ public final class SeaTest {
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(200); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
         var said = new java.util.ArrayList<String>();
-        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::buster, SeaTest::atoll, SeaTest::tuskwell, SeaTest::thermidor, SeaTest::plie, SeaTest::loot, SeaTest::gear, SeaTest::toys)) {
+        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::buster, SeaTest::atoll, SeaTest::tuskwell, SeaTest::thermidor, SeaTest::plie, SeaTest::loot, SeaTest::wardrobe, SeaTest::gear, SeaTest::toys)) {
             var a = new Arena(w, at);
             try { a.build(Blocks.SNOW_BLOCK); said.add(one.apply(a)); }
             catch (Exception e) { e.printStackTrace(); said.add("FAILED: " + e); }
@@ -195,6 +195,42 @@ public final class SeaTest {
         Plie b = a.boss("plie"); var foe = a.golem(0, 4); hate(b, foe); step(b); check(b.light() != null, "no light"); foe.snapTo(b.light().add(8, 0, 0)); near(a.blow(b, foe, 20), 5, "a blow from the dark"); foe.snapTo(b.light()); near(a.blow(b, foe, 10), 12, "a blow from the light");
         for (int i = 1; i < Plie.CURTAIN; i++) a.blow(b, foe, 5); step(b); step(b); check(b.stunned(), "the curtain left her " + b.now());
         a.run(b, 120, () -> !b.stunned()); foe.snapTo(a.spot(18, 18)); a.blow(b, foe, 40); float low = b.getHealth(); b.begin(b.moves().get(4)); for (int i = 0; i < 38; i++) { hate(b, foe); step(b); } check(b.getHealth() > low, "her bow gave nothing back"); return "Plie lost the audience";
+    }
+    /** What each full set does for its wearer. */
+    private static String wardrobe(Arena a) {
+        var p = Mock.join(a.w, "tailor", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
+        try {
+            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); LivingEntity foe = a.golem(0, 3); p.setLastHurtMob(foe); var two = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); two.setNoAi(true); two.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); two.setHealth(1000); two.snapTo(a.spot(2, 4)); a.w.addFreshEntity(two); var hand = a.w.damageSources().mobAttack(foe);
+            for (String set : List.of("gulpepper", "voltaire", "southpaw", "brrtha", "finn", "waddlesworth", "octavian", "chip", "meltdown", "nightcap", "buster", "atoll", "tuskwell", "thermidor", "plie")) {
+                for (var t : BossArmour.SLOTS) {
+                    String id = set + "_" + t.getName(); var i = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", id)).getDefaultInstance(); check(i.getItem() instanceof BossArmour.Piece, "no " + id); p.setItemSlot(t.getSlot(), i);
+                    check(SeaTest.class.getResource("/data/eternia/recipe/boss/" + id + ".json") != null, id + " has no recipe"); check(i.isValidRepairItem(new ItemStack(Items.STICK)) == false, id + " is mended with a stick");
+                }
+                check(SeaTest.class.getResource("/assets/eternia/geo/armour/" + set + ".geo.json") != null, set + " has no shape"); check(SeaTest.class.getResource("/data/eternia/tags/item/repairs/" + set + ".json") != null, set + " can't be mended");
+                p.removeAllEffects(); p.setHealth(p.getMaxHealth()); rest(foe, two); foe.setDeltaMovement(Vec3.ZERO); foe.snapTo(a.spot(0, 3)); p.snapTo(a.spot(0, 0)); p.setShiftKeyDown(false); p.setSprinting(false); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                var k = BossArmour.of(p); check(k != null, set + " is no set"); k.worn(p, a.w);
+                switch (set) {
+                    case "gulpepper" -> { p.setHealth(5); near(k.hurt(p, a.w, hand, 8), 4, "a swallowed blow"); near(p.getHealth(), 9, "he has"); near(k.hurt(p, a.w, hand, 8), 8, "the next blow"); }
+                    case "voltaire" -> { near(k.hit(p, a.w, foe, 10, true), 10, "a dry hit"); a.w.setBlock(a.at, Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS); p.doTick(); k.hit(p, a.w, foe, 10, true); pass(4); a.w.setBlock(a.at, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS); check(two.getHealth() < 1000, "it did not jump, wet " + p.isInWaterOrRain()); }
+                    case "southpaw" -> { k.hit(p, a.w, foe, 10, true); near(k.hit(p, a.w, foe, 10, true), 10, "the second"); near(k.hit(p, a.w, foe, 10, true), 13, "the third"); near(k.hit(p, a.w, foe, 10, true), 10, "the fourth"); }
+                    case "brrtha" -> { k.hurt(p, a.w, hand, 5); check(foe.hasEffect(MobEffects.SLOWNESS) && k.hurt(p, a.w, a.w.damageSources().freeze(), 5) == 0, "not cold"); }
+                    case "finn" -> { near(k.hit(p, a.w, foe, 10, true), 14, "an ambush"); near(k.hit(p, a.w, foe, 10, true), 10, "after it"); }
+                    case "waddlesworth" -> check(p.hasEffect(MobEffects.SPEED), "slow on snow");
+                    case "octavian" -> { check(!p.hasEffect(MobEffects.INVISIBILITY), "gone too early"); p.setHealth(4); k.worn(p, a.w); check(p.hasEffect(MobEffects.INVISIBILITY) && foe.hasEffect(MobEffects.BLINDNESS), "no ink"); }
+                    case "chip" -> { p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_AXE)); near(k.hit(p, a.w, foe, 20, true), 23, "an axe"); check(p.hasEffect(MobEffects.HASTE), "no haste"); }
+                    case "meltdown" -> { p.damageCooldownTime = 0; eternia.combat.Clash.fresh(p); p.setHealth(1); p.hurtServer(a.w, hand, 15); check(p.isAlive() && p.getHealth() == 6, "apart he has " + p.getHealth()); check(!k.saves(p, a.w), "twice in a row"); }
+                    case "nightcap" -> check(p.hasEffect(MobEffects.NIGHT_VISION), "dark");
+                    case "buster" -> { for (int i = 0; i < 4; i++) k.hurt(p, a.w, hand, 1); pass(4); check(foe.getHealth() == 1000, "burst too soon"); k.hurt(p, a.w, hand, 1); pass(4); check(foe.getHealth() < 1000, "no burst"); }
+                    case "atoll" -> { near(k.hurt(p, a.w, hand, 10), 10, "standing"); p.setShiftKeyDown(true); near(k.hurt(p, a.w, hand, 10), 6, "tucked in"); check(k.steady(p), "knocked about"); }
+                    case "tuskwell" -> { near(k.hit(p, a.w, foe, 20, true), 20, "standing"); p.setSprinting(true); near(k.hit(p, a.w, foe, 20, true), 25, "charging"); }
+                    case "thermidor" -> { k.hit(p, a.w, foe, 10, true); check(foe.isOnFire() && k.hurt(p, a.w, a.w.damageSources().lava(), 9) == 0, "no heat"); foe.clearFire(); }
+                    case "plie" -> { p.setSprinting(true); near(k.hurt(p, a.w, hand, 10), 8, "dancing"); check(k.hurt(p, a.w, a.w.damageSources().fall(), 9) == 0, "she fell"); }
+                    default -> { }
+                }
+                done++;
+            }
+            return done + " sets of armour work";
+        } finally { Mock.leave(p); }
     }
     private static String loot(Arena a) {
         var p = Mock.join(a.w, "diner", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;

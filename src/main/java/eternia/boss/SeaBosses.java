@@ -38,7 +38,7 @@ final class SeaBosses {
         gulpepper(); voltaire(); southpaw(); brrtha(); finn();
         PENGUARD = Bosses.ENTITIES.registerEntityType("penguard", Minion::new, MobCategory.MISC, b -> b.sized(.8f, 1.3f).fireImmune().noSave().clientTrackingRange(8).updateInterval(1));
         SNOWBALL = Bosses.ENTITIES.registerEntityType("snowball", Minion::new, MobCategory.MISC, b -> b.sized(1.5f, 1.5f).fireImmune().noSave().clientTrackingRange(8).updateInterval(1));
-        waddlesworth(); octavian(); chip(); meltdown(); nightcap(); buster(); atoll(); tuskwell(); thermidor(); plie();
+        waddlesworth(); octavian(); chip(); meltdown(); nightcap(); buster(); atoll(); tuskwell(); thermidor(); plie(); SeaArmour.all();
     }
 
     private static void gulpepper() {

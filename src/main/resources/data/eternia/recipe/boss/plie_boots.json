@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:silk_ribbon",
+    "S": "eternia:swan_quill"
+  },
+  "result": {
+    "id": "eternia:plie_boots",
+    "count": 1
+  }
+}

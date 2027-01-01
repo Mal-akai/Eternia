@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:rainbow_chitin",
+    "S": "eternia:champions_tape"
+  },
+  "result": {
+    "id": "eternia:southpaw_boots",
+    "count": 1
+  }
+}

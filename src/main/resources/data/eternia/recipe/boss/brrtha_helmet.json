@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:frost_wool",
+    "S": "eternia:glacier_shard",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:brrtha_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:suction_cup",
+    "S": "eternia:grumpy_ink",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:octavian_leggings",
+    "count": 1
+  }
+}
