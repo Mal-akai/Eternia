@@ -158,6 +158,28 @@ The same rules as on land. Voltaire floats on the water and sinks after divers; 
 
 Each leaves two materials, a trophy (an apex part in smithing), things from its home, and in 15 of 100 fights one of the things made from its materials. Made from the materials: Whisker Rod, Hearty Gumbo, Jelly Pad, Bottled Bolt, Chitin Knuckles, Smelling Salts, Brrtha's Scarf (the cold can't tire or freeze you), Snow Globe, Ice Breaker, Ice Skates (water freezes under your feet), Tuxedo (swim much faster), Sardine Sceptre, Tin of Sardines, Pocket Anchor, Ink Bomb, Grappling Plunger (pulls you to a wall), Buck Axe, Packed Lunch, Carrot Rapier, Avalanche Ball, Hot Cocoa, Headlamp (see in the dark), Toothpick, Glow Jar. What Gulpepper can't stomach is the item tag `eternia:boss/nasty`. Code: `SeaBosses`, `SeaGear`, `SeaToys`, one class per fight; small helpers that a boss orders about are `Minion`; launch check `SeaTest`. A charge asks `Boss.cliff` before each step. From the third five: Prickle Mace, Prickle Bomb, Risky Sushi, Shellback (blows from behind do 40% less), Palm Reader, Coconut Bomb, Plumed Helm (faster while you sprint), Icicle Lance, Thrown Gauntlet (a duel: other monsters forget you), Claw Cracker, Boiling Soup, Lobster Roll, Dancing Slippers (jump higher, softer falls), Quill Fencer, Feather Fan.
 
+### Armour from the bosses of water and ice
+
+The same rules as the sets of the land: each boss drops what its set is made of, and only the trick for wearing **all four pieces** differs.
+
+| Set | Looks like | All four pieces |
+| --- | --- | --- |
+| **Gulpepper** | a hood that is mostly mouth, flippers | Every 12 seconds it swallows a blow: half of it is gone and heals you instead |
+| **Voltaire** | a shining bell, stinging threads | While you are wet, each full hit jumps to 2 more foes for 4 damage |
+| **Southpaw** | head guard, boxing gloves, champion's belt | Every third full hit in a row does 30% more and sends them flying |
+| **Brrtha** | wool, a red scarf, horns of ice | Whoever strikes you by hand is slowed for 2 seconds; cold never freezes you |
+| **Finn** | a jaw for a brim, fins, a tail | After 3 seconds without a fight your next full hit does 40% more |
+| **Waddlesworth** | crown, tails and very orange feet | Swim fast and breathe under water; fast on snow and ice |
+| **Octavian** | a captain's coat with spare arms | Below 30% health you vanish in ink for 4 seconds, foes within 6 blocks go blind (once a minute) |
+| **Chip** | hard hat, plaid shirt, a flat tail | Dig and chop much faster; axes do 15% more |
+| **Meltdown** | top hat, carrot, coal buttons | A deadly blow only takes you apart: back with 3 hearts (every 5 minutes) |
+| **Nightcap** | a nightcap with a lamp, monster slippers | Night vision; in the dark your hits do 15% more and make foes glow |
+| **Buster** | round, yellow, spiky | The fifth blow within 15 seconds makes you burst: 8 damage within 4 blocks |
+| **Atoll** | a palm tree for a hat, a shell, a grass skirt | Sneak to tuck in: 40% less damage and no knockback |
+| **Sir Tuskwell** | a walrus knight's plate | Hits while you sprint do 25% more; no knockback while you sprint |
+| **Thermidor** | a very tall toque, one claw | Fire and lava can't hurt you; full hits set foes on fire |
+| **Plié** | tiara, tutu, borrowed wings | Faster, falls don't hurt, blows do 20% less while you sprint |
+
 ## Bosses of dungeons, cities and storms
 
 The same rules. The first three **never leave their room**, and the Weathercock and the Raccoonteur never go far from home. They wait in every new crypt, labyrinth, sealed vault, watchtower and bandit camp. Names, numbers and items are Claude's and *provisional*.

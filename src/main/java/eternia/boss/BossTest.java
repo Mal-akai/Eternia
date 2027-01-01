@@ -23,7 +23,7 @@ public final class BossTest {
 
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(230);
-        w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1);
+        w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at);
         try { var said = new java.util.ArrayList<String>(); said.add(run(w, at)); BossSpec.each(b -> { clear(w, at); try { said.add(kind(w, at, b)); } catch (Exception e) { LOG.error(b.id, e); said.add("boss " + b.id + " FAILED: " + e); } }); clear(w, at); try { said.add(LandBossTest.test(w, at)); } catch (Exception e) { LOG.error("land bosses", e); said.add("land bosses FAILED: " + e); } said.add(HighTest.test(w)); return String.join("; ", said); }
         catch (Exception e) { return "bosses FAILED: " + e; }

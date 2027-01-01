@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:shark_hide",
+    "S": "eternia:icebound_tooth",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:finn_chestplate",
+    "count": 1
+  }
+}

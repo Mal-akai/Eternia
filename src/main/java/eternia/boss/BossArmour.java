@@ -51,6 +51,10 @@ public final class BossArmour {
         protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return amount; }
         /** Nothing knocks its wearer back. */
         protected boolean steady() { return false; }
+        /** The same, but only at some moments. */
+        protected boolean steady(ServerPlayer p) { return steady(); }
+        /** Its wearer is about to die: true if something else happens instead. It must give back some health. */
+        protected boolean saves(ServerPlayer p, ServerLevel w) { return false; }
         /** Its wearer defeated somebody. */
         protected void beat(ServerPlayer p, ServerLevel w, LivingEntity foe) { }
         /** Its wearer finished a meal. */
@@ -81,13 +85,14 @@ public final class BossArmour {
         return all;
     }
     static void listen() {
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && of(p) instanceof Trick t && t.steady()) e.setCanceled(true); });
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && of(p) instanceof Trick t && t.steady(p)) e.setCanceled(true); });
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 10 == 0 && p.isAlive() && !p.isSpectator() && of(p) instanceof Trick t) t.worn(p, p.level()); });
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, (LivingIncomingDamageEvent e) -> {
             if (!(e.getEntity().level() instanceof ServerLevel w) || e.isCanceled()) return;
             if (e.getSource().isDirect() && e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity() && e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) && of(p) instanceof Trick t) e.setAmount(t.hit(p, w, e.getEntity(), e.getAmount(), p.getAttackStrengthScale(.5f) > .8f));
             if (e.getEntity() instanceof ServerPlayer p && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && of(p) instanceof Trick t) { float n = t.hurt(p, w, e.getSource(), e.getAmount()); if (n <= 0) e.setCanceled(true); else e.setAmount(n); }
         });
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) && of(p) instanceof Trick t && t.saves(p, p.level())) e.setCanceled(true); });
         NeoForge.EVENT_BUS.addListener((LivingDeathEvent e) -> { if (e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity() && of(p) instanceof Trick t) t.beat(p, p.level(), e.getEntity()); });
         NeoForge.EVENT_BUS.addListener((LivingEntityUseItemEvent.Finish e) -> { if (e.getEntity() instanceof ServerPlayer p && e.getItem().has(DataComponents.FOOD) && of(p) instanceof Trick t) t.ate(p, p.level()); });
     }

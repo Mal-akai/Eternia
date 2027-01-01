@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:gnawed_timber",
+    "S": "eternia:beaver_oil",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:chip_chestplate",
+    "count": 1
+  }
+}
