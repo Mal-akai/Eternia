@@ -7,6 +7,16 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# Machines that smelt and craft for you — 1 Jan 2027
+
+Author: Claude. The second part, before GOD has chosen it: [AUTOMATION.md](AUTOMATION.md).
+
+- **Arc Furnace** (technology Computers): smelts anything a furnace does, **without fuel**. Up to **10 things a second** at 1 MW.
+- **Assembler** (Computers): **use an item on its side and it keeps making that item**. Show it again for another recipe.
+- Put a dropper on top and a barrel underneath. A **Blower brings each machine only what it needs**.
+- Together with the Drill Rig, ore in the ground turns into finished things while you do something else.
+- "Give me the mining machines" in the playtest menu now gives these too.
+
 # Change the land, and the world remembers — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.

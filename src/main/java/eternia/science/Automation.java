@@ -13,6 +13,21 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -38,7 +53,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.AABB;
 
-/** Machines that work while you do something else: a rig that brings up ore, and air tubes that carry and sort things. The plan is in docs/AUTOMATION.md. */
+/** Machines that work while you do something else: a rig that brings up ore, air tubes that carry and sort things, a furnace and an assembler. The plan is in docs/AUTOMATION.md. */
 final class Automation {
     private Automation() {}
 
@@ -201,6 +216,196 @@ final class Automation {
         }
     }
 
+    // ---- machines that make things ----
+
+    /** Takes things from the container on top of it, makes something of them, and puts that in the container below. */
+    abstract static class Maker extends Machines.Working {
+        static final BooleanProperty LIT = BlockStateProperties.LIT;
+        /** One thing to make: what it takes, by slot, what comes out, and the joules for it. */
+        record Job(int[] takes, List<ItemStack> makes, double joules) {}
+        Maker(Properties p) { super(p); registerDefaultState(defaultBlockState().setValue(LIT, false)); }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(LIT); }
+        /** The most watts it takes. */
+        abstract double most();
+        /** The next thing it could make from this, or null. */
+        abstract Job next(ServerLevel l, BlockPos at, Container in);
+        /** How many of this a Blower should bring; 0 for none. */
+        abstract int wants(ServerLevel l, BlockPos at, ItemStack x);
+        abstract void show(ServerLevel l, BlockPos at, List<ItemStack> made);
+
+        static Container in(ServerLevel l, BlockPos at) { return HopperBlockEntity.getContainerAt(l, at.above()); }
+        static boolean fits(ServerLevel l, BlockPos at, Job j) { return j.makes.stream().allMatch(x -> room(l, at.below(), Direction.UP, x) >= x.getCount()); }
+
+        @Override void work(BlockState s, ServerLevel l, BlockPos at) {
+            run(l, at, Works.of(l));
+            boolean on = Works.of(l).watts(at) > 1;
+            if (s.getValue(LIT) != on) l.setBlock(at, s.setValue(LIT, on), 2);
+        }
+        /** One second. Returns how many times it made something. */
+        int run(ServerLevel l, BlockPos at, Works works) {
+            works.saw(at, 0);
+            var in = in(l, at);
+            if (in == null || !holds(l, at.below()) || l.hasNeighborSignal(at)) return 0;
+            double have = works.stored(at), held = works.cut(at), all = held + Math.min(have, most()), left = all, keep;
+            if (all < 1) return 0;
+            List<ItemStack> made = List.of();
+            int n = 0;
+            while (true) {
+                var j = next(l, at, in);
+                if (j == null || !fits(l, at, j)) { keep = Math.min(left, held); break; }   // nothing to do costs nothing
+                if (left < j.joules) { keep = left; break; }
+                for (int i = 0; i < j.takes.length; i++) if (j.takes[i] > 0) in.removeItem(i, j.takes[i]);
+                for (var x : made = j.makes) { var over = give(l, at.below(), Direction.UP, x.copy()); if (!over.isEmpty()) Block.popResource(l, at.above(), over); }
+                left -= j.joules;
+                n++;
+            }
+            if (n > 0) in.setChanged();
+            double used = Math.max(0, all - left + keep - held);
+            works.charge(at, have - Math.min(have, used));
+            works.cut(at, keep);
+            works.saw(at, used);
+            if (used > 1) show(l, at, made);
+            return n;
+        }
+        /** What is wrong with how it stands, or null. */
+        static String badly(ServerLevel l, BlockPos at) {
+            return l.hasNeighborSignal(at) ? "**Off:** a redstone signal stops it." : in(l, at) == null ? "Put a **dropper or chest on top** for what goes in." : !holds(l, at.below()) ? "Put a **barrel or chest underneath** for what comes out." : null;
+        }
+        String going(ServerLevel l, BlockPos at, Job j, String word) {
+            double w = Works.of(l).watts(at);
+            return !fits(l, at, j) ? "{-The chest underneath is full.}" : w > 1 ? "{+" + word + "} with **" + Machines.watts(w) + "** of " + Machines.watts(most()) : Works.of(l).stored(at) > 1 ? "{+Ready.}" : "{-No power.} Run **Copper Cable** to it";
+        }
+    }
+
+    /**
+     * Three rods of graphite and a lightning bolt that never ends. It does what any furnace does, without fuel and as fast
+     * as there is power. An Arcane Refinery is slower, but it gets more metal out of the same ore.
+     */
+    static final class ArcFurnace extends Maker {
+        /** Watts at most, and joules for each tick the thing takes in an ordinary furnace. */
+        static final double MOST = 1e6, TICK = 500;
+        ArcFurnace(Properties p) { super(p); }
+        @Override double most() { return MOST; }
+        private static SmeltingRecipe recipe(ServerLevel l, ItemStack x) { return x.isEmpty() ? null : l.recipeAccess().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(x), l).map(RecipeHolder::value).orElse(null); }
+        @Override Job next(ServerLevel l, BlockPos at, Container in) {
+            Job full = null;
+            for (int i = 0; i < in.getContainerSize(); i++) {
+                var x = in.getItem(i);
+                var r = recipe(l, x);
+                if (r == null) continue;
+                int[] takes = new int[in.getContainerSize()]; takes[i] = 1;
+                var j = new Job(takes, List.of(r.assemble(new SingleRecipeInput(x))), TICK * r.cookingTime());
+                if (fits(l, at, j)) return j;
+                full = j;
+            }
+            return full;
+        }
+        /** Ore and raw metal by itself. Anything else, such as sand or logs, only when it is there already or the label says so. */
+        @Override int wants(ServerLevel l, BlockPos at, ItemStack x) {
+            return (x.is(net.neoforged.neoforge.common.Tags.Items.RAW_MATERIALS) || x.is(net.neoforged.neoforge.common.Tags.Items.ORES)) && recipe(l, x) != null ? x.getCount() : 0;
+        }
+        @Override void show(ServerLevel l, BlockPos at, List<ItemStack> made) {
+            l.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.getX() + .5, at.getY() + .55, at.getZ() + .5, 10, .25, .1, .25, .15);
+            l.sendParticles(ParticleTypes.LAVA, at.getX() + .5, at.getY() + .6, at.getZ() + .5, 1, .2, 0, .2, 0);
+            l.playSound(null, at, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, .8f, .7f);
+        }
+        @Override String report(BlockState s, ServerLevel l, BlockPos at) {
+            String no = badly(l, at);
+            if (no != null) return no;
+            var j = next(l, at, in(l, at));
+            return j == null ? "{-Nothing to smelt on top.} It takes anything a furnace takes, and **needs no fuel**." : going(l, at, j, "Smelting " + name(j.makes.getFirst()));
+        }
+    }
+
+    /** Makes one thing again and again. Show it what: use that thing on its side. */
+    static final class Assembler extends Maker {
+        /** Watts at most, and joules for each time it makes something. */
+        static final double MOST = 200e3, EACH = 50e3;
+        Assembler(Properties p) { super(p); }
+        @Override double most() { return MOST; }
+
+        /** Every way to make this at a crafting table. Recipes that depend on what goes in, such as dyeing and fireworks, are left out. */
+        static List<RecipeHolder<?>> ways(ServerLevel l, ItemStack x) {
+            return l.recipeAccess().getRecipes().stream().filter(h -> plain(h.value()) && result(h).is(x.getItem())).sorted(java.util.Comparator.comparing(h -> h.id().identifier())).<RecipeHolder<?>>map(h -> h).toList();
+        }
+        private static boolean plain(Recipe<?> r) { return (r.getClass() == ShapedRecipe.class || r.getClass() == ShapelessRecipe.class) && !r.placementInfo().ingredients().isEmpty(); }
+        static ItemStack result(RecipeHolder<?> h) { return ((CraftingRecipe) h.value()).assemble(CraftingInput.EMPTY); }
+        /** What it was shown, or null. */
+        static RecipeHolder<?> recipe(ServerLevel l, BlockPos at, Works works) {
+            var g = works.program(at);
+            var id = g == null ? null : Identifier.tryParse(g.spell());
+            return id == null ? null : l.recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, id)).filter(h -> plain(h.value())).orElse(null);
+        }
+        /** Someone shows it a thing. The same thing again: the next way to make it. */
+        static String learn(ServerLevel l, BlockPos at, ItemStack x, Works works) {
+            var ways = ways(l, x);
+            if (ways.isEmpty()) return "{-It can't make " + name(x) + ".} Show it something from a **crafting table**.";
+            var now = recipe(l, at, works);
+            int i = 0;
+            for (int k = 0; now != null && k < ways.size(); k++) if (ways.get(k).id().equals(now.id())) i = (k + 1) % ways.size();
+            var h = ways.get(i);
+            works.program(at, new Works.Program(h.id().identifier().toString(), ""));
+            works.cut(at, 0);
+            return "{+It now makes **" + result(h).getCount() + " " + name(x) + "**} from " + parts(h) + (ways.size() > 1 ? " • way " + (i + 1) + " of " + ways.size() + ", **show it again** for the next" : "");
+        }
+        /** What one takes, in words. */
+        static String parts(RecipeHolder<?> h) {
+            var n = new LinkedHashMap<String, Integer>();
+            for (var g : h.value().placementInfo().ingredients()) {
+                var all = g.items().toList();
+                n.merge(name(new ItemStack(all.getFirst())) + (all.size() > 1 ? " or the like" : ""), 1, Integer::sum);
+            }
+            return String.join(", ", n.entrySet().stream().map(e -> "**" + e.getValue() + " " + e.getKey() + "**").toList());
+        }
+        /** What to take from each slot for one, or null when something is missing. The pickiest ingredients choose first. */
+        static int[] plan(RecipeHolder<?> h, Container in) {
+            int[] takes = new int[in.getContainerSize()];
+            var all = new ArrayList<>(h.value().placementInfo().ingredients());
+            all.sort(java.util.Comparator.comparingLong(g -> g.items().count()));
+            next: for (var g : all) {
+                for (int i = 0; i < takes.length; i++) if (in.getItem(i).getCount() > takes[i] && g.test(in.getItem(i))) { takes[i]++; continue next; }
+                return null;
+            }
+            return takes;
+        }
+        @Override Job next(ServerLevel l, BlockPos at, Container in) { return next(recipe(l, at, Works.of(l)), in); }
+        static Job next(RecipeHolder<?> h, Container in) {
+            int[] takes = h == null ? null : plan(h, in);
+            if (takes == null) return null;
+            var makes = new ArrayList<ItemStack>();
+            makes.add(result(h));
+            for (int i = 0; i < takes.length; i++) if (takes[i] > 0) { var back = in.getItem(i).getCraftingRemainder(); if (back != null) for (int k = 0; k < takes[i]; k++) makes.add(back.create()); }   // empty buckets
+            return new Job(takes, makes, EACH);
+        }
+        /** Enough for the next eight, so one ingredient never fills every slot. */
+        @Override int wants(ServerLevel l, BlockPos at, ItemStack x) {
+            var h = recipe(l, at, Works.of(l));
+            var in = in(l, at);
+            if (h == null || in == null) return 0;
+            int most = 0;
+            for (var g : new HashSet<>(h.value().placementInfo().ingredients())) {
+                if (!g.test(x)) continue;
+                int each = (int) h.value().placementInfo().ingredients().stream().filter(g::equals).count(), has = 0;
+                for (int i = 0; i < in.getContainerSize(); i++) if (g.test(in.getItem(i))) has += in.getItem(i).getCount();
+                most = Math.max(most, each * 8 - has);
+            }
+            return most;
+        }
+        @Override void show(ServerLevel l, BlockPos at, List<ItemStack> made) {
+            if (!made.isEmpty()) l.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, made.getFirst().getItem()), at.getX() + .5, at.getY() + .6, at.getZ() + .5, 6, .2, .05, .2, .04);
+            l.playSound(null, at, SoundEvents.CRAFTER_CRAFT, SoundSource.BLOCKS, .5f, 1.2f);
+        }
+        @Override String report(BlockState s, ServerLevel l, BlockPos at) {
+            var h = recipe(l, at, Works.of(l));
+            if (h == null) return "**Show it what to make:** hold one and use it on the **side** of this machine.";
+            String makes = " • makes **" + name(result(h)) + "** from " + parts(h), no = badly(l, at);
+            if (no != null) return no + makes;
+            var j = next(l, at, in(l, at));
+            return (j == null ? "{-Waiting for more parts.}" : going(l, at, j, "Working")) + makes;
+        }
+    }
+    private static String name(ItemStack x) { return x.getHoverName().getString(); }
+
     // ---- things in containers ----
 
     /** Whether things can be put here. */
@@ -289,12 +494,22 @@ final class Automation {
         /** How much this thing belongs there; 0 for not at all. A label goes first, then more of the same, then the city, then an empty chest. */
         static int fit(ServerLevel l, End e, ItemStack x) {
             if (e.label != null) return e.label == x.getItem() ? 5 : 0;
+            var maker = maker(l, e.at);
+            if (maker != null && maker.wants(l, e.at.below(), x) > 0) return 5;
+            if (maker instanceof Assembler) return 0;   // only parts of what it makes, so nothing clogs it
+            if (maker == null && makes(l.getBlockState(e.at.above()))) return 0;   // what a machine made goes there, and nothing else
             if (eternia.settle.Settle.store(l.getBlockState(e.at))) return 3;
             var c = HopperBlockEntity.getContainerAt(l, e.at);
             if (c == null) return 0;
             if (c.hasAnyMatching(i -> i.is(x.getItem()))) return 4;
             return c.getContainerSize() < 27 ? 0 : c.isEmpty() ? 2 : 1;   // a machine takes only what it has or what its label says
         }
+
+        private static boolean makes(BlockState s) { return s.getBlock() instanceof Maker || s.is(Science.REFINERY.get()) || s.is(Science.LATHE.get()); }
+        /** The machine that this container feeds from above, or null. */
+        private static Maker maker(ServerLevel l, BlockPos q) { return l.getBlockState(q.below()).getBlock() instanceof Maker m ? m : null; }
+        /** The most to bring there at once. */
+        private static int most(ServerLevel l, End e, ItemStack x) { return e.label == null && maker(l, e.at) instanceof Assembler a ? a.wants(l, e.at.below(), x) : Integer.MAX_VALUE; }
 
         @Override void work(BlockState s, ServerLevel l, BlockPos at) { run(l, at, Works.of(l)); }
         /** One second. Returns how many things went. */
@@ -313,7 +528,7 @@ final class Automation {
                     for (int rank = 5; rank > 0 && went < most && !x.isEmpty(); rank--) for (var e : ends) {
                         if (went >= most || x.isEmpty()) break;
                         if (fit(l, e, x) != rank) continue;
-                        int n = Math.min(room(l, e.at, e.face, x), Math.min(x.getCount(), most - went));
+                        int n = Math.min(Math.min(room(l, e.at, e.face, x), most(l, e, x)), Math.min(x.getCount(), most - went));
                         if (n <= 0) continue;
                         var some = x.copyWithCount(n);
                         int back = give(l, e.at, e.face, some).getCount();
