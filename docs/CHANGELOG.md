@@ -12,7 +12,7 @@ Author: Claude. Requested by GOD/Noxys.
 Author: Claude. Requested by GOD/Noxys.
 
 - The round cloud that came with every spell in another colour is gone. **Only poison keeps its bubbles.**
-- **Ice** leaves snowflakes, **water** curling waves, **lightning** jumping sparks, **earth** banks of dust, **wind** curls, **light** flares, **darkness** shadow flames, **sound** broken rings, **acid** dripping splats, **psychic** spirals, **gravity** ringed planets, **space** shards of sky, **healing** leaves, **punches** a hard white star, and **fire** curling smoke.
+- **Ice** leaves snowflakes, **water** curling waves, **lightning** jumping sparks, **earth** banks of dust, **wind** curls, **light** flares, **darkness** shadow flames, **sound** broken rings, **acid** dripping splats, **psychic** spirals, **gravity** ringed planets, **space** shards of sky, **healing** leaves, **punches** a hard white star, and **fire** its own dark smoke with embers.
 - Dragon breath and shooting stars follow the same rule.
 
 # Machines that smelt and craft for you — 1 Jan 2027

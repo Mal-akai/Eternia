@@ -258,7 +258,7 @@ def air(name):
                 a0, a1 = cuts[i], cuts[(i + 1) % 8] + (T if i == 7 else 0); mid = (a0 + a1) / 2; off = .5 + 7.5 * t ** 1.3; r1, r2 = R(7, 11) * grow, R(7, 11) * grow; z = .3 + .7 * end; x, y = polar(off, mid); spin = R(-1, 1) * t
                 p = turned([(0, 0), polar(r1, a0), polar(r2, a1)], spin, x, y, z); k.poly(p, (.42, .56, .7)[i % 3]); c = [(p[0][0] * .6 + p[1][0] * .4, p[0][1] * .6 + p[1][1] * .4), p[1], (p[1][0] * .7 + p[2][0] * .3, p[1][1] * .7 + p[2][1] * .3)]; k.poly(c, .95)
             for i in range(4): x, y = polar(R(5, 13), R(0, T)); z = R(1.4, 2.6) * np.sin(np.pi * min(1, t * 1.2)) + .01; k.poly([polar(z if j % 2 == 0 else z * .28, T * j / 8 - np.pi / 2, x, y) for j in range(8)], .98)
-        elif name == 'smoke':                                           # the smoke of fire: ribbons that rise from a thin tail, swell, and roll over at the top
+        elif name == 'smoke':                                           # smoke for the landing of a star (generate_starfall.py draws from it): ribbons that rise from a thin tail, swell, and roll over at the top
             for i, (x, v, h, fat) in enumerate(((3.5, 1, 15, 5), (-4, -1, 18, 5.6), (0, 1, 25, 7.5))):
                 h *= grow; lo = S(t, .35, 1); body = [(x + v * 2.4 * np.sin(u * 5.2 + 2.5 * t + i) * (1 - .4 * u), 14 - 2 * t - h * u) for u in np.linspace(0, .72, 30)]; bx, by = body[-1]; r = h * .17
                 roll = [(bx + v * r * (1 - np.cos(th)) * (1 - .09 * th), by - r * np.sin(th) * (1 - .09 * th)) for th in np.linspace(.1, 4.6, 26)]; p = body + roll; n = len(p)

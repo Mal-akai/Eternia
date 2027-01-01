@@ -27,14 +27,13 @@ final class FxArt {
         ICE = new Sheet("ice", 4, 1), ROCK = new Sheet("rock", 1, 1), CRACKS = new Sheet("cracks", 1, 1), SWIRL = new Sheet("swirl", 1, 1);
     /** What an element leaves in the air where others would leave a cloud: a picture of its own for each. {@code foot}: how far its middle stands over the ground, in half pictures; {@code many} and {@code big} beside the round puff; {@code thick}: how solid at least; {@code rolls}: any way up will do. */
     record Air(Sheet sheet, float foot, float many, float big, float thick, boolean rolls) { Air(String name, float foot, float many, float big, float thick, boolean rolls) { this(new Sheet(name, 4, 4), foot, many, big, thick, rolls); } }
-    private static final Air FUMES = new Air("smoke", .8f, .7f, 1.15f, .75f, false), FROST = new Air("frost", .55f, .9f, .85f, .9f, true), STATIC = new Air("static", .5f, .8f, 1.1f, .95f, true), SPRAY = new Air("spray", .5f, .8f, 1, .9f, false),
+    private static final Air FUMES = new Air(BOOM[1], .68f, .7f, 1, .75f, false), FROST = new Air("frost", .55f, .9f, .85f, .9f, true), STATIC = new Air("static", .5f, .8f, 1.1f, .95f, true), SPRAY = new Air("spray", .5f, .8f, 1, .9f, false),
         DUST = new Air("dust", .5f, .8f, 1.3f, .85f, false), GUST = new Air("gust", .5f, .7f, 1.3f, .85f, false), FLARE = new Air("flare", .6f, .7f, 1, .95f, true), WISP = new Air("wisp", .8f, .8f, 1.3f, .9f, false),
         PULSE = new Air("pulse", .6f, .6f, 1.15f, .9f, true), HIT = new Air("hit", .6f, .35f, 1.2f, .9f, true), BUBBLES = new Air("puff", .68f, 1, 1, .55f, false), PETALS = new Air("petals", .5f, .8f, 1.1f, .95f, false),
         SPIRAL = new Air("spiral", .7f, .55f, 1, .9f, true), ORBIT = new Air("orbit", .7f, .6f, 1, .95f, false), RIFT = new Air("rift", .6f, .8f, 1.1f, .95f, true), SPLAT = new Air("splat", .6f, .75f, 1, .9f, false);
     static Air air(Theme t) { return switch (t) { case FIRE -> FUMES; case ICE -> FROST; case LIGHTNING -> STATIC; case WATER -> SPRAY; case EARTH -> DUST; case WIND -> GUST; case LIGHT, TAO -> FLARE; case DARK -> WISP; case SOUND -> PULSE; case PHYSICAL -> HIT; case POISON -> BUBBLES; case HEALING, NATURE -> PETALS; case PSYCHIC -> SPIRAL; case GRAVITY -> ORBIT; case SPACE -> RIFT; case ACID -> SPLAT; }; }
-    private static final int SOOT = 0x4b4340;
-    /** Its colour: smoke is soot and dust is sand, whatever the spell's colour. */
-    static int airTone(Theme t, int rgb) { return switch (t) { case FIRE -> SOOT; case EARTH -> Glow.mix(rgb, 0xcfb89c, .85f); case DARK -> 0x4a4850; default -> rgb; }; }
+    /** Its colour: dust is sand and darkness is grey, whatever the spell's colour. */
+    static int airTone(Theme t, int rgb) { return switch (t) { case EARTH -> Glow.mix(rgb, 0xcfb89c, .85f); case DARK -> 0x4a4850; default -> rgb; }; }
     static final Sheet[] CIRCLES = {new Sheet("circle_0", 1, 1), new Sheet("circle_1", 1, 1)};
     static final Sheet SEALS = new Sheet("seals", 4, 4);
     /** The sign of an element, for the heart of its magic circle. */
@@ -110,14 +109,14 @@ final class FxArt {
         }
         crowd(out, pose, s, FIRE, cards, rgb);
     }
-    /** What the spell's element leaves in the air ({@link #air}), on and over the ground, spreading outward as it swells; {@code again}: more keeps coming. */
+    /** What the spell's element leaves in the air ({@link #air}), on and over the ground, spreading outward as it swells; {@code again}: more keeps coming. Fire leaves the smoke its explosion ends in. */
     static void smoke(SubmitNodeCollector out, PoseStack pose, SpellFxRenderer.State s, int n, float x, float y, float z, float from, float to, float r, float rise, float age, float lasts, boolean again, int rgb, float a) {
         var theme = SpellFxRenderer.theme(s.style); var air = air(theme); n = Math.max(2, Math.round(n * air.many)); r *= air.big; a = Math.min(1, a * air.thick / .55f); rgb = airTone(theme, rgb);
         var cards = new java.util.ArrayList<Card>(n);
         for (int i = 0; i < n; i++) {
             int q = i + s.seed * 17; float k = age / lasts; k = again ? (k + rnd(q, 6)) % 1 : k * (.85f + .3f * rnd(q, 6)); if (k < 0 || k >= 1) continue;
             double turn = Math.PI * 2 * (i + .7 * rnd(q, 7)) / n; float d = from + (to - from) * (again ? (float) Math.sqrt(rnd(q, 8)) : SpellFxRenderer.ease(k) * (.75f + .3f * rnd(q, 8))), w = r * (.7f + .7f * rnd(q, 9)) * (.7f + .5f * k) * 2;
-            cards.add(new Card(x + (float) Math.cos(turn) * d, y + w * (air.foot - 1) / 2 + rise * k, z + (float) Math.sin(turn) * d, w, w, 0, (int) (k * 16), rnd(q, 10) < .5f, 0, air.rolls ? rnd(q, 11) * 6.283f : 0, a * Math.min(1, k * 8)));
+            cards.add(new Card(x + (float) Math.cos(turn) * d, y + w * (air.foot - 1) / 2 + rise * k, z + (float) Math.sin(turn) * d, w, w, 0, theme == Theme.FIRE ? 11 + (int) (k * 13) : (int) (k * 16), rnd(q, 10) < .5f, 0, air.rolls ? rnd(q, 11) * 6.283f : 0, a * Math.min(1, k * 8)));
         }
         crowd(out, pose, s, new Sheet[]{air.sheet}, cards, rgb);
     }
