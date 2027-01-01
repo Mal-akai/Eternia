@@ -1,6 +1,6 @@
 # Machines that work for you
 
-Author: Claude. **A first draft: GOD has not chosen this yet.** Part 1 is built, everything after it is only a plan. The numbers of part 1 live in `science/Automation.java`.
+Author: Claude. **A first draft: GOD has not chosen this yet.** Parts 1 and 2 are built, everything after them is only a plan. The numbers live in `science/Automation.java`.
 
 **Why.** A Star Engine gives 2 MW and most machines use 20 kW at most. Late in the game there is power to spare and little worth spending it on, while ore, building stone and a city's store still take hours by hand. So power should turn into things, and more power into things faster.
 
@@ -46,10 +46,38 @@ It sorts by itself. Each thing goes to the first of these that has room:
 
 A machine or furnace gets only what its frame says or what it already holds, so nothing clogs it.
 
-## Part 2: make (plan)
+## Part 2: make (built)
 
-- **Arc Furnace:** smelts whatever comes in, 100 kW to 1 MW.
-- **Assembler:** learns one recipe from a pattern you lay in it, then makes it as long as things come in.
+Both come with **Computers**. Things go in from a **dropper or chest on top** and come out in a **barrel or chest underneath**, so machines can stand on each other like a tower.
+
+### Arc Furnace
+It smelts **anything a furnace smelts, without fuel**: 100 kJ for an ordinary thing, 1 MW at most.
+
+| Power | Things a second |
+| --- | --- |
+| 100 kW | 1 |
+| 1 MW | 10 |
+
+- A Blower brings it **ore and raw metal by itself**. For sand, logs or food, put an item frame on the dropper.
+- An Arcane Refinery is slower, but it still gets **more metal out of the same ore**.
+- Real ones work the same way: three rods of graphite, and a lightning bolt between them and the metal. Hence the 3 Graphite Blocks in the recipe.
+
+### Assembler
+It makes **one thing, again and again**.
+
+1. **Hold the thing you want and use it on the side of the Assembler.** You keep it. Anything from a crafting table works.
+2. If there are several ways to make it, **show it again** for the next way.
+3. Put the parts in the container on top, or let a Blower bring them. It takes **only what the recipe needs**, enough for 8 at a time, so nothing clogs it.
+
+- 50 kJ each time, 200 kW at most: 4 times a second.
+- Empty buckets and bottles come back out underneath.
+- It can't do recipes that depend on what goes in, such as dyeing, fireworks or repairing.
+- To place a block against its side, sneak. Top and bottom always place.
+
+### The whole chain
+Tried in a running game: Drill Rig, barrel, Blower, tubes, Arc Furnace, Blower, tubes, Assembler. With one Star Engine, about a minute and a half gave 275 copper ingots and 8 buckets from 137 ore blocks, and the coal and lapis went to a barrel of their own. The barrel under a machine gets only what that machine made, unless an item frame says otherwise.
+
+### Still a plan
 - **Freight Pads:** two Teleport Pads for goods, so a mine can feed a city far away. The price rises with distance.
 
 ## Part 3: from energy to matter (plan)
@@ -59,4 +87,4 @@ A machine or furnace gets only what its frame says or what it already holds, so 
 
 ## If GOD picks something else
 
-Nothing else in the mod needs part 1. To take it out: remove `Automation.java`, its three blocks in `Science.java`, the line in `Grid.wired`, `Settle.store` and `Settle.deliver`, the test, and the builds that `tools/generate_automation.py` added.
+Nothing else in the mod needs these. To take out part 2 only: remove `Maker`, `ArcFurnace` and `Assembler` in `Automation.java`, their two blocks and the `show` lines in `Science.java`, and the builds under `m4`. To take out everything: remove `Automation.java`, its five blocks in `Science.java`, the lines in `Grid.wired`, `Settle.store` and `Settle.deliver`, the tests, and the builds that `tools/generate_automation.py` added.
