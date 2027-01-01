@@ -52,6 +52,7 @@ final class Talk {
         if (OPEN.get(p.getUUID()) instanceof Page old && old.with != v) close(p);
         if (v instanceof Citizen c) c.talkTo(p);
         OPEN.put(p.getUUID(), new Page(v, List.of(), 0, 0, ""));
+        if (v instanceof Citizen c && !c.made().isEmpty()) { voice(v, SoundEvents.VILLAGER_AMBIENT); MadeFolk.open(p, c); return; }
         String carried = delivered(p, who);
         if (carried == null) carried = Civic.delivered(p, who);
         var r = p.getRandom();
@@ -117,6 +118,12 @@ final class Talk {
         OPEN.put(p.getUUID(), new Page(v, options.stream().map(TalkSync.Option::id).toList(), story, part, text));
         PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), who.name(), who.title(), Lines.text(Lines.temper(who.temper()), "title"), points, Bonds.level(points), who.say(text, you(p)), options));
     }
+    /** The page of a made character: no temper and no friendship, only what somebody wrote for them. */
+    static void made(ServerPlayer p, Citizen c, String title, String text, List<TalkSync.Option> options) {
+        String said = c.who().say(text, you(p));
+        OPEN.put(p.getUUID(), new Page(c, options.stream().map(TalkSync.Option::id).toList(), 0, 0, said));
+        PacketDistributor.sendToPlayer(p, new TalkSync(c.getId(), c.who().name(), title, "", 0, 0, said, options));
+    }
     static void shut(ServerPlayer p, AbstractVillager v) { PacketDistributor.sendToPlayer(p, new TalkSync(v.getId(), "", "", "", 0, 0, "", List.of())); OPEN.remove(p.getUUID()); }
 
     /** The player's answer. Anything that was not offered, or is out of reach by now, does nothing. */
@@ -127,6 +134,7 @@ final class Talk {
         if (id.isEmpty()) { close(p); return; }
         if (!page.can.contains(id) || !p.isAlive() || v.isRemoved() || v.level() != p.level() || v.distanceToSqr(p) > 64) return;
         if (v instanceof Citizen c) c.talkTo(p);
+        if (v instanceof Citizen c && !c.made().isEmpty()) { MadeFolk.pick(p, c, id); return; }
         var who = Persona.of(v);
         var r = p.getRandom();
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }

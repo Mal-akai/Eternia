@@ -71,6 +71,8 @@ public final class Citizen extends AbstractVillager {
     private static final EntityDataAccessor<Integer> LOOK = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> BUBBLE = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
+    /** The number of a character that somebody made in the admin panel, or empty for everyone else. See {@link MadeFolk}. */
+    private static final EntityDataAccessor<String> MADE = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
     /** People who can always be found at their place, day and night, because players need them. The others have a day of their own. */
     static final java.util.Set<String> ROAMS = java.util.Set.of("resident", "ragged", "child", "elder", "gardener", "sweeper", "porter", "sailor", "farmer", "storyteller", "woodcutter", "quarrier", "miner", "engineer", "mage", "apprentice");
 
@@ -103,7 +105,7 @@ public final class Citizen extends AbstractVillager {
     static AttributeSupplier.Builder attributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.STEP_HEIGHT, 1).add(Attributes.FOLLOW_RANGE, 32);
     }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(LOOK, 0); b.define(ACT, STAND); b.define(BUBBLE, ""); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(LOOK, 0); b.define(ACT, STAND); b.define(BUBBLE, ""); b.define(MADE, ""); }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new OpenDoorGoal(this, true));
@@ -139,6 +141,20 @@ public final class Citizen extends AbstractVillager {
         getOffers().clear();   // another trade, another shelf
         setDropChance(EquipmentSlot.MAINHAND, 0);
     }
+    public String made() { return entityData.get(MADE); }
+    /** Makes them a character from the admin panel. {@code version} goes up when they are changed there. */
+    void play(String id, String name, String title, int look, double size, ItemStack hand, int version) {
+        who = new Persona("made_" + id, name, "cheerful", "resident", "", false); edition = version;
+        entityData.set(MADE, id); entityData.set(LOOK, look);
+        getAttribute(Attributes.SCALE).setBaseValue(size);
+        setCustomName(Component.literal(title.isEmpty() ? name : name + ", " + title)); setCustomNameVisible(true);
+        setPersistenceRequired(); setItemSlot(EquipmentSlot.MAINHAND, hand); setDropChance(EquipmentSlot.MAINHAND, 0);
+    }
+    /** What a made character does all day: stands where they were put, and calls out to whoever comes near. */
+    private void stand(ServerLevel l, String call) {
+        if (call.isEmpty() || bubbleLeft > 0 || l.getGameTime() < greetAt || !(l.getNearestPlayer(this, 7) instanceof ServerPlayer p) || p.isSpectator()) return;
+        greetAt = l.getGameTime() + 400; say(who.say(call, Talk.you(p)), 90); getLookControl().setLookAt(p, 60, 30);
+    }
     /** Looks again where to be: the town calls when somebody's work or home has moved. */
     public void recall() { plan = ""; }
     /** One stroke of work at this place, for a town that builds. */
@@ -150,13 +166,13 @@ public final class Citizen extends AbstractVillager {
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putString("key", who.key()); out.putString("name", who.name()); out.putString("temper", who.temper()); out.putString("role", who.role()); out.putString("kin", who.kin());
-        out.putString("slot", slot); out.putInt("look", look()); out.store("home", BlockPos.CODEC, home); out.store("work", BlockPos.CODEC, work); out.putInt("restock", restock); out.putInt("edition", edition);
+        out.putString("slot", slot); out.putInt("look", look()); out.store("home", BlockPos.CODEC, home); out.store("work", BlockPos.CODEC, work); out.putInt("restock", restock); out.putInt("edition", edition); out.putString("made", made());
     }
     @Override protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         who = new Persona(in.getStringOr("key", getStringUUID()), in.getStringOr("name", "Someone"), in.getStringOr("temper", "cheerful"), in.getStringOr("role", "resident"), in.getStringOr("kin", ""), false);
         slot = in.getStringOr("slot", ""); entityData.set(LOOK, in.getIntOr("look", 0));
-        home = in.read("home", BlockPos.CODEC).orElse(blockPosition()); work = in.read("work", BlockPos.CODEC).orElse(blockPosition()); restock = in.getIntOr("restock", -1); edition = in.getIntOr("edition", 0);
+        home = in.read("home", BlockPos.CODEC).orElse(blockPosition()); work = in.read("work", BlockPos.CODEC).orElse(blockPosition()); restock = in.getIntOr("restock", -1); edition = in.getIntOr("edition", 0); entityData.set(MADE, in.getStringOr("made", ""));
         setNoGravity(false);
     }
 
@@ -167,6 +183,7 @@ public final class Citizen extends AbstractVillager {
         if (bubbleLeft > 0 && --bubbleLeft == 0) entityData.set(BUBBLE, "");
         if (waveLeft > 0 && --waveLeft == 0 && act() == WAVE) act(STAND);
         if (talking()) { attend(); return; }
+        if (!made().isEmpty()) { if ((tickCount + getId()) % 20 == 0 && MadeFolk.check(l, this) instanceof String call) stand(l, call); return; }
         if (isTrading()) { getNavigation().stop(); getLookControl().setLookAt(getTradingPlayer(), 30, 30); return; }
         if (!route.isEmpty() && tickCount % 5 == 0) walk(l);
         if ((tickCount + getId()) % 20 == 0) think(l);
@@ -328,7 +345,7 @@ public final class Citizen extends AbstractVillager {
         return false;
     }
     /** Sitting people hang where the seat holds them. */
-    @Override public boolean isPushable() { return act() != SIT && super.isPushable(); }
+    @Override public boolean isPushable() { return made().isEmpty() && act() != SIT && super.isPushable(); }
     @Override public void travel(net.minecraft.world.phys.Vec3 v) { if (act() == SIT) setDeltaMovement(0, 0, 0); else super.travel(v); }
 
     // ---- talk ----
@@ -338,7 +355,7 @@ public final class Citizen extends AbstractVillager {
     /** A few words with whoever stands close, when a player is there to hear them. */
     private void gossip(ServerLevel l) {
         if (l.getNearestPlayer(this, 18) == null) return;
-        for (var c : l.getEntitiesOfClass(Citizen.class, getBoundingBox().inflate(4, 1, 4), c -> c != this && c.partner == null && !c.talking() && c.route.isEmpty() && !c.isSleeping() && !c.isTrading())) {
+        for (var c : l.getEntitiesOfClass(Citizen.class, getBoundingBox().inflate(4, 1, 4), c -> c != this && c.made().isEmpty() && c.partner == null && !c.talking() && c.route.isEmpty() && !c.isSleeping() && !c.isTrading())) {
             var all = Lines.lists("exchanges", who.city());
             script = all.get(getRandom().nextInt(all.size())); step = 0; partner = c; c.partner = this; c.script = List.of(); c.step = 0;
             converse(l);

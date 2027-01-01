@@ -7,6 +7,17 @@ Author: Claude. Requested by GOD/Noxys.
 - **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
 - Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
 
+# Make your own stories and treasure hunts — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Guide: [STORY_TOOLS.md](STORY_TOOLS.md).
+
+- **A new Stories page in the admin panel** (key I). No coding: buttons, and a box to write in.
+- **Your own characters:** place them anywhere, dress them, write what they say and what players can ask them.
+- **Your own quests:** talk, bring, fight, go and **find something hidden**, in any order, with coins, Guild points and items as a reward.
+- **Treasure hunts:** stand on a spot, write a riddle, invite everyone. Players hear **warmer** and **colder**, and **the first one to dig it up wins**.
+- **Special items:** give anything a name, a story, a shine and **powers**, and let a quest hand it out.
+- Players: **/quest** lights the way, and the **Story** page in the Codex shows what you are doing.
+
 # Messages that feel real — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys. Rules and how to add one: [MESSAGES.md](MESSAGES.md).

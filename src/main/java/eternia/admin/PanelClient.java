@@ -34,4 +34,6 @@ public final class PanelClient {
         for (var r : s.now.rows()) if (r.command().matches(command)) { s.press(r); if ((r.flags() & PanelNet.CONFIRM) != 0) s.press(r); return true; }
         return false;
     }
+    /** Launch test: writes in the open box, with or without saving. */
+    public static boolean write(String text) { if (!(Minecraft.getInstance().gui.screen() instanceof PanelScreen s) || s.writing == null) return false; s.answer(text); return true; }
 }
