@@ -139,7 +139,7 @@ final class HighTest {
         check(until(b, foe, 1200, () -> b.burning(w).size() < 4 || b.stunned()) > 0, "she leaves the lanterns alone"); for (Prop p : b.burning(w)) { p.damageCooldownTime = 0; p.hurtServer(w, w.damageSources().mobAttack(foe), 4); }
         check(b.burning(w).isEmpty() && b.props(w).size() == 4, "a tap did not put them out"); check(until(b, foe, 900, () -> b.now().id().equals("blackout")) > 0, "no night fell with every lantern dark");
         Prop p = b.props(w).getFirst(); p.damageCooldownTime = 0; p.hurtServer(w, w.damageSources().mobAttack(foe), 4); check(b.stunned() && b.burning(w).size() == 1, "a light in the last moment did not stop her"); until(b, foe, 200, () -> !b.stunned());
-        Vec3 lamp = b.burning(w).getFirst().position(), from = lamp.subtract(b.den).normalize(); b.teleportTo(lamp.x - from.x * 4, lamp.y, lamp.z - from.z * 4); near(foe, lamp.add(from.scale(2))); b.begin(b.moves().getFirst()); check(until(b, foe, 24, b::stunned) > 0, "she flew past a burning lantern"); until(b, foe, 200, () -> !b.stunned());
+        Vec3 lamp = b.burning(w).getFirst().position(), from = lamp.subtract(b.den).normalize(); b.teleportTo(lamp.x - from.x * 4, lamp.y, lamp.z - from.z * 4); near(foe, lamp.add(from.scale(2))); b.face(lamp, 360); b.begin(b.moves().getFirst()); check(until(b, foe, 24, b::stunned) > 0, "she flew past a burning lantern"); until(b, foe, 200, () -> !b.stunned());
         String s = spar(w, b, foe, 2600); slay(w, at, b, foe, HighBosses.STORY::get); check(b.props(w).isEmpty() || until(b, foe, 1, () -> false) < 0, "her lanterns stayed"); return "Curfew" + s;
     }
     private static String cumulonimbaa(ServerLevel w, BlockPos at) {

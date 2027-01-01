@@ -91,7 +91,7 @@ public final class Curfew extends Boss {
         if (k == 1) hitBy.clear();
         if (k < 9 && t != null) { face(t.position(), 12); heading = look(); }
         if (k == 9) { heading = look(); line(w, position(), heading, 8, 5); }
-        if (k < 13 || k > 20) { halt(); return; }
+        if (k < 13 || k > 20 || cliff(w, position().add(heading.scale(2)))) { halt(); return; }
         if (k == 13) playSound(SoundEvents.PHANTOM_SWOOP, 2, .8f);
         rush(heading, .95); ram(w, hitBy, 1.35, .7);
         for (Prop p : burning(w)) if (p.getBoundingBox().inflate(.9, 1, .9).intersects(getBoundingBox())) { turn(w, p, false); burn(w); halt(); stun(100); return; }
