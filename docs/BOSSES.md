@@ -71,6 +71,22 @@ Each boss drops what its set is made of: about two fights for all four pieces, w
 
 Each also leaves two materials, a trophy (counts as an apex part in smithing), things from its home, and in 15 of 100 fights a weapon that can also be made from the materials: Royal Hayfork, Tusk Cleaver, Tongue Lash, Spine Saber, Cairn Hammer. Five things to use up are made from the rest: Crow Call, Truffle Stew, Leap Cream, Bloom Water, Stone Soup. Every group gets one prize per fighter, up to 4.
 
+## Bosses of dungeons, cities and storms
+
+The same rules, the same strength. The first three **never leave their room**: they wait in every new crypt, labyrinth and sealed vault. Names, numbers and items are Claude's and *provisional*.
+
+| Boss | Where | What only this one does | What beats it | Prize |
+| --- | --- | --- | --- | --- |
+| **The Pallbearer** | last room of a crypt | Buries each eighth of its life that you take, and digs it up 12 seconds later to have it back | **Smash the grave** (3 hits). Smash the one it is digging up: stunned for 4.5 seconds | **Grave Concern**: get back half of what you lost in the last 5 seconds |
+| **Copycat** | heart of a labyrinth, as a statue | Learns your last three moves (quick hit, heavy strike, guard, dodge) and plays them back | **Three different moves** trip it. Three the same hit 50% harder. A **heavy strike** breaks its mirror, a **quick hit** stops its slam | **Hindsight**: half of every blow goes back, for 5 seconds |
+| **Deadbolt** | treasury of a sealed vault, asleep | Four locks: blows do 80% less while one holds | Each **heavy strike** or plunge opens one, other blows wear one down (35 harm). All four: open for 8.5 seconds | **Lockdown**: chains everyone within 5 blocks |
+| **Coo d'État**, the Pigeon King | outside the walls of a city, by day | Eight pigeons each take one blow for him. A lost one is replaced after 3.5 seconds | **Bread, seeds, wheat or a cookie** on the ground: they all eat, and nobody guards him for 5 seconds. Then he is full for 25 | **Court of Coos**: three pigeons take blows for you |
+| **Kettledrum** | on land, in a thunderstorm | Plays a tune of 3 or 4 beats, then sends rings in the same beat | **Jump or dodge on the beat.** Nobody hit: stunned for 5.5 seconds | **Heart Metronome**: blows on the beat do 35% more, for 12 seconds |
+
+Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder. The materials also make soul lanterns, spyglasses, pistons, arrows, paper and leads.
+
+The vault's treasury is bigger than it was (13 by 17 blocks) and the heart of a labyrinth is 7 blocks high, so there is room to fight. `HighBosses.keep` puts a boss into a room while the world is made.
+
 ## Where bosses turn up
 
 Once a minute, each player has a 1 in 4 chance that one of the bosses that fit the place comes out of the ground 18 to 48 blocks away. A player waits half a day (10 minutes) for any other boss and a day for the same one, and never meets one within 160 blocks of another. None come on the first day of a world.
