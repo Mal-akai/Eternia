@@ -19,6 +19,8 @@ config="eternia_race.mixins.json"
 config="eternia_soulbind.mixins.json"
 [[mixins]]
 config="eternia_admin.mixins.json"
+[[mixins]]
+config="eternia_text.mixins.json"
 [[dependencies.eternia]]
 modId="neoforge"
 type="required"
