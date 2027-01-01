@@ -36,7 +36,7 @@ Measured with a scripted player that backs away from every move and never uses a
 | --- | --- |
 | 1-10 | **1** Hayfever, **2** Rentfree, **4** Bill, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
 | 11-30 | **12** The Raccoonteur, **13** Prickly Pete, **14** Meltdown, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **28** Weathercock, **29** Bumbershoot, **30** Finn |
-| 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **40** Cumulonimbaa, **42** Thermidor, **43** Loan Shark, **44** Curfew, **46** Buster, **50** Plié, **54** Sir Tuskwell |
+| 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **40** Cumulonimbaa, **42** Thermidor, **43** Loan Shark, **44** Curfew, **46** Buster, **48** Checkmate, **50** Plié, **54** Sir Tuskwell |
 | 56-100 | **58** Atoll, **62** Nightcap, **67** Déjà Vu |
 
 `/boss ladder` lists them in the game.
@@ -197,10 +197,19 @@ The same rules. The first three **never leave their room**, and the Weathercock 
 | **The Raccoonteur** | by the fire of a new bandit camp | Hides in one of three barrels, and they change places 4 times (6 below half health) | **Watch his barrel and smash it**: stunned for 5 seconds. A wrong one blows up. Two wrong ones, or 4.5 seconds gone: he jumps out at you | **Shell Game**: change places with a foe, 20 blocks |
 | **Moomentum** | on land, at dawn and dusk | No patience: every spot you stand on blows up 2 seconds later, for almost 4 seconds of steps | **Keep moving, never turn back over your own path.** Nobody hit: stunned for 5 seconds | **Trailblazer**: your own steps blow up under your foes for 5 seconds |
 | **Bill** | outside the walls of a city, in the rain | Three parcels that follow you | **Hit them back.** All three: stunned for 5 seconds, and each one hurts him | **Return to Sender**: arrows turn round for 5 seconds |
+| **Checkmate** | on hills and mountains, at night | Lays a chessboard over the field. Five times, each faster, one colour of it blows up | **Stand on a square without a circle.** Nobody hit: stunned for 5.5 seconds. His second jump hits harder than the first | **Knight's Gambit**: jump 10 blocks over everything and land on your foes |
 
-Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb, Five Finger Discount, Rush Hour, Letter Opener. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining, Getaway Bag, Instant Milk, Final Notice. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool, candles, emeralds, bundles, clocks, leather, bone meal and name tags.
+Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Double Entendre, Bolt Cutter, Coup de Grâce, Thunderstick, Pecking Order, Night Shift, Battering Lamb, Five Finger Discount, Rush Hour, Letter Opener, Pawn's Revenge. Things to use up: Wake Candle, Smoke and Mirrors, Pocket Spring, Breadcrumbs, Bottled Thunder, Sunny Side Up, Glow Syrup, Silver Lining, Getaway Bag, Instant Milk, Final Notice, Opening Move. The materials also make soul lanterns, spyglasses, pistons, arrows, paper, leads, lightning rods, cyan dye, glowstone, beds, wool, candles, emeralds, bundles, clocks, leather, bone meal and name tags.
 
 The vault's treasury is bigger than it was (13 by 17 blocks) and the heart of a labyrinth is 7 blocks high, so there is room to fight. `HighBosses.keep` puts a boss into a room while the world is made.
+
+### Armour from the bosses of dungeons, cities and storms
+
+The same rules as the sets of the land (`tools/armour_high.py`).
+
+| Set | Looks like | All four pieces |
+| --- | --- | --- |
+| **Checkmate** | a horse's head, one half white and one half black, and a chessboard on the chest | Full hits do 12% more to foes with more health than you |
 
 ## Where bosses turn up
 
