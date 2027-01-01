@@ -19,7 +19,7 @@ abstract class Elder extends Boss {
     protected abstract String fury();
     /** The second half begins. */
     protected void turned(ServerLevel w) { }
-    @Override protected int rest() { return furious() ? 7 : 12; }
+    @Override protected int rest() { return furious() ? 12 : 18; }
     @Override protected void restart(ServerLevel w) { state(0); }
     @Override protected void always(ServerLevel w) {
         if (furious() || getTarget() == null || now() != NONE || share() > .5f) return;

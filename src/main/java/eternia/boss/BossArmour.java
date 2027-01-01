@@ -32,7 +32,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Armour made from a boss: four pieces that guard alike in every set, and one trick for whoever wears all four.
+ * Armour made from a boss: four pieces that guard better the higher the boss stands on the Ladder, and one trick for whoever wears all four.
  * Made through {@link BossSpec#armour}. The pieces are drawn by ArmourLayer, their files come from tools/boss_armour.py.
  */
 public final class BossArmour {
@@ -71,7 +71,9 @@ public final class BossArmour {
     }
 
     static void make(BossSpec boss, String joke, Trick trick) {
-        var material = new ArmorMaterial(28, new EnumMap<>(Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 6, ArmorType.CHESTPLATE, 7, ArmorType.HELMET, 3, ArmorType.BODY, 9)), 14, SoundEvents.ARMOR_EQUIP_LEATHER, 1.5f, 0f, BossSpec.mends(boss.id),
+        if (!boss.placed()) throw new IllegalStateException(boss.id + " needs its level before its armour");
+        int k = Ladder.plate(boss.level());
+        var material = new ArmorMaterial(28 + 7 * k, new EnumMap<>(Map.of(ArmorType.BOOTS, 3 + k / 2, ArmorType.LEGGINGS, 6 + k / 2, ArmorType.CHESTPLATE, 7 + Math.min(k, 1), ArmorType.HELMET, 3 + k / 2, ArmorType.BODY, 9 + k)), 14, SoundEvents.ARMOR_EQUIP_LEATHER, 1.5f + k, k == 2 ? .1f : 0f, BossSpec.mends(boss.id),
             ResourceKey.create(EquipmentAssets.ROOT_ID, Identifier.fromNamespaceAndPath("eternia", "boss_" + boss.id)));
         for (ArmorType t : SLOTS) boss.item(boss.id + "_" + t.getName(), p -> new Piece(p, boss, joke, trick), () -> new Item.Properties().humanoidArmor(material, t).rarity(Rarity.RARE));
     }

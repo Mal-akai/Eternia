@@ -229,7 +229,7 @@ public final class SeaTest {
         for (boolean fights : new boolean[]{false, true}) {
             b.calm(); b.begin(Boss.NONE); rest(foe); foe.snapTo(a.spot(0, 0)); b.snapTo(a.spot(0, 5)); hate(b, foe); b.begin(b.moves().get(1)); double off = 0;
             for (int i = 0; i < 116 && !b.stunned(); i++) { hate(b, foe); both(a, b); foe.snapTo(a.spot(0, 0)); foe.damageCooldownTime = 0; if (i > 30 && b.now() == b.moves().get(1)) off = Math.max(off, Math.abs(b.position().subtract(b.middle()).horizontalDistance() - Jormungarry.ring(b.ticksIn()))); if (fights && i >= 40 && i % 4 == 0) near(a.blow(b, foe, 10), 10, "from the inside"); }
-            check(off < .8, "he leaves his ring by " + off); check(fights == b.stunned(), (fights ? "five blows from the inside" : "nothing") + " left him " + b.now()); if (!fights) check(foe.getHealth() < 1000 - b.spec().attack() * 2, "the ring only took " + (1000 - foe.getHealth()));
+            check(off < .8, "he leaves his ring by " + off); check(fights == b.stunned(), (fights ? "five blows from the inside" : "nothing") + " left him " + b.now()); if (!fights) check(foe.getHealth() < 1000 - BossSpec.ATTACK * 2, "the ring only took " + (1000 - foe.getHealth()));
         }
         fury(a, b, foe); return "Jormungarry choked on his own tail";
     }
@@ -243,7 +243,7 @@ public final class SeaTest {
         var p = Mock.join(a.w, "collector", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
         try {
             for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); p.setOnGround(true); LivingEntity one = a.golem(0, 4); p.setLastHurtMob(one);
-            for (Object[] o : new Object[][]{{"high_beam", 42, SeaFinds.BEAM * 5, 4, 0f}, {"northern_lights", 24, SeaFinds.FOX * 2, 4, 20f}, {"foxfire", 101, 12.0, 4, 20f}, {"cold_snap", 100, 20.0, 4, 0f}, {"instant_pillar", 12, 16.0, 4, 20f}, {"full_circle", 41, SeaFinds.CRUSH, 4, 20f}, {"bottled_tide", 18, 12.0, 4, 0f}, {"seventh_arm", 60, SeaFinds.ARM * 1.3, 5, 30f}, {"angry_bottle", 12, 14.0, 4, 20f}}) {
+            for (Object[] o : new Object[][]{{"high_beam", 42, SeaFinds.harm("beamer", SeaFinds.BEAM) * 5, 4, 0f}, {"northern_lights", 24, SeaFinds.harm("aurora", SeaFinds.FOX) * 2, 4, 20f}, {"foxfire", 101, SeaFinds.harm("aurora", SeaFinds.FIRE), 4, 20f}, {"cold_snap", 100, SeaFinds.harm("woolworth", SeaFinds.SNAP) * 5, 4, 0f}, {"instant_pillar", 12, SeaFinds.harm("woolworth", SeaFinds.SPIKE), 4, 20f}, {"full_circle", 41, SeaFinds.harm("jormungarry", SeaFinds.CRUSH), 4, 20f}, {"bottled_tide", 18, SeaFinds.harm("jormungarry", SeaFinds.WAVE), 4, 0f}, {"seventh_arm", 60, SeaFinds.harm("kraig", SeaFinds.ARM) * 1.3, 5, 30f}, {"angry_bottle", 12, SeaFinds.harm("kraig", SeaFinds.HANDS), 4, 20f}}) {
                 rest(one); one.snapTo(a.spot(0, (int) o[3])); one.setDeltaMovement(Vec3.ZERO); p.snapTo(a.spot(0, 0)); p.setYRot(0); p.setYHeadRot(0); p.setXRot((float) o[4]); use(a, p, (String) o[0]);
                 for (int i = 0; i < (int) o[1]; i++) { SeaGear.pass(); one.damageCooldownTime = 0; one.setDeltaMovement(Vec3.ZERO); for (Minion m : a.w.getEntitiesOfClass(Minion.class, new AABB(a.at).inflate(30))) m.tick(); } double did = 1000 - one.getHealth(), want = (double) o[2]; check(did > want * .7 && did < want * 2.2, o[0] + " did " + did + " instead of " + want); done++; for (int i = 0; i < 180; i++) SeaGear.pass();
             }
@@ -281,10 +281,10 @@ public final class SeaTest {
                     case "tuskwell" -> { near(k.hit(p, a.w, foe, 20, true), 20, "standing"); p.setSprinting(true); near(k.hit(p, a.w, foe, 20, true), 25, "charging"); }
                     case "thermidor" -> { k.hit(p, a.w, foe, 10, true); check(foe.isOnFire() && k.hurt(p, a.w, a.w.damageSources().lava(), 9) == 0, "no heat"); foe.clearFire(); }
                     case "plie" -> { p.setSprinting(true); near(k.hurt(p, a.w, hand, 10), 8, "dancing"); check(k.hurt(p, a.w, a.w.damageSources().fall(), 9) == 0, "she fell"); }
-                    case "beamer" -> { k.hurt(p, a.w, hand, 5); pass(4); near(1000 - foe.getHealth(), 10, "the dazzled one lost"); check(foe.hasEffect(MobEffects.BLINDNESS), "not blind"); }
-                    case "aurora" -> { p.setHealth(5); near(k.hit(p, a.w, foe, 10, true), 10, "green"); near(p.getHealth(), 9, "green left"); near(k.hit(p, a.w, foe, 10, true), 18, "purple"); }
+                    case "beamer" -> { k.hurt(p, a.w, hand, 5); pass(4); near(1000 - foe.getHealth(), SeaFinds.harm("beamer", 4), "the dazzled one lost"); check(foe.hasEffect(MobEffects.BLINDNESS), "not blind"); }
+                    case "aurora" -> { p.setHealth(5); near(k.hit(p, a.w, foe, 10, true), 10, "green"); near(p.getHealth(), 9, "green left"); near(k.hit(p, a.w, foe, 10, true), 10 + SeaFinds.harm("aurora", 3), "purple"); }
                     case "woolworth" -> { near(k.hurt(p, a.w, hand, 10), 10, "healthy"); p.setHealth(4); near(k.hurt(p, a.w, hand, 10), 7, "hurt"); k.worn(p, a.w); check(foe.hasEffect(MobEffects.SLOWNESS), "no cold"); }
-                    case "jormungarry" -> { for (int i = 0; i < 3; i++) k.hit(p, a.w, foe, 10, true); pass(4); check(foe.getHealth() == 1000, "a ring too soon"); k.hit(p, a.w, foe, 10, true); pass(4); near(1000 - foe.getHealth(), 14, "the ring"); }
+                    case "jormungarry" -> { for (int i = 0; i < 3; i++) k.hit(p, a.w, foe, 10, true); pass(4); check(foe.getHealth() == 1000, "a ring too soon"); k.hit(p, a.w, foe, 10, true); pass(4); near(1000 - foe.getHealth(), SeaFinds.harm("jormungarry", 5), "the ring"); }
                     case "kraig" -> { near(k.hit(p, a.w, foe, 10, true), 10, "free"); k.hurt(p, a.w, hand, 5); near(k.hit(p, a.w, foe, 10, true), 12, "held"); }
                     default -> { }
                 }

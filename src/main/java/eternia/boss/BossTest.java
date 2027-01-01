@@ -23,7 +23,7 @@ public final class BossTest {
 
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(230);
-        w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1);
+        w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at);
         try { var said = new java.util.ArrayList<String>(); said.add(run(w, at)); BossSpec.each(b -> { clear(w, at); try { said.add(kind(w, at, b)); } catch (Exception e) { LOG.error(b.id, e); said.add("boss " + b.id + " FAILED: " + e); } }); clear(w, at); try { said.add(LandBossTest.test(w, at)); } catch (Exception e) { LOG.error("land bosses", e); said.add("land bosses FAILED: " + e); } said.add(HighTest.test(w)); return String.join("; ", said); }
         catch (Exception e) { return "bosses FAILED: " + e; }
@@ -73,9 +73,9 @@ public final class BossTest {
         float took = 1000 - foe.getHealth(); check(took > 10, "in a minute it did " + took + " with " + used); check(took < 900, "in a minute it did " + took);
 
         c.calm(); c.begin(Boss.NONE); c.stun(60); check(c.stunned(), "it can't be stunned"); float was = c.getHealth(); c.damageCooldownTime = 0; c.hurtServer(w, blow, 10); check(was - c.getHealth() > 10, "stunned, a blow of 10 did " + (was - c.getHealth()));
-        c.gather(3); check(Math.abs(c.getMaxHealth() - spec.health * 2.2) < 1, "three players make it " + c.getMaxHealth());
+        c.gather(3); check(Math.abs(c.getMaxHealth() - c.alone() * 2.2) < 1, "three players make it " + c.getMaxHealth());
         foe.discard(); for (int i = 0; i < 1000; i++) turn(c);
-        check(c.getHealth() == c.getMaxHealth() && Math.abs(c.getMaxHealth() - spec.health) < 1 && c.getTarget() == null && c.props(w).isEmpty(), "it did not settle down: " + c.getHealth() + " of " + c.getMaxHealth() + ", " + c.props(w).size() + " props, " + c.position().subtract(mid) + " from its place, after " + c.getTarget() + ", " + c.now());
+        check(c.getHealth() == c.getMaxHealth() && Math.abs(c.getMaxHealth() - c.alone()) < 1 && c.getTarget() == null && c.props(w).isEmpty(), "it did not settle down: " + c.getHealth() + " of " + c.getMaxHealth() + ", " + c.props(w).size() + " props, " + c.position().subtract(mid) + " from its place, after " + c.getTarget() + ", " + c.now());
 
         var one = eternia.dev.Mock.join(w, "boss1", mid.x + 4, mid.y, mid.z); var two = eternia.dev.Mock.join(w, "boss2", mid.x - 4, mid.y, mid.z);
         var idle = new StringBuilder();

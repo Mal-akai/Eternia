@@ -73,6 +73,21 @@ final class Training {
         Energy.sync(p);
     }
 
+    /** See {@link PlayerPoints#award}. */
+    static String award(ServerPlayer p, int each) {
+        if (!Energy.survival(p) || each <= 0) return "";
+        var d = Meditation.journal(p); int n = each * eternia.admin.Party.points(); String got;
+        if (Tao.ascended(d)) {
+            Tao.exercise(d, 2 * n * eternia.power.Scaling.POINT_ENERGY); got = "{+" + n + " maximum Tao}";   // 20 energy each
+        } else {
+            boolean magika = Cultivation.monarch(d); int body = magika ? n : n + n / 2, before = Kind.BODY.free(d), circuits = Kind.MAGIKA.free(d);
+            Kind.BODY.add(d, body); if (magika) Kind.MAGIKA.add(d, n);
+            tell(p, d, Kind.BODY, before, body); if (magika) tell(p, d, Kind.MAGIKA, circuits, n);
+            got = "{+" + body + " Physical Points}" + (magika ? ", {+" + n + " Magika Points}" : "");
+        }
+        Meditation.get(p).setDirty(); Energy.sync(p); return got;
+    }
+
     private static void tell(ServerPlayer p, CompoundTag d, Kind kind, int before, int gained) {
         if (!PlayerPoints.systemus(p)) return;
         if (!d.getBooleanOr(kind.taught, false)) {

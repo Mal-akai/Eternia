@@ -30,6 +30,17 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Ten sets of armour**, one from each boss of the land: 40 pieces with hats, collars and shoulders you can see. **All four pieces** of a set give you its trick: straw that takes a hit for you, a frog's jump, spines that prick back, a hood that sees in the dark, and more.
 - **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
 
+# Bosses have levels, 1 to 100 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, each new one stronger, and worth it. Everything about it: [BOSSES.md](BOSSES.md#the-ladder).
+
+- **Every boss has its own level.** Health goes from 320 to 12,000 and attack from 7 to 36. Higher ones also rest less.
+- **Being far below a boss makes your hits weaker,** so diamond gear alone no longer beats most of them.
+- **Winning pays points:** 23 to 320 Physical **and** Magika Points for a first win, 1 to 6 God Coins and a satchel up to Mythic. Later wins pay a third of the points.
+- **You see the level over a calm boss,** in the message when it turns up and in the Codex, with how it compares to you.
+- **Weapons and armour from a boss** are as good as its level. Some from low bosses were far too strong and do less now.
+- **New command:** `/boss ladder`.
+
 # Five bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md). More are on the way.

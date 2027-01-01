@@ -46,10 +46,10 @@ final class Woolworth extends Elder {
     }
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
         if (m != CHARGE) halt();
-        if (m == GORE) { if (k < 10 && t != null) face(t.position(), 9); if (k == 14) { sweep(w, 6.2, 48, 1.5, 1.2); playSound(SoundEvents.RAVAGER_ATTACK, 2, .6f); } }
+        if (m == GORE) { if (k < 10 && t != null) face(t.position(), 9); if (k == 14) { sweep(w, 6.2, 48, 1.3, 1.2); playSound(SoundEvents.RAVAGER_ATTACK, 2, .6f); } }
         else if (m == STOMP) {
             if (k == 2) { mark(w, position(), 5, 17); playSound(SoundEvents.RAVAGER_AMBIENT, 2, .5f); raise(w, furious() ? 3 : 2, 17); }
-            if (k == 19) { for (LivingEntity e : foes(w, 6)) if (e.distanceTo(this) < 5.4) crush(w, e, 1.7, .9); ring(position(), .55, 13, .8, ParticleTypes.SNOWFLAKE); dust(w, position(), 110, 2.6); playSound(SoundEvents.MACE_SMASH_GROUND, 3, .5f); shake(w, 3, 0xbce6f8); }
+            if (k == 19) { for (LivingEntity e : foes(w, 6)) if (e.distanceTo(this) < 5.4) crush(w, e, 1.5, .9); ring(position(), .55, 13, .8, ParticleTypes.SNOWFLAKE); dust(w, position(), 110, 2.6); playSound(SoundEvents.MACE_SMASH_GROUND, 3, .5f); shake(w, 3, 0xbce6f8); }
         } else if (m == BLIZZARD) blizzard(w, k, t);
         else if (m == PAW) { if (t != null && k < 20) face(t.position(), 12); if (k % 7 == 0) { dust(w, ahead(2), 20, .6); playSound(SoundEvents.RAVAGER_STEP, 2, .5f); } if (k == 20) { heading = look(); line(w, position(), heading, 26, 10); playSound(SoundEvents.RAVAGER_ROAR, 2, .7f); } }
         else if (m == CHARGE) {
@@ -80,7 +80,7 @@ final class Woolworth extends Elder {
         if (k == 1) { playSound(SoundEvents.RAVAGER_ROAR, 3, .4f); raise(w, 3, 14); } if (t != null && k < 24) face(t.position(), 6);
         gauge("Get behind a pillar", 1 - k / (double) BLIZZARD.ticks(), BossEvent.BossBarColor.WHITE); if (k < FROM || k > UNTIL) return;
         if (k % 8 == 0) playSound(SoundEvents.ELYTRA_FLYING, .7f, .7f); if (k % 2 == 0) for (int i = 0; i < 64; i++) { double a = random.nextDouble() * 6.28, r = 2 + random.nextDouble() * 18; w.sendParticles(i % 5 == 0 ? ParticleTypes.CLOUD : ParticleTypes.SNOWFLAKE, getX() + Math.cos(a) * r, getY() + .4 + random.nextDouble() * 3.4, getZ() + Math.sin(a) * r, 0, Math.cos(a), .02, Math.sin(a), .7); }
-        if (k % 10 == 0) for (LivingEntity e : foes(w, 26)) if (!sheltered(w, e)) { if (harm(w, e, .55, Element.ICE)) { e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 0)); Boss.shove(e, e.position().subtract(position()).multiply(1, 0, 1).normalize().scale(.25)); } e.setTicksFrozen(Math.min(200, e.getTicksFrozen() + 30)); }
+        if (k % 10 == 0) for (LivingEntity e : foes(w, 26)) if (!sheltered(w, e)) { if (harm(w, e, .4, Element.ICE)) { e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20, 0)); Boss.shove(e, e.position().subtract(position()).multiply(1, 0, 1).normalize().scale(.25)); } e.setTicksFrozen(Math.min(200, e.getTicksFrozen() + 30)); }
         // Later the pillar you hide behind does not last.
         if (furious() && (k == 50 || k == 80)) { Prop near = null; for (Prop p : props(w)) if (t != null && (near == null || p.distanceToSqr(t) < near.distanceToSqr(t))) near = p; if (near == null) return; Prop p = near; mark(w, p.position(), 2.6, 18); later(18, () -> { if (p.isRemoved()) return; shatter(w, p); strike(w, p.position(), 2.6, 1.1, .6); }); raise(w, 1, 16); }
     }

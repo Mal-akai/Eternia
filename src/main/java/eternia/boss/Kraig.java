@@ -53,7 +53,7 @@ final class Kraig extends Elder implements Minion.Chief {
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
         halt();
         if (m == CALL) { if (k == 4) playSound(SoundEvents.ELDER_GUARDIAN_AMBIENT, 3, .5f); if (k == 16) { playSound(SoundEvents.RAVAGER_ROAR, 3, .5f); shake(w, 2, 0x5c74cc); grow(w, t); } }
-        else if (m == BITE) { if (k < 8 && t != null) face(t.position(), 12); if (k == 11) { sweep(w, 4.8, 50, 1.4, .8); playSound(SoundEvents.EVOKER_FANGS_ATTACK, 2, .5f); } }
+        else if (m == BITE) { if (k < 8 && t != null) face(t.position(), 12); if (k == 11) { sweep(w, 4.8, 50, 1.3, .8); playSound(SoundEvents.EVOKER_FANGS_ATTACK, 2, .5f); } }
         else if (m == SPIN) { if (k == 2) mark(w, position(), 5, 11); if (k == 13 || k == 20) { for (LivingEntity e : foes(w, 6)) if (e.distanceTo(this) < 5.4) hit(w, e, 1, 1.3); playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2, .5f); dust(w, position(), 60, 3); } }
         else if (m == INK) {
             if (k < 12 && t != null) face(t.position(), 10);
@@ -67,7 +67,7 @@ final class Kraig extends Elder implements Minion.Chief {
         Vec3 c = t == null ? position() : t.position(); arms(); double turn = random.nextDouble() * 6.28;
         for (int i = arms.size(); i < ARMS; i++) {
             double a = turn + i * Math.PI * 2 / ARMS; Vec3 q = c.add(Math.cos(a) * 5, 0, Math.sin(a) * 5); if (cliff(w, q)) q = position().add(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4); q = new Vec3(q.x, floor(w, q), q.z);
-            Minion m = Minion.put(w, SeaBosses.KRAKARM.get(), this, q, 24000); if (m == null) continue; m.blows = (int) Math.round(TOUGH * Math.sqrt(crowd())); m.job = GROW; m.ticks = 14 + i * 9; m.look(c.subtract(q)); arms.add(m); dust(w, q, 40, .6);
+            Minion m = Minion.put(w, SeaBosses.KRAKARM.get(), this, q, 24000); if (m == null) continue; m.blows = (int) Math.round(TOUGH * Math.sqrt(crowd() * Ladder.HEALTH / alone())); m.job = GROW; m.ticks = 14 + i * 9; m.look(c.subtract(q)); arms.add(m); dust(w, q, 40, .6);
         }
         grown = true;
     }
@@ -79,7 +79,7 @@ final class Kraig extends Elder implements Minion.Chief {
             case SLAM -> { // 26 ticks: it falls in the 20th
                 if (m.ticks == 7) {
                     Vec3 at = m.position(); dust(w, at.add(m.heading.scale(3)), 50, 1.4); m.playSound(SoundEvents.MACE_SMASH_GROUND, 1.4f, .7f);
-                    for (LivingEntity e : along(w, at, m.heading, 5.6, .9)) hit(w, e, 1.15, .5);
+                    for (LivingEntity e : along(w, at, m.heading, 5.6, .9)) hit(w, e, 1, .5);
                 }
                 if (m.ticks <= 0) { m.pose(0); m.job = 0; m.ticks = (furious() ? 14 : 30) + random.nextInt(30); }
             }
