@@ -56,6 +56,10 @@ public final class Capital {
     public static boolean modern(ServerLevel l){return state(l).layout>1;}
     private static boolean within(State s,int x,int z){return s.layout>1?CityPlan.inside(x,z):CityPlan.First.inside(x,z);}
     static int floor(ServerLevel l){return state(l).floor;}
+    /** In front of the Quiet Door, at the west end of the archive under the library. Null where the walled Veyr does not stand. */
+    public static BlockPos quietDoor(ServerLevel l){return ready(l)&&modern(l)?new BlockPos(-27,floor(l)-11,28):null;}
+    /** From the library's floor down the stairs, for a way that leads below. */
+    public static java.util.List<BlockPos> archiveStairs(ServerLevel l){int y=floor(l);return java.util.List.of(new BlockPos(-5,y+1,20),new BlockPos(-5,y-11,33),new BlockPos(-9,y-11,31));}
     static int grade(ServerLevel l,int x,int z){return state(l).layout>1?CityPlan.grade(x,z):CityPlan.First.grade(x,z);}
     /** Inside one of the cities: Veyr, or Ordel far away from it. Nothing is broken, blown up or hunted there. */
     public static boolean zone(ServerLevel l,BlockPos p){return veyr(l,p)||eternia.city.town.Town.within(l,p);}
@@ -125,12 +129,12 @@ public final class Capital {
         NeoForge.EVENT_BUS.addListener((EntityJoinLevelEvent e)->{
             if(e.getLevel() instanceof ServerLevel l&&e.loadedFromDisk()&&stale(l,e.getEntity())){e.setCanceled(true);return;}
             if(e.getLevel() instanceof ServerLevel l&&!e.loadedFromDisk()&&e.getEntity().entityTags().contains(RESIDENT)&&modern(l))e.getEntity().addTag(SETTLED);
-            if(e.getLevel() instanceof ServerLevel l&&e.getEntity().getType().getCategory()==MobCategory.MONSTER&&zone(l,e.getEntity().blockPosition()))e.setCanceled(true);
+            if(e.getLevel() instanceof ServerLevel l&&e.getEntity().getType().getCategory()==MobCategory.MONSTER&&!e.getEntity().entityTags().contains(eternia.story.Story.FOE)&&zone(l,e.getEntity().blockPosition()))e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((LivingIncomingDamageEvent e)->{
             if(e.getEntity() instanceof ServerPlayer p&&(generating(p.level())&&zone(p.level(),p.blockPosition())||eternia.city.town.Town.rising(p.level(),p.blockPosition())))e.setCanceled(true);   // walls grow around whoever watches a rebuild
             else if(e.getEntity().level() instanceof ServerLevel l&&zone(l,e.getEntity().blockPosition())&&
-                (e.getEntity().entityTags().contains(RESIDENT)||e.getEntity() instanceof ServerPlayer&&e.getSource().getEntity()!=null))e.setCanceled(true);
+                (e.getEntity().entityTags().contains(RESIDENT)||e.getEntity() instanceof ServerPlayer&&e.getSource().getEntity()!=null&&!e.getSource().getEntity().entityTags().contains(eternia.story.Story.FOE)))e.setCanceled(true);
             else if(e.getSource().getEntity() instanceof ServerPlayer p&&zone(p.level(),p.blockPosition())&&e.getEntity() instanceof ServerPlayer)e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.level.block.BreakBlockEvent e)->{
@@ -446,6 +450,11 @@ public final class Capital {
         set(l,x,y-12,z,Blocks.POLISHED_DEEPSLATE);
         set(l,x,y-3,z,edge?Blocks.DEEPSLATE_BRICKS:Blocks.DEEPSLATE_TILES);
         for(int h=-11;h<=-4;h++)set(l,x,y+h,z,edge?(hash<4?Blocks.AMETHYST_BLOCK:Blocks.DEEPSLATE_BRICKS):Blocks.AIR);
+        if(CityPlan.quietDoor(logicalX,logicalZ)){   // it was here before the city: two leaves in a frame that nothing breaks, with light in the gap
+            boolean frame=logicalZ==26||logicalZ==30;
+            for(int h=-11;h<=-7;h++)set(l,x,y+h,z,frame||h==-7?Blocks.REINFORCED_DEEPSLATE:logicalZ==28?Blocks.MAGMA_BLOCK:h==-9?Blocks.GILDED_BLACKSTONE:Blocks.POLISHED_BLACKSTONE_BRICKS);
+            return;
+        }
         if(edge){
             if(logicalX==-3&&logicalZ>=28&&logicalZ<=30)for(int h=-11;h<=-8;h++)set(l,x,y+h,z,Blocks.AIR);
             return;
@@ -458,6 +467,10 @@ public final class Capital {
             return;
         }
         if(logicalX==-4&&logicalZ>=28&&logicalZ<=30)return; // keep the reservoir doorway clear
+        if(CityPlan.quietStep(logicalX,logicalZ)){
+            if(logicalX==-28&&(logicalZ==25||logicalZ==31))for(int h=-11;h<=-5;h++)set(l,x,y+h,z,h==-8?Blocks.SHROOMLIGHT:Blocks.POLISHED_BASALT);
+            return;
+        }
         if(logicalX==-28||logicalX==-4||logicalZ==19||logicalZ==37){
             if(hash<3)for(int h=-11;h<=-5;h++)set(l,x,y+h,z,Blocks.AMETHYST_BLOCK);
             else if(hash<8)for(int h=-11;h<=-8;h++)set(l,x,y+h,z,Blocks.BOOKSHELF);

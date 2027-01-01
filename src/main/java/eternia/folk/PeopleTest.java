@@ -35,7 +35,7 @@ public final class PeopleTest {
 
     private static String say(ServerPlayer p, Citizen c, String... ids) { for (String id : ids) Talk.pick(p, c.getId(), id); return Talk.said(p); }
 
-    private static void floor(ServerLevel l, BlockPos at, boolean there) {
+    static void floor(ServerLevel l, BlockPos at, boolean there) {
         for (int x = -3; x <= 12; x++) for (int z = -3; z <= 3; z++) l.setBlock(at.offset(x, -1, z), (there ? net.minecraft.world.level.block.Blocks.STONE : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2);
     }
 

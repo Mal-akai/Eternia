@@ -41,6 +41,7 @@ public final class Citizens implements Citizen.Town {
     /** How long someone must be missing before another takes their place, in ticks. */
     private static final int PATIENCE = 200;
 
+    private static final Citizens VEYR = new Citizens();
     private static Map<String, Slot> slots;
     private static List<Slot> order;
     private static Map<Lot, List<int[]>> plots;
@@ -235,8 +236,8 @@ public final class Citizens implements Citizen.Town {
     @Override public BlockPos place(ServerLevel l, Citizen c, String kind, int turn) {
         if (!Capital.ready(l) || !Capital.modern(l)) return null;
         plan();
-        var s = slots.get(c.slot);
-        int n = Math.floorMod(c.slot.hashCode() / 3 + turn * 7, 1 << 20);
+        var s = c == null ? null : slots.get(c.slot);
+        int n = c == null ? 0 : Math.floorMod(c.slot.hashCode() / 3 + turn * 7, 1 << 20);
         int[] at = switch (kind) {
             case "home" -> s == null ? null : s.home;
             case "work" -> s == null ? null : s.work;
@@ -263,6 +264,19 @@ public final class Citizens implements Citizen.Town {
             }
         };
         return at == null ? null : ground(l, at);
+    }
+    /** The same for somebody who does not live here: "library", "to_willa", "house_hearth". Null without the walled Veyr. */
+    public static BlockPos spot(ServerLevel l, String kind) { return VEYR.place(l, null, kind, 0); }
+    /** The way along the streets of Veyr. */
+    public static List<BlockPos> walk(ServerLevel l, BlockPos from, BlockPos to) { return VEYR.route(l, from, to); }
+    /** A place to stand as near as can be to this column. */
+    public static BlockPos near(ServerLevel l, int x, int z) { return ground(l, new int[] {x, z}); }
+    /** Where this person of Veyr is just now: themselves if their ground is loaded, else where they were last seen or work. */
+    public static BlockPos whereabouts(ServerLevel l, String id) {
+        var who = Cast.PEOPLE.get(id);
+        if (who == null || !Capital.ready(l) || !Capital.modern(l)) return null;
+        var e = roster(l).all.get(who.slot());
+        return e == null ? spot(l, "to_" + id) : l.getEntity(e.id) instanceof Citizen c ? c.blockPosition() : e.at;
     }
     private static int[] pick(List<int[]> from, int n) { return from.get(n % from.size()); }
     private static int[] around(int[] at, int n, int reach) { return new int[] {at[0] + n / 5 % (reach * 2 + 1) - reach, at[1] + n / 11 % (reach * 2 + 1) - reach}; }

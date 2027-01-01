@@ -1,0 +1,62 @@
+{
+ "_doc": "The main story, docs/STORY.md. Steps are done in order. Ids are saved with players: never change one, and add steps only at the end of a chapter.",
+ "chapters": [
+  {
+   "id": "cold_morning", "title": "A Cold Morning", "city": "veyr", "about": "Veyr never freezes. This morning, it did.",
+   "coins": 150, "guild": 4, "satchel": "UNCOMMON",
+   "steps": [
+    {"id": "roses", "kind": "talk", "to": "willa", "goal": "Talk to **Willa Hollybrook**, the gardener.", "option": "What happened here?",
+     "pages": ["My roses **froze**. In Veyr! I've gardened here all my life and I've never owned a scarf.", "The ground is always warm. Always. This morning it went {-cold}, for as long as it takes to boil an egg. Then it came back, as if nothing had happened.", "And now **something is growing** between my flowers. It's made of ice and it bites. I have a rake. {-The rake lost.}"],
+     "done": "I'll deal with it", "reply": "You will? Oh, good. They're **right here in the garden**. Mind the tulips.",
+     "note": "The ground under Veyr went **cold** for a moment. Willa's roses froze."},
+    {"id": "buds", "kind": "fight", "at": "garden", "foe": "rime_bud", "count": 5, "goal": "Smash **5 Rime Buds** in Willa's garden.",
+     "note": "**Rime Buds** grew where the warmth had gone. You smashed them."},
+    {"id": "warm_rose", "kind": "talk", "to": "willa", "goal": "Tell **Willa** that the garden is safe.", "option": "They're gone",
+     "pages": ["You did it! And you only stepped on two tulips.", "Look at this one. It's frozen all the way through, and it's {+burning inside}. Flowers don't do that. I've asked a lot of flowers.", "Take it with you. **Sera** at the infirmary knows burns, and she knows frostbite. Somebody should tell her she can have **both at once** now."],
+     "done": "I'll take it to her", "reply": "Hold it gently. It {+keeps your hands warm}.", "gives": "eternia:ember_rose",
+     "note": "One rose is frozen outside and **burning inside**. You have it now."},
+    {"id": "sera", "kind": "talk", "to": "sera", "goal": "Show the rose to **Sera** in the infirmary.", "option": "Look at this rose",
+     "pages": ["Put that down. Slowly. Now show me your hands. ...Huh. You're fine.", "**Three people** came in this morning with frost on their feet and {-burns under the frost}. A porter, a baker's boy and a very angry cat.", "They don't know each other. But they all walked down the **same streets**: from here, round by the theatre, to the library. If I were the cold, I'd say I was **going somewhere**."],
+     "ask": "I've told nobody yet. If I do, the whole city will stand in the street in its socks. What would you do?",
+     "choices": [
+      {"id": "tell", "label": "Tell everyone", "reply": "Honest. I like it. I'll put up a sign, and I'll hide the good blankets. {+You go and follow the frost.}"},
+      {"id": "quiet", "label": "Keep it quiet for now", "reply": "All right. Three patients, one cat, no comment. {-But if there's a fourth, I'm talking.} You go and follow the frost."}],
+     "note": "Three people got **frost and burns at once**, all on the street to the library."},
+    {"id": "trail", "kind": "trail", "from": "infirmary", "via": "theatre", "to": "library", "count": 5, "goal": "**Follow the frost** in the street. Step on all **5 cold spots**.",
+     "note": "You followed the frost. It leads **straight to the library**."},
+    {"id": "cerin", "kind": "talk", "to": "cerin", "goal": "Ask **Cerin Ravensworth** in the library what is below.", "option": "What is under this library?",
+     "pages": ["Whisper, please. Under us is the **Underarchive**. Everything that was dug out of Avalon. Books, mostly. And **one door**.", "It's in the oldest list we have. Page one: *Found, one door. Does not open. Warm.* Page two is burned.", "Everyone asks who locked it. {-Nobody asks from which side.} I did, once. I've slept badly since.", "This morning the shelf in front of it {-fell over}. I'd go and look. I'd really rather you did."],
+     "done": "I'll look at the door", "reply": "Down the **stairs by the wall**, then to the far end. If it does anything, please {-don't tell me} until I'm sitting down.",
+     "note": "There is a **door** under the library. It was there before the city, and nobody knows from which side it is locked."},
+    {"id": "below", "kind": "go", "at": "door", "goal": "Go down the library stairs to **the Quiet Door**.",
+     "scene": [{"wait": 10, "say": "{-It is cold down here.} Your breath is white."}, {"wait": 50, "say": "The rose in your bag is warm. {+So is the door.}"}],
+     "note": "You found **the Quiet Door** at the end of the Underarchive."},
+    {"id": "knock", "kind": "knock", "at": "door", "count": 3, "goal": "**Knock** on the door: stand in front of it and press **sneak 3 times**.",
+     "scene": [{"wait": 50, "say": "Nothing."}, {"wait": 45, "sound": "knock"}, {"wait": 14, "sound": "knock"}, {"wait": 14, "sound": "knock"}, {"wait": 26, "sound": "knock"},
+      {"wait": 30, "say": "You knocked **3** times. {-It knocked 4.}"}, {"wait": 60, "voice": "My roses froze. In Veyr!"}, {"wait": 50, "say": "That is **Willa's voice**. {-Willa is upstairs.}"},
+      {"wait": 60, "voice": "...you knock back. Nobody ever knocks back."}, {"wait": 60, "voice": "Are you warm too?"}, {"wait": 30, "sound": "breath"}],
+     "note": "You knocked 3 times. **It knocked 4 times.** Then it spoke, with Willa's voice."},
+    {"id": "crawlers", "kind": "fight", "at": "door", "foe": "coal_crawler", "count": 6, "goal": "Something crawls out from under the door! Beat **6 Coal Crawlers**.",
+     "scene": [{"wait": 40, "voice": "Oh. Those were the little ones."}, {"wait": 60, "voice": "Sorry. I only wanted to see who it was."}, {"wait": 60, "say": "The cold is gone. {-The door is quiet again.}"}],
+     "note": "Living coals crawled out from under the door. It said **sorry**."},
+    {"id": "king", "kind": "talk", "to": "ilyan", "goal": "Tell **King Ilyan** in the palace about the door.", "option": "Something lives under Veyr",
+     "pages": ["Sit down. You've got ash on your... everywhere. Start at the beginning.", "...It **talks**? I've had engineers measuring that warmth for a year. Not one of them thought of {+saying hello}.", "So the thing that heats our homes, our fields and our baths is **behind a door**. It's awake. And this morning it {-held its breath}."],
+     "ask": "I was elected to build. Nobody told me what I was building **on**. You've met it and I haven't. What do we do with that door?",
+     "choices": [
+      {"id": "open", "label": "Open it and talk", "reply": "That's what I would have said. Oswin will say I'm mad. {+Good. Then we're sure.}"},
+      {"id": "shut", "label": "Keep it shut", "reply": "Rhen would agree with you. I'll put guards on the stairs. {-Quiet ones, who don't knock.}"},
+      {"id": "lonely", "label": "I think it's lonely", "reply": "Lonely. Huh. I've read forty reports about that heat, and {+not one of them had that word in it}."}],
+     "scene": [{"wait": 60, "say": "On your way out, the floor is **warm** under your feet. Just under yours."}, {"wait": 70, "voice": "Good night, {you}."}, {"wait": 50, "say": "You never told it your name."}],
+     "note": "You told **King Ilyan**. Now he knows what Veyr stands on."}
+   ]
+  }
+ ],
+ "next": "**Chapter 2, Five Lamps,** is not written yet. Five other cities have a fire from Avalon too, and all five flames lean towards Veyr.",
+ "echoes": {
+  "willa": [{"after": "warm_rose", "say": "The roses are fine again. I talk to the ground now, in the mornings. {-Just in case it's listening.}"}],
+  "sera": [{"after": "sera", "pick": "tell", "say": "Everyone knows about the cold now. {+Nobody panicked.} They brought soup. So much soup."}, {"after": "sera", "pick": "quiet", "say": "I've kept quiet, like you said. The cat hasn't. {-The cat told everybody.}"}],
+  "cerin": [{"after": "crawlers", "say": "I've moved my desk to the **other** side of the room. It's the light. The light is better. {-It's not the light.}"}],
+  "ilyan": [{"after": "king", "pick": "open", "say": "I've asked Brina for a very large key. She asked what for. I said, 'a conversation'."}, {"after": "king", "pick": "shut", "say": "The guards on the stairs say it **hums**. They've started humming back. I may need new guards."}, {"after": "king", "pick": "lonely", "say": "I went down last night and read to it. A report on drains. {+It asked for the next page.}"}],
+  "hesper": [{"after": "king", "say": "'We are dancing on his anger.' I've said that line for years. Everyone claps. {-Last night, something clapped from below.}"}]
+ }
+}

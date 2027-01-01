@@ -150,9 +150,9 @@ public final class SmokeClient {
                 if (codexPage == 0) { section(mc, eternia.codex.Codex.RACIAL); log(mc, "11b-racial"); }
                 else if (codexPage > 5) {
                     if (codexPage == 6) section(mc, eternia.codex.Codex.GUIDE);
-                    else click(mc, cx + 4 + (codexPage - 6) * (cw - 8) / 3 + 10, cy + 12);
+                    else click(mc, cx + 4 + (codexPage - 6) * (cw - 8) / 4 + 10, cy + 12);
                     String open = ((eternia.codex.Codex) mc.gui.screen()).openPanel();
-                    LOG.info("Eternia smoke: guide tab {} {}", open, open.equals(java.util.List.of("Quests", "Keys", "Help").get(codexPage - 6)) ? "OK" : "FAILED");
+                    LOG.info("Eternia smoke: guide tab {} {}", open, open.equals(java.util.List.of("Quests", "Story", "Keys", "Help").get(codexPage - 6)) ? "OK" : "FAILED");
                     log(mc, "12b-guide-" + open.toLowerCase(java.util.Locale.ROOT));
                 }
                 else {
@@ -160,7 +160,7 @@ public final class SmokeClient {
                     else click(mc, cx + 4 + (codexPage - 1) * (cw - 8) / 5 + 10, cy + 12);
                     log(mc, "12-world-" + ((eternia.codex.Codex) mc.gui.screen()).openPanel().toLowerCase(java.util.Locale.ROOT));
                 }
-                if (codexPage++ < 8) step--; else codexPage = 0;
+                if (codexPage++ < 9) step--; else codexPage = 0;
             }
             case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); ribbons(mc); skillTabs(mc, cx + cw - 40, cy + 30); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
             case 14 -> { LOG.info("Eternia smoke: appearance {}", (mc.player.getData(eternia.race.RaceLook.STYLE) & 3) == 1 ? "OK" : "FAILED"); key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
