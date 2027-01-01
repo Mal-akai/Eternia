@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:stinging_thread",
+    "minecraft:glass_bottle",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "eternia:bottled_bolt",
+    "count": 2
+  }
+}

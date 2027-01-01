@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "eternia:second_stomach",
+    "minecraft:carrot",
+    "minecraft:brown_mushroom",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "eternia:hearty_gumbo",
+    "count": 3
+  }
+}

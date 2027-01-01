@@ -81,10 +81,12 @@ public final class Deadbolt extends Boss {
     }
     private void roll(ServerLevel w, int k, LivingEntity t) {
         if (k == 1) { bounces = 0; rammed.clear(); rolled = tickCount + 200; }
-        rush(heading, .62); setYRot((float) Math.toDegrees(Math.atan2(heading.z, heading.x)) - 90); ram(w, rammed, 1.3, .9);
+        boolean edge = cliff(w, position().add(heading.scale(2.2)));      // a cliff turns it round like a wall does
+        if (edge) halt(); else rush(heading, .62);
+        setYRot((float) Math.toDegrees(Math.atan2(heading.z, heading.x)) - 90); ram(w, rammed, 1.3, .9);
         if (k % 3 == 0) { dust(w, position(), 8, .8); playSound(SoundEvents.STONE_HIT, 1.2f, .5f); }
         if (k < 3) return;
-        boolean wall = horizontalCollision, far = k % 28 == 0;
+        boolean wall = horizontalCollision || edge, far = k % 28 == 0;
         if (!wall && !far) return;
         if (wall) { playSound(SoundEvents.ANVIL_LAND, .8f, .7f); shake(w, 1, 0xffd080); }
         if (++bounces > 2 || t == null) { begin(UNCURL); return; }
