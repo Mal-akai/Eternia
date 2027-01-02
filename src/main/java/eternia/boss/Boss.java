@@ -272,7 +272,7 @@ public abstract class Boss extends Monster implements Animated {
     }
     private boolean wanted(LivingEntity e) { return fair(e) && (leash <= 0 || den == null || e.position().distanceToSqr(den) < leash * leash); }
     /** Left alone, it mends itself, so a lost fight starts over. */
-    public void settle(ServerLevel w) { angry = 0; fighters.clear(); seen.clear(); calm(); gather(1); setHealth(getMaxHealth()); clear(w); restart(w); }
+    public void settle(ServerLevel w) { Rush.calmed(this); angry = 0; fighters.clear(); seen.clear(); calm(); gather(1); setHealth(getMaxHealth()); clear(w); restart(w); }
     /** Forgets everything it has under way. */
     protected final void calm() { later.clear(); rings.clear(); }
     private void clear(ServerLevel w) { for (Prop p : props(w)) p.discard(); }

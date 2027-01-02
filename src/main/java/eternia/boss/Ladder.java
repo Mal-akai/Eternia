@@ -88,14 +88,17 @@ public final class Ladder {
     static int wins(ServerPlayer p, String id) { return p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getCompoundOrEmpty(WINS).getIntOr(id, 0); }
     /** Pays everybody who fought it and is still near, however many they are. */
     static void pay(ServerLevel w, LivingEntity boss, String id, String name, int level, java.util.Set<java.util.UUID> fighters, net.minecraft.world.damagesource.DamageSource last) {
-        var all = earned(w, boss, fighters); if (all.isEmpty()) return;
+        var all = earned(w, boss, fighters); if (all.isEmpty()) { Rush.fell(boss, all); return; }
         ServerPlayer hero = last.getEntity() instanceof ServerPlayer k && all.contains(k) ? k : all.getFirst();
-        for (ServerPlayer p : all) if (p.isAlive()) pay(p, id, name, level); else OWED.computeIfAbsent(p.getUUID(), u -> new ArrayList<>()).add(q -> pay(q, id, name, level));
+        for (ServerPlayer p : all) owe(p, q -> pay(q, id, name, level));
         for (ServerPlayer p : all) FELL.remove(p.getUUID());
         // The world remembers the first who beat each boss, not every fight: there are many bosses, and they come back.
         var others = all.stream().filter(p -> p != hero).map(p -> "**" + p.getGameProfile().name() + "**").toList(); String with = others.isEmpty() ? "" : " together with " + (others.size() == 1 ? others.getFirst() : String.join(", ", others.subList(0, others.size() - 1)) + " and " + others.getLast());
         eternia.land.Chronicle.first(hero, "boss:" + id, "**" + hero.getGameProfile().name() + "** was the first to beat **" + name + "**, level " + level + with + ".", "beat " + name);
+        Rush.fell(boss, all);
     }
+    /** Pays now, or as soon as they are alive again. */
+    static void owe(ServerPlayer p, java.util.function.Consumer<ServerPlayer> prize) { if (p.isAlive()) prize.accept(p); else OWED.computeIfAbsent(p.getUUID(), u -> new ArrayList<>()).add(prize); }
     /** How near a fighter has to be when a boss falls, and where and when those fell who can't be. */
     static final double PAID = 64;
     private record Grave(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> in, net.minecraft.world.phys.Vec3 at, long when) { }

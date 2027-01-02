@@ -59,7 +59,7 @@ public final class Letter extends Item {
 
     // ---- whom it is for -----------------------------------------------------------------------------------------
     /** Letters and digits only: nobody has to find the é of Déjà Vu on their keyboard. */
-    private static String plain(String s) {
+    static String plain(String s) {
         String t = Normalizer.normalize(s, Normalizer.Form.NFD).toLowerCase(Locale.ROOT).replace("&", "and").strip().replaceFirst("^(dear|to|the)\\s+", "");
         return t.replaceAll("[^a-z0-9]", "");
     }
@@ -82,29 +82,32 @@ public final class Letter extends Item {
     // ---- sending it -----------------------------------------------------------------------------------------------
     @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
-        ItemStack s = player.getItemInHand(hand); String why = send(p.level(), p, written(s));
+        ItemStack s = player.getItemInHand(hand); String why = Rush.asks(plain(written(s))) >= 0 && s.getCount() < Rush.LETTERS && !p.hasInfiniteMaterials() ? "A letter to **everybody** has to go to **three bosses**. Hold **" + Rush.LETTERS + " letters** with this name." : send(p.level(), p, written(s));
         if (!why.isEmpty()) { Voice.WORLD.say("The letter stays in your hand", why).to(p); p.getCooldowns().addCooldown(s, 40); return InteractionResult.FAIL; }
-        s.consume(1, p); return InteractionResult.SUCCESS;
+        s.consume(Rush.asks(plain(written(s))) < 0 ? 1 : Rush.LETTERS, p); return InteractionResult.SUCCESS;
     }
     /** Calls the boss. Returns "" when it came, or else what is in the way. */
     static String send(ServerLevel w, ServerPlayer p, String name) {
         if (!p.isAlive() || p.isSpectator()) return "**You can't write** like this.";
         if (w.getDifficulty() == Difficulty.PEACEFUL) return "No boss comes to a **peaceful** world.";
-        To to = null;
-        if (!name.isEmpty()) { to = named(name); if (to == null) return "**Nobody is called \"" + name.replaceAll("[*{}_]", "") + "\".** Write the name of **one boss** on it at an **anvil**."; }
+        To to = null; int rush = Rush.asks(plain(name));
+        if (!name.isEmpty() && rush < 0) { to = named(name); if (to == null) return "**Nobody is called \"" + name.replaceAll("[*{}_]", "") + "\".** Write the name of **one boss** on it at an **anvil**."; }
         long left = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(NEXT, 0) - w.getGameTime();
         if (left > 0) { long min = (left + 1199) / 1200; return "**One letter a day** for you and everyone near you. You can send the next in **" + min + " minute" + (min == 1 ? "" : "s") + "**."; }
         if (to != null && to.dimension() != w.dimension()) return "**" + to.name + "** lives in **" + world(to.dimension()) + "**. Send the letter from there.";
-        if (!w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(Bosses.APART, 96, Bosses.APART), Bosses::is).isEmpty()) return "**Another boss is near.** Beat it first, or go **" + Bosses.APART + " blocks** away.";
+        if (Rush.near(w, p.position()) || !w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(Bosses.APART, 96, Bosses.APART), Bosses::is).isEmpty()) return "**Another boss is near.** Beat it first, or go **" + Bosses.APART + " blocks** away.";
         boolean roof = w.dimensionType().hasCeiling(); if (!roof && w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) > p.getBlockY() + 1) return "Go **outside**. A letter needs **open sky**.";
+        if (rush >= 0) return Rush.start(w, p, rush);
         BlockPos dry = null, wet = null; boolean water = false, ground = false;
         for (To t : to != null ? List.of(to) : anybody(w, p)) {
             if (t.swims() ? !water : !ground) { if (t.swims()) { water = true; wet = spot(w, p, t, roof); } else { ground = true; dry = spot(w, p, t, roof); } }
             BlockPos at = t.swims() ? wet : dry; if (at == null || !t.swims() && t.spec != null && !Place.fits(t.spec, w, at) && (at = spot(w, p, t, roof)) == null) continue;
             if (come(w, p, t, at)) return "";
         }
-        return to != null && to.swims() ? "**" + to.name + "** swims. Stand beside **deep, open water**." : "There is **no room** here. Find **flat, open ground** without buildings.";
+        return to != null && to.swims() ? "**" + to.name + "** swims. Stand beside **deep, open water**." : NO_ROOM;
     }
+    static final String NO_ROOM = "There is **no room** here. Find **flat, open ground** without buildings.";
+    static BlockPos spot(ServerLevel w, ServerPlayer p, BossSpec b) { return spot(w, p, new To(b.id, b.name, b.level(), b), w.dimensionType().hasCeiling()); }
     private static String world(ResourceKey<Level> d) { return d == Level.NETHER ? "the Nether" : d == Level.END ? "the End" : "the Overworld"; }
     /** Any ground of this world with room for it, however much it would like a ruin at midnight. */
     private static BlockPos spot(ServerLevel w, ServerPlayer p, To t, boolean roof) {
@@ -117,26 +120,40 @@ public final class Letter extends Item {
         Mob it = t.spec == null ? Bosses.arrive(w, Vec3.atBottomCenterOf(at)) : Bosses.arrive(w, Vec3.atBottomCenterOf(at), t.spec); if (it == null) return false;
         long now = w.getGameTime(); Bosses.note(p, t.spec == null ? Bosses.NEXT : "eternia_boss_next_" + t.id, now + Bosses.AGAIN, w);
         for (ServerPlayer q : w.players()) if (q == p || q.distanceToSqr(p) < Bosses.APART * Bosses.APART) {          // friends fight it too, so ten of them can't call ten a day
-            var kept = q.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(NEXT, now + WAIT); q.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+            owes(q, now + WAIT);
         }
+        fly(w, p, it);
+        for (var q : w.players()) if (q.position().distanceTo(it.position()) < Bosses.HEARD)
+            Voice.WORLD.say(t.name + " got " + (q == p ? "your" : "a") + " letter", (q == p ? "" : "**" + p.getScoreboardName() + "** wrote it. ") + "**" + t.name + "** is coming, **" + Bosses.way(q.position(), at) + "** of you." + Ladder.verdict(t.level, q)).to(q);
+        return true;
+    }
+    /** No letter of this player before then. */
+    static void owes(ServerPlayer q, long until) { var kept = q.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(NEXT, Math.max(until, kept.getLongOr(NEXT, 0))); q.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept); }
+    /** The letter burns and flies to whoever it is for. */
+    static void fly(ServerLevel w, ServerPlayer p, Mob it) {
         w.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.4f, .8f); w.playSound(null, p.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .7f, 1.4f);
         Vec3 from = p.getEyePosition().add(p.getLookAngle().scale(.8)), way = it.position().subtract(from);
         w.sendParticles(ParticleTypes.FLAME, from.x, from.y, from.z, 18, .15, .15, .15, .02);
         for (double d = 0; d < way.length(); d += .8) { Vec3 q = from.add(way.scale(d / way.length())).add(0, Math.sin(d / way.length() * Math.PI) * 4, 0); w.sendParticles(ParticleTypes.END_ROD, q.x, q.y, q.z, 1, .05, .05, .05, 0); }
-        for (var q : w.players()) if (q.position().distanceTo(it.position()) < Bosses.HEARD)
-            Voice.WORLD.say(t.name + " got " + (q == p ? "your" : "a") + " letter", (q == p ? "" : "**" + p.getScoreboardName() + "** wrote it. ") + "**" + t.name + "** is coming, **" + Bosses.way(q.position(), at) + "** of you." + Ladder.verdict(t.level, q)).to(q);
-        return true;
     }
 
     // ---- what it says ----------------------------------------------------------------------------------------------
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         String name = written(stack); To to = name.isEmpty() ? null : named(name);
+        int rush = Rush.asks(plain(name));
+        if (rush >= 0) {
+            out.accept(Component.literal("Reply all.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            out.accept(Component.literal("For: three bosses, the last near " + (rush == 0 ? "your level" : "level " + rush)).withStyle(ChatFormatting.DARK_AQUA));
+            for (String l : List.of("Use: they come one after another, without a rest.", "Fight all three for a big prize.", "Takes " + Rush.LETTERS + " letters, and then an hour before your next.")) out.accept(Component.literal(l).withStyle(ChatFormatting.BLUE));
+            return;
+        }
         out.accept(Component.literal(to != null ? "Dear " + to.name + ", put up your fists." : "To whom it may concern: fight me.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         if (to != null) out.accept(Component.literal("For: " + to.name + ", level " + to.level + (to.dimension() == Level.OVERWORLD ? "" : ", in " + world(to.dimension())) + (to.swims() ? ", beside deep water" : "")).withStyle(ChatFormatting.DARK_AQUA));
         else if (!name.isEmpty()) out.accept(Component.literal("No boss has this name.").withStyle(ChatFormatting.RED));
         else out.accept(Component.literal("Use: calls a boss near your level that you never beat.").withStyle(ChatFormatting.BLUE));
         if (to != null) out.accept(Component.literal("Use: calls it, at any hour and in any weather.").withStyle(ChatFormatting.BLUE));
         else out.accept(Component.literal("Write a boss's name on it at an anvil to choose one.").withStyle(ChatFormatting.BLUE));
+        if (to == null) out.accept(Component.literal("Write Everybody on 3 letters: three bosses in a row, for a big prize.").withStyle(ChatFormatting.BLUE));
         out.accept(Component.literal("One letter a day (20 minutes) for you and everyone near you.").withStyle(ChatFormatting.BLUE));
     }
 
