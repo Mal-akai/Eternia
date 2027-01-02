@@ -26,9 +26,8 @@ public class BossItem extends Item {
     private final BossSpec from; private final String joke; private final List<String> lines; private final int wait; private final boolean spent; private final Use use;
     BossItem(Properties p, BossSpec from, String joke, List<String> lines, int wait, boolean spent, Use use) { super(p); this.from = from; this.joke = joke; this.lines = lines; this.wait = wait; this.spent = spent; this.use = use; }
 
+    BossSpec from() { return from; }
     boolean useful() { return use != null; }
-    /** Something other things are made of, as smiths and hunters want it. */
-    public static boolean material(ItemStack s) { return s.getItem() instanceof BossItem b && b.from != null; }
 
     @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (use == null) return super.use(level, player, hand);
@@ -42,7 +41,8 @@ public class BossItem extends Item {
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> out, TooltipFlag flag) {
         tell(out, joke, lines);
-        if (from != null) out.accept(Component.literal("From: ").append(Component.translatable("entity.eternia." + from.id)).withStyle(ChatFormatting.DARK_AQUA));
+        if (from != null) out.accept(Component.literal("From: ").append(Component.translatable("entity.eternia." + from.id)).withStyle(ChatFormatting.DARK_AQUA).append(Component.literal(", level " + from.level())));
+        if (from != null && use == null) for (String l : Spoils.uses(from, Spoils.trophy(stack))) out.accept(Component.literal(l).withStyle(ChatFormatting.BLUE));
     }
     static void tell(Consumer<Component> out, String joke, List<String> lines) {
         if (!joke.isEmpty()) out.accept(Component.literal(joke).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
@@ -72,6 +72,7 @@ public class BossItem extends Item {
     /** A weapon made from a boss, which may do something more when it strikes. */
     public static final class Weapon extends Item {
         private final String joke; private final List<String> lines; private final Struck struck;
+        List<String> lines() { return lines; }
         Weapon(Properties p, String joke, List<String> lines, Struck struck) { super(p); this.joke = joke; this.lines = lines; this.struck = struck; }
         @Override public void hurtEnemy(ItemStack stack, LivingEntity foe, LivingEntity by) {
             super.hurtEnemy(stack, foe, by);

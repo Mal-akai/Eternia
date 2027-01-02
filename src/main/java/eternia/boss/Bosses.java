@@ -88,7 +88,7 @@ public final class Bosses {
     }
 
     public static void register(IEventBus bus) {
-        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen(); BossArmour.listen();
+        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen(); BossArmour.listen(); Spoils.register(bus);
         ENTITIES.register(bus); ITEMS.register(bus);
         TABS.register("bosses", () -> net.minecraft.world.item.CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.bosses")).icon(() -> new ItemStack(MOBILE_HOME.get()))
             .displayItems((params, out) -> { out.accept(MOBILE_HOME.get()); BossSpec.each(b -> b.items.forEach(i -> out.accept(i.get()))); }).build());
@@ -105,7 +105,7 @@ public final class Bosses {
 
     // ---- being found ------------------------------------------------------------------------------------------
     /** A world this young is left alone; ticks between tries, one in so many of them works, ticks before the same player meets another, distances. */
-    static final long YOUNG = 24000, TRY = 1200, AGAIN = 24000; static final int ONE_IN = 4, NEAR = 20, FAR = 52, HEARD = 96;
+    static final long YOUNG = 24000, TRY = 1200, AGAIN = 24000; static final int ONE_IN = 4, HUNTED = 2, NEAR = 20, FAR = 52, HEARD = 96;
     /** Ticks before the same player meets any other boss, and how near no second one turns up. */
     static final long PAUSE = 12000; static final int APART = 160;
     private static final String NEXT = "eternia_rentfree_next", ANY = "eternia_boss_next";
@@ -116,14 +116,16 @@ public final class Bosses {
     static void tick(LevelTickEvent.Post e) {
         if (!(e.getLevel() instanceof ServerLevel w) || w.getGameTime() % TRY != 600) return;
         if (w.getGameTime() < YOUNG || w.getDifficulty() == Difficulty.PEACEFUL) return;
-        for (ServerPlayer p : List.copyOf(w.players())) if (p.isAlive() && !p.isSpectator() && w.getRandom().nextInt(ONE_IN) == 0 && free(w, p)) come(w, p);
+        for (ServerPlayer p : List.copyOf(w.players())) if (p.isAlive() && !p.isSpectator() && w.getRandom().nextInt(hunted(w, p) ? HUNTED : ONE_IN) == 0 && free(w, p)) come(w, p);
     }
+    /** Whether this player has a price of the Guild for a boss of this world: that one comes first and sooner. */
+    private static boolean hunted(ServerLevel w, ServerPlayer p) { var b = BossSpec.ALL.get(eternia.hunt.Bounties.wanted(p)); return b != null && b.dimension == w.dimension(); }
     private static boolean free(ServerLevel w, ServerPlayer p) { return w.getGameTime() >= p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(ANY, 0) && w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(APART, 96, APART), Bosses::is).isEmpty(); }
     /** One of those that fit here turns up near this player, most often one near their own strength. */
     private static void come(ServerLevel w, ServerPlayer p) {
         var all = new java.util.ArrayList<BossSpec>(); BossSpec.each(b -> { if (b.place != null && b.dimension == w.dimension()) all.add(b); });
         if (w.dimension() == Level.OVERWORLD) all.add(null);          // Rentfree, who was here before there were specs
-        int mine = Ladder.strength(p); var turn = new java.util.HashMap<BossSpec, Double>(); for (BossSpec b : all) turn.put(b, Ladder.order(b == null ? Ladder.RENTFREE : b.level(), mine, w.getRandom().nextDouble())); all.sort(java.util.Comparator.comparingDouble(turn::get));
+        int mine = Ladder.strength(p); var turn = new java.util.HashMap<BossSpec, Double>(); for (BossSpec b : all) turn.put(b, Ladder.order(b == null ? Ladder.RENTFREE : b.level(), mine, w.getRandom().nextDouble())); var hunt = BossSpec.ALL.get(eternia.hunt.Bounties.wanted(p)); if (hunt != null) turn.replace(hunt, -1.0); all.sort(java.util.Comparator.comparingDouble(turn::get));
         for (BossSpec b : all) if (b == null ? meet(w, p) != null : meet(w, p, b) != null) return;
     }
     private static void note(ServerPlayer p, String key, long until, ServerLevel w) {
@@ -132,7 +134,7 @@ public final class Bosses {
     /** Looks for a fitting place near this player and lets this boss turn up there. */
     static Boss meet(ServerLevel w, ServerPlayer p, BossSpec b) {
         String key = "eternia_boss_next_" + b.id;
-        if (w.getGameTime() < p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(key, 0)) return null;
+        if (!b.id.equals(eternia.hunt.Bounties.wanted(p)) && w.getGameTime() < p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(key, 0)) return null;
         BlockPos at = b.place.find(b, w, p, w.getRandom()); if (at == null || !w.isPositionEntityTicking(at)) return null;
         Boss it = arrive(w, Vec3.atBottomCenterOf(at), b); if (it == null) return null;
         note(p, key, w.getGameTime() + AGAIN, w);

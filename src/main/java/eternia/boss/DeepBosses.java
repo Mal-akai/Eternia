@@ -69,6 +69,7 @@ final class DeepBosses {
         b.special("nose_that_knows", "It is still sniffing.", List.of("Use: the nearest ores within 20 blocks", "shine through the rock for 10 seconds.", "Every 60 seconds."), 1200, DeepGear::sniff);
         b.material("golden_molar", Rarity.RARE, "What else would you call the tooth of a mole?");
         b.material("living_ore", Rarity.UNCOMMON, "It rolls back together when nobody looks."); b.material("mole_velvet", Rarity.UNCOMMON, "Softer than anything that lives under a rock should be.");
+        b.trick("On a pickaxe: takes up to 8 more ores of the same vein.");
         SEAM_RIPPER = b.item("seam_ripper", p -> new Item(p) {
             @Override public void appendHoverText(ItemStack s, TooltipContext c, net.minecraft.world.item.component.TooltipDisplay d, Consumer<net.minecraft.network.chat.Component> out, net.minecraft.world.item.TooltipFlag f) { BossItem.tell(out, "Two claws on a stick.", List.of("Breaking an ore takes up to 8 more", "of the same vein with it. Sneak to mine one.")); }
         }, () -> new Item.Properties().pickaxe(new ToolMaterial(net.minecraft.tags.BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1400, 9, 3, 16, BossSpec.mends("living_ore")), 1, -2.8f).rarity(Rarity.RARE));

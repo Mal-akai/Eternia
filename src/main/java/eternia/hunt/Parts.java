@@ -34,7 +34,7 @@ public final class Parts {
     static final Map<String, DeferredItem<Item>> ITEMS = new LinkedHashMap<>();
 
     /** A part taken from a creature, as smiths and bounties want them. */
-    public static boolean is(net.minecraft.world.item.ItemStack s) { return s.getItem() instanceof PartItem || eternia.boss.BossItem.material(s); }
+    public static boolean is(net.minecraft.world.item.ItemStack s) { return s.getItem() instanceof PartItem || eternia.boss.Spoils.boss(s) != null; }
     static void register() {
         for (Def d : ALL.values())
             ITEMS.put(d.id(), Hunts.ITEMS.registerItem(d.id(), p -> new PartItem(p, d),

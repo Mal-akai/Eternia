@@ -20,6 +20,7 @@
     "tower": {"title": "Watchtower", "icon": "minecraft:bow", "stage": 1, "jobs": ["guard"], "mood": 4, "gives": "A guard {+shoots monsters} within 32 blocks. {+Mood +4.}"},
     "storehouse": {"title": "Storehouse", "icon": "minecraft:barrel", "stage": 1, "room": 1500, "gives": "The City Store holds {+1,500 more} of everything."},
     "garden": {"title": "Garden", "icon": "minecraft:poppy", "stage": 1, "mood": 6, "gives": "{+Mood +6.} A tree, flowers and benches."},
+    "trophies": {"title": "Trophy Hall", "icon": "eternia:dented_crown", "stage": 1, "gives": "Hangs up **trophies of bosses**: right-click in it with one. Each gives {+mood}, up to +12, and keeps {+3% of raiders} away, up to 45%."},
     "townhouse": {"title": "Town House", "icon": "minecraft:blue_bed", "stage": 2, "gives": "**6 beds** on two floors."},
     "smithy": {"title": "Smithy", "icon": "minecraft:anvil", "stage": 2, "jobs": ["smith"], "gives": "A smith who {+mends your gear}. Everyone works {+15% faster} with good tools."},
     "hall": {"title": "City Hall", "icon": "minecraft:bell", "stage": 2, "jobs": ["official"], "mood": 8, "gives": "{+Mood +8.} Needed to become a **City**."},

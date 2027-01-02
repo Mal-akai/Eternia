@@ -339,7 +339,7 @@ final class Plans {
             for (int x : new int[] {3, 11}) { d.set(x, 6, 5, Draft.b("iron_chain")); d.set(x, 5, 5, Draft.hung("lantern")); } for (int x = 1; x < 14; x++) d.set(x, 7, 5, d.beam(X));
             d.work = new BlockPos(7, 1, 2);
         });
-        GuardPlans.draw(DRAWN);
+        GuardPlans.draw(DRAWN); Trophies.draw(DRAWN);
     }
     /** A wagon wheel: a trapdoor on edge. */
     private static BlockState b2(Draft d, int z) { return d.shutter(z == 8 ? N : S); }

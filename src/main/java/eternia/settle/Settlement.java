@@ -55,6 +55,8 @@ final class Settlement {
     Perils.Kind peril; int perilIn, side, quiet = Perils.FIRST, held, proud;
     /** The city's book: the great days, oldest first, each with its Minecraft day in front. */
     final List<String> book = new ArrayList<>();
+    /** Trophies of bosses in the Trophy Hall, as item ids, the strongest boss first. */
+    final List<String> trophies = new ArrayList<>();
     /** What the weather leaves of the harvest now. */
     transient double harvest = 1; transient String sky = "";
     /** What happened here, newest first. */
@@ -112,6 +114,7 @@ final class Settlement {
         var d = new ListTag(); news.forEach(s -> d.add(StringTag.valueOf(s))); t.put("news", d);
         t.putString("peril", peril == null ? "" : peril.name()); t.putInt("perilIn", perilIn); t.putInt("side", side); t.putInt("quiet", quiet); t.putInt("held", held); t.putInt("proud", proud);
         var f = new ListTag(); book.forEach(s -> f.add(StringTag.valueOf(s))); t.put("book", f);
+        var tr = new ListTag(); trophies.forEach(k -> tr.add(StringTag.valueOf(k))); t.put("trophies", tr);
         t.putLongArray("weeds", weeds.stream().mapToLong(BlockPos::asLong).toArray());
         var e = new CompoundTag(); designs.forEach((k, v) -> { var o = v.drawn.copy(); o.putString("title", v.title); e.put(k, o); }); t.put("designs", e);
         return t;
@@ -140,6 +143,7 @@ final class Settlement {
         for (var x : t.getListOrEmpty("news")) x.asString().ifPresent(s.news::add);
         String peril = t.getStringOr("peril", ""); s.peril = peril.isEmpty() ? null : Perils.Kind.valueOf(peril); s.perilIn = t.getIntOr("perilIn", 0); s.side = t.getIntOr("side", 0); s.quiet = t.getIntOr("quiet", Perils.FIRST); s.held = t.getIntOr("held", 0); s.proud = t.getIntOr("proud", 0);
         for (var x : t.getListOrEmpty("book")) x.asString().ifPresent(s.book::add);
+        for (var x : t.getListOrEmpty("trophies")) x.asString().ifPresent(k -> { if (eternia.boss.Spoils.boss(new net.minecraft.world.item.ItemStack(Rules.item(k))) != null) s.trophies.add(k); });
         for (long n : t.getLongArray("weeds").orElse(new long[0])) s.weeds.add(BlockPos.of(n));
         return s;
     }

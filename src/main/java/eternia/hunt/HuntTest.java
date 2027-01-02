@@ -107,8 +107,18 @@ public final class HuntTest {
         p.removeData(Bounties.DATA);
         p.snapTo(net.minecraft.world.phys.Vec3.atCenterOf(w.getRespawnData().pos()));
         var d = Bounties.board(p);
-        for (int i = 0; i < Bounties.SLOTS.length; i++) if (!Bounties.ALL.get(d.getStringOr("goal" + i, "")).slot().equals(Bounties.SLOTS[i])) bad.add("slot " + i + " drew the wrong goal");
+        for (int i = 0; i < Bounties.SLOTS.length; i++) if (!Bounties.goal(d, i).slot().equals(Bounties.SLOTS[i])) bad.add("slot " + i + " drew the wrong goal");
         // A hunt: kills before accepting don't count, kills after do, and it pays exactly once.
+        // The price on a boss: near the player's level, counted for whoever fought, paid double.
+        var price = Bounties.goal(d, Bounties.BOSS); String boss = price.id().substring(5);
+        check(bad, "the price on " + boss + " says nothing", price.boss() && price.letter().length() < 190 && price.task().split("\\*\\*", -1).length % 2 == 1 && price.worth() == 2);
+        check(bad, "a beginner is sent to level " + eternia.boss.Spoils.spec(boss).level(), eternia.boss.Spoils.spec(boss).level() < 11);
+        check(bad, "a price nobody took is hunted", Bounties.wanted(p).isEmpty());
+        check(bad, "accept the price", Bounties.act(p, Bounties.BOSS, BountyAction.ACCEPT) && Bounties.wanted(p).equals(boss));
+        Bounties.beat(p, boss.equals("hogwash") ? "chip" : "hogwash"); check(bad, "another boss counted", !Bounties.act(p, Bounties.BOSS, BountyAction.CLAIM));
+        Bounties.beat(p, boss); check(bad, "a beaten boss is still wanted", Bounties.wanted(p).isEmpty());
+        int esteem = d.getIntOr("esteem", 0); check(bad, "a beaten boss pays", Bounties.act(p, Bounties.BOSS, BountyAction.CLAIM) && d.getIntOr("esteem", 0) == esteem + price.points());
+        p.removeData(Bounties.DATA); p.getInventory().clearContent(); d = Bounties.board(p);
         Bounties.put(d, 0, Bounties.ALL.get("rakefox_trouble"), Bounties.OFFERED, 0);
         kill(w, p, "rakefox", EntitySpawnReason.NATURAL);
         check(bad, "a hunt cannot be claimed before it is accepted", !Bounties.act(p, 0, BountyAction.CLAIM));

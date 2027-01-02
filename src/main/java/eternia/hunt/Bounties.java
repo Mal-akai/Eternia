@@ -43,15 +43,15 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * Guild quests (eternia/registry/bounties.json), read on a bounty board or from the {@link Ravens raven}. Every player has
  * one daily quest per slot, drawn from the world seed, the player and the Minecraft day. Unaccepted and paid quests
  * change each day; an accepted one stays until it is paid or given up. The last slot tells the Guild's tales, letter by
- * letter, as the player's Guild rank allows. Deeds count once a quest is accepted (kills never from spawners, like satchel
+ * letter, as the player's Guild rank allows, and one is a price on a boss near the player's level ({@link eternia.boss.Spoils#wanted}). Deeds count once a quest is accepted (kills never from spawners, like satchel
  * drops); deliveries are handed over with the proof. Each quest pays a satchel, ordinary minted coins and Guild points.
  * PROVISIONAL BALANCE: quests, counts, ranks and rewards are first playtest values.
  */
 public final class Bounties {
     private Bounties() {}
 
-    static final String[] SLOTS = {"common", "uncommon", "rare", "epic", "story"};
-    static final int STORY = 4;
+    static final String[] SLOTS = {"common", "uncommon", "rare", "epic", "story", "boss"};
+    static final int STORY = 4, BOSS = 5;
     /** LOCKED is only ever shown, for a tale that needs a higher rank or has no next letter. */
     static final int OFFERED = 0, ACTIVE = 1, PAID = 2, SENT = 3, LOCKED = 4;
     static final int DAY = 24000;
@@ -64,7 +64,13 @@ public final class Bounties {
     record Goal(String id, String slot, String kind, String name, List<Identifier> targets, String item, int count, Rewards.Tier reward, String letter, String words, String tale, int rank) {
         boolean hunt() { return kind.equals("hunt"); }
         boolean deliver() { return kind.equals("deliver"); }
+        boolean boss() { return kind.equals("boss"); }
+        /** A boss is a hard day's work: it pays twice what another quest of its tier does. */
+        int worth() { return boss() ? 2 : 1; }
+        int points() { return POINTS[reward.ordinal()] * worth(); }
         boolean wants(ItemStack s) {
+            if (item.equals("boss:material")) return deliver() && eternia.boss.Spoils.material(s);
+            if (item.equals("boss:trophy")) return deliver() && eternia.boss.Spoils.trophy(s);
             return deliver() && (item.startsWith("#") ? s.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, Identifier.parse(item.substring(1))))
                 : BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals(item));
         }
@@ -72,7 +78,7 @@ public final class Bounties {
         String task() {
             if (!words.isEmpty()) return words;
             if (hunt()) return "Slay " + count + ": " + String.join(", ", targets.stream().map(t -> BuiltInRegistries.ENTITY_TYPE.getValue(t).getDescription().getString()).toList());
-            String what = switch (item) { case "#eternia:motes" -> "elemental motes of any kind"; case "#eternia:apex_parts" -> "trophies (Pyre Antler, Delta Maw, Storm Lattice, Dune Crown or Sky Mantle)";
+            String what = switch (item) { case "boss:material" -> "materials from any boss"; case "boss:trophy" -> "trophy of a boss"; case "#eternia:motes" -> "elemental motes of any kind"; case "#eternia:apex_parts" -> "trophies (from any boss, or a Pyre Antler, Delta Maw, Storm Lattice, Dune Crown or Sky Mantle)";
                 default -> new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(item))).getHoverName().getString(); };
             return "Deliver " + count + " " + what;
         }
@@ -106,6 +112,15 @@ public final class Bounties {
         }
         return out;
     }
+    /** The price on a boss. Made from its {@link eternia.boss.BossSpec}, so every new boss has one. */
+    private static Goal price(String id) {
+        var b = eternia.boss.Spoils.spec(id); if (b == null) return null;
+        return BOSSES.computeIfAbsent(id, k -> new Goal("boss:" + k, "boss", "boss", "Wanted: " + b.name, List.of(), "", 1, eternia.boss.Spoils.pays(b), WANTED[Math.floorMod(k.hashCode(), WANTED.length)].formatted(b.epithet),
+            "Beat **" + b.name + "**, level **" + b.level() + "**. Lives in: **" + b.lives() + "**. Everyone who fights is paid.", "", 0));
+    }
+    private static final Map<String, Goal> BOSSES = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final String[] WANTED = {"They call it “%s”. We call it a hole in the budget.", "“%s” was seen again. The witness is fine, apart from the screaming.", "The Guild pays double for “%s”. That should tell you something.",
+        "Three hunters went after “%s”. Two came back. The third got lost, but still.", "Description of “%s”: big, angry, hard to miss. Please don't miss.", "“%s” ate our last poster. This one is laminated."};
     private static String text(com.google.gson.JsonObject o, String key) { return o.has(key) ? o.get(key).getAsString() : ""; }
 
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
@@ -132,14 +147,22 @@ public final class Bounties {
 
     static long today(ServerPlayer p) { return p.level().getServer().overworld().getGameTime() / DAY; }
 
-    static Goal goal(CompoundTag d, int slot) { return ALL.get(d.getStringOr("goal" + slot, "")); }
+    static Goal goal(CompoundTag d, int slot) { String id = d.getStringOr("goal" + slot, ""); return id.startsWith("boss:") ? price(id.substring(5)) : ALL.get(id); }
+    /** The boss this player took a price for and has not beaten yet, or "". */
+    public static String wanted(ServerPlayer p) {
+        if (!p.hasData(DATA)) return ""; var d = p.getData(DATA); Goal g = goal(d, BOSS);
+        return g != null && d.getIntOr("state" + BOSS, OFFERED) == ACTIVE && d.getIntOr("have" + BOSS, 0) < 1 ? g.id().substring(5) : "";
+    }
+    /** This player fought a boss that fell, whoever struck last. */
+    public static void beat(ServerPlayer p, String boss) { did(p, "boss", g -> g.id().equals("boss:" + boss)); }
 
     /** The player's quests, with a new day's drawn first where they are due. */
     static CompoundTag board(ServerPlayer p) {
         CompoundTag d = p.getData(DATA);
         long day = today(p);
         boolean fresh = d.getLongOr("day", -1L) != day;
-        for (int i = 0; i < STORY; i++) {
+        for (int i = 0; i < SLOTS.length; i++) {
+            if (i == STORY) continue;
             Goal old = goal(d, i);
             int state = d.getIntOr("state" + i, OFFERED);
             if (old != null && (!fresh || state == ACTIVE || state == SENT)) continue;
@@ -163,12 +186,16 @@ public final class Bounties {
     /** Guild points for a good deed that was no quest. */
     public static void esteem(ServerPlayer p, int points) { esteem(p, board(p), points); }
     /** Coins grow 10% with every Guild rank, and House Measure adds its part. */
-    static int coins(ServerPlayer p, CompoundTag d, Goal g) { return eternia.economy.Money.bountyValue(g.reward().ordinal()) * (100 + 10 * rank(d) + eternia.folk.Civic.craft(p, "")) / 100; }
+    static int coins(ServerPlayer p, CompoundTag d, Goal g) { return eternia.economy.Money.bountyValue(g.reward().ordinal()) * g.worth() * (100 + 10 * rank(d) + eternia.folk.Civic.craft(p, "")) / 100; }
 
     static void put(CompoundTag d, int slot, Goal g, int state, int have) { d.putString("goal" + slot, g.id()); d.putInt("state" + slot, state); d.putInt("have" + slot, have); }
 
     /** Picks a slot's goal for a day, never the same one twice in a row. */
     static Goal draw(ServerPlayer p, long day, int slot, Goal last) {
+        if (slot == BOSS) {
+            var all = eternia.boss.Spoils.wanted(p); if (all.size() > 1 && last != null) all.removeIf(b -> last.id().equals("boss:" + b.id));
+            return price(all.get(new Random(p.getUUID().hashCode() * 341873128712L ^ day * 132897987541L ^ p.level().getServer().overworld().getSeed()).nextInt(all.size())).id);
+        }
         var pool = ALL.values().stream().filter(g -> g.slot().equals(SLOTS[slot]) && g != last).toList();
         var r = new Random(((ServerPlayer) p).level().getServer().overworld().getSeed() ^ p.getUUID().hashCode() * 341873128712L ^ day * 132897987541L ^ slot * 42317861L);
         r.nextInt();
@@ -202,7 +229,7 @@ public final class Bounties {
                     over ? "The Guild is writing down what you did. It needs more ink." : "This letter is sealed. The wax says: for rank " + need + " only.", "", 0, 0, 0, LOCKED, 0, 1));
                 continue;
             }
-            rows.add(new BountySync.Row(g.name(), g.task(), g.letter(), g.tale(), g.reward().ordinal(), coins(p, d, g), POINTS[g.reward().ordinal()], d.getIntOr("state" + i, OFFERED), have(p, d, i, g), g.count()));
+            rows.add(new BountySync.Row(g.name(), g.task(), g.letter(), g.tale(), g.reward().ordinal(), coins(p, d, g), g.points(), d.getIntOr("state" + i, OFFERED), have(p, d, i, g), g.count()));
         }
         int left = (int) ((DAY - p.level().getServer().overworld().getGameTime() % DAY) / 20), rank = rank(d);
         PacketDistributor.sendToPlayer(p, new BountySync(pos == null ? BlockPos.ZERO : pos, pos == null, left, Ravens.owned(d), Ravens.secondsAway(p, d), Ravens.name(d),
@@ -226,7 +253,7 @@ public final class Bounties {
         if (g == null) return false;
         int state = d.getIntOr("state" + slot, OFFERED);
         switch (kind) {
-            case BountyAction.ACCEPT -> { if (state != OFFERED) return false; put(d, slot, g, ACTIVE, 0); eternia.guide.Guide.mark(p, "job"); }
+            case BountyAction.ACCEPT -> { if (state != OFFERED) return false; put(d, slot, g, ACTIVE, 0); eternia.guide.Guide.mark(p, "job"); if (g.boss()) { var b = eternia.boss.Spoils.spec(g.id().substring(5)); Voice.GUILD.say(g.name(), "Go to: **" + b.lives() + "**. Our scouts chase it your way, so {+it turns up sooner}. Bring friends: {+everyone who fights is paid}.").to(p); } }
             case BountyAction.ABANDON -> { if (state != ACTIVE) return false; put(d, slot, g, OFFERED, 0); }
             case BountyAction.CLAIM -> {
                 if (!pack(p, d, slot)) return false;
@@ -261,7 +288,7 @@ public final class Bounties {
         put(d, slot, g, PAID, 0);
         eternia.guide.Guide.mark(p, "paid");
         Rewards.give(p, Rewards.satchel(g.reward()));
-        int pay = coins(p, d, g), points = POINTS[g.reward().ordinal()];
+        int pay = coins(p, d, g), points = g.points();
         eternia.economy.Money.reward(p, pay);
         Voice.GUILD.say("Paid: " + g.name(), "Clean work. Enclosed: **" + eternia.economy.Money.format(pay) + "**, a **" + g.reward().title() + " Satchel** and {++" + points + (points == 1 ? " Guild point}." : " Guild points}.")).to(p);
         if (slot == STORY) d.putInt("tale", d.getIntOr("tale", 0) + 1);
@@ -289,7 +316,7 @@ public final class Bounties {
     /** Playtest: new daily quests now, and every quest finished. */
     static void redraw(ServerPlayer p) {
         CompoundTag d = board(p);
-        for (int i = 0; i < STORY; i++) if (d.getIntOr("state" + i, OFFERED) != SENT) { put(d, i, draw(p, p.getRandom().nextLong(), i, goal(d, i)), OFFERED, 0); }
+        for (int i = 0; i < SLOTS.length; i++) if (i != STORY && d.getIntOr("state" + i, OFFERED) != SENT) { put(d, i, draw(p, p.getRandom().nextLong(), i, goal(d, i)), OFFERED, 0); }
     }
     static int finishAll(ServerPlayer p) {
         CompoundTag d = board(p);
