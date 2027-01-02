@@ -155,8 +155,7 @@ for n, (sid, (title, slots, base, trim, fur)) in enumerate(SETS.items()):
     for layer, im in zip(("humanoid", "humanoid_leggings"), worn(base, trim, fur, 40 + n)):
         p = A / f"textures/entity/equipment/{layer}/{sid}.png"; p.parent.mkdir(parents=True, exist_ok=True); im.save(p)
     write(A / f"equipment/{sid}.json", {"layers": {k: [{"texture": f"eternia:{sid}"}] for k in ("humanoid", "humanoid_leggings")}})
-item("magisteel_sword", sword((132, 176, 214), (92, 104, 128), (122, 78, 42)), "Mythril Sword", "handheld")
-item("orichalcum_sword", sword((236, 160, 74), (150, 84, 40), (74, 50, 66)), "Star Metal Sword", "handheld")
+lang["item.eternia.magisteel_sword"] = "Mythril Sword"; lang["item.eternia.orichalcum_sword"] = "Star Metal Sword"     # drawn by metal_swords.py
 item("resin_draught", art("vial", (214, 74, 84), (138, 26, 44), 90), "Resin Draught")
 item("stoneward_tonic", art("vial", (176, 186, 160), (92, 106, 84), 91), "Stoneward Tonic")
 
