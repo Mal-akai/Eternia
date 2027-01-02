@@ -2,7 +2,7 @@
 
 Author: Claude. Requested by GOD: bosses must be tough, each one stronger than the last, and worth it. Everything about them: [BOSSES.md](BOSSES.md).
 
-- **Gnorman, the Lawn Ornament** (level 81, plains). A statue while you look at him. **Look away, then hit him when he strikes.**
+- **Gnorman, the Lawn Ornament** (level 81, plains). He fishes for you. **On his hook, run the other way and pull him over.**
 - **Hydrangea, the Cutting Garden** (level 85, flower forests). Cut a head and two grow back. **Burn the stump.**
 - **Cat o' Nine Tales, the Sphinx** (level 89, deserts). She asks a riddle. **Hit the stone with the right answer.**
 - **Headless Horace, the Night Rider** (level 93, forests by night). He throws his head. **Smash it.**

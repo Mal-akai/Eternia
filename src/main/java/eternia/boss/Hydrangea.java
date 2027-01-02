@@ -19,7 +19,7 @@ public final class Hydrangea extends Boss {
     private static final Move SNAP = new Move("snap", 42), SPRAY = new Move("spray", 44), STOMP = new Move("stomp", 36), TAIL = new Move("tail", 34), SPROUT = new Move("sprout", 30);
     private static final List<Move> MOVES = List.of(SNAP, SPRAY, STOMP, TAIL, SPROUT);
     /** How many heads it starts with and can have; the part of its health that cuts one; ticks to burn the stump; what a burnt stump costs. */
-    static final int START = 3, MOST = 7, WINDOW = 110; static final float NECK = .03f, SEARED = .04f;
+    static final int START = 3, MOST = 7, WINDOW = 110; static final float NECK = .045f, SEARED = .025f;
     private float hurt; private int stump = -1, left;
 
     public Hydrangea(EntityType<? extends Hydrangea> type, Level level) { super(type, level); state(0b111); }
@@ -57,7 +57,7 @@ public final class Hydrangea extends Boss {
     /** That neck stays as it is. When the last one is burnt there is nothing left to bite with. */
     void sear(ServerLevel w) {
         if (!open()) return; stump = -1; clearFire(); playSound(SoundEvents.FIRE_EXTINGUISH, 3, .6f); w.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 3, getZ(), 50, .6, .5, .6, .03); w.sendParticles(ParticleTypes.FLAME, getX(), getY() + 3, getZ(), 40, .6, .5, .6, .05);
-        hurtServer(w, w.damageSources().magic(), getMaxHealth() * SEARED); if (heads() == 0) stun(170);
+        hurtServer(w, w.damageSources().magic(), getMaxHealth() * SEARED); if (heads() == 0) stun(130);
     }
     /** Two for one. */
     void regrow(ServerLevel w) {
@@ -76,9 +76,9 @@ public final class Hydrangea extends Boss {
     }
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
         halt(); if (t != null && (k < 10 || m == SNAP)) face(t.position(), m == SNAP ? 3 : 8); int n = heads();
-        if (m == SNAP) { if (k >= 4 && (k - 4) % 3 == 0 && (k - 4) / 3 < n) for (LivingEntity e : foes(w, 11)) if (e == t || k == 4) { Vec3 at = new Vec3(e.getX(), floor(w, e.position()), e.getZ()); mark(w, at, 1.6, 9); later(9, () -> { playSound(SoundEvents.EVOKER_FANGS_ATTACK, 2, .7f + random.nextFloat() * .4f); dust(w, at, 14, .5); if (at.distanceTo(position()) < 10) strike(w, at, 1.6, .75, .2); }); } }
+        if (m == SNAP) { if (k >= 4 && (k - 4) % 3 == 0 && (k - 4) / 3 < n) for (LivingEntity e : foes(w, 11)) if (e == t || k == 4) { Vec3 at = new Vec3(e.getX(), floor(w, e.position()), e.getZ()); mark(w, at, 1.6, 9); later(9, () -> { playSound(SoundEvents.EVOKER_FANGS_ATTACK, 2, .7f + random.nextFloat() * .4f); dust(w, at, 14, .5); if (at.distanceTo(position()) < 10) strike(w, at, 1.6, .85, .2); }); } }
         else if (m == SPRAY) { if (k == 4) playSound(SoundEvents.PUFFER_FISH_BLOW_UP, 3, .5f); if (k < 19 || k > 36) return; if (k % 4 == 0) playSound(SoundEvents.AZALEA_LEAVES_BREAK, 2, .6f); for (int i = 0; i < 16; i++) { Vec3 v = look().yRot((random.nextFloat() - .5f) * 1.5f).add(0, -.12 + random.nextDouble() * .1, 0); w.sendParticles(random.nextInt(3) == 0 ? ParticleTypes.CHERRY_LEAVES : ParticleTypes.SPORE_BLOSSOM_AIR, getX() + look().x * 2, getY() + 3.4, getZ() + look().z * 2, 0, v.x, v.y, v.z, .8); } if (k % 6 == 0) for (LivingEntity e : foes(w, 14)) { Vec3 d = e.position().subtract(position()).multiply(1, 0, 1); if (d.length() < 12 && d.normalize().dot(look()) > .74 && hasLineOfSight(e) && harm(w, e, .55, Element.EARTH)) e.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1)); } }
-        else if (m == STOMP) { if (k == 4) mark(w, ahead(2), 3.8, 15); if (k == 19) { playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 2, .6f); shake(w, 2, 0x80d080); dust(w, ahead(2), 90, 2.4); for (LivingEntity e : foes(w, 7)) if (e.position().subtract(ahead(2)).horizontalDistance() < 3.9 && e.getY() - getY() < 1) crush(w, e, 1.5, .8); ring(position(), .5, 14, .9, ParticleTypes.CHERRY_LEAVES); } }
+        else if (m == STOMP) { if (k == 4) mark(w, ahead(2), 3.8, 15); if (k == 19) { playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 2, .6f); shake(w, 2, 0x80d080); dust(w, ahead(2), 90, 2.4); for (LivingEntity e : foes(w, 7)) if (e.position().subtract(ahead(2)).horizontalDistance() < 3.9 && e.getY() - getY() < 1) crush(w, e, 1.7, .8); ring(position(), .5, 14, .9, ParticleTypes.CHERRY_LEAVES); } }
         else if (m == TAIL) { if (k == 4) mark(w, ahead(-3), 5, 13); if (k == 18) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 3, .5f); dust(w, ahead(-3), 50, 2.4); for (LivingEntity e : foes(w, 9)) if (e.position().subtract(ahead(-3)).horizontalDistance() < 5.2 && hit(w, e, 1.3, 1.1)) shove(e, new Vec3(0, .35, 0)); } }
     }
     @Override protected void restart(ServerLevel w) { state(0b111); stump = -1; hurt = 0; }

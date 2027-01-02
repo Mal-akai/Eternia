@@ -32,9 +32,9 @@ final class LandTop {
 
     private static void gardens() {
         var b = BossSpec.of("gnorman", "Gnorman", "The Lawn Ornament").level(81).body(Gnorman::new, 1.5f, 3.6f).color(0x8fd070)
-            .arrives(Place.land(x -> x.is(Biomes.PLAINS) || x.is(Biomes.FLOWER_FOREST) || x.is(Biomes.OLD_GROWTH_BIRCH_FOREST) || x.is(Biomes.MEADOW)), "Was that always there?", "**A garden gnome taller than a door** is fishing in no water at all to the **{way}**. Don't blink.")
-            .codex("A clay gnome who hates to be looked at. While **anybody looks at him he is a statue**, hard as a pot, and 85% of every blow is wasted. Look away and he comes running.",
-                "{+look away, listen, and turn round when he strikes}. During his own moves he is soft. Hit him **in three of his moves** and he cracks, stunned for over 6 seconds. His little gnomes play the same game: {+look at one and it stops}, smash it and it is gone. {-Stare for too long and he casts his line anyway.}",
+            .arrives(Place.land(x -> x.is(Biomes.PLAINS) || x.is(Biomes.FLOWER_FOREST) || x.is(Biomes.OLD_GROWTH_BIRCH_FOREST) || x.is(Biomes.MEADOW)), "Gone fishing. For you.", "**A garden gnome taller than a door** is fishing in no water at all to the **{way}**. He thinks you will bite.")
+            .codex("A clay gnome who has never caught a fish, so now he fishes for people. He is **solid clay**: 45% of every blow is wasted until he falls over.",
+                "{+when his line hooks you, run the other way}. It is a tug of war: keep pulling and he is **dragged off his feet**, cracked and stunned for over 5 seconds. His little gnomes line up to pull with him, so {+smash them before he casts}. {-Stand still on the hook and he hauls you in front of his hat.}",
                 "on **plains, meadows and in flower and old birch forests**. Calm until you hit him.", "**No Place Like Gnome**. Plant it, and come back to it in a blink.", "Plains, meadows and flower forests");
         LandBosses.gardenGnome = b.prop("garden_gnome", .7f, 1.5f, 1, () -> Blocks.FLOWER_POT, false);
         b.special("no_place_like_gnome", "He never moved. You did.", List.of("Use: plants a spot. Use it again within 2 minutes to be", "back there, 4 hearts healed. Then wait 30 seconds."), 20, (p, w, s) -> {
@@ -53,7 +53,7 @@ final class LandTop {
         var b = BossSpec.of("hydrangea", "Hydrangea", "The Cutting Garden").level(85).body(Hydrangea::new, 2.8f, 3.6f).color(0xa8c8ff)
             .arrives(Place.land(x -> x.is(Biomes.FLOWER_FOREST) || x.is(Biomes.BAMBOO_JUNGLE) || x.is(Biomes.SPARSE_JUNGLE) || x.is(Biomes.CHERRY_GROVE)), "Something smells lovely, three times over", "**Three flowers with teeth**, all on one body, are in bloom to the **{way}**.")
             .codex("A hydra in full flower. Cut off a head and **two grow back**, up to seven, and every head is one more bite.",
-                "{+burn the stump}. When a head falls you have about 5 seconds: {+strike her with a torch in either hand}, or with anything that burns. Burn **every head** and she is stunned for over 8 seconds. {-Cut and don't burn, and it only gets worse.} Bring torches.",
+                "{+burn the stump}. When a head falls you have about 5 seconds: {+strike her with a torch in either hand}, or with anything that burns. Burn **every head** and she is stunned for over 6 seconds. {-Cut and don't burn, and it only gets worse.} Bring torches.",
                 "in **flower forests, cherry groves and jungles**. Calm until you hit her.", "**Heads Up**. Three flowers bite three foes.", "Flower forests, cherry groves and jungles");
         b.special("heads_up", "Two more where that came from.", List.of("Use: flowers bite up to three foes within 12 blocks:", n(b.gear(12)) + " damage and poison. Every 12 seconds."), 240, (p, w, s) -> {
             var all = new java.util.ArrayList<>(foes(p, 12)); all.sort(java.util.Comparator.comparingDouble(e -> e.distanceTo(p))); if (all.isEmpty()) return false;
@@ -89,7 +89,7 @@ final class LandTop {
         var b = BossSpec.of("horace", "Headless Horace", "The Night Rider").level(93).body(Horace::new, 2f, 3.7f).color(0xff9030)
             .arrives(Place.land(x -> x.is(Biomes.PLAINS) || x.is(Tags.Biomes.IS_TAIGA) || x.is(Biomes.DARK_FOREST) || x.is(Biomes.FOREST)).when(Place.NIGHT), "Hoofbeats, and somebody laughing", "**A rider with his head under his arm** is coming down the road from the **{way}**.")
             .codex("He carries his pumpkin head under one arm, and **throws it** at you. It lands, laughs, and spits fire while he gallops through the lot of you without looking.",
-                "{+smash the head}. It takes **three blows**, and then he is stunned for 7 seconds. While it is out, 65% of every blow on **him** is wasted. {+Keep to the side of the glowing line} when he gallops. {-After 15 seconds he whistles} and the head is back under his arm.",
+                "{+smash the head}. It takes **three blows**, and then he is stunned for over 5 seconds. While it is out, 65% of every blow on **him** is wasted. {+Keep to the side of the glowing line} when he gallops. {-After 15 seconds he whistles} and the head is back under his arm.",
                 "on **plains and in forests and taigas by night**. Calm until you hit him.", "**Heads Will Roll**. Throw a pumpkin that goes off.", "Plains, forests and taigas, at night");
         LandBosses.pumpkinHead = b.prop("horace_head", 1.3f, 1.4f, 3, () -> Blocks.PUMPKIN, true);
         b.special("heads_will_roll", "He has a spare. You have the spare.", List.of("Use: a pumpkin flies to where you look, up to 24 blocks away:", n(b.gear(18)) + " damage and fire within 4 blocks. Every 12 seconds."), 240, (p, w, s) -> {
