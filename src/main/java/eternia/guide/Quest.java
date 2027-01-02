@@ -26,12 +26,13 @@ public record Quest(String level, String id, String icon, String title, List<Str
     static final int KILLS = 10, BIG = 60;
 
     public static final List<Quest> ALL = List.of(
-        q(WAKE, "born", "nether_star", "Meet The One", "You can press **Back** and change your mind until you press **Enter Eternia**.",
+        q(WAKE, "born", "nether_star", "Meet The One", "You can change your **power** and **background** until you press **Enter Eternia**. {-The wheel spins only once.}",
             "**Walk** to the giant made of stars.",
-            "Pick a **body**. {+New player? Pick Humankind.} Their skills level up twice as fast.",
+            "Pick a **body** and press **Confirm**. {+New player? Pick Humankind.} Their skills level up twice as fast.",
+            "A **wheel** spins. Where it stops is **your race**!",
             "Pick a **power**. This is your super power!",
             "Pick a **background**. It gives you your first items. {+New player? Pick Warrior.}",
-            "Pick an **answer**, then press **Enter Eternia**."),
+            "Press **Enter Eternia**."),
         q(WAKE, "satchel", "eternia:starter_satchel", "Open your Starter Satchel", "You get **1 free satchel every day** you play. Day 7 is the best one!",
             "Find the **Starter Satchel** in your items.",
             "**Hold it** and **right-click**.",
@@ -44,9 +45,8 @@ public record Quest(String level, String id, String icon, String title, List<Str
             "Look at the **boxes** near your items. Each one shows a **key** and a skill.",
             "Press **%key.eternia.ability_1%**. That is your **power**!",
             "Press **%key.eternia.ability_2%**. That is your **body move**."),
-        q(WAKE, "scroll", "eternia:skill_book", "Read your scrolls", "Every scroll teaches **1 new skill**. You can craft more scrolls later.",
-            "You have **2 scrolls**. Hold one and **right-click**. You learn its skill!",
-            "Now read the **other one**.",
+        q(WAKE, "scroll", "eternia:skill_book", "Read your scroll", "Every scroll teaches **1 new skill**. You can craft more scrolls later.",
+            "You have **1 scroll**. Hold it and **right-click**. You learn its skill!",
             "New skills jump into your **empty boxes** by themselves."),
         q(WAKE, "key", "name_tag", "Try your new skills", "Is a skill **not in a box**? Press **%key.eternia.character%** and click **Skills**. Click the **skill**, then click a **box** at the bottom.",
             "Press the keys of **every skill** in your boxes.",

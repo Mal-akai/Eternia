@@ -52,6 +52,40 @@ public final class Lineage {
     public static List<String> births(String kind) { return kind.equals("human") ? HUMANKIND : kind.equals("demon") ? DEMONKIND : List.of(kind); }
     private static final List<String> DEMONKIND = List.of("demon", "demon:0:djinn", "demon:0:fae", "demon:0:devil", "demon:0:diablo", "demon:0:virtue", "demon:0:sin");
 
+    /** One part of the wheel a new soul spins: where it starts and how wide it is, out of 100. */
+    public record Slice(String name, int from, int percent, int color) {}
+
+    /** The wheel of a White Room choice, at the real odds of {@link Birth} and {@link DemonKind}. */
+    public static List<Slice> wheel(String kind) {
+        var out = new ArrayList<Slice>();
+        if (kind.equals("human")) {
+            add(out, "Halfling", Birth.ODDS, 0xffb5623a);
+            add(out, "Human", 100 - 2 * Birth.ODDS, 0xffcfa466);
+            add(out, "Elf", Birth.ODDS, 0xff5f8f5a);
+        } else if (kind.equals("demon")) {
+            add(out, "Virtue or Sin", DemonKind.LEGEND, 0xffffd75a);
+            add(out, "Djinn", DemonKind.COMMON_ODDS, 0xff5f9fb5);
+            add(out, "Fae", DemonKind.COMMON_ODDS, 0xff7f9f4f);
+            add(out, "Devil", DemonKind.COMMON_ODDS, 0xffb03a34);
+            add(out, "Diablo", DemonKind.COMMON_ODDS, 0xffb5703a);
+            add(out, "Cambion", 100 - DemonKind.LEGEND - 4 * DemonKind.COMMON_ODDS, 0xff7a5590);
+        } else add(out, subrace(kind), 100, 0xff146664);
+        return out;
+    }
+    private static void add(List<Slice> out, String name, int percent, int color) {
+        out.add(new Slice(name, out.stream().mapToInt(Slice::percent).sum(), percent, color));
+    }
+
+    /** The part of the wheel that stands for this race ("elf", "demon:1:greed"). */
+    public static Slice slice(String race) {
+        String base = base(race);
+        var wheel = wheel(Birth.humankind(base) ? "human" : base);
+        if (base.equals("dragon")) return wheel.getFirst();
+        var kind = kind(race);
+        String name = !base.equals("demon") ? subrace(race) : kind == DemonKind.PLAIN ? "Cambion" : kind.legend() ? "Virtue or Sin" : kind.title;
+        return wheel.stream().filter(s -> s.name().equals(name)).findFirst().orElseThrow();
+    }
+
     /** Every form that can be reached from {@code race} during play, nearest first. Forms it can be born as are left out. */
     static List<String> later(String race) {
         var out = new ArrayList<String>();

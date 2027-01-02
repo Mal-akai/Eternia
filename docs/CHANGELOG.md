@@ -7,6 +7,16 @@ Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
 - These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
 - Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
 
+# A race wheel, and wood on every creation page — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Every White Room page** has the wood and parchment look of the gift page. On small windows a background and what it is good at share one line.
+- **Race wheel:** picking a body asks "Are you sure?". **Confirm** spins a wheel with the real odds (unchanged), and what it lands on is your race. The server keeps it (journal key `chosenBody`): no other body can be picked after, also not by reconnecting. Dragonkind has one race, so it shows the result without a spin.
+- **The free ability rerolls no longer roll the race again.** The paid race reroll does, and spins the wheel, in the White Room and in `/gifts`.
+- **The First Lesson page is gone,** with its one scroll. New characters start with their background's scroll. Trying their three starting skills still earns another scroll.
+- Launch test: "race wheel OK".
+
 # Every ability icon on a dark plate — 30 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
