@@ -47,7 +47,7 @@ final class HighGear {
 
     private record Wound(int at, float much) { }
     private record Lure(ServerLevel w, Vec3 at, long until, ServerPlayer by, boolean bread) { }
-    private static final class Kit { final Deque<Wound> wounds = new ArrayDeque<>(); int mirror = -1, court = -1, pigeons, song = -1, combo, swings, cloud = -1, refuse = -1, row, trail = -1, gale = -1, bounce = -1, mic, colour, coats, verdict, nail; double top; Vec3 step = Vec3.ZERO; java.lang.ref.WeakReference<LivingEntity> last, canvas; }
+    private static final class Kit { final Deque<Wound> wounds = new ArrayDeque<>(); int mirror = -1, court = -1, pigeons, song = -1, combo, swings, cloud = -1, refuse = -1, row, trail = -1, gale = -1, bounce = -1, mic, colour, coats, verdict, nail, bolt; double top; Vec3 step = Vec3.ZERO; java.lang.ref.WeakReference<LivingEntity> last, canvas; }
     private record Step(long at, ServerPlayer by, ServerLevel w, Vec3 pos) { }
     private record Soon(long at, ServerPlayer by, ServerLevel w, LivingEntity foe) { }
     private static final List<Step> STEPS = new ArrayList<>();
@@ -472,6 +472,41 @@ final class HighGear {
     static boolean party(ServerPlayer p, ServerLevel w, ItemStack stack) {
         var all = new ArrayList<>(foes(p, p.position(), 7)); LivingEntity seen = BossItem.aim(p, 7); if (seen != null && !all.contains(seen)) all.add(seen); all.removeIf(Bosses::is); if (all.isEmpty()) { tell(p, "No guests light enough"); return false; }
         for (LivingEntity e : all) { e.addEffect(new MobEffectInstance(MobEffects.LEVITATION, e instanceof ServerPlayer ? 30 : 60, 2), p); w.sendParticles(ParticleTypes.CLOUD, e.getX(), e.getY(), e.getZ(), 8, .3, .1, .3, .02); } sound(p, SoundEvents.PUFFER_FISH_BLOW_UP, 2, 1.2f); return true;
+    }
+
+    // ---- the Pyramid Schemer ----------------------------------------------------------------------------------
+    static boolean income(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        if (foes(p, p.position(), 8).isEmpty()) { tell(p, "Nobody here to pay you"); return false; } sound(p, SoundEvents.PLAYER_LEVELUP, 1, .7f);
+        for (int i = 0; i < 10; i++) DUE.add(new Due(w.getGameTime() + 2 + 20 * i, p, w, () -> {
+            var all = foes(p, p.position(), 8); int n = 0; SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.RING, 0xffcc40, 8, 10, null, 0);
+            for (LivingEntity e : all) { e.damageCooldownTime = 0; if (!BossItem.harm(p, e, (float) HighBosses.SCHEMER.gear(2), Element.NONE)) continue; n++; Vec3 a = e.position().add(0, 1, 0), d = p.position().add(0, 1, 0).subtract(a); for (double x = 0; x < 1; x += .12) { Vec3 q = a.add(d.scale(x)); w.sendParticles(ParticleTypes.WAX_ON, q.x, q.y, q.z, 1, 0, 0, 0, 0); } }
+            if (n > 0) { p.heal(Math.min(n, 4)); sound(p, SoundEvents.EXPERIENCE_ORB_PICKUP, .7f, 1.3f); }
+        })); return true;
+    }
+    static void takeover(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy) return; foe.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, foe instanceof ServerPlayer ? 50 : 100, 0), p); p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 100, 0, false, false));
+        w.sendParticles(ParticleTypes.WAX_ON, foe.getX(), foe.getY(.7), foe.getZ(), 8, .3, .4, .3, .1); sound(p, SoundEvents.CHAIN_PLACE, 1, 1.4f);
+    }
+    static boolean handshake(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        LivingEntity e = BossItem.aim(p, 5); if (e == null) { tell(p, "Nobody to shake hands with"); return false; } BossItem.harm(p, e, (float) HighBosses.SCHEMER.gear(12), Element.NONE);
+        if (!Bosses.is(e)) Boss.shove(e, Vec3.directionFromRotation(0, p.getYRot()).scale(1.7).add(0, .6, 0)); w.sendParticles(ParticleTypes.WAX_ON, e.getX(), e.getY(.6), e.getZ(), 24, .4, .5, .4, .2); sound(p, SoundEvents.ANVIL_LAND, 1, 1.4f); return true;
+    }
+
+    // ---- Rain Supreme -----------------------------------------------------------------------------------------
+    private static void flash(ServerLevel w, LivingEntity e) { SpellFx.spawn(w, e.position().add(0, 14, 0), SpellFx.BEAM, 0x9fe8ff, .5f, 8, new Vec3(0, -1, 0), 14); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getX(), e.getY(.6), e.getZ(), 24, .4, .5, .4, .3); w.playSound(null, e.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, .6f, 1.5f); }
+    static boolean reign(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        if (foes(p, p.position(), 16).isEmpty()) { tell(p, "Nobody to rain on"); return false; } sound(p, SoundEvents.LIGHTNING_BOLT_THUNDER, 1, 1);
+        for (int i = 0; i < 8; i++) DUE.add(new Due(w.getGameTime() + 4 + 20 * i, p, w, () -> {
+            var all = foes(p, p.position(), 16); if (all.isEmpty()) return; LivingEntity e = java.util.Collections.min(all, java.util.Comparator.comparingDouble(x -> x.distanceToSqr(p))); flash(w, e); e.damageCooldownTime = 0; BossItem.harm(p, e, (float) HighBosses.SUPREME.gear(6), Element.LIGHTNING);
+        })); return true;
+    }
+    static void bolt(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy) return; Kit t = kit(p); if (t.bolt - p.tickCount > 60) t.bolt = 0; if (t.bolt > p.tickCount && !w.isRainingAt(p.blockPosition().above())) return; t.bolt = p.tickCount + 60; flash(w, foe); extra(p, w, foe, (float) HighBosses.SUPREME.gear(9), Element.LIGHTNING);
+    }
+    static boolean flush(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        var all = new ArrayList<>(foes(p, p.position(), 8)); LivingEntity seen = BossItem.aim(p, 8); if (seen != null && !all.contains(seen)) all.add(seen); if (all.isEmpty() && !p.isOnFire()) { tell(p, "Nobody to wash away"); return false; } p.clearFire();
+        for (LivingEntity e : all) { BossItem.harm(p, e, (float) HighBosses.SUPREME.gear(6), Element.WATER); Vec3 d = e.position().subtract(p.position()).multiply(1, 0, 1); if (!Bosses.is(e)) Boss.shove(e, (d.lengthSqr() < .01 ? Vec3.directionFromRotation(0, p.getYRot()) : d.normalize()).scale(1.4).add(0, .45, 0)); }
+        SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.RING, 0x58a8f0, 8, 12, null, 0); for (int i = 0; i < 40; i++) { double a = i * Math.PI / 20; w.sendParticles(ParticleTypes.SPLASH, p.getX() + Math.cos(a) * 3, p.getY() + .4, p.getZ() + Math.sin(a) * 3, 6, .5, .4, .5, .2); } sound(p, SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 2, .8f); return true;
     }
 
     /** For the launch test. */

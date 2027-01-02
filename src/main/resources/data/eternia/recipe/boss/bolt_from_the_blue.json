@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " EC",
+    "NEE",
+    "BN "
+  ],
+  "key": {
+    "E": "eternia:storm_ermine",
+    "C": "eternia:crown_of_thunder",
+    "N": "minecraft:netherite_scrap",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:bolt_from_the_blue",
+    "count": 1
+  }
+}

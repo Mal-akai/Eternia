@@ -1,3 +1,11 @@
+# The top of the ladder: a pyramid in a pinstripe suit and the king of every storm, levels 96 and 100 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot from each. Names, numbers and looks are Claude's, not confirmed by GOD. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Pyramid Schemer** (level 96, near ruins by day). He recruits, and his recruits grow. **Knock them over, biggest first.**
+- **Rain Supreme** (level 100, on land in a thunderstorm). **The strongest boss in the game.** He gives you a thundercloud of your own. **Lead its lightning to his copper rods.**
+- **12 new items** and **two more sets of armour**, 8 pieces.
+
 # A candle giant, a marble judge and a balloon that thinks it is a jester, levels 84 to 92 — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
@@ -38,6 +46,17 @@ Author: Claude. GOD left the choices to Claude. Tried with three real players be
 - **Messages wait while a boss fights you.** News of a city used to cover its life bar.
 - **Everybody hears who beat a boss first,** not of every win. Statues are for first wins from level 35 on.
 - "It has grown stronger" no longer shows when a boss kills you: bosses don't grow.
+
+# A kobold, a door, a magnet, a candle and a lawyer — 2 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last. These five fill the gaps in the ladder of the caves, the Nether and the End. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Minor Inconvenience, level 3** (caves). It can't stand light. **Place a torch beside it.**
+- **Knock Knock, level 11** (caves). A door with very long arms. When it opens, **right-click to slam it**.
+- **Magnetic Personality, level 23** (deep caves). You are **plus or minus**, and so is he. Hit a **switch** to change yours.
+- **Lord Byrn, level 35** (the Nether). Before his big verse, **step into the wax** on the floor.
+- **Loophole, level 55** (the End). Get the **blue hole** between you and his beam: it hits him instead.
+- **30 new items** and **five more sets of armour**, 20 pieces.
 
 # The last five bosses of the land, and the hardest — 1 Jan 2027
 

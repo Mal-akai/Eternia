@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W",
+    "W",
+    "S"
+  ],
+  "key": {
+    "W": "eternia:vintage_wax",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:purple_prose",
+    "count": 1
+  }
+}

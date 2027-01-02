@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:storm_ermine",
+    "S": "eternia:royal_raindrop"
+  },
+  "result": {
+    "id": "eternia:supreme_boots",
+    "count": 1
+  }
+}

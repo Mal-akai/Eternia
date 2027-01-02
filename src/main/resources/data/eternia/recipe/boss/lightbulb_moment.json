@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " W ",
+    "WGW",
+    " I "
+  ],
+  "key": {
+    "W": "eternia:borrowed_wick",
+    "G": "minecraft:glass",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:lightbulb_moment",
+    "count": 1
+  }
+}

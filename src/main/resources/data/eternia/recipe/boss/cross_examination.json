@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G",
+    "G",
+    "S"
+  ],
+  "key": {
+    "G": "eternia:bent_glass",
+    "S": "minecraft:end_rod"
+  },
+  "result": {
+    "id": "eternia:cross_examination",
+    "count": 1
+  }
+}

@@ -682,6 +682,57 @@ G.boss('buffoon', 'Hot Air Buffoon', M.buffoon, {
      shapeless('minecraft:sandstone', 'loose_ballast', 'minecraft:sand', count=8)],
     {'buffoon_anchor': ('Dragging Anchor', M.anchor)}, {'motley_silk': ['motley_silk']})
 
+# ---------------------------------------------------------------- the Pyramid Schemer
+SSTONE = ramp('6c4c28 946c3c b88c54 d4ac70 ecca90 f8e4b4'); PIN = ramp('0c1024 161c3c 242c58 384478 54649c 8090c0'); CASH = ramp('4c0810 7c141c b02830 dc4c48 f48870')
+def steps(a, x, y, n, w, h, tones, t=0.):
+    """A stepped pyramid seen from the front; x, y is the middle of its foot."""
+    for k in range(n): q = w * (1 - k / (n + .4)); a.poly([(x - q / 2, y - h * k), (x + q / 2, y - h * k), (x + q / 2 - .6, y - h * (k + 1)), (x - q / 2 + .6, y - h * (k + 1))], tones, bulge=2, t=t + .2 * k, edge=.8)
+    return a
+def income_i():
+    a = Icon(); steps(a, 16, 30, 4, 28, 4.6, SSTONE); a.poly([(11.6, 11.6), (20.4, 11.6), (16, 3)], GOLD, bulge=3, t=.3); [(a.ball(x, y, 3, 3, GOLD, t=.2), a.limb([(x, y - 1), (x, y + 1)], 1.1, GOLD, t=-1.6, edge=0)) for x, y in ((5, 15), (27, 14), (7, 6), (26, 5))]; return spark(a, 16, 5, 4, LAMP)
+def takeover_i():
+    a = Icon(); a.limb([(3, 29), (13, 19)], 3, PIN); a.limb([(6, 26), (9, 23)], 3.8, GOLD); a.limb([(9, 15), (17, 23)], 3.4, GOLD, t=.3); a.poly([(12, 16), (16, 20), (27, 11), (30.6, 1.6), (21, 5)], SSTONE, bulge=4, contrast=4.4, t=.2); [a.limb([(14 + 3.4 * k, 14.4 - 3 * k), (17.6 + 3.2 * k, 18 - 3.4 * k)], 1, SSTONE, t=-1, edge=0) for k in range(1, 4)]; a.poly([(24, 4), (28, 8), (31, 1)], GOLD, bulge=2, t=.5); a.ball(3, 29.4, 2.2, 2.2, CASH, t=.4); return a
+def shake_i():
+    a = Icon(); a.poly([(1, 9), (7, 7), (11, 19), (5, 22)], PIN, bulge=3); a.poly([(31, 9), (25, 7), (21, 19), (27, 22)], CASH, bulge=3); [a.limb(q, 2.6, LACE, t=.1) for q in ([(8, 7), (11.4, 18)], [(24, 7), (20.6, 18)])]; a.poly([(10, 10), (17, 8), (23, 12), (22, 20), (16, 24), (10, 19)], GOLD, bulge=5, contrast=4.6, t=.1); [a.limb([(13 + 2.6 * k, 20.6 + .5 * (k % 2)), (14.6 + 2.6 * k, 24.4)], 2.4, GOLD, t=.5 - .3 * (k % 2)) for k in range(3)]; a.limb([(12, 12), (18, 13), (20, 16)], 2.4, GOLD, t=.8); [a.limb(q, 1.3, LAMP, edge=0) for q in ([(16, 1), (16, 4)], [(10, 2), (11.4, 5)], [(22, 2), (20.6, 5)])]; return a
+def lie_i():
+    a = Icon(); a.poly([(3, 13), (18, 9), (29, 13), (29, 24), (14, 29), (3, 24)], SSTONE, bulge=5, contrast=4.6); a.limb([(3.6, 13.6), (14, 18), (29, 13.4)], 1, SSTONE, t=1.2, edge=0); a.limb([(14, 18), (14, 28)], 1, SSTONE, t=-1, edge=0); a.limb([(21, 15), (19, 20), (23, 22), (21, 26)], 1.3, SSTONE, t=-2.4, edge=0); a.limb([(4, 20), (14, 24), (28, 19)], 2.4, CASH, t=.1); return a
+def capstone_i():
+    a = steps(Icon(), 16, 27, 5, 27, 4, GOLD, -.3); a.poly([(16, 11.6), (18.6, 15), (16, 18.4), (13.4, 15)], LAMP, bulge=1, t=.2, edge=0); a.limb([(5, 28.6), (27, 28.6)], 1.8, GOLD, t=-.8); return spark(spark(a, 16, 5, 5, LAMP), 26, 11, 4, LAMP)
+def brochure_i():
+    a = Icon(); a.poly([(3, 6), (12, 3), (12, 27), (3, 30)], LACE, bulge=1, t=-.4); a.poly([(12, 3), (21, 6), (21, 30), (12, 27)], LACE, bulge=1, t=.2); a.poly([(21, 6), (29, 3), (29, 27), (21, 30)], LACE, bulge=1, t=-.3); steps(a, 16.4, 21, 3, 7.4, 2.8, GOLD); a.limb([(13.4, 23.6), (19.6, 25.4)], 1.4, CASH, edge=0); [a.limb([(5, 11.4 + 3.4 * k), (10.4, 9.6 + 3.4 * k)], 1.1, PIN, edge=0) for k in range(4)]; a.limb([(23, 20), (25, 16), (26, 17), (28, 10)], 1.5, TEAL, t=.4, edge=0); a.limb([(13.4, 6.4), (19.6, 8.4)], 2, PIN, edge=0); return a
+G.boss('schemer', 'Pyramid Schemer', M.schemer, {
+    'passive_income': ('Passive Income', income_i(), ''), 'hostile_takeover': ('Hostile Takeover', takeover_i(), 'swords'), 'golden_handshake': ('Golden Handshake', shake_i(), ''),
+    'load_bearing_lie': ('Load-Bearing Lie', lie_i(), ''), 'golden_capstone': ('Golden Capstone', capstone_i(), 'trophy'), 'glossy_brochure': ('Glossy Brochure', brochure_i(), '')},
+    [('passive_income', 1, 1), ('hostile_takeover', 1, 1, .15), ('load_bearing_lie', 13, 20), ('golden_capstone', 1, 2), ('glossy_brochure', 7, 12), ('minecraft:gold_block', 4, 8), ('minecraft:emerald', 24, 48), ('minecraft:diamond', 11, 18), ('minecraft:netherite_scrap', 3, 5), ('minecraft:golden_apple', 2, 4)],
+    [shaped('hostile_takeover', [' LL', 'GCL', 'BG '], L='load_bearing_lie', G='minecraft:gold_block', C='golden_capstone', B='minecraft:blaze_rod'),
+     shapeless('golden_handshake', 'golden_capstone', 'glossy_brochure', 'glossy_brochure', 'minecraft:gold_ingot', count=4),
+     shapeless('minecraft:map', 'glossy_brochure', 'minecraft:compass')],
+    {f'schemer_recruit_{n}': ('Recruit', (lambda n: lambda: M.recruit(n))(n)) for n in (1, 2, 3, 4)}, {'load_bearing_lie': ['load_bearing_lie']})
+
+# ---------------------------------------------------------------- Rain Supreme
+REGAL = ramp('140c3c 20145c 30207c 46349c 6450bc 8c7cd8'); ERMINE = ramp('8c9ab4 b4c0d4 d8e0ec f0f4fa ffffff'); CLOUDY = ramp('141828 222840 343e5c 4c5a7c 6c7ca0 94a4c4'); WET = ramp('1c4c8c 2c74b8 4ca0dc 84c8f4 c0e8fc f4fcff'); AMETH = ramp('3c1470 6c2cac 9c50dc c888f8 ecd0ff')
+def cloudy(a, x, y, s, tones, t=0.): [a.ball(x + dx * s, y + dy * s, rx * s, ry * s, tones, t=t + q) for dx, dy, rx, ry, q in ((-5, 1, 4, 3, -.3), (5, 1.2, 4, 2.9, -.2), (-1.6, -1.6, 4.2, 3.9, .3), (2.6, -.6, 3.8, 3.4, .1), (0, 2, 5.6, 2.6, -.4))]; return a
+def check_i():
+    a = Icon(); a.poly([(2, 15), (28, 10), (31, 24), (5, 30)], LACE, bulge=2, t=-.1); a.poly([(4, 16.6), (27, 12), (27.5, 14.4), (4.5, 19)], REGAL, bulge=.8, edge=0); [a.limb([(6.4, 23 + 2.8 * k), (15 - 2 * k, 21.2 + 2.9 * k)], 1.1, CLOUDY, t=.4, edge=0) for k in range(2)]; a.ball(25, 21, 3.4, 3.4, GOLD); a.ball(25, 21, 1.7, 1.7, AMETH, t=.4, edge=0); cloudy(a, 15, 6, 1.15, CLOUDY, .3); return bolt(a, [(16, 9), (12.6, 15), (17, 15.4), (14, 23)], 1.8)
+def blue_i():
+    a = Icon(); a.limb([(3, 29), (11, 21)], 3, REGAL); a.ball(3, 29, 2.4, 2.4, AMETH, t=.4); a.limb([(7, 17), (15, 25)], 3.2, GOLD, t=.3); a.ball(11, 21, 2.3, 2.3, AMETH, t=.5); a.poly([(11, 17.6), (14.6, 21.2), (20, 16), (18.6, 14.4), (26, 9.6), (24.2, 8), (31, .8), (20, 6), (21.4, 8), (14.4, 11.6), (16, 13.4)], VOLT, bulge=3, t=-.1, contrast=4); a.limb([(14, 18), (18, 14.2), (17, 12.8), (23.4, 8.6), (22.6, 7.4), (28, 3.4)], 1.1, VOLT, t=2, edge=0); return spark(a, 27, 14, 4)
+def flush_i():
+    a = Icon(); [a.poly(q, LACE, bulge=1, t=k * .2) for k, q in enumerate(([(3, 8), (11, 3), (17, 17), (9, 21)], [(9, 4), (18, 2), (20, 17), (11, 19)], [(17, 2), (26, 5), (22, 20), (14, 17)]))]; a.ball(21, 8, 2, 2, REGAL, edge=0); a.poly([(19, 9), (23, 9.6), (20.6, 13)], REGAL, bulge=.6, edge=0); a.limb([(12.4, 6), (13, 8)], 1.8, CASH, edge=0); a.poly([(1, 30), (1, 22), (6, 17), (11, 20), (15, 16), (20, 19), (26, 13), (31, 18), (28, 20), (31, 30)], WET, bulge=5, contrast=4.4); [a.limb(q, 1.6, WET, t=2, edge=0) for q in ([(3, 21), (7, 18.4), (11, 21)], [(13, 19), (16, 17.6), (20, 21)], [(22, 18), (27, 14.6), (29.6, 17.6)])]; [a.ball(x, y, 1, 1, WET, t=1, edge=0) for x, y in ((29, 10), (25, 9), (4, 14))]; return a
+def ermine_i():
+    a = Icon(); a.poly([(3, 9), (9, 4), (16, 7), (23, 4), (29, 9), (27, 17), (30, 25), (22, 28), (16, 26), (10, 29), (2, 25), (5, 17)], ERMINE, bulge=6, grain=1.2, contrast=4); [a.poly([(x, y - 2.4), (x + 1.4, y + 1.8), (x, y + .9), (x - 1.4, y + 1.8)], CLOUDY, bulge=.5, t=-.6, edge=0) for x, y in ((9, 11), (17, 13), (24, 11), (12, 20), (21, 21))]; [a.limb([(x, 27), (x - 1, 31)], 1.3, WET, t=.6, edge=0) for x in (8, 15, 24)]; return a
+def crown_i():
+    a = Icon(); [bolt(a, [(x, 21), (x + d * .4 + 2, 15), (x + d * .4 - 1.6, 13.6), (x + d, y)], 2.2, c) for x, d, y, c in ((7, -4, 5, VOLT), (12, -1.6, 8, GOLD), (20, 1.6, 8, GOLD), (25, 4, 5, VOLT), (16, 0, 2, VOLT))]; a.poly([(4, 19), (28, 19), (27, 28), (5, 28)], GOLD, bulge=3, contrast=4.6); a.limb([(4, 20), (28, 20)], 2, GOLD, t=.9); a.limb([(5, 27.6), (27, 27.6)], 2, GOLD, t=.4); [a.ball(x, 24, r, r, AMETH, t=.4) for x, r in ((16, 2.6), (9, 1.7), (23, 1.7))]; return a
+def raindrop_i():
+    a = Icon(); a.poly([(16, 1), (21, 10), (25.6, 18), (24, 26), (16, 30), (8, 26), (6.4, 18), (11, 10)], WET, bulge=8, contrast=4.8, t=-.2); a.limb([(10.6, 19), (11.6, 23), (14, 26)], 1.8, WET, t=2, edge=0); [a.poly([(12 + 3 * k, 13.4), (13.6 + 3 * k, 9.6), (15 + 3 * k, 13.4)], GOLD, bulge=.5, t=.3) for k in range(3)]; a.limb([(11.8, 14.2), (21, 14.2)], 1.9, GOLD, t=.2); return a
+G.boss('supreme', 'Rain Supreme', M.supreme, {
+    'reign_check': ('Reign Check', check_i(), ''), 'bolt_from_the_blue': ('Bolt from the Blue', blue_i(), 'swords'), 'royal_flush': ('Royal Flush', flush_i(), ''),
+    'storm_ermine': ('Storm Ermine', ermine_i(), ''), 'crown_of_thunder': ('Crown of Thunder', crown_i(), 'trophy'), 'royal_raindrop': ('Royal Raindrop', raindrop_i(), '')},
+    [('reign_check', 1, 1), ('bolt_from_the_blue', 1, 1, .15), ('storm_ermine', 14, 22), ('crown_of_thunder', 1, 2), ('royal_raindrop', 8, 13), ('minecraft:netherite_ingot', 1, 2), ('minecraft:diamond_block', 2, 4), ('minecraft:emerald_block', 3, 6), ('minecraft:enchanted_golden_apple', 1, 1), ('minecraft:trident', 1, 1), ('minecraft:lightning_rod', 2, 4)],
+    [shaped('bolt_from_the_blue', [' EC', 'NEE', 'BN '], E='storm_ermine', C='crown_of_thunder', N='minecraft:netherite_scrap', B='minecraft:blaze_rod'),
+     shapeless('royal_flush', 'crown_of_thunder', 'royal_raindrop', 'royal_raindrop', 'minecraft:paper', count=4),
+     shapeless('minecraft:blue_ice', 'royal_raindrop', 'minecraft:packed_ice', 'minecraft:packed_ice', 'minecraft:packed_ice', count=3)],
+    {'supreme_rod': ('Storm Rod', lambda: M.rod(False)), 'supreme_rod_lit': ('Charged Storm Rod', lambda: M.rod(True))}, {'storm_ermine': ['storm_ermine']})
+
 import armour_high; armour_high.add(G)
 
 if __name__ == '__main__': G.main()

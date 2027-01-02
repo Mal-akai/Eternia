@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "PLP",
+    " S "
+  ],
+  "key": {
+    "P": "eternia:polar_scrap",
+    "L": "eternia:heart_of_lodestone",
+    "S": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:pole_position",
+    "count": 1
+  }
+}
