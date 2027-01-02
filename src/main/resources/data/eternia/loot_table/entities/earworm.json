@@ -100,6 +100,28 @@
      "name": "minecraft:music_disc_wait"
     }
    ]
+  },
+  {
+   "condition": {
+    "type": "minecraft:killed_by_player"
+   },
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "eternia:mimic_tongue",
+     "modifier": [
+      {
+       "type": "minecraft:set_count",
+       "count": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 1
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }

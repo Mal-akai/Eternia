@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:sun_scale",
+    "eternia:sun_scale",
+    "minecraft:torch"
+  ],
+  "result": {
+    "id": "eternia:pocket_sun",
+    "count": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:skipper_plume",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "eternia:skipper_snack",
+    "count": 2
+  }
+}
