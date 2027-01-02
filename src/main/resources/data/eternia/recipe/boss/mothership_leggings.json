@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:frost_silk",
+    "S": "eternia:moth_dust",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:mothership_leggings",
+    "count": 1
+  }
+}

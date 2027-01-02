@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    " G ",
+    " S "
+  ],
+  "key": {
+    "P": "eternia:old_pearl",
+    "G": "minecraft:gold_ingot",
+    "S": "minecraft:trident"
+  },
+  "result": {
+    "id": "eternia:four_thirds",
+    "count": 1
+  }
+}

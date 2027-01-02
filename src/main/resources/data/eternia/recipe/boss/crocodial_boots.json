@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:handbag_leather",
+    "S": "eternia:stopped_cog"
+  },
+  "result": {
+    "id": "eternia:crocodial_boots",
+    "count": 1
+  }
+}

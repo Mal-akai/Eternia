@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:haunted_plank",
+    "S": "eternia:cannon_brass",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:unsinkable_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:frost_silk",
+    "S": "eternia:moth_dust",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:mothership_chestplate",
+    "count": 1
+  }
+}
