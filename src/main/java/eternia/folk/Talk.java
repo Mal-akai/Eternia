@@ -54,6 +54,7 @@ final class Talk {
         OPEN.put(p.getUUID(), new Page(v, List.of(), 0, 0, ""));
         if (v instanceof Citizen c && !c.made().isEmpty()) { voice(v, SoundEvents.VILLAGER_AMBIENT); MadeFolk.open(p, c); return; }
         if (v instanceof Citizen c && !c.kin().isEmpty()) { voice(v, SoundEvents.VILLAGER_AMBIENT); Relatives.rules.open(p, c); return; }
+        eternia.margin.Margin.meets(p, id(who));
         String carried = delivered(p, who);
         if (carried == null) carried = Civic.delivered(p, who);
         var r = p.getRandom();
@@ -73,6 +74,8 @@ final class Talk {
         v.level().playSound(null, v.blockPosition(), s, SoundSource.NEUTRAL, .5f, pitch);
     }
 
+    private static String id(Persona who) { return who.story() == null ? who.key() : who.story().id(); }
+
     // ---- the page ----
 
     private static TalkSync.Option o(String id, String label, String hint) { return new TalkSync.Option(id, label, hint); }
@@ -82,6 +85,7 @@ final class Talk {
         var out = new ArrayList<TalkSync.Option>();
         if (v instanceof Citizen c) {
             StoryTalk.menu(p, who, out);
+            if (eternia.margin.Margin.ask(p, id(who)) instanceof eternia.margin.Margin.Ask a) out.add(o("margin:0", a.label(), a.hint()));
             if (c.sells()) out.add(o("shop", "Show me your goods", "buy and sell"));
             switch (who.role()) {
                 case "cook" -> out.add(o("meal", "A hot meal, please", cost(p, who, MEAL) + ", heals over time"));
@@ -153,6 +157,12 @@ final class Talk {
         }
         if (id.startsWith("civic:")) { CivicTalk.pick(p, v, who, id); return; }
         if (id.startsWith("plot")) { StoryTalk.pick(p, v, who, id); return; }
+        if (id.startsWith("margin:")) {
+            int at = Integer.parseInt(id.substring(7)); var a = eternia.margin.Margin.ask(p, id(who));
+            if (a == null) { show(p, v, "Hm? Never mind."); return; }
+            if (at + 1 < a.pages().size()) { show(p, v, a.pages().get(at), List.of(o("margin:" + (at + 1), "Go on", "")), 0, 0); return; }
+            eternia.margin.Margin.answered(p, a); show(p, v, a.pages().getLast()); return;
+        }
         if (id.startsWith("ask")) { ask(p, v, who, id); return; }
         switch (id) {
             case "bye" -> { if (v instanceof Citizen c) c.say(who.line("bye", r, you(p)), 60); var with = v; shut(p, with); if (with instanceof Citizen c) c.goodbye(p); }

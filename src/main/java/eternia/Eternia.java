@@ -56,6 +56,7 @@ public final class Eternia {
         eternia.codex.Discovery.register(bus);
         eternia.hunt.Hunts.register(bus);
         eternia.story.Story.register(bus);
+        eternia.margin.Margin.register();
         eternia.maker.Quests.register(bus);
         eternia.fun.Fun.register(bus);
         eternia.text.MessageNet.register(bus);

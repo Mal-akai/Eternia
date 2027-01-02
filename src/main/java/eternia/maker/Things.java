@@ -42,6 +42,10 @@ public final class Things {
         var t = Made.of(s).thing(id); if (t == null) return ItemStack.EMPTY;
         var out = Made.read(s, t, "item"); if (out.isEmpty()) return out;
         out.setCount(Math.clamp(count, 1, out.getMaxStackSize()));
+        return dress(out, t, id);
+    }
+    /** Gives an item the name, story, colour and powers that are written down for it. */
+    public static ItemStack dress(ItemStack out, CompoundTag t, String id) {
         var rarity = Rarity.values()[Math.clamp(t.getIntOr("color", 2), 0, Rarity.values().length - 1)];
         out.set(DataComponents.RARITY, rarity);
         out.set(DataComponents.CUSTOM_NAME, Component.literal(t.getStringOr("name", "?")).withStyle(x -> x.withItalic(false).withColor(rarity.color())));
