@@ -68,6 +68,7 @@ public final class Physiology {
         DragonKind.register();
         BeastKind.register();
         HumanKind.register();
+        Rise.register();
         Vampire.register();
         Demon.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) grant(p); });
@@ -104,6 +105,7 @@ public final class Physiology {
         DragonKind.tick(p);
         BeastKind.tick(p);
         HumanKind.tick(p);
+        Rise.tick(p);
         NaturalWings.tick(p);
     }
 
@@ -277,7 +279,7 @@ public final class Physiology {
         for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(far), x -> x != p && x.isAlive())) {
             Vec3 to = t.position().add(0, t.getBbHeight() / 2, 0).subtract(eye);
             if (to.length() > far || to.normalize().dot(look) < .75) continue;
-            t.hurtServer(l, src, (form ? DragonForm.BREATH_DAMAGE : 10f) * (DragonKind.of(p) == DragonKind.HYDRA ? 1.3f : 1));
+            t.hurtServer(l, src, (form ? DragonForm.BREATH_DAMAGE : 10f) * (DragonKind.of(p) == DragonKind.HYDRA ? 1.3f : 1) * Rise.breath(p));
             if (el == eternia.power.Element.FIRE) t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(), 80));
             if (el == eternia.power.Element.ICE) t.setTicksFrozen(t.getTicksRequiredToFreeze() + 80);
         }

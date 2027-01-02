@@ -16,6 +16,7 @@ GOD/Noxys, 2 Jan 2027: "anything animal should be beastkind which is the half an
 | **Minotaur** | **Hits 30% harder below half health** | Arrows hurt a quarter more | **Horn Charge** | **Earthshaker** |
 
 - **The first skill comes with the birth.** The second is unlocked in Codex > Racial.
+- **Higher form:** after slaying 150 monsters any of Beastkind becomes an **Alpha**: 2 hearts, stronger hits, 5% faster.
 - **`/races off werewolf`** takes one off the wheel, **`/races on werewolf`** brings it back. Operators only.
 - Zombies, dragon hearts and blood don't change Beastkind. Children inherit the birth of one parent.
 

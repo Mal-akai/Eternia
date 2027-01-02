@@ -144,7 +144,7 @@ public final class Vampire {
     private static void drank(ServerPlayer p, String race) {
         p.getFoodData().eat(FOOD, .8f);
         p.heal(HEAL);
-        if (race.equals(VAMPIRE)) { p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, REGENERATION, 1)); return; }
+        if (race.equals(VAMPIRE)) { p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, REGENERATION, 1)); Rise.did(p, Rise.VAMPIRE_LORD, 1); return; }
         var j = PlayerPoints.journal(p);
         int drunk = j.getIntOr(DRUNK, 0) + 1;
         j.putInt(DRUNK, drunk);
@@ -180,7 +180,7 @@ public final class Vampire {
     static void tick(ServerPlayer p, String race) {
         feed(p, race);
         if (!race.equals(VAMPIRE) || !p.isAlive() || p.isSpectator()) return;
-        if (!p.isCreative()) Undeath.sun(p);
+        if (!p.isCreative() && !Rise.is(p, Rise.VAMPIRE_LORD)) Undeath.sun(p);
         if (p.tickCount % 40 == 0) p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
     }
 

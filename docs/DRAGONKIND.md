@@ -22,6 +22,20 @@ Picking **Dragonkind** in the White Room spins the race wheel, and it lands on o
 - **Humans who eat dragon hearts** always become plain half-dragons.
 - **Children** can inherit the birth of a Dragonkind parent.
 
+## Ranks by hoarding
+
+**Sneak and use** gems, gold ingots or netherite **in the air** (not at a block) to swallow them, one at a time. What you swallowed is your hoard: lapis, amethyst and quartz are worth 1, gold 3, emeralds and other gems 4, diamonds 12, netherite scrap 30, a netherite ingot 130.
+
+| Rank | Hoard |
+| --- | --- |
+| **Wyrmling** | 0 |
+| **Youngling** | 60 |
+| **Adept** | 240 |
+| **Prime** | 800 |
+| **Alpha** | 2,400 |
+
+**Each rank gives** 1 heart, stronger hits, 1 armor and 10% hotter breath. Half-dragons who were human can do it too. Rank names come from [the lore](lore/DRAGONS.md); the idea and numbers are Claude's. Code: `eternia.race.Rise`.
+
 ## Taking a race out
 
 **`/races`** lists them, **`/races off wyvern`** takes one off the wheel, **`/races on wyvern`** brings it back. The others' chances fill the gap. Whoever already is one stays one. Operators only. The half-dragon is the common birth and can't be switched off.

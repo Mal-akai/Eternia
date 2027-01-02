@@ -103,6 +103,10 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
         }
         if (race.equals("demon")) for (int t = Demon.tier(p) + 1; t <= Demon.BARON; t++)
             meter(rows, "Tier " + t + ": " + Demon.NAMES[t], Demon.GAINS[t].replaceAll("\\*\\*|\\{[+-]|}", "") + " Devour Tao by killing.", Demon.essence(p), Demon.NEEDS[t], "essence");
+        var rise = Rise.of(race);
+        if (rise != null) meter(rows, rise.title, plain(rise.gives) + ".", Rise.done(p, rise), rise.goal, rise.deed);
+        if (race.equals("dragon")) for (int i = 1; i < 5; i++) if (i >= Rise.rank(p))
+            meter(rows, "Rank " + (i + 1) + ": " + Rise.RANKS.get(i), "Sneak and use gems, gold or netherite in the air to swallow them. Each rank: 1 more heart, stronger hits, 1 armor, hotter breath.", Rise.hoard(p), Rise.NEEDS[i], "hoard");
         for (Step s : Step.ALL) if (Step.takes(race, s)) {
             String name = Lineage.subrace(s.toRace());
             switch (s.when()) {
@@ -140,6 +144,7 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
     private static void hearts(List<Row> rows,String title,double n,double goal,String text) {
         rows.add(new Row("",title,text + " Assimilated " + Math.floor(n*100)/100 + " / " + goal,"",pct(n,goal)));
     }
+    private static String plain(String s) { return s.replaceAll("\\*\\*|\\{[+-]|}", "").replace("\n", ", "); }
     private static void meter(List<Row> rows,String title,String text,int n,int goal,String unit) {
         rows.add(new Row("",title,text + " " + n + " / " + goal + " " + unit,"",pct(n,goal)));
     }

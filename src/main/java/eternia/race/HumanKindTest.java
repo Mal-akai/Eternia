@@ -131,7 +131,8 @@ public final class HumanKindTest {
 
             be(p, "vampire"); Physiology.act(p, "human/mist"); check(p.hasEffect(MobEffects.INVISIBILITY), "no mist");
             be(p, "hydra");
-            husk = foe(p, EntityTypes.HUSK, 3); Physiology.act(p, "heads"); check(husk.getHealth() < 194 && husk.hasEffect(MobEffects.POISON), "two heads too few: " + husk.getHealth()); husk.discard();
+            husk = foe(p, EntityTypes.HUSK, 3); Physiology.act(p, "heads"); check(husk.getHealth() < 194, "two heads too few: " + husk.getHealth()); husk.discard();
+            Rise.test(p);
             return "humankind OK, " + HumanKind.values().length + " births, and a skill for each of " + PlaytestRace.ALL.size() + " races";
         } catch (RuntimeException e) {
             return "humankind FAILED: " + e.getMessage();

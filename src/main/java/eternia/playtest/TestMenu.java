@@ -121,6 +121,7 @@ public final class TestMenu {
             {"ghoul", "Ghoul", "Undead that eats flesh."}, {"skeleton", "Skeleton", "Undead with nothing left to eat."}};
         for (var r : races) put(e, r[1], r[2], "playtest race " + r[0]);
         put(e, "Half-dragon, flight trained", "Skips the 10 minutes of gliding and 100 boosts.", "playtest race dragon\nplaytest flight");
+        put(e, "Grow to your highest form", "A dragon's **fifth rank**, or the higher form of your race: dark elf, saint, vampire lord and more.", "playtest grow");
         put(e, "Turn into a dragon", "A half-dragon's **Dragonification**, at once and without its Mana or recharge. 30 seconds.", "playtest race dragon\nplaytest flight\nplaytest dragon", CLOSE);
         for (int tier = 1; tier <= 5; tier++) put(e, eternia.race.PlaytestRace.tier(tier) + " (demon tier " + tier + ")", "A demon with no special birth.", "playtest race demon\ndemonkind @s " + tier + " plain");
         for (var k : DemonKind.values()) if (k != DemonKind.PLAIN)

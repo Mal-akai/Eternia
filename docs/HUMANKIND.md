@@ -21,6 +21,23 @@ Picking **Humankind** spins the race wheel. All nine look like people, whatever 
 - **All of them can turn** into a ghoul or lizardfolk, as humans do. Only elves become vampires.
 - **`/races off seer`** takes one off the wheel, **`/races on seer`** brings it back. The human's chance fills the gap.
 
+## Higher forms
+
+Every birth has one higher form, reached by living the way its kind does. The race and the look stay the same. The bar is in **Codex > Racial**. Code: `eternia.race.Rise`.
+
+| Body | Becomes | By | Gains |
+| --- | --- | --- | --- |
+| Human | **Hero** | Slaying 150 monsters | 2 hearts, stronger hits |
+| Elf | **Dark elf** | Living 30 minutes in the dark deep below the ground | Sees in the dark, much stronger hits |
+| Halfling | **Lucky one** | Slaying 60 monsters twice its size | Luck, dodges 5% of blows |
+| Dhampir | **Nightblade** | Slaying 100 monsters at night | Kills heal 4 hearts, stronger hits |
+| Seer | **Oracle** | Surviving 100 blows | Dodges 5% more, 1 heart |
+| Aasimar | **Saint** | Laying 80 undead to rest | Healing Light heals 5 hearts, 2 hearts |
+| Berserker | **Warlord** | Slaying 100 monsters below half health | Refuses death every 3 minutes, stronger hits |
+| Polymorph | **Doppelganger** | Borrowing 15 faces or smells | A face lasts 15 minutes, 2 hearts |
+| Nullborn | **Magebane** | Taking 300 magic damage | Magic hurts a quarter as much, 1 heart |
+| Vampire | **Vampire lord** | 40 more drinks | **The sun no longer burns**, 2 hearts |
+
 ## Humanity's Wish
 
 Everybody of Humankind gets **one extra skill that nobody chose**, out of 26 (`wish_...` in `race_skills.json`), from Rare to Legendary. It used to follow from the account, so the same player always got the same one: "Spicy" (fire resistance after something hot) was one of those. **Every new character now rolls its own**, and it is learned and on a key at once. It survives a race reroll.

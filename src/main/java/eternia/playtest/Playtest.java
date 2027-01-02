@@ -134,6 +134,7 @@ public final class Playtest {
         tool(root, "skip", p -> !Creation.pending(p) ? "!Your character is already made." : skip(p) ? "You are a human Adventurer." : "!Could not finish the character.");
         tool(root, "level1", p -> { PlayerPoints.journal(p).putInt("packageMastery", 0); PlayerPoints.save(p); Progress.sync(p); return "Your ability is level **1** again."; });
         tool(root, "flight", p -> PlaytestRace.trainFlight(p) ? "Flight fully trained. Open your wings with **Dragon Wings**." : "!Only half-dragons train flight.");
+        tool(root, "grow", p -> eternia.race.Rise.grow(p) ? "Grown as far as your body can. See **Codex > Racial**." : "!Your race grows in another way: demons by tiers, the dead not at all.");
         tool(root, "dragon", p -> PlaytestRace.dragon(p) ? "Roar." : "!There is no room for a dragon here.");
         tool(root, "discover", p -> "Discovered **" + eternia.codex.Discovery.all(p) + "** more creatures.");
         tool(root, "undiscover", p -> { eternia.codex.Discovery.forget(p); return "Every creature is a secret again."; });

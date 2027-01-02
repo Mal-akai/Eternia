@@ -148,14 +148,14 @@ public enum HumanKind {
             var k = of(p);
             if (k == HALFLING && until(p, ROLL)) { e.setCanceled(true); return; }
             if (k == BERSERKER && until(p, RAGE)) e.setAmount(e.getAmount() * 1.25f);
-            if (k == NULLBORN && Physiology.magical(e.getSource())) e.setAmount(e.getAmount() * .5f);
+            if (k == NULLBORN && Physiology.magical(e.getSource())) e.setAmount(e.getAmount() * (Rise.is(p, Rise.MAGEBANE) ? .25f : .5f));
             if (k == DHAMPIR && Hit.of(e.getSource()).element() == Element.LIGHT) e.setAmount(e.getAmount() * 1.5f);
         });
         // After the races that have a better reason to live, before anything that counts the dead.
         bus.addListener(EventPriority.LOW, (LivingDeathEvent e) -> {
             if (e.isCanceled()) return;
             if (e.getEntity() instanceof ServerPlayer p && !e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY) && refuse(p)) { e.setCanceled(true); return; }
-            if (e.getSource().getEntity() instanceof ServerPlayer p && e.getEntity() != p && of(p) == DHAMPIR) p.heal(4);
+            if (e.getSource().getEntity() instanceof ServerPlayer p && e.getEntity() != p && of(p) == DHAMPIR) p.heal(Rise.is(p, Rise.NIGHTBLADE) ? 8 : 4);
         });
         bus.addListener((LivingChangeTargetEvent e) -> { if (e.getNewAboutToBeSetTarget() instanceof ServerPlayer p && kin(p, e.getEntity())) e.setCanceled(true); });
         bus.addListener((net.neoforged.neoforge.event.entity.living.LivingEvent.LivingVisibilityEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && of(p) == POLYMORPH) e.modifyVisibility(.6); });
@@ -171,12 +171,13 @@ public enum HumanKind {
         var j = PlayerPoints.journal(p);
         long now = p.level().getGameTime(), ready = j.getLongOr(SAVED, 0);
         if (now < ready && ready - now <= REFUSE) return false;
-        j.putLong(SAVED, now + REFUSE);
+        boolean lord = Rise.is(p, Rise.WARLORD);
+        j.putLong(SAVED, now + (lord ? REFUSE * 3 / 5 : REFUSE));
         PlayerPoints.save(p);
         p.setHealth(Math.max(2, p.getMaxHealth() * .15f));
         p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 2)); p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 120, 0));
         show(p, ParticleTypes.ANGRY_VILLAGER, SoundEvents.RAVAGER_ROAR, .9f);
-        Voice.SOUL.say("Not yet", "You {+refused to die}. {-Not again for 5 minutes.}").to(p);
+        Voice.SOUL.say("Not yet", "You {+refused to die}. {-Not again for " + (lord ? 3 : 5) + " minutes.}").to(p);
         return true;
     }
 
@@ -191,7 +192,8 @@ public enum HumanKind {
         say(p, "You are **yourself** again.");
     }
     private static boolean mask(ServerPlayer p, LivingEntity who) {
-        long until = p.level().getGameTime() + FACE;
+        boolean master = Rise.is(p, Rise.DOPPELGANGER);
+        long until = p.level().getGameTime() + (master ? FACE * 3 : FACE);
         Face face;
         if (who instanceof ServerPlayer o) {
             var theirs = o.getData(Face.TYPE);   // somebody else's borrowed face is as good as their own
@@ -202,7 +204,8 @@ public enum HumanKind {
         p.refreshDisplayName();
         RaceLook.update(p, Physiology.race(p));
         show(p, ParticleTypes.POOF, SoundEvents.ILLUSIONER_MIRROR_MOVE, 1.1f);
-        say(p, "You are **" + face.name() + "** for 5 minutes, or until you hurt a player. Cast again to stop.");
+        say(p, "You are **" + face.name() + "** for " + (master ? 15 : 5) + " minutes, or until you hurt a player. Cast again to stop.");
+        Rise.did(p, Rise.DOPPELGANGER, 1);
         return true;
     }
 
@@ -274,7 +277,8 @@ public enum HumanKind {
                 show(p, ParticleTypes.ENCHANT, SoundEvents.ENCHANTMENT_TABLE_USE, 1.3f);
             }
             case "halo" -> {
-                p.heal(6); friends(p, 9).forEach(o -> { o.heal(6); l.sendParticles(ParticleTypes.HEART, o.getX(), o.getY() + 2, o.getZ(), 4, .3, .2, .3, 0); });
+                float good = Rise.is(p, Rise.SAINT) ? 10 : 6;
+                p.heal(good); friends(p, 9).forEach(o -> { o.heal(good); l.sendParticles(ParticleTypes.HEART, o.getX(), o.getY() + 2, o.getZ(), 4, .3, .2, .3, 0); });
                 for (var t : DragonKind.foes(p, 6)) hurt(p, t, Element.LIGHT, Undeath.is(t) ? 12 : 5);
                 show(p, ParticleTypes.END_ROD, SoundEvents.BEACON_ACTIVATE, 1.6f);
             }
@@ -293,6 +297,7 @@ public enum HumanKind {
                 for (var o : l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), o -> o.getType() == m.getType() && o.getTarget() == p)) { o.setLastHurtByMob(null); o.setTarget(null); }
                 show(p, ParticleTypes.WITCH, SoundEvents.ILLUSIONER_MIRROR_MOVE, .8f);
                 say(p, "You smell like **" + m.getType().getDescription().getString() + "**: they {+leave you alone} for 1 minute, unless you strike them.");
+                Rise.did(p, Rise.DOPPELGANGER, 1);
             }
             case "hush" -> {
                 wash(p, false);

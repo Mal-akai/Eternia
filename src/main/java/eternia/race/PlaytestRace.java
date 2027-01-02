@@ -11,7 +11,7 @@ public final class PlaytestRace {
     public static final List<String> ALL = List.of(Undeath.HUMAN, Birth.ELF, Birth.HALFLING, "dhampir", "seer", "aasimar", "berserker", "polymorph", "nullborn", DragonBlood.LIZARDFOLK, "dragon", Vampire.VAMPIRE, Undeath.GHOUL, Undeath.SKELETON, "drake", "wyvern", "serpent", "kobold", "faerie", "hydra", "lung", "basilisk",
         "werewolf", "merfolk", "catfolk", "bearfolk", "hawkfolk", "foxfolk", "rabbitfolk", "minotaur", "demon");
     /** What the journal keeps about somebody's race, so a reset can put it back. */
-    public static final List<String> KEPT = List.of("race", Birth.AS, Birth.LEANING, Birth.OFFER, Demon.KIND, "dragonHearts", "dragonTurned", "dragonKinds", "dragonLast", DragonKind.KIND, BeastKind.KIND);
+    public static final List<String> KEPT = java.util.stream.Stream.concat(Rise.keys().stream(), java.util.stream.Stream.of("race", Birth.AS, Birth.LEANING, Birth.OFFER, Demon.KIND, "dragonHearts", "dragonTurned", "dragonKinds", "dragonLast", DragonKind.KIND, BeastKind.KIND)).toList();
 
     public static String tier(int n) { return Demon.NAMES[n]; }
 
@@ -25,6 +25,7 @@ public final class PlaytestRace {
         for (String k : List.of(Demon.TIER, Demon.ESSENCE, Demon.KIND, Demon.OFFER, DragonKind.KIND, DragonKind.OFFER, BeastKind.KIND, BeastKind.OFFER)) j.remove(k);
         BeastKind.end(p);
         HumanKind.unmask(p);
+        Rise.forget(p);
         Birth.set(p, Undeath.HUMAN);
         j.putString("skills", String.join(",", PlayerPoints.skills(p).stream().filter(s -> !Physiology.intrinsic(s) || s.startsWith("wish_")).toList()));
         look(p);

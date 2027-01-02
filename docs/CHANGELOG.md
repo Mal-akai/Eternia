@@ -14,6 +14,8 @@ Author: Claude. Requested by GOD: "anything animal should be beastkind", "humans
 - **Beastkind is a fourth body to pick:** werewolf, merfolk, catfolk, bearfolk, hawkfolk, foxfolk, rabbitfolk, minotaur. Each has its own look, strength, weakness and two skills.
 - **Six new births for Humankind that look human:** dhampir, seer, aasimar, berserker, polymorph, nullborn.
 - **Every race has something it always does and a skill of its own from the first minute**, on a key already. That includes elves, halflings, plain humans, demons, hydras, vampires, ghouls and skeletons.
+- **Dragons grow by swallowing treasure:** sneak and use gems, gold or netherite in the air. **Five ranks**, each with more health, damage, armor and hotter breath.
+- **Every other race has a higher form to reach:** hero, **dark elf**, nightblade, oracle, **saint**, warlord, doppelganger, magebane, **vampire lord**, alpha. The bar is in **Codex > Racial**.
 - **Humanity's Wish is really random now:** every new human gets a different bonus skill, and can use it at once.
 
 # Nine ways to be born Dragonkind — 2 Jan 2027
