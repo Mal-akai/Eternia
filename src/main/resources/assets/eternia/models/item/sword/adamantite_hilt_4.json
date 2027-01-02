@@ -1,0 +1,6 @@
+{
+  "parent": "eternia:item/sword/hilt_4",
+  "textures": {
+    "layer0": "eternia:item/sword/adamantite_hilt_4"
+  }
+}

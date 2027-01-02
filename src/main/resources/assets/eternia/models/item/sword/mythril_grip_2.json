@@ -1,0 +1,6 @@
+{
+  "parent": "eternia:item/sword/grip_2",
+  "textures": {
+    "layer0": "eternia:item/sword/mythril_grip_2"
+  }
+}

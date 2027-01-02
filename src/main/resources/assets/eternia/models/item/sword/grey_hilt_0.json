@@ -1,0 +1,6 @@
+{
+  "parent": "eternia:item/sword/hilt_0",
+  "textures": {
+    "layer0": "eternia:item/sword/grey_hilt_0"
+  }
+}

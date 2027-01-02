@@ -1,6 +1,67 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "eternia:item/orichalcum_sword"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "eternia:item/orichalcum_sword"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_blade_0"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_blade_1"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_blade_2"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_hilt_0"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_hilt_1"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_hilt_2"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_hilt_3"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_hilt_4"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_grip_0"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_grip_1"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/star_metal_grip_2"
+        }
+      ]
+    }
   }
 }

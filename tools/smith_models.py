@@ -16,47 +16,33 @@ def box(x,y,z,w,h,d,tint=-1,texture='silver'):
 def strip(x,y,w,h,thick,tint,texture='silver'):
     box(x,y,8-thick/2,w,h,thick,tint,texture)
 tex={'silver':'minecraft:item/iron_ingot','rim':'minecraft:item/netherite_ingot','shine':'minecraft:item/quartz','particle':'minecraft:item/iron_ingot'}
-display=json.loads((root/'models/item/forged_sword.json').read_text())['display']
+display=json.loads((root/'models/item/forged_axe.json').read_text())['display']
 display['gui']={'rotation':[0,0,-40],'translation':[0,-2,0],'scale':[.77,.77,.77]}
 tints=[{'type':'minecraft:custom_model_data','index':i,'default':col} for i,col in enumerate((0x6eece8,0x9676b6,0x423345))]
-for tool in ('sword','axe','pickaxe'):
+for tool in ('axe','pickaxe'):      # forged swords are made by sword_models.py
     elements=[]
-    h=6 if tool=='sword' else 12
+    h=12
     strip(7.36,1,1.28,h,1.3,2)
     for i in range(h-1):
         strip(7.28,i+1.25,1.44,.25,1.45,2,'rim')
     strip(7,0,2,1.05,2,1)
     strip(7.38,.17,1.24,.43,2.05,0)
-    if tool=='sword':
-        strip(6.6,7,2.8,9,1.12,0)
-        strip(6.51,7.8,.4,8.2,1.19,0,'shine')
-        strip(8.96,7.8,.48,8.2,1.18,0,'rim')
-        strip(7.6,7.1,.65,8.9,1.25,0,'rim')
-        strip(7.76,8,.27,6.5,1.3,0)
-        for i in range(3):strip(6.9+.32*i,16+i,2.2-.64*i,1,1.08,0)
-        strip(4,6,8,1,1.8,1)
-        for a in [3.6,11.2]:
-            strip(a,5.5,1.2,1.3,2,1)
-            strip(a+.3,5.7,.6,.64,2.06,0)
-        strip(6.7,5.6,2.6,2.15,2.1,1)
-        strip(7.4,6.1,1.2,1.2,2.14,0,'shine')
+    strip(6.7,11.5,2.6,3.6,2.6,1)
+    strip(7.3,12.3,1.4,1.7,2.7,2)
+    if tool=='pickaxe':
+        for i in range(6):
+            height=3-i*.32
+            for a in [5.7-i,9.3+i]:
+                bottom=12.3-i*i*.125
+                strip(a,bottom,1,height,2-i*.2,0)
+                strip(a,bottom+height-.32,1,.32,2.04-i*.2,0,'shine')
     else:
-        strip(6.7,11.5,2.6,3.6,2.6,1)
-        strip(7.3,12.3,1.4,1.7,2.7,2)
-        if tool=='pickaxe':
-            for i in range(6):
-                height=3-i*.32
-                for a in [5.7-i,9.3+i]:
-                    bottom=12.3-i*i*.125
-                    strip(a,bottom,1,height,2-i*.2,0)
-                    strip(a,bottom+height-.32,1,.32,2.04-i*.2,0,'shine')
-        else:
-            strip(4.7,12,2,2.4,2,0)
-            for i in range(5):
-                y=11-i*.7;h=3.7+i*1.03
-                strip(9.3+i,y,1,h,2-i*.28,0)
-                strip(9.3+i,y,1,.37,2.02-i*.28,0,'shine')
-            strip(14.3,8.9,.56,6.5,.7,0,'shine')
+        strip(4.7,12,2,2.4,2,0)
+        for i in range(5):
+            y=11-i*.7;h=3.7+i*1.03
+            strip(9.3+i,y,1,h,2-i*.28,0)
+            strip(9.3+i,y,1,.37,2.02-i*.28,0,'shine')
+        strip(14.3,8.9,.56,6.5,.7,0,'shine')
     name='forged_'+tool
     save('models/item/'+name,{'textures':tex,'display':display,'elements':elements})
     save('items/'+name,{'model':{'type':'minecraft:model','model':'eternia:item/'+name,'tints':tints}})
