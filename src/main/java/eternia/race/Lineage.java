@@ -7,7 +7,6 @@ import java.util.List;
 /** How a race is named to its player: the species it belongs to, its subrace, and what else that species can be. */
 public final class Lineage {
     private Lineage() {}
-    private static final List<String> HUMANKIND = List.of("human", Birth.ELF, Birth.HALFLING);
 
     public static String species(String race) {
         return switch (base(race)) {
@@ -48,7 +47,7 @@ public final class Lineage {
     public static String demon(String race) {
         if (!base(race).equals("demon")) return "";
         var kind = kind(race);
-        return "**Mana is your life:** {-at 0 you die}\n**Marks on your skin** show your tier: higher tiers have more\n" + (kind == DemonKind.PLAIN ? "" : kind.power + "\n" + (kind.shared().isEmpty() ? "" : kind.shared() + "\n"));
+        return "**Mana is your life:** {-at 0 you die}\n**Marks on your skin** show your tier: higher tiers have more\n" + (kind == DemonKind.PLAIN ? "" : kind.power + "\n" + (kind.shared().isEmpty() ? "" : kind.shared() + "\n")) + HumanKind.active(Demon.own(kind)) + "\n";
     }
 
     private static DragonKind dragonKind(String race) { return DragonKind.of(parts(race)[2]); }
@@ -60,20 +59,17 @@ public final class Lineage {
     public static String beast(String race) { return base(race).equals("beast") ? beastKind(race).traits() : ""; }
 
     /** Subraces a White Room choice ("human", "demon", "dragon" or "beast") can be born as. */
-    public static List<String> births(String kind) { return kind.equals("human") ? HUMANKIND : kind.equals("demon") ? DEMONKIND : kind.equals("beast") ? Births.chances(kind).keySet().stream().map(id -> BeastKind.of(id).shown()).toList() : Births.chances("dragon").keySet().stream().map(id -> DragonKind.of(id).shown()).toList(); }
+    public static List<String> births(String kind) { return kind.equals("human") ? List.copyOf(Births.chances("human").keySet()) : kind.equals("demon") ? DEMONKIND : kind.equals("beast") ? Births.chances(kind).keySet().stream().map(id -> BeastKind.of(id).shown()).toList() : Births.chances("dragon").keySet().stream().map(id -> DragonKind.of(id).shown()).toList(); }
     private static final List<String> DEMONKIND = List.of("demon", "demon:0:djinn", "demon:0:fae", "demon:0:devil", "demon:0:diablo", "demon:0:virtue", "demon:0:sin");
 
     /** One part of the wheel a new soul spins: where it starts and how wide it is, out of 100. */
     public record Slice(String name, int from, int percent, int color) {}
 
-    /** The wheel of a White Room choice, at the real odds of {@link Birth} and {@link DemonKind}. */
+    /** The wheel of a White Room choice, at the real odds of {@link Births} and {@link DemonKind}. */
     public static List<Slice> wheel(String kind) {
         var out = new ArrayList<Slice>();
-        if (kind.equals("human")) {
-            add(out, "Halfling", Birth.ODDS, 0xffb5623a);
-            add(out, "Human", 100 - 2 * Birth.ODDS, 0xffcfa466);
-            add(out, "Elf", Birth.ODDS, 0xff5f8f5a);
-        } else if (kind.equals("demon")) {
+        if (kind.equals("human")) for (var e : Births.chances(kind).entrySet()) { var k = HumanKind.of(e.getKey()); add(out, k.title(), e.getValue(), k.color); }
+        else if (kind.equals("demon")) {
             add(out, "Virtue or Sin", DemonKind.LEGEND, 0xffffd75a);
             add(out, "Djinn", DemonKind.COMMON_ODDS, 0xff5f9fb5);
             add(out, "Fae", DemonKind.COMMON_ODDS, 0xff7f9f4f);
@@ -102,7 +98,7 @@ public final class Lineage {
         var out = new ArrayList<String>();
         out.add(race);
         for (int i = 0; i < out.size(); i++) for (Step s : Step.ALL)
-            if (s.from().equals(Step.RACE + out.get(i)) && !out.contains(s.toRace()) && !births(race).contains(s.toRace())) out.add(s.toRace());
+            if (Step.takes(out.get(i), s) && !out.contains(s.toRace()) && !births(race).contains(s.toRace())) out.add(s.toRace());
         out.removeFirst();
         return out;
     }
@@ -120,21 +116,19 @@ public final class Lineage {
         }
         if (kind.equals("beast")) {
             var out = new StringBuilder("**WHAT YOU CAN BE BORN AS**\n").append(BeastKind.odds());
-            for (String id : Births.chances(kind).keySet()) { var k = BeastKind.of(id); out.append("\n**").append(k.title).append(":** ").append(k.power).append(". {-").append(k.weakness).append("}"); }
+            for (String id : Births.chances(kind).keySet()) { var k = BeastKind.of(id); out.append("\n**").append(k.title).append(":** ").append(k.power).append(". {-").append(k.weakness).append("}. ").append(HumanKind.active(k.skills.getFirst())); }
             return out.toString();
         }
         if (!kind.equals("human")) {
             var out = new StringBuilder("**WHAT YOU CAN BE BORN AS**\n").append(DragonKind.odds());
-            for (String id : Births.chances("dragon").keySet()) { var k = DragonKind.of(id); if (k != DragonKind.PLAIN) out.append("\n**").append(k.title).append(":** ").append(k.power).append(". {-").append(k.weakness).append("}"); }
+            for (String id : Births.chances("dragon").keySet()) { var k = DragonKind.of(id); out.append("\n**").append(k.title).append(":** ").append(k.power).append(k.weakness.isEmpty() ? ". " : ". {-" + k.weakness + "}. ").append(HumanKind.active(k.own())); }
             return out.toString();
         }
-        int human = 100 - 2 * Birth.ODDS;
-        var out = new StringBuilder("**SUBRACES YOU CAN BE BORN AS**");
-        for (String b : HUMANKIND) out.append("\n**").append(subrace(b)).append("** ").append(b.equals("human") ? human : Birth.ODDS).append("% chance")
-            .append(b.equals("human") ? "" : ": " + Birth.traits(b).replace("\n", ", "));
+        var out = new StringBuilder("**WHAT YOU CAN BE BORN AS**\n").append(Birth.odds());
+        for (String b : births("human")) out.append("\n**").append(subrace(b)).append(":** ").append(Birth.traits(b).replace("\n", ", "));
         var common = later("human");
         out.append("\n\n**FORMS YOU CAN TURN INTO LATER**\n").append(String.join(", ", common.stream().map(Lineage::subrace).toList()));
-        for (String b : HUMANKIND) for (String r : later(b))
+        for (String b : births("human")) for (String r : later(b))
             if (!common.contains(r)) out.append(", ").append(subrace(r)).append(" (").append(subrace(b)).append(" only)");
         return out.toString();
     }

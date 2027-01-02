@@ -19,7 +19,7 @@ public final class Blood {
     /** Writes the blood into a soul that is about to be born with this race. */
     public static void give(ServerPlayer p, String race, String blood) {
         var j = PlayerPoints.journal(p);
-        j.putInt(Birth.LEANING, race.equals(Birth.ELF) ? 95 : race.equals(Birth.HALFLING) ? 5 : 50);
+        Birth.offer(p, Birth.humankind(race) ? race : "human");
         if (race.equals("demon")) j.putString(Demon.OFFER, blood.isEmpty() ? "plain" : blood);
         if (race.equals(BeastKind.RACE) && BeastKind.of(blood) != null) BeastKind.offer(p, BeastKind.of(blood));
         if (race.equals("dragon")) {

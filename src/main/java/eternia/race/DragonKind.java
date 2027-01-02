@@ -30,7 +30,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * PROVISIONAL: the kinds are Claude's proposal (2 Jan 2027), and every number is a first playtest value.
  */
 public enum DragonKind {
-    PLAIN("Half-dragon", 0, 0xff146664, 5, 2, 6, 1, .12, 0, true, true, "", "",
+    PLAIN("Half-dragon", 0, 0xff146664, 5, 2, 6, 1, .12, 0, true, true, "**Thick scales, more health** and wings you learn to fly with", "",
         "dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_tail", DragonForm.ID),
     DRAKE("Drake", 10, 0xffa8552f, 9, 4, 10, 1.5, .15, 0, false, false, "**Toughest hide of all**, and a charge that runs foes down", "No wings",
         "dragon_eye", "dragon_claw", "dragon_breath", "dragons_presence", "dragon_tail", "dragon_charge", DragonForm.ID),
@@ -43,7 +43,7 @@ public enum DragonKind {
     FAERIE("Faerie dragon", 10, 0xffc77fb0, 0, 0, -6, -.5, -.45, .05, true, true, "**Tiny and winged**, and can vanish for 8 seconds", "3 hearts fewer than a human, weak hits",
         "dragon_eye", "dragon_wings", "dragon_breath", "dragon_vanish", DragonForm.ID),
     HYDRA("Hydra", 1, 0xffffd75a, 5, 2, 8, 1, .15, 0, false, false, "**Grows back from a killing blow** every 10 minutes, and breathes with three heads", "Fire hurts half as much again, no wings",
-        "dragon_eye", "dragon_claw", "dragon_breath", "dragons_presence", "dragon_tail", DragonForm.ID),
+        "dragon_eye", "dragon_claw", "dragon_breath", "dragons_presence", "dragon_tail", "dragon_heads", DragonForm.ID),
     LUNG("Lung", 1, 0xff57b5a8, 1, 0, 4, .5, .1, 0, false, true, "**Flies without wings** from the first day, and calls lightning", "Thin hide",
         "dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_storm", DragonForm.ID),
     BASILISK("Basilisk", 1, 0xff8a8f5a, 6, 3, 4, 1, .1, -.05, false, false, "**A stare that turns foes to stone** for a while", "A raised shield throws the stare back, no wings",
@@ -65,6 +65,8 @@ public enum DragonKind {
     public final boolean wings, flies;
     /** The racial skills it can unlock. */
     final List<String> skills;
+    /** The skill only this birth has; a half-dragon's is the breath. */
+    String own() { return skills.stream().filter(x -> !PLAIN.skills.contains(x)).findFirst().orElse("dragon_breath"); }
     DragonKind(String title, int weight, int color, double armor, double toughness, double health, double strength, double size, double speed, boolean wings, boolean flies, String power, String weakness, String... skills) {
         this.title = title; this.weight = weight; this.color = color; this.armor = armor; this.toughness = toughness; this.health = health; this.strength = strength;
         this.size = size; this.speed = speed; this.wings = wings; this.flies = flies; this.power = power; this.weakness = weakness; this.skills = List.of(skills);
@@ -78,7 +80,7 @@ public enum DragonKind {
     /** "a wyvern", for sentences. */
     public String named() { return "a " + title.toLowerCase(Locale.ROOT); }
     /** What sets it apart, for {@link eternia.text.Emphasis}. */
-    public String traits() { return this == PLAIN ? "" : power + "\n{-" + weakness + "}\n"; }
+    public String traits() { return power + "\n" + (weakness.isEmpty() ? "" : "{-" + weakness + "}\n") + HumanKind.active(own()) + "\n"; }
 
     public static DragonKind of(String id) {
         for (var k : values()) if (k.id().equals(id)) return k;
@@ -211,6 +213,17 @@ public enum DragonKind {
                 var way = Vec3.directionFromRotation(0, p.getYRot());
                 CHARGES.put(p.getUUID(), new Charge(l.getGameTime() + 14, way, new java.util.HashSet<>()));
                 l.playSound(null, p.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.PLAYERS, .8f, 1.3f);
+            }
+            case "heads" -> {
+                if (of(p) != HYDRA) return;
+                var near = foes(p, 5).stream().sorted(java.util.Comparator.comparingDouble(t -> t.distanceToSqr(p))).limit(3).toList();
+                // Three bites whatever the number of foes: one alone gets all of them in one blow.
+                for (int i = 0; i < near.size(); i++) {
+                    var t = near.get(i); int bites = 3 / near.size() + (i < 3 % near.size() ? 1 : 0);
+                    if (t.hurtServer(l, p.damageSources().playerAttack(p), 5 * bites)) t.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0), p);
+                    l.sendParticles(ParticleTypes.CRIT, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 8 * bites, .3, .4, .3, .1);
+                }
+                l.playSound(null, p.blockPosition(), SoundEvents.EVOKER_FANGS_ATTACK, SoundSource.PLAYERS, 1f, .8f);
             }
             case "venom" -> {
                 if (of(p) != WYVERN) return;

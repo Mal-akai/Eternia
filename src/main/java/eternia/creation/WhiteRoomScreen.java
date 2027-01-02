@@ -263,7 +263,7 @@ public final class WhiteRoomScreen extends Screen {
         }
         if (dragon()) return "**YOU ARE A " + eternia.race.Lineage.subrace(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Lineage.dragon(race);
         if (beast()) { var beast = eternia.race.BeastKind.of(race.substring(race.lastIndexOf(':') + 1)); return "**YOU ARE " + beast.named().toUpperCase(java.util.Locale.ROOT) + "**\n" + beast.traits(); }
-        return race.equals("human") ? "**YOU ARE A HUMAN**\n" : "**YOU ARE " + eternia.race.Birth.name(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(race) + "\n";
+        return "**YOU ARE " + eternia.race.Birth.name(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(race) + "\n";
     }
 
     /** The question before the wheel, above everything there is to know about the body. */

@@ -78,7 +78,7 @@ public enum BeastKind {
     /** The race id with its birth, "beast:0:werewolf". */
     public String shown() { return RACE + ":0:" + id(); }
     public String named() { return this == MERFOLK || name().endsWith("FOLK") ? "one of the " + title.toLowerCase(Locale.ROOT) : "a " + title.toLowerCase(Locale.ROOT); }
-    public String traits() { return power + "\n{-" + weakness + "}\n"; }
+    public String traits() { return power + "\n{-" + weakness + "}\n" + HumanKind.active(skills.getFirst()) + "\n"; }
 
     /** The birth with this id, or null. */
     public static BeastKind of(String id) { for (var k : values()) if (k.id().equals(id)) return k; return null; }

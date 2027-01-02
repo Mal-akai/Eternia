@@ -21,7 +21,7 @@ final class EvolveCommand {
 
     static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("evolve").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-            .then(creatures().executes(c -> {
+            .then(births(creatures().executes(c -> {
                 int n = 0;
                 for (var e : EntityArgument.getEntities(c, "creatures")) {
                     if (!(e instanceof Mob m)) continue;
@@ -31,8 +31,10 @@ final class EvolveCommand {
                 int changed = n;
                 c.getSource().sendSuccess(() -> Component.literal(changed + " changed form"), true);
                 return changed;
-            }).then(race(Undeath.HUMAN)).then(race(Birth.ELF)).then(race(Birth.HALFLING)).then(race(DragonBlood.LIZARDFOLK)).then(race("dragon")).then(race(Vampire.VAMPIRE)).then(race(Undeath.GHOUL)).then(race(Undeath.SKELETON))));
+            }).then(race(DragonBlood.LIZARDFOLK)).then(race("dragon")).then(race(Vampire.VAMPIRE)).then(race(Undeath.GHOUL)).then(race(Undeath.SKELETON)))));
     }
+    /** Every birth of humankind is a word of its own. */
+    private static RequiredArgumentBuilder<CommandSourceStack, EntitySelector> births(RequiredArgumentBuilder<CommandSourceStack, EntitySelector> to) { for (var k : eternia.race.HumanKind.values()) to.then(race(k.id())); return to; }
 
     private static RequiredArgumentBuilder<CommandSourceStack, EntitySelector> creatures() { return Commands.argument("creatures", EntityArgument.entities()); }
 

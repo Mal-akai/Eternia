@@ -34,11 +34,13 @@ public final class RaceLook {
         if (p.getData(STYLE) != visible) p.setData(STYLE,visible);
     }
 
-    public static void register(IEventBus bus) { ATTACHMENTS.register(bus); }
+    public static void register(IEventBus bus) { ATTACHMENTS.register(bus); Face.register(bus); }
 
     /** Sends the look only when it changed. */
     static void update(ServerPlayer p, String race) {
         String now = Undeath.undead(race) || race.equals(Birth.ELF) || race.equals(Vampire.VAMPIRE) ? race : BeastKind.look(p);
+        var face = Face.on(p);
+        if (face != null) now = face.race();
         if (!now.equals(p.getData(TYPE))) p.setData(TYPE, now);
     }
 

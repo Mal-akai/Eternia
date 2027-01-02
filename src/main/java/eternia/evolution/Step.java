@@ -35,7 +35,9 @@ public record Step(String from, String to, String personTo, When when, double da
     }
 
     /** The step a player of {@code race} can take. */
-    public static Optional<Step> race(String race, When when) { return of(RACE + race, when); }
+    public static Optional<Step> race(String race, When when) { for (var s : ALL) if (s.when == when && takes(race, s)) return Optional.of(s); return Optional.empty(); }
+    /** Whether a player of {@code race} walks this step: one of their own race, or a human's for the births of humankind that have none. */
+    public static boolean takes(String race, Step s) { return s.from.equals(RACE + race) || s.from.equals("race:human") && eternia.race.Birth.humankind(race) && ALL.stream().noneMatch(o -> o.from.equals(RACE + race)); }
     /** The race this step leads to. */
     public String toRace() { return to.substring(RACE.length()); }
 

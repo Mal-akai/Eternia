@@ -103,7 +103,7 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
         }
         if (race.equals("demon")) for (int t = Demon.tier(p) + 1; t <= Demon.BARON; t++)
             meter(rows, "Tier " + t + ": " + Demon.NAMES[t], Demon.GAINS[t].replaceAll("\\*\\*|\\{[+-]|}", "") + " Devour Tao by killing.", Demon.essence(p), Demon.NEEDS[t], "essence");
-        for (Step s : Step.ALL) if (s.from().equals(Step.RACE + race)) {
+        for (Step s : Step.ALL) if (Step.takes(race, s)) {
             String name = Lineage.subrace(s.toRace());
             switch (s.when()) {
                 case HEARTS -> {

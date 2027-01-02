@@ -245,6 +245,14 @@ public final class Demon {
     private static String kindOf(String skill) { var d = Abilities.DATA_SKILLS.get(skill); return d != null && d.has("kind") ? d.get("kind").getAsString() : ""; }
 
     /** Every demon skill this demon has or can rise to, lowest tier first. */
+    /** The skill a demon is born with: its birth's own, or a low art for a demon without one. */
+    static String own(ServerPlayer p) { return own(kind(p)); }
+    static String own(DemonKind k) {
+        if (k == DemonKind.PLAIN) return "demon_art_hellspark";
+        if (k == DemonKind.DEVIL) return "demon_deal";
+        for (String id : Abilities.DATA_SKILLS.keySet()) if (kindOf(id).equals(k.id())) return id;
+        return "demon_art_hellspark";
+    }
     static List<String> skills(ServerPlayer p) {
         var out = new ArrayList<String>();
         for (String id : Abilities.DATA_SKILLS.keySet()) if (id.startsWith("demon_") && blood(p, id)) out.add(id);

@@ -7,6 +7,15 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# Beastkind, and nine ways to be human — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "anything animal should be beastkind", "humans need to still be human", "every race should have a passive and active ability". The lists and numbers are Claude's, not confirmed. Details: [BEASTKIND.md](BEASTKIND.md), [HUMANKIND.md](HUMANKIND.md).
+
+- **Beastkind is a fourth body to pick:** werewolf, merfolk, catfolk, bearfolk, hawkfolk, foxfolk, rabbitfolk, minotaur. Each has its own look, strength, weakness and two skills.
+- **Six new births for Humankind that look human:** dhampir, seer, aasimar, berserker, polymorph, nullborn.
+- **Every race has something it always does and a skill of its own from the first minute**, on a key already. That includes elves, halflings, plain humans, demons, hydras, vampires, ghouls and skeletons.
+- **Humanity's Wish is really random now:** every new human gets a different bonus skill, and can use it at once.
+
 # Nine ways to be born Dragonkind — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "i want to add more humankind races and dragon kind races". The list and numbers are Claude's, not confirmed. Details: [DRAGONKIND.md](DRAGONKIND.md).

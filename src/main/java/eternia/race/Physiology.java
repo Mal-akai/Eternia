@@ -37,7 +37,7 @@ import java.util.List;
  * <li><b>Demon Physiology</b>: five tiers from Cambion to Baron ({@link Demon}); Energy Body (far more mana, and it
  * refills fast); <b>Mana Is Life</b> (at 0 mana you lose health very fast, then die); Dematerialize (ghost form: physical
  * damage passes through you, magic hits twice as hard, and it drains mana); Mana Sense.</li>
- * <li><b>Elves and halflings</b>: humans born all mana or all body ({@link Birth}).</li>
+ * <li><b>Elves, halflings and the other births of humankind</b>: see {@link HumanKind}.</li>
  * <li><b>Lizardfolk</b>: humans being turned into half-dragons by the hearts they ate ({@link DragonBlood}).</li>
  * <li><b>Vampire</b>: elves who drank humankind's blood ({@link Vampire}).</li>
  * <li><b>Undead</b>: a human killed by a zombie rises as a ghoul, and may rot to a skeleton ({@link Undeath}).</li>
@@ -67,13 +67,14 @@ public final class Physiology {
         DragonForm.register();
         DragonKind.register();
         BeastKind.register();
+        HumanKind.register();
         Vampire.register();
         Demon.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) grant(p); });
     }
 
     /** Racial and Wish skills: never sold as scrolls or dropped as books. */
-    public static boolean intrinsic(String id) { return DRAGON_SKILLS.contains(id) || BeastKind.skill(id) || id.startsWith("demon_") || id.startsWith("wish_"); }
+    public static boolean intrinsic(String id) { return DRAGON_SKILLS.contains(id) || BeastKind.skill(id) || HumanKind.skill(id) || id.startsWith("demon_") || id.startsWith("wish_"); }
 
     public static String race(ServerPlayer p) { return eternia.artisans.PlayerPoints.journal(p).getStringOr("race", ""); }
     static CompoundTag d(ServerPlayer p) { return p.getPersistentData(); }
@@ -81,6 +82,7 @@ public final class Physiology {
     /** Assign the birth wish once. Additional skills are claimed in the Codex. */
     public static void grant(ServerPlayer p) {
         String r = race(p);
+        HumanKind.hand(p);
         if (Birth.humankind(r)) Wish.grant(p);
     }
 
@@ -101,28 +103,30 @@ public final class Physiology {
         DragonForm.tick(p, r);
         DragonKind.tick(p);
         BeastKind.tick(p);
+        HumanKind.tick(p);
         NaturalWings.tick(p);
     }
 
     public static void passives(ServerPlayer p, String r) {
-        boolean dragon = r.equals("dragon"), demon = r.equals("demon"), elf = r.equals(Birth.ELF), halfling = r.equals(Birth.HALFLING), lizard = r.equals(DragonBlood.LIZARDFOLK), vampire = r.equals(Vampire.VAMPIRE), scaled = DragonBlood.look(p, r) == DragonLook.SCALES;
+        boolean dragon = r.equals("dragon"), demon = r.equals("demon"), halfling = r.equals(Birth.HALFLING), lizard = r.equals(DragonBlood.LIZARDFOLK), vampire = r.equals(Vampire.VAMPIRE), scaled = DragonBlood.look(p, r) == DragonLook.SCALES;
         // Supplement the single body rank already granted at creation, including on existing saves.
         // Keep these outside the training budget and remove them automatically on race changes.
-        boolean human = Birth.humankind(r);
+        var born = HumanKind.of(r);
+        boolean human = born != null;
         int tier = Demon.tier(p);
         var kind = DragonKind.of(p);
         var beast = BeastKind.of(p);
         var deal = SoulDeal.gift(p);
         mod(p, eternia.power.Stats.ACCURACY, ACCURACY, human ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, eternia.power.Stats.CRIT_CHANCE, CRIT, human ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, eternia.power.Stats.DODGE, DODGE, demon ? 1.5 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, eternia.power.Stats.DODGE, DODGE, demon ? 1.5 : born == HumanKind.SEER ? 8 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ARMOR, ARMOR, dragon ? kind.armor : beast != null ? beast.armor : lizard ? 3 : scaled ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? kind.toughness : lizard ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? kind.health : beast != null ? beast.health : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0) + (demon ? 2 * (tier - 1) + (Demon.kind(p) == DemonKind.DIABLO ? 4 : 0) : 0), AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? kind.strength : beast != null ? beast.strength : halfling ? 2 : elf ? -.5 : lizard ? 1.5 : vampire ? 3 : demon && Demon.kind(p) == DemonKind.DIABLO ? 1 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? kind.health : beast != null ? beast.health : human ? born.health : r.equals(Undeath.SKELETON) ? -4 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0) + (demon ? 2 * (tier - 1) + (Demon.kind(p) == DemonKind.DIABLO ? 4 : 0) : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? kind.strength : beast != null ? beast.strength : human ? born.strength : lizard ? 1.5 : vampire ? 3 : demon && Demon.kind(p) == DemonKind.DIABLO ? 1 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.SCALE, SIZE, dragon ? kind.size : beast != null ? beast.size : halfling ? -.3 : lizard ? .06 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? Demon.MANA[tier] - 1 : elf || halfling ? Birth.mana(r) - 1 : vampire ? Birth.mana(Birth.ELF) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, eternia.power.Stats.MAX_STAMINA, STAMINA, elf || halfling ? Birth.stamina(r) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? Demon.MANA[tier] - 1 : human ? born.mana - 1 : vampire ? Birth.mana(Birth.ELF) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, eternia.power.Stats.MAX_STAMINA, STAMINA, human ? born.stamina - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, Attributes.MOVEMENT_SPEED, SPEED, dragon ? kind.speed : beast != null ? beast.speed : demon ? .025 : halfling ? .1 : vampire ? .15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, Attributes.MAX_HEALTH, DEAL_HEALTH, deal == SoulDeal.Gift.VIGOR ? 6 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ATTACK_DAMAGE, DEAL_MIGHT, deal == SoulDeal.Gift.MIGHT ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
@@ -258,7 +262,7 @@ public final class Physiology {
                     t.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0, false, false));
                 p.sendSystemMessage(Component.literal("You feel every spark of mana nearby.").withStyle(ChatFormatting.DARK_PURPLE), true);
             }
-            default -> { if (what.startsWith("beast/")) BeastKind.act(p, what.substring(6)); else DragonKind.act(p, what); }
+            default -> { if (what.startsWith("human/")) HumanKind.act(p, what.substring(6)); else if (what.startsWith("beast/")) BeastKind.act(p, what.substring(6)); else DragonKind.act(p, what); }
         }
     }
 

@@ -296,8 +296,8 @@ public final class Creation {
         if (kind != null) return "{+You are now " + kind.named() + ".}";   // a demon still in the White Room
         String birth = eternia.race.Birth.again(p, made);
         if (made) eternia.progress.Progress.sync(p);
-        String result = "You are now " + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + ".";   // no message: the wheel is still turning
-        return "{+" + result + "}" + (birth.equals("human") ? "" : "\n" + eternia.race.Birth.traits(birth));
+        String result = "You are now " + eternia.race.Birth.name(birth) + ".";   // no message: the wheel is still turning
+        return "{+" + result + "}\n" + eternia.race.Birth.traits(birth);
     }
 
     /** Launch test, once the test character is made: a paid race reroll changes the race and nothing else. */
@@ -335,7 +335,7 @@ public final class Creation {
             return "race reroll OK " + races;
         } finally {
             inv.setItem(0, before);
-            j.putInt("leaning", 50);
+            eternia.race.Birth.offer(p, "human");
             eternia.race.Birth.give(p, "human");
         }
     }

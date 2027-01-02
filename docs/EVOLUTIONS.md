@@ -45,7 +45,7 @@ Creepers don't join in, and nobody challenges something with more than twice its
 
 | From | To | When |
 |---|---|---|
-| Human, elf, halfling | **Ghoul** | Killed by a zombie of any kind, a ghoul, or a ghoul player. A villager's odds: never on Easy, half the time on Normal, always on Hard |
+| Any birth of humankind | **Ghoul** | Killed by a zombie of any kind, a ghoul, or a ghoul player. A villager's odds: never on Easy, half the time on Normal, always on Hard |
 | Ghoul | Skeleton | 3 Minecraft days of play (an hour) without meat or a kill; it is warned a day before |
 | Skeleton | Ghoul | 5 seconds after any Regeneration |
 | Ghoul | What they were born as | A minute after eating a golden apple with Weakness |
@@ -57,11 +57,11 @@ Creepers don't join in, and nobody challenges something with more than twice its
 - **What stays:** abilities, skills, points and the Wish. Humankind's double mastery is lost until they are human again.
 - **Only humankind turns.** Half-dragons and half-demons can't be infected.
 - **Look:** a ghoul keeps the player's own skin under dead flesh; a skeleton is bones (`tools/generate_undead_players.py`).
-- **Testing:** `/evolve <players> ghoul`, `skeleton`, `human`, `elf`, `halfling`, `lizardfolk`, `dragon` or `vampire`.
+- **Testing:** `/evolve <players> ghoul`, `skeleton`, `human`, `elf` (or another birth of [Humankind](HUMANKIND.md)), `lizardfolk`, `dragon` or `vampire`.
 
 ## Born different: elves and halflings
 
-"Humans born with absurd amounts of mana compared to physical points [...] they are an elf. [...] Halflings being the opposite" (GOD/Noxys). Code: `eternia.race.Birth`. Nobody picks them. Each soul rolls a d100 leaning: **1 to 12 is a halfling, 89 to 100 an elf** ("lets make it like 10-15"). The White Room shows it on the **race wheel** after the player confirms Humankind. Only the paid race reroll spins it again. Existing characters stay human.
+"Humans born with absurd amounts of mana compared to physical points [...] they are an elf. [...] Halflings being the opposite" (GOD/Noxys). Code: `eternia.race.Birth`. Nobody picks them. **12 in 100 souls are halflings and 12 are elves** ("lets make it like 10-15"). The White Room shows it on the **race wheel** after the player confirms Humankind. Only the paid race reroll spins it again. Existing characters stay human.
 
 | | Elf | Halfling |
 |---|---|---|
@@ -76,7 +76,7 @@ Both are humankind: they keep the Wish and the double mastery. Mana and stamina 
 
 ## Turning into a dragon
 
-"Eating a set amount of dragon hearts or eating a certain tier of heart the dragons magic starts to take over and convert your body which does give you dragon magic" (GOD/Noxys). Code: `eternia.race.DragonBlood`. Works on humans, elves and halflings.
+"Eating a set amount of dragon hearts or eating a certain tier of heart the dragons magic starts to take over and convert your body which does give you dragon magic" (GOD/Noxys). Code: `eternia.race.DragonBlood`. Works on every birth of humankind.
 
 A heart is worth 1, 3 or 8 by the age of its dragon (the third, fourth and fifth age; younger ones leave no heart). The tooltip says which. Hearts set how far the change can go, and the body follows at 8 hearts per hour of play, so the whole change takes three Minecraft days. Eating more is the only way further, and nothing undoes it.
 
