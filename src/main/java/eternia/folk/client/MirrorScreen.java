@@ -185,6 +185,7 @@ public final class MirrorScreen extends Screen {
     private static String shows(String race) {
         return switch (Lineage.base(race)) {
             case "dragon" -> "Your {+scales, horns, wings and tail} grow over the skin you choose.";
+            case "beast" -> "Your {+animal parts} grow over the skin you choose.";
             case "demon" -> "{+Marks} cover the skin you choose, more with every tier.";
             case "elf" -> "Your {+long ears} take the colour of your skin.";
             case "vampire" -> "A {+pale shade} lies over your skin, and your ears are long.";

@@ -14,7 +14,9 @@ public final class FirstBreath {
         new Kind("demon", "Demonkind", 0, "{++7.5% speed}\n{++2 dodge}",
             "Your reflection opens its eyes before you do. It looks past you, toward the movement beneath the water.\n\nDemonkind learned to take Tao from prey. Your first advantage is controlling when a pursuit begins and ends."),
         new Kind("dragon", "Dragonkind", 3, "{++6 armor}",
-            "You feel the air move before you hear the wings. High above you, an older dragon crosses the sun.\n\nYou begin young. A downbeat can carry you across a gap. Sustained flight and an elder’s strength are still beyond you.")
+            "You feel the air move before you hear the wings. High above you, an older dragon crosses the sun.\n\nYou begin young. A downbeat can carry you across a gap. Sustained flight and an elder’s strength are still beyond you."),
+        new Kind("beast", "Beastkind", 1, "{+Higher jumps}\n{+Falls hurt less}",
+            "You smell the water before you see it. Your reflection has your face, and ears that turn on their own.\n\nBeastkind are half animal and half human from birth. Two natures share one body, and they seldom argue about when to run.")
     );
 
     /** The three skills a new soul tries once each: its body's technique, its gift and its background's scroll. */
@@ -27,6 +29,7 @@ public final class FirstBreath {
             case "human" -> "field_knock";
             case "dragon" -> "field_kiln";
             case "demon" -> "field_switchback";
+            case "beast" -> "field_trail";
             default -> "";
         };
     }

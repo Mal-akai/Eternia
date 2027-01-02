@@ -342,6 +342,7 @@ public final class Smoke {
             LOG.info("Eternia smoke: {}", eternia.progress.AscensionTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.race.DragonFormTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.race.DragonKindTest.test(e.getServer().overworld()));
+            LOG.info("Eternia smoke: {}", eternia.race.BeastKindTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.race.DemonTest.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", eternia.power.KeptHealth.test(e.getServer().overworld()));
             LOG.info("Eternia smoke: {}", MessageTest.result());

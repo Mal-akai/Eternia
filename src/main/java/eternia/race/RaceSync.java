@@ -69,6 +69,7 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
         String wish = j.getStringOr("wishSkill","");
         if (Birth.born(p) && wish.startsWith("wish_")) ids.add(wish);
         if (race.equals("dragon")) ids.addAll(DragonKind.of(p).skills);
+        else if (BeastKind.of(p) != null) ids.addAll(BeastKind.of(p).skills);
         else if (race.equals("demon")) ids.addAll(Demon.skills(p));
         else if (race.equals(DragonBlood.LIZARDFOLK)) ids.addAll(DragonBlood.LIZARD_SKILLS);
         else if (DragonBlood.look(p,race) == DragonLook.SCALES) ids.addAll(DragonBlood.SCALE_SKILLS);

@@ -78,7 +78,7 @@ public final class Kin extends SavedData {
             boolean small = !teen(); return new Look(l.skin(), l.hair() == 6 ? 0 : l.hair(), l.colour(), l.eyes(), 0, small ? Look.suit((id & 1) == 0 ? "tunic" : "gown") : l.suit(), l.dye(), l.ears(), 0).pack();
         }
         public long face() { return seen() & 0xffffffffL | (long) genes << 32; }
-        String marks() { return race.equals("dragon") || race.equals("demon") ? race + ":" + eternia.race.Blood.element(blood) : ""; }
+        String marks() { return race.equals("dragon") || race.equals("demon") || race.equals("beast") ? race + ":" + eternia.race.Blood.element(blood) : ""; }
 
         private Person() {}
         private Person(CompoundTag t) {
@@ -164,7 +164,7 @@ public final class Kin extends SavedData {
         me.name = Self.name(p); me.account = p.getGameProfile().name(); me.genes = self.genes();
         if (self.look() >= 0) me.look = self.look();
         if (Trait.valid(self.traits())) me.traits = self.traits();
-        String race = Physiology.race(p); me.race = race.equals("dragon") || race.equals("demon") || Birth.humankind(race) ? race : Birth.as(p);
+        String race = Physiology.race(p); me.race = race.equals("dragon") || race.equals("demon") || race.equals("beast") || Birth.humankind(race) ? race : Birth.as(p);
         me.blood = eternia.race.Blood.of(p); me.size = me.race.equals("halfling") || eternia.race.Blood.kind(me.blood) == eternia.race.DragonKind.KOBOLD ? .75 : 1;
         k.setDirty();
         return me;
@@ -219,6 +219,6 @@ public final class Kin extends SavedData {
     }
 
     static String race(Person p) {
-        return switch (p.race) { case "dragon" -> eternia.race.Blood.kind(p.blood).title.toLowerCase(Locale.ROOT); case "demon" -> p.blood.isEmpty() ? "demon" : p.blood.toLowerCase(Locale.ROOT); default -> p.race; };
+        return switch (p.race) { case "dragon" -> eternia.race.Blood.kind(p.blood).title.toLowerCase(Locale.ROOT); case "beast" -> eternia.race.BeastKind.of(p.blood) == null ? "beastkind" : eternia.race.BeastKind.of(p.blood).title.toLowerCase(Locale.ROOT); case "demon" -> p.blood.isEmpty() ? "demon" : p.blood.toLowerCase(Locale.ROOT); default -> p.race; };
     }
 }

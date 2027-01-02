@@ -14,6 +14,7 @@ public final class Lineage {
             case "" -> "Unassigned";
             case "dragon" -> "Dragonkind";
             case "demon" -> "Demonkind";
+            case "beast" -> "Beastkind";
             case Undeath.GHOUL, Undeath.SKELETON -> "Undead";
             default -> "Humankind";
         };
@@ -27,6 +28,7 @@ public final class Lineage {
 
     public static String subrace(String race) {
         if (race.startsWith("dragon:")) return dragonKind(race).title;
+        if (race.startsWith("beast:")) return beastKind(race).title;
         if (race.startsWith("demon:0:")) { String s = parts(race)[2]; return Character.toUpperCase(s.charAt(0)) + s.substring(1); }   // a birth in a list, without a tier
         if (base(race).equals("demon")) {
             var kind = kind(race);
@@ -53,8 +55,12 @@ public final class Lineage {
     /** What a Dragonkind birth gives, or nothing for plain half-dragons and other races. */
     public static String dragon(String race) { return base(race).equals("dragon") ? dragonKind(race).traits() : ""; }
 
-    /** Subraces a White Room choice ("human", "demon" or "dragon") can be born as. */
-    public static List<String> births(String kind) { return kind.equals("human") ? HUMANKIND : kind.equals("demon") ? DEMONKIND : Births.chances("dragon").keySet().stream().map(id -> DragonKind.of(id).shown()).toList(); }
+    private static BeastKind beastKind(String race) { var k = BeastKind.of(parts(race)[2]); return k == null ? BeastKind.WEREWOLF : k; }
+    /** What a Beastkind birth gives, or nothing for other races. */
+    public static String beast(String race) { return base(race).equals("beast") ? beastKind(race).traits() : ""; }
+
+    /** Subraces a White Room choice ("human", "demon", "dragon" or "beast") can be born as. */
+    public static List<String> births(String kind) { return kind.equals("human") ? HUMANKIND : kind.equals("demon") ? DEMONKIND : kind.equals("beast") ? Births.chances(kind).keySet().stream().map(id -> BeastKind.of(id).shown()).toList() : Births.chances("dragon").keySet().stream().map(id -> DragonKind.of(id).shown()).toList(); }
     private static final List<String> DEMONKIND = List.of("demon", "demon:0:djinn", "demon:0:fae", "demon:0:devil", "demon:0:diablo", "demon:0:virtue", "demon:0:sin");
 
     /** One part of the wheel a new soul spins: where it starts and how wide it is, out of 100. */
@@ -74,7 +80,8 @@ public final class Lineage {
             add(out, "Devil", DemonKind.COMMON_ODDS, 0xffb03a34);
             add(out, "Diablo", DemonKind.COMMON_ODDS, 0xffb5703a);
             add(out, "Cambion", 100 - DemonKind.LEGEND - 4 * DemonKind.COMMON_ODDS, 0xff7a5590);
-        } else for (var e : Births.chances("dragon").entrySet()) { var k = DragonKind.of(e.getKey()); add(out, k.title, e.getValue(), k.color); }
+        } else if (kind.equals("beast")) for (var e : Births.chances(kind).entrySet()) { var k = BeastKind.of(e.getKey()); add(out, k.title, e.getValue(), k.color); }
+        else for (var e : Births.chances("dragon").entrySet()) { var k = DragonKind.of(e.getKey()); add(out, k.title, e.getValue(), k.color); }
         return out;
     }
     private static void add(List<Slice> out, String name, int percent, int color) {
@@ -109,6 +116,11 @@ public final class Lineage {
                 out.append("\n**The 7 ").append(f == DemonKind.Family.SIN ? "Sins" : "Virtues").append(":** ").append(String.join(", ", DemonKind.family(f).stream().map(k -> k.title).toList()));
             out.append("\n\n**TIERS YOU RISE THROUGH BY KILLING**");
             for (int t = Demon.CAMBION; t <= Demon.BARON; t++) out.append("\n**").append(t).append(" ").append(Demon.NAMES[t]).append(":** ").append(Demon.GAINS[t].replace("**", ""));
+            return out.toString();
+        }
+        if (kind.equals("beast")) {
+            var out = new StringBuilder("**WHAT YOU CAN BE BORN AS**\n").append(BeastKind.odds());
+            for (String id : Births.chances(kind).keySet()) { var k = BeastKind.of(id); out.append("\n**").append(k.title).append(":** ").append(k.power).append(". {-").append(k.weakness).append("}"); }
             return out.toString();
         }
         if (!kind.equals("human")) {

@@ -82,7 +82,7 @@ public final class DragonBlood {
         String race = Physiology.race(p);
         if (!open(race)) {
             if (Undeath.undead(race)) say(p, "{-Nothing happens.} You have to be alive for a heart to change you.");
-            else if (race.equals("demon")) say(p, "{-Nothing happens.} Only humankind can be changed by a heart.");
+            else if (race.equals("demon") || race.equals(BeastKind.RACE)) say(p, "{-Nothing happens.} Only humankind can be changed by a heart.");
             return;
         }
         var j = PlayerPoints.journal(p);

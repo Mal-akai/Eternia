@@ -81,6 +81,33 @@
       ]
     },
     {
+      "id": "birth_beast",
+      "name": "Animal Instinct",
+      "desc": "Gain speed II and strength for 5s. Chase, or run.",
+      "fuel": "STAMINA",
+      "stamina": 16,
+      "cost": 16,
+      "cd": 22,
+      "target": "self",
+      "range": 0,
+      "radius": 0,
+      "theme": "PHYSICAL",
+      "do": [
+        [
+          "self",
+          "minecraft:speed",
+          5,
+          1
+        ],
+        [
+          "self",
+          "minecraft:strength",
+          5,
+          0
+        ]
+      ]
+    },
+    {
       "id": "field_tuck",
       "name": "Tuck and Roll",
       "desc": "Brace for 2s and slow your descent for 4s.",
