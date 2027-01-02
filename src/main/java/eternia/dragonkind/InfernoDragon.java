@@ -117,6 +117,12 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     @Override public void stopSeenByPlayer(ServerPlayer player) { super.stopSeenByPlayer(player); boss.removePlayer(player); }
     private static final EntityDataAccessor<String> ART=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> TIER=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
+    /** Client only: a grown dragon of this element that stands in no world, for its picture in the Codex. */
+    public static InfernoDragon portrait(net.minecraft.world.level.Level level,TaoAffinity element){
+        var d=new InfernoDragon(Dragonkind.INFERNO.get(),level);
+        d.entityData.set(ART,element.id);d.entityData.set(TIER,2);d.setBody(Body.REAVER);
+        return d;
+    }
     String geometry(){int n=entityData.get(TIER);return art()+(entityData.get(RARE)&&SPECIES.contains(art())?"_rare":"")+(femaleForm()?"_female":"")+(n>0&&SPECIES.contains(art())?"_"+n:"");}
     Species profile=live.get("inferno");
     final Brood life=new Brood();

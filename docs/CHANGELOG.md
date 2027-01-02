@@ -30,6 +30,17 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Ten sets of armour**, one from each boss of the land: 40 pieces with hats, collars and shoulders you can see. **All four pieces** of a set give you its trick: straw that takes a hit for you, a frog's jump, spines that prick back, a hood that sees in the dark, and more.
 - **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
 
+# Creature discovery and a Codex in two halves — 1 Jan 2027
+
+Author: Claude. Requested by GOD: every mob and boss listed, "blacked out until the player discovers it", and a Codex that is "not just a list of things". How it works: [DISCOVERY.md](DISCOVERY.md).
+
+- **Discovery** takes the place of the Bestiary. Every creature is a card with a **black shape** until you have met it: 225 of them.
+- **Look at a creature from close by**, or beat it, and its page opens: a moving picture, health, damage, home, mood, how to beat it, and how many you have beaten.
+- **Click a black shape** to read where to look for it.
+- **Minecraft's own creatures have pages too**, 82 new ones, and so do the people of the cities, the Xenari, rune golems, Goldie and the Reaper.
+- **The Codex has two tabs.** **Player**: Character, Racial, Skills, Spells, Soul Tree, Soul. **Library**: Guide, Discovery, World, Science.
+- **New characters start with an empty Discovery page**, and a death keeps it.
+
 # Bosses have levels, 1 to 100 — 1 Jan 2027
 
 Author: Claude. Requested by GOD: bosses must be tough, each new one stronger, and worth it. Everything about it: [BOSSES.md](BOSSES.md#the-ladder).

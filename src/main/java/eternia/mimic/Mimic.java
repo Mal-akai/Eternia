@@ -90,6 +90,8 @@ public class Mimic extends PathfinderMob implements Animated {
     public Act act() { return Act.values()[entityData.get(ACT)]; }
     void act(Act a) { entityData.set(ACT, a.ordinal()); actTicks = 0; }
     /** Opening, closing or sitting still as a box: it does not move, look around or pick targets. */
+    /** Looks like a box right now. */
+    public boolean hides() { return boxed(); }
     boolean boxed() { var a = act(); return a == Act.UNFOLD || a == Act.FOLD || a == Act.FOLDED; }
 
     @Override public void tick() {

@@ -135,6 +135,8 @@ public final class Playtest {
         tool(root, "level1", p -> { PlayerPoints.journal(p).putInt("packageMastery", 0); PlayerPoints.save(p); Progress.sync(p); return "Your ability is level **1** again."; });
         tool(root, "flight", p -> PlaytestRace.trainFlight(p) ? "Flight fully trained. Open your wings with **Dragon Wings**." : "!Only half-dragons train flight.");
         tool(root, "dragon", p -> PlaytestRace.dragon(p) ? "Roar." : "!There is no room for a dragon here.");
+        tool(root, "discover", p -> "Discovered **" + eternia.codex.Discovery.all(p) + "** more creatures.");
+        tool(root, "undiscover", p -> { eternia.codex.Discovery.forget(p); return "Every creature is a secret again."; });
         tool(root, "creatures", p -> "Removed **" + creatures(p) + "** creatures.");
         tool(root, "dummy", Playtest::dummy);
         tool(root, "star", p -> eternia.forging.Forging.star(p) ? "A star is falling." : "!No open natural ground within 48 blocks, or a star is already falling.");
