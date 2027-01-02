@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "OO",
+    "OS",
+    " S"
+  ],
+  "key": {
+    "O": "eternia:stubborn_oak",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:door_prize",
+    "count": 1
+  }
+}

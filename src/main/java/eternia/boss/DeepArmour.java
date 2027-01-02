@@ -146,6 +146,25 @@ final class DeepArmour {
         wear("white_dwarf", "You are the centre of something.", new BossArmour.Trick("Your hits do 8% more for every foe", "within 8 blocks, up to 24%.") {
             @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return amount * (1 + .08f * (float) Math.min(3, BossItem.foes(p, 8).stream().filter(e -> !(e instanceof Prop)).count())); }
         });
+        wear("minor_inconvenience", "Safety first. Yours, not theirs.", new BossArmour.Trick("In the dark you see everything, and your hits", "do 10% more to whoever stands in it.") {
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { if (w.getMaxLocalRawBrightness(p.blockPosition()) < 8) quiet(p, MobEffects.NIGHT_VISION, 0); }
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return w.getMaxLocalRawBrightness(foe.blockPosition()) < 8 ? amount * 1.1f : amount; }
+        });
+        wear("knock_knock", "Please use the other entrance.", new BossArmour.Trick("Every 8 seconds the door is shut:", "the next hit on you does 50% less.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.getEntity() == null || source.getEntity() == p || !ready(p, "door", 160)) return amount; DeepGear.sound(w, p, SoundEvents.WOODEN_DOOR_CLOSE, 1.2f, .8f); return amount * .5f; }
+        });
+        wear("magnetic_personality", "Keep away from compasses.", new BossArmour.Trick("Arrows and other shots bend away: 60% less damage.", "Nothing knocks you back.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.isDirect() || !(source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile)) return amount; w.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 1, p.getZ(), 12, .5, .6, .5, .1); return amount * .4f; }
+            @Override protected boolean steady() { return true; }
+        });
+        wear("wax_poetic", "Dry clean only. Do not iron. Do not light.", new BossArmour.Trick("Your full hits leave wax: the foe is slow for 2 seconds,", "and hits on slowed foes do 12% more.") {
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) {
+                boolean slow = foe.hasEffect(MobEffects.SLOWNESS); if (full) { foe.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, foe instanceof net.minecraft.world.entity.player.Player ? 20 : 40, 0, false, true), p); w.sendParticles(ParticleTypes.FALLING_HONEY, foe.getX(), foe.getY() + 1.2, foe.getZ(), 8, .3, .3, .3, 0); } return slow ? amount * 1.12f : amount;
+            }
+        });
+        wear("loophole", "Billed by the second.", new BossArmour.Trick("Every 20 seconds one hit on you", "goes in at the front and out at the back.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.getEntity() == null || source.getEntity() == p || !ready(p, "hole", 400)) return amount; w.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX(), p.getY() + 1, p.getZ(), 30, .2, .3, .2, .1); DeepGear.sound(w, p, SoundEvents.ENDERMAN_TELEPORT, 1, 1.5f); return 0; }
+        });
     }
 
     private static boolean sees(LivingEntity e, Vec3 at) { return Vec3.directionFromRotation(0, e.getYHeadRot()).dot(at.subtract(e.position()).multiply(1, 0, 1).normalize()) > .2; }

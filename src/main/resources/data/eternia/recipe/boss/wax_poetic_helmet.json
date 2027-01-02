@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:vintage_wax",
+    "S": "eternia:velvet_wick",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:wax_poetic_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:stubborn_oak",
+    "S": "eternia:creaky_hinge",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:knock_knock_chestplate",
+    "count": 1
+  }
+}

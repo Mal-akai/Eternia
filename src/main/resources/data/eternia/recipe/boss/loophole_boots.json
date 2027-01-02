@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:loose_ends",
+    "S": "eternia:bent_glass"
+  },
+  "result": {
+    "id": "eternia:loophole_boots",
+    "count": 1
+  }
+}

@@ -8,6 +8,17 @@ Author: Claude. Requested by GOD: bosses that are tough and worth it. Everything
 - **Proteus, All of the Above** (level 98). A crab, a shark and an eel. **Strike him as he changes back**.
 - **28 new items and four sets of armour** (16 pieces).
 
+# A kobold, a door, a magnet, a candle and a lawyer — 2 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last. These five fill the gaps in the ladder of the caves, the Nether and the End. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Minor Inconvenience, level 3** (caves). It can't stand light. **Place a torch beside it.**
+- **Knock Knock, level 11** (caves). A door with very long arms. When it opens, **right-click to slam it**.
+- **Magnetic Personality, level 23** (deep caves). You are **plus or minus**, and so is he. Hit a **switch** to change yours.
+- **Wax Poetic, level 35** (the Nether). Before his big verse, **step into the wax** on the floor.
+- **Loophole, level 55** (the End). Get the **blue hole** between you and his beam: it hits him instead.
+- **30 new items** and **five more sets of armour**, 20 pieces.
+
 # The last five bosses of the land, and the hardest — 1 Jan 2027
 
 Author: Claude. Requested by GOD: bosses must be tough, each one stronger than the last, and worth it. Everything about them: [BOSSES.md](BOSSES.md).
