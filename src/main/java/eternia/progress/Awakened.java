@@ -44,7 +44,7 @@ public final class Awakened {
     }
 
     static void join(EntityJoinLevelEvent e) {
-        if (e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Mob m) || !(m instanceof Enemy) || m instanceof eternia.mythical.MythicalBeast || eternia.boss.Bosses.is(m)) return; // a mythical beast has its own soul
+        if (e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Mob m) || !(m instanceof Enemy) || m instanceof eternia.mythical.MythicalBeast || eternia.boss.Bosses.is(m) || m instanceof eternia.boss.Henchman) return; // a mythical beast has its own soul
         var data = m.getPersistentData();
         if (data.contains(TAG)) return;
         int roll = level.getRandom().nextInt(1000), acc = 0;

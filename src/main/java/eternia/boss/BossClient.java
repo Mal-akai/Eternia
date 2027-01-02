@@ -12,6 +12,7 @@ final class BossClient {
     static void install(IEventBus bus) {
         bus.addListener((EntityRenderersEvent.RegisterRenderers e) -> {
             e.registerEntityRenderer(Bosses.RENTFREE.get(), ctx -> new GeoRenderer<>(ctx, 1.8f));
+            Henchman.TYPES.values().forEach(t -> e.registerEntityRenderer(t.get(), ctx -> new GeoRenderer<>(ctx, .5f)));
             BossSpec.each(b -> e.registerEntityRenderer(b.type.get(), ctx -> new GeoRenderer<>(ctx, b.shadow)));
             BossSpec.PROPS.values().forEach(p -> e.registerEntityRenderer(p.type().get(), ctx -> new GeoRenderer<>(ctx, .6f)));
             // Whoever is inside a Mobile Home still has to see out.

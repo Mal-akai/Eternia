@@ -1,3 +1,21 @@
+# Reply All: three bosses in a row — 2 Jan 2027
+
+Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. This challenge is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Reply All".
+
+- **Write `Everybody` on three Strongly Worded Letters:** three bosses come, **one after another**, each **stronger than the last**. They come angry, and there are only **10 seconds** between them.
+- **Beat all three for a big prize:** points, God Coins and a better satchel, on top of what each boss pays. In full **once for every 20 levels**.
+- **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
+- **If nobody is left to fight, it is over.** The next letter waits **an hour**.
+
+# The bosses have staff now: eight henchmen — 2 Jan 2027
+
+Author: Claude. Requested by GOD: lots of content around the bosses. The henchmen are Claude's idea, not confirmed by GOD. How they work: [BOSSES.md](BOSSES.md), "Henchmen".
+
+- **Eight small guards** roam where bosses live: a Bouncer, a Paparazzo, a Roadie, a Lifeguard, an Ice Breaker, an Understudy, a Pit Boss and a Stage Hand. **Their name tag says whom they work for.**
+- **Each has one trick,** and each trick teaches something: get behind it, look away, jump, keep moving.
+- They leave **1 or 2 things their boss is made of**, and sometimes a **letter that calls that boss**.
+- They are as strong as their boss asks for, and only those **near your level** turn up. They have a part of their own in the Codex.
+
 # A letter that calls a boss — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses that are worth fighting. The letter is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Calling a boss".

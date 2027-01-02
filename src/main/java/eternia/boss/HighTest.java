@@ -66,8 +66,10 @@ final class HighTest {
         foe.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5 + z, 0, 0); w.addFreshEntity(foe); return foe;
     }
     private static void blow(ServerLevel w, Boss b, LivingEntity by, float much) { b.damageCooldownTime = 0; b.hurtServer(w, w.damageSources().mobAttack(by), much); }
+    /** A charge can carry it over the edge of this small floor in the sky, and then it never comes back to fight: about 1 fight in 200. */
+    private static void ashore(Boss b) { if (b.getY() < b.den.y - 3) { b.snapTo(b.den.x, b.den.y, b.den.z, b.getYRot(), 0); b.setDeltaMovement(Vec3.ZERO); } }
     /** Lets it fight until this is so. */
-    private static int until(Boss b, LivingEntity foe, int most, java.util.function.BooleanSupplier so) { int n = 0; while (!so.getAsBoolean() && n++ < most) { b.setLastHurtByMob(foe); foe.tickCount++; run(b); foe.damageCooldownTime = 0; if (foe.getHealth() < 500) foe.setHealth(1000); } return n > most ? -1 : n; }
+    private static int until(Boss b, LivingEntity foe, int most, java.util.function.BooleanSupplier so) { int n = 0; while (!so.getAsBoolean() && n++ < most) { b.setLastHurtByMob(foe); foe.tickCount++; run(b); ashore(b); foe.damageCooldownTime = 0; if (foe.getHealth() < 500) foe.setHealth(1000); } return n > most ? -1 : n; }
     /** Plays for a while and says which of its moves it used, and that none of them did too much. */
     private static String spar(ServerLevel w, Boss b, LivingEntity foe, int ticks) {
         var used = new java.util.TreeSet<String>(); float worst = 0;

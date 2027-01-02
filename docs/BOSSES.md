@@ -417,6 +417,42 @@ The **Strongly Worded Letter** (`eternia.boss.Letter`) calls a boss to whoever s
 
 Price, wait and distances are Claude's and *provisional*.
 
+## Reply All: three bosses in a row
+
+**Write `Everybody` on three Strongly Worded Letters** and right-click outside (`eternia.boss.Rush`). Three bosses come, **one after another**, each of a **higher level** than the last.
+
+- **How strong:** the last one is the boss nearest your own level, the other two are weaker, up to 20 levels below it. `Everybody 60` asks for a last boss near level 60 instead, for a harder or an easier evening. Bosses that swim stay at home.
+- **No rest:** they come already angry. The next one is there **10 seconds** after the last fell, and a bar counts down to it.
+- **Nobody may give up:** when nobody is left to fight, the boss mends and the rush is **over**. What the beaten ones paid is yours, but there is no big prize. Friends can take turns: whoever falls may run back while another one holds out.
+- **The big prize** comes on top of what each boss pays, for everybody who fought **all three**: the **points** of a first win over the last boss, **one God Coin more** than it pays, and a **satchel one tier better**. It is paid in full once for each 20 levels (1 to 20, 21 to 40 and so on), after that a third of the points, no coins and a lesser satchel. The first group of a world to do it in each of those is remembered in its chronicle.
+- **The price:** three letters, and three days (an hour) until the next letter for whoever wrote it and everybody who fought. So it never brings more bosses than single letters do.
+- A restart of the server ends a rush; the boss that is there stays. Operators: `/boss rush <level>` starts one without letters.
+
+Names and numbers are Claude's and *provisional*.
+
+## Henchmen
+
+Bosses have staff (`eternia.boss.Henchman`). One or two of them roam where a boss itself could turn up, and their name tag says whom they work for: "Lv 24 Paparazzo, works for Deadbolt". So a player learns which bosses are about, and what their fights ask for.
+
+| Henchman | Where | Its trick | What to do |
+| --- | --- | --- | --- |
+| **Bouncer**, a rhino in a dinner jacket | grassland, forests | takes 80% less from the front; charges along a line | get behind him; step aside, and he trips |
+| **Paparazzo**, a camera in a trench coat | ruins, around cities | a flash that hurts and blinds whoever looks into it | look away, and its film jams |
+| **Roadie**, a yak with an amplifier | hills, mountains, thunderstorms | two rings of noise along the floor | jump |
+| **Lifeguard**, a pelican | beaches, river banks | a ring buoy along a line that pulls you to him | step out of the line |
+| **Ice Breaker**, an arctic fox with a drill | snow and ice | cracks the ground three times where you stand, and slows | keep moving |
+| **Understudy**, a mole with a mask | caves | plays dead at half health and gets up with 40% more | keep hitting: 100% more harm while it lies there |
+| **Pit Boss**, an imp | the Nether | as many circles of fire as his die shows | leave the circles; on a one he falls over |
+| **Stage Hand**, a hand | the End | follows you from above and claps down | run when the circle stops |
+
+- **Strength** follows from the level of the boss: about 8% of its health and half its attack. Only staff of bosses from 15 levels below the player to 5 above turn up, and those of the boss the Guild wants more often.
+- **Loot:** 1 or 2 materials of the boss, which is far less than the boss leaves, and 1 in 5 has a **letter that is already addressed** to it. No points and no coins.
+- **How often:** every 8 seconds the game tries three bosses near each player; after a meeting everybody within 64 blocks waits 5 minutes. Not in the first day of a world, not in peaceful, and not when monsters are switched off. They are never saved.
+- Operators: `/boss henchman <boss>` brings the kind that fits the place, `/boss henchman <boss> <kind>` any.
+- Files: `tools/henchmen.py`. Their launch test is part of `BOSS_ONLY=1`.
+
+All names and numbers are Claude's and *provisional*.
+
 ## Making a boss
 
 1. **The fight** is a class that extends `Boss`: list its `moves()`, `pick` one, and `act` it out tick by tick with the tools there (`hit`, `crush`, `sweep`, `line`, `mark`, `lob`, `ring`, `ram`, `prop`, `stun`, `gauge`...). `answered` tells it that somebody guarded, parried or dodged it; `struck` changes what a blow does. `state()` is a number the clients know too.

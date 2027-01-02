@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "eternia:hench_bouncer",
+    "eternia:hench_paparazzo",
+    "eternia:hench_roadie",
+    "eternia:hench_lifeguard",
+    "eternia:hench_ice_breaker",
+    "eternia:hench_understudy",
+    "eternia:hench_pit_boss",
+    "eternia:hench_stage_hand"
+  ]
+}

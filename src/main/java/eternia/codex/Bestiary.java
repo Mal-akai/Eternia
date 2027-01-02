@@ -39,7 +39,7 @@ final class Bestiary {
     private Bestiary() {}
 
     enum Section {
-        MYTHICAL("Mythical Beasts"), BOSS("Bosses"), DRAGON("Dragons"), BEAST("Beasts"), FLIER("Fliers"), SWIMMER("Water life"), SERPENT("Serpents"), INSECT("Insects"),
+        MYTHICAL("Mythical Beasts"), BOSS("Bosses"), HENCHMAN("Henchmen"), DRAGON("Dragons"), BEAST("Beasts"), FLIER("Fliers"), SWIMMER("Water life"), SERPENT("Serpents"), INSECT("Insects"),
         ELEMENTAL("Elementals"), PLANT("Plants"), OOZE("Oozes"), MONSTROSITY("Monstrosities"), UNDEAD("Undead"), PEOPLE("People"), GOLEM("Golems"), MIMIC("Mimics"),
         HUNTING("Dragon tips"), WINGS("Wing tips");
         final String title;
