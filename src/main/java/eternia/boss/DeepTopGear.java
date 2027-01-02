@@ -18,6 +18,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import eternia.power.Vfx;
 
 /** What the things left by the Web Developer, Head Count and Simon Glares do. Extra harm is a share of a hit, see {@link DeepestGear#part}. PROVISIONAL BALANCE. */
 final class DeepTopGear {
@@ -82,7 +83,7 @@ final class DeepTopGear {
     }
     /** Megaphone: no hiding from that. */
     static boolean shout(ServerPlayer p, ServerLevel w, ItemStack stack) {
-        DeepGear.sound(w, p, SoundEvents.RAID_HORN.value(), 2, 1.4f); eternia.vfx.SpellFx.spawn(w, p.position().add(0, .2, 0), eternia.vfx.SpellFx.RING, 0xffd040, 16, 16, null, 0);
+        DeepGear.sound(w, p, SoundEvents.RAID_HORN.value(), 2, 1.4f); eternia.vfx.SpellFx.spawn(w, p.position().add(0, .2, 0), eternia.vfx.SpellFx.RING, 0xffd040, 16, 16, null, 0, Vfx.Theme.SOUND);
         for (LivingEntity e : BossItem.foes(p, 16)) { e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300, 0, false, false), p); e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 0, false, true), p); } return true;
     }
 }

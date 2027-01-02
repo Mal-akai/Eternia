@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A plant that plays nurse. What no other beast does: she tests your memory. Her flowers ring one after the other; strike
@@ -48,7 +49,7 @@ public final class Florence extends Boss {
         for (int i = 0; i < bells.size(); i++) { int k = i; later(12 + i * BEAT, () -> { if (k < bells.size()) ring(w, bells.get(k), k); }); }
     }
     private void ring(ServerLevel w, Prop b, int k) {
-        SpellFx.spawn(w, b.position(), SpellFx.PILLAR, TONES[k], .9f, 12, null, 4); SpellFx.spawn(w, b.position().add(0, 1, 0), SpellFx.FLASH, TONES[k], 1.6f, 8, null, 0);
+        SpellFx.spawn(w, b.position(), SpellFx.PILLAR, TONES[k], .9f, 12, null, 4, Vfx.Theme.SOUND); SpellFx.spawn(w, b.position().add(0, 1, 0), SpellFx.FLASH, TONES[k], 1.6f, 8, null, 0, Vfx.Theme.SOUND);
         w.playSound(null, b.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), getSoundSource(), 3, tone(k)); b.setGlowingTag(true); later(BEAT - 1, () -> b.setGlowingTag(false));
     }
     private static float tone(int k) { return (float) Math.pow(2, new int[]{0, 4, 7, 12, 16}[k] / 12. - .5); }
@@ -62,7 +63,7 @@ public final class Florence extends Boss {
     @Override protected void smashed(ServerLevel w, Prop prop, LivingEntity by) {
         if (!bells.contains(prop)) return;
         if (bells.get(step) != prop) { later(1, () -> wrong(w, by)); return; }
-        w.playSound(null, prop.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), getSoundSource(), 3, tone(step)); SpellFx.spawn(w, prop.position(), SpellFx.PILLAR, TONES[step], .9f, 10, null, 4);
+        w.playSound(null, prop.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), getSoundSource(), 3, tone(step)); SpellFx.spawn(w, prop.position(), SpellFx.PILLAR, TONES[step], .9f, 10, null, 4, Vfx.Theme.SOUND);
         if (++step < bells.size()) return;
         forget(); next = tickCount + 260; stun(112); playSound(SoundEvents.PLAYER_LEVELUP, 2, .7f); w.sendParticles(ParticleTypes.WITCH, getX(), getY() + 3, getZ(), 50, .8, .8, .8, .1);
     }
@@ -92,7 +93,7 @@ public final class Florence extends Boss {
             if (k == 16) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 2, .8f); sweep(w, 4.8, 80, 1.3, .8); }
         } else if (m == VINES) {
             if (t != null) face(t.position(), 8);
-            if (t != null && (k == 10 || k == 18 || k == 26)) { Vec3 at = new Vec3(t.getX(), floor(w, t.position()), t.getZ()); mark(w, at, 1.9, 13); playSound(SoundEvents.ROOTED_DIRT_BREAK, 2, .6f); later(13, () -> { strike(w, at, 1.9, 1, .2); dust(w, at, 50, .8); SpellFx.spawn(w, at, SpellFx.PILLAR, 0x50a040, .8f, 8, null, 2.4f); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.AZALEA_LEAVES_BREAK, getSoundSource(), 2, .6f); }); }
+            if (t != null && (k == 10 || k == 18 || k == 26)) { Vec3 at = new Vec3(t.getX(), floor(w, t.position()), t.getZ()); mark(w, at, 1.9, 13); playSound(SoundEvents.ROOTED_DIRT_BREAK, 2, .6f); later(13, () -> { strike(w, at, 1.9, 1, .2); dust(w, at, 50, .8); SpellFx.spawn(w, at, SpellFx.PILLAR, 0x50a040, .8f, 8, null, 2.4f, Vfx.Theme.NATURE); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.AZALEA_LEAVES_BREAK, getSoundSource(), 2, .6f); }); }
         } else if (m == POLLEN) {
             if (k == 2) { mark(w, position(), 4.8, 16); playSound(SoundEvents.PLAYER_BREATH, 3, .5f); }
             if (k == 18) { w.sendParticles(ParticleTypes.WITCH, getX(), getY() + 1, getZ(), 120, 2.4, .8, 2.4, .05); playSound(SoundEvents.PUFFER_FISH_BLOW_OUT, 3, .6f); for (LivingEntity e : foes(w, 6)) if (e.position().subtract(position()).horizontalDistance() < 4.8 && Math.abs(e.getY() - getY()) < 3.5 && harm(w, e, .9, Element.EARTH)) sick(e, 60); }

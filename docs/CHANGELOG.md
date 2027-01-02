@@ -7,13 +7,13 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
-# The people of the city move calmly — 2 Jan 2027
+# Nine ways to be born Dragonkind — 2 Jan 2027
 
-Author: Claude. Requested by GOD: "they wave there arms around when they talk for now reason".
+Author: Claude. Requested by GOD: "i want to add more humankind races and dragon kind races". The list and numbers are Claude's, not confirmed. Details: [DRAGONKIND.md](DRAGONKIND.md).
 
-- **People stand still when they talk.** Now and then one hand comes up a little, with a nod.
-- **Only friends wave goodbye**, with a smaller wave. Strangers just say it.
-- **No more swinging books, bread and fishing rods at the air.** Only smiths, farmers, gardeners, sweepers and butchers use their tools.
+- **Eight new births** beside the half-dragon: **drake, wyvern, sea serpent, kobold, faerie dragon**, and three that are **one in a hundred: hydra, lung, basilisk**. Each has its own body, strengths, weakness and look.
+- **Seven new racial skills:** charge, venom tail, undertow, snare, vanish, storm and a stone gaze.
+- **Switch off any race:** `/races off wyvern` takes it off the wheel, `/races on wyvern` brings it back.
 
 # A race wheel, and wood on every creation page — 1 Jan 2027
 
@@ -24,6 +24,31 @@ Author: Claude. Requested by GOD/Noxys.
 - **The free ability rerolls no longer roll the race again.** The paid race reroll does, and spins the wheel, in the White Room and in `/gifts`.
 - **The First Lesson page is gone,** with its one scroll. New characters start with their background's scroll. Trying their three starting skills still earns another scroll.
 - Launch test: "race wheel OK".
+
+# Every visual fits the thing it comes from — 2 Jan 2027
+
+Author: Claude. Requested by GOD, about a present standing in a pillar of lava: "this visual does not match the object at all, lets make sure all visuals make sense". Rules: [EFFECT_RULES.md](EFFECT_RULES.md).
+
+- **Presents** float down in a **small warm glow** with sparkles and paper scraps. **No more pillar into the sky.** Opening one throws real **confetti and ribbons**, and so do other rewards and parties.
+- **Beams and pillars are made of their element:** rays of light, running water, rushing air, dust, lightning. Only **fire** looks like fire.
+- **Boss warnings are clear:** a **ring that fills up** where a blow lands, and **arrows** along a charge. No more magic circles and explosions for a warning.
+- **String, silk, bandages and the frog's tongue** look like cords, not lasers.
+- **About 540 effects** of bosses, items, machines and unique abilities got the right element.
+- **Skills:** shields that give "absorption health" are no longer green like healing, and thunder skills are lightning again.
+
+# Plants stand in their planters — 2 Jan 2027
+
+Author: Claude. Reported by GOD: "our planters arnt right the plants are floating".
+
+- **Plants in limestone planters and ceramic flower boxes now stand on the earth** instead of floating above it. Plants that were already placed are right too.
+
+# The people of the city move calmly — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "they wave there arms around when they talk for now reason".
+
+- **People stand still when they talk.** Now and then one hand comes up a little, with a nod.
+- **Only friends wave goodbye**, with a smaller wave. Strangers just say it.
+- **No more swinging books, bread and fishing rods at the air.** Only smiths, farmers, gardeners, sweepers and butchers use their tools.
 
 # Get married, have children, and play on as them — 2 Jan 2027
 

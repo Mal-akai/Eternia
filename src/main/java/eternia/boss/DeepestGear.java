@@ -21,6 +21,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import eternia.power.Vfx;
 
 /**
  * What the things left by the strongest bosses of the deep do: Hangover, Smelvin, Hot Potato, Deadline and Checkmate. Extra
@@ -100,7 +101,7 @@ final class DeepestGear {
     static void reap(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { double gone = 1 - foe.getHealth() / foe.getMaxHealth(); if (full && gone > .1 && DeepGear.extra(p, w, foe, part(p, .6 * gone), null)) w.sendParticles(ParticleTypes.SOUL, foe.getX(), foe.getY() + 1, foe.getZ(), (int) (2 + 8 * gone), .3, .4, .3, .02); }
     /** Snooze Button: not now. */
     static boolean snooze(ServerPlayer p, ServerLevel w, ItemStack stack) {
-        DeepGear.sound(w, p, SoundEvents.BELL_BLOCK, 1.5f, 1.6f); SpellFx.spawn(w, p.position().add(0, .2, 0), SpellFx.RING, 0xffd060, 8, 12, null, 0);
+        DeepGear.sound(w, p, SoundEvents.BELL_BLOCK, 1.5f, 1.6f); SpellFx.spawn(w, p.position().add(0, .2, 0), SpellFx.RING, 0xffd060, 8, 12, null, 0, Vfx.Theme.SOUND);
         for (LivingEntity e : BossItem.foes(p, 8)) if (!Bosses.is(e)) { int ticks = e instanceof Player ? 30 : 70; e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, e instanceof Player ? 2 : 6, false, true), p); if (e instanceof Mob m) { m.setTarget(null); m.getNavigation().stop(); } w.sendParticles(ParticleTypes.NOTE, e.getX(), e.getEyeY() + .6, e.getZ(), 3, .3, .2, .3, 1); } return true;
     }
 

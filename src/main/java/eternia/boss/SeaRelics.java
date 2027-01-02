@@ -37,6 +37,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import eternia.power.Vfx;
 
 /** What the last four bosses of water and ice leave behind does. Harm is written as for level 1, see {@link SeaFinds#harm}. */
 @EventBusSubscriber(modid = "eternia")
@@ -58,15 +59,15 @@ final class SeaRelics {
         var q = PAST.get(p.getUUID()); Past then = q == null || q.isEmpty() ? null : q.getFirst(); if (then == null || then.where() != w.dimension() || then.at().distanceToSqr(p.position()) > 64 * 64) { say(p, "It needs a **few seconds** to remember."); return false; }
         for (Past i : q) w.sendParticles(ParticleTypes.REVERSE_PORTAL, i.at().x, i.at().y + 1, i.at().z, 14, .2, .5, .2, .02); sound(p, p.position(), SoundEvents.BELL_RESONATE, 1, 1.4f);
         p.teleportTo(then.at().x, then.at().y, then.at().z); p.setDeltaMovement(Vec3.ZERO); p.resetFallDistance(); p.clearFire(); if (then.health() > p.getHealth()) p.setHealth(Math.min(then.health(), p.getHealth() + p.getMaxHealth() * MOST));
-        sound(p, then.at(), SoundEvents.NOTE_BLOCK_BELL.value(), 1.4f, 1.6f); SpellFx.spawn(w, then.at().add(0, 1, 0), SpellFx.FLASH, 0x68ecf0, 2, 10, null, 0); q.clear(); return true;
+        sound(p, then.at(), SoundEvents.NOTE_BLOCK_BELL.value(), 1.4f, 1.6f); SpellFx.spawn(w, then.at().add(0, 1, 0), SpellFx.FLASH, 0x68ecf0, 2, 10, null, 0, Vfx.Theme.LIGHT); q.clear(); return true;
     }
     static void minute(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (full) go(p, k -> { if (k < 20) return true; if (foe.isAlive()) { foe.damageCooldownTime = 0; hurt(p, foe, harm("crocodial", ECHO), Element.SPACE); w.sendParticles(ParticleTypes.REVERSE_PORTAL, foe.getX(), foe.getY(.6), foe.getZ(), 24, .3, .4, .3, .05); sound(p, foe.position(), SoundEvents.NOTE_BLOCK_HAT.value(), 1.4f, 1.2f); } return false; }); }
     static boolean eggTimer(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 from = p.getEyePosition(), at = aim(p, 16); sound(p, from, SoundEvents.EGG_THROW, 1, .7f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, 0x68ecf0, 4, 40, null, 0);
+        Vec3 from = p.getEyePosition(), at = aim(p, 16); sound(p, from, SoundEvents.EGG_THROW, 1, .7f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, 0x68ecf0, 4, 40, null, 0, Vfx.Theme.LIGHT);
         go(p, k -> {
             if (k < 8) { double u = k / 8.0; Vec3 q = from.lerp(at, u).add(0, Math.sin(u * Math.PI) * 1.6, 0); w.sendParticles(ParticleTypes.WAX_ON, q.x, q.y, q.z, 3, .05, .05, .05, 0); return true; }
             if (k < 40) { if (k % 5 == 0) { sound(p, at, SoundEvents.NOTE_BLOCK_HAT.value(), 1.4f, .8f + k * .03f); w.sendParticles(ParticleTypes.WAX_ON, at.x, at.y + .5, at.z, 4, .2, .2, .2, 0); } return true; }
-            sound(p, at, SoundEvents.BELL_BLOCK, 2, 1.8f); w.sendParticles(ParticleTypes.REVERSE_PORTAL, at.x, at.y + .8, at.z, 140, 1.8, .6, 1.8, .1); SpellFx.spawn(w, at.add(0, 1, 0), SpellFx.FLASH, 0x68ecf0, 4, 10, null, 0);
+            sound(p, at, SoundEvents.BELL_BLOCK, 2, 1.8f); w.sendParticles(ParticleTypes.REVERSE_PORTAL, at.x, at.y + .8, at.z, 140, 1.8, .6, 1.8, .1); SpellFx.spawn(w, at.add(0, 1, 0), SpellFx.FLASH, 0x68ecf0, 4, 10, null, 0, Vfx.Theme.LIGHT);
             for (LivingEntity e : foes(p, at.add(0, .5, 0), 4)) { hurt(p, e, harm("crocodial", RINGS), Element.SPACE); e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 5)); e.setDeltaMovement(Vec3.ZERO); } return false;
         });
         return true;
@@ -98,7 +99,7 @@ final class SeaRelics {
     static final double GUNS = 6, LOOT = 2, ROLLS = 7;
     private static void blast(ServerPlayer p, ServerLevel w, Vec3 at, float volume) { w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + .6, at.z, 3, .6, .3, .6, 0); w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + .6, at.z, 30, .3, .3, .3, .14); sound(p, at, SoundEvents.GENERIC_EXPLODE.value(), volume, 1.1f); }
     static boolean broadside(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 c = aim(p, 18), d = flat(p), side = new Vec3(-d.z, 0, d.x); Set<UUID> hit = new HashSet<>(); sound(p, p.position(), SoundEvents.TNT_PRIMED, 1.4f, .7f); for (int i = -2; i <= 2; i++) SpellFx.spawn(w, c.add(side.scale(i * 2.6)).add(0, .1, 0), SpellFx.CIRCLE, 0x40e8a8, 1.7f, 12 + (i + 2) * 3, null, 0);
+        Vec3 c = aim(p, 18), d = flat(p), side = new Vec3(-d.z, 0, d.x); Set<UUID> hit = new HashSet<>(); sound(p, p.position(), SoundEvents.TNT_PRIMED, 1.4f, .7f); for (int i = -2; i <= 2; i++) SpellFx.spawn(w, c.add(side.scale(i * 2.6)).add(0, .1, 0), SpellFx.ZONE, 0x40e8a8, 1.7f, 12 + (i + 2) * 3, null, 0, Vfx.Theme.LIGHT);
         go(p, k -> { if (k < 12) return true; if ((k - 12) % 3 == 0) { Vec3 at = c.add(side.scale(((k - 12) / 3 - 2) * 2.6)); blast(p, w, at, 1.4f); for (LivingEntity e : foes(p, at.add(0, .6, 0), 2.1)) if (hit.add(e.getUUID()) && hurt(p, e, harm("unsinkable", GUNS), Element.FIRE)) Boss.shove(e, e.position().subtract(p.position()).multiply(1, 0, 1).normalize().scale(.5).add(0, .35, 0)); } return k < 24; }); return true;
     }
     static void cutlass(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
@@ -119,7 +120,7 @@ final class SeaRelics {
         } else if (n == 2) { // a shark: straight through them
             say(p, "**Shark!** Next: eel"); Set<UUID> hit = new HashSet<>(); go(p, k -> { Boss.shove(p, d.scale(1.25).subtract(p.getDeltaMovement().multiply(1, 0, 1))); p.resetFallDistance(); w.sendParticles(ParticleTypes.SPLASH, p.getX(), p.getY() + .8, p.getZ(), 24, .5, .5, .5, .2); for (LivingEntity e : foes(p, middle(p), 2.2)) if (hit.add(e.getUUID())) { hurt(p, e, harm("proteus", TEETH), Element.WATER); sound(p, e.position(), SoundEvents.EVOKER_FANGS_ATTACK, 1, .8f); } return k < 9; });
         } else { // an eel: three of them at once
-            say(p, "**Eel!** Next: crab"); var all = new ArrayList<>(foes(p, from, 14)); all.sort(Comparator.comparingDouble(e -> e.distanceToSqr(p))); Vec3 a = from.add(0, 1.4, 0); for (LivingEntity e : all.subList(0, Math.min(3, all.size()))) { Vec3 b = middle(e); SpellFx.spawn(w, a, SpellFx.ARC, 0xffe860, .5f, 9, b.subtract(a).normalize(), (float) a.distanceTo(b)); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 30, .3, .4, .3, .3); hurt(p, e, harm("proteus", SPARKS), Element.LIGHTNING); } sound(p, from, SoundEvents.TRIDENT_THUNDER.value(), .6f, 1.8f);
+            say(p, "**Eel!** Next: crab"); var all = new ArrayList<>(foes(p, from, 14)); all.sort(Comparator.comparingDouble(e -> e.distanceToSqr(p))); Vec3 a = from.add(0, 1.4, 0); for (LivingEntity e : all.subList(0, Math.min(3, all.size()))) { Vec3 b = middle(e); SpellFx.spawn(w, a, SpellFx.ARC, 0xffe860, .5f, 9, b.subtract(a).normalize(), (float) a.distanceTo(b), Vfx.Theme.LIGHTNING); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 30, .3, .4, .3, .3); hurt(p, e, harm("proteus", SPARKS), Element.LIGHTNING); } sound(p, from, SoundEvents.TRIDENT_THUNDER.value(), .6f, 1.8f);
         }
         return true;
     }

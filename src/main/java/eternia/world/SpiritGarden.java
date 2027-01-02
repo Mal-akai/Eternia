@@ -84,13 +84,15 @@ public final class SpiritGarden {
         throw new IllegalArgumentException(id);
     }
     static boolean soil(LevelReader l,BlockPos p){
-        var s=l.getBlockState(p.below());return Flora.soil(s)||s.is(Blocks.FARMLAND)||s.is(Building.block("stone_planter"))||s.is(Building.block("ceramic_flower_box"));
+        var s=l.getBlockState(p.below());return Flora.soil(s)||s.is(Blocks.FARMLAND)||sunk(s)>0;
     }
+    /** How far below the top of its block the earth of a planter lies, in sixteenths. Its plant is drawn and outlined that much lower, or it floats. */
+    static int sunk(BlockState pot){return pot.is(Building.block("stone_planter"))?7:pot.is(Building.block("ceramic_flower_box"))?10:0;}
     static class GardenPlant extends Block{
         final Kind kind;
         GardenPlant(Properties p,Kind kind){super(p);this.kind=kind;}
         @Override protected boolean canSurvive(BlockState s,LevelReader l,BlockPos p){return soil(l,p);}
-        @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){return box(2,0,2,14,15,14);}
+        @Override protected VoxelShape getShape(BlockState s,BlockGetter l,BlockPos p,CollisionContext c){int d=sunk(l.getBlockState(p.below()));return box(2,-d,2,14,15-d,14);}
         @Override protected void randomTick(BlockState s,ServerLevel l,BlockPos p,RandomSource rng){
             if(!soil(l,p))l.setBlockAndUpdate(p,Blocks.AIR.defaultBlockState());
         }
@@ -191,6 +193,15 @@ public final class SpiritGarden {
         if(!new ItemStack(BERRY.get()).has(net.minecraft.core.component.DataComponents.FOOD))throw new IllegalStateException("golden berry food");
         for(Kind k:Kind.values())if(!PLANTS.get(k).get().defaultBlockState().canSurvive(l,p))throw new IllegalStateException("plant soil "+k);
         l.setBlockAndUpdate(p,Blocks.AIR.defaultBlockState());
+        // In a planter the plant starts on the earth, not a block up.
+        var ground=l.getBlockState(p.below());
+        for(var pot:java.util.Map.of("stone_planter",9,"ceramic_flower_box",6).entrySet()){
+            l.setBlockAndUpdate(p.below(),Building.block(pot.getKey()).defaultBlockState());
+            var plant=decoration("hibiscus");
+            double foot=1+plant.getShape(l,p).min(net.minecraft.core.Direction.Axis.Y);
+            if(!plant.canSurvive(l,p)||Math.abs(foot*16-pot.getValue())>.01)throw new IllegalStateException("plant floats in "+pot.getKey()+": "+foot*16);
+        }
+        l.setBlockAndUpdate(p.below(),ground);
     }
     static String test(){
         int picked=0;for(int i=0;i<4800;i++)if(rareChunk(31,i))picked++;

@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.LightningRodBlock;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The Arc Gauntlet and what an arc does when it lands. */
 final class Arcs {
@@ -65,7 +66,7 @@ final class Arcs {
     private static Vec3 middle(Entity e) { return e.position().add(0, e.getBbHeight() * .6, 0); }
     static void draw(ServerLevel l, Vec3 from, Vec3 to, int colour) {
         var way = to.subtract(from);
-        SpellFx.spawn(l, from, SpellFx.ARC, colour, .5f, 7, way, (float) way.length());
+        SpellFx.spawn(l, from, SpellFx.ARC, colour, .5f, 7, way, (float) way.length(), Vfx.Theme.LIGHTNING);
         l.sendParticles(ParticleTypes.ELECTRIC_SPARK, to.x, to.y, to.z, 8, .2, .3, .2, .15);
     }
     private static boolean open(ServerLevel l, Vec3 a, Vec3 b, Entity by) {

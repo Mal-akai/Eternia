@@ -53,6 +53,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.VanillaGameEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import eternia.power.Vfx;
 
 /**
  * Pindrop, the Big Quiet: a giant of sculk and old bones with ears like sails and no eyes at all. What no other beast can
@@ -280,7 +281,7 @@ public final class Pindrop extends MythicalBeast {
                 if (k < 10) face(mark, 7);
                 if (k == 15) {
                     Vec3 look = look(); sound(SoundEvents.WARDEN_SONIC_BOOM, 5, 1.3f); sound(SoundEvents.BONE_BLOCK_BREAK, 5, .5f);
-                    for (int i = 0; i < 3; i++) SpellFx.spawn(w, position().add(look.scale(4 + i * 3.5)).add(0, 2.5, 0), SpellFx.RING, i == 1 ? VEIL : SOUL, 2 + i * 1.6f, 12, null, 0);
+                    for (int i = 0; i < 3; i++) SpellFx.spawn(w, position().add(look.scale(4 + i * 3.5)).add(0, 2.5, 0), SpellFx.RING, i == 1 ? VEIL : SOUL, 2 + i * 1.6f, 12, null, 0, Vfx.Theme.SOUND);
                     strike(w, 15, .9f, 2.4, .45, e -> { Vec3 to = e.position().subtract(position()).multiply(1, 0, 1); return to.length() < 3.5 || to.length() < 15 && to.normalize().dot(look) > .6; });
                 }
             }
@@ -301,19 +302,19 @@ public final class Pindrop extends MythicalBeast {
             case DEAF -> { if (k % 12 == 0) sound(SoundEvents.BELL_RESONATE, 2, .6f); if (k >= Move.DEAF.ticks - 1) { ringing = RINGING; wait = 20; sound(SoundEvents.WARDEN_ANGRY, 5, .7f); } }
             case WAIL -> {
                 if (k == 2) sound(SoundEvents.WARDEN_ROAR, 6, .7f);
-                if (k == 15) { shake(w, 40, 1, VEIL); quakeDust(w, 8); SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.RING, VEIL, 12, 16, null, 0); strike(w, 8, .6f, 2, .5, e -> true); spawnAtLocation(w, new ItemStack(Mythical.INSIDE_VOICE.get(), 1 + random.nextInt(2))); }
+                if (k == 15) { shake(w, 40, 1, VEIL); quakeDust(w, 8); SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.RING, VEIL, 12, 16, null, 0, Vfx.Theme.SOUND); strike(w, 8, .6f, 2, .5, e -> true); spawnAtLocation(w, new ItemStack(Mythical.INSIDE_VOICE.get(), 1 + random.nextInt(2))); }
                 if (k == 15 || k == 24 || k == 33) for (LivingEntity e : foes(w, 40)) if (e instanceof Player || e == getLastHurtByMob()) plant(w, e.position(), 22);
             }
             case ARRIVE -> {
                 if (k % 6 == 0 && k < 36) { quakeDust(w, 6); sound(SoundEvents.BONE_BLOCK_BREAK, 5, .4f); }
-                if (k == 36) { hitAround(w, position(), 5, .5f, 1.4); SpellFx.spawn(w, position(), SpellFx.RING, SOUL, 16, 22, null, 0); }
+                if (k == 36) { hitAround(w, position(), 5, .5f, 1.4); SpellFx.spawn(w, position(), SpellFx.RING, SOUL, 16, 22, null, 0, Vfx.Theme.SOUND); }
                 if (k == 46) { sound(SoundEvents.WARDEN_HEARTBEAT, 8, .5f); shake(w, 48, 1, SOUL); announce(w, "PINDROP", ChatFormatting.AQUA, "The Big Quiet", ChatFormatting.DARK_AQUA); }
             }
             default -> { }
         }
     }
     private void slam(ServerLevel w, Vec3 at, double r, float times, double knock) {
-        sound(SoundEvents.WARDEN_ATTACK_IMPACT, 5, .6f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, SOUL, (float) r + 1.5f, 12, null, 0);
+        sound(SoundEvents.WARDEN_ATTACK_IMPACT, 5, .6f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, SOUL, (float) r + 1.5f, 12, null, 0, Vfx.Theme.SOUND);
         var under = w.getBlockState(BlockPos.containing(at.x, at.y - .5, at.z)); if (!under.isAir()) w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, under), at.x, at.y + .3, at.z, 70, r * .4, .3, r * .4, .3);
         strike(w, 24, times, knock, .45, e -> e.getBoundingBox().distanceToSqr(at) <= r * r); forget(at, r + 1);
     }
@@ -325,7 +326,7 @@ public final class Pindrop extends MythicalBeast {
             Vec3 way = mark.subtract(position()).multiply(1, 0, 1); if (way.length() > 32) way = way.normalize().scale(32);
             from = position(); Vec3 at = from.add(way); mark = new Vec3(at.x, surface(new Vec3(at.x, mark.y, at.z)), at.z);
             if (!eternia.world.Loaded.at(w, BlockPos.containing(mark))) { begin(Move.NONE); return; }
-            sound(SoundEvents.WARDEN_ROAR, 4, .9f); quakeDust(w, 6); SpellFx.spawn(w, mark.add(0, .1, 0), SpellFx.CIRCLE, WARN, 6, 18, null, 0);
+            sound(SoundEvents.WARDEN_ROAR, 4, .9f); quakeDust(w, 6); SpellFx.spawn(w, mark.add(0, .1, 0), SpellFx.ZONE, WARN, 6, 18, null, 0, Vfx.Theme.SOUND);
         }
         if (from == null) { begin(Move.NONE); return; }
         if (k <= 29) {
@@ -335,14 +336,14 @@ public final class Pindrop extends MythicalBeast {
     }
     /** One click of its teeth, and it knows. Only something solid in between hides from that. */
     private void ping(ServerLevel w) {
-        sound(SoundEvents.WARDEN_TENDRIL_CLICKS, 6, .6f); SpellFx.spawn(w, position().add(0, 1.2, 0), SpellFx.RING, VEIL, 40, 24, null, 0);
+        sound(SoundEvents.WARDEN_TENDRIL_CLICKS, 6, .6f); SpellFx.spawn(w, position().add(0, 1.2, 0), SpellFx.RING, VEIL, 40, 24, null, 0, Vfx.Theme.SOUND);
         for (ServerPlayer p : w.players()) if (fair(p) && p.distanceToSqr(this) < 40 * 40 && hasLineOfSight(p)) { heard.put(p.getUUID(), new Heard(p.position(), tickCount)); p.sendSystemMessage(Emphasis.CHAT.of("{-Its echo found you!} **Move**, or hide behind something next time."), true); }
     }
 
     // ---- bones ------------------------------------------------------------------------------------------------
     private void plant(ServerLevel w, Vec3 near, int fuse) {
         if (cages.size() >= 40) return;
-        Vec3 at = new Vec3(near.x, surface(near), near.z); cages.add(new Later(at, tickCount + fuse)); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, WARN, 2.6f, fuse, null, 0);
+        Vec3 at = new Vec3(near.x, surface(near), near.z); cages.add(new Later(at, tickCount + fuse)); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, WARN, 2.6f, fuse, null, 0, Vfx.Theme.SOUND);
     }
     /** Ribs come up around the spot and close over it. */
     private void cage(ServerLevel w, Vec3 at) {
@@ -352,16 +353,16 @@ public final class Pindrop extends MythicalBeast {
     }
 
     // ---- sound ------------------------------------------------------------------------------------------------
-    private void aimShriek(ServerLevel w, Vec3 at, int fuse) { if (shrieks.size() < 32) { shrieks.add(new Later(at, tickCount + fuse)); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, WARN, 2.2f, fuse, null, 0); } }
+    private void aimShriek(ServerLevel w, Vec3 at, int fuse) { if (shrieks.size() < 32) { shrieks.add(new Later(at, tickCount + fuse)); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, WARN, 2.2f, fuse, null, 0, Vfx.Theme.SOUND); } }
     /** Straight through anything, but only at the place the noise came from. */
     private void shriek(ServerLevel w, Vec3 at) {
-        Vec3 m = mouth(), to = at.add(0, .9, 0).subtract(m); SpellFx.spawn(w, m, SpellFx.BEAM, SOUL, .5f, 8, to, (float) to.length()); SpellFx.spawn(w, at.add(0, .2, 0), SpellFx.RING, VEIL, 2.6f, 10, null, 0);
+        Vec3 m = mouth(), to = at.add(0, .9, 0).subtract(m); SpellFx.spawn(w, m, SpellFx.BEAM, SOUL, .5f, 8, to, (float) to.length(), Vfx.Theme.SOUND); SpellFx.spawn(w, at.add(0, .2, 0), SpellFx.RING, VEIL, 2.6f, 10, null, 0, Vfx.Theme.SOUND);
         w.playSound(null, at.x, at.y, at.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.6f, 1.5f);
         for (LivingEntity e : foes(w, 80)) if (e.getBoundingBox().distanceToSqr(at.add(0, .9, 0)) < 2.2 * 2.2) burn(w, e, 1);
     }
     private void hush(ServerLevel w, int k) {
         if (k == 1) {
-            SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.CIRCLE, VEIL, (float) STILL, Move.HUSH.ticks, null, 0); SpellFx.spawn(w, position().add(0, .5, 0), SpellFx.RING, VEIL, (float) STILL, 24, null, 0);
+            SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.ZONE, VEIL, (float) STILL, Move.HUSH.ticks, null, 0, Vfx.Theme.SOUND); SpellFx.spawn(w, position().add(0, .5, 0), SpellFx.RING, VEIL, (float) STILL, 24, null, 0, Vfx.Theme.SOUND);
             tell(w, "**Shhh.** {+Sneak or stand still}: no running, jumping or fighting. Or {+ring bells until it can't stand it}.");
         }
         // Real silence: everything but the beast itself stops for whoever stands close.

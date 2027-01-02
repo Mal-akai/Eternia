@@ -17,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import eternia.power.Vfx;
 
 /** The Floor Plan, Moltilda's heart: for four seconds the floor around you is lava to everyone but you. Standing on a block or jumping keeps them safe, as with hers. */
 final class FloorPlan {
@@ -29,7 +30,7 @@ final class FloorPlan {
     static void install() { NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> { if (e.getLevel() instanceof ServerLevel w && !PLANS.isEmpty()) tick(w); }); NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> PLANS.clear()); }
     static void draw(ServerPlayer p) {
         ServerLevel w = p.level(); PLANS.add(new Plan(p, w, p.position(), w.getGameTime()));
-        SpellFx.spawn(w, p.position().add(0, .12, 0), SpellFx.MOLTEN, Moltilda.GLOW, (float) REACH, LASTS + 12, null, 0); SpellFx.spawn(w, p.position(), SpellFx.RING, Moltilda.BRIGHT, (float) REACH, 14, null, 0);
+        SpellFx.spawn(w, p.position().add(0, .12, 0), SpellFx.MOLTEN, Moltilda.GLOW, (float) REACH, LASTS + 12, null, 0, Vfx.Theme.FIRE); SpellFx.spawn(w, p.position(), SpellFx.RING, Moltilda.BRIGHT, (float) REACH, 14, null, 0, Vfx.Theme.FIRE);
         w.playSound(null, p.blockPosition(), SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.PLAYERS, 1.6f, .7f);
     }
     /** The first burn comes half a second after it is drawn, so there is time to jump. */

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** A pyramid in a pinstripe suit. What no other beast does: he recruits. Five small pyramids grow step by step, and whoever reaches the top pays him, so the biggest has to fall first. */
 public final class PyramidSchemer extends Boss {
@@ -76,7 +77,7 @@ public final class PyramidSchemer extends Boss {
     }
     private void pay(ServerLevel w, int i) {
         Vec3 at = spot(w, i), d = position().add(0, 2.6, 0).subtract(at.add(0, 2, 0)); down[i].discard(); down[i] = null; paid++; heal(getMaxHealth() * .015f);
-        SpellFx.spawn(w, at.add(0, 2, 0), SpellFx.BEAM, GOLD, .5f, 14, d.normalize(), (float) d.length()); w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 1, at.z, 5, 1, .5, 1, 0); playSound(SoundEvents.GENERIC_EXPLODE.value(), 2, 1); playSound(SoundEvents.PLAYER_LEVELUP, 2, .6f); strike(w, at, 3, 1.3, .9); over(w);
+        SpellFx.spawn(w, at.add(0, 2, 0), SpellFx.BEAM, GOLD, .5f, 14, d.normalize(), (float) d.length(), Vfx.Theme.LIGHT); w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 1, at.z, 5, 1, .5, 1, 0); playSound(SoundEvents.GENERIC_EXPLODE.value(), 2, 1); playSound(SoundEvents.PLAYER_LEVELUP, 2, .6f); strike(w, at, 3, 1.3, .9); over(w);
     }
     /** Once nobody is left below him. */
     private void over(ServerLevel w) {

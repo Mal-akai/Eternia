@@ -19,6 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Nightcap, an anglerfish who sells light by the minute. What no other beast does: it turns the lights out. Then four
@@ -51,7 +52,7 @@ final class Nightcap extends Boss {
             if (k < 16 && t != null) face(t.position(), 8);
             if (k == 3) { playSound(SoundEvents.BEACON_ACTIVATE, 2, 1.4f); gauge("Look away!", 1, BossEvent.BossBarColor.YELLOW); }
             if (k == 20) {
-                Vec3 lamp = ahead(2).add(0, 3.4, 0); eternia.vfx.SpellFx.spawn(w, lamp, eternia.vfx.SpellFx.FLASH, 0xffe488, 4, 12, null, 0); playSound(SoundEvents.FIREWORK_ROCKET_TWINKLE, 3, .6f);
+                Vec3 lamp = ahead(2).add(0, 3.4, 0); eternia.vfx.SpellFx.spawn(w, lamp, eternia.vfx.SpellFx.FLASH, 0xffe488, 4, 12, null, 0, Vfx.Theme.LIGHT); playSound(SoundEvents.FIREWORK_ROCKET_TWINKLE, 3, .6f);
                 for (LivingEntity e : foes(w, 14)) { Vec3 to = lamp.subtract(e.getEyePosition()); if (to.length() < 16 && (!(e instanceof ServerPlayer) || e.getLookAngle().dot(to.normalize()) > .35) && harm(w, e, 1.3, eternia.power.Element.LIGHT)) e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0)); }
             }
         } else if (m == HIDE) hide(w, k, t);

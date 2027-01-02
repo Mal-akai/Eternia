@@ -66,18 +66,18 @@ public final class KetsuPunch {
         }
         float yaw = (float) Math.toDegrees(Math.atan2(-dir.x, dir.z));
         if (start.distanceTo(land) > 0.6) {
-            SpellFx.spawn(level, start.add(0, 1.0, 0), SpellFx.BEAM, 0xffffff, 0.35f, 8, land.subtract(start), (float) start.distanceTo(land));
+            SpellFx.spawn(level, start.add(0, 1.0, 0), SpellFx.BEAM, 0xffffff, 0.35f, 8, land.subtract(start), (float) start.distanceTo(land), eternia.power.Vfx.Theme.PHYSICAL);
             level.sendParticles(ParticleTypes.CLOUD, start.x, start.y + 0.2, start.z, 12, 0.3, 0.05, 0.3, 0.05);
             p.teleportTo(level, land.x, target != null ? target.getY() : land.y, land.z, java.util.Set.of(), yaw, p.getXRot(), false);
         }
         // 2. Impact: freeze, flash, rings, cracked ground, the screen hit.
         Vec3 at = target != null ? target.getBoundingBox().getCenter() : p.getEyePosition().add(0, -0.4, 0).add(dir.scale(1.3));
         double floor = target != null ? target.getY() : p.getY();
-        SpellFx.spawn(level, at, SpellFx.FLASH, 0xffffff, 2.6f, 9, null, 0);
-        SpellFx.spawn(level, at, SpellFx.SPHERE, 0xf4f0e8, 1.2f, 8, null, 0);
+        SpellFx.spawn(level, at, SpellFx.FLASH, 0xffffff, 2.6f, 9, null, 0, eternia.power.Vfx.Theme.PHYSICAL);
+        SpellFx.spawn(level, at, SpellFx.SPHERE, 0xf4f0e8, 1.2f, 8, null, 0, eternia.power.Vfx.Theme.PHYSICAL);
         Vec3 ground = new Vec3(at.x, floor + 0.05, at.z);
-        SpellFx.spawn(level, ground, SpellFx.RING, 0xffffff, 4f, 10, null, 0);
-        SpellFx.spawn(level, ground, SpellFx.RING, 0xd8d8d8, 7.5f, 14, null, 0);
+        SpellFx.spawn(level, ground, SpellFx.RING, 0xffffff, 4f, 10, null, 0, eternia.power.Vfx.Theme.PHYSICAL);
+        SpellFx.spawn(level, ground, SpellFx.RING, 0xd8d8d8, 7.5f, 14, null, 0, eternia.power.Vfx.Theme.PHYSICAL);
         crater(level, BlockPos.containing(at.x, floor - 0.5, at.z), 2.5, 40);
         level.playSound(null, BlockPos.containing(at), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0f, 0.5f);
         level.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.7f, 1.4f);
@@ -125,10 +125,10 @@ public final class KetsuPunch {
         }
         Vec3 end = from.add(dir.scale(CANNON_LENGTH));
         // The air cannon behind the target.
-        SpellFx.spawn(level, from, SpellFx.BEAM, 0xffffff, 1.3f, 12, dir, (float) CANNON_LENGTH);
-        SpellFx.spawn(level, from, SpellFx.BEAM, 0xd9e6ff, 0.6f, 16, dir, (float) CANNON_LENGTH);
-        SpellFx.spawn(level, from, SpellFx.FLASH, 0xffffff, 1.6f, 6, null, 0);
-        SpellFx.spawn(level, new Vec3(from.x, (t != null ? t.getY() : p.getY()) + 0.05, from.z), SpellFx.RING, 0xffffff, 10f, 18, null, 0);
+        SpellFx.spawn(level, from, SpellFx.BEAM, 0xffffff, 1.3f, 12, dir, (float) CANNON_LENGTH, eternia.power.Vfx.Theme.PHYSICAL);
+        SpellFx.spawn(level, from, SpellFx.BEAM, 0xd9e6ff, 0.6f, 16, dir, (float) CANNON_LENGTH, eternia.power.Vfx.Theme.PHYSICAL);
+        SpellFx.spawn(level, from, SpellFx.FLASH, 0xffffff, 1.6f, 6, null, 0, eternia.power.Vfx.Theme.PHYSICAL);
+        SpellFx.spawn(level, new Vec3(from.x, (t != null ? t.getY() : p.getY()) + 0.05, from.z), SpellFx.RING, 0xffffff, 10f, 18, null, 0, eternia.power.Vfx.Theme.PHYSICAL);
         for (int i = 1; i <= 14; i++) {
             Vec3 q = from.add(dir.scale(i));
             level.sendParticles(ParticleTypes.CLOUD, q.x, q.y, q.z, 4, 0.35, 0.35, 0.35, 0.08);
@@ -153,7 +153,7 @@ public final class KetsuPunch {
             Vec3 w = wall.getLocation();
             level.sendParticles(opt, w.x, w.y, w.z, 60, 0.4, 0.4, 0.4, 0.3);
             level.sendParticles(ParticleTypes.EXPLOSION, w.x, w.y, w.z, 2, 0.2, 0.2, 0.2, 0);
-            SpellFx.spawn(level, w, SpellFx.FLASH, 0xffffff, 1.4f, 7, null, 0);
+            SpellFx.spawn(level, w, SpellFx.FLASH, 0xffffff, 1.4f, 7, null, 0, eternia.power.Vfx.Theme.PHYSICAL);
             level.playSound(null, bp, level.getBlockState(bp).getSoundType().getBreakSound(), SoundSource.BLOCKS, 1.2f, 0.7f);
         }
         level.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.0f, 0.8f);

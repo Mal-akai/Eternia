@@ -13,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A king who sang, and has been on tour for three thousand years. What no other beast does: he ties himself to his audience
@@ -62,7 +63,7 @@ public final class WrapStar extends Boss {
             double[] v = tied.get(e.getUUID()); if (v == null) continue;
             double now = angle(e), step = Math.IEEEremainder(now - v[0], Math.PI * 2); v[0] = now; v[1] += step; best = Math.max(best, Math.abs(v[1]) / (Math.PI * 2));
             Vec3 from = position().add(0, 2.2, 0), to = e.position().add(0, e.getBbHeight() * .5, 0), d = to.subtract(from);
-            if (k % 3 == 0) SpellFx.spawn(w, from, SpellFx.BEAM, 0xf0e0b8, .14f, 4, d.normalize(), (float) d.length());
+            if (k % 3 == 0) SpellFx.spawn(w, from, SpellFx.CORD, 0xf0e0b8, .14f, 4, d.normalize(), (float) d.length(), Vfx.Theme.PHYSICAL);
             // The cloth gives a little and then it doesn't.
             if (d.horizontalDistance() > LONG - 3) shove(e, d.multiply(1, 0, 1).normalize().scale(-.18));
         }

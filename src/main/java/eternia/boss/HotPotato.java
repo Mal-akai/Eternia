@@ -21,6 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A potato that spent too long in the fire. What no other beast does: it plays a game with you, and the ball is a bomb. Who
@@ -68,7 +69,7 @@ public final class HotPotato extends Boss {
         gauge(!on ? null : has != null ? (has instanceof ServerPlayer p ? p.getGameProfile().name() : "Somebody") + " has the hot potato! Hit him with it!" : "He has the hot potato. Don't let him hit you!", fuse / (double) FUSE, has != null ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.GREEN);
     }
     private void bang(ServerLevel w, LivingEntity has, Vec3 at) {
-        w.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 2, .6, .4, .6, 0); w.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 60, 1.6, .6, 1.6, 0); SpellFx.spawn(w, at, SpellFx.FLASH, 0xffa030, 5, 14, null, 0); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 4, .6f); shake(w, 3, 0xffb060);
+        w.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 2, .6, .4, .6, 0); w.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 60, 1.6, .6, 1.6, 0); SpellFx.spawn(w, at, SpellFx.FLASH, 0xffa030, 5, 14, null, 0, Vfx.Theme.FIRE); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 4, .6f); shake(w, 3, 0xffb060);
         holder = null; state(1); grows = tickCount + 130;
         if (has == null) { later(1, () -> { setHealth((float) Math.max(1, getHealth() - getMaxHealth() * COSTS)); stun(110); }); return; }
         for (LivingEntity e : foes(w, 48)) if (e == has || e.distanceTo(has) < 4) { if (e == has) e.damageCooldownTime = 0; if (crush(w, e, e == has ? 3 : 1.5, 1)) e.igniteForSeconds(4); }
@@ -108,7 +109,7 @@ public final class HotPotato extends Boss {
             if (horizontalCollision && k > 4) { playSound(SoundEvents.GENERIC_EXPLODE.value(), 1, .9f); shake(w, 1, 0xffc080); begin(NONE); }
         } else if (m == ROOTS) {
             if (t != null) face(t.position(), 8);
-            if (t != null && k >= 10 && k <= 28 && k % 6 == 4) { Vec3 at = new Vec3(t.getX(), floor(w, t.position()), t.getZ()); mark(w, at, 1.9, 12); playSound(SoundEvents.ROOTED_DIRT_BREAK, 2, .5f); later(12, () -> { strike(w, at, 1.9, .95, .5); SpellFx.spawn(w, at, SpellFx.PILLAR, 0xff8020, 1, 9, null, 3); w.sendParticles(ParticleTypes.LAVA, at.x, at.y + .3, at.z, 10, .4, .2, .4, 0); dust(w, at, 40, .8); }); }
+            if (t != null && k >= 10 && k <= 28 && k % 6 == 4) { Vec3 at = new Vec3(t.getX(), floor(w, t.position()), t.getZ()); mark(w, at, 1.9, 12); playSound(SoundEvents.ROOTED_DIRT_BREAK, 2, .5f); later(12, () -> { strike(w, at, 1.9, .95, .5); SpellFx.spawn(w, at, SpellFx.PILLAR, 0xff8020, 1, 9, null, 3, Vfx.Theme.FIRE); w.sendParticles(ParticleTypes.LAVA, at.x, at.y + .3, at.z, 10, .4, .2, .4, 0); dust(w, at, 40, .8); }); }
         }
     }
     @Override protected SoundEvent getAmbientSound() { return SoundEvents.MAGMA_CUBE_SQUISH; }

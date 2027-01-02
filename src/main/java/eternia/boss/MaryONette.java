@@ -23,6 +23,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** A governess on strings. What no other beast does: she shows a dance, and then you dance it from memory. */
 public final class MaryONette extends Boss {
@@ -88,7 +89,7 @@ public final class MaryONette extends Boss {
         for (LivingEntity e : pupils(w)) {
             asked++;
             if (did.getOrDefault(e.getUUID(), Set.of()).equals(order == Order.STAND ? Set.of() : Set.of(order))) { e.heal(1); w.sendParticles(ParticleTypes.HEART, e.getX(), e.getY() + 2.2, e.getZ(), 3, .3, .2, .3, 0); w.playSound(null, e.blockPosition(), SoundEvents.PLAYER_LEVELUP, getSoundSource(), 1, 1.2f + n * .1f); }
-            else { wrong++; SpellFx.spawn(w, e.position().add(0, 13, 0), SpellFx.BEAM, ROSE, .1f, 12, new Vec3(0, -1, 0), 6); w.playSound(null, e.blockPosition(), SoundEvents.CROSSBOW_SHOOT, getSoundSource(), 2, .6f); harm(w, e, 1.3, Element.NONE); shove(e, new Vec3(0, .7, 0)); if (e instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("No! It was: " + order.text).withStyle(ChatFormatting.RED, ChatFormatting.BOLD)); }
+            else { wrong++; SpellFx.spawn(w, e.position().add(0, 13, 0), SpellFx.CORD, ROSE, .1f, 12, new Vec3(0, -1, 0), 6, Vfx.Theme.PHYSICAL); w.playSound(null, e.blockPosition(), SoundEvents.CROSSBOW_SHOOT, getSoundSource(), 2, .6f); harm(w, e, 1.3, Element.NONE); shove(e, new Vec3(0, .7, 0)); if (e instanceof ServerPlayer p) p.sendOverlayMessage(Component.literal("No! It was: " + order.text).withStyle(ChatFormatting.RED, ChatFormatting.BOLD)); }
         }
     }
     /** Whether somebody does this step right now. For standing still: whether they have moved since the middle of it. */

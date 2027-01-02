@@ -456,7 +456,7 @@ public final class LegendaryProfiles {
                 } else if (anchor.equals("target") && target != null) at = grounded ? target.add(0,-.8,0) : target;
                 else if (!grounded) at = source.add(0, type == SpellFx.WHITE_SKY ? 8 : 1, 0);
             }
-            SpellFx.spawn(level,at,type,rgb,size,life,dir,length);
+            SpellFx.spawn(level,at,type,rgb,size,life,dir,length, eternia.power.Vfx.Theme.LIGHT);
         }
     }
 
@@ -509,7 +509,7 @@ public final class LegendaryProfiles {
         // Reuse the existing authorization and loss/reconciliation path. No user-supplied command text.
         src.getServer().getCommands().performPrefixedCommand(src, "eternia systemus sever @s");
         if (PlayerPoints.monarch(p)) return fail(src, "The existing Monarch sever operation did not succeed.");
-        SpellFx.spawn((ServerLevel)p.level(),p.position(),SpellFx.RING,0xe34849,5f,24,null,0);
+        SpellFx.spawn((ServerLevel)p.level(),p.position(),SpellFx.RING,0xe34849,5f,24,null,0, eternia.power.Vfx.Theme.LIGHT);
         tell(src, "Connection broken. This was a real progression change.");
         return 1;
     }

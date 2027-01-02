@@ -43,6 +43,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import eternia.power.Vfx;
 
 /**
  * Rentfree, the House Hunter: the first boss (tier 8 of docs/lore/BEASTS.md, "beasts infused with significant amounts of
@@ -146,7 +147,7 @@ public final class Rentfree extends Monster implements Animated {
     void evict(ServerLevel w) {
         if (home() == Home.NONE) return;
         Vacancy.debris(w, this, home(), 120); home(Home.NONE); drops.clear(); waves.clear(); hunt = 0; begin(Move.EVICTED);
-        shake(w, 2, 0xffd2b0); SpellFx.spawn(w, position().add(0, 1.5, 0), SpellFx.FLASH, 0xffd2b0, 3, 10, null, 0); playSound(SoundEvents.TURTLE_EGG_BREAK, 2, .5f);
+        shake(w, 2, 0xffd2b0); SpellFx.spawn(w, position().add(0, 1.5, 0), SpellFx.FLASH, 0xffd2b0, 3, 10, null, 0, Vfx.Theme.EARTH); playSound(SoundEvents.TURTLE_EGG_BREAK, 2, .5f);
     }
     /** Someone hit it, or its property. */
     void provoke(LivingEntity by) {
@@ -284,7 +285,7 @@ public final class Rentfree extends Monster implements Animated {
             }
             case POINT -> {
                 if (k < 8 && t != null) face(t.position(), 14);
-                if (k == 8) { heading = Vec3.directionFromRotation(0, getYRot()); SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.BEAM, 0xff7a3d, .3f, 12, heading, 15); playSound(SoundEvents.TURTLE_LAY_EGG, 2, .5f); }
+                if (k == 8) { heading = Vec3.directionFromRotation(0, getYRot()); SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.PATH, 0xff7a3d, .3f, 12, heading, 15, Vfx.Theme.PHYSICAL); playSound(SoundEvents.TURTLE_LAY_EGG, 2, .5f); }
             }
             case SCUTTLE -> {
                 setDeltaMovement(heading.x * .75, getDeltaMovement().y, heading.z * .75); dust(w, position(), 4, .8);
@@ -322,7 +323,7 @@ public final class Rentfree extends Monster implements Animated {
                 if (k < 28 && t != null) face(t.position(), 9);
                 if (k == 10) playSound(SoundEvents.LAVA_EXTINGUISH, 1.5f, 1.8f);
                 Vec3 look = Vec3.directionFromRotation(0, getYRot()), from = spout();
-                if (k == 14) SpellFx.spawn(w, position().add(look.scale(2)).add(0, .2, 0), SpellFx.BEAM, 0x86aaee, .3f, 16, look, 9);
+                if (k == 14) SpellFx.spawn(w, position().add(look.scale(2)).add(0, .2, 0), SpellFx.PATH, 0x86aaee, .3f, 16, look, 9, Vfx.Theme.PHYSICAL);
                 if (k >= 30 && k < 74) {
                     if (t != null) face(t.position(), .7f);
                     for (int i = 0; i < 7; i++) { double d = 1 + random.nextDouble() * 9; Vec3 q = from.add(look.scale(d)); w.sendParticles(i < 4 ? ParticleTypes.FALLING_WATER : ParticleTypes.CLOUD, q.x, Mth.lerp(d / 10, from.y, getY() + .4), q.z, 2, .3, .2, .3, .02); }
@@ -361,7 +362,7 @@ public final class Rentfree extends Monster implements Animated {
     }
     private void scald(ServerLevel w, LivingEntity e, double times) { var s = damageSources().indirectMagic(this, this); Hit.of(s).element(Element.FIRE); e.hurtServer(w, s, (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * times)); }
     private void lob(ServerLevel w, Vec3 at, int lead, boolean fire) { drops.add(new Drop(at, tickCount + lead, fire)); mark(w, at, 1.8, lead); }
-    private void mark(ServerLevel w, Vec3 at, double r, int lead) { SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, 0xff7a3d, (float) r, lead, null, 0); }
+    private void mark(ServerLevel w, Vec3 at, double r, int lead) { SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, 0xff7a3d, (float) r, lead, null, 0, Vfx.Theme.PHYSICAL); }
     private Vec3 scatter(double r) { return new Vec3((random.nextDouble() - .5) * 2 * r, 0, (random.nextDouble() - .5) * 2 * r); }
     private void dust(ServerLevel w, Vec3 at, int n, double r) { var under = w.getBlockState(BlockPos.containing(at.x, at.y - .5, at.z)); if (!under.isAir()) w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, under), at.x, at.y + .2, at.z, n, r, .2, r, .1); }
     private void shake(ServerLevel w, int strength, int rgb) { for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < 20 * 20) PacketDistributor.sendToPlayer(p, new ImpactFrame(strength, rgb)); }

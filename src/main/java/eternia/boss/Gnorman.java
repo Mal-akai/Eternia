@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The Lawn Ornament. What no other boss does: he fishes for you, and his line is a tug of war. Run the other way and he is pulled off his feet. Tests running away on purpose. */
 public final class Gnorman extends Boss {
@@ -60,7 +61,7 @@ public final class Gnorman extends Boss {
         if (dist < 4) return roll < 60 ? BUTT : STAMP;
         return dist < 17 && dry > 110 ? CAST : dist < 6 ? STAMP : null;
     }
-    private void string(ServerLevel w, Vec3 to, int ticks) { Vec3 from = position().add(0, 1.9, 0).add(look().scale(.9)), d = to.subtract(from); eternia.vfx.SpellFx.spawn(w, from, eternia.vfx.SpellFx.BEAM, 0xf0f0f0, .1f, ticks, d.normalize(), (float) d.length()); }
+    private void string(ServerLevel w, Vec3 to, int ticks) { Vec3 from = position().add(0, 1.9, 0).add(look().scale(.9)), d = to.subtract(from); eternia.vfx.SpellFx.spawn(w, from, eternia.vfx.SpellFx.CORD, 0xf0f0f0, .1f, ticks, d.normalize(), (float) d.length(), Vfx.Theme.PHYSICAL); }
     /** One tick of the tug of war. Whoever is hooked can walk, and every step away from him counts. */
     private void tug(ServerLevel w, int k) {
         LivingEntity e = caught; if (e == null || !e.isAlive() || e.level() != w || e.distanceTo(this) > SNAP) { caught = null; begin(BUTT); return; }

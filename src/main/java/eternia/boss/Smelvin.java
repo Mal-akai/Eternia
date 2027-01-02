@@ -21,6 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A smith who is his own smithy. What no other beast does: in the middle of a fight he makes himself a better weapon, on the
@@ -87,7 +88,7 @@ public final class Smelvin extends Boss {
         } else if (m == FORGE) {
             if (k == 1) { blows = 0; state(1); playSound(SoundEvents.FIRECHARGE_USE, 3, .5f); }
             if (STROKES.contains(k)) { Vec3 at = ahead(1.4); playSound(SoundEvents.ANVIL_USE, 3, .7f + k * .004f); w.sendParticles(ParticleTypes.LAVA, at.x, at.y + 2.2, at.z, 24, .4, .2, .4, 0); w.sendParticles(ParticleTypes.CRIT, at.x, at.y + 2.4, at.z, 24, .3, .3, .3, .5); ring(position(), .38, 7, .6, ParticleTypes.FLAME); }
-            if (k == 96) { last = (last + 1 + random.nextInt(2)) % 3; state(2 + last); until = tickCount + LASTS; playSound(SoundEvents.SMITHING_TABLE_USE, 3, .6f); playSound(SoundEvents.PLAYER_LEVELUP, 2, .5f); SpellFx.spawn(w, position().add(0, 2.4, 0), SpellFx.FLASH, 0xffc050, 3, 14, null, 0); }
+            if (k == 96) { last = (last + 1 + random.nextInt(2)) % 3; state(2 + last); until = tickCount + LASTS; playSound(SoundEvents.SMITHING_TABLE_USE, 3, .6f); playSound(SoundEvents.PLAYER_LEVELUP, 2, .5f); SpellFx.spawn(w, position().add(0, 2.4, 0), SpellFx.FLASH, 0xffc050, 3, 14, null, 0, Vfx.Theme.FIRE); }
         } else if (m == SLASH) {
             if (k < 9 && t != null) face(t.position(), 13);
             if (k == 5) mark(w, ahead(2.6), 5.2, 12);

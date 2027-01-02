@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
+import eternia.power.Vfx;
 
 /** The bosses of the surface of the land, fields, forests, swamps, deserts and mountains. Each one is made here as a {@link BossSpec}; its fight is a class of its own. */
 final class LandBosses {
@@ -103,7 +104,7 @@ final class LandBosses {
             LivingEntity e = aim(p, 18); Vec3 mouth = p.getEyePosition().add(0, -.25, 0), end;
             if (e != null) { end = e.getEyePosition(); if (Bosses.is(e) || e.getBbWidth() > 2) yank(p, e.position()); else { yank(e, p.position()); harm(p, e, 4, Element.WATER); } }
             else { var hit = w.clip(new ClipContext(p.getEyePosition(), p.getEyePosition().add(p.getLookAngle().scale(18)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)); if (hit.getType() == HitResult.Type.MISS) return false; end = hit.getLocation(); yank(p, end); p.resetFallDistance(); }
-            SpellFx.spawn(w, mouth, SpellFx.BEAM, 0xee84a0, .16f, 8, end.subtract(mouth), (float) end.distanceTo(mouth)); sound(w, p, SoundEvents.FROG_TONGUE, 2, .7f); return true;
+            SpellFx.spawn(w, mouth, SpellFx.CORD, 0xee84a0, .16f, 8, end.subtract(mouth), (float) end.distanceTo(mouth), Vfx.Theme.PHYSICAL); sound(w, p, SoundEvents.FROG_TONGUE, 2, .7f); return true;
         });
         b.material("bog_hide", Rarity.UNCOMMON, "Never quite dry. Never quite sorry.");
         b.material("sticky_tongue", Rarity.UNCOMMON, "Put it down. You can't, can you?");
@@ -121,7 +122,7 @@ final class LandBosses {
                 "**High Noon**. Shoot whoever you look at, up to 24 blocks away.", "Deserts and badlands");
         b.special("high_noon", "You have until the count of three. He can't count.", List.of("Use: shoot a spine at whoever you look at,", "up to 24 blocks away. Every 8 seconds."), 160, (p, w, s) -> {
             LivingEntity e = aim(p, 24); if (e == null) return false; Vec3 from = p.getEyePosition().add(0, -.3, 0), to = e.getBoundingBox().getCenter();
-            harm(p, e, 16, Element.NONE); SpellFx.spawn(w, from, SpellFx.BEAM, 0xffe88a, .12f, 6, to.subtract(from), (float) to.distanceTo(from)); w.sendParticles(ParticleTypes.CRIT, to.x, to.y, to.z, 16, .2, .2, .2, .3); sound(w, p, SoundEvents.FIREWORK_ROCKET_BLAST, 1.6f, .7f); return true;
+            harm(p, e, 16, Element.NONE); SpellFx.spawn(w, from, SpellFx.BEAM, 0xffe88a, .12f, 6, to.subtract(from), (float) to.distanceTo(from), Vfx.Theme.PHYSICAL); w.sendParticles(ParticleTypes.CRIT, to.x, to.y, to.z, 16, .2, .2, .2, .3); sound(w, p, SoundEvents.FIREWORK_ROCKET_BLAST, 1.6f, .7f); return true;
         });
         b.material("iron_spine", Rarity.UNCOMMON, "He calls it a toothpick.");
         b.material("desert_bloom", Rarity.UNCOMMON, "Opens once a year, or when he is out of bullets.");
