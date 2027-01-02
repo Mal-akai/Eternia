@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:living_water",
+    "S": "eternia:old_pearl",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:proteus_chestplate",
+    "count": 1
+  }
+}

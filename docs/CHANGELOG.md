@@ -1,3 +1,13 @@
+# The four strongest bosses of sea and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses that are tough and worth it. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Crocodial, Never Late** (level 86). He ate a clock and can turn back time. **Stop at eleven, strike at twelve**.
+- **The Mothership, Drawn to the Light** (level 90). A moth of ice. **Smash a lantern and run**.
+- **The Unsinkable III, Third Time Lucky** (level 94). A shipwreck that walks. **Hit her cannonballs back at her**.
+- **Proteus, All of the Above** (level 98). A crab, a shark and an eel. **Strike him as he changes back**.
+- **28 new items and four sets of armour** (16 pieces).
+
 # The last five bosses of the land, and the hardest — 1 Jan 2027
 
 Author: Claude. Requested by GOD: bosses must be tough, each one stronger than the last, and worth it. Everything about them: [BOSSES.md](BOSSES.md).

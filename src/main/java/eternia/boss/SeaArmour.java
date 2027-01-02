@@ -3,6 +3,7 @@ package eternia.boss;
 import static eternia.boss.SeaGear.*;
 
 import eternia.power.Element;
+import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -127,6 +128,23 @@ final class SeaArmour {
         wear("kraig", "More hands make light work.", new BossArmour.Trick("Every 8 seconds, whoever strikes you by hand", "is held for 1.5 seconds.", "You do 20% more to foes who can hardly move.") {
             @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource s, float amount) { if (striker(p, s) instanceof LivingEntity e && ready(p, "hands", 160)) { e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 5), p); w.sendParticles(ParticleTypes.SQUID_INK, e.getX(), e.getY(.4), e.getZ(), 30, .5, .5, .5, .03); sound(p, e.position(), SoundEvents.SLIME_ATTACK, 1.6f, .6f); } return amount; }
             @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return foe.hasEffect(MobEffects.SLOWNESS) ? amount * 1.2f : amount; }
+        });
+        wear("crocodial", "Made to measure. He did the measuring.", new BossArmour.Trick("Every twelfth full hit", "strikes twelve:", "it does 150% more.") {
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { if (!full) return amount; int c = count(p, "clock", 1200); if (c == 11) sound(p, p.position(), SoundEvents.NOTE_BLOCK_BELL.value(), 1.4f, .8f); if (c < 12) return amount; forget(p, "clock"); sound(p, foe.position(), SoundEvents.BELL_BLOCK, 2, 1.2f); w.sendParticles(ParticleTypes.REVERSE_PORTAL, foe.getX(), foe.getY(.6), foe.getZ(), 60, .4, .5, .4, .1); return amount * 2.5f; }
+        });
+        wear("mothership", "Dry clean only. In the dark.", new BossArmour.Trick("You leap higher and falls don't hurt.", "While you are in the air", "your full hits do 25% more.") {
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { quiet(p, MobEffects.JUMP_BOOST, 25, 1); }
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource s, float amount) { return s.is(DamageTypeTags.IS_FALL) ? 0 : amount; }
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { if (!full || p.onGround()) return amount; w.sendParticles(ParticleTypes.SNOWFLAKE, foe.getX(), foe.getY(.6), foe.getZ(), 20, .4, .4, .4, .05); return amount * 1.25f; }
+        });
+        wear("unsinkable", "She went down twice. You will not.", new BossArmour.Trick("Every third blow you take", "your guns fire: " + n("unsinkable", 5) + " damage", "to foes within 5 blocks.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource s, float amount) { if (s.getEntity() == null || count(p, "guns", 200) < 3) return amount; forget(p, "guns"); later(p, () -> { sound(p, p.position(), SoundEvents.GENERIC_EXPLODE.value(), 1.4f, 1); for (int i = 0; i < 8; i++) { double a = i * .785; w.sendParticles(ParticleTypes.EXPLOSION, p.getX() + Math.cos(a) * 3, p.getY() + 1, p.getZ() + Math.sin(a) * 3, 1, .2, .2, .2, 0); } for (LivingEntity e : foes(p, p.position().add(0, 1, 0), 5)) { e.damageCooldownTime = 0; SeaGear.hurt(p, e, n("unsinkable", 5), Element.FIRE); } }); return amount; }
+        });
+        wear("proteus", "One size fits whatever you are.", new BossArmour.Trick("It changes every 10 seconds:", "Crab: blows do 30% less. Shark: full hits", "do 25% more. Eel: they do " + n("proteus", 3) + " more damage.") {
+            private int shape(ServerPlayer p) { return p.tickCount / 200 % 3; }
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { quiet(p, MobEffects.WATER_BREATHING, 25, 0); int n = shape(p); w.sendParticles(n == 0 ? ParticleTypes.BUBBLE_POP : n == 1 ? ParticleTypes.SPLASH : ParticleTypes.ELECTRIC_SPARK, p.getX(), p.getY() + 1, p.getZ(), 5, .4, .6, .4, .02); if (p.tickCount % 200 < 10) say(p, List.of("**Crab**: blows do 30% less", "**Shark**: full hits do 25% more", "**Eel**: full hits crackle").get(n)); }
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource s, float amount) { return shape(p) == 0 ? amount * .7f : amount; }
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return !full || shape(p) == 0 ? amount : shape(p) == 1 ? amount * 1.25f : amount + n("proteus", 3); }
         });
     }
     private static int n(String boss, double harm) { return (int) SeaFinds.harm(boss, harm); }

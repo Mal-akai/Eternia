@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B",
+    "B ",
+    "S "
+  ],
+  "key": {
+    "B": "eternia:cannon_brass",
+    "S": "minecraft:diamond_sword"
+  },
+  "result": {
+    "id": "eternia:boarding_party",
+    "count": 1
+  }
+}

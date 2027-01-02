@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:living_water",
+    "S": "eternia:old_pearl",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:proteus_helmet",
+    "count": 1
+  }
+}
