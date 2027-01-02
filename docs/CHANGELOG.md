@@ -1,3 +1,15 @@
+# A better race wheel — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks good". The look is Claude's, not confirmed.
+
+- **The wheel looks like a real one:** a wooden rim with brass studs that light up, a gem in the middle, and a pointer that **clicks past every stud**.
+- **While it spins**, the race under the pointer shows in **large letters**.
+- **When it stops**, your race lights up, the others go dark, and **your new race pops up big**. A race with a 1 or 2% chance gets its own sound.
+- **Skip:** a button for anyone who does not want to wait.
+- **Room for more races:** the list stays readable with up to 16 on one wheel. The odds are still the real odds.
+
+For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
+
 # Reply All: three bosses in a row — 2 Jan 2027
 
 Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. This challenge is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Reply All".
@@ -17,6 +29,15 @@ Author: Claude. Requested by GOD: "anything animal should be beastkind", "humans
 - **Dragons grow by swallowing treasure:** sneak and use gems, gold or netherite in the air. **Five ranks**, each with more health, damage, armor and hotter breath.
 - **Every other race has a higher form to reach:** hero, **dark elf**, nightblade, oracle, **saint**, warlord, doppelganger, magebane, **vampire lord**, alpha. The bar is in **Codex > Racial**.
 - **Humanity's Wish is really random now:** every new human gets a different bonus skill, and can use it at once.
+
+# New swords for four metals — 2 Jan 2027
+
+Author: Claude. Requested by GOD, who picked the sword all of these are built on: "i want to use these swords as the basis for swords". Rules: [ART_STYLE.md](ART_STYLE.md).
+
+- **The Mythril, Star Metal, Adamantite and Nth Metal swords have new art:** slim blades in **64×64**, the same in the bag and in the hand.
+- **Star Metal** is iron with a **rainbow shine** that rolls along the blade.
+- **Nth Metal** is black like tree bark, with **gold light** running from the handle to the tip.
+- Swords you forge yourself at the anvil keep their old look for now.
 
 # Nine ways to be born Dragonkind — 2 Jan 2027
 

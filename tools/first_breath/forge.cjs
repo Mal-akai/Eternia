@@ -184,6 +184,6 @@ for(let tint of ['inferno','glacial','earth','tempest','withered','light'])for(l
  let id=tint+'_'+kind
  build('eternia_dragonkind',id,kind,tint,'dragon_gear/'+id+'_held','icons/'+id)
 }
-for(let [id,tint] of [['adamantite_blade','tide'],['hihiirokane_blade','inferno']])build('eternia',id,'longsword',tint,'forging/'+id+'_held','forging/'+id)
+// The adamantite and hihiirokane blades are drawn by tools/metal_swords.py.
 for(let [id,tint] of Object.entries(seals))build('eternia',id,'scroll',tint,'scroll/'+id+'_held','scroll/'+id)
 module.exports=list
