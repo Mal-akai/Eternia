@@ -65,6 +65,7 @@ public final class Coach {
         new Tip("scroll", "key.use", "**HOLD THE SCROLL** and press this. {+New skill!}", "scroll", p -> has(p, s -> id(s).equals("eternia:skill_book"))),
         new Tip("gobbler", "key.use", "**PUT DOWN** the Gobbler and {+feed it}!", "", p -> has(p, s -> s.is(Fun.GOBBLER_ITEM.get()))),
         new Tip("rank", "key.eternia.character", "**You can get STRONGER!** Click {+Character}.", "rank", p -> PlayerPoints.freeRanks(p) > 0),
+        new Tip("messages", "key.eternia.messages", "**MISSED A MESSAGE?** {+Read them all} here.", "", p -> eternia.text.MessageNet.count(p) > 7 && !threat(p, true)),
         new Tip("dungeon", "key.use", "**HOLD THE KEY** and hold this. {+Open a dungeon!}", "enter", p -> has(p, s -> id(s).equals("eternia_dungeons:dungeon_key_common")) && p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).has(DataComponents.EQUIPPABLE)));
 
     /** Not saved: when tips were last shown, and when the player was last thrown. */
