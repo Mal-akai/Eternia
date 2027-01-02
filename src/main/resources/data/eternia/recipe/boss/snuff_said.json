@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " TT",
+    " FT",
+    "B  "
+  ],
+  "key": {
+    "T": "eternia:crypt_tallow",
+    "F": "eternia:eternal_flame",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:snuff_said",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:motley_silk",
+    "S": "eternia:loose_ballast",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:buffoon_chestplate",
+    "count": 1
+  }
+}

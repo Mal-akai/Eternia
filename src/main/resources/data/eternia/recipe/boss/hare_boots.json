@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:moon_fur",
+    "S": "eternia:moon_rice"
+  },
+  "result": {
+    "id": "eternia:hare_boots",
+    "count": 1
+  }
+}

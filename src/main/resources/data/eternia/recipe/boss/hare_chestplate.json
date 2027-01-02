@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:moon_fur",
+    "S": "eternia:moon_rice",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:hare_chestplate",
+    "count": 1
+  }
+}

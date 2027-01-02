@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:polished_limb",
+    "S": "eternia:loose_thread",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:mary_chestplate",
+    "count": 1
+  }
+}

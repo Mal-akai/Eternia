@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:wyrm_binding",
+    "S": "eternia:dog_ear",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:paige_chestplate",
+    "count": 1
+  }
+}

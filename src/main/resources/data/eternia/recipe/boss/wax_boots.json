@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:crypt_tallow",
+    "S": "eternia:spent_match"
+  },
+  "result": {
+    "id": "eternia:wax_boots",
+    "count": 1
+  }
+}

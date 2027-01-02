@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:loose_ballast",
+    "minecraft:sand"
+  ],
+  "result": {
+    "id": "minecraft:sandstone",
+    "count": 8
+  }
+}

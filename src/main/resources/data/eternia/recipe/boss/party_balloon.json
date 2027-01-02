@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:jesters_bell",
+    "eternia:loose_ballast",
+    "eternia:loose_ballast",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:party_balloon",
+    "count": 4
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:paper_crown",
+    "eternia:moon_rice",
+    "eternia:moon_rice",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "eternia:moon_cake",
+    "count": 4
+  }
+}
