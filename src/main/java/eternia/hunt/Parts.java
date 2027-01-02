@@ -28,13 +28,13 @@ public final class Parts {
     private Parts() {}
 
     public record Drop(String creature, int min, int max, float chance) {}
-    public record Def(String id, String rarity, List<Drop> drops) {}
+    public record Def(String id, String rarity, List<Drop> drops, String makes) {}
 
     static final Map<String, Def> ALL = load();
     static final Map<String, DeferredItem<Item>> ITEMS = new LinkedHashMap<>();
 
     /** A part taken from a creature, as smiths and bounties want them. */
-    public static boolean is(net.minecraft.world.item.ItemStack s) { return s.getItem() instanceof PartItem; }
+    public static boolean is(net.minecraft.world.item.ItemStack s) { return s.getItem() instanceof PartItem || eternia.boss.Spoils.boss(s) != null; }
     static void register() {
         for (Def d : ALL.values())
             ITEMS.put(d.id(), Hunts.ITEMS.registerItem(d.id(), p -> new PartItem(p, d),
@@ -60,7 +60,7 @@ public final class Parts {
                 drops.add(new Drop(d.get("creature").getAsString(), d.get("min").getAsInt(), d.get("max").getAsInt(), d.get("chance").getAsFloat()));
             }
             String id = o.get("id").getAsString();
-            out.put(id, new Def(id, o.get("rarity").getAsString(), List.copyOf(drops)));
+            out.put(id, new Def(id, o.get("rarity").getAsString(), List.copyOf(drops), o.has("makes") ? o.get("makes").getAsString() : ""));
         }
         return out;
     }
@@ -77,6 +77,7 @@ public final class Parts {
                 from.append(Component.translatable("entity.eternia." + def.drops().get(i).creature()));
             }
             lines.accept(from.withStyle(ChatFormatting.GRAY));
+            if (!def.makes().isEmpty()) lines.accept(Component.literal("Makes: ").append(Component.translatable("item.eternia." + def.makes())).withStyle(ChatFormatting.BLUE));
             super.appendHoverText(stack, context, display, lines, flag);
         }
     }

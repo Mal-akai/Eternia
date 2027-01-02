@@ -1,0 +1,59 @@
+{
+ "_doc": "The story every new player starts with, docs/STORY.md. Steps are done in order. Ids are saved with players: never change one, and add steps only at the end.",
+ "chapters": [
+  {
+   "id": "homelight", "title": "A Light to Carry", "city": "veyr", "about": "Nobody leaves Veyr without a light. {+Today you make yours.}",
+   "deed": "carry a light out of Veyr", "brief": "first carried a light out of Veyr",
+   "coins": 150, "guild": 4, "satchel": "UNCOMMON",
+   "steps": [
+    {"id": "hello", "kind": "talk", "to": "garran", "goal": "Talk to **Garran**, the trainer. Look for the gold **!** over his head.", "option": "I'm new here",
+     "pages": ["New? Good. I like new. New people still listen.", "Veyr has one old rule: {+nobody goes out alone without a light.} So we make you a **lantern**. It needs a **flame**, a **glass** and a **frame**.", "Three people in this city can help. You'll meet them all, and then you'll know who to run to. {-Everybody runs to somebody.}"],
+     "done": "Where do I start?", "reply": "With a hat. Open your **Starter Satchel** and put on what's inside. I don't send anybody out with a bare head.",
+     "note": "**Garran** told you the old rule: nobody leaves Veyr without a light."},
+    {"id": "hat", "kind": "do", "what": "armour", "goal": "**Put on your armour.** Hold the **Starter Satchel** and **right-click**. Then press <key.inventory>, hold **Shift** and click the **helmet** and the **chestplate**.",
+     "note": "You opened your satchel and put on your **armour**. More satchels come from monsters and quests, and one every day."},
+    {"id": "garden", "kind": "talk", "to": "willa", "goal": "**The flame.** Talk to **Willa**, the gardener. Lost? Press the button, or type **/story**: {+lights show you the way.}", "option": "I need a flame",
+     "pages": ["A flame? You want one of my **roses**. The ground is warm here, and some of them drink too much of it. {+They burn. They don't mind.}", "But I can't get to them! A cart of snow tipped over, and now there are **Rime Buds** in my flowers. They're ice, and they bite. I have a rake. {-The rake lost.}"],
+     "done": "I'll get rid of them", "reply": "You will? They're **right here in the garden**. Use your power! And mind the tulips.",
+     "note": "**Willa** grows roses that burn. Ice got into her garden."},
+    {"id": "buds", "kind": "fight", "at": "garden", "foe": "rime_bud", "count": 4, "goal": "Smash **4 Rime Buds** with your **sword**. <key.eternia.ability_1> is your **power**. <key.eternia.dodge> is a **dodge**: for a moment {+nothing can hit you}. {-Hurt?} Step back and eat.",
+     "note": "Your first fight. You smashed the **Rime Buds** with your sword and your power."},
+    {"id": "flame", "kind": "talk", "to": "willa", "goal": "Go back to **Willa**.", "option": "They're gone",
+     "pages": ["You did it! And you only stepped on two tulips.", "Here. This one has burned since spring and it's still in a good mood. {+That's your flame.}"],
+     "done": "Thank you, Willa", "reply": "Now a **glass**, or the wind gets it. Ask **Sera** in the infirmary. She has a hundred bottles and a use for three.",
+     "note": "The **flame**: a burning rose from Willa's garden."},
+    {"id": "glass", "kind": "talk", "to": "sera", "goal": "**The glass.** Talk to **Sera** in the infirmary.", "option": "I need a glass",
+     "pages": ["For a lantern? Take this bottle. It was cough syrup. {+Your light will smell of cherries.}", "While you're here, the talk I give everybody. **You are going to die out there.** More than once. {+It's fine.} You wake up again, and your things wait for you in your **body**.", "Out there the big letters tell you where you are. **Safe zone:** you lose nothing. **Wild zone:** go and get your body. {-Dead zone: turn around}, unless you really mean it."],
+     "done": "That's good to know", "reply": "And if you only get **half** killed, come here. I heal beginners for free. Now the **frame**: ask **Marten** at the forge. He's nicer than he sounds.",
+     "note": "The **glass**: a bottle from **Sera**. She heals you, and dying is not the end: your things wait in your body."},
+    {"id": "frame", "kind": "talk", "to": "marten", "goal": "**The frame.** Talk to **Marten**, the smith, at the forge.", "option": "I need a frame",
+     "pages": ["A lantern. Everybody wants a lantern. Nobody wants a good hinge.", "...Fine. Here's your frame. It's made of **iron**, and iron is the first thing **you** should look for out there. Better metal, better armour, fewer visits to Sera."],
+     "done": "Thanks, Marten", "reply": "Something worn out? I **mend** it. Now go to the **Guild** and see **Miren**. You'll want to get {+paid} for being brave.",
+     "note": "The **frame**: iron, from **Marten**. He mends what you wear out."},
+    {"id": "name", "kind": "talk", "to": "miren", "goal": "Talk to **Miren** in the Guild.", "option": "I want to join",
+     "pages": ["Name? ...**{you}**. With that spelling? All right. It's in the book now, and the book is never wrong.", "It works like this. You take a **quest**. You do it. You get **coins**, a **satchel** and **Guild points**. Nobody shouts at you. {+It's the best job in Veyr.}"],
+     "done": "Where are the quests?", "reply": "On the **Bounty Board**, right behind me. Take one that sounds easy. {-Not the one with the teeth.}",
+     "note": "**Miren** wrote your name in the Guild's book."},
+    {"id": "job", "kind": "do", "what": "job", "at": "guild", "goal": "**Right-click the Bounty Board** behind Miren and **take a quest**. No hurry: do it whenever you like.",
+     "note": "You took your first **quest**. Finish it and the Guild gives you a **raven**, which brings quests to you wherever you are."},
+    {"id": "light", "kind": "talk", "to": "garran", "goal": "You have everything. Bring it to **Garran**.", "option": "I have it all",
+     "pages": ["Flame, glass, frame. Hold still. ...There. {+Look at that.} Warm, isn't it?", "This light knows the way back. Wherever you are, hold it up, and {+it brings you home to Veyr.} It works **once a day**. {-It won't work in a dead zone, or while something bites you.}", "You can fight. You can find your way. You know who mends you, and who pays you. {+That's all there is.} The rest you make up yourself."],
+     "ask": "So. The gate is open. **What will you do first?**",
+     "choices": [
+      {"id": "explore", "label": "See the world", "reply": "Good. There are **five more cities**, and wagons that go there. Bring a **bed** and something to eat. {+Now go on, {you}. You're ready.}"},
+      {"id": "build", "label": "Build a home", "reply": "Good. Go **past the wall** first, you can't dig in here. Wood, then a roof, then a **bed**, before it gets dark. One day you may even build a city. {+Go on, {you}. You're ready.}"},
+      {"id": "fight", "label": "Fight something big", "reply": "Ha! Good. Start with something **small**, and eat when you're low. Want to **practise** first? Say **Fight me!** and I'll show you. {+Nobody gets hurt.} {+Go on, {you}. You're ready.}"}],
+     "gives": "eternia:homelight",
+     "note": "Garran put it together: your **Homelight**. Wherever you are, it brings you home."}
+   ]
+  }
+ ],
+ "next": "From here on, nobody tells you what to do. {+Go where you like.} Need an idea? Press <key.eternia.character> and click **Library**, then **Guide**. And whatever happens, your **Homelight** brings you home.",
+ "echoes": {
+  "garran": [{"after": "light", "pick": "explore", "say": "Back already? Tell me what you saw. {+Start with the biggest thing.}"}, {"after": "light", "pick": "build", "say": "So? Does it have a roof yet? {-A roof is the part on top.}"}, {"after": "light", "pick": "fight", "say": "Still in one piece. {+I had a bet with Rhen about that.} Dinner's on him."}],
+  "willa": [{"after": "flame", "say": "Is my rose still burning? {+Give it a nice view now and then.}"}],
+  "sera": [{"after": "glass", "say": "You look alive. {+Keep that up.} Does it still smell of cherries?"}],
+  "marten": [{"after": "frame", "say": "How's the hinge? ...Nobody ever asks about the hinge. {+It's a very good hinge.}"}],
+  "miren": [{"after": "name", "say": "Your name looks good in the book. {-The page before it has a bite mark. Don't ask.}"}]
+ }
+}

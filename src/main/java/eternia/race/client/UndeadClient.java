@@ -46,7 +46,7 @@ import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEve
 public final class UndeadClient {
     private UndeadClient() {}
 
-    static final ContextKey<String> LOOK = new ContextKey<>(HalfDragonClient.id("undead_player"));
+    public static final ContextKey<String> LOOK = new ContextKey<>(HalfDragonClient.id("undead_player"));
     private static final ModelLayerLocation FLESH = layer("flesh"), FLESH_SLIM = layer("flesh_slim"), BONES = layer("bones");
     private static ModelLayerLocation layer(String name) { return new ModelLayerLocation(HalfDragonClient.id("undead_player"), name); }
     private static Identifier texture(String name) { return HalfDragonClient.id("textures/entity/undead_player/" + name + ".png"); }

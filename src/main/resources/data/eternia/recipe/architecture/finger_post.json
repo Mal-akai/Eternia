@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_slab",
+    "minecraft:birch_slab",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:finger_post",
+    "count": 2
+  }
+}

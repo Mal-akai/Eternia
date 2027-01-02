@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:chalk_brick",
+    "minecraft:gravel"
+  ],
+  "result": {
+    "id": "eternia:worn_chalk_brick",
+    "count": 1
+  }
+}

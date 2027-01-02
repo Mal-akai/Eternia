@@ -41,6 +41,12 @@
     "minecraft:glowstone_dust",
     "minecraft:sea_lantern",
     "minecraft:shroomlight",
-    "eternia:light_mote"
+    "eternia:light_mote",
+    "eternia:amber_lozenge",
+    "eternia:jar_of_glow",
+    "eternia:pocket_sun",
+    "eternia:amber_flake",
+    "eternia:fen_glow",
+    "eternia:sun_scale"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F F",
+    "FDF",
+    "FFF"
+  ],
+  "key": {
+    "F": "eternia:frost_silk",
+    "D": "eternia:moth_dust"
+  },
+  "result": {
+    "id": "eternia:silk_cloak",
+    "count": 1
+  }
+}

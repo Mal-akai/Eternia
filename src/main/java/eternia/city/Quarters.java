@@ -16,7 +16,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
  *  Like the rest of the city it is drawn one column at a time, so each method decides from its coordinates alone what stands there. */
 final class Quarters {
     private Quarters(){}
-    private static final int FLAGS=Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE|Block.UPDATE_SKIP_ON_PLACE;
     private static final Direction N=Direction.NORTH,E=Direction.EAST,S=Direction.SOUTH,W=Direction.WEST;
 
     /** One column of the city. X and Z are city coordinates, height 0 is the street. */
@@ -24,7 +23,7 @@ final class Quarters {
         final ServerLevel l; final int wx,y,wz,X,Z; private final int turn;
         Pen(ServerLevel l,int wx,int y,int wz,int X,int Z){this.l=l;this.wx=wx;this.y=y;this.wz=wz;this.X=X;this.Z=Z;turn=CityPlan.turn(X,Z);}
         Direction dir(Direction d){for(int i=0;i<turn;i++)d=d.getClockWise();return d;}
-        void put(int h,BlockState s){l.setBlock(new BlockPos(wx,y+h,wz),s,FLAGS);}
+        void put(int h,BlockState s){Builders.lay(l,new BlockPos(wx,y+h,wz),s);}
         void put(int h,Block b){put(h,b.defaultBlockState());}
         void put(int h,String id){put(h,Building.block(id));}
         void put(int h,String id,Direction d){put(h,Building.facing(id,d));}
@@ -32,6 +31,15 @@ final class Quarters {
         void fill(int from,int to,String id){for(int h=from;h<=to;h++)put(h,id);}
         void fill(int from,int to,Block b){for(int h=from;h<=to;h++)put(h,b);}
         void leaves(int h,Block b){put(h,b.defaultBlockState().setValue(LeavesBlock.PERSISTENT,true));}
+        void plaque(int h,Direction face,String... lines){
+            put(h,Blocks.SPRUCE_WALL_SIGN,face);
+            if(l.getBlockEntity(new BlockPos(wx,y+h,wz)) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign){
+                java.util.List<net.minecraft.network.chat.Component> messages=new java.util.ArrayList<>();
+                for(int n=0;n<4;n++)messages.add(net.minecraft.network.chat.Component.literal(n<lines.length?lines[n]:""));
+                var text=new net.minecraft.world.level.block.entity.SignText(messages,messages,net.minecraft.world.item.DyeColor.BLACK,false);
+                sign.setText(text,net.minecraft.world.level.block.entity.SignTextSlot.FRONT);sign.setWaxed(true);sign.setChanged();
+            }
+        }
         void plant(int h,String id){Capital.plant(l,wx,y+h,wz,id);}
         void bed(int h,String color,boolean head,Direction towards){Capital.bed(l,wx,y+h,wz,color,head,towards);}
         int hash(int n){return Math.floorMod(X*73856093^Z*19349663,n);}
@@ -187,32 +195,60 @@ final class Quarters {
             case HARBOR,WAREHOUSE->p.put(0,r<4?Blocks.SMOOTH_SANDSTONE:Building.block("veyr_ashlar"));
             default->p.put(0,main&&(p.X+p.Z&3)==0?"veyr_mosaic":r<4?"veyr_limestone":"veyr_ashlar");
         }
+        // Kerbs along the houses, a worn middle between them.
+        boolean kerb=(i==1||i==14)&&j>1&&j<14||(j==1||j==14)&&i>1&&i<14;
+        if(kerb)p.put(0,Rooms.block(switch(lot){case PALACE,ROYAL_GARDEN,MANOR->"gilded_marble";case HOME,GREEN->"veyr_limestone";case FARM,STABLE,WINDMILL->"coarse_dirt";case HARBOR,WAREHOUSE->"smooth_sandstone";default->"polished_andesite";}));
         if(step(p,1))return;
         if(CityPlan.lot(p.X,p.Z)==CityPlan.Lot.HOME&&washing(p))return;
-        if((i==1||i==14)&&(j==1||j==14)){if(i==1&&j==1||i==14&&j==14)lamp(p,1);return;}
+        if(signpost(p))return;
+        if(i==1&&j==1||i==14&&j==14){lamp(p,1);return;}
+        if((i==1&&j==0||i==14&&j==13)&&flat(p)){                               // a banner on every lamp post
+            p.put(3,switch(lot){case PALACE,ROYAL_GARDEN->"royal_banner";case MANOR->"house_"+CityPlan.court(p.X,p.Z)+"_banner";case HARBOR,WAREHOUSE->"harbor_banner";default->"noble_banner";},N);
+            return;
+        }
+        if((i==1||i==14)&&(j==1||j==14)){String[] w=corner(lot);Rooms.place(p,w[p.hash(w.length)],0,i==1?W:E,S,Rooms.CROWN);return;}
         // Furniture stands on the outer lanes, never in front of a door, so the middle of every street stays clear.
-        boolean northSouth=(i==1||i==14)&&(j==4||j==11),eastWest=(j==1||j==14)&&(i==4||i==11);
+        boolean northSouth=(i==1||i==14)&&(j==4||j==5||j==11),eastWest=(j==1||j==14)&&(i==4||i==10||i==11);
         if(!northSouth&&!eastWest)return;
         Direction in=northSouth?(i==1?W:E):(j==1?N:S);                    // towards the middle of the street
-        int k=Math.floorMod(p.X*7+p.Z*13,6);
-        switch(lot){
-            case MANOR,PALACE,ROYAL_GARDEN->{if(k<3){p.put(1,"trimmed_hedge");if(k==0)p.put(2,"trimmed_hedge");}else if(k<5){p.put(1,"stone_planter");p.plant(2,k==3?"young_cypress":"white_jasmine");}}
-            case HOME,GREEN->{
-                if(k==0)p.put(1,"cedar_bench",in);
-                else if(k==1){p.put(1,"ceramic_flower_box",in);p.plant(2,"lavender");}
-                else if(k==2)p.put(1,"clay_amphora");
-                else if(k==3){p.put(1,"stone_planter");p.plant(2,"bougainvillea");}
-            }
-            case HARBOR,WAREHOUSE->{if(k<2)p.put(1,"harbor_barrels",in);else if(k==2)p.put(1,"fish_crate");}
-            case FARM,STABLE,WINDMILL->{if(k==0)p.put(1,Blocks.HAY_BLOCK);else if(k==1)p.put(1,"garden_crate");}
-            default->{
-                if(k==0)p.put(1,"cedar_bench",in);
-                else if(k<3){p.put(1,"stone_planter");p.plant(2,k==1?"hibiscus":"olive_shrub");}
-                else if(k==3)p.put(1,p.hash(2)==0?"apple_crate":"garden_crate");
-            }
-        }
+        String[] things=things(lot);
+        Rooms.place(p,things[Math.floorMod(p.X*7+p.Z*13+p.plot(5),things.length)],0,in,in.getClockWise(),Rooms.CROWN);
     }
-    /** Clothes drying on a line between two low houses. */
+    private static boolean flat(Pen p){return CityPlan.grade(p.X,p.Z)==CityPlan.grade(p.X,p.Z+1);}
+    /** What stands along the streets of each quarter, in the words of RoomPlans. "." leaves a gap. */
+    private static String[] things(CityPlan.Lot lot){
+        return switch(lot){
+            case MANOR,PALACE,ROYAL_GARDEN->new String[]{"=trimmed_hedge","*young_cypress","B","=trimmed_hedge/trimmed_hedge","*white_jasmine",".","=gilded_marble/bronze_brazier","*lavender","."};
+            case HOME,GREEN->new String[]{"B","*bougainvillea","=SkA",".","Tk","*lavender","=clay_amphora","=stripped_spruce_log/stripped_spruce_log",".","=wat","O","*olive_shrub","=bar","."};
+            case HARBOR,WAREHOUSE->new String[]{"=bar","=rop",".","=fish/fish","=bar/rop",".","Ch","=SkB"};
+            case FARM,STABLE,WINDMILL->new String[]{"=hay",".","=SkA","=com",".","=wat","=hay/hay","=bar","=carved_pumpkin","."};
+            default->new String[]{"B","*hibiscus","Ca",".","=SkB","*olive_shrub","Tm","Cg",".","=bar","B","Ck","*lavender","."};
+        };
+    }
+    private static String[] corner(CityPlan.Lot lot){
+        return switch(lot){
+            case MANOR,PALACE,ROYAL_GARDEN->new String[]{"=Kn","*young_cypress"};
+            case HOME,GREEN->new String[]{"*hibiscus","=wat","=decorated_pot","*olive_shrub"};
+            case HARBOR,WAREHOUSE->new String[]{"=rop","=bar"};
+            case FARM,STABLE,WINDMILL->new String[]{"=hay/carved_pumpkin","=com"};
+            default->new String[]{"*young_cypress","=clay_amphora","Cn","=decorated_pot"};
+        };
+    }
+    /** Four signposts round the centre. Whoever reads a board looks the way it points. */
+    private static final int[][] POSTS={{-18,-31},{17,-18},{-18,33},{17,30}};
+    private static boolean signpost(Pen p){
+        for(int[] at:POSTS){
+            int dx=p.X-at[0],dz=p.Z-at[1];
+            if(Math.abs(dx)+Math.abs(dz)>1)continue;
+            if(dx==0&&dz==0){p.put(1,"royal_marble");p.put(2,"gilded_marble");p.put(3,"bronze_street_lamp");}
+            else if(dz==1)p.plaque(2,S,"NORTH","Crown Terrace","The Palace","The Eight Courts");
+            else if(dz==-1)p.plaque(2,N,"SOUTH","Warmfields","Theatre, Baths","Stables, Gate");
+            else if(dx==1)p.plaque(2,E,"WEST","Hearthward","Homes, Greens","West Gate");
+            else p.plaque(2,W,"EAST","East Basin","Harbour, Ships","East Gate");
+            return true;
+        }
+        return false;
+    }
     private static boolean washing(Pen p){
         if(CityPlan.local(p.Z)!=8)return false;
         int i=CityPlan.local(p.X),west=i<2?p.X-16:p.X,east=i<2?p.X:p.X+16;
@@ -232,6 +268,10 @@ final class Quarters {
         if(u==13&&w>=7&&w<=9)p.put(1,"cedar_bench",p.X<0?E:W);
         if(w==13&&u>=7&&u<=9)p.put(1,"cedar_bench",p.Z<0?S:N);
         if(u==4&&w==4){p.put(1,"gilded_marble");p.put(2,"bronze_brazier");}
+        if(p.Z==4&&p.X==-1)p.plaque(2,S,"THE TOWER","It still stood","the morning after","Avalon fell.");
+        if(p.Z==4&&p.X==0)p.plaque(2,S,"VEYR","From what","remains,","we build.");
+        if(p.Z==4&&(u==2))p.put(1,"ceramic_flower_box",S);
+        if(p.Z==4&&(u==2))p.plant(2,"white_jasmine");
     }
     /** From the plaza to the palace gate: knights, hedges and flower beds. */
     private static void avenue(Pen p){
@@ -276,41 +316,43 @@ final class Quarters {
                 if(k<2&&b==11)p.put(2,k==0?"harbor_barrels":"fish_crate");
             }
         }
+        if(b==3&&a==9&&SIGNS.containsKey(lot.name()))p.plaque(3,front,SIGNS.get(lot.name()));
         if(lot!=CityPlan.Lot.SHOP)return;
+        if(b==3&&a==9)p.plaque(3,front,SIGNS.get(CityPlan.shop(p.X,p.Z).name()));
         var kind=CityPlan.shop(p.X,p.Z);
         if(b==3&&a>=4&&a<=11)p.put(4,AWNINGS[kind.ordinal()%4],front);
         if(b==3&&(a==4||a==11)){p.put(1,"stone_planter");p.plant(2,"olive_shrub");}
-        if(b==8&&a>=5&&a<=9)p.put(1,"cedar_counter",front);
-        if(b==8&&a==6)p.put(2,switch(kind){case BOOKS,MAPS->"stacked_books";case FISH->"fish_crate";case BUTCHER->"bread_crate";default->"clay_amphora";});
-        Object[] goods=switch(kind){
-            case TAILOR->new Object[]{Blocks.LOOM,wool("red"),wool("white"),wool("cyan")};
-            case JEWELER->new Object[]{Blocks.AMETHYST_BLOCK,"gilded_marble","cedar_counter",Blocks.AMETHYST_BLOCK};
-            case BOOKS->new Object[]{Blocks.BOOKSHELF,Blocks.BOOKSHELF,"cedar_table",Blocks.BOOKSHELF};
-            case ARMS->new Object[]{Blocks.GRINDSTONE,Blocks.TARGET,Blocks.SMITHING_TABLE,Blocks.HAY_BLOCK};
-            case FLORIST->new Object[]{"stone_planter","stone_planter","stone_planter","stone_planter"};
-            case FISH->new Object[]{"fish_crate","fish_crate","harbor_barrels","fish_crate"};
-            case POTTER->new Object[]{"clay_amphora","cedar_table","clay_amphora","clay_amphora"};
-            case BUTCHER->new Object[]{Blocks.SMOKER,"bread_crate",Blocks.HAY_BLOCK,"apple_crate"};
-            case MAPS->new Object[]{Blocks.CARTOGRAPHY_TABLE,Blocks.BOOKSHELF,"cedar_table","harbor_barrels"};
-            case TOYS->new Object[]{Blocks.NOTE_BLOCK,wool("yellow"),wool("lime"),wool("red")};
-            case TEA->new Object[]{"cedar_counter","clay_amphora","garden_crate","cedar_counter"};
-            case LAMPS->new Object[]{"bronze_brazier","cedar_table","bronze_brazier","cedar_table"};
-        };
-        boolean back=b==11&&a>=4&&a<=11,sides=(a==4||a==11)&&(b==6||b==9);
-        if(back||sides){
-            Object g=goods[back?a%4:b==6?1:2];
-            if(g instanceof String id)p.put(1,TURNING.contains(id)?Building.facing(id,front):Building.block(id).defaultBlockState());else p.put(1,(Block)g);
-            if(kind==CityPlan.Shop.FLORIST)p.plant(2,Capital.gardenPlant(p.X,p.Z));
-            if("cedar_table".equals(g))p.put(2,kind==CityPlan.Shop.LAMPS?"bronze_street_lamp":kind==CityPlan.Shop.POTTER?"clay_amphora":"stacked_books");
-            else if(kind==CityPlan.Shop.TAILOR&&a%4>0&&back)p.put(2,wool(a%2==0?"yellow":"light_blue"));
-        }
-        if(kind==CityPlan.Shop.LAMPS&&b==6&&(a==6||a==9))p.put(5,"bronze_pendant");
     }
-    private static final java.util.Set<String> TURNING=java.util.Set.of("cedar_counter","harbor_barrels");
+    /** The board beside the door of every shop and public building. */
+    private static final java.util.Map<String,String[]> SIGNS=new java.util.HashMap<>();
+    static{for(String t:new String[]{"TAILOR|The Golden|Thread|Tailor","JEWELER|Facet & Flame|Jeweller","BOOKS|The Open Page|Books","ARMS|Edge & Shield|Arms and armour","FLORIST|Petal & Stem|Flowers","FISH|The Day's Catch|Fish","POTTER|Kiln & Clay|Pottery","BUTCHER|The Good Cut|Butcher",
+        "MAPS|The Long Road|Maps and charts","TOYS|Tin & Tumble|Toys","TEA|The Warm Cup|Tea house","LAMPS|Wick & Glow|Lamps","GUILD|Adventurers'|Guild|Bounties inside","BANK|Bank of Veyr|Every coin|counted","INN|The Inn|Beds and supper","BAKERY|The Bakery|Bread at dawn","INFIRMARY|The Infirmary|All are welcome",
+        "LIBRARY|The Library|and the|Underarchive","MARKET|The Provisioner|Fair weights","GRIBBLE|GRIBBLE'S|GRABABLES|Yes it is safe|Mostly","FORGE|The Forge|Bring your|own metal","GUILD_YARD|The Mews|Hounds & ravens"}){String[] f=t.split("\\|");SIGNS.put(f[0],java.util.Arrays.copyOfRange(f,1,f.length));}}
     /** The names of dyed blocks have changed between versions, so they are looked up. */
-    private static Block wool(String color){
-        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getOptional(net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft",color+"_wool")).orElse(Building.block("ivory_plaster"));
+    private static Block wool(String color){return Rooms.block(color+"_wool");}
+    /** The furniture of homes, shops and public buildings, on both floors. a and b as CityPlan.across and along, inside the walls. */
+    static void furnish(Pen p,CityPlan.Lot lot,int a,int b,boolean tall,int top){
+        if(a<4||a>11||b<5||b>11)return;
+        int c=a-4,r=11-b,n=p.plot(97);Direction front=p.dir(N),right=p.dir(E);
+        String below,above=null;Rooms.Style style=Rooms.household(n);
+        boolean home=lot==CityPlan.Lot.HOME;
+        if(home){below=tall?RoomPlans.PARLOURS[n%RoomPlans.PARLOURS.length]:RoomPlans.HOMES[n%RoomPlans.HOMES.length];if(tall)above=RoomPlans.BEDROOMS[n/3%RoomPlans.BEDROOMS.length];}
+        else if(lot==CityPlan.Lot.SHOP){var kind=CityPlan.shop(p.X,p.Z);below=RoomPlans.SHOPS.get(kind.name());style=Rooms.household(kind.ordinal());}
+        else{below=RoomPlans.SERVICES.get(lot.name());if(below==null)return;above=RoomPlans.SERVICES.get(lot.name()+"_UP");style=Rooms.CROWN;}
+        String word=RoomPlans.at(below,c,r);
+        if(home||lot==CityPlan.Lot.SHOP||lot==CityPlan.Lot.INN){                 // boards or brick, with a border of another colour
+            String[] f=FLOORS[(home?n/2:lot==CityPlan.Lot.INN?1:CityPlan.shop(p.X,p.Z).ordinal())%FLOORS.length];
+            p.put(0,Rooms.block(c==0||c==7||r==0||r==6?f[1]:f[0]));
+            if(tall)p.put(5,Rooms.block(c==0||c==7||r==0||r==6?f[1]:f[0]));
+        }
+        if(!word.equals("S"))Rooms.place(p,word,0,front,right,style);
+        if(above!=null)Rooms.place(p,RoomPlans.at(above,c,r),5,front,right,style);
+        if(!tall&&(r==1||r==5))Rooms.beam(p,5,"stripped_spruce_log",right.getAxis());
+        if(r==3&&(c==1||c==6)&&!(lot==CityPlan.Lot.LIBRARY&&c==6)){p.put(tall?4:5,"bronze_pendant");if(tall)p.put(9,"bronze_pendant");}
+        if(home&&(c==1||c==6)&&(r==0||r==6))Rooms.curtain(p,3,r==0?front:front.getOpposite());
+        if(home&&tall&&(c==1||c==6)&&(r==0||r==6))Rooms.curtain(p,8,r==0?front:front.getOpposite());
     }
+    private static final String[][] FLOORS={{"spruce_planks","dark_oak_planks"},{"oak_planks","spruce_planks"},{"bricks","veyr_limestone"},{"birch_planks","oak_planks"},{"smooth_sandstone","polished_granite"},{"dark_oak_planks","spruce_planks"},{"veyr_limestone","veyr_mosaic"}};
 
     // ---- homes, farms and harbour -------------------------------------------------------------------------------
 
@@ -445,99 +487,129 @@ final class Quarters {
         p.put(0,Blocks.SPRUCE_PLANKS);if(rim)p.put(1,Blocks.SPRUCE_SLAB);
     }
 
-    // ---- noble manors -------------------------------------------------------------------------------------------
+    // ---- the eight Great Houses ---------------------------------------------------------------------------------
 
     private static void hedge(Pen p,int height){p.put(0,Blocks.GRASS_BLOCK);p.fill(1,height,"trimmed_hedge");}
-    /** One 32x32 estate: a hedge, a formal front garden and a two-storey house that looks south towards the city. */
+    /** One 32x32 estate: a hedge, a yard with the work of the house in it, and the two-storey hall that looks south towards the city. Plans: RoomPlans. */
     private static void manor(Pen p){
         int[] m=CityPlan.manor(p.X,p.Z);int i=p.X-m[0],q=p.Z-m[1],v=i<16?15-i:i-16;
-        int style=Math.floorMod(m[0]/32*3+m[1]/32*5,4);
-        String plaster=switch(style){case 1->"rose_plaster";case 2->"sage_plaster";case 3->"ochre_plaster";default->"ivory_plaster";};
+        String id=CityPlan.court(p.X,p.Z);var house=RoomPlans.HOUSES.get(id);var style=Rooms.house(id);
         p.put(0,Blocks.GRASS_BLOCK);
         if(i==2||i==29||q==2||q==29){
-            if(q==29&&v==0){p.put(0,"royal_marble");return;}
-            if(q==29&&v==1){p.put(1,"royal_marble");p.put(2,"royal_marble");p.put(3,"gilded_marble");p.put(4,"bronze_street_lamp");return;}
-            if(q==29){p.put(1,"royal_marble");p.put(2,"bronze_railing",S);return;}
+            if(q==29&&v==0){p.put(0,Rooms.block(house.inlay()));return;}
+            if(q==29&&v==1){p.put(1,Rooms.block(house.base()));p.put(2,Rooms.block(house.pillar()));p.put(3,"gilded_marble");p.put(4,"bronze_street_lamp");return;}
+            if(q==29&&v==2){p.put(1,Rooms.block(house.base()));p.put(2,Rooms.block(house.pillar()));if(i<16)p.plaque(2,S,"HOUSE",id.toUpperCase(java.util.Locale.ROOT),HALLS.get(id)[0],HALLS.get(id)[1]);else p.put(2,style.crest(),S);return;}
+            if(q==29){p.put(1,Rooms.block(house.base()));p.put(2,"bronze_railing",S);return;}
             hedge(p,2);return;
         }
-        if(v<=10&&q>=3&&q<=19){manorHouse(p,i,q,v,plaster);if(v<=9&&(q>=4&&q<=16||v<=6&&q>=17))return;}
+        if(v<=10&&q>=3&&q<=19){hall(p,i,q,v,id,house,style);if(v<=9&&(q>=4&&q<=16||v<=6&&q>=17))return;}
         if(q>=17){
-            if(v==0||q==20&&v<=11){p.put(0,v==0?"royal_marble":"veyr_limestone");if(q==20&&v==3){p.put(1,"stone_planter");p.plant(2,"young_cypress");}return;}
+            if(v==0||q==20&&v<=11){p.put(0,v==0?Rooms.block(house.inlay()):Building.block("veyr_limestone"));if(q==20&&v==4){p.put(1,"stone_planter");p.plant(2,"young_cypress");}return;}
             if(v==1&&(q==22||q==27)){lampShort(p,1);return;}
-            if(v>=3&&v<=11&&q>=21&&q<=27){                                   // parterre
-                int d=Math.max(Math.abs(v-7),Math.abs(q-24));
-                if(v==7&&q==24){
-                    if(style%2==0){p.put(1,"gilded_marble");p.put(2,"marble_knight_base",S);p.put(3,"marble_knight",S);}
-                    else{p.put(0,"veyr_mosaic");p.put(1,"limestone_fountain_basin");}
-                }else if(Math.abs(v-7)==4&&d==4||Math.abs(q-24)==3)hedge(p,1);
-                else if(d==1)p.put(0,"veyr_limestone");
-                else if((v+q)%2==0)p.plant(1,style<2?"lavender":"hibiscus");
-                else p.plant(1,"white_jasmine");
-                return;
+            if(v>=3&&v<=11&&q>=21&&q<=27){
+                boolean west=i<16;
+                Rooms.place(p,RoomPlans.at(west?house.yardWest():house.yardEast(),west?i-4:i-19,q-21),0,S,E,style);return;
             }
+            if(v==2&&q>20){if(q%2==0)p.plant(1,"lavender");return;}
         }
         if(v==12&&(q==6||q==12||q==18||q==24)){cypress(p,7);return;}
         if(v==11&&q==9)p.put(1,"cedar_bench",i<16?W:E);
         else if(p.hash(4)==0)p.plant(1,Capital.gardenPlant(p.X,p.Z));
     }
-    private static void manorHouse(Pen p,int i,int q,int v,String plaster){
+    /** What the board at the gate says under the name of the house. */
+    private static final java.util.Map<String,String[]> HALLS=java.util.Map.of("hearth",new String[]{"Hall of the","Common Table"},"arch",new String[]{"Hall of","Foundations"},"measure",new String[]{"Hall of","Balances"},"lantern",new String[]{"Hall of","Light"},
+        "mercy",new String[]{"Hall of the","Open Hand"},"bastion",new String[]{"Hall of the","Open Gate"},"anvil",new String[]{"Hall of","Sparks"},"horizon",new String[]{"Hall of","Roads"});
+    private static void hall(Pen p,int i,int q,int v,String id,RoomPlans.House house,Rooms.Style style){
         final int top=11;
         Direction out=i<16?W:E;
-        boolean body=v<=8&&q>=4&&q<=16;
-        if(body){
+        if(v<=8&&q>=4&&q<=16){
             boolean wall=v==8||q==4||q==16;
-            p.put(0,wall?"veyr_ashlar":(i+q)%2==0?"royal_marble":"veyr_mosaic");
-            boolean stairs=i==8&&q>=10&&q<=15;
-            if(!wall){
-                if(!(i==8&&q>=11))p.put(6,"veyr_limestone");
-                if(stairs){int h=16-q;for(int f=1;f<h;f++)p.put(f,"veyr_ashlar");p.put(h,Blocks.SMOOTH_SANDSTONE_STAIRS,N);}
-                if(i==9&&q>=12&&q<=15)p.put(7,"bronze_railing",E);
-                p.put(top,"ivory_plaster");
-                manorRooms(p,i,q,v);
-            }else for(int h=1;h<=top;h++){
-                boolean door=q==16&&v==0&&(h<=3||h>=7&&h<=9);
-                if(door)continue;
-                boolean window=(h==2||h==3||h==8||h==9)&&(v==8?q==7||q==10||q==13:v==3||v==6);
-                boolean quoin=v==8&&(q==4||q==16);
-                p.put(h,h==1?"veyr_ashlar":h==6||h==top?"veyr_frieze":quoin?"royal_marble":plaster);
-                if(window)p.put(h,Blocks.GLASS);
+            if(!wall)hallRoom(p,i,q,v,id,house,style,top);
+            else{
+                p.put(0,Rooms.block(house.base()));
+                for(int h=1;h<=top;h++){
+                    if(q==16&&v==0&&(h<=3||h>=7&&h<=9))continue;
+                    boolean window=(h==2||h==3||h==8||h==9)&&(v==8?q==7||q==10||q==13:v==3||v==6),quoin=v==8&&(q==4||q==16)||q==16&&(v==1||v==4&&h<6);
+                    if(window)p.put(h,Blocks.GLASS);
+                    else if(h==6||h==top)p.put(h,"veyr_frieze");
+                    else p.put(h,Rooms.block(h==1||h==7?house.base():quoin?house.pillar():h==5||h==10?house.band():house.plaster()));
+                }
             }
         }
         if(q>=17&&q<=19&&v<=5){                                               // portico with a balcony on top
-            p.put(0,"royal_marble");
+            p.put(0,Rooms.block(q==18&&v<=4?house.inlay():house.base()));
             if(q==19&&(v==2||v==5)){p.put(1,"limestone_column_base");p.fill(2,4,"limestone_column");p.put(5,"limestone_column_capital");}
             p.put(6,"royal_marble");
             if(q==19||v==5)p.put(7,"limestone_balustrade",q==19?S:out);
             if(q==17&&v==3){p.put(1,"stone_planter");p.plant(2,"olive_shrub");}
+            if(q==17&&v==4)p.put(1,"cedar_bench",S);
+            if(q==18&&v==4&&i>16)p.put(7,"clay_amphora");
             if(q==18&&v==0)p.put(5,"bronze_pendant");
+            if(q==17&&v==1)p.put(2,style.crest(),S);                          // beside the door, where a visitor can reach it
         }
-        if(q==17&&v==7)p.put(4,"noble_banner",S);
+        if(q==17&&v==7){p.put(4,style.banner(),S);p.put(9,style.banner(),S);p.put(1,"ceramic_flower_box",S);p.plant(2,"hibiscus");}
+        if(q==17&&v==1)p.put(9,style.banner(),S);
+        if(v==9&&(q==6||q==11||q==15))p.put(4,style.banner(),out);
         if(v<=9&&q>=3&&q<=17){                                                // azure hipped roof
             int side=9-v,d=Math.min(side,Math.min(q-3,17-q)),h=top+1+d/2;
             Direction up=side<=Math.min(q-3,17-q)?(i<16?E:W):q<10?S:N;
             if(d==7)p.put(h,"gilded_marble");
             else if(d%2==0)p.put(h,"azure_roof_slope",up);else p.put(h,"azure_roof_tile");
-            if(v==6&&q==8&&i>16)for(int c=h;c<=top+6;c++)p.put(c,c==top+6?Building.block("clay_amphora"):Blocks.BRICKS);
+            rooftop(p,id,i,q,v,h);
         }
     }
-    private static void manorRooms(Pen p,int i,int q,int v){
-        // ground floor: hall in the middle, dining to the east, library to the north-west
-        if(v==0&&q>=8)p.put(1,"royal_carpet",N);
-        if((v==4)&&(q==7||q==13)&&i>8)p.put(5,"bronze_pendant");
-        if(q==5&&v>=2&&v<=5)p.fill(1,3,Blocks.BOOKSHELF);
-        if(q==5&&v<=1)p.put(1,"ivory_settee",N);
-        if(i>=19&&i<=21&&(q==9||q==10)){p.put(1,"cedar_table");if((i+q)%2==0)p.put(2,q==9?"clay_amphora":"stacked_books");}
-        if(i>=19&&i<=21&&(q==8||q==11))p.put(1,"cedar_stool");
-        if(i==23&&(q==6||q==14)||i==10&&q==14){p.put(1,"stone_planter");p.plant(2,"monstera");}
-        if(i==11&&(q==8||q==9))p.put(1,"ivory_settee",W);
-        // upstairs: two bedrooms and a sitting room before the balcony
-        if((i==10||i==21)&&(q==5||q==6))p.bed(7,i==10?"red":"white",q==5,N);
-        if((i==11||i==20)&&q==5)p.put(7,Blocks.BOOKSHELF);
-        if((i==12||i==19)&&(q>=5&&q<=9)&&q!=8)p.fill(7,9,"cedar_trellis");
-        if(v<=1&&q>=8&&q<=12)p.put(7,"woven_rug");
-        if(i==22&&(q==11||q==12))p.put(7,"ivory_settee",E);
-        if(i==22&&q==14){p.put(7,"stone_planter");p.plant(8,"parlor_palm");}
-        if(v==4&&q==8)p.put(10,"bronze_pendant");
+    private static void hallRoom(Pen p,int i,int q,int v,String id,RoomPlans.House house,Rooms.Style style,int top){
+        int c=i-8,r=q-5;
+        String below=RoomPlans.at(house.ground(),c,r),above=RoomPlans.at(house.up(),c,r);
+        boolean border=c==0||c==15||r==0||r==10,inner=c>=5&&c<=10&&r>=2&&r<=8,ring=inner&&(c==5||c==10||r==2||r==8);
+        p.put(0,Rooms.block(border||ring?house.border():inner?(c+r)%2==0?house.inlay():house.floor():(c*2+r)%7==0?house.inlay():house.floor()));
+        if(id.equals("horizon")&&c>=4&&c<=11&&r>=1&&r<=8)p.put(0,rose(c*2-15,r*2-9));
+        boolean stairs=c==0&&r>=5;
+        if(!above.equals("o")&&!(c==0&&r>=6))p.put(6,Rooms.block((c==0||c==15||r==0||r==10)&&!stairs?house.border():house.upper()));
+        if(stairs){int h=11-r;for(int f=1;f<h;f++)p.put(f,Rooms.block(house.base()));p.put(h,Blocks.SMOOTH_SANDSTONE_STAIRS,N);}
+        p.put(top,"ivory_plaster");
+        boolean beam=r==1||r==5||r==9;
+        if(beam&&!above.equals("o")&&!stairs)Rooms.beam(p,5,house.beam(),Direction.Axis.X);
+        if(beam)Rooms.beam(p,10,house.beam(),Direction.Axis.X);
+        Rooms.place(p,below,0,S,E,style);
+        Rooms.place(p,above,6,S,E,style);
+        // Lamps hang from the beams; over an opening they hang from the ceiling into the room below.
+        if((c==4||c==11)&&r==5||(c==3||c==12)&&(r==1||r==9)){
+            if(above.equals("o"))p.put(9,"royal_chandelier");
+            else{p.put(4,c==4||c==11?"royal_chandelier":"bronze_pendant");p.put(9,c==4||c==11?"royal_chandelier":"bronze_pendant");}
+        }
+        if(above.equals("o")&&(c==7||c==11)&&(r==4||r==5)&&(c+r)%2==0){p.put(9,"bronze_pole");p.put(8,"bronze_pole");p.put(7,"royal_chandelier");}
+        // Banners hang from the middle beam, and what the house deals in from the outer ones.
+        if(r==5&&(c==2||c==13))p.put(4,style.banner(),S);
+        if((r==1||r==9)&&(c==5||c==10)&&java.util.Set.of("hearth","mercy","horizon").contains(id))p.put(4,"hanging_herb_bundle",S);
+        if((id.equals("mercy")||id.equals("hearth")||id.equals("horizon")||id.equals("measure"))&&(r==0||r==10)&&(c==1&&r==0||c==4||c==11||c==14)){Rooms.curtain(p,3,r==0?S:N);Rooms.curtain(p,9,r==0?S:N);}
+    }
+    /** The compass in the floor of the Hall of Roads. x and z are twice the distance from its middle. */
+    private static Block rose(int x,int z){
+        int a=Math.abs(x),b=Math.abs(z);
+        if(Math.min(a,b)<=1)return Rooms.block(Math.max(a,b)<=1?"gilded_marble":"dark_prismarine");
+        if(a==b)return Rooms.block("polished_granite");
+        return Rooms.block(a*a+b*b>=50&&a*a+b*b<=76?"dark_oak_planks":a+b<=6?"prismarine_bricks":"birch_planks");
+    }
+    /** Every hall has its own silhouette over the hedges. h is the roof here, 15 at the ridge. */
+    private static void rooftop(Pen p,String id,int i,int q,int v,int h){
+        boolean middle=v<=1&&q>=9&&q<=11,rim=v==1||q!=10;
+        switch(id){
+            case "hearth"->{if(q==6&&(i==9||i==11)){p.fill(h,17,Blocks.BRICKS);p.put(18,Blocks.CAMPFIRE);}}
+            case "anvil"->{if(q==6&&(i==9||i==19||i==21)){p.fill(h,18,Blocks.POLISHED_BLACKSTONE_BRICKS);p.put(19,Blocks.CAMPFIRE);}}
+            case "lantern"->{if(middle){for(int k=h;k<=18;k++)p.put(k,k==15?Rooms.block("gilded_marble"):rim?v==1&&q!=10?Building.block("bronze_pole"):Blocks.GLASS:Blocks.SEA_LANTERN);p.put(19,"gilded_marble");if(!rim)p.put(20,"bronze_street_lamp");}}
+            case "bastion"->{if(v<=2&&q>=8&&q<=12){p.fill(h,16,Blocks.STONE_BRICKS);boolean edge=v==2||q==8||q==12;if(edge&&(i+q)%2==0)p.put(17,Blocks.STONE_BRICKS);if(v==2&&(q==8||q==12)){p.fill(17,20,"bronze_pole");p.put(21,"house_bastion_banner",S);}}}
+            case "mercy"->{if(middle){p.fill(h,16,"royal_marble");if(rim){p.put(17,"ceramic_flower_box",q<10?N:S);p.plant(18,"white_jasmine");}else p.leaves(17,Blocks.FLOWERING_AZALEA_LEAVES);}}
+            case "measure"->{
+                if(q!=10||v>4)return;
+                if(v==0){p.fill(h,20,"gilded_marble");}
+                p.put(20,"gilded_marble");
+                if(v==4){p.fill(18,19,"bronze_pole");p.put(17,Rooms.block("cut_copper"));}
+            }
+            case "arch"->{if(q<9||q>10)return;if(v==3||v==4)p.fill(h,19,"veyr_limestone");if(v<=4){p.put(20,"veyr_frieze");p.put(21,"limestone_cornice",q==9?N:S);}if(v==2&&q==10)p.put(19,i<16?"limestone_arch_left":"limestone_arch_right",S);}
+            case "horizon"->{if(q==10&&v==0){if(i==15){p.fill(h,20,"bronze_pole");p.put(21,Rooms.block("lightning_rod"));p.put(19,"house_horizon_banner",W);}}if(middle&&rim&&v==1&&q!=10)p.put(16,"bronze_street_lamp");}
+            default->{}
+        }
     }
 
     // ---- palace -------------------------------------------------------------------------------------------------
@@ -624,7 +696,7 @@ final class Quarters {
                 if(z==-86&&u<=1&&h<=5)continue;                              // the great doorway
                 if(u==13&&(z==-98||z==-97)&&h<=3)continue;                   // to the wings
                 boolean window=z==-86&&(u==5||u==6||u==9||u==10)&&(h>=3&&h<=7||h>=11&&h<=14)||u==13&&Math.floorMod(z,5)<2&&h>=12&&h<=14&&z>-107;
-                p.put(h,window?Blocks.GLASS:Building.block(h==1||h==9||h==HALL?"gilded_marble":"royal_marble"));
+                p.put(h,window?Blocks.GLASS:Building.block(h==1||h==9||h==HALL?"gilded_marble":u==13&&h>1&&h<8&&z>=-105&&z<=-91?"rose_plaster":u==13&&h==8&&z>=-105&&z<=-91?"veyr_frieze":"royal_marble"));
             }else{
                 p.put(HALL-1,"ivory_plaster");throne(p,u);
             }
@@ -634,15 +706,11 @@ final class Quarters {
             if(wall)for(int h=1;h<=WING;h++){
                 if(u==31&&(z==-98||z==-97)&&h<=3)continue;
                 boolean window=z!=-98&&(u==31?false:u%4==1||u%4==2)&&(h>=2&&h<=4||h>=8&&h<=9);
-                p.put(h,window?Blocks.GLASS:Building.block(h==1||h==6||h==WING?"gilded_marble":"royal_marble"));
+                p.put(h,window?Blocks.GLASS:Rooms.block(h==1||h==6||h==WING?"gilded_marble":h==5||h==10?"dark_prismarine":"royal_marble"));
             }else{
-                boolean hole=z==-91&&u>=15&&u<=19;
-                if(!hole)p.put(6,"royal_marble");
                 p.put(WING,"ivory_plaster");
                 if(z==-91&&u>=15&&u<=20){int h=u-14;for(int f=1;f<h;f++)p.put(f,"royal_marble");p.put(h,Blocks.SMOOTH_SANDSTONE_STAIRS,out);}
-                if(z==-92&&u>=15&&u<=19)p.put(7,"bronze_railing",N);
-                if(x<0)banquet(p,u);else council(p,u);
-                if(x<0)royalRooms(p,u);else gallery(p,u);
+                wing(p,u);
             }
         }else{                                                                // lawns round the palace
             if(z>=-85&&u<=13){portico(p,u);}
@@ -689,58 +757,50 @@ final class Quarters {
             if(z<=-105&&u<=3)p.put(2,"gilded_marble");
             if(z==-104&&u<=1)p.put(2,Blocks.SMOOTH_SANDSTONE_STAIRS,N);
             if(z==-106&&u==0)p.put(3,"royal_throne",S);
-            if(z==-107&&(u==1||u==3||u==5)){p.put(6,"royal_banner",S);p.put(5,"royal_banner",S);}
+            if(z==-107){                                                      // the great tapestry: a gold tower under a gold star
+                if(u==6)p.fill(2,HALL-2,"limestone_column");
+                else if(u<=4)for(int h=5;h<=13;h++)p.put(h,Rooms.block(u==4||h==5||h==13?"yellow_wool":u==3?"cyan_wool":u==0&&(h>=6&&h<=9||h==11)||u==1&&(h==6||h==9)?"yellow_wool":"red_wool"));
+            }
+            if(z==-106&&(u==2||u==5))p.put(5,"royal_banner",S);
             if(z==-105&&u==3)p.put(3,"bronze_brazier");
-            if(z==-107&&u==6){p.put(2,"stone_planter");p.plant(3,"monstera");}
+            if(z==-106&&u==6){p.put(2,"stone_planter");p.plant(3,"monstera");}
             return;
         }
         if(z==-103&&u<=1){p.put(1,Blocks.SMOOTH_SANDSTONE_STAIRS,N);return;}
+        if(u==2||u==6)p.put(0,"gilded_marble");
+        if(u>=3&&u<=5)p.put(0,Rooms.block(Math.floorMod(z,4)==1?"dark_prismarine":(u+z&1)==0?"veyr_mosaic":"royal_marble"));
         if(u<=1)p.put(1,"royal_carpet",N);
         if(u==7&&Math.floorMod(z,4)==0){p.put(1,"limestone_column_base");p.fill(2,HALL-3,"limestone_column");p.put(HALL-2,"limestone_column_capital");}
-        if(u==0&&(z==-91||z==-96||z==-101)){p.fill(HALL-4,HALL-2,"bronze_pole");p.put(HALL-5,"bronze_pendant");}
-        if(u==12&&(z==-103||z==-93||z==-89)){p.put(1,"royal_marble");p.put(2,"marble_knight_base",in);p.put(3,"marble_knight",in);}
-        if(u==12&&(z==-101||z==-91||z==-95))p.put(5,"royal_banner",in);
-        if(u==10&&z==-87||u==4&&z==-87){p.put(1,"stone_planter");p.plant(2,"young_cypress");}
-        if(u==9&&(z==-90||z==-94))p.put(1,"cedar_bench",in);
+        if(u==6&&Math.floorMod(z,4)==0&&z<-86)p.put(6,"royal_banner",in);
+        if(u==0&&(z==-91||z==-96||z==-101)){p.fill(HALL-4,HALL-2,"bronze_pole");p.put(HALL-5,"royal_chandelier");}
+        if(u==4&&(z==-90||z==-94||z==-98||z==-102)){p.fill(8,HALL-2,"bronze_pole");p.put(7,"royal_chandelier");}
+        if(u==10&&(z==-90||z==-94||z==-101||z==-105)){p.fill(7,HALL-2,"bronze_pole");p.put(6,"royal_chandelier");}
+        if(u==12&&(z==-107||z==-99||z==-96||z==-87)){p.put(1,"limestone_column_base");p.fill(2,HALL-3,"limestone_column");p.put(HALL-2,"limestone_column_capital");}
+        else if(u==12)p.put(10,"limestone_cornice",in);
+        if(u==12&&(z==-105||z==-100||z==-94||z==-90)){                        // the eight houses along the walls
+            int k=(z==-105?0:z==-100?1:z==-94?2:3)+(p.X<0?0:4);
+            p.put(7,"house_"+ORDER[k]+"_banner",in);
+        }
+        if(u>=8&&!(u==12&&(z==-107||z==-99||z==-96||z==-87))){String w=RoomPlans.at(RoomPlans.HALL_AISLE,u-8,z+107);Rooms.place(p,p.X<0?RoomPlans.mirrored(w):w,0,S,E,Rooms.CROWN);if(u==12&&z==-88)p.plaque(3,in,p.X<0?new String[]{"RECEPTION","Ask the Seneschal","Charter open","to all citizens"}:new String[]{"FREE CROWN","Public petitions","Council & gallery","through this wing"});}
+        if(p.X==5&&z==-89)p.put(1,"charter_lectern",S);
+        if(p.X==-6&&z==-89){p.put(1,"cedar_counter",S);p.put(2,"civic_noticeboard",S);}
+        if(p.X==5&&z==-101)p.put(1,"writing_desk",W); // Oswin's established station is 4,-101.
+        if(u==4&&(z==-88||z==-104))return;
+        if(u==5&&z==-93||u==5&&z==-97){p.put(1,"stone_planter");p.plant(2,z==-93?"white_jasmine":"olive_shrub");}
     }
-    /** West wing, below: the long table. */
-    private static void banquet(Pen p,int u){
-        int z=p.Z;
-        if(u>=17&&u<=28&&(z==-102||z==-101)){p.put(1,"cedar_table");int k=(u+z)%5;if(k!=0)p.put(2,k==-1||k==1?"clay_amphora":k%2==0?"bread_crate":"stacked_books");}
-        if(u>=17&&u<=28&&(z==-103||z==-100))p.put(1,"cedar_bench",z==-103?S:N);
-        if((u==16||u==29)&&(z==-105||z==-94)){p.put(1,"stone_planter");p.plant(2,"parlor_palm");}
-        if((u==19||u==26)&&(z==-101||z==-95))p.put(5,"bronze_pendant");
-        if(u>=23&&u<=28&&z==-91){p.put(1,"cedar_counter",N);p.put(2,CRATES[u%4]);}
-    }
-    /** East wing, below: council table and archive. */
-    private static void council(Pen p,int u){
-        int z=p.Z;
-        if(z==-105&&u>=16)p.fill(1,3,Blocks.BOOKSHELF);
-        if(u>=20&&u<=26&&z>=-103&&z<=-101){p.put(1,"cedar_table");if((u+z)%4==0)p.put(2,"stacked_books");}
-        if(u>=20&&u<=26&&u%2==0&&(z==-104||z==-100))p.put(1,"cedar_stool");
-        if((u==19||u==26)&&(z==-102||z==-95))p.put(5,"bronze_pendant");
-        if(u>=23&&u<=28&&z==-91)p.fill(1,2,Blocks.BOOKSHELF);
-    }
-    /** West wing, above: the royal chambers. */
-    private static void royalRooms(Pen p,int u){
-        int z=p.Z;
-        if((u==25||u==26)&&(z==-105||z==-104))p.bed(7,"red",z==-105,N);
-        if((u==24||u==27)&&z==-105){p.put(7,"cedar_counter",S);p.put(8,"bronze_street_lamp");}
-        if(u>=23&&u<=28&&z>=-103&&z<=-100)p.put(7,"royal_carpet",N);
-        if(u==21&&z<=-99)p.fill(7,9,z%2==0?"cedar_trellis":"royal_marble");
-        if((u==29||u==22)&&z==-105)p.fill(7,8,Blocks.BOOKSHELF);
-        if(u==29&&(z==-97||z==-96))p.put(7,"ivory_settee",p.X<0?W:E);
-        if((u==18||u==26)&&z==-98)p.put(10,"bronze_pendant");
-        if((u==17||u==29)&&z==-93||u==16&&z==-105){p.put(7,"stone_planter");p.plant(8,"white_jasmine");}
-        if(u==18&&z==-103)p.put(7,"cedar_table");
-    }
-    /** East wing, above: a gallery of statues. */
-    private static void gallery(Pen p,int u){
-        int z=p.Z;
-        if(z==-104&&(u==17||u==21||u==25||u==29)){p.put(7,"gilded_marble");p.put(8,"marble_knight_base",S);p.put(9,"marble_knight",S);}
-        if(u>=15&&u<=30&&(z==-98||z==-97))p.put(7,"royal_carpet",E);
-        if(z==-92&&(u==23||u==27))p.put(7,"ivory_settee",N);
-        if((u==19||u==27)&&z==-98)p.put(10,"bronze_pendant");
-        if((u==21||u==29)&&z==-92){p.put(7,"stone_planter");p.plant(8,"monstera");}
+    private static final String[] ORDER={"bastion","lantern","mercy","hearth","measure","arch","anvil","horizon"};
+    /** Both wings: a floor, beams and lamps under the ceiling, and the furniture of RoomPlans. */
+    private static void wing(Pen p,int u){
+        int x=p.X,z=p.Z,r=z+105,c=x<0?x+31:x-14;boolean west=x<0;
+        boolean border=u==14||u==30||r==0||r==14,seam=r==6||r==9;
+        p.put(0,Rooms.block(border||seam?"dark_prismarine":r==7||r==8?"royal_marble":west?r>9&&c<9?(c+r)%2==0?"bricks":"polished_granite":(c+r)%4==0?"polished_granite":"spruce_planks":(c+r)%4==0?"veyr_mosaic":r>9?"royal_marble":"dark_oak_planks"));
+        if(!(z==-91&&u>=15&&u<=19))p.put(6,Rooms.block(border||seam?"gilded_marble":r==7||r==8?"royal_marble":west?"dark_oak_planks":(c+r)%4==0?"veyr_mosaic":"smooth_sandstone"));
+        if((r==3||r==11)&&!(r==11&&u<=20)){Rooms.beam(p,5,"stripped_dark_oak_log",Direction.Axis.X);if(u==18||u==23||u==28)p.put(4,"royal_chandelier");}
+        if(r==3||r==11){Rooms.beam(p,10,"stripped_dark_oak_log",Direction.Axis.X);if(u==18||u==23||u==28)p.put(9,"royal_chandelier");}
+        if((r==7||r==8)&&(u==17||u==25)&&r==7){p.put(5,"bronze_pendant");p.put(10,"bronze_pendant");}
+        Rooms.place(p,RoomPlans.at(west?RoomPlans.BANQUET:RoomPlans.COUNCIL,c,r),0,S,E,Rooms.CROWN);
+        Rooms.place(p,RoomPlans.at(west?RoomPlans.ROYAL:RoomPlans.GALLERY,c,r),6,S,E,Rooms.CROWN);
+        if((r==0||r==14)&&(u%4==1||u%4==2)&&!(r==14&&u<21))Rooms.curtain(p,west?3:4,r==0?S:N);
+        if((r==0||r==14)&&(u%4==1||u%4==2)&&west)Rooms.curtain(p,9,r==0?S:N);
     }
 }

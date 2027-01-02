@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:sticky_nectar",
+    "eternia:velvet_petal",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "eternia:nectar_bomb",
+    "count": 3
+  }
+}

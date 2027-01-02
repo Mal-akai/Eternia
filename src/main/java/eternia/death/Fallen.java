@@ -1,5 +1,6 @@
 package eternia.death;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.fun.Fun;
 import eternia.text.Emphasis;
@@ -62,6 +63,8 @@ public final class Fallen {
 
     /** Share of the Tao held that stays with the body, and runs that may fail before it comes home anyway. */
     static final double TAO = .2;
+    /** Ticks of safety after waking up from a death at a player's hands. */
+    static final int WOKEN = 200;
     public static final int TRIES = 3;
     /** Deaths this close together (ticks) make the Reaper faster, up to this many steps. */
     static final int MEMORY = 20 * 60 * 20, WORST = 4;
@@ -85,6 +88,8 @@ public final class Fallen {
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && real(p)) dying(p); });
         bus.addListener(EventPriority.LOWEST, (LivingDropsEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && real(p)) fall(p, e); });
         bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (!(e.getEntity() instanceof ServerPlayer p) || e.isEndConquered() || bodies(p).isEmpty()) return; var b = list(p).get(0); if (zone(b) == Zones.Zone.SAFE) return; if (Loot.held(p, b) > 0) tell(p, Loot.told(p, b)); else GREET.put(p, 30); });
+        // Whoever killed them may be waiting at their bed.
+        bus.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !e.isEndConquered() && eternia.combat.Clash.slain(p) && Zones.of(p) != Zones.Zone.SAFE) { SoulRun.shield(p, WOKEN); tell(p, "**Nobody can hurt you for " + WOKEN / 20 + " seconds.** {-Attack, and it ends.}"); } });
         bus.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && !bodies(p).isEmpty()) tell(p, KEY, "**Your body is still waiting for you.** Press ", " to get it back."); });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { Loot.left(p); Dogs.gone(p); for (var b : list(p)) hide(p, b); SAFE.remove(p.getUUID()); } });
         bus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) tick(p); });
@@ -149,6 +154,8 @@ public final class Fallen {
         tellScreen(p, DeathNet.NO_BODY);   // until there is one
     }
     /** What the line on the death screen goes by. */
+    /** For the death screen of somebody who left in the middle of a fight and comes back. */
+    public static void gaveUp(ServerPlayer p) { tellScreen(p, DeathNet.GAVE_UP); }
     private static void tellScreen(ServerPlayer p, int zone) { if (p.connection != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new DeathNet.Here(zone)); }
     /** How fast the Reaper is: 0 for a first death, up to {@link #WORST}. */
     static int streak(ServerPlayer p) { var d = data(p); return p.level().getGameTime() - d.getLongOr("last", -MEMORY) < MEMORY ? d.getIntOr("streak", 0) : 0; }
@@ -336,6 +343,10 @@ public final class Fallen {
         l.addFreshEntity(m);
         return m;
     }
+    /** For the launch test: why a body may not be seen by this friend. */
+    static String figures(ServerPlayer p, ServerLevel l, CompoundTag b, ServerPlayer friend) {
+        var m = FIGURES.get(key(p, b)); return (m == null ? "no figure" : "figure gone " + m.isRemoved() + ", known " + (l.getEntity(m.getUUID()) == m)) + ", watched " + watched(l, at(b)) + ", friend listed " + l.players().contains(friend) + ", tick " + p.tickCount + ", zone " + zone(b) + ", still a body " + list(p).contains(b);
+    }
     static void hide(ServerPlayer p, CompoundTag b) { var m = FIGURES.remove(key(p, b)); if (m != null) m.discard(); }
 
     // ---- getting it back -------------------------------------------------------------------------------------------
@@ -447,8 +458,7 @@ public final class Fallen {
             return true;
         }
         OFFERS.put(p.getUUID(), new Offer(id(b), by.getUUID(), p.level().getServer().overworld().getGameTime() + 600));
-        p.sendSystemMessage(Emphasis.CHAT.of("**" + by.getScoreboardName() + "** is at your body and can revive you there, {+with all your things}. ")
-            .append(Component.literal("[STAND UP]").withStyle(x -> x.withColor(0x7ff0e0).withBold(true).withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand("/body standup")))));
+        Voice.SOUL.say("Somebody calls you back", "**" + by.getScoreboardName() + "** stands over your body. Wake up there, {+with all your things}.").button("STAND UP", "/body standup").to(p);
         sound(p, SoundEvents.PLAYER_LEVELUP, 1, 1.4f);
         tell(by, "**" + p.getScoreboardName() + "** already woke up elsewhere. They have **30 seconds** to say yes.");
         return true;
@@ -535,7 +545,7 @@ public final class Fallen {
 
     static final String KEY = "key.eternia.body";
     /** A line with a key in the middle of it. */
-    static void tell(ServerPlayer p, String key, String before, String after) { p.sendSystemMessage(Emphasis.CHAT.of(before).append(Component.keybind(key).withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.BOLD)).append(after)); }
-    static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    static void tell(ServerPlayer p, String key, String before, String after) { Voice.SOUL.line(before + "<" + key + ">" + after).to(p); }
+    static void tell(ServerPlayer p, String text) { Voice.SOUL.line(text).to(p); }
     static void sound(ServerPlayer p, SoundEvent s, float volume, float pitch) { p.level().playSound(null, p.getX(), p.getY(), p.getZ(), s, SoundSource.PLAYERS, volume, pitch); }
 }

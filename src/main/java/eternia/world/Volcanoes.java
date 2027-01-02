@@ -1,5 +1,6 @@
 package eternia.world;
 
+import eternia.text.Voice;
 import com.mojang.math.Transformation;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
@@ -9,7 +10,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -88,6 +88,8 @@ public final class Volcanoes {
     }
     static void load(ListTag list, List<Site> into) { for (var t : list) if (t instanceof CompoundTag c) into.add(Site.load(c)); }
     static ListTag save(List<Site> all) { ListTag l = new ListTag(); for (Site s : all) l.add(s.save()); return l; }
+    /** Whether there is a volcano, awake or asleep, within so many blocks. */
+    public static boolean near(ServerLevel l, net.minecraft.core.BlockPos p, double within) { return nearest(l, p, within) != null; }
     static List<Site> sites(ServerLevel l) { return Seasons.state(l).volcanoes; }
 
     static Site nearest(ServerLevel l, BlockPos p, double within) {
@@ -107,18 +109,35 @@ public final class Volcanoes {
         long now = l.getGameTime();
         s.active = true; s.called |= called; s.until = now + DAY + RNG.nextInt(2 * DAY); s.next = now + in;
         Seasons.state(l).setDirty();
-        tell(l, s.at, 700, "is smoking. The volcano is awake.", 0xff8a40);
+        tell(l, s.at, 700, "A mountain smokes. The volcano is awake.", 0xff8a40);
         return s;
     }
 
     private static void tell(ServerLevel l, BlockPos at, double r, String what, int color) {
-        for (ServerPlayer p : Disasters.near(l, at, r)) p.sendSystemMessage(Component.literal("A mountain to the " + Disasters.compass(p.blockPosition(), at) + " " + what).withColor(color));
+        for (ServerPlayer p : Disasters.near(l, at, r)) Voice.WORLD.line(what.replaceFirst("[Tt]he volcano", "The volcano to the **" + Disasters.compass(p.blockPosition(), at) + "**")).to(p);
     }
 
     private static void sleep(ServerLevel l, Site s) {
         s.active = false; s.called = false; s.until = l.getGameTime() + (10L + RNG.nextInt(31)) * DAY;
-        tell(l, s.at, 700, "falls silent. The volcano sleeps.", 0xb0a898);
+        tell(l, s.at, 700, "A mountain falls silent. The volcano sleeps.", 0xb0a898);
         Seasons.state(l).setDirty();
+    }
+
+    /** What a player's machine or rite can know of a volcano: where its summit is, how big it is, and what it does. */
+    public record Seen(BlockPos at, int size, boolean awake, boolean erupting) {}
+    public static Seen seen(ServerLevel l, BlockPos p, double within) {
+        Site s = nearest(l, p, within);
+        return s == null ? null : new Seen(s.at, s.size, s.active, ERUPTIONS.stream().anyMatch(e -> e.site == s));
+    }
+    /** Heat is being let out: a sleeping volcano sleeps on, a waking one does not erupt again and dozes off within 5 minutes. An eruption has to run its course. */
+    public static void vented(ServerLevel l, BlockPos p, double within) {
+        Site s = nearest(l, p, within); if (s == null) return; long now = l.getGameTime();
+        if (!s.active) s.until = Math.max(s.until, now + DAY); else { s.next = Math.max(s.next, now + 1200); s.until = Math.min(s.until, now + 6000); }
+        Seasons.state(l).setDirty();
+    }
+    /** It falls asleep at once, for at least this many days. */
+    public static void lull(ServerLevel l, BlockPos p, double within, int days) {
+        Site s = nearest(l, p, within); if (s == null) return; if (s.active) sleep(l, s); s.until = Math.max(s.until, l.getGameTime() + (long) days * DAY); Seasons.state(l).setDirty();
     }
 
     static String describe(ServerLevel l, BlockPos p) {
@@ -200,7 +219,7 @@ public final class Volcanoes {
                 return true;
             }
             if (age == RUMBLE) {
-                tell(level, at, 1500, "blows itself open! The volcano erupts!", 0xff5020);
+                tell(level, at, 1500, "A mountain blows itself open! The volcano erupts. **Keep away from it, and get under a roof.**", 0xff5020);
                 for (long p : site.rivers) molten.add(p);
                 double r = crater();
                 Runnable fill = () -> { fill(); for (int i = 0, n = 3 + size / 2; i < n; i++) rivers.add(new River(this, Math.PI * 2 * (i + RNG.nextDouble() * .7) / n)); };
@@ -299,7 +318,7 @@ public final class Volcanoes {
                 for (int y = brim; y > brim - 2; y--) { BlockPos q = new BlockPos(c.getX() + i, y, c.getZ() + k); if (!Disasters.terrain(level.getBlockState(q))) level.setBlock(q, Blocks.BASALT.defaultBlockState(), flags); }
         }
 
-        void close() { Seasons.state(level).setDirty(); if (age >= lasts) tell(level, site.at, 1500, "grows quiet for now. The lava is cooling.", 0xd0a080); }
+        void close() { Seasons.state(level).setDirty(); if (age >= lasts) tell(level, site.at, 1500, "The mountain is done, for now. The volcano grows quiet, and its lava cools.", 0xd0a080); }
     }
 
     /** A river of lava looking for its way down the mountain, three blocks wide, in a bed of its own. */
@@ -377,6 +396,15 @@ public final class Volcanoes {
         e.setBrightnessOverride(new net.minecraft.util.Brightness(glow, 15));
         e.setTransformation(shape(new Vector3f(), scale, turn()));
         e.setPos(at); l.addFreshEntity(e);
+        return e;
+    }
+    /** A block that shines through rock. Never saved; whoever asks for it takes it away again. */
+    public static Display glint(ServerLevel l, BlockPos at, BlockState s, int rgb) {
+        var e = DEBRIS.get().create(l, EntitySpawnReason.EVENT);
+        if (e == null) return null;
+        e.setBlockState(s); e.setViewRange(2); e.setBrightnessOverride(net.minecraft.util.Brightness.FULL_BRIGHT); e.setGlowColorOverride(rgb); e.setGlowingTag(true);
+        e.setTransformation(new Transformation(new Vector3f(.01f), new Quaternionf(), new Vector3f(.98f), new Quaternionf()));
+        e.setPos(at.getX(), at.getY(), at.getZ()); l.addFreshEntity(e);
         return e;
     }
     private static Quaternionf turn() { return new Quaternionf().rotationXYZ(RNG.nextFloat() * 6, RNG.nextFloat() * 6, RNG.nextFloat() * 6); }

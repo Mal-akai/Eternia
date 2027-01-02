@@ -1,5 +1,6 @@
 package eternia.creation;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -74,7 +75,7 @@ public final class WhiteRoom {
         PlayerPoints.save(p);
         figure(room);
         p.teleportTo(room, 0.5, FLOOR + 0.1, 0.5, Set.of(), 0f, 0f, false);
-        p.sendSystemMessage(Component.literal("You wake standing on water that has no bottom. Far across it, a vast figure made of stars stands in the water. Walk to him.").withColor(0xffeee6cd));
+        Voice.WORLD.say("You wake on bottomless water", "Far across it stands a vast figure made of stars. **Walk to him.**").to(p);
         return true;
     }
 
@@ -209,7 +210,7 @@ public final class WhiteRoom {
         // Talking to the figure opens the wishes (again, after walking away and coming back).
         double dist = Math.sqrt(p.distanceToSqr(FIGURE.getX() + 0.5, p.getY(), FIGURE.getZ() + 0.5));
         if (Creation.pending(p)) {
-            if (dist < TALK && NEAR.add(p.getUUID())) Creation.open(p);
+            if (dist < TALK && NEAR.add(p.getUUID())) { if (!eternia.look.Self.first(p)) Creation.open(p); }   // who you are first, then the three wishes
             else if (dist > TALK + 2) NEAR.remove(p.getUUID());
             if (p.tickCount % 60 == 0 && !NEAR.contains(p.getUUID())) p.sendOverlayMessage(Component.literal("Walk to the figure made of stars").withColor(0xff7d8792));
         }

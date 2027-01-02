@@ -1,5 +1,6 @@
 package com.eternia.glory;
 
+import eternia.text.Voice;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -70,7 +71,7 @@ public final class CoinFlipManager {
                return false;
             } else {
                switchServer(server);
-               boolean heads = player.getRandom().nextBoolean();
+               boolean heads = GloryMath.LUCK.nextBoolean();   // players bet on these too
                boolean divine = player.getRandom().nextInt(256) == 0;
                ServerLevel level = player.level();
                CoinFlipManager.TossSpace space = locate(player, PENDING.stream().filter(f -> f.playerId.equals(player.getUUID())).count());
@@ -255,7 +256,7 @@ public final class CoinFlipManager {
                return false;
             } else {
                Vec3 at = new Vec3(pending.x(), pending.y(), pending.z());
-               if (!level.hasChunkAt(BlockPos.containing(at))) {
+               if (!eternia.world.Loaded.column(level, BlockPos.containing(at))) {
                   return false;
                } else if (level.getEntity(id) != null) {
                   ledger.finishPhysicalCoin(id);
@@ -377,7 +378,7 @@ public final class CoinFlipManager {
    private static void manualReveal(MinecraftServer server, CoinFlipManager.Pending flip) {
       ServerPlayer player = server.getPlayerList().getPlayer(flip.playerId);
       if (player != null) {
-         player.sendSystemMessage(Component.literal("§6✦ §eGod Coin: §6" + (flip.heads ? "HEADS" : "TAILS")), false);
+         Voice.COIN.say(flip.heads ? "Heads!" : "Tails!", "").from("The God Coin lands").to(player);
       }
 
       for (ServerPlayer viewer : flip.level.players()) {

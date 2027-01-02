@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_slab",
+    "minecraft:copper_nugget"
+  ],
+  "result": {
+    "id": "eternia:sign_repair",
+    "count": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:charcoal",
+    "minecraft:oak_log"
+  ],
+  "result": {
+    "id": "eternia:charred_beam",
+    "count": 2
+  }
+}

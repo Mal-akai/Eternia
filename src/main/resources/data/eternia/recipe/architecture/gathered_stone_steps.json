@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:gathered_stone",
+    "eternia:gathered_stone",
+    "eternia:gathered_stone"
+  ],
+  "result": {
+    "id": "eternia:gathered_stone_steps",
+    "count": 4
+  }
+}

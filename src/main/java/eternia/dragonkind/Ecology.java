@@ -129,7 +129,7 @@ final class Ecology {
         }
     }
     static boolean loaded(ServerLevel w,BlockPos p){
-        return !w.isOutsideBuildHeight(p)&&w.getWorldBorder().isWithinBounds(p)&&w.hasChunkAt(p);
+        return !w.isOutsideBuildHeight(p)&&w.getWorldBorder().isWithinBounds(p)&&eternia.world.Loaded.column(w, p);
     }
     static boolean open(ServerLevel w,BlockPos p){
         if(!loaded(w,p))return false;

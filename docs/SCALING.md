@@ -46,6 +46,8 @@ The test fails if one skill takes more than 45% of an equal's health, or if a ne
 
 **Always-on buffs** ([ABILITY_BUFFS.md](ABILITY_BUFFS.md)) may not decide a duel between equals. The same test tries every set: the best defence makes the shortest fight last **1.38 times** as long, the best attack ends it in **0.85** of the time. It fails above 1.4 or below 0.7. Fire and cold buffs count only against that element and are not in this measure.
 
+**No burst decides it:** within 2 seconds one player takes at most half of another's full health, and what goes beyond that counts a quarter. The times above are for blow after blow with no defence; breath, dodges and guards make a real fight longer ([COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#fights-between-players)).
+
 ## Monsters
 
 - **Key dungeons:** a setting left over from another mod made monsters hit 3 times and guardians 4 times as hard as written, so a Common monster dealt 15 and its guardian 32 to a player with 20 health. Both are 1 now. An untouched `balance.json` in an old world is updated; an edited one is left alone.
@@ -78,6 +80,10 @@ Fitted on 30 Dec 2026 so that **each age comes within reach at the next stage of
 - **A whole breath of the hardest hitting dragon** (Fire, Reaver) takes 7 of 60, 37 of 46, 42 of 70, 47 of 100 and 73 of 100 health from the player its age is meant for if they step into nothing else and never dodge. A last stand hits 50% harder (was 85%).
 - A dragon file in `config/eternia_dragonkind/dragons` that nobody changed gets the new numbers. One with its own numbers keeps them.
 - **Mythical Beasts** come after the Titan: 40,000 health, 60 attack, for about six full souls. See [MYTHICAL_BEASTS.md](MYTHICAL_BEASTS.md).
+
+## Bosses
+
+Every boss has a level from 1 to 100, fitted to the same growth: 5 is a player without points, 55 one with every rank, 100 a free soul with 10,000 Tao. See [the ladder](BOSSES.md#the-ladder).
 
 ## Dragon weapons, armour and wings
 

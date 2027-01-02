@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:birch_slab",
+    "minecraft:oak_leaves"
+  ],
+  "result": {
+    "id": "eternia:leaf_marker",
+    "count": 2
+  }
+}

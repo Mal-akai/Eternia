@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_planks",
+    "minecraft:spruce_planks",
+    "minecraft:blue_dye"
+  ],
+  "result": {
+    "id": "eternia:night_boards",
+    "count": 2
+  }
+}

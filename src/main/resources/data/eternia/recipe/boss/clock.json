@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:spare_second",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "minecraft:clock",
+    "count": 2
+  }
+}

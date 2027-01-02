@@ -1,5 +1,6 @@
 package eternia.combat;
 
+import eternia.artisans.PlayerPoints;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -51,30 +52,31 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * What happens when a blow meets a raised weapon, the same against players and monsters: a held sword stops shots only, a
  * sword raised just before a blow stops that too, and perfect timing is a parry that leaves the attacker reeling and open
  * to a riposte. Timing is judged by what the defender saw: their delay to the server is measured in ticks and taken off,
- * so a slow connection or a slow server moves the window and does not shrink it. Server side, except for the guard bar
- * the player's own client reads. Rules and reasons: docs/COMBAT_MECHANICS.md.
+ * so a slow connection or a slow server moves the window and does not shrink it. Whatever a fighter does is paid from the
+ * Stamina every player has anyway, as a share of it; there is no other bar. Server side. Rules and reasons: docs/COMBAT_MECHANICS.md.
  */
 public final class Guard {
     private Guard() {}
 
-    public static final int FULL = 100;
-    /** Guard lost to a blow: a base, plus this much for a blow worth the defender's whole health, up to {@link #WORST} of it. */
-    static final float BASE = 15, PER_HEALTH = 30, WORST = 1.5f, SHOT = 8, HEAVY = 2;
-    /** Guard regained per tick, how long after guarding that starts, and what a parry gives back. */
-    static final float REGAIN = 1.5f, PARRY_GAIN = 20;
-    static final int REST = 20;
+    /** Hundredths of the Stamina a stopped blow costs: a base, plus this much for a blow worth the defender's whole health, up to {@link #WORST} of it. */
+    static final float BASE = 5, PER_HEALTH = 10, WORST = 1.5f, SHOT = 2, HEAVY = 2;
+    /** What a parry gives back, and what a broken guard takes. */
+    static final float PARRY_GAIN = 5, SMASHED = 15;
     /** Ticks: how long before a blow a raise parries it or blocks it, the wait between parries, and the wait after a raise that caught nothing. */
     static final int WINDOW = 6, BLOCK = 15, RECOVER = 30, FEINT = 30;
     /** Ticks of delay that are made up for at most, so pretending to lag gains little, and how much of it may be mere jitter. */
     static final int MOST_LAG = 6, JITTER = 2;
     /** Ticks a parried or broken fighter reels, stays safe from reeling again, and a broken guard stays down. */
-    static final int REEL = 25, STEADY = 40, DOWN = 50;
+    static final int REEL = 25, STEADY = 40, DOWN = 50, HEAVY_REEL = 12;
+    /** Ticks a shield stays down after a heavy strike. */
+    static final int SHIELD_DOWN = 60;
     static final float RIPOSTE = 1.5f;
 
     /** A fighter's guard. Times are the entity's own tick count. */
     private static final class State {
-        float guard = FULL;
-        int lastRaise = -100, parryAgain, restUntil, downUntil, reelUntil, steadyUntil, openUntil;
+        /** Told that nothing is left, until some of it is back. */
+        boolean empty;
+        int lastRaise = -100, parryAgain, downUntil, reelUntil, steadyUntil, openUntil;
         /** Who may riposte while this fighter reels. */
         LivingEntity opener;
         /** Whether the present raise was in time to stop blows, how long the weapon takes to rise, and whether it has caught anything. */
@@ -88,8 +90,8 @@ public final class Guard {
     record Returned(Projectile shot, ServerPlayer by, Vec3 at, double speed) {}
     static final List<Returned> RETURNS = new ArrayList<>();
 
-    /** The guard bar, sent only to its owner: 0 to 100, negative while broken. */
-    private static Supplier<AttachmentType<Integer>> bar;
+    /** Sent only to its owner: the guard is broken. */
+    private static Supplier<AttachmentType<Boolean>> broken;
     /** Sent only to its owner: whether raising the sword now would be in time for a blow. */
     private static Supplier<AttachmentType<Boolean>> ready;
 
@@ -108,10 +110,44 @@ public final class Guard {
     public static void listen(BiConsumer<ServerPlayer, String> l) { LISTENERS.add(l); }
     static void did(ServerPlayer p, String move) { for (var l : LISTENERS) l.accept(p, move); }
 
+    /** Stamina that has to be back before somebody is told again that it ran out. */
+    private static final float ENOUGH = 20;
+    /** Server side: whether the guard is broken. */
+    static boolean down(ServerPlayer p) { var s = STATES.get(p); return s != null && s.downUntil > p.tickCount; }
+    /** Server side: what is left of the Stamina, 0 to 100. */
+    static float left(ServerPlayer p) { return p.isCreative() ? 100 : PlayerPoints.vigor(p); }
+    static void gain(ServerPlayer p, float percent) { PlayerPoints.restoreStamina(p, Math.round(PlayerPoints.staminaMax(p) * percent / 100)); }
+    /** A move is paid for, with this many hundredths of the Stamina or what is left. */
+    static void spend(ServerPlayer p, float percent) {
+        if (percent <= 0 || p.isCreative()) return;
+        PlayerPoints.exert(p, percent);
+        var s = state(p);
+        if (s.empty || PlayerPoints.stamina(p) > 0) return;
+        s.empty = true;
+        sound(p, SoundEvents.PLAYER_BREATH, 1, .8f);
+        say(p, "**Out of Stamina!** Don't rush", 0xffe07060);
+        did(p, "tired");
+    }
+    /** That blow was dodged after all. */
+    static void undone(ServerPlayer p) { var s = STATES.get(p); if (s != null) s.late = null; }
+    /** Opens a fighter who struck at nothing to one riposte, without making them reel. */
+    static boolean expose(LivingEntity foe, LivingEntity by) { var s = state(foe); s.opener = by; s.openUntil = foe.tickCount + REEL; return true; }
+    /** Whether this hit is the riposte after a parry or a dodge. */
+    private static DamageSource riposte;
+    static boolean riposte(DamageSource s) { return riposte == s; }
+    /** What kind of blow this is, while it lands: "heavy", "riposte", "plunge", "shot", "quick" (a swing that waited for the weapon), "rushed", or "other" for skills and the rest. */
+    public static String kind(DamageSource s) {
+        if (Moves.heavy(s)) return "heavy";
+        if (riposte(s)) return "riposte";
+        if (s.is(DamageTypeTags.IS_PROJECTILE)) return "shot";
+        if (!(s.getDirectEntity() instanceof Player p) || !s.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)) return "other";
+        return Swordplay.plunging() ? "plunge" : strength(s) >= .8f ? "quick" : "rushed";
+    }
+
     private static State state(LivingEntity e) { return STATES.computeIfAbsent(e, x -> new State()); }
 
     static void register(DeferredRegister<AttachmentType<?>> attachments) {
-        bar = attachments.register("sword_guard", () -> AttachmentType.builder(() -> FULL).sync((holder, to) -> holder == to, ByteBufCodecs.VAR_INT).build());
+        broken = attachments.register("sword_guard", () -> AttachmentType.builder(() -> false).sync((holder, to) -> holder == to, ByteBufCodecs.BOOL).build());
         ready = attachments.register("sword_ready", () -> AttachmentType.builder(() -> true).sync((holder, to) -> holder == to, ByteBufCodecs.BOOL).build());
         IEventBus bus = NeoForge.EVENT_BUS;
         bus.addListener(Guard::raise);
@@ -120,6 +156,7 @@ public final class Guard {
         bus.addListener(Guard::hurt);
         bus.addListener((AttackEntityEvent e) -> { if (reeling(e.getEntity())) e.setCanceled(true); });
         bus.addListener(Guard::end);
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { STATES.remove(p); LINKS.remove(p); } });
     }
 
     static void payloads(RegisterPayloadHandlersEvent e) {
@@ -141,9 +178,8 @@ public final class Guard {
 
     /** Known to the player's own client: whether raising the sword now would be in time for a blow. */
     public static boolean ready(Player p) { return p.getExistingData(ready).orElse(true); }
-    public static int bar(Player p) { return p.getExistingData(bar).orElse(FULL); }
     /** Known on both sides: whether the player's guard is broken, so the sword cannot be raised. */
-    public static boolean broken(Player p) { return bar(p) < 0; }
+    public static boolean broken(Player p) { return p.getExistingData(broken).orElse(false); }
     /** Server side: whether this fighter was parried or guard-broken a moment ago and can neither hit nor guard. */
     public static boolean reeling(LivingEntity e) { var s = STATES.get(e); return s != null && s.reelUntil > e.tickCount; }
 
@@ -162,6 +198,8 @@ public final class Guard {
         // To this player, a blow that landed within their delay had not landed yet when they raised the sword.
         if (late == null || !s.timed || !e.getItem().is(ItemTags.SWORDS) || p.tickCount - late.at > lag(p) || !p.isAlive()) return;
         s.caught = true;
+        Moves.undone(p);
+        if (late.src.getEntity() instanceof ServerPlayer by) Clash.meet(p, by);
         p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + late.hurt));
         if (p.tickCount >= s.parryAgain) { parry(p, s, late.src); return; }
         did(p, "guard");
@@ -184,9 +222,22 @@ public final class Guard {
         if (sword(p) && !shot && (!s.timed || lead >= BLOCK)) { e.setBlocked(false); return; }
         boolean parry = s.timed && !s.caught && lead < WINDOW && p.tickCount >= s.parryAgain;
         s.caught = true;
+        if (src.getEntity() instanceof ServerPlayer by) Clash.meet(p, by);
         if (parry) { parry(p, s, src); return; }
+        if (Moves.heavy(src) || Spar.heavy(src) || eternia.boss.Boss.crushing(src)) { smashed(p, Moves.striking()); return; }
         did(p, "guard");
         if (sword(p)) wear(p, s, src, cost(p, src, e.getBlockedDamage()));    // shields hold for as long as vanilla lets them
+    }
+
+    /** A heavy strike goes through any guard: a sword's breaks, a shield is knocked down. Only a parry or a dodge stops it. */
+    private static void smashed(ServerPlayer p, ServerPlayer by) {
+        if (sword(p)) { shatter(p, by); spend(p, SMASHED); did(p, "smashed"); return; }
+        var shield = p.getUseItem();
+        p.getCooldowns().addCooldown(shield, SHIELD_DOWN);
+        p.stopUsingItem();
+        sound(p, SoundEvents.SHIELD_BREAK.value(), 1, .8f);
+        say(p, "**Shield knocked down!** Get away", 0xffe07060); did(p, "smashed");
+        if (by != null) { say(by, "**Shield down!** Strike", 0xffeac27c); did(by, "guard_break"); }
     }
 
     private static float cost(ServerPlayer p, DamageSource src, float damage) {
@@ -194,11 +245,11 @@ public final class Guard {
     }
 
     private static void wear(ServerPlayer p, State s, DamageSource src, float cost) {
-        s.guard -= cost;
-        s.restUntil = p.tickCount + REST;
         if (heavy(src)) burst(p, ParticleTypes.CRIT, 8);
-        if (s.guard <= 0) shatter(p, src.getEntity() instanceof ServerPlayer by ? by : null);
-        show(p, s);
+        if (p.isCreative()) return;
+        if (left(p) > cost) { PlayerPoints.exert(p, cost); return; }
+        PlayerPoints.exert(p, 100);
+        shatter(p, src.getEntity() instanceof ServerPlayer by ? by : null); did(p, "broken");
     }
 
     /** Remembers a blow a sword could have met, for a raise that is still on its way. */
@@ -216,7 +267,7 @@ public final class Guard {
     }
 
     /** Quick weak clicks barely move a guard; monsters always hit in earnest. */
-    private static float strength(DamageSource src) {
+    static float strength(DamageSource src) {
         return src.getDirectEntity() instanceof Player a ? Mth.clamp(a.getAttackStrengthScale(.5f), .15f, 1) : 1;
     }
 
@@ -229,12 +280,12 @@ public final class Guard {
 
     private static void parry(ServerPlayer p, State s, DamageSource src) {
         s.parryAgain = p.tickCount + RECOVER;
-        s.guard = Math.min(FULL, s.guard + PARRY_GAIN);
+        gain(p, PARRY_GAIN);
         p.addEffect(new MobEffectInstance(MobEffects.HASTE, 40, 1));
         sound(p, SoundEvents.TRIDENT_HIT_GROUND, .9f, 1.65f); sound(p, SoundEvents.ANVIL_LAND, .35f, 1.9f);
         burst(p, ParticleTypes.CRIT, 14);
-        show(p, s);
         did(p, "parry");
+        Moves.shake(p); if (src.getDirectEntity() instanceof ServerPlayer by) Moves.shake(by);
         if (src.getDirectEntity() instanceof Projectile shot && !(shot instanceof ThrownTrident)) {
             // The shot is still inside its own hit code: turn it once this tick is over.
             RETURNS.add(new Returned(shot, p, src.getEntity() instanceof LivingEntity by ? by.getEyePosition() : null, Math.max(1.6, shot.getDeltaMovement().length())));
@@ -249,6 +300,7 @@ public final class Guard {
         if (s.steadyUntil > foe.tickCount) return false;
         s.opener = by;
         reel(foe, s, !(foe instanceof Player) && (foe.typeHolder().is(Tags.EntityTypes.BOSSES) || foe.getMaxHealth() >= 150));
+        if (foe == Moves.striking()) { s.openUntil += HEAVY_REEL; if (s.reelUntil > 0) s.reelUntil += HEAVY_REEL; }   // the harder they swing
         return true;
     }
 
@@ -264,21 +316,21 @@ public final class Guard {
 
     private static void shatter(ServerPlayer p, ServerPlayer by) {
         var s = state(p);
-        s.guard = 0; s.downUntil = p.tickCount + DOWN;
+        s.downUntil = p.tickCount + DOWN;
         p.stopUsingItem();
         s.opener = null;
         if (s.steadyUntil <= p.tickCount) reel(p, s, false);
         sound(p, SoundEvents.SHIELD_BREAK.value(), 1, .8f);
         burst(p, ParticleTypes.CRIT, 20);
         say(p, "**Guard broken!** Get away", 0xffe07060);
-        show(p, s);
+        p.setData(broken, true);
         if (by != null) { say(by, "**Guard broken!** Strike", 0xffeac27c); did(by, "guard_break"); }
     }
 
     /** A plunge from above goes straight through a guard. Returns whether there was one. */
     static boolean smash(LivingEntity e, ServerPlayer by) {
         if (!(e instanceof ServerPlayer p) || !sword(p) || !p.isBlocking()) return false;
-        shatter(p, by);
+        shatter(p, by); spend(p, SMASHED);
         return true;
     }
 
@@ -289,6 +341,7 @@ public final class Guard {
         var s = STATES.get(e.getEntity());
         if (s == null || s.opener != a || s.openUntil <= e.getEntity().tickCount || strength(src) < .5f) return;
         s.opener = null;
+        riposte = src;
         e.setAmount(e.getAmount() * RIPOSTE);
         sound(e.getEntity(), SoundEvents.PLAYER_ATTACK_CRIT, 1, .7f);
         burst(e.getEntity(), ParticleTypes.ENCHANTED_HIT, 18);
@@ -299,10 +352,10 @@ public final class Guard {
 
     private static void end(ServerTickEvent.Post e) {
         for (var r : RETURNS) giveBack(r);
-        RETURNS.clear();
+        RETURNS.clear(); riposte = null;
         STATES.entrySet().removeIf(x -> x.getKey().isRemoved());
         int now = e.getServer().getTickCount();
-        if (now % ECHO_EVERY == 0) for (var p : e.getServer().getPlayerList().getPlayers()) if (p.getMainHandItem().is(ItemTags.SWORDS)) {
+        if (now % ECHO_EVERY == 0) for (var p : e.getServer().getPlayerList().getPlayers()) if (p.getMainHandItem().is(ItemTags.SWORDS) || Clash.fighting(p)) {
             var link = LINKS.computeIfAbsent(p, x -> new Link());
             // One question at a time; one that was lost is asked again after five seconds.
             if (link.sent >= 0 && now - link.sent < 5 * ECHO_EVERY) continue;
@@ -316,20 +369,10 @@ public final class Guard {
             if (!(who instanceof ServerPlayer p)) continue;
             boolean can = rested(p, s) && s.downUntil <= p.tickCount;
             if (ready(p) != can) p.setData(ready, can);
-            if (s.downUntil > p.tickCount) { show(p, s); continue; }
-            if (s.downUntil > 0) { s.downUntil = 0; s.guard = FULL / 2f; }
-            if (sword(p)) s.restUntil = Math.max(s.restUntil, p.tickCount + REST / 2);
-            if (s.guard < FULL && s.restUntil <= p.tickCount) s.guard = Math.min(FULL, s.guard + REGAIN);
-            show(p, s);
+            if (broken(p) != s.downUntil > p.tickCount) p.setData(broken, !broken(p));
+            if (s.empty && left(p) >= ENOUGH) s.empty = false;
         }
     }
-
-    /** Sent in steps of five, so a refilling bar is not a packet a tick. */
-    private static void show(ServerPlayer p, State s) {
-        int now = s.downUntil > p.tickCount ? -1 : Mth.ceil(s.guard / 5) * 5;
-        if (bar(p) != now) p.setData(bar, now);
-    }
-
     static void giveBack(Returned r) {
         var shot = r.shot; var p = r.by;
         if (!shot.isAlive() || !p.isAlive() || shot.level() != p.level()) return;
@@ -350,13 +393,13 @@ public final class Guard {
         if (e.level() instanceof ServerLevel l) l.sendParticles(what, at.x, at.y, at.z, n, .2, .2, .2, .25);
     }
 
-    private static void say(ServerPlayer p, String text, int color) {
+    static void say(ServerPlayer p, String text, int color) {
         var out = Component.empty();
         var parts = text.split("\\*\\*", -1);
         for (int i = 0; i < parts.length; i++) { boolean bold = i % 2 == 1; out.append(Component.literal(parts[i]).withStyle(s -> s.withBold(bold))); }
         p.sendOverlayMessage(out.withColor(color));
     }
 
-    /** For tests: a fresh guard. */
-    static void forget(LivingEntity e) { STATES.remove(e); if (e instanceof ServerPlayer p) { p.setData(bar, FULL); p.setData(ready, true); } }
+    /** After a duel, and for tests: whole again, and no fight remembered. */
+    static void forget(LivingEntity e) { STATES.remove(e); if (e instanceof ServerPlayer p) { Moves.forget(p); Clash.forget(p); PlayerPoints.restoreStamina(p, PlayerPoints.staminaMax(p)); p.setData(broken, false); p.setData(ready, true); } }
 }

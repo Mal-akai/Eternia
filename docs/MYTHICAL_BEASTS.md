@@ -14,13 +14,16 @@ Everything marked *provisional* below is Claude's first draft and waits for the 
 | Ohmen | Plains, savannas, windswept hills | Only in a thunderstorm | 1 in 20 for each minute of storm |
 | Cindervow | Forests, birch forests, dark forests, taigas | Any time | 1 in 300 for each minute a player spends there |
 | Nacreveil | Snowy plains, ice spikes, snowy taiga, frozen peaks | Any time | 1 in 300 for each minute a player spends there |
+| Encore | Savannas, sunflower plains, meadows, cherry groves, sparse jungles | Only at sunrise | 1 in 25 for each minute of sunrise |
+| Moltilda | Deserts and badlands | Any time | 1 in 300 for each minute a player spends there |
+| Pindrop | Swamps, mangrove swamps and pale gardens | Night | 1 in 120 for each minute a player spends there |
 
-- It arrives 56 to 100 blocks from a player, on open, fairly level, dry ground with nothing built on it. Everyone within 200 blocks is told which way.
+- It arrives 56 to 100 blocks from a player, on open, fairly level, dry ground with nothing built on it. (Pindrop squeezes in between trees and puddles.) Everyone within 200 blocks is told which way.
 - Only one of each lives at a time. A defeated one rests for seven Minecraft days.
 - **It is calm.** It wanders about, without a boss bar, until someone comes within 20 blocks or hurts it. Then it hunts them for up to 72 blocks, and calms down a minute after it loses them.
 - It leaves after five minutes with nobody within 72 blocks. If its land is unloaded for three Minecraft days, another may come and the old one is gone.
 - None come in the first five days of a world, in Peaceful, or outside the Overworld.
-- Homes are the biome tags `eternia:mythical/aurelith`  and `eternia:mythical/ohmen`, plus `eternia:mythical/cindervow` and `eternia:mythical/nacreveil`; everything else is at the top of `Arrival`.
+- Homes are the biome tags `eternia:mythical/aurelith`  and `eternia:mythical/ohmen`, plus `eternia:mythical/cindervow`, `eternia:mythical/nacreveil`, `eternia:mythical/encore`, `eternia:mythical/moltilda` and `eternia:mythical/pindrop`; everything else is at the top of `Arrival`.
 
 *Provisional:* every number and both homes.
 
@@ -132,16 +135,94 @@ No terrain is broken or placed. Directions and warnings are transient and safely
 
 *Provisional:* name, loot, move tuning and habitat.
 
+## Encore, the Curtain Call
+
+A phoenix that takes death for a costume change: crimson velvet, soot and ivory, a pleated collar, a cloak for wings and stage lanterns on its tail. What no other beast can do: **it dies and comes back, and never dies the same way twice.** Its life is a play in four acts.
+
+Each time it loses a quarter of its life it falls and leaves an **egg of coals** for ten seconds.
+
+- **Put the coals out** (8 blows and 4 more for each fighter; rain and water count double) and it wakes **Snuffed**: it loses 5% of its life, lies helpless for eight seconds, takes triple damage and has learned nothing.
+- **Fail** and it is **reborn**: 5% of its life back, and used to whatever hurt it most, which does 40% less from then on. Its fire shows what: steel blue for blades and fists, green for arrows and other shots, violet for magic. So bring more than one way to fight.
+
+The second bar is its **Ovation**. It fills by itself and faster with every foe it hits.
+
+| Move | What it does |
+| --- | --- |
+| Peck | A quick jab in front. |
+| Fan | Opens its wings and throws a wave of fire 12 blocks out in front. |
+| Quills | Rows of burning feathers land on marked spots and go off row by row. The way out is between the rows. |
+| Dive | Rises and swoops through you, leaving a lane of fire. |
+| Showstopper | At 100% Ovation. After five seconds the whole stage burns, 30 blocks each way, for triple damage, **except in the spotlights**. Then it takes a bow and is wide open for three and a half seconds. |
+
+It never breaks or lights blocks. It has 40,000 health and 60 attack, like its peers.
+
+**Stage Plume:** Regeneration II for 10 seconds, Fire Resistance and Slow Falling for 45; used up. **The Last Word:** its heart, one for each defeat. For ten seconds death does not take you: you rise again at half health in a burst of fire. Once every ten minutes, never used up. It also drops 12 to 20 plumes, 8 to 16 gold blocks and 16 to 32 blaze rods.
+
+*Provisional:* its name, every number, both items and its home.
+
+## Moltilda, the Slow Burn
+
+A lava salamander: basalt plates over living rock, a pale belly, a sail and tail fin of volcanic glass, axolotl gills of fire, and a crater on her shoulders ringed with peridots. What no other beast can do: **she swims through solid ground**, hills and walls included, with only her sail and eyes showing. No block is ever changed.
+
+The second bar is her **Heat**. It rises by itself, with every foe she burns, and with fire thrown at her. Fire does her 75% less harm.
+
+| Move | What it does |
+| --- | --- |
+| Chomp, sweep | Close blows. The sweep throws everyone around her back. |
+| Spit | Lumps of lava on marked spots, one for each foe. They leave pools that burn. Flyers are hit in the air. |
+| Swim and breach | She sinks, swims after someone leaving a molten trail, and bursts out of a marked circle five blocks wide. She turns slowly, so step aside late. While she is under, blows do 60% less. |
+| Molt | Each time she loses a quarter of her life her crust flies off onto marked spots, then she breaches up to three times in a row. |
+| The Floor Is Lava | At 100% Heat. After four seconds the ground within 24 blocks burns for three. **Stand on top of a block**, jump, fly or ride something. Cooling her below 50% before it pours stops it. |
+
+**How to beat her:** cold. Ice and water skills, splash bottles, snowballs, rain and standing in water all lower her Heat; each fighter in a group counts a little less. At 0% she **sets solid**: she loses 5% of her life, is a statue for eight seconds and takes triple damage. For 25 seconds after that she is still steaming, cold does 70% less and she cannot set again. The crater on her back takes 60% more.
+
+She has 40,000 health and 60 attack, like her peers.
+
+**Hot Take:** Strength II for 20 seconds and Fire Resistance for 45; used up. **Floor Plan:** her heart, one for each defeat. For four seconds the floor within 8 blocks of where you stood is lava to your enemies, unless they stand on something. Once a minute, never used up. She also drops 12 to 20 Hot Takes, 16 to 32 magma blocks, 12 to 24 obsidian and 8 to 16 diamonds.
+
+Her lava is `SpellFx.MOLTEN` (`LavaFx`): a drawn skin over the real blocks, which any other skill can use too.
+
+*Provisional:* her name, every number, both items and her home.
+
+## Pindrop, the Big Quiet
+
+A giant of sculk in a coat of hanging strands, armoured in old bones: hollow pipes on its back, a cage of ribs over a glowing drum, a blank mask without eyes, and ears like sails. What no other beast can do: **it fights by ear**. It never knows where anyone is, only where it last heard them, and it strikes there.
+
+- **Silent:** sneaking, standing still, walking on wool, and steps under an Inside Voice.
+- **Loud:** steps, landing, blocks, blows (3), skills (4), jukeboxes (4), note blocks (8), explosions (12), bells and goat horns (14). A step is 1.
+- A noise without a body, such as a snowball that lands or a bell, draws it there for five seconds.
+- Calm, it only notices players it hears within 20 blocks.
+
+The second bar is its **Racket**: everything it has had to listen to.
+
+| Move | What it does |
+| --- | --- |
+| Knuckle, clap | A fist on the spot it heard. A clap that throws back everyone in front. |
+| Rib cages | Marked circles on every noise and a few around it. Ribs close over them a second later: 80% of its attack, and slow for two seconds. No block is changed. |
+| Shriek | A beam at every place it has heard lately, flyers included. It goes through walls. Do not stand where you made the noise. |
+| Pounce | A leap of up to 32 blocks, over anything, into a marked circle. |
+| Echo | After two and a half seconds of silence it clicks its teeth and knows where everyone in sight is. A wall in between hides you. |
+| Outburst | At each quarter of its life: a blast, then three rounds of rib cages on everybody. |
+| The Hush | At 100% Racket. For eight seconds there is no sound at all within 32 blocks. The first second and a half is free; after that, whatever makes a noise is shrieked at. |
+
+**How to beat it:** be quiet in the Hush, or be much too loud. A din of 40 in one Hush **deafens** it: it loses 5% of its life, covers its ears for eight seconds and takes triple damage. The same bell or note block counts half as much each time, so one is not enough and three are. Each fighter in a group counts a little less. Its ears then ring for 25 seconds, without Racket. The drum behind its ribs takes 60% more.
+
+It has 40,000 health and 60 attack, like its peers.
+
+**Inside Voice:** for 30 seconds monsters do not notice you unless you hit them, and your steps make no sound; used up. **Quiet, Please:** its heart, one for each defeat. For eight seconds, any enemy within 10 blocks of where you stood who hurts someone is shrieked at, twice a second at most. Once a minute, never used up. It also drops 12 to 20 Inside Voices, 24 to 48 bone blocks, 6 to 12 echo shards and 16 to 32 sculk.
+
+*Provisional:* its name, every number, both items and its home.
+
 ## Commands (operators)
 
-- `/mythical summon aurelith` or `ohmen` or `cindervow` or `nacreveil`
-- `/mythical energy <0-100>`, `/mythical break` (Bankrupt or Grounded at once), `/mythical move <name>`: for every beast that is awake.
+- `/mythical summon aurelith` or `ohmen` or `cindervow` or `nacreveil` or `encore` or `moltilda` or `pindrop`
+- `/mythical energy <0-100>`, `/mythical break` (Bankrupt, Grounded, Snuffed, Set or Deafened at once), `/mythical move <name>`: for every beast that is awake.
 - `/mythical wake` ends their rest, so they can come again at once.
 
 ## Adding another beast
 
 - Extend `eternia.mythical.MythicalBeast`, which has the energy, moves, boss bars, body parts and the world's ledger (one at a time, rest after defeat). `Aurelith` is the example.
-- Give it a line in `Arrival` with its chance, and a biome tag for its home.
-- Register it in `Mythical` and its renderer in `MythicalClient`.
-- Draw it in `tools/generate_mythical_beasts.py`, which writes the model, texture, glow levels, animations, item icons, recipe and loot. All art must be original.
+- Give it a line in `Arrival` with its chance and its hour (any time, a storm, sunrise, or night), and a biome tag for its home.
+- Register it in `Mythical` (and in `Mythical.all()`, which Ascension counts), add it to `Bestiary` (its id first, and the Codex draws its picture by itself) and `TestMenu`, and its renderer in `MythicalClient`.
+- Draw it in `tools/generate_mythical_beasts.py`, `tools/generate_mythical_fire.py` for the beasts of fire, or `tools/generate_mythical_bone.py` for Pindrop, which write the model, texture, glow levels, animations, item icons, recipe and loot. All art must be original.
 - Add its check to `MythicalTest`, which the server launch test runs.

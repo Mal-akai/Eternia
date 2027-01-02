@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hollow_fang",
+    "minecraft:stick",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "eternia:numbing_needle",
+    "count": 4
+  }
+}

@@ -76,7 +76,15 @@ public final class DungeonContent {
       }
    }
 
-   private static DungeonContent.Theme parse(Path file) throws IOException {
+   /** A monster that is gone from the game becomes the theme's own: one old name must not close every dungeon of a world. */
+   private static EntityType<?> monster(Path file, String value, EntityType<?> own) {
+      if (value.isBlank()) return own;
+      if (BuiltInRegistries.ENTITY_TYPE.getOptional(id(value)).isPresent()) return entity(value);
+      LOG.warn("Dungeon theme {} names {}, which doesn't exist any more. It uses {} instead.", file.getFileName(), value, BuiltInRegistries.ENTITY_TYPE.getKey(own));
+      return own;
+   }
+
+   static DungeonContent.Theme parse(Path file) throws IOException {
       try {
          if (Files.size(file) > 16384L) {
             throw new IllegalArgumentException("File exceeds 16 KB");
@@ -94,8 +102,8 @@ public final class DungeonContent {
                      DungeonTheme visual = DungeonTheme.valueOf(text(o, "base_theme", "CRYPT").toUpperCase(Locale.ROOT));
                      int weight = o.has("weight") ? o.get("weight").getAsInt() : 1;
                      if (weight >= 1 && weight <= 100) {
-                        EntityType<?> boss = entity(text(o, "boss", BuiltInRegistries.ENTITY_TYPE.getKey(visual.boss()).toString()));
-                        EntityType<?> minion = entity(text(o, "minion", BuiltInRegistries.ENTITY_TYPE.getKey(visual.minion()).toString()));
+                        EntityType<?> boss = monster(file, text(o, "boss", ""), visual.boss());
+                        EntityType<?> minion = monster(file, text(o, "minion", ""), visual.minion());
                         Block primary = block(text(o, "primary_block", BuiltInRegistries.BLOCK.getKey(visual.primary).toString()));
                         Block secondary = block(text(o, "secondary_block", BuiltInRegistries.BLOCK.getKey(visual.secondary).toString()));
                         Block base = block(text(o, "base_block", BuiltInRegistries.BLOCK.getKey(primary).toString()));
@@ -213,12 +221,18 @@ public final class DungeonContent {
    }
 
    private static final String[] DEFAULT_NAMES = new String[]{"zombie_crypt", "skeleton_ossuary", "spider_nest", "overgrown_grotto"};
-   /** What the default files said before 27 Dec 2026: boss, minion, enemy family. */
-   private static final String[][] FIRST_MOBS = new String[][]{
-      {"minecraft:zombie", "minecraft:husk", "Zombies • Husks"},
-      {"minecraft:skeleton", "minecraft:stray", "Skeletons • Strays"},
-      {"minecraft:spider", "minecraft:cave_spider", "Spiders • Cave Spiders"},
-      {"minecraft:drowned", "minecraft:zombie", "Drowned • Zombies"}
+   /**
+    * What the default files of older versions said: boss, minion, enemy family. First the vanilla monsters (until 27 Dec 2026),
+    * then those that left the mod on 30 Dec 2026, then today's monsters under the old names. A file that still says exactly
+    * one of these was never edited, so it may be brought up to date.
+    */
+   private static final String[][][] EARLIER = new String[][][]{
+      {{"minecraft:zombie", "minecraft:husk", "Zombies • Husks"}, {"eternia:ghoul", "eternia:gelatinous_cube", "Ghouls • Gelatinous Cubes"},
+         {"eternia:ghoul", "eternia:cave_lung", "Ghouls • Gelatinous Cubes"}},
+      {{"minecraft:skeleton", "minecraft:stray", "Skeletons • Strays"}, {"eternia:gargoyle", "eternia:death_dog", "Gargoyles • Death Dogs"}},
+      {{"minecraft:spider", "minecraft:cave_spider", "Spiders • Cave Spiders"}, {"eternia:ettercap", "eternia:phase_spider", "Ettercaps • Phase Spiders"}},
+      {{"minecraft:drowned", "minecraft:zombie", "Drowned • Zombies"}, {"eternia:shambling_mound", "eternia:thornrunner", "Shambling Mounds • Thornrunners"},
+         {"eternia:bog_crown", "eternia:thornrunner", "Shambling Mounds • Thornrunners"}}
    };
 
    static String defaultFile(int i, String boss, String minion, String family) {
@@ -261,9 +275,9 @@ public final class DungeonContent {
          if (fresh) {
             Files.writeString(file, defaultFile(i), StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
          } else if (Files.isRegularFile(file) && !Files.isSymbolicLink(file) && Files.size(file) <= 16384L) {
-            String[] old = FIRST_MOBS[i];
-            if (Files.readString(file, StandardCharsets.UTF_8).equals(defaultFile(i, old[0], old[1], old[2]))) {
-               Files.writeString(file, defaultFile(i), StandardCharsets.UTF_8);
+            String said = Files.readString(file, StandardCharsets.UTF_8);
+            for (String[] old : EARLIER[i]) {
+               if (said.equals(defaultFile(i, old[0], old[1], old[2]))) Files.writeString(file, defaultFile(i), StandardCharsets.UTF_8);
             }
          }
       }

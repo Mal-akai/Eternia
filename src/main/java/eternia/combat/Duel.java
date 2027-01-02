@@ -1,16 +1,15 @@
 package eternia.combat;
 
+import eternia.text.Voice;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
@@ -25,6 +24,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -62,8 +62,30 @@ public final class Duel {
         return TRUCES.getOrDefault(java.util.Set.of(a.getUUID(), b.getUUID()), 0) > p.level().getServer().getTickCount();
     }
 
+    /** The server tick at which the first of these two last wounded the second. One stray blast between friends is not a fight; wounds both ways are. */
+    static final Map<List<UUID>, Integer> WOUNDS = new HashMap<>();
+    private static final int GRUDGE = 200;
+    /** True for two players who are fighting each other: in a duel, or both wounded by the other in the last 10 seconds. Healing and shields "for everyone near" leave a rival out. */
+    public static boolean rivals(net.minecraft.world.entity.Entity a, net.minecraft.world.entity.Entity b) {
+        if (a == b || !(a instanceof ServerPlayer p) || !(b instanceof ServerPlayer o)) return false;
+        var f = FIGHTS.get(p.getUUID());
+        if (f != null && f == FIGHTS.get(o.getUUID())) return true;
+        int now = p.level().getServer().getTickCount();
+        return fresh(p, o, now) && fresh(o, p, now);
+    }
+    /** Every open quarrel is over: the server closes, or a check begins the next scene. */
+    public static void forgive() { WOUNDS.clear(); }
+    private static boolean fresh(Player by, Player at, int now) { Integer t = WOUNDS.get(List.of(by.getUUID(), at.getUUID())); return t != null && now >= t && now - t < GRUDGE; }
+    private static void wounded(LivingDamageEvent.Post e) {
+        if (e.getHealthDamage() <= 0 || !(e.getEntity() instanceof ServerPlayer hit) || !(e.getSource().getEntity() instanceof ServerPlayer by) || by == hit) return;
+        int now = by.level().getServer().getTickCount();
+        WOUNDS.values().removeIf(t -> now - t >= GRUDGE || t > now);
+        WOUNDS.put(List.of(by.getUUID(), hit.getUUID()), now);
+    }
+
     static void register() {
         IEventBus bus = NeoForge.EVENT_BUS;
+        bus.addListener(Duel::wounded);
         bus.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(Commands.literal("duel")
             .then(Commands.literal("accept").then(Commands.argument("player", EntityArgument.player()).executes(c -> accept(c.getSource(), EntityArgument.getPlayer(c, "player")))))
             .then(Commands.literal("giveup").executes(c -> {
@@ -92,10 +114,9 @@ public final class Duel {
         OFFERS.removeIf(o -> o.from.equals(p.getUUID()));
         OFFERS.add(new Offer(p.getUUID(), to.getUUID(), now + OFFER));
         String name = p.getScoreboardName();
-        to.sendSystemMessage(Component.empty().append(bold(name)).append(" wants a ").append(bold("friendly duel")).append(". Nobody dies or loses items.  ")
-            .append(Component.literal("[ACCEPT]").withStyle(x -> x.withBold(true).withColor(ChatFormatting.GREEN).withClickEvent(new ClickEvent.RunCommand("/duel accept " + name)))));
+        Voice.FOLK.say("Fight me!", "A **friendly duel**. Nobody dies, nobody loses a thing.").by(p).button("ACCEPT", "/duel accept " + name).to(to);
         to.level().playSound(null, to.blockPosition(), SoundEvents.TRIDENT_HIT_GROUND, net.minecraft.sounds.SoundSource.PLAYERS, .5f, 1.4f);
-        p.sendSystemMessage(Component.empty().append("Challenge sent to ").append(bold(to.getScoreboardName())).append(". They have 30 seconds."));
+        Voice.FOLK.say("The glove is thrown", "**" + to.getScoreboardName() + "** has **30 seconds** to pick it up.").by(to).from("Duel").to(p);
         return 1;
     }
 
@@ -123,7 +144,7 @@ public final class Duel {
         TRUCES.remove(java.util.Set.of(a.getUUID(), b.getUUID()));
         var f = new Fight(a, b);
         FIGHTS.put(a.getUUID(), f); FIGHTS.put(b.getUUID(), f);
-        for (var p : List.of(a, b)) p.sendSystemMessage(Component.empty().append(bold("Duel!")).append(" First to run out of health loses. Stay within " + (int) ARENA + " blocks. ").append(bold("/duel giveup")).append(" ends it."));
+        for (var p : List.of(a, b)) Voice.DANGER.say("Draw your blade!", "Whoever runs out of health first loses. **Stay within " + (int) ARENA + " blocks.** Type **/duel giveup** to yield.").from("Duel").to(p);
     }
 
     private static void tick(ServerTickEvent.Post e) {
@@ -165,6 +186,7 @@ public final class Duel {
     /** Ends a fight; without a winner it is a draw. */
     private static void finish(Fight f, ServerPlayer winner, String how) {
         FIGHTS.remove(f.a.getUUID()); FIGHTS.remove(f.b.getUUID());
+        Clash.duelled(f.a, f.b, winner);
         restore(f.a, f.healthA); restore(f.b, f.healthB);
         int now = f.a.level().getServer().getTickCount();
         TRUCES.values().removeIf(until -> until <= now); TRUCES.put(java.util.Set.of(f.a.getUUID(), f.b.getUUID()), now + TRUCE);
@@ -174,11 +196,11 @@ public final class Duel {
             var saved = winner.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
             int wins = saved.getIntOr(WINS, 0) + 1;
             saved.putInt(WINS, wins); winner.getPersistentData().put(Player.PERSISTED_NBT_TAG, saved);
-            news = Component.empty().append(bold(winner.getScoreboardName())).append(" wins the duel! " + f.other(winner).getScoreboardName() + how + ". ").append(bold(wins + (wins == 1 ? " win" : " wins"))).append(" so far.");
+            news = Component.empty().append(f.other(winner).getScoreboardName() + how + ". ").append(bold(wins + (wins == 1 ? " win" : " wins"))).append(" so far.");
             Guard.sound(winner, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, .6f, 1);
         }
-        for (var p : f.a.level().getServer().getPlayerList().getPlayers()) if (p == f.a || p == f.b || p.level() == f.a.level() && p.distanceTo(f.a) < 64) p.sendSystemMessage(news);
-        for (var p : List.of(f.a, f.b)) p.sendSystemMessage(Component.empty().append(bold("Truce:")).append(" you two can't hurt each other for ").append(bold(TRUCE / 20 + " seconds")).append("."));
+        for (var p : f.a.level().getServer().getPlayerList().getPlayers()) if (p == f.a || p == f.b || p.level() == f.a.level() && p.distanceTo(f.a) < 64) Voice.FOLK.say(winner == null ? "A draw!" : winner.getScoreboardName() + " wins!", news).by(winner == null ? f.a : winner).from("Duel").to(p);
+        for (var p : List.of(f.a, f.b)) Voice.FOLK.say("Shake hands", "You two can't hurt each other for **" + TRUCE / 20 + " seconds**.").by(f.other(p)).from("Truce").to(p);
     }
 
     private static void restore(ServerPlayer p, float health) {

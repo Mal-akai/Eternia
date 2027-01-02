@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:golden_record",
+    "eternia:royal_linen",
+    "eternia:tour_dust",
+    "eternia:tour_dust"
+  ],
+  "result": {
+    "id": "eternia:gift_wrap",
+    "count": 4
+  }
+}

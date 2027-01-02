@@ -38,6 +38,12 @@ public class SpellFx extends Entity {
     public static final int FRONT = 53;
     /** A shooting star on its way to this spot, and what happens when it gets there; drawn by {@link StarfallFx}. Its yaw is the way it flies. */
     public static final int FALLING_STAR = 54, STAR_IMPACT = 55;
+    /** A pool of lava lying over the real ground, {@code size} blocks out from its middle; drawn by {@link LavaFx}. */
+    public static final int MOLTEN = 56;
+    /** Client: the lie of the land under molten ground. */
+    float[] ground;
+    /** Client: the camera has shaken for it. */
+    boolean felt;
     /** Where a shooting star is, seen from its landing place, this many ticks before it lands. */
     public static Vec3 starPath(float yaw, float left) {
         double a = Math.toRadians(yaw);

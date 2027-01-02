@@ -1,5 +1,6 @@
 package com.eternia.glory;
 
+import eternia.text.Voice;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -37,7 +38,7 @@ public final class ChallengeManager {
 
    private static void send(ServerPlayer player, String text) {
       if (player != null) {
-         player.sendSystemMessage(Component.literal("§6✦ §e" + text));
+         Voice.COIN.line(text).from("The coin table").to(player);
       }
    }
 
@@ -95,14 +96,7 @@ public final class ChallengeManager {
                .withStyle(style -> style.withColor(ChatFormatting.YELLOW).withClickEvent(new ClickEvent.RunCommand( "/glory challenge accept tails")));
             Component deny = Component.literal("[DENY]")
                .withStyle(style -> style.withColor(ChatFormatting.RED).withClickEvent(new ClickEvent.RunCommand( "/glory challenge deny")));
-            challengee.sendSystemMessage(
-               Component.literal("§6✦ §eChoose your prediction: ")
-                  .append(acceptHeads)
-                  .append(Component.literal(" §7| "))
-                  .append(acceptTails)
-                  .append(Component.literal(" §7| "))
-                  .append(deny)
-            );
+            Voice.COIN.say("Heads or tails?", Component.empty().append("Call it before the coin does. ").append(acceptHeads).append(acceptTails).append(deny)).from("The coin table").to(challengee);
             return null;
          }
       }
@@ -125,7 +119,7 @@ public final class ChallengeManager {
          } else {
             GloryLedger ledger = GloryLedger.get(server);
             if (ledger.balance(invite.challenger()) >= invite.stake() && ledger.balance(invite.challengee()) >= invite.stake()) {
-               boolean resultHeads = challengee.getRandom().nextBoolean();
+               boolean resultHeads = GloryMath.LUCK.nextBoolean();
 
                GloryLedger.LockedWager lock;
                try {

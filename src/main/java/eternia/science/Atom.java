@@ -1,5 +1,6 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -89,6 +90,8 @@ final class Atom extends SavedData {
     /** For operators and tests: the land is clean again. Returns how many places were not. */
     int clear() { int n = zones.size(); zones.clear(); setDirty(); return n; }
 
+    int clean(java.util.function.Predicate<Zone> which) { int n = zones.size(); if (zones.removeIf(which)) setDirty(); return n - zones.size(); }
+
     /** Sieverts a minute at this spot, before anything shields it. */
     double open(ServerLevel l, Vec3 at) {
         double sum = 0;
@@ -117,7 +120,7 @@ final class Atom extends SavedData {
             var r = e.getValue();
             var q = BlockPos.of(e.getKey());
             double d = Vec3.atCenterOf(q).distanceToSqr(at.add(0, 1, 0));
-            if (r.power + r.decay < 1000 || d > 144 || !l.isLoaded(q)) continue;
+            if (r.power + r.decay < 1000 || d > 144 || !eternia.world.Loaded.at(l, q)) continue;
             sum += (r.power + r.decay) / HEAT * leaks(l, q) * 6 / Math.max(1, d / 4);
         }
         return sum < .0005 ? 0 : sum;
@@ -139,7 +142,7 @@ final class Atom extends SavedData {
         double now = Math.max(0, had + (rate - MENDS) / 60);
         dose(p, now);
         if (rate > .3 && p.tickCount % 60 < 20) p.sendOverlayMessage(Emphasis.CHAT.of("{-Radiation!} **" + sieverts(rate) + " a minute**, you have taken **" + sieverts(now) + "**. {+Get away, or behind solid walls.}"));
-        for (double step : new double[]{1, 2, 4, 6}) if (had < step && now >= step) p.sendSystemMessage(Emphasis.CHAT.of(warning(step)));
+        for (double step : new double[]{1, 2, 4, 6}) if (had < step && now >= step) Voice.SCIENCE.line(warning(step)).from("Dosimeter").to(p);
         sicken(p, now);
     }
     private static String warning(double step) {
@@ -261,7 +264,7 @@ final class Atom extends SavedData {
             ManaField.of(l).scorch(l, at, 10);
             l.explode(null, at.getX() + .5, at.getY() + 1, at.getZ() + .5, 7, Level.ExplosionInteraction.NONE);
             l.sendParticles(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, true, at.getX() + .5, at.getY() + 2, at.getZ() + .5, 120, 1.5, 3, 1.5, .08);
-            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < 128 * 128) p.sendSystemMessage(Emphasis.CHAT.of("{-MELTDOWN!} The land within **48 blocks** of X " + at.getX() + ", Z " + at.getZ() + " is **radioactive**. Get away, and stay away for a while."));
+            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < 128 * 128) Voice.DANGER.say("MELTDOWN!", "The land within **48 blocks** of X " + at.getX() + ", Z " + at.getZ() + " is {-radioactive}. **Get away, and stay away for a while.**").to(p);
         }
         @Override String report(BlockState s, ServerLevel l, BlockPos at) {
             var r = of(l).core(at);
@@ -300,9 +303,9 @@ final class Atom extends SavedData {
             eternia.world.Disasters.hold(l, at, 2);
             tell(l, at, "{-" + s.getBlock().getName().getString() + " counting down} at **X " + at.getX() + ", Y " + at.getY() + ", Z " + at.getZ() + "**! **30 seconds.** {+Use it with an empty hand to stop it.}");
             var bomb = (Bomb) s.getBlock();
-            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < bomb.hears() * bomb.hears() && bomb.advice(p, at) instanceof String line) p.sendSystemMessage(Emphasis.CHAT.of(line));
+            for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < bomb.hears() * bomb.hears() && bomb.advice(p, at) instanceof String line) Voice.DANGER.line(line).to(p);
         }
-        private static void tell(ServerLevel l, BlockPos at, String text) { for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < Math.pow(heard(l, at), 2)) p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+        private static void tell(ServerLevel l, BlockPos at, String text) { for (var p : l.players()) if (p.distanceToSqr(Vec3.atCenterOf(at)) < Math.pow(heard(l, at), 2)) Voice.DANGER.line(text).to(p); }
         /** How far its warnings go: as far as its harm. */
         double hears() { return 256; }
         /** One more line for each who hears it start, or null. */
@@ -313,10 +316,14 @@ final class Atom extends SavedData {
         String warning() { return "**Atom Bomb.** {-Nothing within 100 blocks is safe.}"; }
         void go(ServerLevel l, BlockPos at) {
             blow(l, at);
-            var by = ARMED.remove(at);
-            for (var p : l.players()) if (p.getUUID().equals(by) && !eternia.dev.Mock.is(p)) Research.quest(p, "w6");
+            for (var p : l.players()) if (p.getUUID().equals(ARMED.get(at)) && !eternia.dev.Mock.is(p)) Research.quest(p, "w6");
             eternia.world.Disasters.crater(l, at, CRATER, 11);
             eternia.world.Volcanoes.mushroom(l, Vec3.atCenterOf(at));
+        }
+        /** The world knows who did this. */
+        private static void remember(ServerLevel l, BlockPos at, String bomb) {
+            var by = ARMED.remove(at); var p = by == null ? null : l.getServer().getPlayerList().getPlayer(by);
+            if (p != null) eternia.land.Chronicle.deed(p, "bomb", "**" + p.getGameProfile().name() + "** set off {-a " + bomb + "} at " + at.getX() + ", " + at.getZ() + ".", "set off a " + bomb);
         }
         /** Whatever carried the signal goes first. Left alone it would count as a build, and builds keep the land round them whole. */
         static void unwire(ServerLevel l, BlockPos at) {
@@ -325,7 +332,7 @@ final class Atom extends SavedData {
             while (!queue.isEmpty() && been.size() < 512) {
                 var from = queue.poll();
                 for (var q : BlockPos.betweenClosed(from.offset(-1, -1, -1), from.offset(1, 1, 1))) {
-                    if (!q.closerThan(at, CRATER) || !l.isLoaded(q) || !signals(l.getBlockState(q)) || !been.add(q.immutable())) continue;
+                    if (!q.closerThan(at, CRATER) || !eternia.world.Loaded.at(l, q) || !signals(l.getBlockState(q)) || !been.add(q.immutable())) continue;
                     queue.add(q.immutable());
                 }
             }
@@ -355,7 +362,7 @@ final class Atom extends SavedData {
             if (left == 0) return;
             eternia.world.Disasters.hold(l, at, 2);   // the clock goes on when everybody has run
             if (Stars.Dormancy.sleeps(l, Vec3.atCenterOf(at))) { l.scheduleTick(at, this, 20); return; }   // the clock stands still
-            if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); unwire(l, at); go(l, at); return; }
+            if (left == 1) { l.setBlock(at, Blocks.AIR.defaultBlockState(), 3); unwire(l, at); go(l, at); remember(l, at, ((Bomb) s.getBlock()).getName().getString()); return; }
             l.setBlock(at, s.setValue(FUSE, left - 1), 2);
             l.scheduleTick(at, this, 20);
             l.playSound(null, at, SoundEvents.NOTE_BLOCK_BIT.value(), SoundSource.BLOCKS, 6, left <= 10 ? 2 : 1);

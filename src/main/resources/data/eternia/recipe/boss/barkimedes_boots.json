@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:old_heartwood",
+    "S": "eternia:autumn_of_his_life"
+  },
+  "result": {
+    "id": "eternia:barkimedes_boots",
+    "count": 1
+  }
+}

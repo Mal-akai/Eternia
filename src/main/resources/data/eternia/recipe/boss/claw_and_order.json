@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FFF",
+    "KSK",
+    " C "
+  ],
+  "key": {
+    "F": "eternia:shadow_fur",
+    "K": "eternia:somebodys_key",
+    "S": "minecraft:diamond_sword",
+    "C": "eternia:if_found_collar"
+  },
+  "result": {
+    "id": "eternia:claw_and_order",
+    "count": 1
+  }
+}

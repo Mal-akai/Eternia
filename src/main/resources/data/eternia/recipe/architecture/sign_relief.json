@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "eternia:sign_relief",
+    "count": 2
+  }
+}

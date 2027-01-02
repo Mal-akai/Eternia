@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_slab",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:sign_berths",
+    "count": 2
+  }
+}

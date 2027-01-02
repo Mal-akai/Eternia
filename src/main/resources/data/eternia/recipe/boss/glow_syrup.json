@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:lamp_heart",
+    "minecraft:honey_bottle",
+    "minecraft:honey_bottle",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "eternia:glow_syrup",
+    "count": 4
+  }
+}

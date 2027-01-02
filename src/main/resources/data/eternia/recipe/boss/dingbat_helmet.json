@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:bell_bronze",
+    "S": "eternia:belfry_fluff",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "eternia:dingbat_helmet",
+    "count": 1
+  }
+}

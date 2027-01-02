@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "G G"
+  ],
+  "key": {
+    "P": "eternia:old_pearl",
+    "W": "eternia:living_water",
+    "G": "minecraft:gold_block"
+  },
+  "result": {
+    "id": "eternia:crown_of_tides",
+    "count": 1
+  }
+}

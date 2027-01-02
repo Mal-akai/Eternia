@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:fireproof_peel",
+    "S": "eternia:magma_starch"
+  },
+  "result": {
+    "id": "eternia:hot_potato_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,681 @@
+{
+ "_doc": "What the eight Great Houses ask of their members (docs/HOUSES.md). trial: the task that lets someone in. work: three of these are drawn every day, the same for the whole house; item and count, or 'to' for a message to one person of cast.json. deeds, count, step: what counts by itself, how much each deed is worth and how many make 1 Service. craft: what membership gives, a kind of eternia.progress.Crafts, or empty for more coins; perk: for Member, Fellow and Steward. Ids are saved, so never change one.",
+ "houses": {
+  "hearth": {
+   "craft": "HARVEST",
+   "perk": [
+    10,
+    20,
+    30
+   ],
+   "deeds": "Harvest ripe crops, or breed animals",
+   "count": {
+    "crop": 1,
+    "breed": 4
+   },
+   "step": 8,
+   "trial": {
+    "id": "welcome_hearth",
+    "item": "minecraft:bread",
+    "count": 8,
+    "coins": 20,
+    "ask": "Everybody starts in the pantry. Bring **8 bread** for the long table, and then sit down at it.",
+    "thanks": "Eight! Put them there. No, THERE. {+Welcome to the table.}"
+   },
+   "work": [
+    {
+     "id": "h_carrots",
+     "item": "minecraft:carrot",
+     "count": 24,
+     "coins": 40,
+     "ask": "Tonight is stew. It's always stew. **24 carrots**, please.",
+     "thanks": "Orange and crunchy. The stew thanks you."
+    },
+    {
+     "id": "h_beef",
+     "item": "minecraft:beef",
+     "count": 8,
+     "coins": 45,
+     "ask": "The stew wants something in it besides hope. **8 raw beef**.",
+     "thanks": "Now THAT'S a stew."
+    },
+    {
+     "id": "h_eggs",
+     "item": "minecraft:egg",
+     "count": 12,
+     "coins": 40,
+     "ask": "The bakers want eggs, and our hens have opinions about that. **12 eggs**.",
+     "thanks": "Not one broken! You're wasted on fighting."
+    },
+    {
+     "id": "h_pumpkin",
+     "item": "minecraft:pumpkin",
+     "count": 6,
+     "coins": 40,
+     "ask": "We're drying pumpkin for the winter shelf. **6 pumpkins** would fill it.",
+     "thanks": "That's a whole week of winter you just carried in."
+    },
+    {
+     "id": "h_seeds",
+     "item": "minecraft:wheat_seeds",
+     "count": 32,
+     "coins": 25,
+     "ask": "The seed bank is low, and an empty seed bank keeps me awake. **32 wheat seeds**.",
+     "thanks": "Next year's bread. You can't taste it yet, but I can."
+    },
+    {
+     "id": "h_honey",
+     "item": "minecraft:honey_bottle",
+     "count": 3,
+     "coins": 45,
+     "ask": "For sore throats and small children: **3 honey bottles**.",
+     "thanks": "The small children will find out where I hide these. They always do."
+    },
+    {
+     "id": "h_sera",
+     "to": "sera",
+     "coins": 25,
+     "ask": "We put a pot of broth aside for the sick-beds. **Take it to Sera** at the infirmary, and don't taste it on the way.",
+     "reply": "Broth from Hearth? {+That's half my medicine.} It smells like someone tasted it on the way."
+    },
+    {
+     "id": "h_tobin",
+     "to": "tobin",
+     "coins": 25,
+     "ask": "**Tell Tobin** at the bakery that we'll bake his dough if his oven is still sulking.",
+     "reply": "Sulking! It's RESTING. ...Tell them yes, please."
+    }
+   ]
+  },
+  "arch": {
+   "craft": "ORE",
+   "perk": [
+    6,
+    12,
+    18
+   ],
+   "deeds": "Dig stone",
+   "count": {
+    "stone": 1
+   },
+   "step": 32,
+   "trial": {
+    "id": "welcome_arch",
+    "item": "minecraft:stone_bricks",
+    "count": 32,
+    "coins": 30,
+    "ask": "A wall is made of people who showed up. Show up with **32 stone bricks**, and I'll sign you in.",
+    "thanks": "Square. Good corners. {+You're one of ours now.} Mind your head."
+   },
+   "work": [
+    {
+     "id": "a_bricks",
+     "item": "minecraft:bricks",
+     "count": 12,
+     "coins": 50,
+     "ask": "A chimney in Hearthward has given up. **12 brick blocks**, and it stands again.",
+     "thanks": "That chimney will outlive the street."
+    },
+    {
+     "id": "a_logs",
+     "item": "#minecraft:logs",
+     "count": 32,
+     "coins": 45,
+     "ask": "Scaffolding. It's only there so that nobody notices it. **32 logs**, any wood.",
+     "thanks": "Straight ones, too. Somebody taught you well."
+    },
+    {
+     "id": "a_glass",
+     "item": "minecraft:glass",
+     "count": 16,
+     "coins": 40,
+     "ask": "A ball went through the school window. Then a second ball. **16 glass**.",
+     "thanks": "I'll put a net in front of it this time."
+    },
+    {
+     "id": "a_gravel",
+     "item": "minecraft:gravel",
+     "count": 48,
+     "coins": 35,
+     "ask": "The harbour road is mud again. **48 gravel**, and people keep their shoes.",
+     "thanks": "A road is just a promise with stones in it."
+    },
+    {
+     "id": "a_copper",
+     "item": "minecraft:copper_ingot",
+     "count": 12,
+     "coins": 45,
+     "ask": "Pipes. Nobody thinks about pipes until there are none. **12 copper ingots**.",
+     "thanks": "Clean water for a whole street. Nobody will thank you. I do."
+    },
+    {
+     "id": "a_lanterns",
+     "item": "minecraft:lantern",
+     "count": 4,
+     "coins": 40,
+     "ask": "The night crew is working by candle. I don't like it. **4 lanterns**.",
+     "thanks": "Now they can see what they're standing on. So can I."
+    },
+    {
+     "id": "a_ivo",
+     "to": "ivo",
+     "coins": 25,
+     "ask": "The north ward pillar hums. Pillars shouldn't hum. **Ask the Court Mage** whether I should worry.",
+     "reply": "It hums when it's happy. ...No, tell Dorin I'll come and look. Today."
+    },
+    {
+     "id": "a_runa",
+     "to": "runa",
+     "coins": 25,
+     "ask": "**Tell the Harbour Master** her crane gets its new beam this week. Say it from a distance.",
+     "reply": "THIS week? He said that LAST week! Fine. Thank you. Not your fault."
+    }
+   ]
+  },
+  "measure": {
+   "craft": "",
+   "perk": [
+    5,
+    10,
+    15
+   ],
+   "deeds": "Trade with anyone who sells",
+   "count": {
+    "trade": 1
+   },
+   "step": 2,
+   "trial": {
+    "id": "welcome_measure",
+    "to": "delphine",
+    "coins": 25,
+    "ask": "Can you carry something and not look inside? This record goes to **Delphine Greaves**, the Crown Auditor, in the palace. **The seal stays shut.**",
+    "reply": "Seal unbroken. Do you know how rare that is? {+Tell Measure you may stay.}"
+   },
+   "work": [
+    {
+     "id": "m_paper",
+     "item": "minecraft:paper",
+     "count": 16,
+     "coins": 35,
+     "ask": "The books are full, and the city keeps on doing things. **16 paper**.",
+     "thanks": "Sixteen. I counted while you walked in."
+    },
+    {
+     "id": "m_ink",
+     "item": "minecraft:ink_sac",
+     "count": 4,
+     "coins": 40,
+     "ask": "A number you can't read is a lie waiting to happen. **4 ink sacs**.",
+     "thanks": "Black as an unpaid bill. Lovely."
+    },
+    {
+     "id": "m_iron",
+     "item": "minecraft:iron_ingot",
+     "count": 6,
+     "coins": 45,
+     "ask": "Two stalls have weights that are too light. We cast new ones. **6 iron ingots**.",
+     "thanks": "These will be honest weights. The stalls will hate them."
+    },
+    {
+     "id": "m_gold",
+     "item": "minecraft:gold_ingot",
+     "count": 3,
+     "coins": 80,
+     "ask": "The master scale needs a new pan. It has to be gold. It's the law, I didn't write it. **3 gold ingots**.",
+     "thanks": "Perfect balance. Listen. You can hear it not moving."
+    },
+    {
+     "id": "m_candles",
+     "item": "minecraft:candle",
+     "count": 6,
+     "coins": 35,
+     "ask": "We count until late. **6 candles**. The last lot was entered as 'various', and there was a hearing.",
+     "thanks": "I'll write 'candles'. In large letters."
+    },
+    {
+     "id": "m_joss",
+     "to": "joss",
+     "coins": 25,
+     "ask": "**Ask the City Banker** whether last week's total ends in a four or a nine. It matters more than you'd think.",
+     "reply": "A four. It's a FOUR. It has always been a four. I'm sending a ruler along with this."
+    },
+    {
+     "id": "m_selka",
+     "to": "selka",
+     "coins": 25,
+     "ask": "Selka from Thessa says our fees are a secret. **Tell her** they hang on the wall by the market. They have hung there for nineteen years.",
+     "reply": "On the WALL? I walked past it every... Please don't tell anyone in Thessa."
+    },
+    {
+     "id": "m_miren",
+     "to": "miren",
+     "coins": 25,
+     "ask": "The Guild's quest money is public money. **Ask the Registrar** for this month's sheet.",
+     "reply": "Here. Signed, stamped, and one coffee stain. I circled the stain."
+    }
+   ]
+  },
+  "lantern": {
+   "craft": "INK",
+   "perk": [
+    10,
+    20,
+    30
+   ],
+   "deeds": "Enchant something, or finish a piece of research",
+   "count": {
+    "enchant": 1,
+    "study": 2
+   },
+   "step": 1,
+   "trial": {
+    "id": "welcome_lantern",
+    "to": "cerin",
+    "coins": 25,
+    "ask": "This came up from the Underarchive. Is it a cup? Is it a hat? **Take it to Cerin**, the Archivist, at the library, and write down what you learn.",
+    "reply": "A lamp with no wick. So that's how they did it! {+You brought a question and you take back a better one.} Lantern will like you."
+   },
+   "work": [
+    {
+     "id": "l_books",
+     "item": "minecraft:book",
+     "count": 4,
+     "coins": 40,
+     "ask": "The students read them to pieces. That's the good way to lose a book. **4 books**, please.",
+     "thanks": "They'll be ruined by spring. Wonderful."
+    },
+    {
+     "id": "l_amethyst",
+     "item": "minecraft:amethyst_shard",
+     "count": 8,
+     "coins": 45,
+     "ask": "We're listening to crystals. They're listening back. **8 amethyst shards**.",
+     "thanks": "Hold one to your ear. No? Give it time."
+    },
+    {
+     "id": "l_lapis",
+     "item": "minecraft:lapis_lazuli",
+     "count": 12,
+     "coins": 45,
+     "ask": "For ink, for star charts, and one student eats it. **12 lapis lazuli**.",
+     "thanks": "Blue! The best colour to be wrong in."
+    },
+    {
+     "id": "l_motes",
+     "item": "#eternia:motes",
+     "count": 2,
+     "coins": 90,
+     "ask": "How long does fire remember that it was alive? **2 elemental motes** of any kind, and we'll find out.",
+     "thanks": "Still warm. Oh, this will be a good night."
+    },
+    {
+     "id": "l_glow",
+     "item": "minecraft:glowstone_dust",
+     "count": 8,
+     "coins": 45,
+     "ask": "The reading lamps are dim, and so are we after midnight. **8 glowstone dust**.",
+     "thanks": "And there was light. A bit yellow. But light."
+    },
+    {
+     "id": "l_hesper",
+     "to": "hesper",
+     "coins": 25,
+     "ask": "**Tell Hesper** at the theatre that the dragon in her play has too many legs. We checked.",
+     "reply": "Six is MORE EXCITING. ...How many should it be? Four? Ugh. Fine. Four."
+    },
+    {
+     "id": "l_ivo",
+     "to": "ivo",
+     "coins": 25,
+     "ask": "The Court Mage borrowed our second-best lens. **Ask for it back**, and be kind about it.",
+     "reply": "Ah. The lens. Yes. It's... mostly here. Tell Maelis I'll bring it. In a bag."
+    },
+    {
+     "id": "l_garran",
+     "to": "garran",
+     "coins": 25,
+     "ask": "We want to teach the trainees to read ward signs. **Ask Garran** whether they can read at all.",
+     "reply": "Half of 'em! The other half can learn. Tell Lantern: mornings, and bring your own chairs."
+    }
+   ]
+  },
+  "mercy": {
+   "craft": "GROWTH",
+   "perk": [
+    40,
+    80,
+    120
+   ],
+   "deeds": "Pick ripe wild plants",
+   "count": {
+    "herb": 1
+   },
+   "step": 3,
+   "trial": {
+    "id": "welcome_mercy",
+    "to": "sera",
+    "coins": 25,
+    "ask": "This basket goes to **Sera** at the infirmary. If somebody on the way needs what's in it, they come first. That's all of our rules, really.",
+    "reply": "And did you stop for anyone? You looked. {+That's the part that can't be taught.} Welcome to Mercy."
+   },
+   "work": [
+    {
+     "id": "y_silverfern",
+     "item": "eternia:silverfern",
+     "count": 3,
+     "coins": 45,
+     "ask": "Fever season. **3 silverfern**, as fresh as you can.",
+     "thanks": "That's six quiet nights. Thank you."
+    },
+    {
+     "id": "y_moonwort",
+     "item": "eternia:moonwort",
+     "count": 3,
+     "coins": 45,
+     "ask": "Somebody hasn't slept since the harvest. **3 moonwort**, for tea.",
+     "thanks": "I'll brew it tonight. The best medicine is a nap."
+    },
+    {
+     "id": "y_wool",
+     "item": "#minecraft:wool",
+     "count": 8,
+     "coins": 40,
+     "ask": "Blankets walk off on the shoulders of whoever is cold. As they should. **8 wool**.",
+     "thanks": "Eight warm people. I'll never see these again. Good."
+    },
+    {
+     "id": "y_kelp",
+     "item": "minecraft:dried_kelp",
+     "count": 24,
+     "coins": 35,
+     "ask": "Wrapped round a sprain, it works. Don't ask me why. **24 dried kelp**.",
+     "thanks": "It smells dreadful. That's how you know it's medicine."
+    },
+    {
+     "id": "y_bottles",
+     "item": "minecraft:glass_bottle",
+     "count": 12,
+     "coins": 35,
+     "ask": "We have the cure and nothing to put it in. **12 glass bottles**.",
+     "thanks": "Clean ones! You have no idea what people bring me."
+    },
+    {
+     "id": "y_sugar",
+     "item": "minecraft:sugar",
+     "count": 16,
+     "coins": 30,
+     "ask": "Children don't take bitter things. Neither do guards. **16 sugar**.",
+     "thanks": "A spoonful each. Two for the guards."
+    },
+    {
+     "id": "y_nessa",
+     "to": "nessa",
+     "coins": 25,
+     "ask": "**Ask Nessa** at House Hearth for soup without onions, just once. Someone here is allergic. Someone here is also a baker, and ashamed.",
+     "reply": "No ONIONS? What's left? ...All right. For the baker. Tell nobody."
+    },
+    {
+     "id": "y_bixby",
+     "to": "bixby",
+     "coins": 25,
+     "ask": "One of our patients misses their dog. **Ask the Kennel Keeper** whether a dog could visit.",
+     "reply": "Could a dog VISIT? I'll send the big one. He's good at lying down next to people."
+    }
+   ]
+  },
+  "bastion": {
+   "craft": "HUNT",
+   "perk": [
+    8,
+    16,
+    24
+   ],
+   "deeds": "Defeat monsters outside the walls",
+   "count": {
+    "slay": 1
+   },
+   "step": 4,
+   "trial": {
+    "id": "welcome_bastion",
+    "to": "garran",
+    "coins": 25,
+    "ask": "We don't ask how hard you hit. We ask whether you come back for people. **Report to Garran** at the training yard. He'll show you how to stand.",
+    "reply": "Feet apart. Shield up. Now: somebody behind you is scared. {+See? You moved in front of them.} That's the whole lesson. Tell Rhen you'll do."
+   },
+   "work": [
+    {
+     "id": "b_arrows",
+     "item": "minecraft:arrow",
+     "count": 32,
+     "coins": 40,
+     "ask": "The wall fires off more in practice than in trouble. That's how I like it. **32 arrows**.",
+     "thanks": "Count them back in tonight. That's a joke. Mostly."
+    },
+    {
+     "id": "b_leather",
+     "item": "minecraft:leather",
+     "count": 8,
+     "coins": 45,
+     "ask": "Straps, belts, slings. Things that hold. **8 leather**.",
+     "thanks": "Good hide. Somebody will be carried home in this."
+    },
+    {
+     "id": "b_iron",
+     "item": "minecraft:iron_ingot",
+     "count": 10,
+     "coins": 55,
+     "ask": "The east gate wants new hinges. **10 iron ingots**.",
+     "thanks": "It'll close now. More to the point, it'll open."
+    },
+    {
+     "id": "b_string",
+     "item": "minecraft:string",
+     "count": 12,
+     "coins": 35,
+     "ask": "Rope for the rescue packs. I spin some myself, but I'm one person. **12 string**.",
+     "thanks": "That's twelve blocks of not falling."
+    },
+    {
+     "id": "b_parts",
+     "item": "eternia:barkmaul_hide",
+     "count": 2,
+     "coins": 90,
+     "ask": "The watch lost two winter coats to a barkmaul. It seems fair. **2 barkmaul hides**.",
+     "thanks": "Bigger than I thought. You all right? Good."
+    },
+    {
+     "id": "b_torches",
+     "item": "minecraft:torch",
+     "count": 32,
+     "coins": 30,
+     "ask": "A dark wall is half a wall. **32 torches**.",
+     "thanks": "Now they'll see us seeing them."
+    },
+    {
+     "id": "b_garrick",
+     "to": "garrick",
+     "coins": 25,
+     "ask": "**Tell Captain Wendel** the new night watch starts at the bell, not after the bell.",
+     "reply": "After the bell? Who came after the... I'll handle it. Tell Rhen: at the bell."
+    },
+    {
+     "id": "b_tallis",
+     "to": "runa",
+     "coins": 25,
+     "ask": "**Warn the Harbour Master**: we're testing the signal fire tonight. Last time she threw a bucket at it.",
+     "reply": "A TEST. All right. I'll put the bucket down. I'll keep it near."
+    }
+   ]
+  },
+  "anvil": {
+   "craft": "FORGE",
+   "perk": [
+    1,
+    2,
+    3
+   ],
+   "deeds": "Mine ore, or forge something at a smithy",
+   "count": {
+    "ore": 1,
+    "forge": 8
+   },
+   "step": 8,
+   "trial": {
+    "id": "welcome_anvil",
+    "item": "minecraft:shield",
+    "count": 1,
+    "coins": 30,
+    "ask": "SHOW ME WHAT YOU CAN MAKE. Sorry. Loud room. Bring me **a shield you made**. It doesn't have to be pretty, it has to hold.",
+    "thanks": "*bonk* It holds! Your left rivet is crooked. {+Everyone's first left rivet is crooked. You're in!}"
+   },
+   "work": [
+    {
+     "id": "v_coal",
+     "item": "minecraft:coal",
+     "count": 24,
+     "coins": 40,
+     "ask": "The fire never sleeps, so neither does the coal cart. **24 coal**.",
+     "thanks": "Listen to that. ROAR. Best sound there is."
+    },
+    {
+     "id": "v_iron",
+     "item": "minecraft:iron_ingot",
+     "count": 12,
+     "coins": 60,
+     "ask": "A rushed order needs doing again, slowly. **12 iron ingots**.",
+     "thanks": "Slowly this time! That's the secret. That's the entire secret."
+    },
+    {
+     "id": "v_copper",
+     "item": "minecraft:copper_ingot",
+     "count": 16,
+     "coins": 50,
+     "ask": "Someone upstairs wants a bath with a tap. The FUTURE. **16 copper ingots**.",
+     "thanks": "Hot water out of a wall. My gran would have screamed."
+    },
+    {
+     "id": "v_redstone",
+     "item": "minecraft:redstone",
+     "count": 16,
+     "coins": 45,
+     "ask": "I'm building a hammer that swings itself. Stand back. **16 redstone**.",
+     "thanks": "If you hear a bang, that was science. If you hear two, run."
+    },
+    {
+     "id": "v_stone",
+     "item": "eternia:living_stone",
+     "count": 2,
+     "coins": 90,
+     "ask": "Living Stone goes on growing after you shape it. I want to know how far. **2 Living Stone**.",
+     "thanks": "It's looking at me. Is it looking at me? Brilliant."
+    },
+    {
+     "id": "v_buckets",
+     "item": "minecraft:bucket",
+     "count": 3,
+     "coins": 45,
+     "ask": "For quenching, for sand, and for when it all goes wrong. **3 buckets**.",
+     "thanks": "One for each kind of mistake."
+    },
+    {
+     "id": "v_marten",
+     "to": "marten",
+     "coins": 25,
+     "ask": "**Ask Marten** at the forge whether he has my good tongs. The ones with the red handle. He'll say no.",
+     "reply": "No. ...What colour handle? ...Tell her I'll look."
+    },
+    {
+     "id": "v_dorin",
+     "to": "dorin",
+     "coins": 25,
+     "ask": "The bolts for his bridge are done. **Tell Dorin** they're stronger than the bridge.",
+     "reply": "Stronger than the bridge. Hah. Tell Brina the bridge heard that. Good work."
+    }
+   ]
+  },
+  "horizon": {
+   "craft": "CLIMATE",
+   "perk": [
+    15,
+    30,
+    45
+   ],
+   "deeds": "Walk into a land you have not seen today",
+   "count": {
+    "land": 1
+   },
+   "step": 1,
+   "trial": {
+    "id": "welcome_horizon",
+    "to": "miren",
+    "coins": 25,
+    "ask": "A letter wants to be somewhere else. Don't we all. **Carry it to Miren**, the Registrar, at the Guild. Take whatever way you like.",
+    "reply": "You took the long way. There's a leaf on you. {+Horizon will be delighted.} Tell them the letter arrived."
+   },
+   "work": [
+    {
+     "id": "z_saddle",
+     "item": "minecraft:leather",
+     "count": 8,
+     "coins": 45,
+     "ask": "Three mules, two saddles, one argument. **8 leather**.",
+     "thanks": "Now the mules can argue among themselves."
+    },
+    {
+     "id": "z_wheat",
+     "item": "minecraft:hay_block",
+     "count": 4,
+     "coins": 45,
+     "ask": "The carts leave at dawn, and the carts run on hay. **4 hay bales**.",
+     "thanks": "You just moved six people and a piano. You'll see."
+    },
+    {
+     "id": "z_paper",
+     "item": "minecraft:paper",
+     "count": 16,
+     "coins": 35,
+     "ask": "There's a new bit of coast, and no map of it. **16 paper**.",
+     "thanks": "I'll leave a blank corner. There should always be a blank corner."
+    },
+    {
+     "id": "z_oil",
+     "item": "minecraft:lantern",
+     "count": 3,
+     "coins": 40,
+     "ask": "Three huts on the pass have no light in the window. **3 lanterns**.",
+     "thanks": "Somebody in the snow will see that. They'll never know your name."
+    },
+    {
+     "id": "z_boat",
+     "item": "#minecraft:boats",
+     "count": 1,
+     "coins": 40,
+     "ask": "The river road is under the river again. **1 boat**, any wood.",
+     "thanks": "She floats! I mean, I assume. We'll find out."
+    },
+    {
+     "id": "z_feather",
+     "item": "eternia:sail_feather",
+     "count": 2,
+     "coins": 80,
+     "ask": "We tie Sail Feathers to the signposts. They always point where the wind goes. **2 Sail Feathers**.",
+     "thanks": "Look, it's already leaning west. It wants to go. So do I."
+    },
+    {
+     "id": "z_marin",
+     "to": "marin",
+     "coins": 25,
+     "ask": "**Tell the Envoy of Ordel** the bridge holds and the carts may come.",
+     "reply": "The bridge holds! I'll write home at once. After lunch. {+Good news travels better fed.}"
+    },
+    {
+     "id": "z_petra",
+     "to": "petra",
+     "coins": 25,
+     "ask": "**Ask the Innkeeper** for six beds next week. A caravan's coming. They snore.",
+     "reply": "Six? I'll put them all in one room, at the back. Tell Horizon the walls are thick."
+    }
+   ]
+  }
+ }
+}

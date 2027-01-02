@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FCF",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "F": "minecraft:iron_ingot",
+    "C": "eternia:dented_crown",
+    "S": "eternia:royal_straw"
+  },
+  "result": {
+    "id": "eternia:royal_hayfork",
+    "count": 1
+  }
+}

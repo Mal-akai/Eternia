@@ -1,5 +1,6 @@
 package eternia.artisans;
 
+import eternia.text.Voice;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -390,7 +391,7 @@ public final class Artisans {
                 Pockets.tiers(d.getIntOr("pattern",0),tier).length-d.getIntOr("lost",0))){
                 d.putInt("lost",d.getIntOr("lost",0)+1);
                 sound(p,j.pos,SoundEvents.GLASS_BREAK);
-                p.sendSystemMessage(Component.literal("One bonus crystal shattered. Your mineral finds are safe.").withColor(0xffc458));
+                Voice.COIN.say("Crack!", "One bonus crystal shattered. {+Your mineral finds are safe.}").from("Cutting table").to(p);
         }
         if(value>0)step=j.mining?Technique.next(tier,prior,advantage):prior+1;
         if(j.mining&&value>0&&centerHit(s.x(),s.y(),point,tier,scale))d.putInt("centers",d.getIntOr("centers",0)+step-prior);
@@ -429,7 +430,7 @@ public final class Artisans {
             burst(p,j.pos,false);
             if(j.mining){
                 sound(p,j.pos,SoundEvents.GLASS_BREAK);
-                p.sendSystemMessage(Component.literal("Five misses • all crystals shattered. Minerals retained.").withColor(0xff9578));
+                Voice.COIN.say("Nothing but dust", "**Five misses.** {-All the crystals shattered.} {+The minerals are still yours.}").from("Cutting table").to(p);
             }else {
                 if(miss<FAILS)sound(p,j.pos,SoundEvents.GLASS_BREAK);
                 tell(p,"Crystal shattered • no yield remaining");
@@ -466,7 +467,7 @@ public final class Artisans {
             int bp=cutYield(step,miss,sum),mp=capacity(potential,bp);
             if(perfectCut(tier,step,miss,sum))Honours.perfect(p,tier);
             prize=Lapidary.cut(tier,potential,bp);
-            p.sendSystemMessage(Component.literal(String.format(Locale.ROOT,"Cut %.2f%% • %,d of %,d energy",bp/100.0,mp,potential)));
+            Voice.COIN.say(String.format(Locale.ROOT,"A %.2f%% cut",bp/100.0), String.format(Locale.ROOT,"It holds **%,d** of %,d energy.",mp,potential)).from("Cutting table").to(p);
         }
         if(!p.getInventory().add(prize))p.drop(prize,false,net.minecraft.util.Prediction.SERVER_ONLY);
     }

@@ -53,4 +53,4 @@ TestMenu.add("World", "Neutrino bomb", "Lands 40 blocks ahead.", "mytech bomb", 
 ## Turn it off or remove it
 
 - **Off:** set `Playtest.ENABLED` to `false`. The key, the command and the messages are gone. Also drop the "playtest" checks from `.github/smoke.sh` and the tests in `Smoke.java` and `SmokeClient.java`.
-- **Out:** delete `eternia/playtest/` and `eternia/race/PlaytestRace.java`, then the lines that no longer compile (`Eternia.java`, `Smoke.java`, `SmokeClient.java`), the "playtest" lines in `smoke.sh` and `key.eternia.playtest` in `en_us.json`.
+- **Out:** first move `PlaytestRace.look` (the admin tools use it in `eternia/admin/Snapshot.java`), then delete `eternia/playtest/` and `eternia/race/PlaytestRace.java`, then the lines that no longer compile (`Eternia.java`, `Smoke.java`, `SmokeClient.java`), the "playtest" lines in `smoke.sh` and `key.eternia.playtest` in `en_us.json`.

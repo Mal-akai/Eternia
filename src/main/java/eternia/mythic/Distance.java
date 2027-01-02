@@ -1,5 +1,6 @@
 package eternia.mythic;
 
+import eternia.text.Voice;
 import static eternia.mythic.Mythic.*;
 
 import eternia.progress.Abilities;
@@ -49,7 +50,7 @@ final class Distance {
     static boolean fits(ServerPlayer p, Vec3 at) {
         var l = p.level();
         var feet = BlockPos.containing(at);
-        return l.hasChunkAt(feet) && l.getWorldBorder().isWithinBounds(feet) && at.y > l.getMinY() && l.noCollision(p, p.getBoundingBox().move(at.subtract(p.position())))
+        return eternia.world.Loaded.column(l, feet) && l.getWorldBorder().isWithinBounds(feet) && at.y > l.getMinY() && l.noCollision(p, p.getBoundingBox().move(at.subtract(p.position())))
             && !l.getFluidState(feet).is(net.minecraft.tags.FluidTags.LAVA);
     }
 
@@ -151,7 +152,7 @@ final class Distance {
 
     private static boolean getaway(ServerPlayer p, int rank) {
         int used = state(p).getIntOr("getaways", 0);
-        if (used >= getaways(rank)) { p.sendSystemMessage(net.minecraft.network.chat.Component.literal("No Quick Getaways left until a long rest.").withColor(POWER.color())); return false; }
+        if (used >= getaways(rank)) { Voice.SOUL.say("Too tired to run away again", "**No Quick Getaways left.** A {+long rest} brings them back.").to(p); return false; }
         state(p).putInt("getaways", used + 1);
         save(p);
         var l = (ServerLevel) p.level();

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hanging_way_lantern",
+    "minecraft:birch_slab"
+  ],
+  "result": {
+    "id": "eternia:wall_way_lantern",
+    "count": 1
+  }
+}

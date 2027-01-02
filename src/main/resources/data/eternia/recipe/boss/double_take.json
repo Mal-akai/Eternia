@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P ",
+    "PP",
+    "FS"
+  ],
+  "key": {
+    "P": "eternia:twice_pearl",
+    "F": "eternia:echo_fur",
+    "S": "minecraft:end_rod"
+  },
+  "result": {
+    "id": "eternia:double_take",
+    "count": 1
+  }
+}

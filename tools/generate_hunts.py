@@ -9,6 +9,7 @@ Run from anywhere: python3 tools/generate_hunts.py
 import json, random
 from pathlib import Path
 from PIL import Image, ImageDraw
+import field_icons
 
 ROOT = Path(__file__).resolve().parents[1] / "src/main/resources"
 A, D = ROOT / "assets/eternia", ROOT / "data/eternia"
@@ -82,7 +83,24 @@ def item(name, im, title, parent="generated"):
     write(A / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"eternia:item/{name}"}})
     lang[f"item.eternia.{name}"] = title
 
-for i, p in enumerate(PARTS): item(p["id"], art(p["art"], rgb(p["colors"][0]), rgb(p["colors"][1]), i), p["name"])
+for i, p in enumerate(PARTS): item(p["id"], getattr(field_icons, p["id"])().image() if p["art"] == "field" else art(p["art"], rgb(p["colors"][0]), rgb(p["colors"][1]), i), p["name"])
+
+# ---- field tools: one small thing from each material of an ordinary creature (eternia.hunt.Fieldcraft says what they do) --
+# name: title, material, how many the recipe takes and gives, and what goes with it
+FIELD = {
+    "prickle_paste": ("Prickle Paste", "bramble_burr", 2, 2, ["clay_ball"]), "reed_snorkel": ("Reed Snorkel", "reed_down", 2, 1, ["sugar_cane", "sugar_cane"]),
+    "moss_bandage": ("Moss Bandage", "moss_fleece", 1, 2, ["paper"]), "skipping_stone": ("Skipping Stone", "pebble_paw", 2, 1, ["cobblestone", "string"]),
+    "amber_lozenge": ("Amber Lozenge", "amber_flake", 1, 2, ["sugar", "paper"]), "mud_mask": ("Mud Mask", "silt_scale", 1, 2, ["mud"]),
+    "thorn_caltrops": ("Thorn Caltrops", "runner_thorn", 2, 4, ["iron_nugget"]), "venom_vial": ("Venom Vial", "mire_gland", 1, 2, ["glass_bottle", "glass_bottle"]),
+    "miners_molar": ("Miner's Molar", "flint_fang", 1, 2, ["coal"]), "ash_blanket": ("Ash Blanket", "warm_ash", 2, 2, ["paper"]),
+    "grab_root": ("Grab Root", "lurking_root", 1, 2, ["bone_meal"]), "numbing_needle": ("Numbing Needle", "hollow_fang", 1, 4, ["stick", "feather"]),
+    "jar_of_glow": ("Jar of Glow", "fen_glow", 1, 2, ["glass_bottle", "glass_bottle"]), "spore_puff": ("Spore Puff", "sleepy_spore", 2, 2, ["paper"]),
+    "skipper_snack": ("Skipper Snack", "skipper_plume", 1, 2, ["bread"]), "burr_magnet": ("Burr Magnet", "iron_burr", 4, 1, ["iron_ingot", "redstone"]),
+    "pocket_sun": ("Pocket Sun", "sun_scale", 2, 2, ["torch"]), "supper_bell": ("Supper Bell", "mud_clapper", 1, 1, ["brick", "brick", "gold_nugget"]),
+    "grave_salt": ("Grave Salt", "ghoul_nail", 1, 2, ["bone_meal", "sugar"]), "grabby_tongue": ("Grabby Tongue", "mimic_tongue", 1, 1, ["slime_ball", "stick"]),
+}
+assert {p["id"]: p["makes"] for p in PARTS if "makes" in p} == {part: name for name, (_, part, *_) in FIELD.items()}, "monster_parts.json says something else"
+for name, (title, *_) in FIELD.items(): item(name, getattr(field_icons, name)().image(), title, "handheld" if name == "grabby_tongue" else "generated")
 
 # ---- adventurer gear ------------------------------------------------------------------------------------------------
 def sword(blade, guard, grip):
@@ -174,7 +192,7 @@ def extend(path, values):
 tag("eternia/tags/item/motes", by_art("mote"))
 tag("eternia/tags/item/hides", by_art("hide"))
 tag("eternia/tags/item/quenching", e("warden_resin", "cave_glaze"))
-tag("eternia/tags/item/apex_parts", e("pyre_antler_horn", "delta_maw_fang", "lattice_shard", "dune_crown_tusk", "sky_mantle_plume"))
+extend("eternia/tags/item/apex_parts", e("pyre_antler_horn", "delta_maw_fang", "lattice_shard", "dune_crown_tusk", "sky_mantle_plume"))
 tag("eternia/tags/item/repairs/hunter", ["#eternia:hides"]); tag("eternia/tags/item/repairs/slateback", e("slateback_plate"))
 tag("eternia/tags/item/repairs/magisteel", e("magisteel_ingot")); tag("eternia/tags/item/repairs/orichalcum", e("orichalcum_ingot"))
 for slot, t in (("helmet", "head_armor"), ("chestplate", "chest_armor"), ("leggings", "leg_armor"), ("boots", "foot_armor")): extend(f"minecraft/tags/item/{t}", e(*(f"{s}_{slot}" for s in SETS)))
@@ -182,6 +200,9 @@ extend("minecraft/tags/item/swords", e("magisteel_sword", "orichalcum_sword"))
 extend("minecraft/tags/block/mineable/axe", e("bounty_board"))
 ARMOUR = [f"{s}_{slot}" for s in SETS for slot in ("helmet", "chestplate", "leggings", "boots")]; SWORDS = ["magisteel_sword", "orichalcum_sword"]; DRINKS = ["resin_draught", "stoneward_tonic"]
 extend("eternia/tags/item/essence/kind/material", e(*(p["id"] for p in PARTS)))
+AFFINITY = {p["id"]: p["affinity"] for p in PARTS}
+extend("eternia/tags/item/essence/kind/consumable", e(*FIELD)); extend("eternia/tags/item/essence/rarity/common", e(*FIELD))
+for name, (_, part, *_) in FIELD.items(): extend(f"eternia/tags/item/essence/affinity/{AFFINITY[part]}", e(name))
 for p in PARTS:
     extend(f"eternia/tags/item/essence/affinity/{p['affinity']}", e(p["id"])); extend(f"eternia/tags/item/essence/rarity/{p['rarity']}", e(p["id"]))
 extend("eternia/tags/item/essence/kind/equipment", e(*ARMOUR, *SWORDS)); extend("eternia/tags/item/essence/kind/armor", e(*ARMOUR)); extend("eternia/tags/item/essence/kind/weapon", e(*SWORDS)); extend("eternia/tags/item/essence/kind/consumable", e(*DRINKS))
@@ -194,8 +215,8 @@ def unlock(name, on):
           "requirements": [["has_material"]], "rewards": {"recipes": [f"eternia:hunting/{name}"]}})
 def shaped(name, on, result, pattern, count=1, **key):
     write(D / f"recipe/hunting/{name}.json", {"type": "minecraft:crafting_shaped", "pattern": pattern, "key": key, "result": {"id": result, "count": count}}); unlock(name, on)
-def shapeless(name, on, result, *ingredients):
-    write(D / f"recipe/hunting/{name}.json", {"type": "minecraft:crafting_shapeless", "ingredients": list(ingredients), "result": {"id": result, "count": 1}}); unlock(name, on)
+def shapeless(name, on, result, *ingredients, count=1):
+    write(D / f"recipe/hunting/{name}.json", {"type": "minecraft:crafting_shapeless", "ingredients": list(ingredients), "result": {"id": result, "count": count}}); unlock(name, on)
 MAGI, PURE, ORI, ADA = e("magisteel_ingot", "pure_magisteel_ingot", "orichalcum_ingot", "adamantite_ingot")
 OWL, HIDE, SILK, FEATHER, PLATE, CHITIN, LEATHER = "eternia:barkmaul_hide", "#eternia:hides", "eternia:gloam_thread", "eternia:sail_feather", "eternia:slateback_plate", "eternia:ploughback_chitin", "minecraft:leather"
 shaped("hunter_helmet", HIDE, "eternia:hunter_helmet", ["HMH", "L L"], H=HIDE, M=MAGI, L=LEATHER)
@@ -215,6 +236,7 @@ shapeless("stoneward_tonic", "eternia:sourglass_lens", "eternia:stoneward_tonic"
 shaped("magisteel_from_motes", "#eternia:motes", MAGI, [" I ", "EDE", " I "], count=2, I="minecraft:iron_ingot", E="#eternia:motes", D="eternia_artisans:common_mana_crystal_dust")
 shaped("pure_magisteel_quenched", "#eternia:quenching", PURE, [" Q ", "MGM", " Q "], Q="#eternia:quenching", M=MAGI, G="minecraft:gold_ingot")
 shaped("adamantite_from_trophies", "#eternia:apex_parts", ADA, ["POP", "OAO", "POP"], P=PURE, O=ORI, A="#eternia:apex_parts")
+for name, (_, part, n, count, more) in FIELD.items(): shapeless(name, f"eternia:{part}", f"eternia:{name}", *[f"eternia:{part}"] * n, *(f"minecraft:{m}" for m in more), count=count)
 shaped("bounty_board", "#minecraft:planks", "eternia:bounty_board", ["PPP", "PAP", "S S"], P="#minecraft:planks", A="minecraft:paper", S="minecraft:stick")
 
 lp = A / "lang/en_us.json"; lj = json.loads(lp.read_text()); lj.update(lang)

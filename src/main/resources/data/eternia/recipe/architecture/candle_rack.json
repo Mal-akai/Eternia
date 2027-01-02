@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:honeycomb",
+    "minecraft:string",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:candle_rack",
+    "count": 2
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:cod"
+  ],
+  "result": {
+    "id": "eternia:drying_fish_rack",
+    "count": 2
+  }
+}

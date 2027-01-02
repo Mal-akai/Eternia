@@ -31,7 +31,7 @@ final class ImpactView {
             Vec3 at = new Vec3(i.x(), i.y(), i.z()).subtract(camera);
             boolean far = at.lengthSqr() > 48 * 48, inside = mc.options.getCameraType().isFirstPerson() && at.horizontalDistanceSqr() < 4 && Math.abs(at.y) < 4;
             event.getSubmitNodeCollector().submitCustomGeometry(event.getPoseStack(), RenderTypes.lightning(), (pose, out) -> {
-                Crest.Sink sink = (a, b, c, d, color, alpha) -> quad(pose, out, at, a, b, c, d, color, Math.clamp(alpha, 0, 255));
+                Crest.Sink sink = (a, b, c, d, color, alpha) -> quad(pose, out, at, a, b, c, d, eternia.vfx.Glow.vivid(color), Math.clamp(alpha, 0, 255));
                 switch (i.phase()) {
                     case Impact.FIELD -> AuraFX.field(i.kind(), i.radius(), t, inside, sink);
                     case Impact.TOUCH -> { if (!inside) AuraFX.touch(i.kind(), i.radius(), t, sink); }

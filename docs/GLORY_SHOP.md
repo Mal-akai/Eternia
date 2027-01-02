@@ -28,6 +28,22 @@
 
 `glory_values.json` lists raw materials in cobblestones. Everything else costs the cheapest way to make it from its real recipes, modded recipes included. **An item with neither can't be gambled or won,** which keeps out ores, relics, spawn eggs, potions and God Coins. All 12 dragon scales and the 25 monster parts/motes now have base prices; recipe-derived gear follows automatically. Dragon hearts, blood, eyes and claws are deliberately still excluded.
 
+## Goldie's Den: the Gamble page
+
+Also opens with `/glory gamble`. Three games, played with **God Coins** or **ordinary coins**. Winnings go to the bank in the same kind of coin, so ordinary money never becomes God Coins. **All coins are earned in the game. Nothing here is, or may ever be, tied to real money.** Games, names and numbers are Claude's and provisional.
+
+| Game | How it works |
+|---|---|
+| **Critter Derby** | Pick a racer. Goldie pays 2x (47.5%), Hopscotch 4x (23.8%), Sticky Paws 6x (15.8%), Gary the slug 12x (7.9%). In the other 5% the House crab wins and nobody is paid. |
+| **Dragon Heist** | Every grab makes the pot bigger: 2x, 3x, 5x, 8x, 12x, 20x, 35x, 50x. Leave whenever you like, or wake the dragon and lose it all. |
+| **Lucky Reels** | Three of a kind pays 5x (pigs) to 100x (dragon eggs), two pigs pay 2x. About 1 spin in 4 pays. |
+
+- **95 of every 100 coins bet come back** in the long run, whatever you pick and whenever you leave the heist. An admin can lower that or raise it to 100, never higher, so the Den can't be farmed.
+- **The odds on the page are the ones that are rolled** (`Gamble`, checked by `gambleTest`). Losing reels are ordinary losing spins, never staged near misses, and the page shows what this visit has won or lost.
+- The server decides and pays before anything moves, so closing the page loses nothing. A heist that is still going is saved with the world.
+- Wins of 12x and up are told to the whole server.
+- The largest bet is 10 God Coins or 1,000 copper.
+
 ## Balancing it as an admin
 
 For operators. Changes apply at once, also for players with the shop open, and are saved with the world.
@@ -40,6 +56,12 @@ For operators. Changes apply at once, also for players with the shop open, and a
 | `/glory odds max 75` | The most coins can raise it to, in percent |
 | `/glory odds itemspercoin 16` | How many items one coin covers, 1 to 64 |
 | `/glory odds reset` | Back to the numbers above |
+| `/glory gamble odds` | Shows the Den's numbers |
+| `/glory gamble derby 95` | What the derby gives back in the long run, 10 to 100 percent. Also `heist` and `reels` |
+| `/glory gamble maxgod 10` | Largest bet in God Coins, up to 1,000 |
+| `/glory gamble maxcoins 1000` | Largest bet in copper, up to 1,000,000 |
+| `/glory gamble off` | Closes the Den (`on` opens it). A heist that is still going can be finished |
+| `/glory gamble reset` | Back to the numbers above |
 | `/glory price <item>` | Shows an item's price |
 | `/glory price <item> set 500` | Sets its price, which also **adds an item to the wheel** |
 | `/glory price <item> ban` | Takes it off the wheel |

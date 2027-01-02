@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:green_dye",
+    "minecraft:copper_ingot"
+  ],
+  "result": {
+    "id": "eternia:harth_banner",
+    "count": 2
+  }
+}

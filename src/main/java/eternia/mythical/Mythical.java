@@ -66,6 +66,14 @@ public final class Mythical {
         b -> b.sized(3.3f, 5.6f).eyeHeight(5.2f).fireImmune().clientTrackingRange(16).updateInterval(1));
     public static final DeferredHolder<EntityType<?>, EntityType<Nacreveil>> NACREVEIL = ENTITIES.registerEntityType("nacreveil", Nacreveil::new, MobCategory.MONSTER,
         b -> b.sized(5.2f, 5.5f).eyeHeight(4.0f).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<Encore>> ENCORE = ENTITIES.registerEntityType("encore", Encore::new, MobCategory.MONSTER,
+        b -> b.sized(3.4f, 5.4f).eyeHeight(5f).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<Moltilda>> MOLTILDA = ENTITIES.registerEntityType("moltilda", Moltilda::new, MobCategory.MONSTER,
+        b -> b.sized(4.4f, 2.9f).eyeHeight(2.6f).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<Pindrop>> PINDROP = ENTITIES.registerEntityType("pindrop", Pindrop::new, MobCategory.MONSTER,
+        b -> b.sized(4.4f, 6.2f).eyeHeight(5.2f).fireImmune().clientTrackingRange(16).updateInterval(1));
+    public static final DeferredHolder<EntityType<?>, EntityType<RibCage>> RIB_CAGE = ENTITIES.registerEntityType("rib_cage", RibCage::new, MobCategory.MISC,
+        b -> b.sized(.5f, 3f).fireImmune().noSave().clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Deposit>> DEPOSIT = ENTITIES.registerEntityType("gold_deposit", Deposit::new, MobCategory.MISC,
         b -> b.sized(1.4f, 2.2f).fireImmune().noSave().clientTrackingRange(8));
 
@@ -146,6 +154,64 @@ public final class Mythical {
         }
     },()->new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
 
+    static final DeferredItem<Item> STAGE_PLUME = ITEMS.registerItem("stage_plume", p -> new Note(p, "Still warm. Still dramatic.", "Use: Regeneration II for 10 seconds,", "Fire Resistance and Slow Falling for 45 seconds.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            p.clearFire(); p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1)); p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 900, 0)); p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 900, 0));
+            p.getCooldowns().addCooldown(stack, 20); stack.consume(1, p);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .5f, 1.6f);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    static final DeferredItem<Item> LAST_WORD = ITEMS.registerItem("last_word", p -> new Note(p, "Encore's heart. It insists on one more.", "Use: if you die in the next 10 seconds, you do not.", "You rise in a burst of fire with half your health.", "Once every ten minutes. It is never used up.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (player.getCooldowns().isOnCooldown(player.getItemInHand(hand))) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            LastWord.ready(p); p.getCooldowns().addCooldown(p.getItemInHand(hand), LastWord.WAIT);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+
+    static final DeferredItem<Item> HOT_TAKE = ITEMS.registerItem("hot_take", p -> new Note(p, "Nobody asked for it.", "Use: Strength II for 20 seconds", "and Fire Resistance for 45 seconds.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 400, 1)); p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 900, 0));
+            p.getCooldowns().addCooldown(stack, 20); stack.consume(1, p);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.LAVA_POP, SoundSource.PLAYERS, 1, .8f);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    static final DeferredItem<Item> FLOOR_PLAN = ITEMS.registerItem("floor_plan", p -> new Note(p, "Moltilda's heart. The plan is lava.", "Use: the floor within 8 blocks is lava for 4 seconds.", "It burns every enemy not standing on something.", "Once a minute. It is never used up.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (player.getCooldowns().isOnCooldown(player.getItemInHand(hand))) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            FloorPlan.draw(p); p.getCooldowns().addCooldown(p.getItemInHand(hand), FloorPlan.WAIT);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+
+    static final DeferredItem<Item> INSIDE_VOICE = ITEMS.registerItem("inside_voice", p -> new Note(p, "A whistle. It does the opposite.", "Use: monsters do not notice you for 30 seconds,", "unless you hit them. Your steps make no sound.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            Quiet.whisper(p); p.getCooldowns().addCooldown(stack, 20); stack.consume(1, p);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().rarity(Rarity.RARE).fireResistant());
+    static final DeferredItem<Item> QUIET_PLEASE = ITEMS.registerItem("quiet_please", p -> new Note(p, "Pindrop's heart. It is still listening.", "Use: for 8 seconds, any enemy within 10 blocks", "who hurts someone is shrieked at.", "Once a minute. It is never used up.") {
+        @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
+            if (player.getCooldowns().isOnCooldown(player.getItemInHand(hand))) return InteractionResult.FAIL;
+            if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
+            Quiet.please(p); p.getCooldowns().addCooldown(p.getItemInHand(hand), Quiet.WAIT);
+            return InteractionResult.SUCCESS;
+        }
+    }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+
     /** The Main Breaker: to where you look, as lightning. False when there is no room to arrive. */
     static boolean flash(ServerPlayer p) {
         ServerLevel w = p.level(); Vec3 from = p.position(), look = p.getLookAngle(), eye = p.getEyePosition();
@@ -184,15 +250,19 @@ public final class Mythical {
         }
     }
 
+    /** Every beast there is, for rules that count any of them. */
+    public static List<EntityType<?>> all() { return java.util.Arrays.stream(Arrival.ALL).<EntityType<?>>map(k -> k.type().get()).toList(); }
+
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
         ITEMS.register(bus);
         TABS.register("mythical", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.mythical")).icon(() -> new ItemStack(TRUST_FUND.get()))
-            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER, EMBER_ROOT, CINDERHEART, PRISM_SHARD, PRISMHEART).forEach(i -> out.accept(i.get()))).build());
+            .displayItems((params, out) -> List.of(SPARE_CHANGE, TRUST_FUND, LOOSE_WIRE, MAIN_BREAKER, EMBER_ROOT, CINDERHEART, PRISM_SHARD, PRISMHEART, STAGE_PLUME, LAST_WORD, HOT_TAKE, FLOOR_PLAN, INSIDE_VOICE, QUIET_PLEASE).forEach(i -> out.accept(i.get()))).build());
         TABS.register(bus);
-        bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(CINDERVOW.get(), Cindervow.attributes().build()); e.put(NACREVEIL.get(), Nacreveil.attributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
+        bus.addListener((EntityAttributeCreationEvent e) -> { e.put(AURELITH.get(), Aurelith.attributes().build()); e.put(OHMEN.get(), Ohmen.attributes().build()); e.put(CINDERVOW.get(), Cindervow.attributes().build()); e.put(NACREVEIL.get(), Nacreveil.attributes().build()); e.put(ENCORE.get(), Encore.attributes().build()); e.put(MOLTILDA.get(), Moltilda.attributes().build()); e.put(PINDROP.get(), Pindrop.attributes().build()); e.put(RIB_CAGE.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); e.put(DEPOSIT.get(), net.minecraft.world.entity.Mob.createMobAttributes().build()); });
         NeoForge.EVENT_BUS.addListener(Arrival::tick);
         NeoForge.EVENT_BUS.addListener(Mythical::commands);
+        LastWord.install(); FloorPlan.install(); Pindrop.install(); Quiet.install();
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) MythicalClient.install(bus);
     }
 
@@ -220,6 +290,8 @@ public final class Mythical {
             .then(Commands.literal("move").then(move))
             .then(Commands.literal("wake").executes(c -> { for (Arrival.Kind who : Arrival.ALL) Ledger.of(c.getSource().getLevel()).wake(who.beast()); c.getSource().sendSuccess(() -> Component.literal("The mythical beasts can come again."), true); return 1; })));
     }
+    /** Every beast that /mythical summon knows. */
+    public static java.util.List<String> names() { return java.util.Arrays.stream(Arrival.ALL).map(Arrival.Kind::name).toList(); }
     private static int each(ServerLevel w, Consumer<MythicalBeast> work) {
         var awake = new java.util.ArrayList<MythicalBeast>();
         for (var e : w.getAllEntities()) if (e instanceof MythicalBeast a && a.isAlive()) awake.add(a);

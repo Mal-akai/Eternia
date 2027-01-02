@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "MCM",
+    "LLL"
+  ],
+  "key": {
+    "M": "eternia:spent_match",
+    "C": "minecraft:coal",
+    "L": "minecraft:oak_log"
+  },
+  "result": {
+    "id": "minecraft:campfire",
+    "count": 1
+  }
+}

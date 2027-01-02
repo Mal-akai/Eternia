@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:owlbear_down",
+    "S": "eternia:great_talon",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:hootenanny_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:clay_tiles",
+    "minecraft:charcoal",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:sooty_clay_tiles",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:stick",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:spare_wheel",
+    "count": 1
+  }
+}

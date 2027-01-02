@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:debugged_silk",
+    "S": "eternia:blind_eye",
+    "I": "minecraft:string"
+  },
+  "result": {
+    "id": "eternia:web_developer_chestplate",
+    "count": 1
+  }
+}

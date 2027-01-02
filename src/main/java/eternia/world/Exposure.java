@@ -1,5 +1,6 @@
 package eternia.world;
 
+import eternia.text.Voice;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -94,6 +95,7 @@ public final class Exposure {
     static boolean sheltered(ServerLevel l, ServerPlayer p) { return !l.canSeeSky(p.blockPosition().above()); }
 
     static boolean warmClothes(ServerPlayer p) {
+        if (eternia.story.Story.holdsLight(p) || eternia.boss.SeaGear.scarfed(p)) return true;
         int n = 0;
         if (p.getItemBySlot(EquipmentSlot.HEAD).is(Items.LEATHER_HELMET)) n++;
         if (p.getItemBySlot(EquipmentSlot.CHEST).is(Items.LEATHER_CHESTPLATE)) n++;
@@ -124,6 +126,12 @@ public final class Exposure {
         return Math.clamp(pressure - 8 * Math.max(0, resistance), 8, 80);
     }
 
+    /** What is wrong and what to do about it, in words anyone knows. */
+    private static Component warning(ServerPlayer p, Kind k, String how) {
+        return eternia.text.Emphasis.CHAT.of(k == Kind.HEAT ? "{-Too hot!} " + how + (metalArmour(p) ? "Get into the **shade** or **water**, or take off your **metal chestplate**." : "Get into the **shade** or into **water**.")
+            : "{-Too cold!} " + how + "Go **inside**, stand by a **fire**, or wear **leather**.");
+    }
+
     static void tick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         var d = p.getPersistentData();
@@ -133,7 +141,7 @@ public final class Exposure {
             d.remove("eternia_rested");
             int lv = level(p);
             d.putInt("eternia_thermal_load", 0);
-            if (lv > 0) { set(p, Math.max(0, lv - 2)); p.sendSystemMessage(Component.literal("You wake rested. Thermal fatigue " + level(p) + ".")); }
+            if (lv > 0) { set(p, Math.max(0, lv - 2)); Voice.SOUL.say("You wake up rested", level(p) == 0 ? "" : "But {-still a little worn out.}").to(p); }
         }
         if (p.tickCount % 100 == 0) apply(p, level(p));
         // Tick 0 is the moment of joining. Launch tests tick players by hand, whose count stays at 0: without this, a cold world killed them.
@@ -142,7 +150,7 @@ public final class Exposure {
         if (k == Kind.NONE) {
             int stored = d.getIntOr("eternia_thermal_load", 0);
             if (stored > 0) d.putInt("eternia_thermal_load", Math.max(0, stored - 40));
-            else if (level(p) > 0) { set(p, level(p) - 1); p.sendSystemMessage(Component.literal("Shelter eases your thermal fatigue."), true); }
+            else if (level(p) > 0) { set(p, level(p) - 1); p.sendSystemMessage(eternia.text.Emphasis.CHAT.of(level(p) == 0 ? "{+You feel fine again.}" : "{+You are recovering.} A night's **sleep** helps faster."), true); }
             return;
         }
         int bonus = eternia.artisans.PlayerSouls.resistance(p, k == Kind.COLD);
@@ -150,13 +158,13 @@ public final class Exposure {
         total -= (int) Math.round((total - d.getIntOr("eternia_thermal_load", 0)) * eternia.progress.Crafts.part(p, eternia.progress.Crafts.Kind.CLIMATE));
         if (total < 100) {
             d.putInt("eternia_thermal_load", total);
-            p.sendSystemMessage(Component.literal("Thermal load " + total + "% — seek shelter."), true);
+            p.sendSystemMessage(warning(p, k, "**" + total + "%** "), true);
             return;
         }
         d.putInt("eternia_thermal_load", total - 100);
         if (level(p) >= 5) p.hurt(p.damageSources().starve(), 4f);
         else set(p, level(p) + 1);
-        p.sendSystemMessage(Component.literal("Thermal fatigue " + level(p) + " — find shelter or rest."), true);
+        p.sendSystemMessage(warning(p, k, "You are **" + Math.round(-SPEED_LOSS[level(p)] * 100) + "% slower**. "), true);
     }
 
     static void commands(RegisterCommandsEvent e) {

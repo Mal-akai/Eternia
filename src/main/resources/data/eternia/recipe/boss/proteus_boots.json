@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:living_water",
+    "S": "eternia:old_pearl"
+  },
+  "result": {
+    "id": "eternia:proteus_boots",
+    "count": 1
+  }
+}

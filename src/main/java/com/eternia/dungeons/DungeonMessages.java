@@ -1,5 +1,6 @@
 package com.eternia.dungeons;
 
+import eternia.text.Voice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
@@ -36,7 +37,7 @@ public final class DungeonMessages {
    }
 
    public static void playerNotice(ServerPlayer player, String title, String detail, ChatFormatting accent) {
-      player.sendSystemMessage(header(title, accent).append(line("Notice", detail, ChatFormatting.WHITE)), false);
+      (accent == ChatFormatting.RED ? Voice.DANGER : accent == ChatFormatting.GOLD ? Voice.COIN : Voice.GUILD).say(title, detail).to(player);
    }
 
    public static int started(CommandSourceStack source, int size, long seed, DungeonRarity rarity) {

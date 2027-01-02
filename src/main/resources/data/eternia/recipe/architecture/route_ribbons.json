@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:string",
+    "minecraft:green_dye",
+    "minecraft:orange_dye",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "eternia:route_ribbons",
+    "count": 3
+  }
+}

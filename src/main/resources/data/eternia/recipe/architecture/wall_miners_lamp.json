@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:miners_lamp",
+    "minecraft:stick",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:wall_miners_lamp",
+    "count": 1
+  }
+}

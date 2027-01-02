@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:hurried_hide",
+    "S": "eternia:curdled_time",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:moomentum_helmet",
+    "count": 1
+  }
+}

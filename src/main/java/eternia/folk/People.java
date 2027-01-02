@@ -1,5 +1,6 @@
 package eternia.folk;
 
+import eternia.text.Voice;
 import eternia.playtest.TestMenu;
 import eternia.text.Emphasis;
 import net.minecraft.commands.Commands;
@@ -34,10 +35,13 @@ public final class People {
     public static void register(IEventBus bus) {
         ENTITIES.register(bus);
         Bonds.register(bus);
+        Civic.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(CITIZEN.get(), Citizen.attributes().build()));
         bus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");
             r.playToClient(TalkSync.TYPE, TalkSync.CODEC, (m, c) -> eternia.folk.client.TalkScreen.receive(m));
+            r.playToClient(HouseSync.TYPE, HouseSync.CODEC, (m, c) -> eternia.folk.client.HouseScreen.receive(m));
+            r.playToServer(HouseSync.Ask.TYPE, HouseSync.Ask.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Civic.send(p, m.house(), true); });
             r.playToServer(TalkSync.Pick.TYPE, TalkSync.Pick.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Talk.pick(p, m.entity(), m.option()); });
         });
         TestMenu.add("World", "Meet the people", "One of every trade, in a row in front of you.", "people admin crowd", TestMenu.CLOSE);
@@ -99,7 +103,7 @@ public final class People {
             var told = p.getPersistentData().getCompoundOrEmpty(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
             if (!told.getBooleanOr("eternia_told_talk", false)) {
                 told.putBoolean("eternia_told_talk", true); p.getPersistentData().put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, told);
-                p.sendSystemMessage(Emphasis.CHAT.of("**Sneak and right-click** a villager to {+talk} to them: news, presents and favours for coins."));
+                Voice.FOLK.say("They would love a chat", "**Sneak and right-click** a villager to {+talk}: news, presents, and favours for coins.").from("Villagers").to(p);
             }
             return;
         }

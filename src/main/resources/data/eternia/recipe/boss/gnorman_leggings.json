@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:gnome_ceramic",
+    "S": "eternia:pointy_felt",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:gnorman_leggings",
+    "count": 1
+  }
+}

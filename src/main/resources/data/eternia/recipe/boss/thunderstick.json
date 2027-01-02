@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " HT",
+    " BH",
+    "B  "
+  ],
+  "key": {
+    "H": "eternia:storm_hide",
+    "T": "eternia:thunder_core",
+    "B": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:thunderstick",
+    "count": 1
+  }
+}

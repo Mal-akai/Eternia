@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:frost_silk",
+    "S": "eternia:moth_dust"
+  },
+  "result": {
+    "id": "eternia:mothership_boots",
+    "count": 1
+  }
+}

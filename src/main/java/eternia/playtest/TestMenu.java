@@ -98,6 +98,8 @@ public final class TestMenu {
         put(e, "1,000 Tao", "Sets your Tao to 1,000 of 1,000, which also earns soul points.", "eternia admin unseal @s\neternia admin tao @s 1000 1000");
         put(e, "Learn every technology", "Fills the Science page of your Codex.", "science grant @s all");
         put(e, "Forget every technology", "Studies and shortcut quests start over too.", "science clear @s all", CONFIRM);
+        put(e, "Discover every creature", "Opens every page in Codex > Library > Discovery.", "playtest discover");
+        put(e, "Forget every creature", "All of them are black shapes again.", "playtest undiscover", CONFIRM);
         put(e, "64 God Coins", "For rolls and the Glory shop.", "give @s eternia_glory:god_coin 64");
         put(e, "Survival mode", "Creatures ignore you in Creative, so use this to be attacked.", "gamemode survival");
         put(e, "Creative mode", "Fly, and take any item.", "gamemode creative");
@@ -146,10 +148,16 @@ public final class TestMenu {
         String far = "execute rotated ~ 0 positioned ^ ^ ^16 run ", near = "execute rotated ~ 0 positioned ^ ^1 ^6 run ";
         put(e, "Rentfree, the house crab", "Boss. Calm until you hit it.", near.replace("^ ^1 ^6", "^ ^ ^9") + "boss summon rentfree", CLOSE);
         put(e, "Rentfree: break its house", "It runs for the nearest spare one.", "boss evict", CLOSE);
+        for (var b : eternia.boss.BossSpec.all().stream().sorted(java.util.Comparator.comparingInt(eternia.boss.BossSpec::level)).toList()) put(e, b.name + ", " + Character.toLowerCase(b.epithet.charAt(0)) + b.epithet.substring(1), "Boss, level " + b.level() + ". Calm until you hit it.", "execute rotated ~ 0 positioned ^ ^ ^9 run boss summon " + b.id, CLOSE);
+        put(e, "Boss: stun it", "It lies still and takes more damage.", "boss stun", CLOSE);
+        put(e, "Bosses: let them come again", "No more waiting for the next one.", "boss wake");
         put(e, "Aurelith, the crystal dragon", "Use open ground.", far + "mythical summon aurelith", CLOSE);
         put(e, "Ohmen, the storm beast", "Use open ground.", far + "mythical summon ohmen", CLOSE);
         put(e, "Cindervow, the ember stag", "Use open ground.", far + "mythical summon cindervow", CLOSE);
         put(e, "Nacreveil, the prism spider", "Use open ground.", far + "mythical summon nacreveil", CLOSE);
+        put(e, "Encore, the phoenix", "Use open ground. It dies four times.", far + "mythical summon encore", CLOSE);
+        put(e, "Pindrop, the big quiet", "Use open ground. Sneak! Bring bells or snowballs.", far + "mythical summon pindrop", CLOSE);
+        put(e, "Moltilda, the salamander", "Use open ground. Bring snowballs or water.", far + "mythical summon moltilda", CLOSE);
         put(e, "Mythical Beast: full energy", "Skips to its big blast. Hide behind something solid.", "mythical energy 100", CLOSE);
         put(e, "Mythical Beast: stun it", "Breaks it open for a while.", "mythical bankrupt", CLOSE);
         put(e, "Mythical Beasts: allow them again", "If one is lost, or resting after a fight.", "mythical wake");

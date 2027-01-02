@@ -149,7 +149,7 @@ public final class Smithy {
         if(!p.isAlive()||p.isSpectator()||!j.contains("smithTicket")||a.ticket!=j.getIntOr("smithTicket",0)
             ||!p.level().dimension().identifier().toString().equals(j.getStringOr("smithWorld","")))return;
         var pos=BlockPos.of(j.getLongOr("smithPos",0L));
-        if(p.distanceToSqr(Vec3.atCenterOf(pos))>36||!p.level().isLoaded(pos))return;
+        if(p.distanceToSqr(Vec3.atCenterOf(pos))>36||!eternia.world.Loaded.at(p.level(), pos))return;
         var block=p.level().getBlockState(pos).getBlock();
         boolean split=block!=Blocks.SMITHING_TABLE;
         String code=j.getStringOr("smithPlan","");
@@ -183,6 +183,7 @@ public final class Smithy {
             PlayerPoints.save(p);
             eternia.rewards.Rewards.give(p,out);
             eternia.guide.Guide.mark(p,"forge");
+            eternia.folk.Civic.did(p,"forge");
             p.level().playSound(null,pos,SoundEvents.PLAYER_LEVELUP,SoundSource.BLOCKS,.5f,1.25f);
             Heritage.say(p,"Forged **"+out.getHoverName().getString()+"** • {+"+grade(w.quality())+" "+w.quality()+"%}");
             return;

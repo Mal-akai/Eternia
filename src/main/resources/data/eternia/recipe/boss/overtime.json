@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDH",
+    "  S",
+    " S "
+  ],
+  "key": {
+    "D": "minecraft:diamond",
+    "H": "eternia:hour_sand",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:overtime",
+    "count": 1
+  }
+}

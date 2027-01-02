@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:stick",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "eternia:smoke_framed_plaster",
+    "count": 2
+  }
+}

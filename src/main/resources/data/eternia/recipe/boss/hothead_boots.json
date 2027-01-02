@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:cooled_temper",
+    "S": "eternia:toad_bellows"
+  },
+  "result": {
+    "id": "eternia:hothead_boots",
+    "count": 1
+  }
+}

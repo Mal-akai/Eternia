@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_log",
+    "minecraft:oak_leaves"
+  ],
+  "result": {
+    "id": "eternia:carved_ash",
+    "count": 2
+  }
+}

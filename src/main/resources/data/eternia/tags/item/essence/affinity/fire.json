@@ -45,6 +45,8 @@
     "minecraft:magma_block",
     "minecraft:magma_cream",
     "eternia:pyre_antler_horn",
-    "eternia:fire_mote"
+    "eternia:fire_mote",
+    "eternia:ash_blanket",
+    "eternia:warm_ash"
   ]
 }

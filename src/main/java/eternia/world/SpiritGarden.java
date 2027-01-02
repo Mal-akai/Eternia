@@ -1,5 +1,6 @@
 package eternia.world;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.building.Building;
 import java.util.EnumMap;
@@ -128,7 +129,7 @@ public final class SpiritGarden {
                 if(!PlayerPoints.canEatSunDrop(p))return s;
                 var result=super.finishUsingItem(s,l,who);
                 var grant=PlayerPoints.goldenSunDrop(p);
-                p.sendSystemMessage(Component.literal("Golden Sun Drop • +"+grant.physical()+" Physical Point, +"+grant.magika()+" Magika Point"+(grant.dormant()?" (Magika stored until Monarch access)":"")).withColor(0xffe2b957));
+                Voice.SOUL.say("It tastes like summer", "{++"+grant.physical()+" Physical Point}, {++"+grant.magika()+" Magika Point}"+(grant.dormant()?" (stored until you have a Monarch)":"")+".").from("Golden Sun Drop").to(p);
                 return result;
             }
             // Only players can receive the benefit.
@@ -162,7 +163,7 @@ public final class SpiritGarden {
                 sites.used.add(key);sites.setDirty();return;
             }
         }
-        for(BlockPos q:BlockPos.betweenClosed(p.offset(-3,-1,-3),p.offset(3,1,3)))if(!l.isLoaded(q)||l.getBlockState(q).getBlock() instanceof GardenPlant)return;
+        for(BlockPos q:BlockPos.betweenClosed(p.offset(-3,-1,-3),p.offset(3,1,3)))if(!Loaded.at(l, q)||l.getBlockState(q).getBlock() instanceof GardenPlant)return;
         Kind k=Kind.values()[1+Seasons.RNG.nextInt(4)];
         l.setBlockAndUpdate(p,PLANTS.get(k).get().defaultBlockState());
     }
@@ -172,7 +173,7 @@ public final class SpiritGarden {
         ServerLevel l=p.level();BlockPos center=p.blockPosition();EnumSet<Kind> found=EnumSet.noneOf(Kind.class);
         // Fixed radius: 5 horizontal, 2 vertical, maximum 605 loaded positions every ten seconds per player.
         for(BlockPos q:BlockPos.betweenClosed(center.offset(-5,-2,-5),center.offset(5,2,5))){
-            if(center.distSqr(q)>25||!l.isLoaded(q))continue;
+            if(center.distSqr(q)>25||!Loaded.at(l, q))continue;
             if(l.getBlockState(q).getBlock() instanceof GardenPlant plant&&plant.kind.energy()&&soil(l,q))found.add(plant.kind);
         }
         if(found.contains(Kind.TAO)&&!PlayerPoints.sealed(p))PlayerPoints.restoreTao(p,.001);

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "eternia:stopped_cog",
+    "S": "minecraft:diamond_sword"
+  },
+  "result": {
+    "id": "eternia:minute_hand",
+    "count": 1
+  }
+}

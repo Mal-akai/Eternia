@@ -155,6 +155,14 @@ public final class WorkshopTest {
             var part=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(id)));
             check(Inlays.install(plate,part,false).isEmpty()&&part.isEmpty(),"armour socket "+id);
         }
+        // A boss's trophy takes the place of a hunter's, a weaker boss's doesn't, and its words are there once.
+        for(String[] c:new String[][]{{"eternia:toll_box","0"},{"eternia:dented_crown","1"},{"eternia:graduation_cap","0"}}){
+            var part=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse(c[0])));
+            Inlays.install(socket,part,false);check(part.getCount()==Integer.parseInt(c[1]),"trophy "+c[0]+" left "+part.getCount());
+        }
+        check(socket.get(DataComponents.LORE).lines().stream().filter(x->x.getString().startsWith("Boss trophy:")).count()==2&&socket.get(DataComponents.LORE).lines().stream().noneMatch(x->x.getString().startsWith("Apex")),"trophy lines "+socket.get(DataComponents.LORE).lines());
+        var horn=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.parse("eternia:tarrasque_plate")));
+        check(Inlays.install(plate,horn,false).isEmpty()&&horn.isEmpty(),"boss plating");
         smith.setItemSlot(EquipmentSlot.MAINHAND,socket);
         check(Math.abs(Inlays.magic(smith)-.05)<.001,"gem magic");
         smith.setItemSlot(EquipmentSlot.MAINHAND,Smithy.product(Plan.parse("0888800"),60,"Test","Nth Metal"));

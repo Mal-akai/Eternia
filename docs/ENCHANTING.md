@@ -18,6 +18,7 @@ Each line costs **1 ink and 20 Mana** (or all the Mana you can hold, if that is 
 | Mythic | Common ink + Mythic dust | **1 past** the maximum | |
 | Transcendent | Common ink + Transcendent dust | **2 past** the maximum | |
 
+- **Materials of bosses make ink too:** Common ink and 2 materials from bosses of one tier, the same boss or not. Below level 15 they make Uncommon, below 35 Rare, below 60 Epic, below 85 Legendary, and from 85 Mythic.
 - One-level enchantments never go past I, and Depth Strider stays at III, where it already does all it can.
 - **Books** become enchanted books or grimoires, **paper** becomes a one-use spell scroll, and blades can take a **Flame or Frost Charge** (4 hits). Spells and charges need a Monarch and any quality of ink.
 - **Craft** ranks no longer limit levels. They give a 25% or 50% chance to keep the ink.

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:sheet_mushroom",
+    "eternia:drumskin_cap",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "eternia:mushroom_march",
+    "count": 3
+  }
+}

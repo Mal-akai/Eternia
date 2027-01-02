@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:gathered_stone",
+    "minecraft:copper_ingot",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "eternia:ring_stone",
+    "count": 1
+  }
+}

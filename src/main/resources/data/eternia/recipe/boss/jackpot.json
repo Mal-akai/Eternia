@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "eternia:cold_cash",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:jackpot",
+    "count": 1
+  }
+}

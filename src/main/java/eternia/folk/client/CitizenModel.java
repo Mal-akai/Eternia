@@ -15,8 +15,11 @@ import net.minecraft.util.Mth;
 /** A player's body with room for a hat, a skirt, a cloak, a ponytail and long ears. Where each part is painted: tools/generate_citizens.py. */
 final class CitizenModel extends HumanoidModel<CitizenModel.State> {
     static final class State extends HumanoidRenderState {
+        String marks = "";
+        /** The player's story waits at them. */
+        boolean story;
         Look look = Look.of(0);
-        int packed, act, id;
+        long packed; int act, id;
         boolean child;
         java.util.List<net.minecraft.util.FormattedCharSequence> bubble = java.util.List.of();
     }
@@ -42,7 +45,28 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
         return LayerDefinition.create(mesh, 128, 64);
     }
 
-    private static boolean skirted(String suit) { return switch (suit) { case "gown", "healer", "scholar", "ballgown", "regal", "king", "robe" -> true; default -> false; }; }
+    static boolean skirted(String suit) { return switch (suit) { case "gown", "healer", "scholar", "ballgown", "regal", "king", "robe" -> true; default -> false; }; }
+
+    /** Sparring: each move can be told apart at a glance, long before it lands. */
+    private void spar(State s, float t) {
+        boolean swinging = s.swingAnimation > 0;
+        if (s.act == eternia.combat.Spar.REEL) {   // thrown open
+            head.xRot += .35f; head.zRot = Mth.sin(t * .5f) * .12f; body.xRot = .12f;
+            rightArm.xRot = .5f; rightArm.zRot = 1.15f; leftArm.xRot = .3f; leftArm.zRot = -1.2f;
+            return;
+        }
+        // A fighter's stand: one foot ahead, the free hand in front.
+        rightLeg.xRot += .22f; leftLeg.xRot -= .22f; rightLeg.zRot = .06f; leftLeg.zRot = -.06f;
+        leftArm.xRot = -.75f; leftArm.yRot = .35f; leftArm.zRot = -.1f;
+        if (swinging) return;
+        float breath = Mth.sin(t * .12f) * .04f;
+        switch (s.act) {
+            case eternia.combat.Spar.QUICK -> { rightArm.xRot = -1.75f; rightArm.yRot = .55f; rightArm.zRot = .35f; }   // out to the side, at shoulder height
+            case eternia.combat.Spar.HEAVY -> { rightArm.xRot = -2.95f; rightArm.yRot = -.2f; rightArm.zRot = .1f; leftArm.xRot = -2.75f; leftArm.yRot = .35f; leftArm.zRot = .25f; body.xRot = -.08f; }   // both hands over the head
+            case eternia.combat.Spar.GUARD -> { rightArm.xRot = -1.25f; rightArm.yRot = -.75f; rightArm.zRot = .5f; leftArm.xRot = -1.3f; leftArm.yRot = .6f; }   // across the chest
+            default -> { rightArm.xRot = -.85f + breath; rightArm.yRot = -.15f; rightArm.zRot = .08f; }
+        }
+    }
 
     @Override public void setupAnim(State s) {
         super.setupAnim(s);
@@ -77,6 +101,6 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
             head.xRot += Mth.sin(t * .23f) * .05f; head.zRot = Mth.sin(t * .09f) * .06f;
         } else if (s.act == Citizen.WAVE) {
             leftArm.xRot = -.25f; leftArm.zRot = -2.55f + Mth.sin(t * .55f) * .32f;
-        }
+        } else if (s.act >= eternia.combat.Spar.READY) spar(s, t);
     }
 }

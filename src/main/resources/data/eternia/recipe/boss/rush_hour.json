@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HHH",
+    "HTH",
+    " S "
+  ],
+  "key": {
+    "H": "eternia:hurried_hide",
+    "T": "eternia:spare_second",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:rush_hour",
+    "count": 1
+  }
+}

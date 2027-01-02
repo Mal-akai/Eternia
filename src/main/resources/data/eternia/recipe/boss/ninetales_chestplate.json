@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:sphinx_plush",
+    "S": "eternia:ancient_tale",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:ninetales_chestplate",
+    "count": 1
+  }
+}

@@ -1,5 +1,6 @@
 package eternia.rewards;
 
+import eternia.text.Voice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -58,7 +59,7 @@ public final class SatchelItem extends Item {
                 l.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, p.getX(), p.getY() + 1, p.getZ(), 40, .4, .6, .4, .3);
                 title(p, Component.literal("UPGRADE!").withStyle(up.color, ChatFormatting.BOLD), Component.literal("Your satchel became " + article(up) + " " + up.title() + " Satchel").withStyle(up.color));
             }
-            p.sendSystemMessage(Component.literal("✦ UPGRADE! Your " + tier.title() + " Satchel became " + article(up) + " " + up.title() + " Satchel. Open it!").withStyle(up.color, ChatFormatting.BOLD));
+            Voice.COIN.say("UPGRADE!", "Your " + tier.title() + " Satchel became " + article(up) + " {+" + up.title() + " Satchel}. **Open it!**").to(p);
             return -1;
         }
         var table = l.getServer().reloadableRegistries().getLootTable(Rewards.table(starter ? "satchels/starter" : "satchels/" + tier.name().toLowerCase(java.util.Locale.ROOT)));
@@ -74,7 +75,7 @@ public final class SatchelItem extends Item {
             Rewards.give(p, s);
         }
         String name = starter ? "Starter Satchel" : tier.title() + " Satchel";
-        p.sendSystemMessage(Component.literal("You opened " + article(tier) + " " + name + ": ").withStyle(tier.color).append(list));
+        Voice.COIN.say(name, list).from("Opened").to(p);
         if (show) {
             l.playSound(null, p.blockPosition(), SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.PLAYERS, 1f, 1f);
             l.playSound(null, p.blockPosition(), tier.ordinal() >= 3 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, tier.ordinal() >= 3 ? .7f : 1f, 1f);
@@ -82,7 +83,7 @@ public final class SatchelItem extends Item {
             if (tier.ordinal() >= 3) title(p, Component.literal(tier.title().toUpperCase(java.util.Locale.ROOT) + "!").withStyle(tier.color, ChatFormatting.BOLD), list);
         }
         if (tier.ordinal() >= 4 && !starter)
-            l.getServer().getPlayerList().broadcastSystemMessage(Component.literal("★ " + p.getName().getString() + " opened " + article(tier) + " " + tier.title() + " Satchel! ").withStyle(tier.color, ChatFormatting.BOLD).append(list), false);
+            Voice.COIN.say(tier.title() + " Satchel!", Component.empty().append(Voice.COIN.ink("**" + p.getName().getString() + "** found ")).append(list)).from("Lucky hands").toAll(l.getServer());
         return shown;
     }
 

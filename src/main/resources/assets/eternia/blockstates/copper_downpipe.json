@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/copper_downpipe"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/copper_downpipe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/copper_downpipe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/copper_downpipe",
+      "y": 270
+    }
+  }
+}

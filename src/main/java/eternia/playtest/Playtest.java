@@ -135,6 +135,8 @@ public final class Playtest {
         tool(root, "level1", p -> { PlayerPoints.journal(p).putInt("packageMastery", 0); PlayerPoints.save(p); Progress.sync(p); return "Your ability is level **1** again."; });
         tool(root, "flight", p -> PlaytestRace.trainFlight(p) ? "Flight fully trained. Open your wings with **Dragon Wings**." : "!Only half-dragons train flight.");
         tool(root, "dragon", p -> PlaytestRace.dragon(p) ? "Roar." : "!There is no room for a dragon here.");
+        tool(root, "discover", p -> "Discovered **" + eternia.codex.Discovery.all(p) + "** more creatures.");
+        tool(root, "undiscover", p -> { eternia.codex.Discovery.forget(p); return "Every creature is a secret again."; });
         tool(root, "creatures", p -> "Removed **" + creatures(p) + "** creatures.");
         tool(root, "dummy", Playtest::dummy);
         tool(root, "star", p -> eternia.forging.Forging.star(p) ? "A star is falling." : "!No open natural ground within 48 blocks, or a star is already falling.");
@@ -177,28 +179,12 @@ public final class Playtest {
         root.then(Commands.literal(name).executes(c -> run(c.getSource(), work)));
     }
 
-    /** Lets go of everything an ability holds in the world: shadows, contracts, bodies, flags. */
-    static void letGo(ServerPlayer p) {
-        eternia.unique.Uniques.leave(p);
-        if (Mythic.held(p) != null) Mythic.grant(p, null);
-    }
-
-    static void heal(ServerPlayer p) {
-        p.removeAllEffects();
-        eternia.world.Exposure.set(p, 0);
-        p.setHealth(p.getMaxHealth());
-        p.getFoodData().setFoodLevel(20); p.getFoodData().setSaturation(20);
-        p.clearFire(); p.setTicksFrozen(0); p.setAirSupply(p.getMaxAirSupply());
-        PlayerPoints.fill(p);
-        PlayerPoints.restoreTao(p, 1);
-        Mythic.rested(p);
-        Progress.recharged(p);
-    }
+    static void heal(ServerPlayer p) { eternia.admin.Snapshot.heal(p); }
 
     private static boolean skip(ServerPlayer p) { return Creation.complete(p, 0, Creation.BACKGROUNDS.getFirst().id()); }
 
     private static void fresh(ServerPlayer p) {
-        letGo(p);
+        eternia.admin.Snapshot.letGo(p);
         PlaytestRace.strip(p);
         PlayerPoints.startOver(p, true);
         p.setData(Progress.SLOTTED, new ArrayList<>(List.of("", "", "")));
@@ -214,7 +200,7 @@ public final class Playtest {
         String race = eternia.race.Physiology.race(p);
         var mythic = Mythic.held(p);
         var old = PlayerPoints.journal(p).copy();
-        letGo(p);
+        eternia.admin.Snapshot.letGo(p);
         if (eternia.race.Physiology.ghost(p) || race.equals("demon")) PlaytestRace.strip(p);
         PlayerPoints.startOver(p, false);
         var j = PlayerPoints.journal(p);

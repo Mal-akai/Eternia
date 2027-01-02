@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:loose_ends",
+    "S": "eternia:bent_glass",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:loophole_helmet",
+    "count": 1
+  }
+}

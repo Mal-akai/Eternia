@@ -46,7 +46,7 @@ final class Pads extends Machines.Working {
     static String link(ServerPlayer p, BlockPos at, Works works) {
         var l = p.level();
         var a = FIRST.remove(p.getUUID());
-        if (a == null || a.equals(at) || !l.isLoaded(a) && !(l.getChunk(a) != null) || !l.getBlockState(a).is(Science.PAD.get())) {
+        if (a == null || a.equals(at) || !eternia.world.Loaded.at(l, a) && !(l.getChunk(a) != null) || !l.getBlockState(a).is(Science.PAD.get())) {
             FIRST.put(p.getUUID(), at.immutable());
             return "{+First pad.} Now **sneak and use the other one**, in the same world.";
         }

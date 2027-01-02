@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " WG",
+    " UW",
+    "S  "
+  ],
+  "key": {
+    "W": "eternia:wet_paint",
+    "G": "eternia:gecko_skin",
+    "U": "eternia:unsold_painting",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:brush_with_death",
+    "count": 1
+  }
+}

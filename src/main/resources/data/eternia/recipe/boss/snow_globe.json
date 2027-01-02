@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GSG",
+    "PPP"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "S": "eternia:glacier_shard",
+    "P": "minecraft:spruce_planks"
+  },
+  "result": {
+    "id": "eternia:snow_globe",
+    "count": 1
+  }
+}

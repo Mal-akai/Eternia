@@ -84,7 +84,7 @@ public final class Swordplay {
     static final double PLUNGE_FALL = 3, PLUNGE_MOST = 12, PLUNGE_GAIN = .08;
     static final int PLUNGE_WAIT = 60;
 
-    public enum Stance { NONE, GROUND, WALL, PLUNGE, REEL }
+    public enum Stance { NONE, GROUND, WALL, PLUNGE, REEL, WIND, DASH }
 
     private static Identifier id(String path) { return Identifier.fromNamespaceAndPath("eternia", path); }
 
@@ -106,9 +106,14 @@ public final class Swordplay {
     public static void register(IEventBus bus) {
         Guard.register(ATTACHMENTS);
         Duel.register();
+        Clash.register(ATTACHMENTS);
+        Moves.register();
+        Spar.register();
         ATTACHMENTS.register(bus);
         bus.addListener(Swordplay::components);
         bus.addListener(Guard::payloads);
+        bus.addListener(Moves::payloads);
+        bus.addListener(Clash::payloads);
         bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToServer(Stab.TYPE, Stab.CODEC, (m, c) -> {
             if (c.player() instanceof ServerPlayer p) { if (m.held()) HELD.putIfAbsent(p, 0); else HELD.remove(p); }
         }));
@@ -194,7 +199,7 @@ public final class Swordplay {
     /** One tick of drag. */
     static Vec3 drag(Stance s, boolean onGround, Vec3 v) {
         return switch (s) {
-            case NONE, PLUNGE, REEL -> v;
+            case NONE, PLUNGE, REEL, WIND, DASH -> v;
             case WALL -> new Vec3(v.x, v.y < 0 ? v.y * WALL_DRAG : v.y, v.z);
             case GROUND -> { double k = onGround ? GROUND_DRAG : THROWN_DRAG; yield new Vec3(v.x * k, v.y > 0 ? v.y * LIFT_DRAG : v.y, v.z * k); }
         };
@@ -212,6 +217,8 @@ public final class Swordplay {
         if (before == Stance.WALL && dragged != null && v.y == 0 && find(p, -1) == Stance.WALL) return;
         if (dragged != null && p.fallDistance >= PLUNGE_FALL && v.y < 0 && now != Stance.WALL && able(p) && plunge(p, v.y)) return;
         if (Guard.reeling(p)) now = Stance.REEL;
+        else if (Moves.stepping(p)) now = Stance.DASH;
+        else if (now == Stance.NONE && Moves.winding(p)) now = Stance.WIND;
         if (now != before) {
             p.setData(STANCE, now);
             if (now == Stance.GROUND || now == Stance.WALL) Guard.did(p, now == Stance.WALL ? "wall" : "ground");
@@ -229,6 +236,7 @@ public final class Swordplay {
     private static final Map<ServerPlayer, Integer> PLUNGED = new WeakHashMap<>();
     /** The damage a plunge swells to, while its blow is being struck. */
     private static float plunging;
+    static boolean plunging() { return plunging > 0; }
 
     /** Lands blade first on a foe below: a heavy blow that goes through a guard and takes half the fall with it. */
     static boolean plunge(ServerPlayer p, double vy) {

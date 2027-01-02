@@ -60,7 +60,7 @@ public final class ProgressClient {
     }
 
     /** Launch-test check: every perk sits on exactly one card, in the order it can be learned. */
-    public static String skillGlyphsForTest(){return SkillGlyphs.test();}
+    public static String skillGlyphsForTest(){return SkillGlyphs.test()+", "+SkillIcons.test();}
     public static String treeCardsForTest() { return TreeScreen.check(); }
 
     /** Launch-test view of what the client was told it owns. */

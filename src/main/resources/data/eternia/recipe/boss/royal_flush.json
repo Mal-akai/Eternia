@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:crown_of_thunder",
+    "eternia:royal_raindrop",
+    "eternia:royal_raindrop",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:royal_flush",
+    "count": 4
+  }
+}

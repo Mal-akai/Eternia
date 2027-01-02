@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import com.mojang.serialization.Codec;
 import eternia.artisans.PlayerPoints;
 import java.util.ArrayList;
@@ -149,9 +150,9 @@ public final class Progress {
             int before = PlayerPoints.soulEarned(p);
             if (PlayerPoints.soulTick(p, TreeData.perk(nodes, "tao_max"), TreeData.perk(nodes, "tao_regen"))) {
                 int gained = PlayerPoints.soulEarned(p) - before;
-                if (gained > 0) p.sendSystemMessage(Component.literal("Your soul deepens: +" + gained + " soul points. Spend them in the soul tree.").withColor(0xff4cbcb0));
+                if (gained > 0) Voice.SOUL.say("Your soul deepens", "{++" + gained + " soul points.} Spend them in the **Soul Tree**.").to(p);
                 if (before == 0 && PlayerPoints.soulPeak(p) >= 100) {
-                    p.sendSystemMessage(Component.literal("You can see Tao now: Soul Sight is yours. Put it on a key in the soul tree.").withColor(0xff4cbcb0));
+                    Voice.SOUL.say("You can see Tao now", "{+Soul Sight} is yours. Put it on a key in the **Soul Tree**.").to(p);
                     autoSlot(p, "tao_sight");
                 }
             }
@@ -163,7 +164,6 @@ public final class Progress {
     private static void action(ProgressAction a, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer p)) return;
         switch (a.kind()) {
-            case ProgressAction.APPEARANCE -> eternia.race.RaceLook.choose(p, a.slot());
             case ProgressAction.BUY -> buy(p, a.id());
             case ProgressAction.CAST -> cast(p, a.slot());
             case ProgressAction.ASSIGN -> assign(p, a.id(), a.slot());
@@ -203,6 +203,13 @@ public final class Progress {
         apply(p);
     }
 
+    /** Skills that are recharging are ready this many ticks sooner, or later if it is below 0. */
+    public static void hurry(ServerPlayer p, int ticks) {
+        var mine = COOLDOWNS.get(p.getUUID()); long now = p.level().getGameTime();
+        if (mine == null) return;
+        mine.replaceAll((id, cd) -> cd[0] <= now ? cd : new long[]{cd[0] - ticks, Math.max(cd[1], cd[0] - ticks - now)});
+        sync(p);
+    }
     /** Every skill is ready again at once. */
     public static void recharged(ServerPlayer p) { COOLDOWNS.remove(p.getUUID()); sync(p); }
 
@@ -301,7 +308,7 @@ public final class Progress {
     /** What a skill costs this player now. */
     static int cost(ServerPlayer p, Ability a) { return MasteryRules.cost(a.cost(), Mastery.level(p, a.id()), Buffs.percent(p, Buffs.Kind.THRIFT)); }
 
-    static void cast(ServerPlayer p, int slot) { cast(p, slot, null); }
+    static void cast(ServerPlayer p, int slot) { eternia.admin.Trail.as(p, () -> cast(p, slot, null)); }
 
     static void cast(ServerPlayer p, int slot, ServerPlayer signer) {
         var slots = slots(p);
@@ -312,6 +319,7 @@ public final class Progress {
         String refusal = eternia.magic.Magic.blocked(p, ability.id());
         if (refusal == null) refusal = eternia.race.Demon.blocked(p, ability.id());
         if (refusal == null) refusal = eternia.race.Legends.silenced(p, ability);
+        if (refusal == null) refusal = eternia.unique.Uniques.muted(p);
         if (ability.fuel() == Ability.Fuel.MANA && eternia.science.Jammer.jams(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.WHY)); return; }
         if (ability.fuel() != Ability.Fuel.STAMINA && eternia.science.Jammer.bursts(p)) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(eternia.science.Jammer.why(p))); return; }
         if (refusal != null) { p.sendOverlayMessage(Component.literal(refusal)); return; }
@@ -334,6 +342,10 @@ public final class Progress {
         int level = Mastery.level(p, ability.id()), cost = cost(p, ability);
         boolean overcharge = eternia.magic.Magic.overcharge(p, ability.id());
         if (overcharge) cost *= 2;
+        // A piece of a boss in the other hand pays for a scroll spell and makes it stronger.
+        var fuel = eternia.magic.Magic.of(ability.id()) != null && !ability.id().equals(SpellPacts.ID) ? eternia.boss.Spoils.fuel(p) : net.minecraft.world.item.ItemStack.EMPTY;
+        int fire = fuel.isEmpty() ? 0 : eternia.boss.Spoils.fire(eternia.boss.Spoils.boss(fuel).level());
+        if (fire > 0) cost = 0;
         if (!canPay(p, ability, cost)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";
@@ -353,7 +365,7 @@ public final class Progress {
             ability.fuel() == Ability.Fuel.STAMINA, aimedAt));
         eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
         var build = Builds.begin(p, ability.id());
-        Might.begin(p, ability);
+        Might.begin(p, ability, fire / 100.0);
         boolean hit, fight = Mastery.fighting(p);
         eternia.race.Legends.casting(p);
         try { hit = pact ? SpellPacts.seal(p, signer) : Mastery.cast(p, ability); } finally { eternia.race.Legends.casting(null); eternia.word.SpecPowers.end(); Builds.end(); Might.end(); }
@@ -363,7 +375,13 @@ public final class Progress {
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability, cost);
+        if (fire > 0) {
+            p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of("**" + fuel.getHoverName().getString() + "** burned: {+no Mana, " + fire + "% stronger}"));
+            p.level().sendParticles(new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(fuel)), p.getX(), p.getY() + 1.1, p.getZ(), 14, .3, .3, .3, .08);
+            fuel.consume(1, p);
+        }
         if (ability.fuel() == Ability.Fuel.MANA) eternia.science.Jammer.cast(p);
+        eternia.mythical.Pindrop.overhear(p);
         int rest = MasteryRules.cooldown(ability.cooldownTicks(), level, Buffs.percent(p, Buffs.Kind.READY));
         if (ability.fuel() == Ability.Fuel.MANA) rest = (int) Math.round(rest * PlayerPoints.circuitCooldown(p));
         if (build != null) { if (build.slow()) rest *= 2; Builds.done(build); }

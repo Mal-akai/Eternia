@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:storm_jelly",
+    "minecraft:slime_ball",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "eternia:jelly_pad",
+    "count": 4
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:birch_planks",
+    "minecraft:birch_planks",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "eternia:honey_boards",
+    "count": 2
+  }
+}

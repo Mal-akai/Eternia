@@ -1,5 +1,6 @@
 package eternia.creation;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.artisans.PlayerWord;
 import eternia.progress.GiftRolls;
@@ -9,7 +10,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -137,7 +137,7 @@ public final class Creation {
 
     public static void shop(ServerPlayer p) {
         if (pending(p) || PlayerPoints.journal(p).getBooleanOr("created", false)) open(p);
-        else p.sendSystemMessage(Component.literal("Finish character creation to visit the gift exchange."));
+        else Voice.SYSTEMUS.say("Not yet", "**Finish making your character first.** Then the gift exchange opens.").to(p);
     }
 
     public static void open(ServerPlayer p) { open(p, ""); }
@@ -340,7 +340,7 @@ public final class Creation {
                     && (hand.get(c.ability()).name() + "  •  " + hand.get(c.ability()).rarity()).equals(c.background())) {
                 var pick = hand.get(c.ability());
                 GiftRolls.replace(p, pick);
-                p.sendSystemMessage(Component.literal("Your new gift is " + pick.name() + "."));
+                Voice.SYSTEMUS.say("Your new gift: " + pick.name(), "No returns. I checked.").to(p);
             } else open(p);
             return;
         }
@@ -370,6 +370,19 @@ public final class Creation {
         var human = FirstBreath.KINDS.get(0);
         if (pending(p)) PlayerPoints.journal(p).remove(BODY);   // skipped: whatever was spun no longer counts
         return finish(p, ability, new FirstBreath.Seal(human, backgroundId));
+    }
+
+    /** A child carries on where a parent's story ended: no wishes, but the parent's gift if it can still be had. */
+    public static boolean inherit(ServerPlayer p, String race, String blood, String gift, String background) {
+        if (!pending(p)) return false;
+        PlayerPoints.journal(p).remove(BODY);   // born, not spun
+        eternia.race.Blood.give(p, race, blood);
+        GiftRolls.save(p, List.of(), 0);
+        var theirs = eternia.progress.Packages.resolve(gift);
+        var hand = GiftRolls.draw(p, 0, GiftRolls.legal(p, theirs) ? List.of(theirs) : List.of());
+        GiftRolls.save(p, hand, 0);
+        var kind = FirstBreath.KINDS.stream().filter(x -> x.id().equals(race)).findFirst().orElse(FirstBreath.KINDS.get(0));
+        return finish(p, 0, new FirstBreath.Seal(kind, background));
     }
 
     private static boolean finish(ServerPlayer p, int ability, FirstBreath.Seal seal) {
@@ -413,8 +426,8 @@ public final class Creation {
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("SYSTEMUS • Your wishes are granted. **" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, **" + bg.name() + "**, and the gift of **" + pack.name() + "**. Its first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**; the others unlock as you use it."));
-        p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("**Use your scroll.** Cast your **gift**, **innate technique** and **scroll skill** once each {+for another scroll}.").withColor(0xff8a9aa6));
+        Voice.SYSTEMUS.say("Your wishes are granted", "**" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, **" + bg.name() + "**, bearer of **" + pack.name() + "**. Your first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**. **Use it, and the others wake.**").to(p);
+        Voice.SYSTEMUS.say("Use your scroll", "Then cast your **gift**, your **innate technique** and your **scroll skill** once each {+for another scroll}.").to(p);
         return true;
     }
 
@@ -432,10 +445,10 @@ public final class Creation {
         PlayerPoints.save(p);
         if (after == 7) {
             grantScroll(p, reward);
-            p.sendSystemMessage(Component.literal("All 3 skills tried • " + eternia.progress.Abilities.ALL.get(reward).name() + " scroll earned.").withColor(0xffce71));
+            Voice.SYSTEMUS.say("All 3 skills tried", "You earned a scroll of **" + eternia.progress.Abilities.ALL.get(reward).name() + "**. You may survive after all.").to(p);
         } else {
             String next = (after & 1)==0 ? "Use your innate technique." : (after & 2)==0 ? "Cast your starting gift." : "Read your scroll and cast its skill.";
-            p.sendSystemMessage(Component.literal("Your first skills " + Integer.bitCount(after) + "/3 • " + next).withColor(0x94dbca));
+            Voice.SYSTEMUS.say("Your first skills: " + Integer.bitCount(after) + " of 3", next).to(p);
         }
     }
 

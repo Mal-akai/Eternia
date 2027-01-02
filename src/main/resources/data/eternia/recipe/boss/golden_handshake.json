@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:golden_capstone",
+    "eternia:glossy_brochure",
+    "eternia:glossy_brochure",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "eternia:golden_handshake",
+    "count": 4
+  }
+}

@@ -41,6 +41,7 @@ public final class Citizens implements Citizen.Town {
     /** How long someone must be missing before another takes their place, in ticks. */
     private static final int PATIENCE = 200;
 
+    private static final Citizens VEYR = new Citizens();
     private static Map<String, Slot> slots;
     private static List<Slot> order;
     private static Map<Lot, List<int[]>> plots;
@@ -112,7 +113,7 @@ public final class Citizens implements Citizen.Town {
         order.add(named("thalen", new int[] {28, -99}));
         order.add(named("delphine", new int[] {17, -95}));
         order.add(named("marigold", new int[] {-26, -93}));
-        order.add(named("marin", new int[] {7, -92}));
+        order.add(named("marin", new int[] {9, -92}));
         // People with a story who are out and about. Marek and Willa rent a room.
         order.add(named("selka", door(Lot.STALLS, 0)));
         order.add(named("runa", station(Lot.WAREHOUSE)));
@@ -132,6 +133,7 @@ public final class Citizens implements Citizen.Town {
         String[] stalls = {"greengrocer", "fishmonger", "baker", "florist", "butcher", "apothecary", "greengrocer", "tailor"};
         int k = 0;
         for (var p : of(Lot.STALLS)) { var at = CityPlan.stalls(p[0], p[1]); for (int i : new int[] {0, 3}) order.add(staff("stall" + k, stalls[k++ % stalls.length], "", at[i])); }
+        order.add(staff("wagons", "wagoner", "", door(Lot.STABLE, 0)));   // the way to Ordel and Keldran
         int ragged = 173 - of(Lot.AVENUE).size();   // the first of them is Jorin; the others have the numbers they had when the city was new, which friendships are kept under
         for (var p : of(Lot.AVENUE)) order.add(new Slot(p == of(Lot.AVENUE).getFirst() ? "jorin" : "ragged" + ragged++, "ragged", "", CityPlan.door(p[0], p[1]), CityPlan.door(p[0], p[1]), "", 0));
         var map = new LinkedHashMap<String, Slot>();
@@ -176,7 +178,7 @@ public final class Citizens implements Citizen.Town {
                 if (l.getGameTime() - since < PATIENCE) continue;
             }
             var at = ground(l, s.home);
-            if (l.hasChunkAt(at) && l.areEntitiesLoaded(ChunkPos.containing(at).pack())) move(l, r, s, at);
+            if (eternia.world.Loaded.column(l, at) && l.areEntitiesLoaded(ChunkPos.containing(at).pack())) move(l, r, s, at);
         }
     }
     static Citizen move(ServerLevel l, Roster r, Slot s, BlockPos at) {
@@ -190,6 +192,7 @@ public final class Citizens implements Citizen.Town {
         r.all.put(s.id, new Roster.Entry(c.getUUID(), at)); r.missing.remove(s.id); r.setDirty();
         return c;
     }
+    @Override public boolean taken(Citizen c) { plan(); var s = slots.get(c.slot); return s == null || !s.family.isEmpty() || Cast.at(s.id) != null || Cast.member(s.id) != null; }
     @Override public boolean keeps(ServerLevel l, Citizen c) {
         if (l.dimension() != Level.OVERWORLD || !Capital.modern(l)) return false;
         plan();
@@ -222,11 +225,11 @@ public final class Citizens implements Citizen.Town {
     /** The free spot to stand on here, or the nearest one beside it on the same floor: never the top of a counter. Until the chunk is there, where the street would be. */
     static BlockPos ground(ServerLevel l, int[] at) {
         var p = new BlockPos(at[0], Capital.floor(l) + CityPlan.grade(at[0], at[1]) + 1, at[1]);
-        if (!l.hasChunkAt(p)) return p;
+        if (!eternia.world.Loaded.column(l, p)) return p;
         for (int r = 0; r <= 4; r++) for (int dx = -r; dx <= r; dx++) for (int dz = -r; dz <= r; dz++) {
             if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
             var c = p.offset(dx, 0, dz);
-            if (l.hasChunkAt(c) && Citizen.clear(l, c) instanceof BlockPos q && q.getY() <= p.getY() + (r == 0 ? 1 : 0)) return q;
+            if (eternia.world.Loaded.column(l, c) && Citizen.clear(l, c) instanceof BlockPos q && q.getY() <= p.getY() + (r == 0 ? 1 : 0)) return q;
         }
         for (int dy = 1; dy <= 6; dy++) if (Citizen.clear(l, p.above(dy)) instanceof BlockPos q) return q;   // on a stage or a dais
         return p;
@@ -234,8 +237,8 @@ public final class Citizens implements Citizen.Town {
     @Override public BlockPos place(ServerLevel l, Citizen c, String kind, int turn) {
         if (!Capital.ready(l) || !Capital.modern(l)) return null;
         plan();
-        var s = slots.get(c.slot);
-        int n = Math.floorMod(c.slot.hashCode() / 3 + turn * 7, 1 << 20);
+        var s = c == null ? null : slots.get(c.slot);
+        int n = c == null ? 0 : Math.floorMod(c.slot.hashCode() / 3 + turn * 7, 1 << 20);
         int[] at = switch (kind) {
             case "home" -> s == null ? null : s.home;
             case "work" -> s == null ? null : s.work;
@@ -248,11 +251,13 @@ public final class Citizens implements Citizen.Town {
             case "patrol" -> { var all = List.copyOf(Streets.NODES.keySet()); long q = all.get(n * 31 % all.size()); yield new int[] {(int) (q >> 32), (int) q}; }
             case "guild" -> station(Lot.GUILD); case "infirmary" -> station(Lot.INFIRMARY); case "bank" -> station(Lot.BANK); case "forge" -> station(Lot.FORGE);
             case "library" -> station(Lot.LIBRARY); case "training" -> station(Lot.TRAINING); case "palace" -> station(Lot.PALACE);
+            case "wagons" -> !eternia.city.town.Town.trips(l, "veyr", "wagoner").isEmpty() ? door(Lot.STABLE, 0) : null;
             default -> {
                 // A Great House by its id, or wherever the person with this id or trade works.
                 if (kind.startsWith("house_")) { for (var p : of(Lot.MANOR)) if (CityPlan.court(p[0], p[1]).equals(kind.substring(6))) yield CityPlan.station(p[0], p[1]); }
                 if (kind.startsWith("to_")) {
                     var who = Cast.PEOPLE.get(kind.substring(3));
+                    if (who != null && !who.city().equals("veyr")) yield null;
                     if (who != null) yield slots.get(who.slot()).work;
                     for (var x : order) if (x.role.equals(kind.substring(3))) yield x.work;
                 }
@@ -260,6 +265,19 @@ public final class Citizens implements Citizen.Town {
             }
         };
         return at == null ? null : ground(l, at);
+    }
+    /** The same for somebody who does not live here: "library", "to_willa", "house_hearth". Null without the walled Veyr. */
+    public static BlockPos spot(ServerLevel l, String kind) { return VEYR.place(l, null, kind, 0); }
+    /** The way along the streets of Veyr. */
+    public static List<BlockPos> walk(ServerLevel l, BlockPos from, BlockPos to) { return VEYR.route(l, from, to); }
+    /** A place to stand as near as can be to this column. */
+    public static BlockPos near(ServerLevel l, int x, int z) { return ground(l, new int[] {x, z}); }
+    /** Where this person of Veyr is just now: themselves if their ground is loaded, else where they were last seen or work. */
+    public static BlockPos whereabouts(ServerLevel l, String id) {
+        var who = Cast.PEOPLE.get(id);
+        if (who == null || !Capital.ready(l) || !Capital.modern(l)) return null;
+        var e = roster(l).all.get(who.slot());
+        return e == null ? spot(l, "to_" + id) : l.getEntity(e.id) instanceof Citizen c ? c.blockPosition() : e.at;
     }
     private static int[] pick(List<int[]> from, int n) { return from.get(n % from.size()); }
     private static int[] around(int[] at, int n, int reach) { return new int[] {at[0] + n / 5 % (reach * 2 + 1) - reach, at[1] + n / 11 % (reach * 2 + 1) - reach}; }
@@ -331,9 +349,9 @@ public final class Citizens implements Citizen.Town {
     public static String roll(ServerLevel l) {
         plan();
         var seen = new HashMap<String, Integer>();
-        for (var e : l.getAllEntities()) if (e instanceof Citizen c && !c.slot.isEmpty()) seen.merge(c.slot, 1, Integer::sum);
+        for (var e : l.getAllEntities()) if (e instanceof Citizen c && !c.slot.isEmpty() && eternia.city.town.Town.by(c.slot) == null) seen.merge(c.slot, 1, Integer::sum);
         var twice = seen.entrySet().stream().filter(e -> e.getValue() > 1).map(Map.Entry::getKey).toList();
-        var gone = Cast.PEOPLE.values().stream().filter(c -> !seen.containsKey(c.slot())).map(Cast::name).toList();
+        var gone = Cast.PEOPLE.values().stream().filter(c -> c.city().equals("veyr") && !seen.containsKey(c.slot())).map(Cast::name).toList();
         return seen.size() + " of " + order.size() + " people here, twice: " + twice + ", missing: " + gone;
     }
 
@@ -349,6 +367,7 @@ public final class Citizens implements Citizen.Town {
         }
         // One of each, and one place for each.
         for (var who : Cast.PEOPLE.values()) {
+            if (!who.city().equals("veyr")) continue;
             var s = slots.get(who.slot());
             if (s == null || !s.role.equals(who.role())) throw new IllegalStateException(who.name() + " has no place as " + who.role());
         }

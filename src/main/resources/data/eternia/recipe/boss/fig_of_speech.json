@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "eternia:ancient_tale",
+    "minecraft:sweet_berries",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "eternia:fig_of_speech",
+    "count": 3
+  }
+}

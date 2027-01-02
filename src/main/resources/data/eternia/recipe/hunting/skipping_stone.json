@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:pebble_paw",
+    "eternia:pebble_paw",
+    "minecraft:cobblestone",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:skipping_stone",
+    "count": 1
+  }
+}

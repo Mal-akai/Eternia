@@ -32,6 +32,7 @@ public final class TalkScreen extends Screen {
         } else if (!s.options().isEmpty()) mc.gui.setScreen(new TalkScreen(s));
     }
 
+    boolean with(net.minecraft.world.entity.Entity e) { return e.getId() == data.entity(); }
     @Override public boolean isPauseScreen() { return false; }
     /** The server forgets the talk however the page was closed. */
     @Override public void removed() { if (!told) { told = true; ClientPacketDistributor.sendToServer(new TalkSync.Pick(data.entity(), "")); } super.removed(); }
@@ -78,15 +79,17 @@ public final class TalkScreen extends Screen {
     }
 
     private void person(GuiGraphicsExtractor g, int x, int y, int h, int mx, int my) {
-        int w = SIDE - 6, floor = y + h - 44;
+        boolean made = data.temper().isEmpty();   // a character somebody made: nothing to say under the picture
+        int w = SIDE - 6, floor = y + h - (made ? 3 : 44);
         g.fill(x, y, x + w, y + h, PAPER);
         g.fillGradient(x + 3, y + 3, x + w - 3, floor, 0xff9db3a8, 0xffcdbf94);
         if (minecraft.level != null && minecraft.level.getEntity(data.entity()) instanceof LivingEntity e) {
             // Close enough for a face: the belt is where the picture ends.
-            float tall = Math.max(.5f, e.getBbHeight());
-            int size = Math.round((floor - y) * .78f / tall * 1.35f);
-            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 3, y + 3, x + w - 3, floor, size, .27f * tall, mx, my, e);
+            float tall = Math.max(.5f, e.getBbHeight() / e.getScale());   // the picture is drawn at full size, children too
+            int size = Math.round((floor - y) * (made ? .56f : .78f) / tall * 1.35f);
+            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 3, y + 3, x + w - 3, floor, size, .27f * tall - (e instanceof eternia.folk.Citizen c && c.act() == eternia.folk.Citizen.SIT ? .62f : 0), mx, my, e);
         }
+        if (made) return;
         g.text(font, data.temper(), x + 5, floor + 4, FADED, false);
         String level = Bonds.title(data.level());
         g.text(font, Component.literal(level).withStyle(s -> s.withBold(true)), x + 5, floor + 15, data.level() > 0 ? GREEN : INK, false);
@@ -102,7 +105,7 @@ public final class TalkScreen extends Screen {
         var o = data.options().get(i);
         int x = optionX(i), y = optionY(i), w = optionW();
         g.fill(x, y, x + w, y + ROW - 2, over ? GOLD : 0xff6a4a2e);
-        int ink = over ? INK : 0xfffff0d0, room = w - 10 - font.width(o.label());
+        int ink = over ? INK : o.id().startsWith("plot:") || o.id().startsWith("quest:") ? 0xffffce71 : 0xfffff0d0, room = w - 10 - font.width(o.label());
         g.text(font, o.label(), x + 5, y + 3, ink, false);
         String hint = o.hint().isEmpty() || room < 24 ? "" : font.width(o.hint()) <= room - 6 ? o.hint() : "";
         if (!hint.isEmpty()) g.text(font, hint, x + w - 5 - font.width(hint), y + 3, over ? 0xff6a4a2e : PALE, false);

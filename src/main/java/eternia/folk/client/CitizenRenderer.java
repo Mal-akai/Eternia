@@ -20,12 +20,24 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** Draws a citizen, and what they say in a bubble over their head. */
 final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.State, CitizenModel> {
-    private static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("eternia", "citizen"), "main");
+    static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("eternia", "citizen"), "main");
     private static final int WIDE = 130, PAPER = 0xe8f4ead0, INK = 0xff3a2a1c;
     /** Bubbles are read from close by. */
-    private static final double HEARD = 20 * 20, NAMED = 9 * 9;
+    private static final double HEARD = 20 * 20, NAMED = 9 * 9, MARKED = 64 * 64;
 
-    CitizenRenderer(EntityRendererProvider.Context c) { super(c, new CitizenModel(c.bakeLayer(LAYER)), .45f); }
+    CitizenRenderer(EntityRendererProvider.Context c) {
+        super(c, new CitizenModel(c.bakeLayer(LAYER)), .45f);
+        addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<>(this) {   // eyes, hair and marks that shine in the dark
+            @Override public void submit(PoseStack pose, SubmitNodeCollector out, int light, CitizenModel.State s, float yRot, float xRot) {
+                var glow = s.isInvisible ? null : Wardrobe.glow(s.packed);
+                if (glow != null) out.order(1).submitModel(getParentModel(), s, pose, net.minecraft.client.renderer.rendertype.RenderTypes.eyes(glow), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, s.outlineColor);
+            }
+        });
+        var parts = new eternia.race.client.KinParts(c.getModelSet());
+        addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<>(this) {   // horns, for children of dragons and demons
+            @Override public void submit(PoseStack pose, SubmitNodeCollector out, int light, CitizenModel.State s, float yRot, float xRot) { parts.submit(s.marks, getParentModel(), pose, out, light, s); }
+        });
+    }
 
     @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
     static final class Setup {
@@ -36,13 +48,20 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
     @Override public CitizenModel.State createRenderState() { return new CitizenModel.State(); }
     @Override public void extractRenderState(Citizen c, CitizenModel.State s, float dt) {
         super.extractRenderState(c, s, dt);
-        s.packed = c.look(); s.look = Look.of(s.packed); s.act = c.act(); s.id = c.getId();
+        s.packed = c.face(); s.look = Look.of(c.look()); s.act = c.act(); s.id = c.getId(); s.marks = c.marks();
         s.child = c.getScale() < .7f;
         String said = c.bubble();
         s.bubble = said.isEmpty() || s.distanceToCameraSq > HEARD ? java.util.List.of() : getFont().split(Component.literal(said), WIDE);
         s.isDiscrete = true;
-        if (net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) { s.nameTag = null; s.bubble = java.util.List.of(); }   // the page says it all
+        if (net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen page) {
+            s.nameTag = null; s.bubble = java.util.List.of();   // the page says it all
+            if (page.with(c) && c.getMainHandItem().isDamageableItem()) { s.rightHandItemState.clear(); s.leftHandItemState.clear(); }   // a hammer or a spear would hide their face in the portrait
+        }
+        boolean panel = net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof eternia.admin.PanelScreen;
+        if (panel) { s.nameTag = null; s.bubble = java.util.List.of(); }   // they stand in the panel's own picture
         if (c.isSleeping()) { s.packed |= Wardrobe.ASLEEP; s.rightHandItemState.clear(); s.leftHandItemState.clear(); }
+        var me = net.minecraft.client.Minecraft.getInstance().player;
+        s.story = me != null && !panel && s.distanceToCameraSq < MARKED && !(net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) && (c.made().isEmpty() ? eternia.story.Story.targets(me).stream().anyMatch(id -> eternia.folk.StoryTalk.is(c, id)) : eternia.maker.Quests.marked(me, c.made()));
         if (!s.bubble.isEmpty()) s.nameTag = null;   // one thing at a time over their head
     }
     /** Names from close by and never through a wall, or a street would be nothing but names. */
@@ -55,6 +74,19 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
         if (s.act == Citizen.SIT) pose.translate(0, -.62 * s.scale, 0);
         super.submit(s, pose, out, camera);
         if (!s.bubble.isEmpty()) bubble(s, pose, out, camera);
+        else if (s.story) mark(s, pose, out, camera);
+        pose.popPose();
+    }
+    /** A gold "!" over whoever the player's story waits at, bobbing, and seen through walls. */
+    private void mark(CitizenModel.State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {
+        pose.pushPose();
+        pose.translate(0, s.boundingBoxHeight + (s.nameTag == null ? .95 : 1.25) + Math.sin(s.ageInTicks * .12) * .07, 0);
+        pose.rotate(camera.orientation);
+        pose.scale(.085f, -.085f, .085f);
+        var sign = Component.literal("!").withStyle(x -> x.withBold(true)).getVisualOrderText();
+        float x = -getFont().width(sign) / 2f;
+        out.submitText(pose, x, -4, sign, false, Font.DisplayMode.SEE_THROUGH, LightCoordsUtil.FULL_BRIGHT, 0xa0ffc63d, 0, 0);
+        out.submitText(pose, x, -4, sign, false, Font.DisplayMode.NORMAL, LightCoordsUtil.FULL_BRIGHT, 0xffffc63d, 0, 0);
         pose.popPose();
     }
     private void bubble(CitizenModel.State s, PoseStack pose, SubmitNodeCollector out, CameraRenderState camera) {

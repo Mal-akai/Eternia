@@ -116,11 +116,25 @@ radial('glow', lambda r: max(0.0, 1 - r) ** 2.2)
 radial('ring', lambda r: math.exp(-((r - 0.9) / 0.05) ** 2) + 0.35 * math.exp(-((r - 0.82) / 0.12) ** 2))
 print('fx textures written to', os.path.normpath(OUT))
 
-# Premultiply: additive (glow) blending ignores alpha, so dark = invisible.
-for f in os.listdir(OUT):
-    if f.endswith('.png'):
-        im = Image.open(os.path.join(OUT, f)).convert('RGBA'); a = im.getchannel('A')
-        Image.merge('RGBA', (a, a, a, a)).save(os.path.join(OUT, f))
+def streak():
+    """A line of energy: a hot, solid core and a soft edge, even along its length. Segments and trails are drawn with it."""
+    w, h = 64, 8
+    img = Image.new('RGBA', (w, h)); px = img.load()
+    for x in range(w):
+        d = abs(2 * x / (w - 1) - 1)
+        v = max(math.exp(-(d / .2) ** 4), .55 * math.exp(-(d / .42) ** 2)) * min(1, (1 - d) * 4)
+        for y in range(h): px[x, y] = (255, 255, 255, int(255 * v))
+    save(img, 'streak')
+
+streak()
+
+# The light is all in the alpha channel and the colour is plain white. (These pictures were once black at the edges, for a
+# kind of blending the game no longer uses for them; that drew a dark, dirty rim round every effect.)
+for n in ('magic_circle', 'magic_circle_inner', 'beam', 'star', 'glow', 'ring', 'sparkle', 'streak'):
+    f = os.path.join(OUT, n + '.png')
+    if os.path.exists(f):
+        a = Image.open(f).convert('RGBA').getchannel('A'); w = Image.new('L', a.size, 255)
+        Image.merge('RGBA', (w, w, w, a)).save(f)
 
 # ---- Soul Sanctum sky and mirror floor (Noxys's reference: a black mirror reflecting a galaxy, with ripples) ----
 import numpy as np

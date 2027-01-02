@@ -33,7 +33,7 @@ public final class BuffTest {
         return pack;
     }
     private static void none() { PlayerPoints.journal(p).putString("package", ""); PlayerPoints.body(p); }
-    private static float lost(LivingEntity e, DamageSource s, float amount) {
+    private static float lost(LivingEntity e, DamageSource s, float amount) { eternia.combat.Clash.fresh(p);
         e.setHealth(e.getMaxHealth()); e.setAbsorptionAmount(0); e.damageCooldownTime = 0;
         float was = e.getHealth();
         e.hurtServer(p.level(), s, amount);

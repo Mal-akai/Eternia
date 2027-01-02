@@ -11,27 +11,48 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A falling star and its landing ({@link eternia.forging.Starfall}), drawn like the dragons' breath: solid pixel art with
- * hard edges in nested bands of colour, and only the light round it see-through. The burning tail is white at the head and
- * runs through cyan and blue into violet and rose. One effect each, no particles. Art: tools/generate_starfall.py.
+ * A falling star and its landing ({@link eternia.forging.Starfall}), drawn like the dragons' breath: a solid cartoon in
+ * nested bands of colour, finely painted, and the light and the great blast round it from the painted spell pictures ({@link FxArt}). The burning tail is white at the head and
+ * runs through cyan and blue into violet and rose. No particles. Art: tools/generate_starfall.py.
  */
 final class StarfallFx {
     private StarfallFx() {}
     private static final Identifier SHEET = SpellFxRenderer.tex("starfall");
     /** The bands of the fire from the outside in, at the head and at the end of the tail. */
-    private static final int[] HEAD = {0x1b1250, 0x2f5bff, 0x2fd0ff, 0xa8f7ff, 0xffffff}, TAIL = {0x3a1470, 0xa53cff, 0xff5fd8, 0xff9ad8, 0xffe9a8};
+    private static final int[] HEAD = {0x2440d8, 0x2f8bff, 0x3fdcff, 0xb8f9ff, 0xffffff}, TAIL = {0x7a2cf0, 0xc45cff, 0xff72e0, 0xffb4e6, 0xfff2c0};
     private static final int INK = 0x1b1250, CYAN = 0x6ff0ff, ROSE = 0xff7fd6, GOLD = 0xffdf7a, WHITE = 0xffffff;
-    private static final int SIDES = 14;
+    private static final int SIDES = 28;
+
+    /** The painted plume behind it, and the painted blast, shock wave and torn ground of the landing. All places are relative to the landing. */
+    private static void paint(SubmitNodeCollector out, PoseStack pose, SpellFxRenderer.State s) {
+        float t = s.t;
+        if (s.kind == SpellFx.FALLING_STAR) {
+            Vec3 way = SpellFx.starPath(s.yaw, 1).normalize(), at = SpellFx.starPath(s.yaw, Math.max(0, s.life - t)); int n = VisualSettings.count(3, 7);
+            for (int i = 0; i < n; i++) {                                            // tongues of painted fire torn off the tail
+                float k = (t / 11 + i / (float) n) % 1; double turn = i * 2.4 + t * .1; Vec3 side = way.cross(new Vec3(0, 1, 0)).normalize(), off = side.scale(Math.cos(turn)).add(side.cross(way).scale(Math.sin(turn))).scale(2.4); Vec3 a = at.add(off).add(way.scale(-1 + k * 26)), b = a.add(way.scale(12 + 6 * k)).add(off.scale(.8));
+                FxArt.along(out, pose, s, FxArt.FIRE[i & 1], (int) (t * 1.2f + i * 9) % 32, (i & 2) == 0, (float) a.x, (float) a.y, (float) a.z, (float) b.x, (float) b.y, (float) b.z, 4.4f - 1.5f * k, Pen.mix(0x35b4ff, 0xe050e8, k), .8f * (1 - k), .8f * (1 - k));
+            }
+            return;
+        }
+        if (t < 30) for (int i = 0; i < 3; i++) {                                    // the blast: the sky breaks into blue and violet shards, with a flare between them
+            float k = (t - i * 2) / 26; if (k < 0 || k >= 1) continue; double a = i * 2.6 + s.yaw;
+            FxArt.facing(out, pose, s, (i & 1) == 0 ? FxArt.air(eternia.power.Vfx.Theme.SPACE).sheet() : FxArt.air(eternia.power.Vfx.Theme.LIGHT).sheet(), 1 + (int) (k * 14), i == 0 ? 0 : (float) Math.cos(a) * 4.5f, i == 0 ? 4 : 2.6f + i, i == 0 ? 0 : (float) Math.sin(a) * 4.5f, (i == 0 ? 10 : 6.5f) * (.6f + .4f * (float) Math.sqrt(k)), i, i == 0 ? 0x58d8ff : 0xe08cff, Math.min(1, (1 - k) * 2.2f));
+        }
+        if (t < 20) { float k = t / 20, r = 3 + 21 * SpellFxRenderer.ease(k); FxArt.ring(out, pose, FxArt.SHOCK, 0, .3f, 0, FxArt.EAST, FxArt.SOUTH, r * .55f, r, 3, 0, 0x5fdcff, 1 - k * k); }
+        if (t < 90) FxArt.flat(out, pose, FxArt.CRACKS, 0, .06f, 9 * Math.min(1, t / 5), s.yaw, 0x46c8ff, Math.min(1, (90 - t) / 50));
+        if (t < 12) FxArt.facing(out, pose, s, FxArt.ZAP, (int) (t / 12 * 8), 0, 2, 0, 11, t < 6 ? 0 : 1, 0xa8f0ff, .9f);
+    }
 
     static boolean draws(int kind) { return kind == SpellFx.FALLING_STAR || kind == SpellFx.STAR_IMPACT; }
 
     static void draw(SubmitNodeCollector out, PoseStack pose, SpellFxRenderer.State s) {
         if (s.t > s.life) return;
+        paint(out, pose, s);
         pose.pushPose();
         pose.translate(s.ex, s.ey, s.ez);   // every point below is relative to the viewer's eye
         boolean falls = s.kind == SpellFx.FALLING_STAR;
         if (falls || s.t < 75) out.submitCustomGeometry(pose, RenderTypes.entityCutout(SHEET, false), (p, b) -> { var pen = new Pen(p, b, s); if (falls) pen.fall(); else pen.land(); });
-        out.submitCustomGeometry(pose, RenderTypes.eyes(SHEET), (p, b) -> { var pen = new Pen(p, b, s); if (falls) pen.fallLight(); else pen.landLight(); });
+        out.submitCustomGeometry(pose, Glow.type(SHEET), (p, b) -> { var pen = new Pen(p, b, s); if (falls) pen.fallLight(); else pen.landLight(); });
         pose.popPose();
     }
 
@@ -95,7 +116,7 @@ final class StarfallFx {
         }
         void fallLight() {
             Vec3 at = head(t); double beat = 1 + .1 * Math.sin(t * 1.9);
-            halo(at, 34 * beat, 0x3f8cff, 70); halo(at, 15 * beat, CYAN, 150); halo(at, 7 * beat, WHITE, 230);
+            halo(at, 34 * beat, 0x3f8cff, 70); halo(at, 14 * beat, CYAN, 100); halo(at, 6 * beat, WHITE, 120);
             for (int i = 1; i < 9; i++) halo(at.add(axis.scale(i * 6)), 7.5 - i * .5, mix(0x46c8ff, 0xd04ae0, i / 9.), 90 - i * 8);
             glint(at, 17 * beat, 255);
             double near = Math.clamp((t - s.life + 30) / 30, 0, 1);                  // the ground lights up before it lands
@@ -114,7 +135,7 @@ final class StarfallFx {
                     Vec3[] b = new Vec3[SIDES + 1];
                     double r = wide * thick[layer] * (x < 0 ? Math.sqrt(Math.max(0, 1 - x * x / (front * front))) : Math.pow(Math.max(0, 1 - x / len), .8));
                     for (int i = 0; i <= SIDES; i++) {
-                        int k = i % SIDES; double lump = 1 + .3 * Math.min(1, Math.max(0, x) / 6) * (wave(x * .35 - t * .8, k * 3 + layer) * 2 - 1);
+                        int k = i % SIDES; double lump = 1 + .3 * Math.min(1, Math.max(0, x) / 6) * (lump(x * .35 - t * .8, k, layer) * 2 - 1);
                         b[i] = at.add(axis.scale(x)).add(around(k * 6.2832 / SIDES + x * .06).scale(r * lump));
                     }
                     if (a != null) {
@@ -163,7 +184,7 @@ final class StarfallFx {
                 double k = t / 34, grow = Math.min(1, t / 4);
                 fire(spot.add(0, .4, 0), 46 * grow * (1 - .3 * k), 3.4 * Math.pow(1 - k, .7), .4);
             }
-            if (t < 9) burst(spot.add(0, 1.2, 0), (4 + 9 * Math.min(1, t / 3)) * Math.min(1, (9 - t) / 4), 14);
+            if (t < 9) burst(spot.add(0, 1.2, 0), (4 + 9 * Math.min(1, t / 3)) * Math.min(1, (9 - t) / 4));
             aim(new Vec3(0, 1, 0));
             for (int i = 0; i < 3; i++) {                                            // shock rings over the ground
                 double k = (t - i * 4) / 20; if (k <= 0 || k >= 1) continue;
@@ -234,16 +255,11 @@ final class StarfallFx {
             card(p, size, new Vec3(0, 1, 0), id % 3 == 0 ? 1 : 0);
         }
 
-        /** A jagged cartoon star facing the viewer, ink to white, redrawn on every "twos" step. */
-        void burst(Vec3 c, double r, int points) {
-            Vec3 view = c.normalize(), x = across(view), y = x.cross(view);
-            double[] size = {1.12, 1, .74, .46}; int[] tone = {INK, 0x36b8ff, 0xb8fbff, WHITE};
-            for (int layer = 0; layer < 4; layer++) for (int i = 0; i < points; i++) {
-                Vec3 at = c.subtract(view.scale(.05 * layer * r));
-                double a = twos + i * 6.2832 / points, half = Math.PI / points, far = r * (.62 + .6 * hash(twos * 31 + i, 72)) * size[layer], in = r * .42 * size[layer];
-                flat(at, at.add(x.scale(Math.cos(a - half) * in)).add(y.scale(Math.sin(a - half) * in)), at.add(x.scale(Math.cos(a) * far)).add(y.scale(Math.sin(a) * far)),
-                    at.add(x.scale(Math.cos(a + half) * in)).add(y.scale(Math.sin(a + half) * in)), tone[layer]);
-            }
+        /** The painted flash facing the viewer, the other drawing of it on every "twos" step. */
+        void burst(Vec3 c, double r) {
+            Vec3 view = c.normalize(), x = across(view), y = x.cross(view); double a = twos * 2.4, cos = Math.cos(a) * r * 1.2, sin = Math.sin(a) * r * 1.2; float u = (twos & 1) == 0 ? 64.2f : 192.2f, v = 160.2f, e = 63.6f;
+            Vec3 i = x.scale(cos).add(y.scale(sin)), j = y.scale(cos).subtract(x.scale(sin));
+            quad(c.subtract(i).add(j), c.add(i).add(j), c.add(i).subtract(j), c.subtract(i).subtract(j), u, v, u + e, v, u + e, v + e, u, v + e, WHITE, 255);
         }
         /** A ring across the axis with an ink line on both sides; it thins out where it would be seen from its edge. */
         void hoop(Vec3 c, double r, double wide, int color) {
@@ -252,7 +268,7 @@ final class StarfallFx {
             int n = 32; double line = .04 + wide * .2;
             for (int i = 0; i < n; i++) {
                 Vec3 a = around(i * 6.2832 / n), b = around((i + 1) * 6.2832 / n), dish = axis.scale(wide * .6);
-                flat(c.add(a.scale(r - wide)), c.add(b.scale(r - wide)), c.add(b.scale(r)).add(dish), c.add(a.scale(r)).add(dish), color);
+                quad(c.add(a.scale(r - wide)), c.add(b.scale(r - wide)), c.add(b.scale(r)).add(dish), c.add(a.scale(r)).add(dish), 4, i * 4, 4, i * 4 + 4, 20, i * 4 + 4, 20, i * 4, color, 255);
                 flat(back(c.add(a.scale(r - wide - line))), back(c.add(b.scale(r - wide - line))), back(c.add(b.scale(r + line)).add(dish)), back(c.add(a.scale(r + line)).add(dish)), INK);
             }
         }
@@ -288,7 +304,7 @@ final class StarfallFx {
             Vec3 view = c.scale(1 / away), y = top.subtract(view.scale(top.dot(view)));
             y = y.lengthSqr() < 1e-4 ? across(view) : y.normalize();
             Vec3 x = view.cross(y).scale(half); y = y.scale(half);
-            float u = column * 32 + .02f, v = 128.02f, e = 31.96f;
+            float u = column * 32 + .13f, v = 128.13f, e = 31.74f;
             quad(c.subtract(x).add(y), c.add(x).add(y), c.add(x).subtract(y), c.subtract(x).subtract(y), u, v, u + e, v, u + e, v + e, u, v + e, WHITE, 255);
         }
         void halo(Vec3 c, double half, int color, int alpha) {
@@ -310,6 +326,8 @@ final class StarfallFx {
             int c = 0; for (int i = 16; i >= 0; i -= 8) c |= (int) ((a >> i & 255) + ((b >> i & 255) - (a >> i & 255)) * k) << i;
             return c;
         }
+        /** The lumps of the fire, running smoothly from side to side. */
+        static double lump(double x, int k, int layer) { double f = k % 4 / 4.; f = f * f * (3 - 2 * f); return wave(x, k / 4 * 3 + layer) * (1 - f) + wave(x, (k / 4 + 1) % (SIDES / 4) * 3 + layer) * f; }
         /** Smooth random numbers along x, one row for every k. */
         static double wave(double x, int k) { int i = (int) Math.floor(x); double f = x - i; f = f * f * (3 - 2 * f); return hash(i, k + 100) * (1 - f) + hash(i + 1, k + 100) * f; }
         static double hash(int a, int b) {

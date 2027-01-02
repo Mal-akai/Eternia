@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:mammoth_wool",
+    "S": "eternia:ice_tusk"
+  },
+  "result": {
+    "id": "eternia:woolworth_boots",
+    "count": 1
+  }
+}

@@ -63,7 +63,7 @@ public final class Seasons {
         static final SavedDataType<State> TYPE = new SavedDataType<>(Identifier.fromNamespaceAndPath("eternia", "living_world"), State::new,
             CompoundTag.CODEC.xmap(State::load, State::save), null);
         long offsetDays, epoch, turned, climateEnd, lastSeason = Long.MIN_VALUE; int wetTicks;
-        String climate = ""; boolean disasters = true, skillWeather = true, wreckBuilds = false, powers = true;
+        String climate = ""; public boolean disasters = true, skillWeather = true, wreckBuilds = false, powers = true;
         final java.util.LinkedHashMap<Long, SoilMoisture.Cell> soil = new java.util.LinkedHashMap<>();
         final java.util.List<Volcanoes.Site> volcanoes = new java.util.ArrayList<>();
         final java.util.List<Influences.Influence> influences = new java.util.ArrayList<>();
@@ -115,14 +115,14 @@ public final class Seasons {
 
     /** Effective temperature: biome, height above the sea and the season, blended into the next season late on. */
     public static float temperature(ServerLevel l, BlockPos pos) {
-        float base = l.getBiome(pos).value().getBaseTemperature();
+        float base = Loaded.biome(l, pos).value().getBaseTemperature();
         float height = Math.max(0, pos.getY() - 80) * .00125f;
         if (l.dimension() != Level.OVERWORLD) return base - height;
         int s = season(l).ordinal();
         double p = progress(l), blend = Math.max(0, (p - .75) / .25);
         float off = Disasters.seasonOffset(l, (float) (OFFSET[s] * (1 - blend) + OFFSET[(s + 1) % 4] * blend));
-        float t=base-height+off+Influences.heat(l,pos)+1.4f*eternia.city.Capital.warmth(l,pos);
-        return eternia.city.Capital.warm(l,pos)?Math.max(.8f,t):t;
+        float t=base-height+off+Influences.heat(l,pos);
+        return eternia.city.Capital.enabled(l)?eternia.city.CityPlan.mild(t,pos.getX(),pos.getZ()):t;
     }
 
     public static void register(net.neoforged.bus.api.IEventBus bus) {
@@ -189,7 +189,7 @@ public final class Seasons {
 
     /** One sampled column: snow, ice, water and growth, all bounded to a block or two. */
     static void column(ServerLevel l, State st, BlockPos near, boolean raining) {
-        if (!l.isLoaded(near)) return;
+        if (!Loaded.at(l, near)) return;
         BlockPos top = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, near);   // first air above the surface
         if (RNG.nextInt(8)==0) SoilMoisture.sample(l,top);
         float localWet = Influences.wet(l, top);
@@ -256,7 +256,7 @@ public final class Seasons {
             if (!l.getBlockState(dip).isAir() && !l.getBlockState(dip).canBeReplaced()) return;
             int waterSides = 0, walls = 0;
             for (Direction d : Direction.Plane.HORIZONTAL) {
-                if (!l.isLoaded(dip.relative(d))) return;
+                if (!Loaded.at(l, dip.relative(d))) return;
                 BlockState n = l.getBlockState(dip.relative(d));
                 if (n.getFluidState().is(Fluids.WATER) && n.getFluidState().isSource()) waterSides++;
                 else if (!n.isAir() && !n.canBeReplaced()) walls++;
@@ -270,7 +270,7 @@ public final class Seasons {
             // Rotate unloaded and still-wet sites to avoid stalling all other recovery.
             for (int n = 0, limit=Math.min(4,st.flood.size()); n<limit; n++) {
                 var it=st.flood.iterator(); long id=it.next(); it.remove(); BlockPos p=BlockPos.of(id);
-                if (!l.isLoaded(p) || Influences.wet(l,p)>.3f) {st.flood.add(id);continue;}
+                if (!Loaded.at(l, p) || Influences.wet(l,p)>.3f) {st.flood.add(id);continue;}
                 if (l.getBlockState(p).is(Blocks.WATER) && natural(l,p)) l.setBlockAndUpdate(p, Blocks.AIR.defaultBlockState());
                 st.setDirty();
             }
@@ -285,7 +285,7 @@ public final class Seasons {
         BlockState sapling = null;
         int logs = 0;
         for (BlockPos q : BlockPos.betweenClosed(top.offset(-5, -1, -5), top.offset(5, 6, 5))) {
-            if (!l.isLoaded(q)) return;
+            if (!Loaded.at(l, q)) return;
             BlockState b = l.getBlockState(q);
             if (b.is(BlockTags.SAPLINGS)) return;                        // already seeded here
             if (b.is(BlockTags.LOGS) && q.distManhattan(top) <= 3) return;  // too close to a trunk
@@ -305,7 +305,7 @@ public final class Seasons {
     /** No built block (planks, bricks, glass, fences, beds, rails, crafted stone...) within three blocks. */
     public static boolean natural(ServerLevel l, BlockPos pos) {
         for (BlockPos q : BlockPos.betweenClosed(pos.offset(-3, -1, -3), pos.offset(3, 3, 3))) {
-            if (!l.isLoaded(q)) return false;
+            if (!Loaded.at(l, q)) return false;
             BlockState b=l.getBlockState(q);
             if (b.hasBlockEntity() || b.is(BUILT)) return false;
         }

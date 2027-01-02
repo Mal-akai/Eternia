@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/pass_battlement"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/pass_battlement",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/pass_battlement",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/pass_battlement",
+      "y": 270
+    }
+  }
+}

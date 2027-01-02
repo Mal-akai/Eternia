@@ -1,5 +1,6 @@
 package eternia.rewards;
 
+import eternia.text.Voice;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -156,7 +157,7 @@ public final class Rewards {
         if (d.getBooleanOr("eternia_starter_given", false)) return;
         d.putBoolean("eternia_starter_given", true);
         give(p, new ItemStack(STARTER.get()));
-        p.sendSystemMessage(Component.literal("A Starter Satchel waits in your pack. Right-click it to open it!").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+        Voice.COIN.say("A Starter Satchel!", "It waits in your bags. **Right-click it** to open it.").from("For your journey").to(p);
     }
 
     static void login(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) daily(p); }
@@ -182,8 +183,7 @@ public final class Rewards {
         d.putInt("eternia_daily_streak", s);
         Tier t = dailyTier(s);
         give(p, satchel(t));
-        p.sendSystemMessage(Component.literal("Daily reward, day " + s + " of your streak: a " + t.title() + " Satchel!").withStyle(t.color, ChatFormatting.BOLD)
-            .append(Component.literal(s % 7 == 0 ? "" : "  Come back tomorrow for day " + (s + 1) + (dailyTier(s + 1) != t ? " (" + dailyTier(s + 1).title() + ")" : "") + ".").withStyle(ChatFormatting.GRAY)));
+        Voice.COIN.say(t.title() + " Satchel!", "**Day " + s + "** in a row." + (s % 7 == 0 ? "" : " Come back tomorrow for {+day " + (s + 1) + (dailyTier(s + 1) != t ? " (" + dailyTier(s + 1).title() + ")" : "") + "}.")).from("Daily reward").to(p);
     }
 
     public static void give(ServerPlayer p, ItemStack s) { if (!p.getInventory().add(s)) p.spawnAtLocation((ServerLevel) p.level(), s); }
@@ -208,11 +208,13 @@ public final class Rewards {
      * floor. The choice depends only on the world seed and the chunk, so it never changes.
      */
     static void placeWild(ServerLevel l) {
+        // The neighbours are not asked: at the edge of new land they may not be made yet, and the server would wait for them.
+        final int QUIET = net.minecraft.world.level.block.Block.UPDATE_CLIENTS | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE;
         for (int n = 0; n < 8; n++) {
             long[] c; synchronized (FRESH) { c = FRESH.poll(); }
             if (c == null) return;
             int cx = (int) c[0], cz = (int) c[1];
-            if (!l.hasChunk(cx, cz)) continue;
+            if (!eternia.world.Loaded.chunk(l, cx, cz)) continue;
             java.util.Random r = new java.util.Random(l.getSeed() ^ cx * 341873128712L ^ cz * 132897987541L ^ 0xFA7EL);
             if (r.nextInt(36) == 0) {
                 int x = (cx << 4) + r.nextInt(16), z = (cz << 4) + r.nextInt(16);
@@ -221,14 +223,14 @@ public final class Rewards {
                 var below = l.getBlockState(at.below());
                 if ((l.getBlockState(at).canBeReplaced() && l.getBlockState(at).getFluidState().isEmpty())
                     && (below.is(net.minecraft.tags.BlockTags.DIRT) || below.is(net.minecraft.tags.BlockTags.SAND) || below.is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)))
-                    l.setBlock(at, FATE_CACHE.get().defaultBlockState(), 2);
+                    l.setBlock(at, FATE_CACHE.get().defaultBlockState(), QUIET);
             }
             if (r.nextInt(5) == 0) {
                 int x = (cx << 4) + r.nextInt(16), z = (cz << 4) + r.nextInt(16);
                 for (int y = 30 - r.nextInt(70); y > l.getMinY() + 8; y--) {
                     BlockPos at = new BlockPos(x, y, z);
                     if (l.getBlockState(at).isAir() && l.getBlockState(at.below()).is(net.minecraft.tags.BlockTags.BASE_STONE_OVERWORLD)) {
-                        l.setBlock(at.below(), FATE_CACHE.get().defaultBlockState(), 2);
+                        l.setBlock(at.below(), FATE_CACHE.get().defaultBlockState(), QUIET);
                         break;
                     }
                 }

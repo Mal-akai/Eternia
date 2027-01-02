@@ -15,7 +15,7 @@ public final class Birth {
     public static final String ELF = "elf", HALFLING = "halfling";
     /** Journal keys: what they were born as (never lost by turning), and the roll that waits in the White Room. */
     public static final String AS = "bornAs";
-    private static final String LEANING = "leaning";
+    static final String LEANING = "leaning";
     /** "Lets make it like 10-15": out of 100, this many are halflings and as many are elves. */
     static final int ODDS = 12;
 

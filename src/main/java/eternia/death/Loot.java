@@ -45,10 +45,10 @@ final class Loot {
     /** Writes the killer on a fresh body, if a player did it. */
     static void claim(ServerPlayer p, CompoundTag b, DamageSource by) {
         var k = by.getEntity() instanceof ServerPlayer x && x != p ? x : p.getKillCredit() instanceof ServerPlayer x && x != p ? x : null;
-        if (k == null || k instanceof FakePlayer || !allowed((ServerLevel) p.level(), p.position()) || goods(p, b).isEmpty()) return;
+        if (k == null || k instanceof FakePlayer || eternia.combat.Clash.grazed(p) || !allowed((ServerLevel) p.level(), p.position()) || goods(p, b).isEmpty()) return;
         b.putString("killer", k.getStringUUID()); b.putString("killerName", k.getScoreboardName());
         b.putLong("until", now(p) + WINDOW);
-        Fallen.tell(k, "**" + p.getScoreboardName() + "'s body is yours to loot.** {+Right-click it.} For **60 seconds** they can't call it home. Soulbound things stay with them.");
+        if (!eternia.combat.Clash.fleeing(p)) Fallen.tell(k, "**" + p.getScoreboardName() + "'s body is yours to loot.** {+Right-click it.} For **60 seconds** they can't call it home. Soulbound things stay with them.");
     }
     private static long now(ServerPlayer p) { return p.level().getServer().overworld().getGameTime(); }
     /** Seconds until the owner can call the body home, 0 when they can. */

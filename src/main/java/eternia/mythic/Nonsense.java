@@ -1,5 +1,6 @@
 package eternia.mythic;
 
+import eternia.text.Voice;
 import static eternia.mythic.Mythic.*;
 
 import eternia.power.Status;
@@ -124,7 +125,7 @@ final class Nonsense {
             var s = l.getBlockState(at);
             if (openable(s) && !s.getValue(BlockStateProperties.OPEN) && l.mayInteract(p, at)) {
                 swing(p, l, at, true);
-                later(p, 1200, q -> { if (l.isLoaded(at)) swing(q, l, at, false); });
+                later(p, 1200, q -> { if (eternia.world.Loaded.at(l, at)) swing(q, l, at, false); });
                 say(p, "\"That door is unlocked.\" It was. It definitely was.");
                 pop(p, hit.getLocation());
                 return true;
@@ -264,7 +265,7 @@ final class Nonsense {
 
     private static boolean imagine(ServerPlayer p, ServerLevel l, BlockPos at, int ticks) {
         at = at.immutable();
-        if (!l.isLoaded(at) || !l.getBlockState(at).isAir() || !l.mayInteract(p, at) || !l.getEntitiesOfClass(LivingEntity.class, new AABB(at)).isEmpty()) return false;
+        if (!eternia.world.Loaded.at(l, at) || !l.getBlockState(at).isAir() || !l.mayInteract(p, at) || !l.getEntitiesOfClass(LivingEntity.class, new AABB(at)).isEmpty()) return false;
         l.setBlock(at, dream(), Block.UPDATE_ALL);
         DREAMS.add(new Dream(l, at, p.getUUID(), now(p) + ticks));
         return true;
@@ -304,7 +305,7 @@ final class Nonsense {
     private static void death(LivingDeathEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && !p.level().isClientSide()) {
             unmake(p);
-            if (held(p) == POWER) p.sendSystemMessage(net.minecraft.network.chat.Component.literal("You hear distant booing.").withColor(POWER.color()));
+            if (held(p) == POWER) Voice.WORLD.say("You hear distant booing", "").to(p);
         } else if (e.getSource().getEntity() instanceof ServerPlayer p && held(p) == POWER && d(6) == 1) {
             say(p, e.getEntity().getMaxHealth() >= 40 ? "Somewhere, an audience applauds." : "Somewhere, an audience chuckles.");
         }

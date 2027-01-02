@@ -1,0 +1,271 @@
+{
+ "_doc": "What Keldran says, sells and asks for, laid over folk.json: roles with the same id replace only the parts named here, for Keldrani. docs/PEOPLE.md explains the parts, docs/KELDRAN.md the city.",
+ "family": ["Anvilson", "Ashdown", "Barrow", "Bellows", "Brazier", "Cartwright", "Clinker", "Cobble", "Crag", "Cutler", "Emberton", "Farrier", "Fettle", "Flint", "Grindle", "Hearthstone", "Hobnail", "Ironwright", "Ledger", "Mossop", "Nailor", "Pickering", "Quarrie", "Rivett", "Slate", "Sootheran", "Stonehand", "Tarn", "Tinker", "Whetstone"],
+ "roles": {
+  "resident": {
+   "title": "Keldrani",
+   "about": ["I live on the second terrace. Red shutters. No, further. No, further up.", "My chair is older than me. My chair is DOING better than me.", "I polish, I carry, I mend. In the evening I look down on everybody. It's the terraces."],
+   "tip": ["**Homes are open to everyone.** Come in, warm up, but {-nothing in Keldran can be broken or taken}."],
+   "work": ["Measure under load.", "Warm hands, cold nose.", "Mind the third step."]
+  },
+  "child": {
+   "about": ["I made a gear! It doesn't go on anything. It's just a GEAR.", "I can hear the bell in my tummy.", "I'm not allowed in the mine. I'm not even allowed to LOOK at the mine."],
+   "tip": ["If you roll a carrot down the big stairs, it gets to the square. I tested it."],
+   "work": ["Clang! Clang! I'm a smith!", "You're the goat. No, YOU'RE the goat.", "Up! Down! Up!"]
+  },
+  "guard": {
+   "title": "Watch of the Bell",
+   "about": ["We don't have an army. We have ropes. It turns out you need ropes more often.", "I've carried eleven people down those stairs. And one goat. The goat was heavier."],
+   "tip": ["**No fighting in Keldran.** Nobody can hurt you here, and you can't hurt anyone either.", "Lost? **Ask me for the way** and I'll light up the path."],
+   "work": ["Stairs clear.", "Lamp's full.", "All quiet under the hill."]
+  },
+  "gardener": {
+   "about": ["Potatoes, cabbage, wind, stones. The stones do best."],
+   "tip": ["Take a **hoe** and a bit of water. The rest is stubbornness."],
+   "work": ["Come on, up you get.", "That's a goat. That's a GOAT!"]
+  },
+  "porter": {
+   "title": "Hauler",
+   "about": ["Down with the bars, up with the bread. My legs have opinions."],
+   "tip": ["Carry less than you think you need. {-Everything in your bag can end up on the ground.}"],
+   "work": ["Coming through!", "Bars! Mind your shins!"]
+  },
+  "smith": {
+   "title": "Smith of the Lanes",
+   "about": ["Seven hammers, one good one. I'm not telling you which.", "My mother forged, my son forges. He's better. Don't tell him, he'll want a raise."],
+   "tip": ["I **mend what you're holding**. To make your own gear use the **forge**, then the **anvil**, the **quench basin**, the **finishing wheel** and the **assembly table**."],
+   "work": ["Hot! Hot! Behind you, hot!", "Hold it. Hoooold it. There."]
+  },
+  "baker": {
+   "about": ["Hammer cakes. Flat, hard, stamped. Last for weeks. They've stopped a knife once."],
+   "tip": ["Good food is the cheapest armour. **Never leave a city hungry.**"],
+   "work": ["Fresh! Well, flat!", "Mind the stamp!"],
+   "trades": ["16 minecraft:wheat > 1 silver x10", "1 silver > 7 minecraft:bread x8", "1 silver > 12 minecraft:cookie x6", "2 silver > 3 minecraft:pumpkin_pie x4", "1 silver > 2 eternia:bread_crate x4"]
+  },
+  "greengrocer": {
+   "about": ["Pickled turnip, pickled cabbage, pickled... I forget what that one was. It's pickled now."],
+   "tip": ["The **carrots** are from here. The apples came from Ordel. They were very brave."],
+   "work": ["Turnips! Cheap! Please!"],
+   "trades": ["24 minecraft:potato > 1 silver x8", "24 minecraft:carrot > 1 silver x8", "1 silver > 12 minecraft:baked_potato x8", "1 silver > 8 minecraft:apple x6", "1 silver > 2 eternia:root_crate x6", "1 silver > 2 eternia:garden_crate x4"]
+  },
+  "tailor": {
+   "title": "Wool and Linen",
+   "about": ["Patches are free. The rest of the coat costs money."],
+   "tip": ["Bring me wool, I pay for it."],
+   "work": ["Which knee? Both. Always both."],
+   "trades": ["12 minecraft:white_wool > 1 silver x4", "1 silver > 8 minecraft:red_wool x4", "1 silver > 8 minecraft:orange_wool x4", "1 silver > 4 eternia:patchwork_rug x6", "1 silver > 3 eternia:forge_awning x4", "1 silver > 2 eternia:keldran_banner x4"]
+  },
+  "bookseller": {"about": ["Mostly receipts. But GOOD receipts. This one has a twist."], "tip": ["Ink, paper and patience: that's all **enchanting** is."], "work": ["Sign here. And here. And smile."]},
+  "lampmaker": {
+   "about": ["If you can read this in the dark, you bought it from me."],
+   "tip": ["{-Never carry only one light.} Down there or anywhere."],
+   "work": ["Lit. Lit. Leaky. Lit."],
+   "trades": ["1 silver > 3 eternia:miners_lamp x8", "1 silver > 3 eternia:hanging_miners_lamp x8", "1 silver > 3 eternia:wall_miners_lamp x8", "2 silver > 1 eternia:lamp_rack x3", "1 silver > 8 minecraft:lantern x6"]
+  },
+  "apothecary": {"about": ["For coughs, for burns, and for people who say 'it's nothing'."], "tip": ["Carry one **healing potion** for every hour you mean to stay out."], "work": ["Two sips. TWO."]},
+  "archivist": {
+   "title": "Keeper of the Samples",
+   "about": ["Every rock in here has a name and a birthday."],
+   "tip": ["Touch the good one, then the bad one. **Now you know more than the man who'll sell you one.**"],
+   "work": ["Put it back. Other way round."]
+  },
+  "official": {
+   "title": "Officer of the Assembly",
+   "about": ["I was picked by my street. My street has a long memory."],
+   "tip": ["Anyone may speak in **the Assembly Forge**. Wipe your boots."],
+   "work": ["Seconded.", "Noted. Twice."]
+  },
+  "captain": {"title": "Captain of the Watch", "about": ["Ropes, lamps, people."], "tip": ["**Three rings**: run."], "work": ["Again!"]},
+  "healer": {"about": ["Thumbs, backs, burns."], "tip": ["I close any wound and clear any poison. {+Free for Guild rank F and E.}"], "work": ["Hold still."]},
+  "registrar": {"title": "Guild Registrar", "about": ["Same Guild, more stairs."], "tip": ["Take a quest from the **board**. Come back alive, that's the other half."], "work": ["Next! And shut the door!"]},
+  "innkeeper": {
+   "title": "Innkeeper",
+   "about": ["Beds upstairs, stew downstairs, speeches outside."],
+   "tip": ["A **night's rest** gives back all your Mana and Stamina."],
+   "work": ["Boots by the door!", "Who ordered the quiet table?"]
+  },
+  "banker": {"title": "Teller", "about": ["Same bank, same coins, thicker walls."], "tip": ["**Banked coins stay yours when you die.**"], "work": ["And ten."]},
+  "storyteller": {
+   "title": "Old Miner",
+   "about": ["I dug for twenty years. Now I just talk. It's less dust."],
+   "tip": ["Ask me for **a story**. The one with the bridge makes the haulers cry."],
+   "work": ["So there we were, in the dark...", "And THEN the lamp went out!"]
+  },
+  "cook": {"about": ["Stew."], "tip": ["A **hot meal** heals you for a while."], "work": ["Bowl?"]},
+  "teacher": {
+   "about": ["We learn letters, numbers, and not to lick cold iron. We learnt that last one on Monday."],
+   "tip": ["Every **skill** you use gets better by itself."],
+   "work": ["Who can tell me what went wrong? Lovely. Who can FIX it?"]
+  },
+  "wagoner": {
+   "title": "Wagoner",
+   "about": ["Keldran to Veyr, Veyr to Keldran. Down is quick. Up is a conversation with a horse."],
+   "tip": ["**The ride to Veyr is always free.** Coming up here costs **1 silver** after the first time.", "I go to **Harth** too, down in the forest. First ride free."],
+   "work": ["Brakes! BRAKES!", "Easy. It's only a hill."]
+  },
+  "wheelwright": {
+   "about": ["A wheel's a circle with a job."],
+   "tip": ["{-Listen to your axle.} It tells you before it goes."],
+   "work": ["Round. Round-ish. Round!"],
+   "trades": ["1 silver > 2 eternia:spare_wheel x6", "2 silver > 1 minecraft:saddle x2", "1 silver > 2 minecraft:lead x4", "1 silver > 4 eternia:iron_railing x6", "1 silver > 12 eternia:strapped_timber x8"]
+  },
+  "weigher": {
+   "title": "Keeper of the Scales",
+   "about": ["The scale belongs to everybody. The man standing next to it doesn't."],
+   "tip": ["One weight from here to **Thessa**. I checked. I walked."],
+   "work": ["Off the plate, please.", "Eleven stone, and a cat."]
+  },
+  "miller": {"title": "Miller of the Redbank", "about": ["Mera Stonehand built this wheel. It fell off. She built it again. THAT one stayed."], "tip": ["Bring grain, take flour."], "work": ["Round she goes."]},
+  "mason": {
+   "about": ["Stone doesn't lie. It just waits until you've finished building."],
+   "tip": ["I sell **basalt, shale and clay tiles**, the same this city is built of."],
+   "work": ["Level. LEVEL.", "That'll see us both out."],
+   "trades": ["1 silver > 16 eternia:basalt_ashlar x12", "1 silver > 16 eternia:shale_wall x12", "1 silver > 16 eternia:fieldstone x12", "1 silver > 12 eternia:basalt_steps x8", "1 silver > 8 eternia:basalt_parapet x8", "1 silver > 16 eternia:clay_tiles x12", "1 silver > 12 eternia:clay_tile_slope x12", "1 silver > 8 eternia:clay_tile_ridge x6", "1 silver > 8 eternia:copper_gutter x6", "1 silver > 16 eternia:kiln_brick x8"]
+  },
+  "miner": {
+   "title": "Miner",
+   "about": ["Eight hours down, one hour washing. The hour's the best bit.", "It's quiet down there. Then it isn't. Then it's quiet again."],
+   "tip": ["The way in is behind **the bars**. {-Visitors stay outside.} Good. One less to count."],
+   "work": ["Lamp on, hat on.", "Cart coming!", "Lovely bit of rock, that."]
+  }
+ },
+ "new_roles": {
+  "apprentice": {
+   "title": "Apprentice",
+   "about": ["Year two. I'm allowed to hold the tongs now."],
+   "tip": ["Copy the drawing. Then copy the mistake. Then you know."],
+   "work": ["Is it supposed to be that colour?", "Sorry! Sorry. Sorry!"]
+  },
+  "finisher": {
+   "title": "Finisher",
+   "about": ["I make the last hundred strokes. Nobody sees them. Everybody feels them."],
+   "tip": ["Look at the back of a thing before you buy it."],
+   "work": ["Slower.", "There. Now it's done."],
+   "trades": ["2 silver > 1 eternia:smiths_bench x3", "1 silver > 2 eternia:pattern_board x4", "1 silver > 2 eternia:peg_board x4", "1 silver > 4 eternia:honey_planks x8"]
+  },
+  "carpenter": {
+   "title": "Carpenter",
+   "about": ["A prop has one job. It has to do it every day, in the dark, and nobody claps."],
+   "tip": ["{-Old wood that sings is about to stop.} Walk away from it."],
+   "work": ["Nineteen and a half.", "Hold that. No, UP."],
+   "trades": ["24 minecraft:spruce_log > 1 silver x4", "1 silver > 16 eternia:honey_planks x8", "1 silver > 16 eternia:smoked_planks x8", "1 silver > 12 eternia:strapped_timber x8", "1 silver > 3 eternia:mine_props x4", "1 silver > 12 eternia:smoke_framed_plaster x8", "1 silver > 12 eternia:oxide_framed_plaster x8", "1 silver > 4 eternia:oxide_shutters x6", "1 silver > 4 eternia:amber_shutters x6"]
+  },
+  "waterkeeper": {"title": "Keeper of the Water", "about": ["Six jars a day."], "tip": ["**North is clean.** South is not."], "work": ["Lid on."]},
+  "assayer": {"title": "Assayer", "about": ["I weigh it, I melt a crumb of it, I tell you."], "tip": ["Ask **here** what it's worth, not at the stall."], "work": ["Ninety-one parts."]},
+  "carrier": {
+   "title": "Carrier",
+   "about": ["If it fits on a cart, it goes. If it doesn't, I've got a bigger cart."],
+   "tip": ["Tie it twice."],
+   "work": ["Off by noon!"],
+   "trades": ["1 silver > 4 minecraft:map x6", "1 silver > 3 eternia:cargo_stack x6", "1 silver > 8 eternia:cargo_crate x6", "2 silver > 1 minecraft:compass x3"]
+  },
+  "caretaker": {"title": "Caretaker", "about": ["I keep the names clean."], "tip": ["Sit as long as you like."], "work": ["Evening, everyone."]},
+  "mender": {
+   "title": "Mender",
+   "about": ["It isn't scrap until someone has checked it twice."],
+   "tip": ["{-Don't throw it away.} Bring it here."],
+   "work": ["It LIVES!"],
+   "trades": ["12 minecraft:iron_nugget > 1 copper x8", "2 silver > 1 minecraft:iron_pickaxe x3", "2 silver > 1 minecraft:iron_shovel x3", "2 silver > 1 minecraft:shears x3", "1 silver > 2 eternia:mended_kettle x6", "1 silver > 2 eternia:gear_toy x6", "1 silver > 2 eternia:tool_barrel x4"]
+  },
+  "nailer": {
+   "title": "Rivet Maker",
+   "about": ["A nail is a very small promise. I make nine hundred a day."],
+   "tip": ["Count them when you buy, and **count them in front of me**."],
+   "work": ["Tink. Tink. Tink.", "Eight hundred and ninety... oh no."],
+   "trades": ["8 minecraft:iron_ingot > 2 silver x4", "1 silver > 24 minecraft:iron_nugget x6", "1 silver > 6 minecraft:iron_chain x6", "1 silver > 2 eternia:rivet_keg x6", "2 silver > 1 minecraft:bucket x4"]
+  },
+  "leatherworker": {
+   "title": "Bootmaker",
+   "about": ["Boots. You've got two feet and one life. Think about it."],
+   "tip": ["Bring me **leather**. I'll bring you dry feet."],
+   "work": ["Push. Is that your toe? That's the boot."],
+   "trades": ["8 minecraft:leather > 1 silver x6", "3 silver > 1 minecraft:leather_boots x3", "2 silver > 1 minecraft:leather_helmet x3", "1 silver > 2 eternia:boot_rack x4", "1 silver > 2 eternia:hide_frame x4"]
+  },
+  "grinder": {
+   "title": "Sharpener",
+   "about": ["Give me anything with an edge. Not your voice."],
+   "tip": ["A sharp tool is a **safe** tool. A blunt one slips."],
+   "work": ["Shhhhhhk.", "Mind the sparks. They mind you."],
+   "trades": ["1 silver > 6 minecraft:flint x8", "2 silver > 1 minecraft:grindstone x3", "2 silver > 1 minecraft:iron_axe x3", "2 silver > 1 minecraft:iron_hoe x3"]
+  },
+  "founder": {
+   "title": "Founder",
+   "about": ["You ring first, then you pour. {-Never the other way round.}"],
+   "tip": ["Bring me **raw iron or raw copper**, I pay for both."],
+   "work": ["Ring it!", "Pouring! Stand BACK!"],
+   "trades": ["12 minecraft:raw_iron > 2 silver x6", "16 minecraft:raw_copper > 1 silver x6", "3 silver > 8 minecraft:iron_ingot x4", "1 silver > 10 minecraft:copper_ingot x6", "1 silver > 2 eternia:bar_rack x4", "1 silver > 3 eternia:bar_stack x4", "2 silver > 1 eternia:forge_hearth x3", "2 silver > 1 eternia:great_bellows x3"]
+  },
+  "collier": {
+   "title": "Charcoal Burner",
+   "about": ["You burn wood slowly and don't look away for four days. It's a bit like raising children."],
+   "tip": ["**Charcoal** does everything coal does, and you can make it yourself: just bake a log."],
+   "work": ["Don't lean on that. Too late."],
+   "trades": ["32 minecraft:oak_log > 1 silver x4", "1 silver > 24 minecraft:charcoal x8", "1 silver > 16 minecraft:coal x8", "1 silver > 3 eternia:charcoal_heap x6", "1 silver > 3 eternia:firewood x6"]
+  },
+  "coppersmith": {
+   "title": "Coppersmith",
+   "about": ["Copper goes green. People ask me to stop it. I can't even stop my own hair."],
+   "tip": ["Copper turns **green** outdoors. {+Rub it with honeycomb and it stays red.}"],
+   "work": ["Bong. Bong. BONG. Lovely."],
+   "trades": ["16 minecraft:copper_ingot > 1 silver x6", "1 silver > 2 eternia:mended_kettle x6", "1 silver > 8 eternia:copper_gutter x8", "1 silver > 6 eternia:copper_downpipe x8", "1 silver > 12 minecraft:waxed_cut_copper x6"]
+  }
+ },
+ "news": {
+  "keldran": ["The assembly is **still talking about the Deep Contract**. The stew ran out twice.", "**Rill Bramble** found a whole wagon. In pieces. She's thrilled.", "The **mason on the square** sells basalt and clay tiles. My brother did his whole roof. It only leaks in one place.", "There's a green tip on **Tilda's seed**. The whole kitchen went to look.", "Go up to **the lookout** on the top terrace at sunset. You'll forgive the stairs.", "The bell rang on Tuesday. {+It was the cat.} It's fine. It's always fine.", "**Pella Hollow** is going to read out a name at the next assembly. She's bringing jars.", "The big chimney is the **Assembly Forge**. If you're lost, walk to the smoke.", "A man in a very clean coat asked the way to the lowest gallery. We showed him the way to **Torven**.", "The **wagoner** on the East Track takes you down to Veyr. The brakes are new. One of them."],
+  "always": ["The **Guild board** hangs in the Guild, on the square. Same rank and same raven as in Veyr.", "Put your coins in the **bank** before you leave. {-What you carry can be lost when you die.}", "If you die out there, press **O**. The Guild's dogs fetch your things.", "A bed and a hot meal at **the Quiet Hammer** and you wake up like new.", "If you see a chest where no chest should be, {-kick it first}. Some of them bite.", "{-Never dig straight down.} We've got a whole wall of people who'd say so."],
+  "summer": ["**Summer.** The Fair of Broken Things! Bring something cracked. The best mend wins."],
+  "winter": ["**Winter.** Quiet Embers. The big fires go out early and we read the names. {+Bring a lamp.}"],
+  "spring": ["**Spring.** First Bell! The oldest hoe in town goes to whoever has the worst field. Leta wins every year."],
+  "night": ["Hear that? Nothing. The forges stop at sundown. It's the best part of the day.", "At night you can see every window from the top terrace. Like the hill has its own stars."],
+  "veyr": ["There's a city **in the hills** called **Keldran**. All stairs and smoke. My cousin went for a pan and stayed.", "In Keldran they mend a thing nine times before they buy a new one. **The wagoner** by the south gate goes there.", "They don't have a king in Keldran. They have **twelve benches**, all the same height. Somebody measured."]
+ },
+ "bubbles": ["Measure under load.", "No hand works alone.", "Don't forget what fed the forge.", "Check it twice."],
+ "exchanges": [
+  ["Is it broken?", "It's resting.", "It's in four pieces."],
+  ["Hot today.", "You're standing next to a forge.", "...That'd be it."],
+  ["Nera says it can wait.", "Torven says it can't.", "Oren says it's getting cold."],
+  ["Nice boots.", "Third soles.", "Nice soles."],
+  ["How many stairs is it?", "From where?", "From where I stopped counting."],
+  ["Did the grain come?", "Half of it.", "Which half?"],
+  ["That's my hammer.", "It was in the scrap.", "It was in my HAND."],
+  ["You're from Harth, aren't you?", "How can you tell?", "You said good morning AND meant it."],
+  ["Did you check it twice?", "Twice.", "Check it again."]
+ ],
+ "stories": [
+  ["The Anvil in the Rain", "Year one. Three people and a pile of broken ploughs. **Rusk Flint** had a hammer, **Mera Stonehand** had a wheel, **Alda Moss** had a pot.", "They tell the children he hit the anvil once and every tool in the valley was whole again. {-That's not how it went.} It took nine years. It rained for most of them.", "And every night Alda filled the bowls before anyone could say 'just one more'. {+That's why the kitchen has a seat in the assembly} and the anvil hasn't."],
+  ["Ivara's Spoon", "In the year **24** the blight took the grain. All of it, in a week. The best smiths in the world sat in the best forge in the world, and they were hungry.", "**Ivara Reed** grew turnips. She'd no gift at all. She stood up in the forge with a big spoon and said: 'You can make anything. Make supper.'", "Nobody could. So she took the list, and the keys, and the spoon. One each, two for the little ones. {+Everyone lived.} That's why the streets have six benches, and the makers don't have twelve."],
+  ["The Day the Bell Didn't Ring", "Low gallery, long ago. The prop sang. A boy heard it. First week, no gift, too shy to say a word to anyone.", "He ran up all the same. He couldn't find his voice. So he hit the bell with his own head. {-Out cold.} But it rang.", "Nineteen people walked out behind him. He's got a dent, up here, and he's never paid for a beer since. ...Yes, all right. {+It was me.}"],
+  ["The Biggest Sword", "A man came to the Fair with a sword as long as a house. Took him two years. It took six people to carry it in.", "Next to him sat a girl with a kettle. It'd been her gran's. It had more patches than kettle.", "The judges filled the kettle. It held. Then they asked him to lift the sword. ...{+The kettle won.} The sword's a bench now. You may have sat on it."]
+ ],
+ "favours": [
+  {"id": "k_small_paper", "roles": ["nera_coalwick"], "to": "torven", "coins": 40, "ask": "This is Maela's small contract: one gallery, two years. Take it to **Torven Pike** in the mining office. {-Stand well back} when he reads it.", "reply": "One gallery. One! ...With her own inspectors? And the pump comes FIRST? ...Hm. Tell Nera I'm shouting. Tell her it's a **good** shout."},
+  {"id": "k_who_pays", "roles": ["torven"], "to": "brenn", "coins": 35, "ask": "The company says it pays if the pump fails. Where does it say that? Ask **Brenn Evers**. He reads the small bits for fun.", "reply": "Page eleven. It says they pay 'where reasonable'. Ha! That's a hole you could drive a cart through. Tell him: **no name, no money, no deal.**"},
+  {"id": "k_read_aloud", "roles": ["maela"], "to": "siv", "coins": 30, "ask": "Half my street can't read this thing. **Siv Brindle** can tell me if the drawing is even true. Ask her.", "reply": "The drawing's lovely. The hill isn't shaped like that. {-There's water behind this line.} Somebody knew and drew it straight. Tell Maela to bring this page **first**."},
+  {"id": "k_hammer", "roles": ["derrik"], "to": "janek", "coins": 30, "ask": "A hammer came back. Split. They'll say it was the apprentice. Take the piece to **Janek Reed** and ask him about the iron. Only the iron.", "reply": "Bad from the middle out. You could've given that to a giant or a baby, it'd split. It's {+not the hand}. I'll write it big, so nobody can fold it away."},
+  {"id": "k_teeth", "roles": ["hale"], "to": "derrik", "coins": 25, "ask": "I felt a crack in this bar and nobody believes me. Take it to **Derrik Rusk**. Tell him my teeth itched. {-No, don't tell him that.}", "reply": "...He's right. Hairline, right there. Eighteen years old. Hmph. Tell him it's a good catch. Then tell him the floor needs sweeping."},
+  {"id": "k_stew_first", "roles": ["oren"], "to": "vena", "coins": 25, "ask": "Vena hasn't eaten since the drill. Take this bowl to **Vena Shale** and stay there until it's empty. That's an order from the household bench.", "reply": "I'm not hungry. ...Is that with onions? ...Fine. Tell Oren I ate it. Tell him it was {+nearly} as good as a quiet day."},
+  {"id": "k_pots", "roles": ["oren"], "item": "minecraft:potato", "count": 16, "coins": 35, "ask": "The pot never stops and I'm out of beans, meat and patience. **16 potatoes** and I can stretch it to Sunday.", "thanks": "In they go! Hear that? That's the sound of nobody complaining."},
+  {"id": "k_jars", "roles": ["pella"], "item": "minecraft:glass_bottle", "count": 6, "coins": 35, "ask": "Third pond's gone the wrong colour. I need **6 glass bottles**, clean ones. Somebody's going to have a very bad assembly.", "thanks": "Perfect. This one's for the morning, this one's for the evening, and this one's for {-the rich fellow's nose}."},
+  {"id": "k_redbank", "roles": ["pella"], "to": "nera_coalwick", "coins": 35, "ask": "I've got the name. It's the foundry's drain, and it's not even their fault, the plan's wrong. Show **Nera Coalwick** the jars before she hears it from someone louder.", "reply": "Which drain? ...I signed that plan. Then I'll say so, out loud, tomorrow. **We dig it again, and the city pays.** Thank Pella. She won't like it. Thank her anyway."},
+  {"id": "k_forty_sacks", "roles": ["kerris"], "item": "minecraft:wheat", "count": 32, "coins": 55, "ask": "Forty sacks, I always say. Today I'd take **32 wheat** and sleep for one night.", "thanks": "Look at the board! LOOK at it! ...Forty more, and I'd really be happy."},
+  {"id": "k_nights_lamp", "roles": ["fenn"], "to": "tilda", "coins": 20, "ask": "There's a new name to put up. She liked **Tilda's** flower. Ask the little one if we could have it here for a week.", "reply": "Gerald? For a lady? ...He's only small. But he's brave. {+Tell Fenn yes.} He needs water on Mondays and somebody has to say good night."},
+  {"id": "k_names", "roles": ["fenn"], "item": "minecraft:torch", "count": 8, "coins": 25, "ask": "The lamps are low, and it's a long evening. **8 torches** will do. They don't mind which.", "thanks": "There. Now they can see each other. Thank you. Sit, if you've got a minute."},
+  {"id": "k_gerald", "roles": ["tilda"], "item": "minecraft:bone_meal", "count": 4, "coins": 15, "ask": "Gerald needs better dirt! The good kind! **4 bone meal**! He told me!", "thanks": "He says thank you! He didn't really. He's a plant. But I could TELL."},
+  {"id": "k_wheel", "roles": ["bryn"], "to": "rill", "coins": 35, "ask": "I left a good wheel with Rill for mending. That was in spring. Ask **Rill Bramble** if it's still a wheel.", "reply": "It's BETTER than a wheel! It's a wheel with a drawer in it! ...She wanted just the wheel, didn't she. All right. {+I'll take the drawer out.}"},
+  {"id": "k_scrap", "roles": ["rill"], "item": "minecraft:iron_ingot", "count": 6, "coins": 35, "ask": "I've got a frame, a spring and a dream. I need **6 iron ingots** and I'll have a... I'll know when it's done!", "thanks": "It's a toaster for one bean! Isn't it WONDERFUL?"},
+  {"id": "k_page", "roles": ["edda"], "to": "siv", "coins": 25, "ask": "I wrote down every prop in the low gallery. Forty pages. Would you take them to **Siv Brindle**? {-Please don't say it was both of us.} It was me.", "reply": "Forty pages, no blots, and she found the bad one. Number nineteen. ...Hale had nothing to do with it? Good. **Tell Edda she's got my old desk if she wants it.**"},
+  {"id": "k_straight", "roles": ["edda", "carpenter"], "item": "minecraft:spruce_log", "count": 24, "coins": 40, "ask": "I need **24 spruce logs**. Straight ones. I'll check. Sorry. I always check.", "thanks": "Twenty-four. All straight. I'm going to write that down, because nobody'd believe it."},
+  {"id": "k_young_eyes", "roles": ["janek"], "to": "brenn", "coins": 30, "ask": "One of my three wants to work for the company. Better coin. Ask **Brenn Evers** what I'm allowed to pay. And don't look sad about it, I'm doing that already.", "reply": "Janek wants to pay a learner MORE? By himself? Without being asked? ...Sit down, I need a moment. Tell him yes. I'll find it. It's under 'candles'."},
+  {"id": "k_bell_rope", "roles": ["vena"], "item": "minecraft:string", "count": 8, "coins": 30, "ask": "A rope is only good until it isn't. **8 string**, and I'll sleep better, and so will the bell.", "thanks": "That'll hold. I'll test it. On the cat. {-I'm joking.} The cat tests itself."},
+  {"id": "k_ordel_letter", "roles": ["kora_fern"], "to": "vesna", "coins": 75, "ask": "I learned from **Vesna Coomb** in Ordel. Take her this letter, would you? Wagon to Veyr, then the other wagon. Tell her I still can't do the knot.", "reply": "Kora! She writes like a doctor now, I can't read a word. ...'Forty patients, no deaths, one goat.' Oh, well DONE, girl. Tell her nobody can do the knot."},
+  {"id": "k_tavren_home", "roles": ["nera_coalwick"], "to": "tavren", "coins": 80, "ask": "Our man in Veyr is **Tavren Underhill**. He asks every month if we've sold the hill yet. Take the wagon and tell him: not today.", "reply": "Not today! Ha! That's the best news I've had since the bread. Here, for the road. And tell Nera her chair still squeaks. I can hear it from here."},
+  {"id": "k_tavren_asks", "roles": ["tavren"], "to": "nera_coalwick", "coins": 90, "ask": "You're off to the hills? **The wagoner** by the south gate goes up to Keldran. Tell **Nera Coalwick** that Veyr's bridges need forty hinges, and that I said **please**. That'll scare her.", "reply": "Forty hinges, and he said PLEASE? Is he ill? ...We'll make them. They fed us in the year 30. We don't send a bill for that. We send **good hinges**."},
+  {"id": "k_cold_goat", "roles": ["gardener", "leta"], "item": "minecraft:stick", "count": 16, "coins": 20, "ask": "The goats ate the fence. The FENCE. **16 sticks**, before they find the door.", "thanks": "There. That'll hold them till supper. The fence IS supper."},
+  {"id": "k_coal_run", "roles": ["smith", "nailer", "founder"], "item": "minecraft:coal", "count": 16, "coins": 35, "ask": "Fire's low and the cart's late. **16 coal**, quick, before it goes to sleep on me.", "thanks": "There she goes! Look at that. Beautiful. Stand back. Further."},
+  {"id": "k_boots", "roles": ["miner", "leatherworker"], "item": "minecraft:leather", "count": 4, "coins": 30, "ask": "My left boot's got a mouth. It's laughing at me. **4 leather** and I'll shut it up.", "thanks": "Ha! Who's laughing now? ...Still the boot. But quieter."},
+  {"id": "k_gear", "roles": ["child"], "item": "minecraft:copper_ingot", "count": 1, "coins": 10, "ask": "I'm building a machine! It needs **1 copper ingot**! It does... it's a SURPRISE what it does!", "thanks": "It goes round! That's what it does! It goes ROUND!"},
+  {"id": "k_warm_feet", "roles": ["resident", "innkeeper"], "item": "minecraft:white_wool", "count": 6, "coins": 25, "ask": "The draught comes in under the door and sits on my feet like a cat. **6 white wool**, please.", "thanks": "Ahhh. Toes. I'd forgotten I had ten."},
+  {"id": "k_ink", "roles": ["apprentice", "teacher"], "item": "minecraft:ink_sac", "count": 4, "coins": 30, "ask": "We've drawn everything that can go wrong, and now we're out of ink. **4 ink sacs**. There's a lot more that can go wrong.", "thanks": "Lovely. 'Page ninety: do not lick the anvil.'"},
+  {"id": "k_bandage", "roles": ["healer", "apothecary"], "item": "minecraft:paper", "count": 6, "coins": 25, "ask": "Two thumbs and a toe since breakfast. **6 paper** for the notes, and don't read them.", "thanks": "Thank you. Name? No. **I don't write names.** That's the whole point."}
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "eternia:ungraded_paper",
+    "minecraft:cooked_beef",
+    "minecraft:golden_carrot"
+  ],
+  "result": {
+    "id": "eternia:brain_food",
+    "count": 3
+  }
+}

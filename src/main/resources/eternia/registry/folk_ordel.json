@@ -1,0 +1,280 @@
+{
+ "_doc": "What Ordel says, sells and asks for, laid over folk.json: roles with the same id replace only the parts named here, for Ordelians. docs/PEOPLE.md explains the parts, docs/ORDEL.md the city.",
+ "family": ["Alder", "Barge", "Coomb", "Dabble", "Eddy", "Ferrier", "Gillyweir", "Heron", "Isling", "Kingfisher", "Lock", "Mallard", "Netmender", "Osier", "Puddle", "Reedling", "Sluice", "Towpath", "Underbridge", "Weir", "Withy", "Millpond", "Otterby", "Rushlight", "Sedgwick", "Tidewell", "Marshall", "Oxbow"],
+ "roles": {
+  "resident": {
+   "title": "Ordelian",
+   "about": ["Left bank born, right bank married. We don't talk about which is which.", "My street has flooded four times. My kitchen is upstairs now. You learn.", "I mend, I carry, I complain about the drains. Same as everyone."],
+   "tip": ["**Homes are open to everyone.** Come in and dry off, but {-nothing in Ordel can be broken or taken}.", "The bridge in the middle has the shops on one side and the beds on the other. **You'll want both.**"],
+   "work": ["Is that my coat?", "Mind the puddle.", "Both banks, one river."]
+  },
+  "child": {
+   "about": ["I can skip a stone SIX times. Seven if you're not looking.", "I'm going to be a ferry when I grow up.", "The burnt house isn't scary. I went in. I came out. Very fast."],
+   "tip": ["The big wheel goes round **all day**. We asked it to stop once. It didn't."],
+   "work": ["Paper boats! Ready, steady...", "You're the river, I'm the bridge!", "Can't catch me!"]
+  },
+  "guard": {
+   "title": "River Watch",
+   "about": ["We're the only guards in the world who have to pass a swimming test.", "The hat is steel. It keeps the rain off and it keeps bricks off. Mostly rain."],
+   "tip": ["**No fighting in Ordel.** Nobody can hurt you here, and you can't hurt anyone either.", "Lost? **Ask me for the way** and I'll light up the path."],
+   "work": ["Water's calm.", "Off the parapet, please.", "All dry."]
+  },
+  "farmer": {
+   "about": ["In Veyr the ground is warm. Here it's just WET. Grows better than theirs, though.", "The river gives you a field, and every tenth spring it takes a look at it."],
+   "tip": ["You may **harvest any field in Ordel**, but plant it again for the next one."],
+   "work": ["Come on, up you get.", "Slugs. SLUGS.", "Mud up to here."]
+  },
+  "sailor": {
+   "title": "Bargee",
+   "about": ["Down with flour, up with salt. In between I sit. It's a wonderful job.", "My barge does two miles an hour. Downhill."],
+   "tip": ["Fish bite faster in the **rain**."],
+   "work": ["Push off!", "Low bridge!", "Knots, knots, knots."]
+  },
+  "gardener": {
+   "about": ["Herbs for the clinic, onions for the pot. Don't mix up the beds. We did, once."],
+   "tip": ["Wild plants glow for a moment when they're ripe. **Pick them right then** for a little extra."],
+   "work": ["Drink up, little one.", "That's not a weed. That's a Tuesday."]
+  },
+  "porter": {
+   "title": "Freight Hand",
+   "about": ["Everything here is a sack. Sacks of flour, sacks of salt, sacks of sacks."],
+   "tip": ["Carry less than you think you need. {-Everything in your bag can end up on the ground.}"],
+   "work": ["Coming through!", "Which barge?", "Lift with the knees."]
+  },
+  "healer": {
+   "title": "College Nurse",
+   "about": ["Fresh sheets, clean cups, open windows. The rest is just talent."],
+   "tip": ["I close any wound and clear any poison. {+Free for Guild rank F and E.}"],
+   "work": ["Sleep now.", "Shh. Quietbank."]
+  },
+  "smith": {
+   "title": "Smith of Repair Row",
+   "about": ["My forge is brick, my roof is slate, my bucket is full. I've learned.", "I don't make crowns. I make hinges. Nobody ever got wet because of a missing crown."],
+   "tip": ["Use the **forge**, then the **anvil**, the **quench basin**, the **finishing wheel** and the **assembly table**.", "Worn-out gear? **Hold it and ask me to mend it.**"],
+   "work": ["Hotter!", "Buckets full?", "Clang."]
+  },
+  "banker": {
+   "title": "Ledger Keeper",
+   "about": ["It's the same bank as in Veyr. Same coins, better biscuits."],
+   "tip": ["**Banked coins stay yours when you die.** Carried ones may not. What you paid in in Veyr is here too."],
+   "work": ["Carry the four..."]
+  },
+  "fishmonger": {
+   "about": ["River fish. They're smaller than sea fish, and ruder."],
+   "tip": ["Pufferfish: {-don't}."],
+   "work": ["Trout! Perch! Regret!", "Mind the eel."],
+   "trades": ["8 minecraft:salmon > 1 silver x6", "1 silver > 6 minecraft:cooked_salmon x8", "1 silver > 6 minecraft:cooked_cod x6", "1 silver > 2 eternia:drying_fish_rack x4", "2 silver > 1 minecraft:fishing_rod x3"]
+  },
+  "baker": {
+   "about": ["Rye. It's heavy, it's dark, it keeps for a week. Like my uncle."],
+   "tip": ["Good food is the cheapest armour. **Never leave a city hungry.**"],
+   "work": ["Hot! Hot!", "Bread!"],
+   "trades": ["1 silver > 9 minecraft:bread x8", "2 silver > 3 minecraft:pumpkin_pie x4", "1 silver > 4 minecraft:baked_potato x6", "1 silver > 2 eternia:bread_crate x4", "3 silver > 1 minecraft:cake x2"]
+  },
+  "greengrocer": {
+   "about": ["That onion won a ribbon. You may look at it."],
+   "tip": ["Buy a **pumpkin pie** and somebody cheerful will love you for it."],
+   "work": ["Onions! Leeks!", "Two for a silver!"],
+   "trades": ["24 minecraft:beetroot > 1 silver x4", "20 minecraft:carrot > 1 silver x4", "1 silver > 9 minecraft:apple x6", "1 silver > 12 minecraft:sweet_berries x4", "1 silver > 2 minecraft:pumpkin x4", "1 silver > 2 eternia:garden_crate x4"]
+  },
+  "tailor": {
+   "title": "Oilcloth Tailor",
+   "about": ["Two coats of oil, one of wax, and you could sit in the river. Please don't. People do."],
+   "tip": ["Bring me wool, I pay for it."],
+   "work": ["Arms up.", "Does it drip? It shouldn't drip."],
+   "trades": ["12 minecraft:white_wool > 1 silver x4", "1 silver > 8 minecraft:cyan_wool x4", "1 silver > 8 minecraft:green_wool x4", "1 silver > 3 eternia:oilcloth_awning x4", "4 silver > 1 minecraft:leather_chestplate x2", "2 silver > 1 minecraft:leather_boots x2", "2 silver > 1 minecraft:blue_bed x2"]
+  },
+  "bookseller": {
+   "about": ["Most asked for: 'Drains of the Two Banks', volume three. It's the one with the scandal."],
+   "tip": ["Ink, paper and patience: that's all **enchanting** is."],
+   "work": ["Dry hands, please!"]
+  },
+  "potter": {
+   "title": "Potter of Repair Row",
+   "about": ["The kiln survived the fire. Of course it did. It's the only thing here that was used to it."],
+   "tip": ["Old **pots in the wild** are worth a look inside. {-Some look back.}"],
+   "work": ["Slowly... slowly..."],
+   "trades": ["12 minecraft:clay_ball > 1 silver x6", "1 silver > 2 minecraft:decorated_pot x4", "1 silver > 6 minecraft:flower_pot x4", "1 silver > 16 minecraft:brick x6", "1 silver > 3 eternia:ceramic_plate_stack x4"]
+  },
+  "apothecary": {
+   "about": ["Everything on this shelf was tested on a volunteer. It was me. It's always me."],
+   "tip": ["Carry one **healing potion** for every hour you mean to stay out."],
+   "work": ["Two drops. TWO."],
+   "trades": ["8 minecraft:glass_bottle > 1 silver x6", "3 silver > 1 potion:healing x6", "5 silver > 1 potion:regeneration x3", "4 silver > 1 potion:fire_resistance x3", "4 silver > 1 potion:water_breathing x3", "4 silver > 1 potion:night_vision x3", "2 silver > 2 eternia:silverfern x4", "2 silver > 2 eternia:swiftmint x4"]
+  },
+  "official": {
+   "title": "Officer of the Commons",
+   "about": ["I was elected. Nobody clapped. That's how you know it was fair."],
+   "tip": ["Anyone may read the city's books. **They're in the hall.**"],
+   "work": ["Noted.", "Which bank?"]
+  },
+  "archivist": {
+   "title": "College Scholar",
+   "about": ["I look things up. Then I look them up again."],
+   "tip": ["Open the **Codex** when you don't know something. It usually does."],
+   "work": ["Shh."]
+  },
+  "courtmage": {
+   "title": "College Trainer",
+   "about": ["Small magic, tidy hands."],
+   "tip": ["**One free lesson a day.**"],
+   "work": ["Gently."]
+  },
+  "captain": {
+   "title": "Marshal of the Watch",
+   "about": ["Ropes, boats, ladders."],
+   "tip": ["Three bells: walk **uphill**."],
+   "work": ["Report!"]
+  },
+  "harbourmaster": {
+   "title": "Ferry Master",
+   "about": ["If it floats, it's late."],
+   "tip": ["Fish bite faster in the **rain**."],
+   "work": ["Cast off!"]
+  },
+  "registrar": {
+   "title": "Guild Registrar",
+   "about": ["One Guild, two cities, three stamps."],
+   "tip": ["Take a quest from the **board**."],
+   "work": ["Next!"]
+  },
+  "innkeeper": {
+   "title": "Innkeeper",
+   "about": ["Dry beds."],
+   "tip": ["A **night's rest** gives back all your Mana and Stamina."],
+   "work": ["Supper!"]
+  },
+  "storyteller": {
+   "title": "Storyteller",
+   "about": ["It happened. More or less."],
+   "tip": ["Ask me for **a story**."],
+   "work": ["And then..."]
+  }
+ },
+ "new_roles": {
+  "wagoner": {
+   "title": "Wagoner",
+   "about": ["Veyr to Ordel, Ordel to Veyr. The horses know the way. I'm here for the conversation.", "I've been stuck in every hole on that road. I've named them."],
+   "tip": ["**The first ride to Ordel is free.** After that it's **1 silver**, and friends pay less. The ride back to Veyr is **always free**.", "I drive to **Harth** in the forest too, and up to **Serevan** in the snow. First ride free. The way back always is."],
+   "work": ["Easy, girl.", "All aboard! No? Fine.", "That axle's got a week."],
+   "trades": ["2 silver > 1 minecraft:lead x4", "1 silver > 2 minecraft:hay_block x6", "6 silver > 1 minecraft:saddle x1"]
+  },
+  "miller": {
+   "title": "Miller",
+   "about": ["In goes grain, out comes flour, and in the middle I go deaf."],
+   "tip": ["Bring me **wheat**. I pay well for it."],
+   "work": ["Next sack!", "WHAT?"],
+   "trades": ["12 minecraft:wheat > 1 silver x8", "2 silver > 3 minecraft:hay_block x4", "1 silver > 2 eternia:grain_sacks x4", "2 silver > 1 eternia:millstone x2", "1 silver > 8 minecraft:bread x6"]
+  },
+  "cook": {
+   "title": "Cook",
+   "about": ["It's stew. It's always stew. It's never the SAME stew."],
+   "tip": ["A **hot meal** heals you for a while."],
+   "work": ["Stir, stir.", "Who took my ladle?"]
+  },
+  "seedkeeper": {
+   "title": "Seed Keeper",
+   "about": ["Every seed is a promise in a very small coat."],
+   "tip": ["Plant different things. {-One blight never eats two kinds.}"],
+   "work": ["Dry, dark, labelled."],
+   "trades": ["1 silver > 16 minecraft:wheat_seeds x6", "1 silver > 12 minecraft:beetroot_seeds x4", "1 silver > 4 minecraft:pumpkin_seeds x4", "1 silver > 4 minecraft:melon_seeds x4", "2 silver > 16 minecraft:bone_meal x4", "2 silver > 2 eternia:rainreed x3", "1 silver > 3 eternia:lavender x4", "1 silver > 2 minecraft:oak_sapling x4"]
+  },
+  "wheelwright": {
+   "title": "Wheelwright",
+   "about": ["A wheel is a circle that somebody argued with for three days.", "The First Steward swept this floor when he was nine. Badly."],
+   "tip": ["Look for a **waterwheel** wherever there's a fall in the river. Somebody clever lives there."],
+   "work": ["Round. ROUND.", "Spokes!"],
+   "trades": ["24 minecraft:oak_log > 1 silver x4", "1 silver > 16 minecraft:spruce_planks x6", "1 silver > 8 minecraft:ladder x6", "2 silver > 1 minecraft:iron_axe x2", "1 silver > 8 minecraft:spruce_fence x6"]
+  },
+  "boatwright": {
+   "title": "Boatwright",
+   "about": ["You can't rush a boat. The river checks your work."],
+   "tip": ["A **boat** is the quickest road there is."],
+   "work": ["Tar. More tar.", "Does it float? It WILL float."],
+   "trades": ["1 silver > 1 minecraft:oak_boat x4", "1 silver > 1 minecraft:spruce_boat x4", "3 silver > 1 minecraft:oak_chest_boat x2", "1 silver > 2 eternia:ferry_lantern x6", "1 silver > 2 eternia:hanging_ferry_lantern x6", "1 silver > 3 eternia:mooring_post x4"]
+  },
+  "weigher": {
+   "title": "Weigh Clerk",
+   "about": ["I weigh what you bring. I say the number out loud. People hate it, and they come back because of it."],
+   "tip": ["One weight for everyone. **The scale is free**, just stand on it. Kidding. {-Don't stand on it.}"],
+   "work": ["Nine stone four.", "Next on the scale!"]
+  },
+  "teacher": {
+   "title": "Teacher",
+   "about": ["I have thirty children and one door. I sit in front of the door."],
+   "tip": ["Every **skill** you use gets better by itself. So does reading, I keep telling them."],
+   "work": ["Whose frog is this?", "Eyes on the board.", "No running!"]
+  },
+  "mason": {
+   "title": "Mason",
+   "about": ["Brick by brick. There's no other way. I've looked."],
+   "tip": ["I sell **bricks and slates**, the same this city is built of."],
+   "work": ["Mortar!", "Level... there."],
+   "trades": ["1 silver > 16 eternia:river_brick x12", "1 silver > 16 eternia:old_river_brick x8", "1 silver > 16 eternia:river_slate x12", "1 silver > 16 eternia:river_slate_slope x12", "1 silver > 12 eternia:oak_framed_plaster x8", "1 silver > 12 eternia:river_framed_plaster x8", "1 silver > 12 eternia:moss_framed_plaster x8", "1 silver > 8 eternia:river_brick_parapet x8", "32 minecraft:clay_ball > 2 silver x3"]
+  },
+  "dairymaid": {
+   "title": "Cheesemonger",
+   "about": ["This one's been in the cellar longer than I've been alive. We respect each other."],
+   "tip": ["A bucket of **milk** clears whatever a potion did to you."],
+   "work": ["Curds! Whey!", "Try a corner."],
+   "trades": ["1 silver > 1 minecraft:milk_bucket x4", "1 silver > 3 minecraft:egg x4", "1 silver > 2 minecraft:honey_bottle x4", "4 minecraft:leather > 1 silver x4"]
+  }
+ },
+ "news": {
+  "ordel": ["The Commons kept **Damar Rook** as First Steward. Half the city is pleased. The other half is Sedgeward.", "**Repair Row** is still half canvas. They'd rather build it slowly than build it twice.", "The clinic is **open to strangers**. Just sit down and wait. The chairs are the worst part.", "The **mason in Repair Row** sells the bricks this city is made of. My cousin built an oven out of them.", "The miller pays more for **wheat** than anyone in Veyr. I didn't tell you that.", "**Wagons to Veyr** leave from the wagon house, east of the bridge, next to the inn.", "Rysa read out the stock again: two hundred and six sacks. People clapped. It's a small city.", "Somebody saw a pike as long as a barge under the bridge. It was Ternwick. He's always the one who sees it.", "Go and look at the **mill wheel** from the northern footbridge. I've lived here all my life and I still do.", "Climb up to **High Steps** at sunset. Eat Halla's stew. That's the best evening you can have for ten coppers."],
+  "always": ["The **Guild board** hangs in the Guild, just over the bridge. Same rank and same raven as in Veyr.", "Put your coins in the **bank** before you leave. {-What you carry can be lost when you die.}", "If you die out there, press **O**. The Guild's dogs fetch your things.", "A bed and a hot meal at **the Dry Coat** and you wake up like new.", "If you see a chest where no chest should be, {-kick it first}. Some of them bite.", "Dust that rolls against the wind isn't dust. It's **jackals**, and they want your things."],
+  "summer": ["**Summer.** Everyone's in the river and nobody is at work. It's called an inspection."],
+  "winter": ["**Winter.** The mill freezes, the wheel stops, and Brin walks round like a ghost. {-Dress warm.}"],
+  "spring": ["**Spring.** The low fields are lakes. It's fine. The ducks voted for it."],
+  "night": ["Lanterns on both banks, that's my favourite hour. **Nothing hostile gets into Ordel.**"],
+  "veyr": ["They say there's a second city now, down the river: **Ordel**. Bricks, boats and no king at all.", "**Wagons to Ordel** leave from the stables. The first ride is free, and the clinic there is famous."]
+ },
+ "bubbles": ["Chin up, you're in Ordel.", "Mind the puddle.", "Both banks, one river."],
+ "exchanges": [
+  ["Which side of the river are you from?", "The good one.", "That's what I said."],
+  ["Is it going to rain?", "It IS raining.", "I meant more."],
+  ["Damar says the roof comes first.", "Aven says the drain comes first.", "I say lunch comes first."],
+  ["I found your coat.", "That's not my coat.", "It is now."],
+  ["Two hundred and six sacks!", "It was two hundred and six yesterday.", "Isn't it wonderful?"],
+  ["Did you hear the wheel last night?", "No.", "That's what worries me."],
+  ["They have a King in Veyr.", "What does he do?", "He asks people things.", "We do that for free."],
+  ["My boat sank.", "The new one?", "The new one before that one."],
+  ["How was the ferry?", "Late.", "How late?", "It's yesterday's."],
+  ["Rye or wheat?", "Is that a real question?"],
+  ["Your duck is in my kitchen again.", "He says it's his kitchen."],
+  ["You owe me two coppers.", "It's in the ledger.", "It's in BOTH ledgers."]
+ ],
+ "stories": [
+  ["The Ferry That Asked Nothing", "The year after Avalon fell, people came down out of the snow and stood on the bank. The bridge was gone. The river was wide and black.", "A boatbuilder called **Tern Sallow** had one boat. He rowed all night. He rowed for a week. Somebody asked him what it cost.", "He said: 'The river isn't mine. I'm only going that way anyway.' {+That is the whole law of this city.} The rest is footnotes."],
+  ["Bessa's Table", "There were two camps, one on each bank, and they didn't speak. This side had flour. That side had a pot.", "**Bessa Reed** put the pot in a boat, tied it in the middle of the river and lit a fire under it. {-Nobody could eat unless they rowed.}", "So they rowed. By spring they'd built a bridge, because it's hard to stay angry at someone who passes you the salt."],
+  ["Eleven Lamps", "It was a dry autumn, in 66, and the wind came from the hills. It began in a glue pot. By midnight all of **Repair Row** was burning.", "They made a line from the river, both banks, bucket to bucket. Bakers, clerks, two delegates in their nightshirts. {-They saved the kiln and one wall.}", "In the morning Nell Bower picked up a brick. Then she picked up another. Every year we light **eleven lamps**, and every year a few more of them stand in a window."],
+  ["The Pike Under the Bridge", "My grandfather swore there's a pike under the Broad Crossing as old as the river. It has a ring in its lip and a very low opinion of us.", "Once a rich man wanted to buy the crossing. All of it, stones and water. He leaned over to count the arches.", "{-The pike took his hat, his purse and the contract.} He walked home by the road. And that, my dear, is why **the river belongs to neither bank**: it's the pike's."]
+ ],
+ "favours": [
+  {"id": "o_two_reports", "roles": ["tavia"], "to": "aven", "coins": 35, "ask": "Two reports on the same bridge, and they don't agree. Take my copy to **Aven Mire** and ask which of us can't count.", "reply": "She sent it herself? ...Seven planks. Mine says seven too. It's **Del's** copy that says nine! Tell nobody I smiled."},
+  {"id": "o_blocked_walk", "roles": ["aven"], "to": "del", "coins": 30, "ask": "There's a crate across the public walk by the quay. Been there a week. Tell **Del Rill** I'm counting the days.", "reply": "Counting the days, is she? It's HER crate! Fine, fine. It's moved. I'm moving it. Look at me moving it."},
+  {"id": "o_supply_list", "roles": ["vesna"], "to": "silas", "coins": 35, "ask": "The college says it sent forty bottles. I have thirty-one. Ask **Silas Alder** which of us is wrong, nicely.", "reply": "Forty sent, thirty-one arrived... The carriers count crates, not bottles. I'll walk the last nine over myself. Tell her I'm sorry. No, I will."},
+  {"id": "o_nineteen", "roles": ["meret"], "to": "damar", "coins": 30, "ask": "They're carving a sign with my name on it. **One** name. Tell **Damar Rook** it was nineteen, or there's no sign.", "reply": "Nineteen names? On ONE sign? ...She's right. She's always right. We'll need a longer sign."},
+  {"id": "o_slates", "roles": ["damar", "nell"], "item": "minecraft:brick", "count": 24, "coins": 50, "ask": "Rain's coming and the granary has a hole I could wave through. **24 bricks** would close it.", "thanks": "That's the hole gone. The rain can go and bother Harth."},
+  {"id": "o_two_bids", "roles": ["nell"], "to": "rovan", "coins": 35, "ask": "Two bids for the same roof. One's half the price and has no name on it. Show it to **Rovan Dusk**.", "reply": "No name. No date. And he's spelled 'roof' with three o's. Oh, this is going to be a **lovely** afternoon."},
+  {"id": "o_dry_sacks", "roles": ["rysa"], "item": "minecraft:wheat", "count": 32, "coins": 50, "ask": "Four sacks got damp and I had to say so in front of everybody. **32 wheat** would put the number right.", "thanks": "Two hundred and six again. You have no idea how well I'll sleep."},
+  {"id": "o_serevan", "roles": ["halla"], "to": "rysa", "coins": 35, "ask": "Serevan's pass is snowed in and they've asked for food. Tell **Rysa Fenn** I said yes. {-Then run.}", "reply": "She said WHAT? ...How many mouths? ...All right. Six sacks. But I'm reading it out loud tomorrow, and she can stand next to me."},
+  {"id": "o_onions", "roles": ["halla"], "item": "minecraft:carrot", "count": 16, "coins": 30, "ask": "I can't make soup out of goodwill. **16 carrots**, and I'll do the rest.", "thanks": "Beautiful. In you go. The carrots, not you."},
+  {"id": "o_gerald", "roles": ["jassa"], "item": "minecraft:beetroot", "count": 8, "coins": 30, "ask": "I need to know what grows outside our walls. Well, we have no walls. **8 beetroot** from somewhere else, please.", "thanks": "Look at the colour of that! It's from a dry place, isn't it? I'll plant it next to Gerald."},
+  {"id": "o_seed_letter", "roles": ["jassa"], "to": "nessa", "coins": 70, "ask": "I've written up which wheat likes cold feet. Take it to **Nessa Millstone** in Veyr. She'll pretend she knew.", "reply": "From Ordel? Jassa's handwriting! ...Hm. Hmm! Well, of course I **knew** that. ...Could you ask her to write more?"},
+  {"id": "o_weights", "roles": ["del"], "to": "kess", "coins": 30, "ask": "The Harth carter swears it's ten stone, my scale says nine. I want a hearing. Tell **Kess Varden**.", "reply": "Ten and nine. Then we weigh the sack, the scale **and** the carter. Thursday. Bring nobody who shouts."},
+  {"id": "o_crown_letter", "roles": ["damar"], "to": "ilyan", "coins": 90, "ask": "This is for **King Ilyan**, in his palace in Veyr. It isn't secret. It's about salt. Kings like salt.", "reply": "From Damar? 'Dear neighbour, about the salt'... No greeting, no bow, one number. I like this man. Tell him **yes**."},
+  {"id": "o_envoy", "roles": ["edrin"], "to": "marin", "coins": 70, "ask": "Our envoy in Veyr hasn't had his copies in a month. **Marin Driftwood**. He's in the palace, near the food.", "reply": "Two copies! Of everything! Bless that man. Do you know what they do with paper here? They keep it **once**."},
+  {"id": "o_home_news", "roles": ["marin"], "to": "una", "coins": 70, "ask": "I'm homesick, and I'm too proud to say so. Take the wagon and ask **Una Spindle** in Ordel if my coat is still on the hook.", "reply": "Marin's coat? Third hook. I turn it round every week so it doesn't fade. Tell him the duck says hello."},
+  {"id": "o_two_oars", "roles": ["ternwick"], "to": "edrin", "coins": 30, "ask": "The children asked which oar is real. I said both. Ask **Edrin Hawthorn** what the register says. Quietly.", "reply": "The register says... oh dear. It says 'an oar'. Tell Ternwick that he was right. Tell him {-gently}."},
+  {"id": "o_coat", "roles": ["una"], "to": "bren", "coins": 25, "ask": "Somebody left with the wrong coat. It's **Bren Voss's**. He's out there in a coat with ducks on it. Tell him.", "reply": "Ducks? What ducks? ...Oh. OH. That's why the whole watch has been saluting."},
+  {"id": "o_teeth", "roles": ["brin"], "item": "minecraft:iron_ingot", "count": 10, "coins": 60, "ask": "The wheel lost two teeth. Iron ones. **10 iron ingots** and she'll chew again.", "thanks": "There! Hear that? No? Exactly. That's what good sounds like."},
+  {"id": "o_perch", "roles": ["leth"], "to": "tavia", "coins": 30, "ask": "Three dead perch below the dyers. Tell **Tavia Lockmere**. Tell her I'm not shouting yet.", "reply": "Below the dyers... that drain should be SHUT. Tell Leth he can start shouting. I'll join in."},
+  {"id": "o_open_road", "roles": ["fenrik"], "to": "bren", "coins": 25, "ask": "The marshal wants to know if the upper path is open. It isn't. Tell **Bren Voss**, before he walks it again.", "reply": "Closed? I walked it this morning. ...Was that the river? That was the river."},
+  {"id": "o_sponge", "roles": ["resident", "innkeeper"], "item": "minecraft:clay_ball", "count": 8, "coins": 15, "ask": "The cellar's wet. It's always wet. **8 clay** would stop the worst of it.", "thanks": "Slap, slap, done. See you next spring."},
+  {"id": "o_boatpaper", "roles": ["child"], "item": "minecraft:paper", "count": 6, "coins": 12, "ask": "We're having a paper boat race and we have no paper. **6 paper**! Please! It's an EMERGENCY!", "thanks": "YES! Mine's called Winner. That's so it knows."},
+  {"id": "o_reeds", "roles": ["sailor", "farmer"], "item": "minecraft:sugar_cane", "count": 12, "coins": 25, "ask": "The roof over my stern has a hole in it. **12 sugar cane** would patch it.", "thanks": "Dry as a clerk. Thank you."},
+  {"id": "o_salve", "roles": ["healer", "apothecary"], "item": "eternia:silverfern", "count": 4, "coins": 60, "ask": "We're out of **silverfern** and the fevers don't wait. Could you find **4**?", "thanks": "Four is forty people, if we're careful. We're very careful."},
+  {"id": "o_rope", "roles": ["guard", "sailor"], "item": "minecraft:string", "count": 8, "coins": 25, "ask": "A rope saved two people this spring, and then it snapped. **8 string**, and we'll braid a new one.", "thanks": "That'll hold a horse. We've had to, once."}
+ ]
+}

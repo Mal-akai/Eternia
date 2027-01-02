@@ -1,5 +1,6 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -84,7 +85,7 @@ public final class Starship extends Craft {
         boolean home = l.dimension().equals(Level.OVERWORLD);
         var to = home || l.dimension().equals(Stars.XENAR) ? l.getServer().getLevel(home ? Stars.XENAR : Level.OVERWORLD) : null;
         if (to == null) { setPos(getX(), SKY, getZ()); speed = new Vec3(speed.x, Math.min(0, speed.y), speed.z); return null; }
-        for (var e : getIndirectPassengers()) if (e instanceof ServerPlayer p) p.sendSystemMessage(Emphasis.CHAT.of(home ? "**Xenar**, the world of the Xenari. {-There is no Mana here}, and you weigh **half**. **Climb above the sky** again to go home." : "{+Home.}"));
+        for (var e : getIndirectPassengers()) if (e instanceof ServerPlayer p) Voice.WORLD.say(home ? "Xenar, world of the Xenari" : "Home", home ? "{-There is no Mana here}, and you weigh **half**. **Climb above the sky** again to go home." : "").to(p);
         speed = new Vec3(0, -CLIMB / 2, 0);
         return teleport(new TeleportTransition(to, new Vec3(getX(), ARRIVES, getZ()), Vec3.ZERO, getYRot(), getXRot(), TeleportTransition.PLACE_PORTAL_TICKET));
     }

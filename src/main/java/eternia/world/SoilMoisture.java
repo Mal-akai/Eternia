@@ -14,7 +14,7 @@ final class SoilMoisture {
     static final long INTERVAL=200;
     record Cell(float moisture,long tick){}
     static long key(BlockPos p){return ((long)Math.floorDiv(p.getX(),CELL)<<32)|(Math.floorDiv(p.getZ(),CELL)&0xffffffffL);}
-    static float baseline(ServerLevel l,BlockPos p){return l.getBiome(p).value().getBaseTemperature()>1.2f?.28f:.48f;}
+    static float baseline(ServerLevel l,BlockPos p){return Loaded.biome(l,p).value().getBaseTemperature()>1.2f?.28f:.48f;}
     static float target(ServerLevel l,BlockPos p){
         var c=Disasters.climate(l);
         float base=c==Disasters.Climate.DROUGHT||c==Disasters.Climate.HEATWAVE?.08f:

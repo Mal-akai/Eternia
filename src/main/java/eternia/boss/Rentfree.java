@@ -78,15 +78,18 @@ public final class Rentfree extends Monster implements Animated {
     private float solid = (float) WALLS;
     private double crowd = 1;
     private int moveTicks, wait = 20, angry, calm, far, hunt, graze, since; private long born = -1;
-    private boolean absolute, saved;
+    private boolean absolute;
 
-    public Rentfree(EntityType<? extends Rentfree> type, Level level) { super(type, level); xpReward = 150; setPersistenceRequired(); life.setName(getDisplayName()); }
+    public Rentfree(EntityType<? extends Rentfree> type, Level level) { super(type, level); xpReward = Ladder.xp(Ladder.RENTFREE); setPersistenceRequired(); life.setName(getDisplayName()); }
 
     static AttributeSupplier.Builder attributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, HEALTH).add(Attributes.ATTACK_DAMAGE, ATTACK).add(Attributes.KNOCKBACK_RESISTANCE, 1)
             .add(Attributes.MOVEMENT_SPEED, .3).add(Attributes.FOLLOW_RANGE, SIGHT).add(Attributes.STEP_HEIGHT, 1.6);
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(MOVE, 0); b.define(HOME, 0); }
+    @Override public boolean shouldShowName() { return super.shouldShowName() || !isAggressive() && now() != Move.ARRIVE && isAlive() && !isInvisible(); }
+    @Override public Component getDisplayName() { return Ladder.named(Ladder.RENTFREE, super.getDisplayName()); }
+    @Override public void die(DamageSource source) { boolean was = dead; super.die(source); if (!was && dead && level() instanceof ServerLevel w) Ladder.pay(w, this, "rentfree", "Rentfree", Ladder.RENTFREE, fighters, source); }
     Move now() { return Move.values()[Mth.clamp(entityData.get(MOVE), 0, Move.values().length - 1)]; }
     void begin(Move m) { entityData.set(MOVE, m.ordinal()); moveTicks = 0; }
     Home home() { return Home.of(entityData.get(HOME)); }
@@ -150,7 +153,7 @@ public final class Rentfree extends Monster implements Animated {
         if (by == this || !Home.fair(by)) return;
         if (angry <= 0 && getTarget() == null && level() instanceof ServerLevel w) {
             for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < SIGHT * SIGHT) {
-                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("The House Hunter").withStyle(ChatFormatting.GOLD)));
+                p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("Level " + Ladder.RENTFREE + ": The House Hunter").withStyle(ChatFormatting.GOLD)));
                 p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("RENTFREE").withStyle(ChatFormatting.RED)));
             }
         }
@@ -171,7 +174,7 @@ public final class Rentfree extends Monster implements Animated {
     @Override protected void customServerAiStep(ServerLevel w) {
         super.customServerAiStep(w);
         if (born < 0) born = w.getGameTime();
-        if (saved && w.getGameTime() - born > STAYS && getTarget() == null) { discard(); return; }
+        if (w.getGameTime() - born > STAYS && getTarget() == null) { discard(); return; }
         if (den == null) den = position();
         setAirSupply(getMaxAirSupply());
         if (solid <= 0) evict(w);                  // something took its walls down without a blow
@@ -186,9 +189,9 @@ public final class Rentfree extends Monster implements Animated {
         setYHeadRot(getYRot());
     }
     private void bars() {
-        boolean on = getTarget() != null || now() == Move.EVICTED; life.setVisible(on); walls.setVisible(on && home() != Home.NONE);
+        boolean on = getTarget() != null || now() == Move.EVICTED; setAggressive(on); life.setVisible(on); walls.setVisible(on && home() != Home.NONE);
         life.setProgress(Mth.clamp(getHealth() / getMaxHealth(), 0, 1)); walls.setProgress(Mth.clamp(solid / strength(), 0, 1));
-        life.setName(home() != Home.NONE ? getType().getDescription() : Component.literal(now() == Move.EVICTED ? "Homeless! Hit it now!" : wanted != null ? "Smash the house it runs for!" : "Rentfree, homeless"));
+        life.setName(home() != Home.NONE ? Ladder.named(Ladder.RENTFREE, getType().getDescription()) : Component.literal(now() == Move.EVICTED ? "Homeless! Hit it now!" : wanted != null ? "Smash the house it runs for!" : "Rentfree, homeless"));
         walls.setName(Component.literal("Its " + home().title.toLowerCase(java.util.Locale.ROOT) + ": break it"));
     }
     private void choose(ServerLevel w) {
@@ -398,6 +401,6 @@ public final class Rentfree extends Monster implements Animated {
         super.addAdditionalSaveData(out); out.putInt("Home", home().ordinal()); out.putFloat("Walls", solid); out.putDouble("Crowd", crowd); out.putLong("Born", born);
     }
     @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
-        super.readAdditionalSaveData(in); saved = true; crowd = in.getDoubleOr("Crowd", 1); home(Home.of(in.getIntOr("Home", 1))); solid = in.getFloatOr("Walls", (float) WALLS); born = in.getLongOr("Born", -1);
+        super.readAdditionalSaveData(in); crowd = in.getDoubleOr("Crowd", 1); home(Home.of(in.getIntOr("Home", 1))); solid = in.getFloatOr("Walls", (float) WALLS); born = in.getLongOr("Born", -1);
     }
 }

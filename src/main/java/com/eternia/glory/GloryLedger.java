@@ -16,7 +16,6 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -42,6 +41,14 @@ public final class GloryLedger extends SavedData {
 
    public static GloryLedger get(MinecraftServer server) {
       return (GloryLedger)server.getDataStorage().computeIfAbsent(TYPE);
+   }
+
+   /**
+    * The game saves a player's carried coins the moment they leave, but the bank only every few minutes. A crash in between
+    * would give back what was already taken out, or lose what was just put in, so the bank is written now too.
+    */
+   public static void onLogout(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent event) {
+      if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) p.level().getServer().getDataStorage().scheduleSave();
    }
 
    public static GloryLedger load(CompoundTag tag, Provider registries) {
@@ -473,28 +480,12 @@ public final class GloryLedger extends SavedData {
                total = total.add(r.total());
             }
 
-            player.sendSystemMessage(Component.literal("§6✦ §eDivine Treasury: §aYou received " + total.toString() + " Glory while offline!"));
             int visible = Math.min(5, receipts.size());
-
-            for (int i = 0; i < visible; i++) {
-               GloryLedger.Receipt receipt = receipts.get(i);
-               player.sendSystemMessage(
-                  Component.literal(
-                     "§6✦ §e"
-                        + receipt.name()
-                        + ": §f"
-                        + receipt.total()
-                        + " Glory"
-                        + (receipt.transfers() > 1L ? " (" + receipt.transfers() + " transfers)" : "")
-                  )
-               );
-            }
-
-            if (receipts.size() > visible) {
-               player.sendSystemMessage(Component.literal("§7And " + (receipts.size() - visible) + " other sender(s)."));
-            }
-
-            player.sendSystemMessage(Component.literal("§6✦ §eCurrent balance: §f" + ledger.balance(player.getUUID())));
+            StringBuilder list = new StringBuilder();
+            for (GloryLedger.Receipt r : receipts.subList(0, visible))
+               list.append("**").append(r.name()).append("**: ").append(r.total()).append(r.transfers() > 1L ? " in " + r.transfers() + " gifts" : "").append("\n");
+            if (receipts.size() > visible) list.append("And ").append(receipts.size() - visible).append(" more.\n");
+            eternia.text.Voice.COIN.say("+" + total + " Glory while you were away", list + "You have {+" + ledger.balance(player.getUUID()) + "} now.").from("Divine Treasury").to(player);
          }
       }
    }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:feather",
+    "minecraft:ink_sac",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "eternia:strongly_worded_letter",
+    "count": 1
+  }
+}

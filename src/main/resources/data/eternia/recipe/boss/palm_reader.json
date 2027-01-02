@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " CL",
+    " PC",
+    "P  "
+  ],
+  "key": {
+    "C": "eternia:stubborn_coconut",
+    "L": "#minecraft:leaves",
+    "P": "minecraft:jungle_log"
+  },
+  "result": {
+    "id": "eternia:palm_reader",
+    "count": 1
+  }
+}

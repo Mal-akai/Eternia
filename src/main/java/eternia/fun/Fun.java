@@ -186,7 +186,7 @@ public final class Fun {
             // In view first; anywhere around the player if that fails.
             double turn = Math.toRadians(p.getYRot() + (p.getRandom().nextDouble() - .5) * (i < 12 ? 70 : 360)), far1 = near + p.getRandom().nextDouble() * (far - near);
             int x = (int) Math.floor(p.getX() - Math.sin(turn) * far1), z = (int) Math.floor(p.getZ() + Math.cos(turn) * far1);
-            if (!l.hasChunk(x >> 4, z >> 4)) continue;
+            if (!eternia.world.Loaded.chunk(l, x >> 4, z >> 4)) continue;
             var at = new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z);
             var below = l.getBlockState(at.below());
             if (Math.abs(at.getY() - p.getY()) <= 8 && below.getFluidState().isEmpty() && below.isFaceSturdy(l, at.below(), net.minecraft.core.Direction.UP)) return at;
@@ -222,6 +222,10 @@ public final class Fun {
     }
 
     /** Big words on the player's screen. */
+    public static Item minikin(String kind) { return MINIKIN_ITEMS.get(kind).get(); }
+    /** Something nice from above, or a golden pig to chase, near this player (eternia.admin events). */
+    public static boolean present(ServerPlayer p) { return Present.send(p, false); }
+    public static boolean goldie(ServerPlayer p) { return Goldie.send(p); }
     public static void cheer(ServerPlayer p, String title, String line, int color) { if (p.connection != null) PacketDistributor.sendToPlayer(p, new Cheer(title, line, color)); }
 
     // ---- commands ---------------------------------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 package eternia.soulbind;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.text.Emphasis;
 import java.util.ArrayList;
@@ -122,11 +123,11 @@ public final class Bonds extends SavedData {
     static void show(ServerPlayer p) {
         var mine = mine(p);
         tell(p, "**Your soul holds " + mine.size() + " of " + slots(p) + " things.**" + (mine.isEmpty() ? " Use an item a lot and {+repair it 3 times} to give it a soul. Then right-click a **soul campfire** with **4 lit candles** around it." : ""));
-        for (var e : mine) p.sendSystemMessage(Emphasis.CHAT.of("**" + e.getValue().what + "** ").append(button("[LET GO]", "/soulbound release " + e.getKey())));
+        for (var e : mine) Voice.SOUL.say(e.getValue().what, "").from("Bound to your soul").button("LET GO", "/soulbound release " + e.getKey()).to(p);
     }
     static boolean ask(ServerPlayer p, UUID id) {
         if (!p.getUUID().equals(owner(p.level().getServer(), id))) return false;
-        p.sendSystemMessage(Emphasis.CHAT.of("Let go of **" + of(p.level().getServer()).bonds.get(id).what + "**? {-Others can loot it then.} ").append(button("[YES, LET GO]", "/soulbound release " + id + " yes")));
+        Voice.SOUL.say("Let go of it?", "**" + of(p.level().getServer()).bonds.get(id).what + "** will feel it. {-Others can loot it then.}").button("YES, LET GO", "/soulbound release " + id + " yes").to(p);
         return true;
     }
     private static Component button(String text, String command) { return Component.literal(text).withStyle(x -> x.withColor(0xff7a6b).withBold(true).withClickEvent(new ClickEvent.RunCommand(command))); }
@@ -247,5 +248,5 @@ public final class Bonds extends SavedData {
             p.level().playSound(null, p.blockPosition(), SoundEvents.TRIDENT_RETURN, net.minecraft.sounds.SoundSource.PLAYERS, 1, .8f);
         }
     }
-    static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    static void tell(ServerPlayer p, String text) { Voice.SOUL.line(text).to(p); }
 }

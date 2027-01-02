@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bricks",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "eternia:chalk_brick",
+    "count": 1
+  }
+}

@@ -127,7 +127,7 @@ public final class BreathView {
             mouth = mouth.add(end.subtract(mouth).normalize().scale(.4 * d.getScale()));     // just clear of the teeth
             BreathDraw.submit(event.getSubmitNodeCollector(), event.getPoseStack(), new BreathDraw.Shot(t.style, mouth.subtract(camera), end.subtract(camera),
                 d.getScale(), (float) mouth.distanceTo(d.getEyePosition(part)), (float) range(d), charge, t.fire < 0 ? -1 : t.fire + part, t.over < 0 ? -1 : t.over + part, t.blocked, t.seed));
-            if (eternia.dev.Smoke.ACTIVE && !reported && t.fire > 4) { reported = true; eternia.dev.Smoke.LOG.info("Eternia smoke: drew a dragon breath ({})", t.style.key()); }
+            if (eternia.dev.Smoke.ACTIVE && !reported && t.fire > 4) { reported = BreathTest.drawn = true; eternia.dev.Smoke.LOG.info("Eternia smoke: drew a dragon breath ({})", t.style.key()); }
         }
     }
 

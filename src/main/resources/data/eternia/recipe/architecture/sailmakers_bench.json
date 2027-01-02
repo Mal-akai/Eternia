@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "eternia:sailcloth",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:sailmakers_bench",
+    "count": 1
+  }
+}

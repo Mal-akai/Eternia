@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "eternia:black_truffle",
+    "minecraft:brown_mushroom",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "eternia:truffle_stew",
+    "count": 1
+  }
+}

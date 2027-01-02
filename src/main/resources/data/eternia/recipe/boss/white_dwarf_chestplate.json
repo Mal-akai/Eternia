@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:beard_of_light",
+    "S": "eternia:dense_matter",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:white_dwarf_chestplate",
+    "count": 1
+  }
+}

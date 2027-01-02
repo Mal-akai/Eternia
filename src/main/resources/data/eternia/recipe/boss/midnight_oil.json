@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " V ",
+    "GWG",
+    " G "
+  ],
+  "key": {
+    "V": "eternia:velvet_wick",
+    "G": "minecraft:glass",
+    "W": "eternia:vintage_wax"
+  },
+  "result": {
+    "id": "eternia:midnight_oil",
+    "count": 1
+  }
+}

@@ -58,6 +58,11 @@ public final class DisasterTest {
             for (int i = 0; i < 100; i++) Volcanoes.harden(l, lopsided.lake, 40);
         }
 
+        // Land that is not made yet: the seasons leave it alone, and its climate is known without making it.
+        var unmade = new BlockPos(c.getX() + 60000, 80, c.getZ());
+        Seasons.column(l, st, unmade, true); Seasons.temperature(l, unmade); SoilMoisture.baseline(l, unmade);
+        if (!Loaded.at(l, c) || Loaded.column(l, unmade)) wrong.add("the seasons made land nobody has been to");
+
         BlockPos summit = Disasters.summit(l, c, 12);
         var s = Volcanoes.wake(l, summit, 4, 100, true);
         if (s == null || !s.active) wrong.add("the mountain did not wake");

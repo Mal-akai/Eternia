@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:terracotta",
+    "minecraft:brick",
+    "minecraft:flint"
+  ],
+  "result": {
+    "id": "eternia:clay_tiles",
+    "count": 2
+  }
+}

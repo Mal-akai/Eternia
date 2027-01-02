@@ -356,6 +356,8 @@ First visit should introduce Veyr through the Beacon, signs, market, Guild and o
 
 ## 13. Player progression and future simulation
 
+> **Decision by GOD/Noxys, 31 Dec 2026:** in the game, Veyr stays an NPC city. No player becomes its ruler or Head of a house; Steward and Noble are the top. Players rule cities of their own. Where this document says otherwise (here, and Ilyan being replaced by a player), this decision wins.
+
 A possible progression is Resident/visitor → recognized civic contributor → citizen and optional House member → civic noble → elected representative or House Head → eligible candidate → monarch. The order can differ; nobility and house membership are separate civic facts, not skill levels. A player may remain an independent fisherman, smith, adventurer or merchant and participate in society without chasing office.
 
 Future world state should distinguish identity from office, and separate citizens, house membership, civic merit, eligible voters, government, laws, treasury, trade, infrastructure and disputes. NPC actors must have interests and limited resources, and should not blindly vote for powerful players. Repeatedly delegating to friends, exploits or merely adoring the monarch cannot buy franchise. The player can found another nation and choose its institutions rather than automatically copying Veyr.

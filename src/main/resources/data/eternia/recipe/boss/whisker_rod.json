@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  S",
+    " SW",
+    "S W"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "W": "eternia:gulpepper_whisker"
+  },
+  "result": {
+    "id": "eternia:whisker_rod",
+    "count": 1
+  }
+}

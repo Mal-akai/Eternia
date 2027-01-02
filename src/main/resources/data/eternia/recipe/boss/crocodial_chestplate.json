@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:handbag_leather",
+    "S": "eternia:stopped_cog",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:crocodial_chestplate",
+    "count": 1
+  }
+}

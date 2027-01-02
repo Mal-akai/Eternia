@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A B",
+    "ABA",
+    "BAB"
+  ],
+  "key": {
+    "A": "eternia:aurora_fur",
+    "B": "eternia:boris_fur"
+  },
+  "result": {
+    "id": "eternia:shared_scarf",
+    "count": 1
+  }
+}

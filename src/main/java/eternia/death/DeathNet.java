@@ -34,7 +34,7 @@ final class DeathNet {
     }
 
     /** The zone the player is in now. */
-    static final int NO_BODY = 3;
+    static final int NO_BODY = 3, GAVE_UP = 8;
     record Here(int zone) implements CustomPacketPayload {
         static final Type<Here> TYPE = new Type<>(Death.id("death_zone"));
         static final StreamCodec<RegistryFriendlyByteBuf, Here> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Here::zone, Here::new);

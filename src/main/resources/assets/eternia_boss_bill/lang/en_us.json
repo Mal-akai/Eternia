@@ -1,0 +1,14 @@
+{
+  "entity.eternia.bill": "Bill",
+  "entity.eternia.bill_parcel": "Parcel",
+  "item.eternia.return_to_sender": "Return to Sender",
+  "item.eternia.letter_opener": "Letter Opener",
+  "item.eternia.final_notice": "Final Notice",
+  "item.eternia.postage_feather": "Postage Feather",
+  "item.eternia.golden_stamp": "Golden Stamp",
+  "item.eternia.red_tape": "Red Tape",
+  "item.eternia.bill_helmet": "Postman's Cap",
+  "item.eternia.bill_chestplate": "Delivery Coat",
+  "item.eternia.bill_leggings": "Rainy Trousers",
+  "item.eternia.bill_boots": "Webbed Boots"
+}

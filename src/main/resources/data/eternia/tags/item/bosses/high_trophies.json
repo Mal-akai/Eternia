@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "eternia:soul_wick",
+    "eternia:mirror_shard",
+    "eternia:brass_tumbler",
+    "eternia:crown_gilt",
+    "eternia:thunder_core",
+    "eternia:wind_rose",
+    "eternia:lamp_heart",
+    "eternia:static_heart",
+    "eternia:loaded_dice",
+    "eternia:spare_second",
+    "eternia:golden_stamp",
+    "eternia:missing_king",
+    "eternia:cracked_clapper",
+    "eternia:second_best_hat",
+    "eternia:golden_record",
+    "eternia:unsold_painting",
+    "eternia:lost_nightcap",
+    "eternia:cliffhanger",
+    "eternia:painted_smile",
+    "eternia:paper_crown",
+    "eternia:eternal_flame",
+    "eternia:golden_gavel",
+    "eternia:jesters_bell",
+    "eternia:golden_capstone",
+    "eternia:crown_of_thunder"
+  ]
+}

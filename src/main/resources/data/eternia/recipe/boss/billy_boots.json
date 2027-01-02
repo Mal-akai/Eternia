@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:giant_denim",
+    "S": "eternia:piece_of_the_hill"
+  },
+  "result": {
+    "id": "eternia:billy_boots",
+    "count": 1
+  }
+}

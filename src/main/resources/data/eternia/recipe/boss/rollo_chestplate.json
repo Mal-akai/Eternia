@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:polished_shell",
+    "S": "eternia:well_rolled_clay",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:rollo_chestplate",
+    "count": 1
+  }
+}

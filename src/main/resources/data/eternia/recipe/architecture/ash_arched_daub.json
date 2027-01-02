@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cream_daub",
+    "minecraft:birch_planks",
+    "minecraft:birch_slab"
+  ],
+  "result": {
+    "id": "eternia:ash_arched_daub",
+    "count": 2
+  }
+}

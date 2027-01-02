@@ -1,5 +1,6 @@
 package eternia.artisans;
 
+import eternia.text.Voice;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.minecraft.commands.CommandSourceStack;
@@ -43,7 +44,7 @@ final class AdminCore {
                 var p=EntityArgument.getPlayer(c,"player");var d=Meditation.journal(p);
                 if(!Tao.unseal(d)){c.getSource().sendFailure(Component.literal("That soul is not sealed"));return 0;}
                 Meditation.get(p).setDirty();Body.apply(p,d);Energy.sync(p);
-                p.sendSystemMessage(Component.literal("SYSTEMUS • The seal on your soul lifts. Your Tao may grow again.").withColor(0xffce71));
+                Voice.SYSTEMUS.say("Seal lifted", "Your **Tao may grow again**. Don't make me regret it.").to(p);
                 return inspect(c.getSource(),p);
             })))
             // The real thing: /eternia admin ascend ready <player> gives what it takes, /eternia admin ascend now <player> does it.

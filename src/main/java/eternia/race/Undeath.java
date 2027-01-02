@@ -1,5 +1,6 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.evolution.Step;
 import eternia.text.Emphasis;
@@ -99,7 +100,7 @@ public final class Undeath {
         return mine;
     }
 
-    private static void tell(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text).withStyle(ChatFormatting.DARK_GREEN)); }
+    private static void tell(ServerPlayer p, String text) { Voice.SOUL.line(text).to(p); }
 
     // ---- turning -----------------------------------------------------------------------------------------------
 
@@ -149,13 +150,13 @@ public final class Undeath {
         switch (race) {
             case GHOUL -> {
                 tell(p, was.equals(SKELETON) ? "Flesh closes over your bones. You are a **ghoul** again." : "The infection took you. You rise as a **ghoul**.");
-                p.sendSystemMessage(Emphasis.CHAT.of("{+Undead leave you alone}, and your bare claws {+weaken living foes}.\n{-Only meat and kills feed you.} " + (int) days() + " days without and you rot to bone.\n**Human again:** Weakness and a **golden apple**, or take " + needed(p) + " Tao from your kills and **sleep**.").withStyle(ChatFormatting.GRAY));
+                Voice.SOUL.say("Life as a ghoul", "{+Undead leave you alone}, and your bare claws {+weaken living foes}.\n{-Only meat and kills feed you.} " + (int) days() + " days without and you rot to bone.\n**Human again:** Weakness and a **golden apple**, or take " + needed(p) + " Tao from your kills and **sleep**.").to(p);
             }
             case SKELETON -> {
                 tell(p, "The last of your flesh falls away. You are a **skeleton**.");
-                p.sendSystemMessage(Emphasis.CHAT.of("{+You never hunger}, and your {+arrows hit harder}.\n{-You are frail, and sunlight burns you} without a **helmet**.\n**Flesh again:** any **Regeneration**.").withStyle(ChatFormatting.GRAY));
+                Voice.SOUL.say("Life as a skeleton", "{+You never hunger}, and your {+arrows hit harder}.\n{-You are frail, and sunlight burns you} without a **helmet**.\n**Flesh again:** any **Regeneration**.").to(p);
             }
-            default -> p.sendSystemMessage(Emphasis.CHAT.of(undead(was) ? "Your heart beats. You are **" + Birth.name(race) + "** again." : "You are **" + Birth.name(race) + "**.").withStyle(ChatFormatting.GOLD));
+            default -> Voice.SOUL.say(undead(was) ? "Your heart beats" : "You feel new", "You are **" + Birth.name(race) + "**" + (undead(was) ? " again." : ".")).to(p);
         }
     }
 
@@ -240,6 +241,7 @@ public final class Undeath {
 
     /** Burns like a skeleton: under open sky by day, unless something covers its head. */
     static void sun(ServerPlayer p) {
+        if (eternia.unique.Uniques.shaded(p)) return;
         var l = p.level();
         if (!l.environmentAttributes().getValue(EnvironmentAttributes.MONSTERS_BURN, p.position())) return;
         float light = p.getLightLevelDependentMagicValue();

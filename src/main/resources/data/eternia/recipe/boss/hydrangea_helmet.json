@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:hydra_vine",
+    "S": "eternia:two_for_one_bud",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:hydrangea_helmet",
+    "count": 1
+  }
+}

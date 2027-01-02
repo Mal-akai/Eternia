@@ -1,12 +1,11 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.dragonkind.DragonHeart;
 import eternia.dragonkind.TaoAffinity;
 import eternia.evolution.Step;
-import eternia.text.Emphasis;
 import java.util.List;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -33,7 +32,8 @@ public final class DragonBlood {
     public static final String LIZARDFOLK = "lizardfolk";
     private static final String DRAGON = "dragon";
     /** Journal keys: hearts eaten, how much of that has turned them, hearts by kind, and the last kind eaten. */
-    private static final String EATEN = "dragonHearts", TURNED = "dragonTurned", KINDS = "dragonKinds", LAST = "dragonLast";
+    private static final String EATEN = "dragonHearts", TURNED = "dragonTurned", KINDS = "dragonKinds";
+    static final String LAST = "dragonLast";
     /** Scales show after this many hearts. The whole change takes three Minecraft days of play. */
     static final double SCALES = 2.5, PER_SECOND = 8 / 3600.0;
     /** A finished change leaves this many times the mana. */
@@ -96,10 +96,10 @@ public final class DragonBlood {
         // The first sign comes at once.
         if (eaten == 0) { j.putDouble(TURNED, .5); say(p, "{+Your mana explodes, and it keeps growing.} The heart is still beating, inside you."); burst(p); }
         PlayerPoints.save(p);
-        p.sendSystemMessage(Emphasis.CHAT.of(now >= full() ? "**The dragon's magic has taken hold.** You will become a {+half-dragon}." : "Dragon hearts: **" + now + " of " + full() + "**. Eat more to go further.").withStyle(ChatFormatting.GRAY));
+        Voice.SOUL.say(now >= full() ? "The dragon's magic takes hold" : "It beats beside your own", now >= full() ? "You will become a {+half-dragon}." : "Dragon hearts eaten: **" + now + " of " + full() + "**. Eat more to go further.").to(p);
     }
 
-    private static void say(ServerPlayer p, String text) { p.sendSystemMessage(Emphasis.CHAT.of(text)); }
+    private static void say(ServerPlayer p, String text) { Voice.SOUL.line(text).to(p); }
     private static void burst(ServerPlayer p) {
         var l = (ServerLevel) p.level();
         l.sendParticles(ParticleTypes.ENCHANT, p.getX(), p.getY() + 1, p.getZ(), 60, .4, .8, .4, .6);

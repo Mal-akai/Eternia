@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:tnt",
+    "minecraft:tnt_minecart",
+    "minecraft:pufferfish",
+    "minecraft:poisonous_potato",
+    "minecraft:spider_eye",
+    "minecraft:fermented_spider_eye",
+    "minecraft:rotten_flesh",
+    "minecraft:magma_block",
+    "minecraft:gunpowder",
+    "minecraft:fire_charge",
+    "minecraft:wither_rose",
+    "minecraft:lava_bucket",
+    "minecraft:blaze_powder"
+  ]
+}

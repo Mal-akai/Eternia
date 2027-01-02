@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:regrowing_scale",
+    "S": "eternia:knotted_neck",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:head_count_helmet",
+    "count": 1
+  }
+}

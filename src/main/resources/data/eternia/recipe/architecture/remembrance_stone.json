@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:hewn_pass_stone",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "eternia:remembrance_stone",
+    "count": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:stubborn_hide",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:sugar",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "eternia:humble_pie",
+    "count": 2
+  }
+}

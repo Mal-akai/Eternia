@@ -1,5 +1,6 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.power.Status;
 import eternia.progress.Ability;
@@ -169,7 +170,7 @@ public final class Legends {
         };
     }
 
-    private static void say(ServerPlayer p, String s) { p.sendSystemMessage(Emphasis.CHAT.of(s)); }
+    private static void say(ServerPlayer p, String s) { Voice.SOUL.line(s).to(p); }
     private static void tell(LivingEntity e, String s) { if (e instanceof ServerPlayer q) say(q, s); }
     /** The kind's own colour, rising around somebody. */
     static void glow(ServerPlayer p, LivingEntity at, SoundEvent sound, float pitch) {
@@ -356,7 +357,7 @@ public final class Legends {
         }
         if (near(p, 12).isEmpty()) return Demon.refuse(p, "No one is here to look down on.");
         glow(p, p, SoundEvents.RAVAGER_ROAR, 1.3f);
-        say(p, "**" + big + "** stronger foes {+suppressed for " + ticks / 20 + " seconds}, **" + small + "** weaker ones froze.");
+        say(p, "**" + big + "** stronger " + (big == 1 ? "foe is" : "foes are") + " {+suppressed for " + ticks / 20 + " seconds}, **" + small + "** weaker froze on the spot.");
         return true;
     }
 
@@ -440,7 +441,7 @@ public final class Legends {
         p.getFoodData().eat(2 + 2 * effects, .6f);
         if (spirit > 0) Demon.feed(p, spirit / 2);
         glow(p, t, SoundEvents.PLAYER_BURP, .7f);
-        say(p, "**BURP.** You ate **" + effects + "** effects, **" + mana + "** Mana and **" + spirit + "** Tao.");
+        say(p, "**BURP.** You ate **" + effects + "** effect" + (effects == 1 ? "" : "s") + ", **" + mana + "** Mana and **" + spirit + "** Tao.");
         return true;
     }
 

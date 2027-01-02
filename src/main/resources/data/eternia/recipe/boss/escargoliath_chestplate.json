@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:spiral_shell",
+    "S": "eternia:doom_slime",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:escargoliath_chestplate",
+    "count": 1
+  }
+}

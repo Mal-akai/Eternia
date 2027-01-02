@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:tool_barrel",
+    "count": 2
+  }
+}

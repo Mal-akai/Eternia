@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:silt_scale",
+    "minecraft:mud"
+  ],
+  "result": {
+    "id": "eternia:mud_mask",
+    "count": 2
+  }
+}

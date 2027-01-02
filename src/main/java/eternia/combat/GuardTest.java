@@ -23,6 +23,7 @@ public final class GuardTest {
     private static final List<String> SEEN = new ArrayList<>();
     private static ServerPlayer a, b;
 
+    private static boolean full() { return Guard.left(b) == 100; }
     private static void check(String what, boolean ok, Object got) { if (!ok) bad.add(what + " (" + got + ")"); }
 
     private static void ready(Item weapon) {
@@ -68,10 +69,10 @@ public final class GuardTest {
         var at = new BlockPos(8, l.getMaxY() - 40, 8);
         a = Mock.join(l, "red", at.getX() + .5, at.getY(), at.getZ() - 1.5); b = Mock.join(l, "blue", at.getX() + .5, at.getY(), at.getZ() + .5);
         try {
-            for (var p : List.of(a, b)) p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40);
+            for (var p : List.of(a, b)) { p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(40); p.tickCount += 200; }   // the clock is turned back further down
             // A sword held up stops shots, not blows.
             ready(Items.IRON_SWORD); raise(20);
-            check("a held sword lets a blow through", blow() > 0 && Guard.bar(b) == 100, b.getHealth());
+            check("a held sword lets a blow through", blow() > 0 && full(), b.getHealth());
             b.setHealth(b.getMaxHealth()); b.damageCooldownTime = 0; b.setInvulnerableTime(0);
             var held = EntityTypes.ARROW.create(l, EntitySpawnReason.COMMAND);
             held.setOwner(a); held.setPos(b.position().add(0, 1.3, -1));
@@ -95,21 +96,21 @@ public final class GuardTest {
             // A guard wears down and breaks; axes do it twice as fast.
             ready(Items.IRON_SWORD); raise(8);
             check("the guard rises", b.isBlocking(), b.getUseItem());
-            float through = blow(); int first = Guard.bar(b);
-            check("a guarded blow does nothing and costs guard", through == 0 && first < 100 && first > 60, through + ", bar " + first);
-            int blows = 1; while (!Guard.broken(b) && blows < 20) { again(); blow(); blows++; }
-            check("the guard breaks", Guard.broken(b) && !b.isUsingItem() && Guard.reeling(b) && blows >= 4 && blows <= 7, blows + " blows");
+            float through = blow(); int first = (int) Guard.left(b);
+            check("a guarded blow does nothing and costs guard", through == 0 && first < 100 && first > 80, through + ", bar " + first);
+            int blows = 1; while (!Guard.broken(b) && blows < 40) { again(); blow(); blows++; }
+            check("the guard breaks", Guard.broken(b) && !b.isUsingItem() && Guard.reeling(b) && blows >= 8 && blows <= 25, blows + " blows");
             b.gameMode.useItem(b, l, b.getMainHandItem(), InteractionHand.MAIN_HAND);
             check("a broken guard stays down", !b.isUsingItem(), b.getUseItem());
             check("the broken one is hit", blow() > 0, b.getHealth());
             ready(Items.IRON_AXE); raise(8);
-            int axes = 0; while (!Guard.broken(b) && axes < 20) { again(); blow(); axes++; }
+            int axes = 0; while (!Guard.broken(b) && axes < 40) { again(); blow(); axes++; }
             check("axes break it sooner", axes < blows, axes + " against " + blows);
             // Parry: nothing gets through, the attacker reels and is open to one stronger blow.
             ready(Items.IRON_SWORD); raise(2);
             float parried = blow();
-            check("a parry stops the blow for free", parried == 0 && Guard.bar(b) == 100 && Guard.reeling(a), parried + ", bar " + Guard.bar(b) + ", reeling " + Guard.reeling(a));
-            check("the reeling one cannot strike", blow() == 0 && Guard.bar(b) == 100, Guard.bar(b));
+            check("a parry stops the blow for free", parried == 0 && full() && Guard.reeling(a), parried + ", bar " + (int) Guard.left(b) + ", reeling " + Guard.reeling(a));
+            check("the reeling one cannot strike", blow() == 0 && full(), (int) Guard.left(b));
             b.stopUsingItem(); rest(b);
             a.tickCount -= 30;    // the wait for b's swing must not end a's reeling
             float plain = 0, riposte = 0;
@@ -144,17 +145,23 @@ public final class GuardTest {
             check("a longer plunge hits harder", plunge[1] > plunge[0], plunge[0] + ", " + plunge[1]);
             ready(Items.IRON_SWORD); raise(20); a.tickCount += 100; a.setPos(b.position().add(0, 2, 0)); a.setOnGround(false); a.fallDistance = 6;
             Swordplay.plunge(a, -.6);
-            check("a plunge breaks a guard", Guard.broken(b) && b.getHealth() == b.getMaxHealth(), Guard.bar(b) + " " + b.getHealth());
+            check("a plunge breaks a guard", Guard.broken(b) && b.getHealth() == b.getMaxHealth(), (int) Guard.left(b) + " " + b.getHealth());
             for (var move : List.of("guard", "parry", "riposte", "arrow_return", "guard_break", "plunge")) check("reports " + move, SEEN.contains(move), SEEN);
             // A duel: safe during the count, nobody dies, the winner is counted, both are healed.
             ready(Items.IRON_SWORD); b.setHealth(30);
             Duel.begin(a, b);
             check("no blows during the count", blow() == 0, b.getHealth());
+            check("two in a duel help each other", Duel.rivals(a, b) && Duel.rivals(b, a), Duel.FIGHTS);
             var fight = Duel.FIGHTS.get(a.getUUID()); fight.age = Duel.COUNT;
             check("blows count after it", blow() > 0, b.getHealth());
             b.damageCooldownTime = 0; b.hurtServer(l, b.damageSources().playerAttack(a), 5000);
             check("nobody dies in a duel", b.isAlive() && b.getHealth() == 30 && !Duel.fighting(a) && !Duel.fighting(b), b.getHealth());
             check("the winner's next swing hurts", blow() == 0, b.getHealth()); Duel.TRUCES.clear(); check("the truce never ends", blow() > 0, b.getHealth());
+            // One stray blast between friends is no fight; wounds both ways are.
+            Duel.WOUNDS.clear(); boolean before = Duel.rivals(a, b); float struck = blow(); boolean one = Duel.rivals(a, b);
+            a.damageCooldownTime = 0; a.hurtServer(l, a.damageSources().playerAttack(b), 4);
+            check("who counts as a rival", struck > 0 && !before && !one && Duel.rivals(a, b), before + " " + one + " " + Duel.WOUNDS);
+            Duel.WOUNDS.clear();
             check("the win is kept", a.getPersistentData().getCompoundOrEmpty("PlayerPersisted").getIntOr("eternia_duel_wins", 0) == 1, a.getPersistentData());
         } catch (Exception x) { bad.add(x.toString()); eternia.dev.Smoke.LOG.error("guards and duels", x); }
         Mock.leave(a); Mock.leave(b);

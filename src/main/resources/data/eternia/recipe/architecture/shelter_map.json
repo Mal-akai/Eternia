@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:map",
+    "minecraft:spruce_planks"
+  ],
+  "result": {
+    "id": "eternia:shelter_map",
+    "count": 2
+  }
+}

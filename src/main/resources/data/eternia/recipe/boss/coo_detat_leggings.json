@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:royal_feather",
+    "S": "eternia:pigeon_post",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:coo_detat_leggings",
+    "count": 1
+  }
+}

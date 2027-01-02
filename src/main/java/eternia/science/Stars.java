@@ -88,7 +88,7 @@ public final class Stars {
                 var from = wall ? at.above(lane) : at.relative(side, lane - 1);
                 for (int i = 1; i <= LONG && n < can; i++) {
                     var q = from.relative(go, i);
-                    if (!l.isLoaded(q)) break;
+                    if (!eternia.world.Loaded.at(l, q)) break;
                     var there = l.getBlockState(q);
                     boolean lit = there.is(Science.HARD_LIGHT.get());
                     if (!lit && !there.isAir()) break;

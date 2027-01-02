@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:moss_fleece",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:moss_bandage",
+    "count": 2
+  }
+}

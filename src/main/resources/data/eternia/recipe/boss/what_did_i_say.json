@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G",
+    "N",
+    "S"
+  ],
+  "key": {
+    "G": "eternia:glaring_lens",
+    "N": "eternia:bossy_nerve",
+    "S": "minecraft:end_rod"
+  },
+  "result": {
+    "id": "eternia:what_did_i_say",
+    "count": 1
+  }
+}

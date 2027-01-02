@@ -109,7 +109,7 @@ final class SoulPanel extends Screen {
         if (tab == 1) { ascension(g, mx, my); return; }
         int x = 12, y = 24, w = Math.min(300, width - 24);
         y = pool(g, x, y, w, "Tao", "Your soul's energy. Spent by native expressions; taken from what you slay.", CharacterPanel.tao(), CharacterPanel.taoMax(), 0xff4cbcb0);
-        y = pool(g, x, y, w, "Stamina", CharacterPanel.ascended() ? "Fuels Stamina skills. Grows with your Tao." : "Fuels Stamina skills. Grows with every Physical Point: fight and mine.", CharacterPanel.stamina(), CharacterPanel.staminaMax(), 0xffddae59);
+        y = pool(g, x, y, w, "Stamina", CharacterPanel.ascended() ? "Pays for dodges, heavy strikes and Stamina skills. Grows with your Tao." : "Pays for dodges, heavy strikes and Stamina skills. Grows with every Physical Point: fight and mine.", CharacterPanel.stamina(), CharacterPanel.staminaMax(), 0xffddae59);
         if (CharacterPanel.monarch())
             y = pool(g, x, y, w, "Mana", CharacterPanel.ascended() ? "Fuels Mana skills and spells. Grows with your Tao." : "Fuels Mana skills and spells. Grows with every Magika Point: cast.", CharacterPanel.mana(), CharacterPanel.manaMax(), 0xff8aa6ff);
         else { g.text(font, "Mana", x, y, Codex.MUTED, false); g.text(font, "Magika opens on the Monarch path.", x + 60, y, 0xff6e6152, false); y += 18; }

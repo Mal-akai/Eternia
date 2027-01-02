@@ -1,1 +1,1 @@
-{"required": true, "minVersion": "0.8", "package": "eternia.race.mixin", "compatibilityLevel": "JAVA_25", "mixins": ["PhasingMixin", "RidePlayerMixin", "WornBodyMixin", "DragonSizeMixin"], "client": ["DragonCullingMixin"], "injectors": {"defaultRequire": 1}}
+{"required": true, "minVersion": "0.8", "package": "eternia.race.mixin", "compatibilityLevel": "JAVA_25", "mixins": ["PhasingMixin", "RidePlayerMixin", "WornBodyMixin", "DragonSizeMixin"], "client": ["DragonCullingMixin", "PlayerLookMixin"], "injectors": {"defaultRequire": 1}}

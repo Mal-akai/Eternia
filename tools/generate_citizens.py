@@ -245,6 +245,97 @@ def court():
     s.d(sleeves, rows(GREY, 6, 10, .4)).o(sleeves, rows(LINEN, 9, 10, .4)).o("body", neck(LINEN, .6)).o("jacket", lambda f, x, y, w, h: (LINEN, .5) if f in ("north", "south") and x in (0, 7) and y < 12 or f == "up" and x in (0, 7) else None)
     s.o("skirt", lambda f, x, y, w, h: (LINEN, .3) if side(f) and y == 10 else None).belt(BROWN).done()
 
+OILCLOTH = ramp("2a2a22", "3f3f31", "5a5842", "777355", "938e6c", "b0aa86")
+def river():
+    """Ordel dresses for the weather: a dyed oilcloth coat and hat, the brown coat and sash of an office, and a watch that can swim."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    def shoulders(r, t=.5): return lambda f, x, y, w, h: (r, t) if f == "up" else None
+    # A long coat with a cape over the shoulders, wooden toggles, high boots and a hat that lets the rain run off.
+    s = Suit("oilcoat").trousers(BROWN).boots(LEATHER, 6).d("body", every(GREY, 0)).d(arms, rows(GREY, 0, 10, .2, False)).d(arms, shoulders(GREY, .5)).o("body", neck(LINEN, .3))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .6) if f == "up" or side(f) and y < 4 and not (f == "north" and x in (3, 4) and y < 2) else (GREY, .1) if side(f) and y >= 5 and not (f == "north" and x == 4) else None)
+    s.d(over, lambda f, x, y, w, h: (GREY, .1 - (.6 if x == 1 else 0)) if side(f) and y < 5 else None).o("jacket", lambda f, x, y, w, h: LEATHER[4] if f == "north" and x in (3, 4) and y in (5, 7) else (OILCLOTH, -.4) if side(f) and y == 4 else None)
+    s.d(sleeves, rows(GREY, 7, 10, .5)).d("brim", every(GREY, .2)).d("top", lambda f, x, y, w, h: (GREY, .4) if f == "up" or y > 0 else None).o("top", rows(OILCLOTH, 4, 5, 0)).belt(LEATHER, 9).done()
+    # The working coat of someone who was elected: cuffs rolled up, a narrow sash across, a pen in the pocket.
+    s = Suit("sash").trousers(DARK).boots(LEATHER, 7).o("body", lambda f, x, y, w, h: (LINEN, .4) if f == "north" and x in (3, 4) and y < 7 else (BROWN, .4 - (.6 if y in (6, 9) else 0))).o(arms, rows(BROWN, 0, 6, .3, False)).o(arms, shoulders(BROWN, .6)).o(arms, rows(LINEN, 6, 8, .5))
+    s.o(over, lambda f, x, y, w, h: (BROWN, .1) if side(f) and y < 4 and not (f == "north" and x in (0, 3)) else None)
+    s.o(sleeves, rows(BROWN, 5, 7, .9)).d("jacket", lambda f, x, y, w, h: (GREY, .9) if f == "north" and abs((x * 1.4 + 1) - y) < 1.3 or f == "south" and abs(((7 - x) * 1.4 + 1) - y) < 1.3 else None)
+    s.o("jacket", lambda f, x, y, w, h: WHITE[5] if f == "north" and (x, y) in ((6, 3), (6, 4)) else GOLD[4] if f == "north" and (x, y) == (6, 2) else None).belt(LEATHER, 10).done()
+    # Quilted cloth, a cork vest and a flat steel hat; on the chest a white bridge over a wave.
+    s = Suit("riverwatch").trousers(DARK).boots(LEATHER, 5).d("body", lambda f, x, y, w, h: (GREY, .1 - ((x + y) % 3 == 0) * .7)).d(arms, lambda f, x, y, w, h: (GREY, .2 - ((x + y) % 3 == 0) * .7) if f == "up" or side(f) and y < 9 else None)
+    s.o(sleeves, rows(LEATHER, 7, 11, .2, False)).o("jacket", lambda f, x, y, w, h: (FUR, .7 - (y % 3 == 2) * .8) if f == "up" or f in ("north", "south") and 0 < x < 7 and y < 9 or f in ("east", "west") and 1 < y < 9 else None)
+    s.o("jacket", lambda f, x, y, w, h: WHITE[5] if f == "north" and (y == 3 and 2 <= x <= 5 or y == 4 and x in (1, 2, 5, 6)) else (86, 132, 190) if f == "north" and y == 6 and 1 <= x <= 6 and x % 3 else None)
+    s.d(over, lambda f, x, y, w, h: (GREY, 0) if side(f) and y < 3 else None).o("brim", every(STEEL, .1)).o("top", lambda f, x, y, w, h: (STEEL, .5) if f == "up" or y > 1 else None).belt().done()
+
+SALT = ramp("8f8c80", "b4b0a2", "d2cebf", "e6e2d4", "f2efe4", "fbf9f2")
+def sea():
+    """Thessa dresses for the quay: a striped shirt with braces, and the Signal Watch in a short coat and a yellow storm hat."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    stripe = lambda f, x, y, w, h: (GREY, .1) if side(f) and y % 2 == 1 else None
+    # Stripes in the wearer's colour, trousers rolled up over bare feet in short boots, a knotted scarf and a rope belt.
+    s = Suit("deckhand").trousers(NAVY).o(legs, rows(LINEN, 8, 9, .2)).boots(LEATHER, 10).o("body", lambda f, x, y, w, h: None if side(f) and y % 2 else (SALT, .1)).o(arms, lambda f, x, y, w, h: (SALT, .1) if side(f) and y < 7 and y % 2 == 0 else None).o(arms, lambda f, x, y, w, h: (SALT, .6) if f == "up" else None).d("body", stripe).d(arms, lambda f, x, y, w, h: stripe(f, x, y, w, h) if y < 7 else None)
+    s.o("jacket", lambda f, x, y, w, h: (LEATHER, .3) if f in ("north", "south") and x in (1, 6) and y < 9 or f == "up" and x in (1, 6) else None)
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .8) if f == "north" and (y == 0 and 1 < x < 6 or y == 1 and x in (3, 4) or y == 2 and x == 3) or f == "south" and y == 0 and 1 < x < 6 else None).belt(FUR, 9).done()
+    # A short double-breasted coat, two rows of brass, a white cross belt for the rope, and a hat that turns the rain.
+    s = Suit("signal").trousers(DARK).boots(LEATHER, 5).d("body", every(GREY, 0)).d(arms, rows(GREY, 0, 9, .1, False)).d(arms, lambda f, x, y, w, h: (GREY, .6) if f == "up" else None).o(sleeves, rows(SALT, 8, 9, .4)).o(sleeves, rows(LEATHER, 9, 11, .1, False))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .5) if f == "up" or side(f) and (y < 2 or y >= 9) and not (f == "north" and x in (3, 4) and y < 2) else None).o("body", neck(SALT, .5))
+    s.o("jacket", lambda f, x, y, w, h: GOLD[4] if f == "north" and x in (2, 5) and y in (3, 5, 7) else (SALT, .5) if f == "south" and abs(x - y * .8) < .9 and y < 9 else None)
+    s.o("brim", every(GOLD, -.1)).o("top", lambda f, x, y, w, h: (GOLD, .3) if f == "up" or y > 1 else None).o("top", rows(NAVY, 4, 5, .3)).belt(LEATHER, 8).done()
+
+HEMP = ramp("5a4426", "7c6036", "a07e4a", "c09c62", "d8b87e", "ecd4a0")
+def hills():
+    """Keldran dresses for sparks: a long leather apron over a dyed shirt, and the rescue watch with its rope and lamp."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    # A dyed shirt with the sleeves rolled up, an apron of thick leather down to the knees with rivets, burn marks and a patch in the wearer's colour, long gloves and a headband.
+    s = Suit("forgecoat").trousers(DARK).boots(LEATHER, 8).d("body", every(GREY, 0)).d(arms, lambda f, x, y, w, h: (GREY, .6) if f == "up" else (GREY, .1) if side(f) and y < 6 else None).d(sleeves, rows(GREY, 4, 6, .7, False))
+    s.o(sleeves, rows(LEATHER, 8, 12, -.3)).o(sleeves, rows(LEATHER, 8, 9, .8, False))
+    scorch = {(2, 7), (5, 10), (1, 9)}
+    s.o("jacket", lambda f, x, y, w, h: GOLD[3] if f == "north" and (x, y) in ((1, 2), (6, 2)) else (LEATHER, -1.2) if f == "north" and (x, y) in scorch else (LEATHER, .5 - (.5 if x in (1, 6) else 0)) if f == "north" and 1 <= x <= 6 and y >= 2 else (LEATHER, .1) if side(f) and y >= 7 and f != "south" else (LEATHER, .3) if f == "up" and x in (1, 6) or f == "south" and (x in (1, 6) and y < 7 or y == 7) or f == "north" and x in (1, 6) else None)
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .7) if f == "north" and 3 <= x <= 5 and 8 <= y <= 9 else None)
+    s.o(over, lambda f, x, y, w, h: (LEATHER, .3 - (.7 if y == 6 else 0)) if f == "north" and y < 7 or f in ("east", "west") and y < 5 else None)
+    s.d("hat", lambda f, x, y, w, h: (GREY, .4 - (.6 if y == 2 else 0)) if side(f) and 1 <= y <= 2 else None).done()
+    # Quilted cloth under a hard leather vest, a coil of rope from the shoulder, a red sash that is seen in the smoke, and a cap with a lamp.
+    s = Suit("rescue").trousers(DARK).boots(LEATHER, 5).d("body", lambda f, x, y, w, h: (GREY, .1 - ((x + y) % 4 == 0) * .6)).d(arms, lambda f, x, y, w, h: (GREY, .2 - ((x + y) % 4 == 0) * .6) if f == "up" or side(f) and y < 9 else None)
+    s.o(sleeves, rows(LEATHER, 7, 11, .1, False)).o("jacket", lambda f, x, y, w, h: (BROWN, .8 - (y in (3, 6)) * .7) if f == "up" or f in ("north", "south") and 0 < x < 7 and y < 9 or f in ("east", "west") and 1 < y < 9 else None)
+    s.o("jacket", lambda f, x, y, w, h: (HEMP, .8 - ((x + y) % 2) * .9) if f == "north" and abs(x - (7 - y * .75)) < 1.1 or f == "south" and abs(x - y * .75) < 1.1 else None)
+    s.o("jacket", lambda f, x, y, w, h: ((176, 58, 48) if (x + y) % 5 else (138, 42, 38)) if side(f) and y == 9 else None)
+    s.d(over, lambda f, x, y, w, h: (GREY, 0) if side(f) and y < 3 else None).o("brim", every(LEATHER, .1)).o("top", lambda f, x, y, w, h: (255, 226, 132) if f == "north" and w // 2 - 1 <= x <= w // 2 and h // 2 - 1 <= y <= h // 2 else (LEATHER, .7) if f == "up" or y > 0 else None).belt().done()
+
+OLIVE = ramp("23261a", "343a26", "4a5234", "636d45", "808a5a", "a0a877")
+def road():
+    """Harth dresses for three roads: a waxed travel coat with a short cape and a satchel, and the Waykeepers in olive with a brass marker."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    # The coat is dyed, open below the belt; the cape is a tone lighter with a leather hem, the satchel hangs on the left.
+    s = Suit("roadcoat").trousers(BROWN).boots(LEATHER, 7).d("body", every(GREY, -.1)).d(arms, rows(GREY, 0, 10, 0, False)).o("body", neck(LINEN, .4))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .7 - (.5 if x % 3 == 2 and side(f) else 0)) if f == "up" or side(f) and y < 5 and not (f == "north" and x in (3, 4) and y < 3) else (GREY, .1) if side(f) and y >= 9 and not (f == "north" and x in (3, 4)) else None)
+    s.d(sleeves, lambda f, x, y, w, h: (GREY, .7) if f == "up" or side(f) and y < 4 else None).o(sleeves, lambda f, x, y, w, h: (LEATHER, .5) if side(f) and y == 4 else None).o(arms, rows(LEATHER, 8, 10, .4, False))
+    s.d(over, lambda f, x, y, w, h: (GREY, 0 - (.6 if x == 2 else 0)) if side(f) and y < 7 and not (f == "north" and x in (1, 2)) else None)
+    s.o("jacket", lambda f, x, y, w, h: (LEATHER, .5) if side(f) and y == 5 else GOLD[4] if f == "north" and (x, y) == (4, 3) else (LEATHER, .9) if f == "north" and 5 <= y <= 8 and x == 8 - y + 2 or f == "south" and 5 < y < 9 and x == y - 3 else None)
+    s.o("jacket", lambda f, x, y, w, h: (LEATHER, .2 + (.7 if y == 9 else 0)) if f == "north" and x <= 1 and 8 <= y <= 11 or f in ("east", "west") and 9 <= y <= 11 and f == "east" else None).belt(LEATHER, 8).done()
+    # Olive wool, a dyed short cape, and the open ring in brass on the chest. A flat hat with a leather band.
+    s = Suit("waykeeper").trousers(DARK).boots(LEATHER, 5).o("body", every(OLIVE, .2)).o(arms, rows(OLIVE, 0, 10, .3, False)).o(arms, lambda f, x, y, w, h: (OLIVE, .7) if f == "up" else None).o(over, lambda f, x, y, w, h: (OLIVE, 0) if side(f) and y < 4 and not (f == "north" and x in (1, 2)) else None)
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .5 - (.5 if (x + y) % 4 == 0 else 0)) if f == "up" or f in ("east", "west") and y < 5 or f == "south" and y < 8 or f == "north" and y < 4 and (x < 2 or x > 5) else None).d(sleeves, lambda f, x, y, w, h: (GREY, .5) if f == "up" or side(f) and y < 3 else None)
+    s.o(sleeves, rows(LEATHER, 8, 11, .2, False)).o("jacket", lambda f, x, y, w, h: GOLD[4] if f == "north" and (x, y) in ((3, 3), (4, 3), (2, 4), (2, 5), (5, 5), (3, 6), (4, 6)) else GREEN[4] if f == "north" and (x, y) in ((3, 4), (3, 5), (4, 5)) else None)
+    s.o("brim", every(OLIVE, -.2)).o("top", lambda f, x, y, w, h: (OLIVE, .4) if f == "up" or y > 1 else None).o("top", rows(LEATHER, 4, 5, .4)).belt(LEATHER, 9).done()
+
+def snow():
+    """Serevan dresses for the wall: a heavy wool coat with a knitted shawl and sheepskin at the cuffs, and the Pass Watch in slate blue with a small silver shield."""
+    arms, sleeves, legs, over = "rarm larm", "rsleeve lsleeve", "rleg lleg", "rpants lpants"
+    knit = lambda x, y: .5 if (x + y) % 2 else -.1
+    fleece = lambda x, y: (LINEN, .5 - ((x * 3 + y * 5) % 4 == 0) * .7)
+    # The coat is dyed and reaches the knees, with a stitched border in the shawl's cream; every shawl is tied to the left.
+    s = Suit("winterwool").trousers(BROWN).boots(LEATHER, 6).d("body", every(GREY, -.2)).d(arms, rows(GREY, 0, 9, -.1, False))
+    s.d(sleeves, rows(GREY, 3, 8, .1, False)).o(sleeves, lambda f, x, y, w, h: fleece(x, y) if side(f) and 8 <= y <= 9 else None).o(arms, rows(LEATHER, 10, 11, .3, False))
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .1 - (.5 if x == 3 and f == "north" else 0)) if side(f) and y >= 5 else None).o("jacket", lambda f, x, y, w, h: (LINEN, knit(x, y)) if f == "up" or side(f) and y < 3 + (f == "north" and x > 4) + (f == "south" and 2 <= x <= 5) else None)
+    s.o("jacket", lambda f, x, y, w, h: ((150, 58, 56) if x % 2 else (70, 92, 124)) if side(f) and y == 10 else (LINEN, .6) if f == "north" and x in (5, 6) and 4 <= y <= 6 and (x + y) % 3 else GOLD[3] if f == "north" and x == 4 and y in (6, 8) else None)
+    s.d(over, lambda f, x, y, w, h: (GREY, -.1) if side(f) and y < 5 and not (f == "north" and x in (1, 2)) else None).o(over, lambda f, x, y, w, h: fleece(x, y) if side(f) and y == 5 and not (f == "north" and x in (1, 2)) else None).belt(LEATHER, 7).done()
+    # Slate blue from shoulder to knee whatever else is dyed, a hood of sheepskin, a scarf in the wearer's own colour, and the lit window on the chest.
+    slate = ramp("1c2430", "2b3646", "3c4b60", "50627c", "6b7f9a", "93a6bd")
+    s = Suit("passwatch").trousers(DARK).boots(LEATHER, 5).o("body", every(slate, .1)).o(arms, rows(slate, 0, 10, .2, False)).o(arms, lambda f, x, y, w, h: (slate, .7) if f == "up" else None)
+    s.o("jacket", lambda f, x, y, w, h: (slate, .4 - (.6 if x in (0, 7) else 0)) if side(f) and y >= 3 else None).o(over, lambda f, x, y, w, h: (slate, .1) if side(f) and y < 6 and not (f == "north" and x in (1, 2)) else None)
+    s.d("jacket", lambda f, x, y, w, h: (GREY, .6 - (.7 if x % 2 else 0)) if f == "up" or side(f) and y < 2 or f == "south" and x in (5, 6) and y < 7 else None)
+    s.o("jacket", lambda f, x, y, w, h: ((255, 206, 104) if (x, y) in ((3, 6), (3, 5)) else (196, 204, 214)) if f == "north" and 2 <= x <= 4 and 4 <= y <= 7 and not (y == 7 and x != 3) else GOLD[3] if f == "north" and x == 6 and y in (4, 7) else None)
+    s.o(sleeves, lambda f, x, y, w, h: fleece(x, y) if side(f) and 8 <= y <= 9 else None).o("hat", lambda f, x, y, w, h: (slate, .2) if f == "up" or f == "south" or side(f) and y < 2 else fleece(x, y) if f == "north" and y == 2 or f in ("east", "west") and (y == 2 or x in (0, 7)) and y < 7 else None).belt(LEATHER, 8).done()
+
 TEAL = (92, 206, 196)
 def badges():
     """The eight Great Houses, six by six on the chest: told apart by shape first and colour second."""
@@ -284,6 +375,6 @@ def sheet(path):
     out.resize((out.width * 5, out.height * 5), Image.NEAREST).save(path)
 
 OUT.mkdir(parents=True, exist_ok=True)
-people(); hair(); clothes(); court(); badges()
+people(); hair(); clothes(); court(); river(); sea(); hills(); road(); snow(); badges()
 print(len(LAYERS), "layers")
 if len(sys.argv) > 1: sheet(sys.argv[1])

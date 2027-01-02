@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W",
+    "W",
+    "G"
+  ],
+  "key": {
+    "W": "eternia:watchful_stone",
+    "G": "eternia:borrowed_grin"
+  },
+  "result": {
+    "id": "eternia:turn_around",
+    "count": 1
+  }
+}

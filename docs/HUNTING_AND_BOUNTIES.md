@@ -38,6 +38,55 @@ Parts drop only when a player makes the kill. Looting can add one more. Each par
 | Lightning Mote | rare | Thundercrest (2–3), Storm Lattice (2–4) |
 | Light Mote | rare | Starling Mote (1, 50%), Radiant Stag (2–3), Dawn Colossus (3–5) |
 | Darkness Mote | rare | Veilmote (1, 50%), Shadeshell (1, 35%), Hollow Ray (1–3), Eclipse Behemoth (3–5) |
+| Bramble Burr | common | Brambleback (1, 60%) |
+| Reed Down | common | Reedstrider (1, 60%) |
+| Moss Fleece | common | Mossgrazer (1, 60%) |
+| Pebble Paw | common | Stonehare (1, 60%) |
+| Amber Flake | common | Amberwing (1, 60%) |
+| Silt Scale | common | Siltfin (1, 60%) |
+| Runner's Thorn | common | Thornrunner (1–2, 80%) |
+| Mire Gland | uncommon | Mirejaw (1–2, 80%) |
+| Flint Fang | common | Flintmaw (1–2, 80%) |
+| Warm Ash | common | Ashcrawler (1–2, 80%) |
+| Lurking Root | uncommon | Rootlurker (1–2) |
+| Hollow Fang | uncommon | Riftadder (1–2) |
+| Fen Glow | common | Fen Lantern (1, 60%) |
+| Sleepy Spore | common | Sporebell (1, 60%) |
+| Skipper Plume | common | Sunskipper (1, 60%) |
+| Iron Burr | common | Ironburr (1, 60%) |
+| Sun Scale | common | Sunspine (1, 60%) |
+| Mud Clapper | uncommon | Mud Bell (1–2) |
+| Ghoul Nail | uncommon | Ghoul (1–2, 80%) |
+| Mimic Tongue | uncommon | Lockjaw (1), Crackpot (1), Earworm (1) |
+
+## Field tools
+
+Asked for on 2 Jan 2027: everyday hunting should pay off, not only bosses. 19 creatures and the three mimics dropped nothing of their own. Now **every creature of Eternia leaves something special**, and each new material makes one small thing (`Fieldcraft`). They are cheap and weaker than anything a boss leaves. They have no hold on bosses or mythical beasts. Against players they follow the same rules as every other item. Names and numbers are Claude's and *provisional*.
+
+| Made | From | What it does | Lasts | Rest |
+| --- | --- | --- | --- | --- |
+| **Prickle Paste** x2 | 2 Bramble Burr, clay ball | For 30 seconds, whoever hits you by hand takes 2 damage. | once | 2 s |
+| **Reed Snorkel** | 2 Reed Down, sugar cane | Under water: a full breath of air. | 40 times | 10 s |
+| **Moss Bandage** x2 | Moss Fleece, paper | Heals 2 hearts over 10 seconds. | once | 10 s |
+| **Skipping Stone** | 2 Pebble Paw, cobblestone, string | Hop forward over the ground. | 64 times | 10 s |
+| **Amber Lozenge** x2 | Amber Flake, sugar, paper | Ends poison, and fills you up a little. | once | 3 s |
+| **Mud Mask** x2 | Silt Scale, mud | For 1 minute, monsters notice you from half as far. | once | 2 s |
+| **Thorn Caltrops** x4 | 2 Runner's Thorn, iron nugget | Foes within 4 blocks take 2 damage and are slow for 5 seconds. | once | 5 s |
+| **Venom Vial** x2 | Mire Gland, glass bottle | Your next 3 hits poison for 5 seconds. | once | 5 s |
+| **Miner's Molar** x2 | Flint Fang, coal | Dig faster for 90 seconds. | once | 2 s |
+| **Ash Blanket** x2 | 2 Warm Ash, paper | Puts you out. Fire can't hurt you for 20 seconds. | once | 10 s |
+| **Grab Root** x2 | Lurking Root, bone meal | Holds a foe you look at for 3 seconds, up to 12 blocks away. Not bosses. | once | 8 s |
+| **Numbing Needle** x4 | Hollow Fang, stick, feather | A foe you look at hits weaker for 8 seconds, up to 12 blocks away. | once | 3 s |
+| **Jar of Glow** x2 | Fen Glow, glass bottle | Foes within 16 blocks glow for 15 seconds, also behind walls. | once | 5 s |
+| **Spore Puff** x2 | 2 Sleepy Spore, paper | Monsters within 6 blocks lose you for a moment. Not bosses. | once | 15 s |
+| **Skipper Snack** x2 | Skipper Plume, bread | Run faster for 45 seconds. | once | 3 s |
+| **Burr Magnet** | 4 Iron Burr, iron ingot, redstone | Everything that lies within 8 blocks comes to you. | 96 times | 5 s |
+| **Pocket Sun** x2 | 2 Sun Scale, torch | Undead within 7 blocks burn for 4 seconds. | once | 10 s |
+| **Supper Bell** | Mud Clapper, brick, gold nugget | Farm animals within 24 blocks walk to you. | 96 times | 10 s |
+| **Grave Salt** x2 | Ghoul Nail, bone meal, sugar | For 20 seconds, undead leave you alone until you hit them. Not bosses. | once | 5 s |
+| **Grabby Tongue** | Mimic Tongue, slime ball, stick | Pulls a foe you look at towards you, up to 12 blocks away. Not bosses. | 48 times | 6 s |
+
+The recipes are shapeless. The tooltip of a material says who drops it and what it makes. To add one: a part with `"makes"` in `monster_parts.json`, a line in `FIELD` and a picture in `tools/field_icons.py`, a `make(...)` in `Fieldcraft`, then run `generate_hunts.py` and `generate_creatures.py`. The launch test ("hunts OK") uses every one of them. `SPOILS_ONLY=1 ./gradlew runServer -Psmoke` runs it in under a minute.
 
 ## Adventurer gear
 
@@ -82,9 +131,11 @@ Requested by GOD/Noxys, 30 Dec 2026: "more quests", "a better quest system", "a 
 
 ### Quests
 
-- **4 daily quests** (Common, Uncommon, Rare, Epic) and **1 tale**. They belong to you, so every board shows the same ones.
+- **4 daily quests** (Common, Uncommon, Rare, Epic), **1 tale** and **1 Wanted boss**. They belong to you, so every board shows the same ones.
 - New daily quests come every Minecraft day (20 minutes). An accepted one stays until it is paid or you give it up.
 - Only what you do **after accepting** counts. Kills from spawners and ore mined with Silk Touch don't.
+
+- **Wanted:** a boss from 14 levels below you to 4 above, only one that turns up by itself in a world you have been to. It pays **twice** the coins and Guild points of its satchel. While the quest is open that boss comes to you **twice as often** and doesn't wait its day. Everybody who earns the win is paid.
 
 ### Guild ranks
 
@@ -141,6 +192,8 @@ The four new tales follow The Storm Feather. Each final letter pays a Legendary 
 | Common | Fill the barn | Feed 2 animals so they have a baby, 3 times |
 | Common | Look at the sea | Go to an ocean |
 | Common | Go down deep | Go below height 0 |
+| Common | Itchy mattresses | Deliver 3 Bramble Burr |
+| Common | Cough season | Deliver 3 Amber Flake |
 | Uncommon | Drive off raiders | Slay 4: Pillager, Vindicator |
 | Uncommon | Send the tall strangers home | Slay 3: Enderman |
 | Uncommon | Stop the burrowers | Slay 1: Ploughback |
@@ -165,6 +218,8 @@ The four new tales follow The Storm Feather. Each final letter pays a Legendary 
 | Uncommon | Hot sand | Go to a desert |
 | Uncommon | Cold toes | Go somewhere snowy |
 | Uncommon | Jungle drums | Go to a jungle |
+| Uncommon | The hedge walked off | Deliver 2 Lurking Root |
+| Uncommon | Cold feet | Deliver 4 Warm Ash |
 | Rare | Hunt a barkmaul | Slay 1: Barkmaul |
 | Rare | Hunt the slateback | Slay 1: Slateback |
 | Rare | Clear the sap warden | Slay 1: Sap Warden |
@@ -183,11 +238,14 @@ The four new tales follow The Storm Feather. Each final letter pays a Legendary 
 | Rare | Harder doors | Beat an Uncommon dungeon or a harder one |
 | Rare | Through the fire | Go to the Nether |
 | Rare | Top of the world | Climb above height 180 |
+| Rare | Lick and stamp | Deliver 2 Mimic Tongue |
+| Rare | Evidence, please | Deliver 4 materials from bosses |
 | Epic | Bring down a many-headed terror | Slay 1: Delta Maw, Pyre Antler |
 | Epic | Face the storm crest | Slay 1: Thundercrest |
 | Epic | Finish the armourer's commission | Deliver 6 Slateback Plate |
 | Epic | Fill the trophy hall | Deliver 2 trophies |
 | Epic | Slay a living legend | Slay 1: Storm Lattice, Dune Crown, Sky Mantle (pays Legendary) |
+| Epic | A loan for the museum | Deliver 1 trophy of a boss (pays Legendary) |
 | Epic | The oldest tree | Slay 1: Canopy Titan |
 | Epic | The walking hill | Slay 1: Basalt Warden, Eclipse Behemoth |
 | Epic | A crown for a king | Deliver 1 Netherite Ingot |
@@ -196,6 +254,6 @@ The four new tales follow The Storm Feather. Each final letter pays a Legendary 
 
 ### Changing them
 
-Quests live in `src/main/resources/eternia/registry/bounties.json` and need no code. Kinds: `hunt` (`targets`), `deliver` (`item`), `mine` (`item` is a block tag), `clear` (`item` is the lowest dungeon rarity), `fish`, `trade`, `breed`, and `explore` (`item` is a biome tag, `dim:id`, `above:y` or `below:y`). Add new tales **at the end**: saves count finished letters.
+Quests live in `src/main/resources/eternia/registry/bounties.json` and need no code. Kinds: `hunt` (`targets`), `deliver` (`item`; `boss:material` and `boss:trophy` are those of any boss), `mine` (`item` is a block tag), `clear` (`item` is the lowest dungeon rarity), `fish`, `trade`, `breed`, and `explore` (`item` is a biome tag, `dim:id`, `above:y` or `below:y`). Add new tales **at the end**: saves count finished letters.
 
 Code: `Bounties` (quests, ranks), `Ravens` (the raven's day), `Raven` (the bird you see). Art: `tools/generate_raven.py`. Playtest menu: page **Me**, search "raven". Pictures: `-Psmoke` client with `-Deternia.ravenshots=true`.

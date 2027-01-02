@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:glossy_brochure",
+    "minecraft:compass"
+  ],
+  "result": {
+    "id": "minecraft:map",
+    "count": 1
+  }
+}

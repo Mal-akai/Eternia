@@ -89,6 +89,14 @@ public final class Science {
     static final DeferredBlock<Stars.Dormancy> DORMANCY = BLOCKS.registerBlock("anti_energy_field", Stars.Dormancy::new, Science::metal);
     static final DeferredBlock<Second> SECOND = BLOCKS.registerBlock("second_self", Second::new, () -> heavy().lightLevel(s -> 5));
     static final DeferredBlock<Stars.Singularity> SINGULARITY = BLOCKS.registerBlock("singularity_bomb", Stars.Singularity::new, Science::heavy);
+    static final DeferredBlock<Landworks.Weather> WEATHER = BLOCKS.registerBlock("weather_machine", Landworks.Weather::new, () -> heavy().noOcclusion().lightLevel(s -> 6));
+    static final DeferredBlock<Landworks.Shaper> SHAPER = BLOCKS.registerBlock("land_shaper", Landworks.Shaper::new, () -> heavy().noOcclusion().lightLevel(s -> 8));
+    static final DeferredBlock<Landworks.Tap> TAP = BLOCKS.registerBlock("volcano_tap", Landworks.Tap::new, () -> heavy().noOcclusion().lightLevel(s -> 5));
+    static final DeferredBlock<Automation.Rig> RIG = BLOCKS.registerBlock("drill_rig", Automation.Rig::new, () -> heavy().noOcclusion());
+    static final DeferredBlock<Automation.Blower> BLOWER = BLOCKS.registerBlock("blower", Automation.Blower::new, () -> metal().noOcclusion());
+    static final DeferredBlock<Automation.ArcFurnace> ARC_FURNACE = BLOCKS.registerBlock("arc_furnace", Automation.ArcFurnace::new, () -> heavy().noOcclusion().lightLevel(s -> s.getValue(Automation.Maker.LIT) ? 14 : 0));
+    static final DeferredBlock<Automation.Assembler> ASSEMBLER = BLOCKS.registerBlock("assembler", Automation.Assembler::new, () -> metal().noOcclusion().lightLevel(s -> s.getValue(Automation.Maker.LIT) ? 7 : 0));
+    static final DeferredBlock<Automation.Tube> TUBE = BLOCKS.registerBlock("air_tube", Automation.Tube::new, () -> BlockBehaviour.Properties.of().strength(.4f).sound(SoundType.GLASS).noOcclusion());
     static final DeferredItem<Item> PART = ITEMS.registerItem("xenari_part", p -> new Xenari.Part(p.stacksTo(16)));
     static final DeferredItem<Stars.Mirror> MIRROR = ITEMS.registerItem("sun_mirror", p -> new Stars.Mirror(p.stacksTo(16)));
     static final DeferredItem<Stars.Blade> LIGHT_BLADE = ITEMS.registerItem("light_blade", p -> new Stars.Blade(p.stacksTo(1).attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
@@ -152,7 +160,7 @@ public final class Science {
         ENTITIES.<Starship>registerEntityType("starship", Starship::new, net.minecraft.world.entity.MobCategory.MISC, b -> b.sized(3f, 1.8f).clientTrackingRange(16).updateInterval(1));
     static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.entity.EntityType<?>, net.minecraft.world.entity.EntityType<Xenari>> XENARI =
         ENTITIES.<Xenari>registerEntityType("xenari", Xenari::new, net.minecraft.world.entity.MobCategory.CREATURE, b -> b.sized(.6f, 2.3f).eyeHeight(2.05f).clientTrackingRange(10));
-    private static final java.util.List<DeferredItem<BlockItem>> MACHINES = java.util.stream.Stream.of(SHAFT, GEARBOX, WIND, WATER, BOILER, PUMP, LATHE, WARD, HOIST, RAIL, CANNON, GENERATOR, CABLE, ELECTROMAGNET, REFINERY, COIL, COMPUTER, STAR, FOUNDRY, PACIFIER, READER, LAB, PAD, SATURATOR, SMASHER, PIPE, NTH_FORGE, CORE, NULLIFIER, DECAYER, NTH_READER, EMITTER, ENGINE, DORMANCY, SECOND, SINGULARITY).map(ITEMS::registerSimpleBlockItem).toList();
+    private static final java.util.List<DeferredItem<BlockItem>> MACHINES = java.util.stream.Stream.of(SHAFT, GEARBOX, WIND, WATER, BOILER, PUMP, LATHE, WARD, HOIST, RAIL, CANNON, GENERATOR, CABLE, ELECTROMAGNET, REFINERY, COIL, COMPUTER, STAR, FOUNDRY, PACIFIER, READER, LAB, PAD, SATURATOR, SMASHER, PIPE, NTH_FORGE, CORE, NULLIFIER, DECAYER, NTH_READER, EMITTER, ENGINE, DORMANCY, SECOND, SINGULARITY, WEATHER, SHAPER, TAP, RIG, BLOWER, TUBE, ARC_FURNACE, ASSEMBLER).map(ITEMS::registerSimpleBlockItem).toList();
     static final DeferredItem<Item> PARTS = ITEMS.registerSimpleItem("machine_parts");
     static final DeferredItem<Item> LENS = ITEMS.registerSimpleItem("scholars_lens", () -> new Item.Properties().stacksTo(1));
     static final DeferredItem<Item> GAUGE = ITEMS.registerSimpleItem("mana_gauge", () -> new Item.Properties().stacksTo(1));
@@ -220,7 +228,7 @@ public final class Science {
             if (e.getEntity() instanceof net.minecraft.world.entity.animal.golem.IronGolem g && g.isPlayerCreated() && g.tickCount < 2 && !e.loadedFromDisk() && e.getLevel() instanceof ServerLevel l) Research.nearby(l, g.blockPosition(), "s4");
             if (!(e.getEntity() instanceof net.minecraft.world.entity.LightningBolt b) || !(e.getLevel() instanceof ServerLevel l)) return;
             var at = BlockPos.containing(b.getX(), b.getY() - 1e-6, b.getZ());
-            if (l.isLoaded(at) && l.getBlockState(at).getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock) Research.nearby(l, at, "p3");
+            if (eternia.world.Loaded.at(l, at) && l.getBlockState(at).getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock) Research.nearby(l, at, "p3");
         });
         game.addListener((net.neoforged.neoforge.event.entity.living.MobEffectEvent.Added e) -> {
             if (e.getEntity() != e.getEffectSource() && e.getEffectInstance().is(net.minecraft.world.effect.MobEffects.WEAKNESS)
@@ -250,15 +258,18 @@ public final class Science {
         boolean bomb = state.getBlock() instanceof Atom.Bomb && held.isEmpty();
         boolean drink = held.isEmpty() && e.getEntity().isShiftKeyDown() && Metals.capacity(state) > 0;
         // An empty hand asks a machine how it is doing. A boiler also takes a bucket of water. Anything else is placed as usual.
-        var machine = state.getBlock() instanceof Machines.Working w && (held.isEmpty() || w instanceof Machines.Boiler && held.is(net.minecraft.world.item.Items.WATER_BUCKET)) ? w : null;
+        var machine = state.getBlock() instanceof Machines.Working w && (held.isEmpty() || w instanceof Landworks.Paged && !e.getEntity().isShiftKeyDown() || w instanceof Machines.Boiler && held.is(net.minecraft.world.item.Items.WATER_BUCKET)) ? w : null;
         boolean phase = held.isEmpty() && e.getEntity().isShiftKeyDown() && !(machine instanceof Pads) && Garden.Phase.worn(e.getEntity());
-        if (!phase && !desk && !tool && !drink && !fill && !spell && !tablet && !bomb && !lab && machine == null) return;
+        boolean show = state.is(ASSEMBLER.get()) && !held.isEmpty() && !e.getEntity().isShiftKeyDown() && e.getFace() != null && e.getFace().getAxis().isHorizontal();
+        if (!show && !phase && !desk && !tool && !drink && !fill && !spell && !tablet && !bomb && !lab && machine == null) return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (!(e.getEntity() instanceof ServerPlayer p) || p.isSpectator()) return;
+        if (show) { tell(p, Automation.Assembler.learn(p.level(), at, held, Works.of(p.level()))); return; }
         if (phase) { String said = Garden.Phase.step(p); if (said != null) tell(p, said); return; }
         if (machine instanceof Pads && p.isShiftKeyDown()) { tell(p, Pads.link(p, at, Works.of(p.level()))); return; }
         if (machine != null && p.isShiftKeyDown()) { String said = machine.sneak(p, state, at); if (said != null) { tell(p, said); return; } }
+        if (machine instanceof Landworks.Paged) { eternia.land.Lands.open(p, at); return; }
         if (machine != null) { tell(p, Machines.use(p, machine, state, at)); return; }
         if (lab) { tell(p, Lab.load(p, held, at)); return; }
         if (bomb) { tell(p, Atom.Bomb.use(p, at, state)); return; }
@@ -315,4 +326,13 @@ public final class Science {
             tell(p, "**" + seen.getName().getString() + "** • **" + number(seen.getHealth()) + " of " + number(seen.getMaxHealth()) + " health** • " + seen.getArmorValue() + " armour");
         }
     }
+    /** An arc from a place to an enemy and on to the ones beside it, each a little weaker: what an Arc Tower does. */
+    public static void arc(ServerLevel l, net.minecraft.world.phys.Vec3 from, net.minecraft.world.entity.LivingEntity first, double damage, int most, java.util.function.Predicate<net.minecraft.world.entity.LivingEntity> next) { Arcs.strike(l, from, first, damage, Arcs.Tip.LIGHTNING, l.damageSources().lightningBolt(), most, next); }
+    /** Whether a player has researched something of the technology tree. */
+    /** For the launch test. */
+    public static net.minecraft.world.level.block.state.BlockState shaper() { return SHAPER.get().defaultBlockState(); }
+    public static net.minecraft.world.level.block.state.BlockState weatherer() { return WEATHER.get().defaultBlockState(); }
+    /** Watts a machine used in the last second. */
+    public static double running(ServerLevel l, BlockPos at) { return Works.of(l).watts(at); }
+    public static boolean knows(ServerPlayer p, String id) { return Research.knows(p, id); }
 }

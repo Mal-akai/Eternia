@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " LL",
+    "GCL",
+    "BG "
+  ],
+  "key": {
+    "L": "eternia:load_bearing_lie",
+    "G": "minecraft:gold_block",
+    "C": "eternia:golden_capstone",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:hostile_takeover",
+    "count": 1
+  }
+}

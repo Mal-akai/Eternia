@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import eternia.power.Vfx;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
@@ -43,7 +44,7 @@ public final class Awakened {
     }
 
     static void join(EntityJoinLevelEvent e) {
-        if (e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Mob m) || !(m instanceof Enemy) || m instanceof eternia.mythical.MythicalBeast || m instanceof eternia.boss.Rentfree) return; // a mythical beast has its own soul
+        if (e.loadedFromDisk() || !(e.getLevel() instanceof ServerLevel level) || !(e.getEntity() instanceof Mob m) || !(m instanceof Enemy) || m instanceof eternia.mythical.MythicalBeast || eternia.boss.Bosses.is(m) || m instanceof eternia.boss.Henchman) return; // a mythical beast has its own soul
         var data = m.getPersistentData();
         if (data.contains(TAG)) return;
         int roll = level.getRandom().nextInt(1000), acc = 0;
@@ -87,6 +88,9 @@ public final class Awakened {
         to.getPersistentData().putInt(TAG, -1);
     }
 
+    /** Keeps a creature that is about to appear an ordinary one: it gets no roll. */
+    public static void ordinary(Mob m) { m.getPersistentData().putInt(TAG, -1); }
+
     public static int rank(Mob m) { return m.getPersistentData().getIntOr(TAG, -1); }
 
     static void aura(ServerLevel level) {
@@ -110,7 +114,7 @@ public final class Awakened {
         }
         level.addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(level, m.getX(), m.getY(), m.getZ(), rank.xp()));
         level.sendParticles(ParticleTypes.SOUL, m.getX(), m.getY() + 1, m.getZ(), 20 + r * 20, 0.5, 0.8, 0.5, 0.05);
-        if (killer != null && r > 0) killer.sendSystemMessage(Component.literal("You defeated " + rank.name().toLowerCase() + " soul.").withColor(rank.color()));
+        if (killer != null && r > 0) Voice.SOUL.say("An awakened soul goes out", "You defeated **" + rank.name().toLowerCase() + "** soul.").to(killer);
     }
 
     /** Launch-test: awaken a zombie at every rank. */

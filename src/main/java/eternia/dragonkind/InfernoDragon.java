@@ -1,4 +1,5 @@
 package eternia.dragonkind;
+import eternia.text.Voice;
 import net.minecraft.core.BlockPos;
 
 import static eternia.dragonkind.Profiles.*;
@@ -80,7 +81,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
                 !w.dimension().identifier().toString().equals(r.realm()))continue;
             BlockPos site=BlockPos.of(r.site());
             if(!site.closerToCenterThan(position(),56)||site.closerToCenterThan(position(),9)||
-                !home.closerToCenterThan(Vec3.atCenterOf(site),radius())||!w.hasChunkAt(site))continue;
+                !home.closerToCenterThan(Vec3.atCenterOf(site),radius())||!eternia.world.Loaded.column(w, site))continue;
             if(best==null||r.seen()>best.seen())best=r;
         }
         if(best==null)return false;
@@ -116,6 +117,12 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     @Override public void stopSeenByPlayer(ServerPlayer player) { super.stopSeenByPlayer(player); boss.removePlayer(player); }
     private static final EntityDataAccessor<String> ART=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> TIER=SynchedEntityData.defineId(InfernoDragon.class,EntityDataSerializers.INT);
+    /** Client only: a grown dragon of this element that stands in no world, for its picture in the Codex. */
+    public static InfernoDragon portrait(net.minecraft.world.level.Level level,TaoAffinity element){
+        var d=new InfernoDragon(Dragonkind.INFERNO.get(),level);
+        d.entityData.set(ART,element.id);d.entityData.set(TIER,2);d.setBody(Body.REAVER);
+        return d;
+    }
     String geometry(){int n=entityData.get(TIER);return art()+(entityData.get(RARE)&&SPECIES.contains(art())?"_rare":"")+(femaleForm()?"_female":"")+(n>0&&SPECIES.contains(art())?"_"+n:"");}
     Species profile=live.get("inferno");
     final Brood life=new Brood();
@@ -181,14 +188,14 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
                 }
             }
         }
-        if(!getNavigation().isDone()||!world.hasChunkAt(home))return;
+        if(!getNavigation().isDone()||!eternia.world.Loaded.column(world, home))return;
         var goal=home;
         if(home.closerToCenterThan(position(),8)){
             if(random.nextInt(4)!=0)return;
             int n=radius()/2;
             goal=home.offset(random.nextInt(n*2+1)-n,random.nextInt(5),random.nextInt(n*2+1)-n);
         }
-        if(world.hasChunkAt(goal)&&world.isEmptyBlock(goal))
+        if(eternia.world.Loaded.column(world, goal)&&world.isEmptyBlock(goal))
             getNavigation().moveTo(goal.getX()+.5,goal.getY(),goal.getZ()+.5,.8);
     }
     String art(){return entityData.get(ART);}
@@ -503,7 +510,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     }
     private void steer(ServerLevel w,Vec3 dest,double speed){
         var block=net.minecraft.core.BlockPos.containing(dest);
-        if(!w.hasChunkAt(block)||!w.getWorldBorder().isWithinBounds(block)||w.isOutsideBuildHeight(block))return;
+        if(!eternia.world.Loaded.column(w, block)||!w.getWorldBorder().isWithinBounds(block)||w.isOutsideBuildHeight(block))return;
         if(isNoGravity()&&navigation==airPath&&straight(w,dest,speed))return;
         // The search for a way round is slow for something this big, above all when there is none. Then follow what was found for a while.
         if(tickCount<nextSearch){
@@ -526,7 +533,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         Vec3 step=way.scale(1.0/steps);
         for(int i=0;i<steps;i++){
             var part=box.move(step.scale(i)).expandTowards(step);
-            if(!w.hasChunksAt(BlockPos.containing(part.minX,part.minY,part.minZ),BlockPos.containing(part.maxX,part.maxY,part.maxZ))||!w.noBlockCollision(this,part))return false;
+            if(!eternia.world.Loaded.area(w, BlockPos.containing(part.minX,part.minY,part.minZ),BlockPos.containing(part.maxX,part.maxY,part.maxZ))||!w.noBlockCollision(this,part))return false;
         }
         double half=(int)(getBbWidth()+1)*.5;
         var node=new net.minecraft.world.level.pathfinder.Node((int)Math.floor(dest.x-half+.5),(int)Math.floor(dest.y),(int)Math.floor(dest.z-half+.5));
@@ -550,11 +557,11 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
                 Vec3 v=dir.add(0,rise,0).normalize().scale(speed);
                 Vec3 end=position().add(v.scale(3));
                 var block=net.minecraft.core.BlockPos.containing(end);
-                if(!w.hasChunkAt(block)||!w.getWorldBorder().isWithinBounds(block)||w.isOutsideBuildHeight(block))continue;
+                if(!eternia.world.Loaded.column(w, block)||!w.getWorldBorder().isWithinBounds(block)||w.isOutsideBuildHeight(block))continue;
                 Vec3 blended=getDeltaMovement().lerp(v,.42);
                 if(blended.dot(v)<=0||angle!=0)blended=v.scale(.65);
                 var sweep=getBoundingBox().expandTowards(blended.scale(1.4)).deflate(.001);
-                if(!w.hasChunksAt(net.minecraft.core.BlockPos.containing(sweep.minX,sweep.minY,sweep.minZ),net.minecraft.core.BlockPos.containing(sweep.maxX,sweep.maxY,sweep.maxZ)))continue;
+                if(!eternia.world.Loaded.area(w, net.minecraft.core.BlockPos.containing(sweep.minX,sweep.minY,sweep.minZ),net.minecraft.core.BlockPos.containing(sweep.maxX,sweep.maxY,sweep.maxZ)))continue;
                 if(!w.noCollision(this,sweep))continue;
                 if(navigation!=airPath){navigation.stop();navigation=airPath;moveControl=airControl;groundTime=0;}
                 navigation.stop();airLock=40;setNoGravity(true);
@@ -566,7 +573,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
         }
         // A vertical exit lets a large dragon clear trees or a ravine before turning.
         var up=getBoundingBox().expandTowards(0,1.8,0);
-        if(up.maxY<w.getMaxY()&&w.hasChunksAt(BlockPos.containing(up.minX,up.minY,up.minZ),BlockPos.containing(up.maxX,up.maxY,up.maxZ))&&w.noCollision(this,up)){
+        if(up.maxY<w.getMaxY()&&eternia.world.Loaded.area(w, BlockPos.containing(up.minX,up.minY,up.minZ),BlockPos.containing(up.maxX,up.maxY,up.maxZ))&&w.noCollision(this,up)){
             navigation.stop();navigation=airPath;moveControl=airControl;airLock=40;
             setNoGravity(true);setDeltaMovement(0,.864,0);return;
         }
@@ -1133,7 +1140,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     }
     private void search(ServerLevel w){
         int lost=tickCount-seenAt;
-        if(trail==null||lost>Hunting.MEMORY||!w.hasChunkAt(net.minecraft.core.BlockPos.containing(trail))){
+        if(trail==null||lost>Hunting.MEMORY||!eternia.world.Loaded.column(w, net.minecraft.core.BlockPos.containing(trail))){
             getNavigation().stop();setTarget(null);forget();return;
         }
         // On losing prey, stop briefly and listen before sweeping likely exits.
@@ -1186,9 +1193,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
                 var rival=rivals.get(p.getUUID(),now);
                 String warning=rival!=null&&rival.victories()>0?"I remember how still you went.":
                     rival!=null&&rival.wounds()>0?"I still carry the mark you left.":null;
-                p.sendSystemMessage(Component.literal(warning!=null?warning:age>=3?
-                    (spotted?"You finally looked up.":"I know the sound of your steps."):
-                    "The birds have gone quiet.").withStyle(net.minecraft.ChatFormatting.DARK_RED,net.minecraft.ChatFormatting.ITALIC));
+                (warning!=null||age>=3?Voice.DANGER.say("",net.minecraft.network.chat.Component.literal("\""+(warning!=null?warning:spotted?"You finally looked up.":"I know the sound of your steps.")+"\"").withStyle(net.minecraft.ChatFormatting.ITALIC)).from(getName().getString()):Voice.WORLD.say("The birds have gone quiet","")).to(p);
             }
             return false;
         }
@@ -1333,7 +1338,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
             double x=(i%2==0?1:-1)*width*stance*unit,z=(i<2?10:-10)*unit;
             Vec3 top=new Vec3(getX()+forward.x*z+forward.z*x,base+1.24,getZ()+forward.z*z-forward.x*x);
             floors[i]=Float.NaN;
-            if(!level().hasChunkAt(net.minecraft.core.BlockPos.containing(top)))continue;
+            if(!eternia.world.Loaded.column(level(), net.minecraft.core.BlockPos.containing(top)))continue;
             var hit=level().clip(new net.minecraft.world.level.ClipContext(top,top.add(0,-2.5,0),
                 net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,this));
             if(hit.getType()==net.minecraft.world.phys.HitResult.Type.MISS||hit.isInside())continue;
@@ -1372,7 +1377,7 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     }
     private boolean room(ServerLevel w,BlockPos p){
         var box=getBoundingBox().move(Vec3.atBottomCenterOf(p).subtract(position())).deflate(.015);
-        return w.hasChunksAt(BlockPos.containing(box.minX,p.getY()-1,box.minZ),BlockPos.containing(box.maxX,box.maxY,box.maxZ))
+        return eternia.world.Loaded.area(w, BlockPos.containing(box.minX,p.getY()-1,box.minZ),BlockPos.containing(box.maxX,box.maxY,box.maxZ))
             &&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),net.minecraft.core.Direction.UP)
             &&w.getFluidState(p).isEmpty()&&w.noCollision(this,box)
             &&w.getEntitiesOfClass(InfernoDragon.class,box,o->o!=this&&o.isAlive()).isEmpty();
@@ -1496,6 +1501,18 @@ public final class InfernoDragon extends Monster implements eternia.model.Animat
     private boolean haveYaw;
     private int airFrames;
     private boolean running,descending;
+    /** Client only: a dragon for a picture on a page, asleep. It is never put in the world; {@link #act} moves it. */
+    public static InfernoDragon actor(Level level){
+        var d=new InfernoDragon(Dragonkind.INFERNO.get(),level);
+        d.setOnGround(true);d.entityData.set(MOOD,6);d.dream=d.priorDream=1;
+        return d;
+    }
+    /** One tick of the actor: sound asleep, or up and breathing fire at whoever woke it. */
+    public void act(boolean awake){
+        tickCount++;
+        entityData.set(MOOD,awake?0:6);entityData.set(ACTION,awake?2:0);
+        priorDream=dream;dream=Roost.sleep(dream,!awake);
+    }
     private void observeMotion(){
         if(!haveYaw){renderYaw=yBodyRot;haveYaw=true;}
         priorYaw=renderYaw;

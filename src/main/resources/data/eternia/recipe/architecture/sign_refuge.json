@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spruce_slab",
+    "minecraft:campfire"
+  ],
+  "result": {
+    "id": "eternia:sign_refuge",
+    "count": 2
+  }
+}

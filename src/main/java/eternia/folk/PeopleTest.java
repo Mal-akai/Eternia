@@ -22,8 +22,8 @@ public final class PeopleTest {
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
 
     /** Someone with this role who only stands about: no place in the city's list. */
-    static Citizen stand(ServerLevel l, String role, BlockPos at, float yaw) { return stand(l, "stand_" + role, role, at, yaw); }
-    static Citizen stand(ServerLevel l, String as, String role, BlockPos at, float yaw) {
+    public static Citizen stand(ServerLevel l, String role, BlockPos at, float yaw) { return stand(l, "stand_" + role, role, at, yaw); }
+    public static Citizen stand(ServerLevel l, String as, String role, BlockPos at, float yaw) {
         var c = People.CITIZEN.get().create(l, EntitySpawnReason.COMMAND);
         Folks.dress(c, l.getSeed(), as, role, "", role.equals("child") ? "home1" : "", 0);
         c.home = c.work = at;
@@ -35,19 +35,23 @@ public final class PeopleTest {
 
     private static String say(ServerPlayer p, Citizen c, String... ids) { for (String id : ids) Talk.pick(p, c.getId(), id); return Talk.said(p); }
 
-    private static void floor(ServerLevel l, BlockPos at, boolean there) {
+    static void floor(ServerLevel l, BlockPos at, boolean there) {
         for (int x = -3; x <= 12; x++) for (int z = -3; z <= 3; z++) l.setBlock(at.offset(x, -1, z), (there ? net.minecraft.world.level.block.Blocks.STONE : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2);
     }
 
     public static String test(ServerLevel l) {
-        ServerPlayer p = null; Villager v = null;
+        ServerPlayer p = null, q = null; Villager v = null;
         var made = new HashSet<Citizen>();
         var at = l.getRespawnData().pos().atY(300);
         try {
             int goods = 0;
             for (String role : Lines.at("roles").keySet()) {
-                goods += Lines.trades(role).size();
+                goods += Lines.trades(Lines.role(role)).size();
                 for (String part : new String[] {"about", "work"}) check(!Lines.strings(Lines.role(role), part).isEmpty(), role + " has nothing to say for " + part);
+                for (String city : Lines.CITIES.keySet()) {
+                var there = new Persona(city + "_x", "Someone", "cheerful", role, "", false);
+                goods += there.lines("trades").equals(Lines.strings(Lines.role(role), "trades")) ? 0 : Lines.trades(Lines.role(there)).size();   // what that city sells instead
+                }
             }
             for (var f : Lines.FAVOURS) {
                 check(f.coins() > 0 && !f.ask().isEmpty() && f.roles().stream().allMatch(r -> Lines.at("roles", r) != null || Cast.PEOPLE.containsKey(r)), "favour " + f.id());
@@ -129,11 +133,27 @@ public final class PeopleTest {
             check(Talk.said(p).contains("vote"), "asked how he became king: " + Talk.said(p));
             Talk.open(p, smith);
 
+            // Two at once: each has a page and a friendship of their own, and nobody is thrown out of a shop by the next customer.
+            q = Mock.join(l, "people_two", at.getX() + 2.5, 300, at.getZ() + 1.5);
+            var baker = stand(l, "baker", at.east(3), 90); made.add(baker);
+            check(baker.typeHolder().is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "cannot_be_possessed"))), "a demon could wear someone nobody can hurt");
+            Talk.open(p, baker); Talk.open(q, baker);
+            check(!Talk.said(q).isEmpty() && !Talk.said(p).isEmpty(), "the baker talks to one at a time");
+            say(q, baker, "chat");
+            check(Bonds.points(q, baker.who().key()) == Bonds.CHAT && Bonds.points(p, baker.who().key()) == 0, "friendship went to the wrong one");
+            say(p, baker, "shop");
+            check(baker.getTradingPlayer() == p && p.containerMenu != p.inventoryMenu, "the shop did not open");
+            say(q, baker, "shop");
+            check(baker.getTradingPlayer() == p && q.containerMenu == q.inventoryMenu && Talk.said(q).startsWith("One moment"), "two at one counter: " + Talk.said(q));
+            p.closeContainer(); say(q, baker, "shop");
+            check(baker.getTradingPlayer() == q, "the next customer was not served");
+            q.closeContainer(); Talk.open(p, smith);
+
             // Friends pay less.
             Bonds.add(p, smith.who().key(), 100);
             check(Bonds.price(p, smith.who().key(), 100) == 80, "a dear friend pays " + Bonds.price(p, smith.who().key(), 100));
             Talk.close(p);
-            check(smith.talker == null, "still talking after goodbye");
+            check(!smith.talking(), "still talking after goodbye");
 
             // A villager is someone, and always the same one.
             v = EntityTypes.VILLAGER.create(l, EntitySpawnReason.COMMAND); v.snapTo(at.getX() + 1.5, 300, at.getZ() + 1.5, 0, 0); l.addFreshEntity(v);
@@ -155,6 +175,7 @@ public final class PeopleTest {
             floor(l, at, false);   // later tests need the open sky
             made.forEach(Citizen::discard); if (v != null) v.discard();
             if (p != null) { Talk.forget(p); Mock.leave(p); }
+            if (q != null) { Talk.forget(q); Mock.leave(q); }
         }
     }
 }

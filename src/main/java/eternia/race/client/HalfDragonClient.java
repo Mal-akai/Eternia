@@ -105,7 +105,7 @@ public final class HalfDragonClient {
             @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
                 var mutation=avatar.getExistingDataOrNull(eternia.vesper.Vesper.LOOK);
                 if(!state.isSpectator&&mutation!=null&&mutation!=0)state.setRenderData(MUTATION,mutation);
-                var style = avatar.getExistingDataOrNull(eternia.race.RaceLook.STYLE);
+                var style = eternia.folk.client.SelfClient.style(avatar);
                 if (!state.isSpectator && style != null && (style & 15) != 0)
                     state.setRenderData(STYLE, style);
                 var look = avatar.getExistingDataOrNull(DragonLook.TYPE);

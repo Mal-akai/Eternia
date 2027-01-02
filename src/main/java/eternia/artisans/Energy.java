@@ -31,7 +31,7 @@ final class Energy {
         return added;
     }
     static void exerciseHit(LivingDamageEvent.Post e){
-        if(e.getInflictedDamage()>0&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)&&e.getSource().getDirectEntity() instanceof ServerPlayer p)Cultivation.train(p,Meditation.journal(p),3);
+        if(e.getInflictedDamage()>0&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)&&e.getSource().getDirectEntity() instanceof ServerPlayer p)Cultivation.train(p,Meditation.journal(p),0);   // what a swing costs is up to its timing: eternia.combat.Clash
     }
     static void exerciseBlock(net.neoforged.neoforge.event.level.block.BreakBlockEvent e){
         if(!eternia.world.Twister.tearing&&!e.isCanceled()&&e.getPlayer() instanceof ServerPlayer p&&!e.getState().is(net.minecraft.world.level.block.Blocks.AIR)&&e.getState().getDestroySpeed(e.getLevel(),e.getPos())>=1)Cultivation.train(p,Meditation.journal(p),2);

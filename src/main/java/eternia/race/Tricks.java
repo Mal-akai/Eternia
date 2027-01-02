@@ -1,9 +1,9 @@
 package eternia.race;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.power.Status;
 import eternia.progress.Abilities;
-import eternia.text.Emphasis;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,7 +35,7 @@ final class Tricks {
             default -> null;
         };
     }
-    private static void say(ServerPlayer p, String s) { p.sendSystemMessage(Emphasis.CHAT.of(s)); }
+    private static void say(ServerPlayer p, String s) { Voice.SOUL.line(s).to(p); }
 
     // ---- djinn -------------------------------------------------------------------------------------------------
 

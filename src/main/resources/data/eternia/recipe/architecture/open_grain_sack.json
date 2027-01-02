@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:brown_wool"
+  ],
+  "result": {
+    "id": "eternia:open_grain_sack",
+    "count": 2
+  }
+}

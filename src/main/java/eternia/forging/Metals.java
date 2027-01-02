@@ -160,7 +160,7 @@ public final class Metals {
         for(double d=.5;d<=PHASE+2;d+=.5){
             Vec3 at=p.position().add(flat.scale(d));
             BlockPos feet=BlockPos.containing(at);
-            if(!l.isLoaded(feet)||!l.getWorldBorder().isWithinBounds(feet))return null;
+            if(!eternia.world.Loaded.at(l, feet)||!l.getWorldBorder().isWithinBounds(feet))return null;
             for(var q:new BlockPos[]{feet,feet.above()})if(l.getBlockState(q).is(eternia.race.Phasing.STOPS))return null;
             boolean free=l.noCollision(p,p.getBoundingBox().move(at.subtract(p.position())));
             if(!free)wall=true;

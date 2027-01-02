@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/sign_oars"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/sign_oars",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/sign_oars",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/sign_oars",
+      "y": 270
+    }
+  }
+}

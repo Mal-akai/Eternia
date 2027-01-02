@@ -1,5 +1,6 @@
 package eternia.artisans;
 
+import eternia.text.Voice;
 import eternia.text.Emphasis;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -46,7 +47,7 @@ final class Training {
     /** Pure rule: adds what one exercise is worth now and returns it, or 0 if it is too soon or the soul cannot hold it. */
     static int practise(CompoundTag d, Kind kind, long now) {
         if (now < d.getLongOr(kind.next, 0L) || kind == Kind.MAGIKA && !Cultivation.monarch(d)) return 0;
-        int gain = kind.gain(d) * (struggling(d, now) ? STRONG_BONUS : 1);
+        int gain = kind.gain(d) * (struggling(d, now) ? STRONG_BONUS : 1) * eternia.admin.Party.points();
         if (Tao.ascended(d)) Tao.exercise(d, gain * eternia.power.Scaling.POINT_ENERGY);   // no more points: the same training feeds the soul
         else kind.add(d, gain);
         d.putLong(kind.next, now + PAUSE);
@@ -61,25 +62,39 @@ final class Training {
         if (gained > 0 && Tao.ascended(d)) {
             if (!d.getBooleanOr("taughtSoul", false)) {
                 d.putBoolean("taughtSoul", true);
-                p.sendSystemMessage(Emphasis.CHAT.of("**Fighting, mining and casting** now make your soul {+hold more Tao}. More Tao makes {+everything about you} stronger."));
+                Voice.SOUL.say("Something in you got wider", "**Fighting, mining and casting** now make your soul {+hold more Tao}. More Tao makes {+everything about you} stronger.").to(p);
             }
         } else if (gained > 0) tell(p, d, kind, before, gained);
         else if (kind == Kind.MAGIKA && !Cultivation.monarch(d) && PlayerPoints.systemus(p) && !d.getBooleanOr(kind.taught, false)) {
             d.putBoolean(kind.taught, true);
-            p.sendSystemMessage(Emphasis.CHAT.of("Your soul has {-no Monarch}, so casting earns {-no Magika Points}. Your body still trains."));
+            Voice.SOUL.say("The spell leaves no mark on you", "Your soul has {-no Monarch}, so casting earns {-no Magika Points}. Your body still trains.").to(p);
         }
         Meditation.get(p).setDirty();
         Energy.sync(p);
+    }
+
+    /** See {@link PlayerPoints#award}. */
+    static String award(ServerPlayer p, int each) {
+        if (!Energy.survival(p) || each <= 0) return "";
+        var d = Meditation.journal(p); int n = each * eternia.admin.Party.points(); String got;
+        if (Tao.ascended(d)) {
+            Tao.exercise(d, 2 * n * eternia.power.Scaling.POINT_ENERGY); got = "{+" + n + " maximum Tao}";   // 20 energy each
+        } else {
+            boolean magika = Cultivation.monarch(d); int body = magika ? n : n + n / 2, before = Kind.BODY.free(d), circuits = Kind.MAGIKA.free(d);
+            Kind.BODY.add(d, body); if (magika) Kind.MAGIKA.add(d, n);
+            tell(p, d, Kind.BODY, before, body); if (magika) tell(p, d, Kind.MAGIKA, circuits, n);
+            got = "{+" + body + " Physical Points}" + (magika ? ", {+" + n + " Magika Points}" : "");
+        }
+        Meditation.get(p).setDirty(); Energy.sync(p); return got;
     }
 
     private static void tell(ServerPlayer p, CompoundTag d, Kind kind, int before, int gained) {
         if (!PlayerPoints.systemus(p)) return;
         if (!d.getBooleanOr(kind.taught, false)) {
             d.putBoolean(kind.taught, true);
-            p.sendSystemMessage(Emphasis.CHAT.of(kind == Kind.BODY
-                ? "**Fighting, mining and Stamina skills** train your body: {+" + gained + " Physical Points}. **50 points = 1 rank.** Spend it in **Character** ("
-                : "**Casting Mana skills and spells** trains your Magika: {+" + gained + " Magika Points}. **50 points = 1 circuit rank.** Spend it in **Character > Circuits** (")
-                .append(Component.keybind("key.eternia.character")).append(")"));
+            Voice.SYSTEMUS.say(kind == Kind.BODY ? "Your body remembers" : "Your circuits remember", kind == Kind.BODY
+                ? "{++" + gained + " Physical Points} from **fighting, mining and Stamina skills**. **50 points = 1 rank.** Press <key.eternia.character> and open **Character**."
+                : "{++" + gained + " Magika Points} from **Mana skills and spells**. **50 points = 1 circuit rank.** Press <key.eternia.character> and open **Character > Circuits**.").to(p);
         }
         int cost = kind.cost(), now = before + gained;
         if (now / cost > before / cost) {
@@ -87,7 +102,7 @@ final class Training {
             p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8f, 1.2f);
             eternia.fun.Fun.cheer(p, "LEVEL UP!", "{+" + kind.title + " rank ready!}", 0x88c65a);
             eternia.fun.Fun.confetti(p.level(), p.position().add(0, 1.8, 0), 60);
-        } else if (now % cost >= cost / 2 && before % cost < cost / 2) {
+        } else if (now % cost >= cost / 2 && before % cost < cost / 2 && !eternia.combat.Clash.fighting(p)) {   // the words of a fight stand in the same place
             p.sendOverlayMessage(Component.literal(kind.title + " training " + now % cost + " / " + cost).withColor(kind.color));
         }
     }

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:cauldron",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:stew_pot",
+    "count": 1
+  }
+}

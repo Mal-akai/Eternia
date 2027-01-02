@@ -1,5 +1,21 @@
 {
   "values": [
-    "eternia:rentfree"
+    "eternia:rentfree",
+    {
+      "id": "#eternia:bosses/land",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/sea",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/deep",
+      "required": false
+    },
+    {
+      "id": "#eternia:bosses/high",
+      "required": false
+    }
   ]
 }

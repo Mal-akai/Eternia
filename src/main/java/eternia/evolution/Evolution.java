@@ -138,7 +138,7 @@ public final class Evolution {
         if (c.who.getRemovalReason() == null) return c.who.isAlive();   // still falling over, or saved after all
         if (c.who.getRemovalReason() != Entity.RemovalReason.KILLED) return true;   // a zombie's bite already turned it
         if (c.at == null) { c.at = c.who.blockPosition(); c.ground = w.getBlockState(c.at); }
-        if (!w.isLoaded(c.at)) return time > c.due + LifeStory.DAY;
+        if (!eternia.world.Loaded.at(w, c.at)) return time > c.due + LifeStory.DAY;
         var now = w.getBlockState(c.at);
         if (now != c.ground && !now.getCollisionShape(w, c.at).isEmpty()) return true;   // buried: it rests
         w.sendParticles(ParticleTypes.SOUL, c.at.getX() + 0.5, c.at.getY() + 0.2, c.at.getZ() + 0.5, 1, 0.25, 0.05, 0.25, 0.01);

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:barrel",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:cargo_crate",
+    "count": 2
+  }
+}

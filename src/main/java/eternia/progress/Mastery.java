@@ -1,5 +1,6 @@
 package eternia.progress;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.power.Status;
 import java.util.ArrayList;
@@ -67,7 +68,7 @@ public final class Mastery {
         }
         PlayerPoints.learn(p, next.id());
         Progress.replaceOnKeys(p, a.id(), next.id());
-        p.sendSystemMessage(Component.literal(a.name() + " has evolved into " + next.name() + "! " + next.description()).withColor(0xffce71));
+        Voice.SYSTEMUS.say("Evolved: " + next.name(), "**" + a.name() + "** is no more. " + next.description()).to(p);
     }
 
     /** The player whose practised skill is taking effect right now, and how much stronger it is (server thread only). */
@@ -151,12 +152,12 @@ public final class Mastery {
         for (int m : MasteryRules.MILESTONES) if (m <= now) reached = m;
         String buff = MasteryRules.buff(reached);
         if (MasteryRules.mastered(now)) {
-            p.sendSystemMessage(Component.literal(a.name() + " is mastered (level " + now + "): " + buff + ".").withColor(0xffce71));
+            Voice.SYSTEMUS.say("Mastered: " + a.name(), "**Level " + now + ".** {+" + buff + ".} There is nothing left I can teach you about it.").to(p);
             p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1.1f);
             ((ServerLevel) p.level()).sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 40, 0.5, 0.8, 0.5, 0.08);
             evolve(p, a);
         } else {
-            p.sendSystemMessage(Component.literal(a.name() + " reaches level " + now + ": " + buff + ".").withColor(0x94dbca));
+            Voice.SYSTEMUS.say(a.name() + ", level " + now, "{+" + buff + ".}").to(p);
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4f, 1.5f);
         }
     }

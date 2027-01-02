@@ -2,7 +2,11 @@ package eternia.dev;
 
 import net.minecraft.client.Minecraft;
 
-/** -Deternia.smoke.laws=1 films the Transcendent and Mythic places on an open platform and stops, instead of the whole tour. */
+/**
+ * -Deternia.smoke.laws=1 films the Transcendent and Mythic places on an open platform and stops, instead of the whole
+ * tour. A list of skills instead of the 1 films those, one and three seconds after each cast:
+ * -Deternia.smoke.laws=path_absorb_transcendent_5,path_corrode_transcendent_5
+ */
 final class LawShots {
     private LawShots() {}
     static final boolean ACTIVE = System.getProperty("eternia.smoke.laws") != null;
@@ -10,8 +14,10 @@ final class LawShots {
 
     static void tick(Minecraft mc) {
         if (++ticks < 400 || ticks % 20 != 0) return;
+        String[] list = System.getProperty("eternia.smoke.laws").split(",");
+        if (list[0].startsWith("path_")) { film(mc, list, (ticks - 400) / 20); return; }
         switch ((ticks - 400) / 20) {
-            case 0 -> { mc.gui.setScreen(null); SmokeClient.op(mc, "gamemode survival"); SmokeClient.op(mc, "effect clear @s"); SmokeClient.op(mc, "effect give @s minecraft:resistance infinite 4 true"); SmokeClient.op(mc, "fill -20 249 -20 20 249 20 minecraft:stone_bricks"); SmokeClient.op(mc, "fill -20 250 -20 20 256 20 minecraft:air"); SmokeClient.op(mc, "time set noon"); SmokeClient.op(mc, "weather clear"); SmokeClient.op(mc, "tp @s 0.5 250 -8.5 0 18"); }
+            case 0 -> platform(mc);
             case 2 -> { ability(mc, "path_still_transcendent"); foes(mc, false); }
             case 3 -> { SmokeClient.press(mc, "path_still_transcendent_5"); above(mc); }
             case 4 -> SmokeClient.log(mc, "laws-green-light");
@@ -27,6 +33,24 @@ final class LawShots {
             case 25 -> { SmokeClient.press(mc, "path_guard_transcendent_5"); above(mc); }
             case 26 -> SmokeClient.log(mc, "laws-no-means-no");
             case 28 -> { SmokeClient.tell(mc, "no"); clear(mc); SmokeClient.log(mc, "laws-done"); }
+            default -> {}
+        }
+    }
+    private static void platform(Minecraft mc) { mc.gui.setScreen(null); SmokeClient.op(mc, "gamemode survival"); SmokeClient.op(mc, "effect clear @s"); SmokeClient.op(mc, "effect give @s minecraft:resistance infinite 4 true"); SmokeClient.op(mc, "fill -20 249 -20 20 249 20 minecraft:stone_bricks"); SmokeClient.op(mc, "fill -20 250 -20 20 256 20 minecraft:air"); SmokeClient.op(mc, "time set noon"); SmokeClient.op(mc, "weather clear"); SmokeClient.op(mc, "tp @s 0.5 250 -8.5 0 18"); }
+    private static void film(Minecraft mc, String[] list, int second) {
+        if (second < 3) {
+            if (second != 0) return;
+            platform(mc);   // with things under the floor for the abilities that see through it
+            SmokeClient.op(mc, "fill -4 246 -6 -2 247 -4 minecraft:diamond_ore"); SmokeClient.op(mc, "fill 3 247 -3 4 247 -1 minecraft:gold_ore"); SmokeClient.op(mc, "setblock 0 247 -2 minecraft:dispenser"); SmokeClient.op(mc, "setblock 2 247 -6 minecraft:spawner");
+            return;
+        }
+        int which = (second - 3) / 7; if (which >= list.length) { if ((second - 3) % 7 == 0) SmokeClient.log(mc, "laws-done"); return; }
+        String id = list[which];
+        switch ((second - 3) % 7) {
+            case 0 -> { clear(mc); ability(mc, id.substring(0, id.length() - 2)); foes(mc, true); }
+            case 1 -> { SmokeClient.press(mc, id); above(mc); }
+            case 2 -> SmokeClient.log(mc, id + "-1s");
+            case 4 -> SmokeClient.log(mc, id + "-3s");
             default -> {}
         }
     }

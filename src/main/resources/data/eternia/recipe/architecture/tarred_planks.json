@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:dark_oak_planks",
+    "minecraft:dark_oak_planks",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "eternia:tarred_planks",
+    "count": 2
+  }
+}

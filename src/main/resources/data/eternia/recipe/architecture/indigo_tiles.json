@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:terracotta",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "eternia:indigo_tiles",
+    "count": 2
+  }
+}

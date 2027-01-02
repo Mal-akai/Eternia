@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:stick",
+    "minecraft:paper",
+    "minecraft:oak_planks"
+  ],
+  "result": {
+    "id": "eternia:model_boat",
+    "count": 1
+  }
+}

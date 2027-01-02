@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
  * Client half of {@link ImpactFrame}. Timeline (real time, so it is the same at any frame rate):
  * 0-45 ms a tinted white flash; 45-130 ms a near-black frame with white speed lines bursting from the centre;
  * then everything fades by 260 ms. The camera shakes for 320 ms, hardest at the start. Honours the vanilla
- * "Screen Effect Scale" (distortion) option so players can turn it down.
+ * "Screen Effect Scale" (distortion) option and the flash and shake settings of {@link VisualSettings}.
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
 public final class ImpactClient {
@@ -26,8 +26,18 @@ public final class ImpactClient {
     public static java.util.function.LongSupplier clock = System::nanoTime;
 
     public static void receive(ImpactFrame f) {
+        if (f.strength() <= 0) { bump = clock.getAsLong(); push = 1.3f; return; }
         start = clock.getAsLong(); strength = f.strength(); rgb = f.rgb() & 0xffffff;
         angle = (float) (Math.random() * Math.PI * 2);
+    }
+
+    private static long bump = -1; private static float push;
+    /** Something big went off there: the camera of anyone near shakes, less the further away they are. */
+    static void nudge(net.minecraft.world.phys.Vec3 at, float strong) {
+        var me = Minecraft.getInstance().player; if (strong <= 0 || me == null) return;
+        float now = strong * (float) Math.max(0, 1 - me.position().distanceTo(at) / 28);
+        long time = clock.getAsLong(); float left = bump < 0 ? 0 : push * (float) Math.max(0, 1 - (time - bump) / 4.2e8);
+        if (now > left) { push = now; bump = time; }
     }
 
     static float ms() { return start < 0 ? 1e9f : (clock.getAsLong() - start) / 1e6f; }
@@ -37,7 +47,7 @@ public final class ImpactClient {
     @SubscribeEvent
     public static void overlay(RenderGuiLayerEvent.Post e) {
         if (!e.getName().equals(VanillaGuiLayers.HOTBAR)) return;
-        float t = ms(); double s = scale();
+        float t = ms(); double s = scale() * VisualSettings.flash();
         if (t > 260 || s <= 0) return;
         var g = e.getGuiGraphics();
         int w = g.guiWidth(), h = g.guiHeight();
@@ -59,9 +69,10 @@ public final class ImpactClient {
 
     @SubscribeEvent
     public static void shake(ViewportEvent.ComputeCameraAngles e) {
-        float t = ms(); double s = scale();
-        if (t > 320 || s <= 0) return;
-        float amp = (float) (s * strength * 1.6 * (1 - t / 320f) * (1 - t / 320f));
+        float t = ms(), n = (clock.getAsLong() - bump) / 1e6f; double s = scale() * VisualSettings.shake();
+        float amp = t > 320 ? 0 : (float) (s * strength * 1.6 * (1 - t / 320f) * (1 - t / 320f));
+        if (bump >= 0 && n < 420) { float soft = (float) s * push * (1 - n / 420) * (1 - n / 420); if (soft > amp) { amp = soft; t = n; } }
+        if (amp <= .001f) return;
         float phase = t * 0.09f;
         e.setPitch(e.getPitch() + amp * (float) Math.sin(phase * 1.7 + angle));
         e.setYaw(e.getYaw() + amp * 0.8f * (float) Math.cos(phase * 1.3 + angle));

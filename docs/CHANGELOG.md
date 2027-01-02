@@ -1,11 +1,11 @@
-# Five sovereign city lore bibles — 31 Dec 2026
+# Reply All: three bosses in a row — 2 Jan 2027
 
-Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
+Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. This challenge is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Reply All".
 
-- Ordel, Thessa, Keldran, Harth and Serevan now have distinct full lore bibles in `docs/lore/`: civic institutions, present leaders, history, people, economies, food, culture, architecture, and opening conflicts with choices rather than scripted outcomes.
-- `docs/lore/REGIONAL_CITIES.md` links them to Veyr's existing 72 AF chronology, eight trade links, populations, visitor identities and future build order; no new road or allegiances were assumed.
-- These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
-- Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
+- **Write `Everybody` on three Strongly Worded Letters:** three bosses come, **one after another**, each **stronger than the last**. They come angry, and there are only **10 seconds** between them.
+- **Beat all three for a big prize:** points, God Coins and a better satchel, on top of what each boss pays. In full **once for every 20 levels**.
+- **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
+- **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
 # A race wheel, and wood on every creation page — 1 Jan 2027
 
@@ -16,6 +16,879 @@ Author: Claude. Requested by GOD/Noxys.
 - **The free ability rerolls no longer roll the race again.** The paid race reroll does, and spins the wheel, in the White Room and in `/gifts`.
 - **The First Lesson page is gone,** with its one scroll. New characters start with their background's scroll. Trying their three starting skills still earns another scroll.
 - Launch test: "race wheel OK".
+
+# Get married, have children, and play on as them — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
+
+- **Marry somebody of a city or another player.** Friends first, then walks, then a ring: **1 gold ingot and 1 diamond**. Players: **/family propose**.
+- **Children are really yours:** race, face, genes, traits and six D&D scores come from **both parents**. A raven brings them. No spouse? Ask a **healer** about adopting.
+- **They grow up while you play:** baby, toddler, child, teenager, grown up in **10 Minecraft days**. Teach them one thing a day.
+- **They do their own things:** farm, guard the house, **fight beside you**, go on journeys decided by a **d20**, or move out, write letters, marry and give you **grandchildren**.
+- **Gone for good? Play on as your child,** with your things, your money and your gift. Ordinary deaths stay ordinary. Admins can make every death the last one: **/family admin mortal on**.
+- New page in the Codex: **Family**.
+
+# The bosses have staff now: eight henchmen — 2 Jan 2027
+
+Author: Claude. Requested by GOD: lots of content around the bosses. The henchmen are Claude's idea, not confirmed by GOD. How they work: [BOSSES.md](BOSSES.md), "Henchmen".
+
+- **Eight small guards** roam where bosses live: a Bouncer, a Paparazzo, a Roadie, a Lifeguard, an Ice Breaker, an Understudy, a Pit Boss and a Stage Hand. **Their name tag says whom they work for.**
+- **Each has one trick,** and each trick teaches something: get behind it, look away, jump, keep moving.
+- They leave **1 or 2 things their boss is made of**, and sometimes a **letter that calls that boss**.
+- They are as strong as their boss asks for, and only those **near your level** turn up. They have a part of their own in the Codex.
+
+# Make your own character, and be born with something rare — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "creating a character choosing what they look like and there clothes plus traits", mixed with the cosmetics races already had. Rolled genes with rarity were asked for by Ketsu and approved by GOD. Names, numbers and odds are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
+
+- **The mirror** opens in the White Room before your wishes. Later: **/mirror** or Codex > **Appearance**. Face, hair, beard, height, 22 outfits in 12 colours, and a **name** that people call you. Your own Minecraft skin works too.
+- **Two traits for life** out of 14, such as Swift, Lucky or Green thumb. Small bonuses, and your children will inherit them.
+- **Genes nobody can choose:** two-coloured eyes, albinism, ember hair, eclipse eyes, skin like the night sky. **28 of them, Common to Transcendent**, and the rare ones **glow in the dark**. Two free rerolls, then 2 God Coins. People of the cities have them too.
+- **Ribbons, circlet and horns** moved from their old page into the mirror. Ears, scales, wings and marks of your race grow on the look you choose.
+
+# A letter that calls a boss — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses that are worth fighting. The letter is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Calling a boss".
+
+- **Strongly Worded Letter:** paper, feather, ink sac and a **diamond**. Right-click outside and **a boss near your level that you never beat** comes to you.
+- **Choose your boss:** write its name on the letter at an **anvil**. It comes at any hour and in any weather.
+- **One letter a day** for you and everyone near you. Beating the same boss again still pays **a third of the points and no coins**.
+- Any **boss material** instead of the diamond makes **two** letters. Every boss page in the Codex and the guide's first boss quest tell about it.
+
+# Dodging while swimming, and letters from the water — 2 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Three scripted players fought bosses of the sea, the Nether and the End to the end: [BOSSES.md](BOSSES.md), "The ladder".
+
+- **You can dodge in water.** **Left Alt** pushes a swimmer about three blocks, with **jump** up and with **sneak** down. Before, it did nothing there, though the sea bosses are made to be dodged and the death screen told you to.
+- **A letter can be sent while swimming.** It asked for open sky with nothing but water overhead.
+- **In a group the bar says who is meant.** The snail's slime, the shark's loan and the bride's chain told everybody "you". Now the bar names them, and whoever gets slimed or chained reads it on their own screen.
+- **How long a boss takes is measured now,** not guessed: about two and a half minutes for three players in gear from bosses a few levels below.
+
+# The top of the ladder: a pyramid in a pinstripe suit and the king of every storm, levels 96 and 100 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot from each. Names, numbers and looks are Claude's, not confirmed by GOD. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Pyramid Schemer** (level 96, near ruins by day). He recruits, and his recruits grow. **Knock them over, biggest first.**
+- **Rain Supreme** (level 100, on land in a thunderstorm). **The strongest boss in the game.** He gives you a thundercloud of your own. **Lead its lightning to his copper rods.**
+- **12 new items** and **two more sets of armour**, 8 pieces.
+
+# Every creature is worth hunting — 2 Jan 2027
+
+Author: Claude. Part of GOD's wish for lots of items and materials. Details: [HUNTING_AND_BOUNTIES.md](HUNTING_AND_BOUNTIES.md), "Field tools".
+
+- **20 new materials.** Every creature of Eternia now drops **something of its own**, and so do the three mimics.
+- **20 new things to craft,** one from each. A **Moss Bandage** heals you, **Grave Salt** makes the undead ignore you, a **Skipping Stone** lets you hop, a **Burr Magnet** pulls in what lies around, a **Supper Bell** calls your animals, and a **Grabby Tongue** does what you think.
+- **Cheap, quick, and weaker than boss loot.** They don't work on bosses.
+- **The tooltip tells you** who drops a material and what it makes.
+- **Five new Guild deliveries** ask for them.
+
+# A candle giant, a marble judge and a balloon that thinks it is a jester, levels 84 to 92 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Wax Lyrical** (level 84, near ruins at night). Four candles, and he blows them out. **Get all four lit at once.**
+- **Statue of Limitations** (level 88, outside cities by day). He writes your blows down. **Stamp the file before time is up.**
+- **Hot Air Buffoon** (level 92, open country on clear days). He floats out of reach. **Nail down his anchor.**
+- **18 new items** and **three more sets of armour**, 12 pieces.
+
+# A book dragon, a governess on strings and the prince of the moon, levels 72 to 80 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Paige Turner** (level 72, near ruins and dungeons). Pages as high as a house sweep over the field. **Run through the hole.**
+- **Mary O'Nette** (level 76, outside cities). She shows you a dance. **Remember the steps and repeat them.**
+- **Hare Apparent** (level 80, high country on clear nights). You are as light as on the moon. **Jump up and hit it.**
+- **18 new items** and **three more sets of armour**, 12 pieces. Bookshelves, fishing rods and golden carrots can be made from what they drop.
+
+# The four strongest bosses of sea and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses that are tough and worth it. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Crocodial, Never Late** (level 86). He ate a clock and can turn back time. **Stop at eleven, strike at twelve**.
+- **The Mothership, Drawn to the Light** (level 90). A moth of ice. **Smash a lantern and run**.
+- **The Unsinkable III, Third Time Lucky** (level 94). A shipwreck that walks. **Hit her cannonballs back at her**.
+- **Proteus, All of the Above** (level 98). A crab, a shark and an eel. **Strike him as he changes back**.
+- **28 new items and four sets of armour** (16 pieces).
+
+# Bosses fought by three players at once — 2 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Tried with three real players between level 1 and level 97.
+
+- **Dying in a boss fight no longer costs you the prize.** When your friends win, you get your points, coins and satchel as you respawn.
+- **When a friend is gone for 30 seconds, the boss gets weaker again,** so the others can still win.
+- **A boss goes for those who fight it,** not for whoever walks past.
+- **One boss for a group.** Before, every friend brought the next one as soon as the last was gone. There is now about one boss every 24 minutes, and an unbeaten one leaves after a day.
+- **No more hiccups when a boss looks for its place.** That could stop the whole server for up to 1.7 seconds.
+- **Messages wait while a boss fights you.** News of a city used to cover its life bar.
+- **Everybody hears who beat a boss first,** not of every win. Statues are for first wins from level 35 on.
+- "It has grown stronger" no longer shows when a boss kills you: bosses don't grow.
+
+# A kobold, a door, a magnet, a candle and a lawyer — 2 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last. These five fill the gaps in the ladder of the caves, the Nether and the End. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Minor Inconvenience, level 3** (caves). It can't stand light. **Place a torch beside it.**
+- **Knock Knock, level 11** (caves). A door with very long arms. When it opens, **right-click to slam it**.
+- **Magnetic Personality, level 23** (deep caves). You are **plus or minus**, and so is he. Hit a **switch** to change yours.
+- **Lord Byrn, level 35** (the Nether). Before his big verse, **step into the wax** on the floor.
+- **Loophole, level 55** (the End). Get the **blue hole** between you and his beam: it hits him instead.
+- **30 new items** and **five more sets of armour**, 20 pieces.
+
+# The last five bosses of the land, and the hardest — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, each one stronger than the last, and worth it. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Gnorman, the Lawn Ornament** (level 81, plains). He fishes for you. **On his hook, run the other way and pull him over.**
+- **Hydrangea, the Cutting Garden** (level 85, flower forests). Cut a head and two grow back. **Burn the stump.**
+- **Cat o' Nine Tales, the Sphinx** (level 89, deserts). She asks a riddle. **Hit the stone with the right answer.**
+- **Headless Horace, the Night Rider** (level 93, forests by night). He throws his head. **Smash it.**
+- **Terry Rasque, the Final Exam** (level 97, high badlands). Four plates, and **each breaks to another combat move**.
+- **30 new items** and **five more sets of armour**, 20 pieces.
+
+# What boss loot is good for (0.44) — 1 Jan 2027
+
+Author: Claude. Requested by GOD: every boss drops loot of its own, and lots of it. Now that loot is worth something everywhere. Details: [BOSSES.md](BOSSES.md), "What the loot is good for".
+
+- **Better ink.** 2 materials from bosses and Common ink make **Uncommon to Mythic Magic Ink**. The stronger the boss, the better the ink.
+- **Forged weapons take a trophy:** up to **14% more damage**, and they **learn the trick of that boss's weapon**. Forged armor takes a material for **toughness**.
+- **Burn it for a spell.** Hold a boss material in your **other hand**: your next scroll spell is **free** and up to **79% stronger**.
+- **Wanted!** The Guild always has **a boss near your level** on its list, for **double pay**. It finds you faster while you hunt it.
+- **Two new deliveries:** evidence of a boss, and a trophy for the museum.
+- **The Trophy Hall,** a new building for your own settlement. **Hang up a trophy of every boss you beat.** Your people are happier, pay you for it, and **raiders stay away**.
+- **Every boss item says what it is good for.**
+
+# Ten more bosses of the land, the last five for the strong — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Rollo, the Ball Boy** (badlands). A beetle who serves balls of clay. **Hit them back.**
+- **Helia, Her Radiance** (sunflower plains). When she shines, **hide behind a hedge**.
+- **Queen Beatrix, Her Buzzesty** (flower forests, meadows). Her swarm hunts you. **Lead it into her.**
+- **Tollbert, the Bridge Troll** (birch and oak forests). He heals all the time, until you **burn him**. Emeralds help too.
+- **Escargoliath, the Slow Doom** (swamps, old forests). He never stops. **Jump and hit his eyes.**
+- **Basil, the Stone Stare** (stony peaks). **Don't look at him**, or look with your guard up.
+- **Hill Billy, the Hill Giant** (windswept hills). He lifts a foot: **hit the other leg**.
+- **Miss Placed, the Lost Cat** (dark forests by night). She isn't where you see her. **Follow her shadow.**
+- **Barkimedes, the Old Wood** (old forests). A ring of thorns closes in. **Cut it** before you hit him.
+- **Three's a Crowd, the Chimera** (savannas). Three heads, three breaths. **Hit the one that breathes in.**
+- **60 new items** and **ten more sets of armour**, 40 pieces, each set with a trick for wearing all four.
+
+# Five bosses for players well past diamond — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough and worth it. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Old Beamer, the Lighthouse That Left**. His light burns. **Throw it back** with a shield or a sword.
+- **Aurora & Boris, the Northern Lights**. Two foxes, one life. **Hit the one who shines**.
+- **Woolworth, the Last Ice Age**. When the blizzard comes, **get behind a pillar of ice**.
+- **Jormungarry, the World Serpent (Small World)**. He swims a ring round you. **Get out, or hit him from the inside**.
+- **Kraig the Kraken**. Six arms. **Cut them off first**.
+- **All five change at half their health**: new tricks and shorter warnings.
+- **35 new items and five sets of armour** (20 pieces).
+
+# A gold pig, a ghost train and four more — 2 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, tough ones, each with loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
+
+- **Web Developer, level 75** (the deepest caves). A blind spider who feels your steps. **Sneak**, and your hits do more than double.
+- **Head Count, level 83** (beside lava in the Nether). Count its heads and **hit it exactly that many times**. Wrong, and one more wakes up.
+- **Simon Glares, level 91** (the End). He plays **Simon says**. Do what he says, but **only when Simon says so**.
+- **Lost Train of Thought, level 47** (caves). A ghost train that runs you over three times. **Hit the signal** beside the track to stop it.
+- **Piggy Bankrupt, level 59** (the Nether). A boar of solid gold. **Pick up 5 coins**, then hit it to crack it open.
+- **White Dwarf, level 95** (the End). He turns **gravity off**. Hit him **6 times** before it comes back.
+- **36 new items and six sets of armour** (24 pieces).
+
+# Armour from the bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: loot related to each boss. Every set: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-water-and-ice).
+
+- **Fifteen armour sets, 60 pieces**, made from what the sea and ice bosses drop: a palm tree hat, a shark's jaw, a tutu, boxing gloves, a lobster chef's whites and ten more.
+- **Wear all four pieces** of one set for its trick. Meltdown's brings you back from **one deadly blow every 5 minutes**. Thermidor's makes you **fireproof**. Finn's makes your **first hit 40% stronger**.
+
+# Five more bosses of the land — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Dandelion, the Mane Event** (savannas). A lion whose mane is a dandelion clock. He blows it off and it grows back, unless you **stomp his flowers**.
+- **Hootenanny, the Night Owlbear** (taigas). When her eyes glow, **don't move**.
+- **Bumbershoot, the Lonely Parasol** (cherry groves, meadows). Nothing gets through his front. **Get behind him**.
+- **Madame Snapdragon, the Hungry Garden** (jungles). She swallows you. **Hit her from the inside**.
+- **Maestro Morel, the Fungus Symphony** (dark forests, mushroom fields). **Hit on the beat**, and five in a row stun him.
+- **30 new items**: a special one per boss, materials, trophies, five weapons with tricks of their own and five things to drink, throw or use.
+- **Ten sets of armour**, one from each boss of the land: 40 pieces with hats, collars and shoulders you can see. **All four pieces** of a set give you its trick: straw that takes a hit for you, a frog's jump, spines that prick back, a hood that sees in the dark, and more.
+- **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
+
+# Creature discovery and a Codex in two halves — 1 Jan 2027
+
+Author: Claude. Requested by GOD: every mob and boss listed, "blacked out until the player discovers it", and a Codex that is "not just a list of things". How it works: [DISCOVERY.md](DISCOVERY.md).
+
+- **Discovery** takes the place of the Bestiary. Every creature is a card with a **black shape** until you have met it: 225 of them.
+- **Look at a creature from close by**, or beat it, and its page opens: a moving picture, health, damage, home, mood, how to beat it, and how many you have beaten.
+- **Click a black shape** to read where to look for it.
+- **Minecraft's own creatures have pages too**, 82 new ones, and so do the people of the cities, the Xenari, rune golems, Goldie and the Reaper.
+- **The Codex has two tabs.** **Player**: Character, Racial, Skills, Spells, Soul Tree, Soul. **Library**: Guide, Discovery, World, Science.
+- **New characters start with an empty Discovery page**, and a death keeps it.
+
+# Bosses have levels, 1 to 100 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, each new one stronger, and worth it. Everything about it: [BOSSES.md](BOSSES.md#the-ladder).
+
+- **Every boss has its own level.** Health goes from 320 to 12,000 and attack from 7 to 36. Higher ones also rest less.
+- **Being far below a boss makes your hits weaker,** so diamond gear alone no longer beats most of them.
+- **Winning pays points:** 23 to 320 Physical **and** Magika Points for a first win, 1 to 6 God Coins and a satchel up to Mythic. Later wins pay a third of the points.
+- **You see the level over a calm boss,** in the message when it turns up and in the Codex, with how it compares to you.
+- **Weapons and armour from a boss** are as good as its level. Some from low bosses were far too strong and do less now.
+- **New command:** `/boss ladder`.
+
+# Fourteen bosses of the deep — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
+
+- **Motherlode, the Walking Vein** (caves). A giant mole that wears ore. **Bring a pickaxe** and mine it.
+- **Peekaboo, the Statue That Was Over There** (the deepest caves). It only moves **while you don't look**.
+- **Hothead, the Boiling Toad** (volcanoes, and beside lava in caves). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
+- **Loan Shark** (the Nether). He borrows your health. **Hit him within 10 seconds** to get it back.
+- **Déjà Vu, the Cat That Walked Past Twice** (the End). Everything it does **happens twice**.
+- **Second Opinion** (crimson and warped forests). One ettin, **two heads that disagree**. Hurt **both halves evenly**.
+- **Soul Mate** (soul sand valleys). She **chains you to her**, and your hits hurt you too. **Run** until the chain snaps.
+- **Florence Nightshade** (lush caves). Her flowers ring one by one. **Hit them in the same order.**
+- **Snailed It** (the End). A snail that **slimes your weapon**. Hit it with **something else** until yours is clean.
+- **Hangover** (dripstone caves). A bat that hides **under the ceiling**. **Throw something** at it.
+- **Smelvin** (beside lava, deep down). A smith who **makes a new weapon in the middle of the fight**. Hit him while he works.
+- **Hot Potato** (basalt deltas). A **bomb that changes hands** with every hit. Don't be the one who has it.
+- **Deadline** (Nether wastes). **Every hit costs time.** When the sand is out, **be 10 blocks away**.
+- **Checkmate** (the End). She plays **chess**, and you stand on the board.
+- **14 special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds, a head that watches your back, share your pain, heal your friends, send things to your Ender Chest, leap over houses, heat your weapon, pass on a bomb, put off damage, trade places with a foe.
+- **70 more items**: materials, trophies, a pickaxe that digs up whole veins, 13 weapons, and 15 things to use or eat.
+- **14 sets of armour**, one from each: 56 pieces with two tails, a shell full of swords, a top hat with a fin and more. Each set has **a trick for wearing all four pieces**.
+
+# Five bosses of the land — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md). More are on the way.
+
+- **Hayfever, the Scarecrow King** (plains). He hides among **straw men**. Find the one that moves.
+- **Hogwash, the Truffle Baron** (forests). He eats and **grows**. Dodge his charge and he loses it all.
+- **Kermudgeon, the Grump of the Bog** (swamps). Everything makes him grumpier. **Parry his tongue** and it ends in a knot.
+- **Prickly Pete, the Desert Gunslinger** (deserts). Wait until his **flowers open**. In a duel, dodge when he says **DRAW**.
+- **Old Wobbly, the Tower of Stones** (mountains). **Heavy strikes** knock stones out of him.
+- **Each leaves a special item** that is never used up, for every player who fought: vanish, charge, a frog's tongue, a long shot, a stamp that throws foes into the air.
+- **30 new items**: materials, trophies, five weapons and five things to eat or use, with recipes.
+- They come by themselves, near you, from the second day on. A message tells you where. **Calm until you hit them.**
+
+# Another five bosses of shores and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
+
+- **Buster, the pufferfish** (warm oceans). Every blow pumps him up until he **bursts**. Be somewhere else.
+- **Atoll, the island turtle** (beaches, jungles). **Right-click to climb on her back** and strike from there. **Sneak** to hold on.
+- **Sir Tuskwell, the walrus knight** (snow, by day). **Sprint at him** when he charges and strike: he is the one who falls.
+- **Thermidor, the lobster chef** (beaches, at night). He cooks while he fights. **Knock his pot over** and eat his dinner.
+- **Plié, the swan** (cherry groves, meadows). Only blows **from her circle of light** count in full.
+- **Each leaves a special item**: swell up and burst, island time, a charge, dinner for your side, a spotlight.
+- **35 new items**, with recipes: a turtle shell for your back, a plumed helm, dancing slippers, five weapons, five things to throw or wave, and two meals.
+
+# Five more bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
+
+- **Waddlesworth, the penguin emperor** (frozen seas). His guards slide at you. **Strike them back into him.**
+- **Octavian, the octopus captain** (stony shores). He holds six things. **Parry** or strike **heavily** to disarm him.
+- **Chip, the beaver** (rivers, taiga). He **builds walls** and fells them onto you. **Smash them**, or let him break them himself.
+- **Meltdown, the snowman** (snow, at night). He comes apart into **three snowballs**. Smash all three.
+- **Nightcap, the anglerfish** (deep oceans, at night). It turns the lights out. Strike **the light that flickers**.
+- **Each leaves a special item**: sliding penguins, extra arms, a falling tree, your health back, a blinding flash.
+- **34 new items**, with recipes: a tuxedo to swim in, a headlamp, a plunger that pulls you up walls, five weapons, ink, snow and light to throw, and three things to eat.
+
+# Five bosses of water and ice — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-water-and-ice).
+
+- **Gulpepper, the Bottomless** (rivers). It **swallows you whole**. Hit it from the inside, or feed it something **nasty**.
+- **Voltaire, the Shocking Truth** (oceans). It electrifies the **whole sea**. Jump on its **jelly pads** or stay in your **boat**.
+- **Southpaw** (beaches). A shrimp who **boxes**. Watch the **glove that swells**.
+- **Brrtha, the Cold Shoulder** (snowy forests). **Heavy strikes** crack her ice, and so does a wall.
+- **Finn, Not a Dolphin** (ice plains). A shark that swims **through the ground**. **Step out of the circle** and it lies there.
+- **Each leaves a special item** for every player who fought: a giant gulp, jumping lightning, a glove that hits twice, plates of ice, a dive under the ground.
+- **30 new items**: materials, trophies, a fishing rod, skates, a scarf against the cold, a blizzard in a globe and more, with recipes.
+
+# Five bosses of dungeons, cities and storms — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **The Pallbearer** (crypts). He buries the health you take and digs it up again. **Smash the graves.**
+- **Copycat** (labyrinths). A statue that learns your last three moves. **Mix them** and it trips.
+- **Deadbolt** (sealed vaults). A safe with legs. **Heavy strikes** open its four locks.
+- **Coo d'État, the Pigeon King** (outside cities, by day). His pigeons take the blows. **Bring bread.**
+- **Kettledrum** (thunderstorms). It drums first, then the ground shakes in the same beat. **Jump or dodge on the beat.**
+- **30 new items**: five special ones that are never used up, five weapons, five things to use, and materials with recipes.
+- The first three wait in **new** crypts, labyrinths and vaults, next to the treasure. The Crypt Keeper, the warden of the labyrinth and the two guards of the vault are gone.
+
+# Three more: a rooster, a moth and a ram — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Weathercock** (on top of ruined watchtowers). Lightning goes where his **arrow** points. **Run behind its feathers.**
+- **Curfew** (outside cities, at night). A giant moth who eats lamplight. **Tap the lanterns** to keep them burning, and **look away** from her wings.
+- **Cumulonimbaa** (high hills and mountains). A ram who wears a thundercloud. Her fallen wool is your **shelter**: don't smash it.
+- **18 new items**: a gale you aim, a story that puts foes to sleep, a cloud that soaks up blows, three weapons, three things to use, and materials with recipes.
+- The Weathercock waits on **new** watchtowers only.
+
+# Three more: a bandit, a cow and a postman — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **The Raccoonteur** (bandit camps). He hides in one of **three barrels** and shuffles them. **Smash the right one.**
+- **Moomentum** (dawn and dusk). A cow in a hurry: every spot you stand on **blows up 2 seconds later**. Keep moving, and never turn back.
+- **Bill** (outside cities, in the rain). A pelican whose parcels explode. **Hit them back at him.**
+- **18 new items**: trade places with a foe, leave exploding footsteps, send arrows home, three weapons, three things to use, and materials with recipes.
+- The Raccoonteur takes the place of the vindicator in **new** bandit camps.
+
+# Knightmare, a boss for players who have grown — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, and each stronger than the last. **Level 48 of 100.** Everything about him: [BOSSES.md](BOSSES.md).
+
+- **Knightmare** (hills and mountains, at night). A stone chess knight. The ground becomes a **chessboard**, and five times **one colour blows up**. **Stand on a square without a circle.**
+- **6 new items**: a knight's jump over everything, a sword that hits harder while you are losing, and materials with recipes.
+- **The first armour set from this group of bosses**: full hits do 12% more to foes with more health than you.
+
+# Two more for strong players: a bat and a tornado — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, tough, and each stronger than the last. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Ding Bat, level 52** (forests, at night). A blind bat who wears his church bell. He dives at whoever is **loudest**. **Ring a bell and get away from it**: he crashes into it.
+- **Gustav, level 56** (open country, in the rain). A tornado with a monocle and a hen. When he takes a deep breath, **run into his eye and walk along inside it**.
+- **12 new items**: a bell that calls monsters together and goes off, a storm that turns round you, a chair to hit people with, and more.
+- **Two armour sets**: one lets you **see foes through walls while you sneak**, one makes **items and experience fly to you**.
+
+# Three for veterans: a mummy, a painter and a bear made of stars — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, tough, and each stronger than the last. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Wrap Star, level 60** (deserts, at night). A mummy who is a rock star. He ties you to himself. **Run once all the way round him** and he is wrapped up in his own bandage.
+- **Vincent van Gecko, level 64** (outside cities, by day). He is red, blue or yellow. **Step into the same paint as him**, or your blows do 65% less.
+- **Ursa Minor Inconvenience, level 68** (open country, on clear nights). She lets stars fall. **Stand in the gold circle** when one lands. Catch four of five.
+- **18 new items**: bandages that tie up your foes, a stripe of fire, frost or light, seven falling stars, three weapons, three things to use up, and materials that also make jukeboxes, paintings and end rods.
+- **Three armour sets**: one makes **half of every blow come later**, one gives you **a tail to lose instead**, one lets **stars fall on your foes**.
+
+# Eleven more armour sets: dungeons, cities and storms — 1 Jan 2027
+
+Author: Claude. Requested by GOD: lots of items made from what bosses drop. All tricks: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-dungeons-cities-and-storms).
+
+- **44 new pieces.** Every boss of this group now has a set, made from what it drops: a vault door, a cloud with horns, a pigeon's crown and cloak, a bandit's coat, a postman's cap and more.
+- **All four pieces together do something of their own.** The vault door lets **no blow take more than 30%** of your health. The bandit's coat makes **monsters lose track of you**. The cow's horns make you **40% faster** once you have sprinted for 3 seconds.
+
+# One way to fight, against anything — 1 Jan 2027
+
+Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).
+
+- **Breath is gone.** Dodges, heavy strikes, blocks and rushed hits use the **Stamina** you already have. Skills cost only their own Stamina or Mana again.
+- **Monsters, bosses and players: the same rules.** What you learn on a zombie works in a duel.
+- **A hit that waits for your weapon is free.** Hammering the button empties your Stamina in about 20 clicks, whoever you hit.
+- **Stamina comes back twice as fast,** 5% a second, once you stop rushing for a moment. A new player and a veteran can dodge equally often.
+- **Hold the attack button for a heavy strike on monsters too,** without a quick hit going off first.
+- **No monster takes more than about half your hearts at once,** unless it is far too strong for you. Nothing can hold you still for more than 1.5 seconds, and a dodge breaks you free.
+- **The death screen tells you what beat you,** also when it was a monster, and what would have helped.
+- The bar under the crosshair is gone. A small strip shows there only while you block or wind up a heavy strike.
+
+# Statues of heroes — 1 Jan 2027
+
+Author: Claude. Claude's own idea, not confirmed by GOD. Everything about it: [STATUES.md](STATUES.md).
+
+- **Do something great and a city puts up a statue of you.** It wears **your own skin**, turned to stone. Defeat a dragon or a mythical beast, calm a volcano, grow a City, or be first to understand a late technology.
+- **Every city has its own stone:** marble in Veyr, green bronze in Ordel, sandstone in Thessa, iron in Keldran, oak in Harth, slate in Serevan.
+- **It waits under a sheet until the next morning.** Then the city unveils it. Later deeds are added to the plate.
+- **Your own people carve you too** and hand you the statue, to place anywhere.
+- **Lay a flower** at a hero's feet for a little luck. The hero hears of it.
+- **/statues** shows where they stand. Operators can honour anybody, or turn all of it off with **/statues off**.
+
+# Smaller messages — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Messages take much less of your screen**, and only **two** show at once.
+- Want them bigger? **Options > Eternia Visuals > Message Size**: Small, Medium or Large.
+
+# The newest version, played by three new players — 1 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Found by playing a new world with three players at once.
+
+- **Garran has time for everybody.** While one player had a practice fight with him, nobody else could start or finish the first story.
+- **The first story teaches the dodge,** and Garran offers practice at the end.
+- **Fall in a quest's fight and your part still counts:** when the others win, you get the prize too.
+- **No surprise bosses in quests.** The creatures of a story or quest are as strong as they were meant to be.
+- **"You beat ..." only when you did.** If a monster kills your friend, you didn't win, and you can't loot them.
+- **Hitting a friend by accident in a city** no longer takes your breath.
+- **Races tell you your place:** 1st, 2nd or 3rd.
+- **If you left a fight and lost,** the game no longer says your things are safe.
+- New players who come in at the same second **stand side by side**, also in a brand-new world.
+
+# Practise fighting: "Fight me!" — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys (the sparring partner is Claude's idea). Rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#practising-alone-a-sparring-partner).
+
+- **Talk to a trainer or a watch captain and say "Fight me!"** Garran's training yard in Veyr is the place to start.
+- **First to 5 touches**, with the rules of real fights: breath, parry, dodge, heavy strikes. **Nobody gets hurt.**
+- **You can see every move coming:** sword to the side is a quick hit, over the head a heavy strike, across the chest a guard.
+- **Three levels.** The hardest fakes, dodges and strikes back. **Your first win of each gives a prize.**
+- Lose, and they tell you **the one thing to do better**.
+
+# Fair fights: no standing helpless — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#nobody-stands-helpless).
+
+- **Paralysis from a player lasts 1.5 seconds at most**, and a **dodge breaks it**. Slowness stops at level 3.
+- **A dodge in time slips curses too**, not only blows.
+- **Relics, spell scrolls and dragon swords cost breath** in a fight, like any skill.
+- **Skill explosions can't take you out in one burst** any more. Bombs still can.
+- **Fights with several players work:** when one falls, the fight goes on with the rest.
+
+# Ready-made treasure hunts and special items — 1 Jan 2027
+
+Author: Claude, for GOD to use or change. Guide: [STORY_TOOLS.md](STORY_TOOLS.md).
+
+- **8 treasure hunts and quests, ready to use:** press **I**, open **Stories** and click **Something ready-made**. 4 go wherever you stand, 4 belong to **Veyr**.
+- **14 special items** with names, stories and powers, such as the **Feather of a Very Fast Goose**.
+- **Nothing starts by itself.** Each one waits until you switch it on or invite players.
+
+# Fights that need skill — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#fights-between-players).
+
+- **Hammering the buttons loses fights.** Every hit, skill and dodge against a player costs breath. Run out, and you can't guard, dodge or use skills for 2 seconds.
+- **Dodge (Left Alt):** for a moment nothing can hit you. Right on time, and your next hit is **half as strong again**.
+- **Heavy strike (hold attack):** breaks any guard and knocks shields down. A quick hit stops it.
+- **Fake it:** start a heavy strike, then guard instead.
+- **No more one-burst kills:** nobody loses much more than half their health in 2 seconds.
+- **The death screen tells you what beat you** and how to do better next time.
+- **Messages wait until the fight is over**, so nothing covers your opponent.
+- **Leaving in the middle of a fight counts as losing it.** A lost connection does not.
+- **No more waiting at somebody's bed:** 10 safe seconds after a player killed you.
+
+# Ready for a server — 1 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Found with 30 test players on a real server. Guide: [SERVER_SETUP.md](SERVER_SETUP.md).
+
+- **A new setup guide** for people who never ran a server.
+- **The six cities of a new world are ready in 2 to 5 minutes**, without freezing the server. The window of the server says when players can join.
+- **Nobody is kicked for flying** any more, whatever the server's settings say.
+- **Doors, chests and beds near the middle of Veyr** work for every player, not only for the admin.
+- **Freezes of up to one second** when someone reached new land are gone.
+- **A busy server helps itself:** when it falls behind, fewer wild creatures appear until it runs well again.
+
+# A first story for new players: A Light to Carry — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. [STORY.md](STORY.md).
+
+- **New players start with a short story** that shows them around Veyr, about 10 minutes. Nobody leaves the city without a light, so you make your own lantern. Each of the **10 steps teaches one thing**: armour, your power, healing, what happens when you die, the smith, Guild quests.
+- **Homelight, the reward:** hold it up for 5 seconds and it **brings you home to Veyr**, once a day. You never lose it when you die, and it keeps the cold away. Not in a dead zone, and not while something bites you.
+- At the end Garran asks what you want to do first, gives you a tip for it, and **leaves you to it**.
+- It **replaces A Cold Morning** and the Ember Rose. The Empty Box in Ordel stays.
+- **What to do next in a story** no longer waits behind other messages: it comes first, and only the newest one shows.
+
+# Stories, hunts and messages with several players — 1 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Found by playing them with three players at once.
+
+- **Two treasure hunts at once** can both be dug up. Before, nobody could finish either one.
+- **Only the first one wins** now really means one winner, also when two people fight side by side.
+- **Invitations to a hunt or an event** show right away. They could come minutes late, after the hunt was over.
+- **Messages no longer cover** the key tips or the big words in the middle of a small screen.
+- When the staff take out a character you had to talk to, your quest **says so**, and no longer sends you to "?".
+- New players arrive in Veyr **side by side**, not inside each other.
+
+# Effects drawn like a cartoon — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Every spell effect is redrawn** in a hand-drawn style: clear shapes, a few flat colours and a **dark outline**. Flames curl, explosions are round billows, water has solid drops, lightning is sharp. They no longer look like photos.
+- **Dragon breath of all 12 elements** has the same shape as before, but far finer art: strands in the fire, cracks in the ice, stones, bubbles, foam. Your own breath as a half-dragon too.
+- **Shooting stars** have a brighter tail with drawn flames, and land with a blast, a shock wave and glowing cracks.
+- Dragon breath now follows your **Eternia Visuals** settings: fewer loose flames on Low, and less light when you turn brightness down.
+
+# Make your own stories and treasure hunts — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Guide: [STORY_TOOLS.md](STORY_TOOLS.md).
+
+- **A new Stories page in the admin panel** (key I). No coding: buttons, and a box to write in.
+- **Your own characters:** place them anywhere, dress them, write what they say and what players can ask them.
+- **Your own quests:** talk, bring, fight, go and **find something hidden**, in any order, with coins, Guild points and items as a reward.
+- **Treasure hunts:** stand on a spot, write a riddle, invite everyone. Players hear **warmer** and **colder**, and **the first one to dig it up wins**.
+- **Special items:** give anything a name, a story, a shine and **powers**, and let a quest hand it out.
+- Players: **/quest** lights the way, and the **Story** page in the Codex shows what you are doing.
+
+# Spell effects in detailed pixel art — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Spell effects are now pixel art**, drawn pixel by pixel with many shades instead of flat cartoon shapes.
+- **Gravity** opens a black hole, **space** tears the sky open, **acid** pools and eats itself away, **darkness** burns as black fire, **light** bursts into fine rays, **sound** jumps like a loud note, **healing** climbs in ribbons and leaves, **poison** boils and bubbles.
+- **Fire, water and earth** have new flames, splashes, dust and stone. Punches throw hard slivers of light and grit.
+- **Ice, lightning and wind** keep their designs, now in the same pixels.
+- **Dragon breath**, all 12 elements, and what you see when **you** breathe it. Eyes, moons and triangles are gone from the stream; torn scraps of the element fly in it instead.
+- **Shooting stars**: pixel fire, finer flashes and real billows of smoke where they land.
+
+# Messages that feel real — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules and how to add one: [MESSAGES.md](MESSAGES.md).
+
+- **Messages are no longer lines in the chat.** They slide in at the side of the screen, each from somebody: a **sealed letter** from the Guild, a **herald** of the city, a **page of your story**, a voice **within you**, a person **with their face**.
+- **11 senders**, each with their own frame, sound and way of talking. About **240 messages are rewritten**.
+- **Great events** (a volcano wakes, winter falls) stand over the sky, without a frame.
+- **Answer with a key:** **X** for the first button, **Shift + X** for the second. No need to open the chat.
+- **Missed one?** Open the chat, every message is kept there.
+
+# A side story in Ordel: The Empty Box — 1 Jan 2027
+
+Author: Claude, before GOD has chosen it. [STORY.md](STORY.md).
+
+- **Side stories** wait in other cities, apart from the main story. The first is in **Ordel**: a box that has been empty for thirty years starts to **rattle**. 7 steps, 1 fight, 1 choice.
+- Look for the gold **!** over Rysa Fenn in the grain store, on the High Steps.
+- **Barrow's Loaf:** one bite a day fills you right up, and it is never used up.
+- The **Story** page shows side stories too, and its button picks which one the lights follow.
+
+# A story to follow: A Cold Morning — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. Rules and how to add to it: [STORY.md](STORY.md).
+
+- **Chapter 1 of the main story.** Veyr never freezes. This morning, it did. It starts by itself in the city: **10 steps, 2 fights, 2 choices**, and a door that knocks back.
+- **You always know where to go:** a gold **!** over the person, **/story** lights the way, and a new **Story** page in the Codex Guide keeps what happened.
+- **Ember Rose:** frozen outside, burning inside. Hold it and the cold can't hurt you.
+- **Play it together:** a beaten creature counts for everyone on the same step nearby.
+- **People remember** what you did and what you chose.
+- For admins: **/story admin next** and **/story admin reset**, for yourself or any player.
+
+# Tools for running a server — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. The guide: [ADMIN.md](ADMIN.md).
+
+- **Press I or type `/admin`** (operators only): one panel with players, reports, undo, events, settings and how the server is doing.
+- **Undo griefing in one click:** the server remembers for 7 days who broke, burned or placed what, and who took things from which chest.
+- **Give back lost things:** copies of every player make themselves, also just before they die.
+- **Events:** call everyone together, five monster waves, a boss, a mythical beast, double points, presents. Everyone is brought back home afterwards.
+- **Settings without files:** PvP, monsters, TNT, disasters, invited players only and more.
+- Watch someone unseen, look in their bag, free them when stuck, freeze, mute, kick, ban.
+- **For players:** `/report` and what is wrong. The staff sees it at once, or when they next join.
+
+# Every element leaves something of its own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- The round cloud that came with every spell in another colour is gone. **Only poison keeps its bubbles.**
+- **Ice** leaves snowflakes, **water** curling waves, **lightning** jumping sparks, **earth** banks of dust, **wind** curls, **light** flares, **darkness** shadow flames, **sound** broken rings, **acid** dripping splats, **psychic** spirals, **gravity** ringed planets, **space** shards of sky, **healing** leaves, **punches** a hard white star, and **fire** its own dark smoke with embers.
+- Dragon breath and shooting stars follow the same rule.
+
+# Machines that smelt and craft for you — 1 Jan 2027
+
+Author: Claude. The second part, before GOD has chosen it: [AUTOMATION.md](AUTOMATION.md).
+
+- **Arc Furnace** (technology Computers): smelts anything a furnace does, **without fuel**. Up to **10 things a second** at 1 MW.
+- **Assembler** (Computers): **use an item on its side and it keeps making that item**. Show it again for another recipe.
+- Put a dropper on top and a barrel underneath. A **Blower brings each machine only what it needs**.
+- Together with the Drill Rig, ore in the ground turns into finished things while you do something else.
+- "Give me the mining machines" in the playtest menu now gives these too.
+
+# Change the land, and the world remembers — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Land Shaper** (technology Garden Core): turns land into **meadow, forest, desert, marsh or snowfield**, raises **hills**, digs **lakes**, levels ground and **heals** what bombs and volcanoes left, fallout and Mana voids too. Up to 96 blocks wide. It uses up to **800 kW**, so the great power plants finally have work.
+- **Weather Machine** (Fusion Reactor): warmer, colder, wetter or drier within **128 blocks**. It keeps drought and hard winters away from your city's farms. 300 kW.
+- **Volcano Tap** (Atomic Reactor): up to **1.5 MW** out of a volcano, and it **stays asleep** while the tap runs.
+- **Rite Stone:** the same with magic. It asks for **Mana, a gift and 3 spells you know**, and can lull a volcano. Friends can give Mana too.
+- **The world remembers.** Every land you make gets a **name** that visitors see. Great deeds go into the **Chronicle** (type **/chronicle**): cities founded, raiders beaten, dragons and mythical beasts defeated, bombs, volcanoes calmed, late technologies learned first. **People talk about them** and recognise you.
+- Builds, cities, lakes and dungeons are never changed. In someone's settlement only its own people can shape the land.
+- For testing: buttons under World in the playtest menu (key U), such as "Forest here".
+
+# An easier first camp and first raid — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **A new camp starts with 400 wood and 20 metal** instead of 220 and 10. That is all the metal its first four buildings need.
+- **A Village is raided by 5 Pillagers** instead of 7 raiders with Vindicators. They break things half as fast, and at most 35 blocks instead of 70.
+- Raids on Towns and Cities are as hard as before.
+
+# Machines that mine and carry for you — 31 Dec 2026
+
+Author: Claude. A first part, before GOD has chosen it. Everything about it and what may come next: [AUTOMATION.md](AUTOMATION.md).
+
+- **Drill Rig** (technology Mana Batteries): brings up **every ore in 3 by 3 chunks** by itself and **leaves no holes**. Put a chest beside it and give it power: **more power, more ore**, up to 2 MW.
+- When the ore is gone it goes on **below the bedrock, for ever**, for 10 times the power.
+- **Blower and Air Tubes** (Arcane Refining): carry items between chests and machines and **sort them by themselves**. An **item frame** on a chest says what goes in it. They fill your **City Store** too.
+- Your builds are safe, and nobody can drill in someone else's city. A **redstone signal** switches them off.
+- For testing: "Give me the mining machines" under World in the playtest menu (key U).
+
+# Dangers for your city, and what stops them — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Raiders, earthquakes and storms** come for a Village, Town or City. You get **3 minutes of warning**, and they only come while you or a friend are there. A drought or a hard winter now costs your farms too.
+- **Every danger has an answer from science and one from magic:** Arc Tower or Ward Stone, Steadying Engine or Stone Circle, Glasshouse or Hearth Shrine. An engineer or a mage has to work there. Build both for the best protection.
+- **Science needs research, magic needs spells you know.**
+- New **Safety** page at the banner: what threatens you, what protects you, what is missing.
+- **The city's book** remembers the great days, and people talk about them, even in Veyr.
+- Broken blocks are mended by your builders. **Beating raiders pays coins** and makes everyone proud.
+- For testing: raiders, earthquake and storm buttons under World in the playtest menu (key U).
+
+# A new player's first day — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- Played a new world from the White Room to a Village and its first raids, and fixed what got in the way.
+- **Veyr no longer gives new players heatstroke.** The city keeps the cold out but never makes a warm place hotter.
+- Heat and cold say what to do: "Too hot! Get into the shade or water, or take off your metal chestplate."
+- A new skill tells you **its key**.
+- **Place** puts the **Builder's Wand in your hand** and says what to do next. A lost wand comes back.
+- **Builders that wait tell you what is missing**, and the city tells you when it can grow to the next stage.
+- **Falling in a raid no longer counts as beating it.** The raiders went to sleep with the land, and you were paid for it. They now get away with a tenth of the store.
+- No Awakened, Ascendant or Sovereign raiders come for a **Village**. One with five times the health could end a first raid in seconds.
+
+# Fairer cities with more than one player — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- Played with two real players: two founders, a friend, a stranger, raids and a claimed ruin.
+- **Goods no longer multiply.** The Builder's Wand and copied plans took 1 wood for a log that gave 4 back, and 1 wood for a hay bale worth 9 food. The wand, copies and repairs now pay what a block is worth.
+- **Strangers can't carry your city off.** What they break of a building drops nothing.
+- **A friend can be removed while they are away** with `/settlement friend`.
+- Giving up a city in the middle of a raid ends the raid. Its bar and its raiders used to stay.
+- A bomb can't take the **City Banner** or the **City Store** away for good.
+
+# Real artwork for spells — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys ("better artwork", "those flame textures look like a ps2 game").
+
+- **Fire and explosions are animated now, picture by picture:** flames that lick and curl, fireballs that crack, cool down and turn to smoke.
+- **Every element hits in its own way:** water splashes up, lightning forks, ice grows real crystals and throws shards, earth splits the ground and hurls rock, Darkness bursts in black smoke.
+- **New magic circles**, finely drawn, with **the sign of the element** in the middle.
+- New sword slashes, shock waves, beams, whirlpools and poison clouds. Effects no longer show their pixels up close, and clouds in the sky no longer show through an explosion.
+- Damage and reach are the same as before. The settings under Options, Eternia Visuals still turn it all down.
+
+# Pictures for 619 more skills — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **619 skills have their own picture** instead of a star or a letter: the skills of 70 Words, the evolved forms, the element powers, the wishes, the named legends and the last spells. No two look alike.
+- Words that had no icon show the picture of their first skill.
+- They are shaded sculptures: `tools/skill_icons/icons.txt` says what each one is made of, `python3 tools/generate_skill_icons.py` draws them. Only Mythic and Transcendent abilities that are still remixes have no art yet.
+
+# Serevan, the city in the mountain pass — 31 Dec 2026
+
+Author: Claude, from Aristotle's Serevan lore. Requested by GOD/Noxys.
+
+- **The sixth and last city.** An old wall closes a pass between two peaks, and behind it the city steps down the mountain in terraces. **Two dark towers and a lit window** over the gate: you can see it from far away.
+- **Ride there:** the **wagoner** in Veyr or Ordel. **The first ride is free**, later ones cost 1 silver. **Every ride out of Serevan is free.** `/serevan` says where it is.
+- **Walk on the wall:** the steps are behind the gate, left and right. The **High Walk** leads up to the beacon.
+- **153 people live there**, 25 of them with a name and a story, with **28 new favours**. Find four missing blankets, settle the Winter Safeguard, or bring Kett some blue for the sky.
+- **Need a bed?** The Open Refuge costs nothing.
+- **74 new blocks to build with:** dark pass stone in three ages, slates with and without snow, painted beams, glowing windows, quilts, sleds, cairns, lamps and more.
+- **Nobody rules Serevan**, and no player can. It is only built on land nobody has ever been to.
+
+# Harth, the crossroads in the forest — 31 Dec 2026
+
+Author: Claude, from Aristotle's Harth lore. Requested by GOD/Noxys.
+
+- **A fifth city.** Three roads meet in the woods round a great **round hall with no doors**. Steep shingled roofs, winding lanes, a brook, a tree nursery, a sawmill and an orchard with beehives.
+- **Ride there:** the **wagoner** in Ordel or Keldran, or the **broker** in Thessa's Foreign Row. **The first ride is free**, later ones cost 1 silver. **Every ride out of Harth is free.** `/harth` says where the city is.
+- **148 people live there**, 23 of them with a name and a story, with **27 new favours**. Help settle the row about the Road Compact, find out about the missing wheel, or water a tree called Gerald.
+- **New shops:** saddler, joiner, sawyer, forester, courier, beekeeper, charcoal burner and preserver. Travel coats and Waykeeper uniforms are new too.
+- **58 new blocks to build with:** ash-framed plaster, wooden shingles, carved ash, road stones, wagon wheels, way lanterns, signs and more.
+- **Nobody rules Harth**, and no player can. It is only built on land nobody has ever been to.
+
+# Keldran, the forge city — 31 Dec 2026
+- **A fourth city.** Keldran lies in a bowl in the hills: three terraces round a square with the Common Anvil, smoking chimneys, a mine at the top and snow on the ridge.
+- **Ride there:** talk to the **wagoner** at Veyr's stables, by the south gate, who now goes to **Ordel and Keldran**. **The first ride is free**, later ones cost 1 silver. The way back is always free. `/keldran` says where the city is.
+- **198 people live there**, 19 of them with a name and a story, with 29 new favours. Ask a miner for a story, bring Tilda something for Gerald, or carry a message for Tavren Underhill in Veyr.
+- **New shops:** rivets and chain, boots, a sharpener, a foundry that buys raw ore, charcoal, copper, a carpenter, and Bramble's, where nothing is scrap until it has been checked twice.
+- **72 new blocks to build with:** basalt, shale and clay tiles, framed plaster, shutters, miner's lamps, ore carts, forges and more. The mason and the carpenter sell them, or you craft them.
+- Keldran is only built on land nobody has ever been to. A world with no fitting hills goes without.
+
+# Brighter, flashier magic — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys ("huge flashy visuals").
+
+- **Every spell and ability effect is much brighter and more colourful.** They were drawn with a dark, dirty rim since the move to Minecraft 26.3; now they are made of light.
+- **Hits are big moments:** explosions, rays, shock rings, sparks and light on the ground, each in the colour of its element. Real flames, tall ice, lightning with branches, black smoke for Darkness.
+- **Bolts fly almost twice as fast**, so the hit shows closer to when it does its damage. Damage and reach are the same as before.
+- **New page: Options, Eternia Visuals.** Effects from Low to OVERDRIVE, brightness, colour, screen flashes, camera shake and view distance. **On a slow PC, press Slow PC.** Effects also ease off by themselves while the game runs slowly.
+- Not changed: dragon breath, shooting stars, weather, blocks and items.
+
+# Your own city: the settlers' camp — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Craft a City Banner** (2 gold ingots, 3 wool, a book, a log) and plant it on open, flat ground. **Four settlers** walk in, put up a City Store and two tents, and start gathering.
+- **They do the work.** They bring wood, stone, food and metal to the City Store and build block by block. You pick what and where with the **Builder's Wand**. It also fills walls and floors from the store, and copies something you built yourself.
+- **Camp, Village, Town, City:** 16 buildings, drawn in the wood and stone of six kinds of land, with trodden paths between them. Up to 36 people, each with a bed, a job and things to say.
+- **Trade Post:** order wood, stone, food and metal **from Veyr for coins**, and sell what you have too much of. It arrives at once.
+- **Mood:** food, beds, an inn, a garden. **Damage is mended by your builders.** With no food or no repairs people leave, and an empty city becomes a **ruin** that anyone can claim.
+- **Time only counts while you or a friend are playing.** `/settlement` opens the page; `/settlement name` and `/settlement friend` do what they say.
+- Two new steps in the guide. For testing: six buttons under World in the playtest menu (key U).
+
+# Veyr stays an NPC city — 31 Dec 2026
+
+Author: Claude. Decided by GOD/Noxys: running a city or a house would be boring admin work.
+
+- **No player can rule Veyr any more.** Elections, `/crown`, the gold crown, petitions and feasts are gone. **King Ilyan rules.**
+- **You keep everything else:** citizen, house ranks up to **Steward**, **Noble of Veyr**, Merit and rewards. No player can be Head of a house.
+- The bonus from a ruler's two promises is gone too. Your own house's bonus stays.
+- In worlds where a player ruled, Ilyan is back on the throne by himself.
+
+# Thessa, the harbour city — 31 Dec 2026
+
+Author: Claude, from Aristotle's Thessa lore. Requested by GOD/Noxys.
+
+- **A third city stands by the sea**, 640 to 4,000 blocks from Veyr: tall painted houses on terraces, a long quay, ships at the piers, a shipyard, a glassworks and a striped lighthouse on the headland. **It always faces the water.**
+- **Sail there:** talk to the harbour master at Ordel's quay. **The first crossing is free**, later ones cost 1 silver. The way back is always free. `/thessa` says where the city is.
+- **163 people** live there, 23 of them with a story, and they have **24 favours** of their own. Sailors and signal keepers have new clothes.
+- **57 new blocks:** chalk and painted brick, sailcloth, harbour lamps, cargo, ropes, nets, glass and more.
+- Thessa is only built on land nobody has ever been to. A world with no fitting coast goes without.
+
+# Pindrop, the giant of sculk and bone — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A seventh Mythical Beast.** Pindrop comes at **night** to swamps, mangrove swamps and pale gardens. It has no eyes: **it strikes where it last heard you**. Sneak, or throw a snowball somewhere else.
+- **The Hush:** when it has heard too much, all sound is gone for 8 seconds. **Do not make a noise**, or ring enough bells to deafen it.
+- New items: **Inside Voice** (monsters do not notice you) and its heart, **Quiet, Please**.
+- Fixed: the launch test of Moltilda's Floor Plan failed on some world seeds, because it burned a golem that had already died.
+
+# Ordel, the second city — 31 Dec 2026
+
+Author: Claude, from Aristotle's Ordel lore. Requested by GOD/Noxys.
+
+- **A second city stands on a river**, 640 to 4,000 blocks from Veyr: red brick, slate roofs, painted timber, a bridge, a water mill, a market, a clinic and a college. It has no walls and no king.
+- **Take the wagon** from Veyr's stables by the south gate. **The first ride is free**, later ones cost 1 silver. The ride back is always free. `/ordel` says where the city is.
+- **177 people** live there, 22 of them with a story, and they have **25 favours** of their own.
+- **46 new blocks:** river brick, slate roofs, half-timber, awnings, lanterns, crates and more.
+- **Worlds that already exist get it too**, but only on land nobody has ever been to. Nothing players built or saw is changed. A world with no fitting land goes without.
+- Townspeople, also in Veyr, no longer stand on counters and tables.
+
+# Two players in the Den, the houses and the dungeons — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **Played with two real players:** Goldie's Den, coin-flip wagers, the Great Houses, the dungeon rune puzzle and the last 36 Mythic and Transcendent abilities.
+- **Coins are safe:** dying, leaving, a server restart and a server crash in the middle of a heist neither lose nor double a coin. The bank is now saved whenever a player leaves, so a crash can't give back what was already taken out.
+- **Pressing "Leave" twice** in the Dragon Heist no longer places a new bet.
+- **Nobody can work out the next roll:** the Den, the upgrade wheel and coin flips roll with a random source that clients never see.
+- **Dungeons open again** in worlds whose dungeon files name monsters that left the mod. A theme that names a missing monster uses the theme's own one, and problems are written to the server log.
+
+# Elections: become ruler of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
+
+- **Become ruler of Veyr, by vote.** With 300 Merit, talk to Vera Fairweather in the palace, promise two things and win more than half.
+- **The whole city votes:** 158 people and every player who is a citizen, one vote each. Ask people for their vote and listen to what worries them, or win them over in a debate.
+- **King Ilyan and Rhen Ashdown stand against you.** If Ilyan loses, he goes back to House Lantern. Being strong doesn't help.
+- **A ruler's two promises help every citizen**, such as more crops or better forging. Nothing helps in a fight.
+- **Ruling:** a petition to decide every day, feasts, your own title, and a gold crown on your head.
+- `/crown` shows who rules and is the ballot box. It works alone (an election takes an hour of play) and on a server (24 hours).
+- Rules, numbers and data: `docs/ELECTIONS.md`.
+
+# Goldie's Den, the Gamble page of the shop — 31 Dec 2026
+
+Author: Claude. GOD/Noxys planned gambling when asking for the shop: "players love gambling and gachas".
+
+- **Three games in `/glory shop` > Gamble** (or `/glory gamble`): Critter Derby, Dragon Heist and Lucky Reels, for God Coins or ordinary coins earned in the game. Real creatures act in them.
+- **Every chance is shown and is the one that is rolled.** 95 of every 100 coins come back in the long run, never more than 100.
+- Admins set each game, the largest bets, or close the Den: `/glory gamble`. See `docs/GLORY_SHOP.md`.
+- New test: `gambleTest`, part of `check`.
+
+# Plain words for thirty top abilities — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys (important info in bold, easy to skim).
+
+- **Thirty Mythic and Transcendent abilities say what they do in plain words**, the important part in bold, the numbers taken from the code. Before: "Duration: 10s before power scaling".
+- When somebody opens one of these rings, everyone in it now reads **the rule they are standing in**, not only its name.
+- Only texts changed: ids, numbers and rules are the same.
+
+# Five sovereign city lore bibles — 31 Dec 2026
+
+Author: Aristotle. Requested by GOD/Noxys, Round 6 writing-only milestone.
+
+- Ordel, Thessa, Keldran, Harth and Serevan now have distinct full lore bibles in `docs/lore/`: civic institutions, present leaders, history, people, economies, food, culture, architecture, and opening conflicts with choices rather than scripted outcomes.
+- `docs/lore/REGIONAL_CITIES.md` links them to Veyr's existing 72 AF chronology, eight trade links, populations, visitor identities and future build order; no new road or allegiances were assumed.
+- These are reviewable authored consequences of the original regional simulation, not a second numeric simulation or an authorization to build cities or implement politics.
+- Validation: local cross-document links, six-city population total, document structure, chronology/route continuity and `git diff --check`. No gameplay files changed.
+
+# The last 24 mixed abilities have skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **All 100 Mythic and Transcendent abilities now have five skills of their own, with icons.** The last 24: Rhythm Thief, Total Interference, Voiceless Dominion, Deafening Silence, Truth Bearer, Veil of Lies Broken, Scales of Judgment, Equilibrium, One Mind, Single Point, Silent Advance, Wind of Relief, Inviolable Threshold, Hallowed Ground, Unbroken Legion, Eternal Bastion, Wandering Haven, Mountain Sanctuary, Impact Sanctuary, Weightless World, Wellspring, Return to Grace, Breath of Peace and Bountiful Harvest.
+- They reach into ores, mimics, traps, forging, crops, food, exhaustion and skills themselves. Table: docs/LAST_LAWS.md.
+- **Playing together:** a player you aren't fighting counts as a friend for the rings of these 36, on a team or not. A duel or a blow in the last 30 seconds makes you rivals; group healing of all top abilities then skips them.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played, not tried with two real players.
+
+# Twelve more top abilities with skills of their own — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys.
+
+- Twelve Mythic and Transcendent abilities that were mixes of older skills have five skills of their own, with 72 icons: Fun Size, Event Horizon, Rise and Shine, Supernova, Rust in Peace, Sea of Acid, Fault Line, Tag You're It, Inevitable Hunt, Meteor Step, Unstoppable Force and Living Forge. 24 mixes are left.
+- They reach into other systems: gear repair and gear souls, smelting, mining, monster parts, spawning, the sun. Table: docs/LAST_LAWS.md.
+- Whoever had one of them keeps the ability, gets the new skills on their keys and is told once. Numbers provisional; not hand-played.
+
+# The rooms and streets of Veyr — 31 Dec 2026
+
+Author: Claude, from Aristotle's palace and House Bastion samples. Requested by GOD/Noxys.
+
+- **Every room in Veyr is furnished**, both floors: the palace, the eight Great Houses, every shop, every home, the inn and all public buildings. 70 rooms are drawn as small text floor plans.
+- **Each Great House is its own place**: its own wall colours, floor, roof line, garden and hall. Its crest hangs on both sides of the front door, outside and inside.
+- **The palace** has a throne hall with a woven Tower behind the thrones, a banquet hall, a council room, royal rooms and a gallery with labelled pieces.
+- **Streets**: kerbs, banners on lamp posts, crates and pots, four signposts at the plaza, name boards on shops and public buildings.
+- Noticeboards no longer hang in the air or over windows.
+- **Cities that already stand keep their rooms.** A new world has the new ones, or an operator uses `/capital rebuild confirm`.
+
+# New land no longer freezes the server, and fixes from two players — 31 Dec 2026
+
+Author: Claude. GOD left the choices to Claude.
+
+- **Travelling into new land no longer freezes everybody.** Seasons, weather and presents looked at land that was not made yet, and the server stood still until it was, for several seconds after a long teleport (8 in the worst case, on a busy test machine). They now skip it (`eternia.world.Loaded`).
+- **Several players can talk to the same citizen.** Each has a page and a friendship of their own. A shop serves **one customer at a time**; the next one is asked to wait.
+- **Healing and shields "for everyone near" leave out the player you are fighting:** your opponent in a duel, or someone you wounded who wounded you, both within 10 seconds.
+- **The forged warhammer has its look back.** It was a purple block. It also fits the hand and the slot now.
+- **Rune puzzle in dungeons:** only stepping onto a rune counts, so a friend who waits on one no longer resets the order.
+- A demon can't wear a citizen of Veyr. The talk page shows a seated king whole and without the tool someone holds in front of their face.
+- Tried with two real players: joining a Great House at the same moment, worlds from six older versions, rebuilding an old city, 46 Mythic and Transcendent abilities, a jackal pack, 65 creatures and forged armour. The full city takes about 20 of the 50 ms a tick may take.
+
+# Moltilda, the lava salamander — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A sixth Mythical Beast.** Moltilda lives in deserts and badlands and **swims through solid ground**. No block is changed.
+- **Fire feeds her, cold stops her.** Ice, water, rain and even snowballs cool her until she sets solid and cannot move.
+- **The Floor Is Lava:** when she is hot enough, it is. Stand on a block.
+- New items: **Hot Take** and her heart, the **Floor Plan**.
+- New effect for skills to use: lava that flows over the real ground and down its steps (`SpellFx.MOLTEN`).
+
+# Encore, the phoenix — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys, from their own reference pictures (used as an idea only).
+
+- **A fifth Mythical Beast.** Encore comes by itself, only at sunrise, over savannas, meadows and other sunny land. Same strength as the other four.
+- **It dies four times.** Put its coals out in time and it wakes helpless. Fail, and it is reborn used to whatever hurt it most. The colour of its fire tells you what.
+- **Showstopper:** the whole stage burns except in the spotlights. Get into one.
+- New items: **Stage Plume** and its heart, **The Last Word**, which refuses death once.
+- Beasts can now have an hour of their own (`Arrival.When`), and Ascension counts new beasts by itself.
+
+# Citizens and Great Houses — 31 Dec 2026
+
+Author: Claude, from Aristotle's Veyr lore. Requested by GOD/Noxys.
+
+- **Become a citizen of Veyr:** do 3 favours in the city or reach Guild rank D, then swear the oath with Oswin Vale in the palace.
+- **Join one of the eight Great Houses:** talk to its Head and do a first task. Three pieces of house work a day, plus everyday deeds that count by themselves.
+- **Rise from Member to Fellow to Steward.** Each house helps with its own craft: more crops, ore, coins or monster parts, saved ink, faster plants, better forging, less heat and cold. Nothing helps in a fight.
+- **Noble of Veyr** is an honour for great service, with friends to speak for you. It is not inherited and not a house rank.
+- `/veyr`, or a click on a house crest, opens the house book.
+- Joining is a choice. You can stay independent, leave a house and join another the next day.
+- Voting and becoming king are not in the game yet. Rules, numbers and data: `docs/HOUSES.md`.
+
+# Faster checks on GitHub — 31 Dec 2026
+
+Author: Claude. Requested by GOD/Noxys: "i want things to be added to the mod faster".
+
+- The launch tests close the game when their tests are over, instead of waiting for a fixed time limit (`SMOKE_STOP`, set by `.github/smoke.sh`). A client that does not reach the end of its tour now fails; before, its last steps were sometimes cut off unnoticed.
+- The client's tour runs in two halves at the same time, `smoke (client-1)` and `smoke (client-2)`. **A new check in `.github/smoke.sh` goes with the half that has its step** (the second half begins at step 94, which is `case 89` in `SmokeClient`). `smoke.sh client` still runs the whole tour.
+- The launch tests start together with the build. A newer push to a branch cancels that branch's older run; runs on `main` are never cancelled.
 
 # Every ability icon on a dark plate — 30 Dec 2026
 

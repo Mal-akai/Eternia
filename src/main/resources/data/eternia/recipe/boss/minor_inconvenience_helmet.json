@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:scuffed_scale",
+    "S": "eternia:borrowed_wick",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:minor_inconvenience_helmet",
+    "count": 1
+  }
+}

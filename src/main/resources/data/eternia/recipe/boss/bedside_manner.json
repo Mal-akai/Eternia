@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "N",
+    "P",
+    "V"
+  ],
+  "key": {
+    "N": "minecraft:iron_ingot",
+    "P": "eternia:nightshade_petal",
+    "V": "eternia:bandage_vine"
+  },
+  "result": {
+    "id": "eternia:bedside_manner",
+    "count": 1
+  }
+}

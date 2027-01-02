@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "eternia:block/architecture/rope_and_hook"
+    },
+    "facing=east": {
+      "model": "eternia:block/architecture/rope_and_hook",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "eternia:block/architecture/rope_and_hook",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "eternia:block/architecture/rope_and_hook",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:iron_nugget",
+    "minecraft:yellow_dye"
+  ],
+  "result": {
+    "id": "eternia:refuge_lantern",
+    "count": 1
+  }
+}

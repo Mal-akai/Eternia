@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lead",
+    "minecraft:iron_nugget",
+    "minecraft:spruce_planks"
+  ],
+  "result": {
+    "id": "eternia:rope_and_hook",
+    "count": 2
+  }
+}

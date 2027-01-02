@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternia:boss_minor_inconvenience"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternia:boss_minor_inconvenience"
+      }
+    ]
+  }
+}

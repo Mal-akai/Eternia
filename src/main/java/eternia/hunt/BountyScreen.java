@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/** The quest page: five notices on the left, the letter of the chosen one on the right with its task, reward and button. */
+/** The quest page: six notices on the left, the letter of the chosen one on the right with its task, reward and button. */
 final class BountyScreen extends Screen {
     private static final int INK = 0xff3a2a1c, FADED = 0xff7a6448, PAPER = 0xffe6d6ac, SHEET = 0xfff0e4c0, WOOD = 0xff4e3420, EDGE = 0xff2a1a0e, GOLD = 0xffeac27c, PALE = 0xffc8b48c, GREEN = 0xff3f7a34, VIOLET = 0xffb684de;
     private static final int HEAD = 34, LIST = 132, BUTTON_W = 104, BUTTON_H = 16, QUIT_W = 50;
@@ -35,7 +35,7 @@ final class BountyScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
 
     private int w() { return Math.min(392, width - 12); }
-    private int h() { return Math.min(226, height - 8); }
+    private int h() { return Math.min(262, height - 8); }
     private int left() { return (width - w()) / 2; }
     private int top() { return (height - h()) / 2; }
     private int rowH() { return (h() - HEAD - 6) / data.rows().size(); }
@@ -89,7 +89,7 @@ final class BountyScreen extends Screen {
         if (i == chosen || inside(mx, my, x, y, LIST, h)) g.fill(x - 1, y - 1, x + LIST + (i == chosen ? 4 : 1), y + h + 1, i == chosen ? GOLD : PALE);
         g.fill(x, y, x + LIST, y + h, dim ? 0xffb8a888 : i == chosen ? SHEET : PAPER);
         boolean tale = i == Bounties.STORY;
-        g.fill(x, y, x + 3, y + h, tale ? 0xff8f56c4 : color(r.reward()));
+        g.fill(x, y, x + 3, y + h, tale ? 0xff8f56c4 : i == Bounties.BOSS ? 0xffb02c20 : color(r.reward()));
         var lines = font.split(Component.literal(r.name()), LIST - 12);
         for (int k = 0; k < Math.min(h > 32 ? 2 : 1, lines.size()); k++) g.text(font, lines.get(k), x + 8, y + 4 + k * 10, INK, false);
         boolean done = button(r) == BountyAction.CLAIM;

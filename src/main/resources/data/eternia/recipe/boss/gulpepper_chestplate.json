@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:gulpepper_whisker",
+    "S": "eternia:second_stomach",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:gulpepper_chestplate",
+    "count": 1
+  }
+}

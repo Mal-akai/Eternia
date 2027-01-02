@@ -12,12 +12,13 @@ import java.util.Map;
 
 /**
  * The people of Veyr who have a story, and the eight Great Houses: eternia/registry/cast.json, from docs/lore/VEYR.md.
+ * Those of Ordel, which has neither houses nor a crown, are in cast_ordel.json, and every other city has a file of its own too.
  * There is one place in the city for each of them, so there is one of each. An office, a house and a person are three
  * different things: who is king is a line of its own, and nobody's family name says anything about a house.
  */
-public record Cast(String id, String slot, String name, String title, String role, String house, String people, String temper, String kin, double size, Look look, String holds, JsonObject lines) {
+public record Cast(String id, String slot, String name, String title, String role, String house, String people, String temper, String kin, double size, Look look, String holds, JsonObject lines, String city) {
     public record House(String id, String name, String motto, String about, int dye) {}
-    private static final JsonObject ALL = read();
+    private static final JsonObject ALL = read("cast.json");
     /** The Great Houses by id, in the order they are told. */
     public static final Map<String, House> HOUSES = new LinkedHashMap<>();
     /** Everyone, by their own id. */
@@ -30,12 +31,12 @@ public record Cast(String id, String slot, String name, String title, String rol
             var o = e.getValue().getAsJsonObject();
             HOUSES.put(e.getKey(), new House(e.getKey(), Lines.text(o, "name"), Lines.text(o, "motto"), Lines.text(o, "about"), o.get("dye").getAsInt()));
         }
-        for (var e : ALL.getAsJsonObject("people").entrySet()) {
+        for (var all : java.util.stream.Stream.concat(java.util.stream.Stream.of(ALL), Lines.CITIES.keySet().stream().map(c -> read("cast_" + c + ".json"))).toList()) for (var e : all.getAsJsonObject("people").entrySet()) {
             String id = e.getKey(); var o = e.getValue().getAsJsonObject();
             String house = Lines.text(o, "house"), people = o.has("people") ? Lines.text(o, "people") : "human";
             var c = new Cast(id, o.has("slot") ? Lines.text(o, "slot") : id, Lines.text(o, "name"), Lines.text(o, "title"), Lines.text(o, "role"), house, people, Lines.text(o, "temper"), Lines.text(o, "kin"),
-                o.get("size").getAsDouble(), Look.read(Lines.text(o, "look"), badge(house), people.equals("elf")), Lines.text(o, "holds"), o);
-            PEOPLE.put(id, c);
+                o.get("size").getAsDouble(), Look.read(Lines.text(o, "look"), badge(house), people.equals("elf")), Lines.text(o, "holds"), o, Lines.text(all, "city"));
+            if (PEOPLE.put(id, c) != null) throw new IllegalStateException("two people called " + id);
             if (SLOTS.put(c.slot, c) != null) throw new IllegalStateException("cast.json: two people for " + c.slot);
         }
     }
@@ -45,7 +46,9 @@ public record Cast(String id, String slot, String name, String title, String rol
     /** The number of a house's badge, from 1, or 0 for none. */
     static int badge(String house) { return new ArrayList<>(HOUSES.keySet()).indexOf(house) + 1; }
     /** The house of someone who is only one of its many members, such as "bastion_1", or null. */
-    static House member(String slot) { int i = slot.lastIndexOf('_'); return i < 0 ? null : HOUSES.get(slot.substring(0, i)); }
+    public static House member(String slot) { int i = slot.lastIndexOf('_'); return i < 0 ? null : HOUSES.get(slot.substring(0, i)); }
+    /** The house of whoever fills this place in the city, by its id, or "". */
+    static String houseOf(String slot) { var c = at(slot); if (c != null) return c.house; var h = member(slot); return h == null ? "" : h.id; }
     static boolean named(String name) { return PEOPLE.values().stream().anyMatch(c -> c.name.equals(name)); }
 
     List<String> own(String key) { return Lines.strings(lines, key); }
@@ -56,14 +59,13 @@ public record Cast(String id, String slot, String name, String title, String rol
         if (role.equals("househead") || role.equals("deputy")) {
             var h = HOUSES.get(house);
             out.addFirst(List.of("What is " + h.name + "?", "**\"" + h.motto + "\"** " + h.about));
-            if (role.equals("househead")) out.add(List.of("Can I join you?", "Anyone may, whatever their gift or their family. {-The rolls are closed until the new King's first council has met.} Until then: **do us a favour**, and we'll remember your name."));
         }
         return out;
     }
 
-    private static JsonObject read() {
-        try (var in = Cast.class.getResourceAsStream("/eternia/registry/cast.json")) {
+    private static JsonObject read(String file) {
+        try (var in = Cast.class.getResourceAsStream("/eternia/registry/" + file)) {
             return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
-        } catch (Exception e) { throw new IllegalStateException("cast.json", e); }
+        } catch (Exception e) { throw new IllegalStateException(file, e); }
     }
 }

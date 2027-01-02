@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:red_wool",
+    "minecraft:red_wool",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "eternia:wine_wall_quilt",
+    "count": 2
+  }
+}

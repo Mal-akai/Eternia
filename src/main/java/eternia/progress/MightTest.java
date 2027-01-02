@@ -31,6 +31,7 @@ public final class MightTest {
     private static void rest(ServerPlayer p, LivingEntity t) {
         for (int i = 0; i < 12; i++) t.baseTick();
         t.damageCooldownTime = 0;
+        eternia.combat.Clash.fresh(p); if (t instanceof ServerPlayer o) eternia.combat.Clash.fresh(o);   // each blow is measured by itself, not as a burst
         t.removeAllEffects(); t.setHealth(t.getMaxHealth()); PlayerPoints.fill(p); Progress.recharged(p);
     }
     private static double cast(ServerPlayer p, LivingEntity t, String skill) {

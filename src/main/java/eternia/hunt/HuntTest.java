@@ -30,13 +30,13 @@ public final class HuntTest {
         var bad = new ArrayList<String>();
         ServerPlayer p = FakePlayerFactory.get(w, new com.mojang.authlib.GameProfile(java.util.UUID.fromString("e7e12a1a-0000-4000-8000-00000000b0a2"), "BountyTester"));
         String drops, recipes, bounties;
-        try { drops = drops(w, p, bad); recipes = recipes(w, bad); bounties = bounties(w, p, bad) + "; " + raven(w, bad); }
+        try { drops = drops(w, p, bad); recipes = recipes(w, bad) + "; " + Fieldcraft.test(w, bad); bounties = bounties(w, p, bad) + "; " + raven(w, bad); }
         catch (Exception e) { eternia.dev.Smoke.LOG.error("hunt test failed", e); return "hunts FAILED " + e; }
         return (bad.isEmpty() ? "hunts OK: " : "hunts FAILED " + bad + ": ") + drops + "; " + recipes + "; " + bounties;
     }
 
     private static List<ItemStack> roll(ServerLevel w, ServerPlayer killer, String creature) {
-        var mob = Creatures.BEASTS.get(creature).get().create(w, EntitySpawnReason.COMMAND);
+        var mob = BuiltInRegistries.ENTITY_TYPE.getValue(Hunts.id(creature)).create(w, EntitySpawnReason.COMMAND);
         var src = killer == null ? w.damageSources().generic() : w.damageSources().playerAttack(killer);
         var params = new LootParams.Builder(w).withParameter(LootContextParams.THIS_ENTITY, mob).withParameter(LootContextParams.ORIGIN, killer == null ? mob.position() : killer.position())
             .withParameter(LootContextParams.DAMAGE_SOURCE, src).withOptionalParameter(LootContextParams.LAST_DAMAGE_PLAYER, killer).create(LootContextParamSets.ENTITY);
@@ -80,7 +80,7 @@ public final class HuntTest {
             if (found.isEmpty() || !found.get().id().equals(holder.id())) bad.add("recipe " + id.getPath() + " crafts " + found.map(f -> f.id().toString()).orElse("nothing"));
             else made.add(r.assemble(input).getItem());
         }
-        if (n != 17) bad.add(n + " of 17 recipes loaded");
+        if (n != 37) bad.add(n + " of 37 recipes loaded");
         if (made.contains(eternia.forging.Forging.ORICHALCUM.get())) bad.add("Star Metal must only come from the stardust of fallen stars");
         for (String path : List.of("forging/orichalcum_ingot", "hunting/orichalcum_from_living_stone"))
             if (w.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,Identifier.fromNamespaceAndPath("eternia",path))).isPresent())
@@ -107,8 +107,18 @@ public final class HuntTest {
         p.removeData(Bounties.DATA);
         p.snapTo(net.minecraft.world.phys.Vec3.atCenterOf(w.getRespawnData().pos()));
         var d = Bounties.board(p);
-        for (int i = 0; i < Bounties.SLOTS.length; i++) if (!Bounties.ALL.get(d.getStringOr("goal" + i, "")).slot().equals(Bounties.SLOTS[i])) bad.add("slot " + i + " drew the wrong goal");
+        for (int i = 0; i < Bounties.SLOTS.length; i++) if (!Bounties.goal(d, i).slot().equals(Bounties.SLOTS[i])) bad.add("slot " + i + " drew the wrong goal");
         // A hunt: kills before accepting don't count, kills after do, and it pays exactly once.
+        // The price on a boss: near the player's level, counted for whoever fought, paid double.
+        var price = Bounties.goal(d, Bounties.BOSS); String boss = price.id().substring(5);
+        check(bad, "the price on " + boss + " says nothing", price.boss() && price.letter().length() < 190 && price.task().split("\\*\\*", -1).length % 2 == 1 && price.worth() == 2);
+        check(bad, "a beginner is sent to level " + eternia.boss.Spoils.spec(boss).level(), eternia.boss.Spoils.spec(boss).level() < 11);
+        check(bad, "a price nobody took is hunted", Bounties.wanted(p).isEmpty());
+        check(bad, "accept the price", Bounties.act(p, Bounties.BOSS, BountyAction.ACCEPT) && Bounties.wanted(p).equals(boss));
+        Bounties.beat(p, boss.equals("hogwash") ? "chip" : "hogwash"); check(bad, "another boss counted", !Bounties.act(p, Bounties.BOSS, BountyAction.CLAIM));
+        Bounties.beat(p, boss); check(bad, "a beaten boss is still wanted", Bounties.wanted(p).isEmpty());
+        int esteem = d.getIntOr("esteem", 0); check(bad, "a beaten boss pays", Bounties.act(p, Bounties.BOSS, BountyAction.CLAIM) && d.getIntOr("esteem", 0) == esteem + price.points());
+        p.removeData(Bounties.DATA); p.getInventory().clearContent(); d = Bounties.board(p);
         Bounties.put(d, 0, Bounties.ALL.get("rakefox_trouble"), Bounties.OFFERED, 0);
         kill(w, p, "rakefox", EntitySpawnReason.NATURAL);
         check(bad, "a hunt cannot be claimed before it is accepted", !Bounties.act(p, 0, BountyAction.CLAIM));
@@ -211,7 +221,7 @@ public final class HuntTest {
                 Bounties.pay(p, d, Bounties.STORY);
             }
             check(bad, "the tales stop at letter " + d.getIntOr("tale", 0), d.getIntOr("tale", 0) == Bounties.TALES.size());
-            check(bad, "a high rank pays more", Bounties.coins(d, Bounties.ALL.get("rakefox_trouble")) == 20 * (10 + Bounties.rank(d)) / 10 && Bounties.rank(d) > 3);
+            check(bad, "a high rank pays more", Bounties.coins(p, d, Bounties.ALL.get("rakefox_trouble")) == 20 * (10 + Bounties.rank(d)) / 10 && Bounties.rank(d) > 3);
             // Places and deeds.
             Bounties.put(d, 0, Bounties.ALL.get("deep_breath"), Bounties.ACTIVE, 0);
             Bounties.did(p, "explore", Bounties.ALL.get("deep_breath")::equals);

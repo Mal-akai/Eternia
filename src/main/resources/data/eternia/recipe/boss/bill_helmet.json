@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:postage_feather",
+    "S": "eternia:red_tape",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:bill_helmet",
+    "count": 1
+  }
+}

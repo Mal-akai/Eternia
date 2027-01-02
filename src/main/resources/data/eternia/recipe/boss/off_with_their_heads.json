@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VPV",
+    "VA ",
+    " B "
+  ],
+  "key": {
+    "V": "eternia:hydra_vine",
+    "P": "eternia:pressed_hydrangea",
+    "A": "minecraft:diamond_axe",
+    "B": "eternia:two_for_one_bud"
+  },
+  "result": {
+    "id": "eternia:off_with_their_heads",
+    "count": 1
+  }
+}

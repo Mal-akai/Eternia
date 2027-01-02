@@ -1,5 +1,6 @@
 package eternia.forging;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.text.Emphasis;
 import eternia.vfx.SpellFx;
@@ -43,7 +44,7 @@ public final class Starfall {
         NeoForge.EVENT_BUS.addListener(Starfall::tick);
     }
     static boolean safe(ServerLevel l,BlockPos p){
-        if(!l.isLoaded(p)||p.getY()>=l.getMaxY()-1)return false;
+        if(!eternia.world.Loaded.at(l, p)||p.getY()>=l.getMaxY()-1)return false;
         BlockState at=l.getBlockState(p),ground=l.getBlockState(p.below());
         if(!at.canBeReplaced()||!at.getFluidState().isEmpty())return false;   // grass and thin snow give way, flowers and torches do not
         return (ground.is(BlockTags.SUBSTRATE_OVERWORLD)||ground.is(BlockTags.SAND)||ground.is(BlockTags.BASE_STONE_OVERWORLD)
@@ -77,7 +78,7 @@ public final class Starfall {
             int dx=rng.nextInt(97)-48,dz=rng.nextInt(97)-48;
             if(dx*dx+dz*dz<24*24||dx*dx+dz*dz>48*48)continue;
             var at=player.blockPosition().offset(dx,0,dz);
-            if(!l.isLoaded(at))continue;
+            if(!eternia.world.Loaded.at(l, at))continue;
             at=at.atY(l.getHeight(Heightmap.Types.MOTION_BLOCKING,at.getX(),at.getZ()));
             if(!safe(l,at))continue;
             fall(l,at);
@@ -99,7 +100,7 @@ public final class Starfall {
             int dx=rng.nextInt(65)-32,dz=rng.nextInt(65)-32;
             if(dx*dx+dz*dz<16*16||dx*dx+dz*dz>32*32)continue;
             var target=p.blockPosition().offset(dx,0,dz);
-            if(!l.isLoaded(target))continue;
+            if(!eternia.world.Loaded.at(l, target))continue;
             target=l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING,target);
             if(!safe(l,target))continue;
             fall(l,target);
@@ -135,7 +136,7 @@ public final class Starfall {
             if(near>0)eternia.world.Disasters.shake(p,(float)(.4+1.4*near),24);
         }
         for(var p:l.players())if(p.distanceToSqr(Vec3.atCenterOf(at))<96*96)
-            p.sendSystemMessage(Emphasis.CHAT.of("**Stardust** landed at **X "+at.getX()+", Z "+at.getZ()+"**. {-It burns you with Mana for 34 seconds}, so wait, then mine it with an **iron pickaxe**.").withColor(0x96dddd));
+            Voice.WORLD.say("A star has fallen", "**Stardust** at **X "+at.getX()+", Z "+at.getZ()+"**. {-It burns for 34 seconds}: wait, then mine it with an **iron pickaxe**.").to(p);
     }
     static final class Fragment extends Block {
         Fragment(Properties p){super(p);}

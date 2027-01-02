@@ -1,5 +1,6 @@
 package eternia.science;
 
+import eternia.text.Voice;
 import eternia.artisans.PlayerPoints;
 import eternia.race.Birth;
 import eternia.race.Physiology;
@@ -217,7 +218,7 @@ final class Lab extends Machines.Working {
             if (!(p instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;
             var s = p.getItemInHand(hand);
             String g = held(s), said = take(sp, g);
-            sp.sendSystemMessage(Emphasis.CHAT.of(said));
+            Voice.SCIENCE.line(said).from("Laboratory").to(sp);
             if (said.startsWith("{-")) return InteractionResult.FAIL;
             s.consume(1, p);
             if (!g.equals(SELF)) p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200));   // the body needs a moment with it

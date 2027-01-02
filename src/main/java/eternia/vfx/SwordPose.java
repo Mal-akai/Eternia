@@ -27,7 +27,7 @@ import org.joml.Vector3f;
 public final class SwordPose {
     private SwordPose() {}
 
-    private enum Kind { NONE, GUARD, GROUND, WALL, PLUNGE, REEL, TWO_HANDED }
+    private enum Kind { NONE, GUARD, GROUND, WALL, PLUNGE, REEL, WIND, DASH, TWO_HANDED }
 
     /** The six parts a pose moves, and the root they hang from. */
     public record Body(ModelPart root, ModelPart head, ModelPart body, ModelPart rightArm, ModelPart leftArm, ModelPart rightLeg, ModelPart leftLeg) {}
@@ -50,6 +50,11 @@ public final class SwordPose {
     /** Thrown open: the sword knocked wide and behind. */
     private static final Vector3f REEL_HILT = new Vector3f(-11.5f, -1, 1.5f), REEL_BLADE = new Vector3f(-.6f, -.6f, .55f).normalize(), REEL_HAND = new Vector3f(12, 3, -.5f);
 
+    /** Drawn back over the shoulder for a heavy strike. */
+    private static final Vector3f WIND_HILT = new Vector3f(-7.5f, -3.2f, 3.2f), WIND_BLADE = new Vector3f(.35f, -.55f, .76f).normalize(), WIND_HAND = new Vector3f(3.5f, 2.5f, -8);
+    /** Low and quick, the sword trailing. */
+    private static final Vector3f DASH_HILT = new Vector3f(-9.5f, 11, 3.5f), DASH_BLADE = new Vector3f(-.25f, .12f, .96f).normalize(), DASH_HAND = new Vector3f(7.5f, 8, -6.5f);
+
     private static Player player(int id) {
         var level = Minecraft.getInstance().level;
         return level != null && level.getEntity(id) instanceof Player p ? p : null;
@@ -61,6 +66,8 @@ public final class SwordPose {
             case WALL -> Kind.WALL;
             case PLUNGE -> Kind.PLUNGE;
             case REEL -> Kind.REEL;
+            case WIND -> Kind.WIND;
+            case DASH -> Kind.DASH;
             case NONE -> SwordplayClient.guarding(p) ? Kind.GUARD : TwoHanded.holds(p) ? Kind.TWO_HANDED : Kind.NONE;
         };
     }
@@ -151,6 +158,25 @@ public final class SwordPose {
                 reach(sword, mirror(PLUNGE_HILT, s), s, w);
                 reach(other, mirror(PLUNGE_HILT, s).sub(mirror(PLUNGE_BLADE, s).mul(1.8f)), -s, w);
             }
+            case WIND -> {
+                // Weight on the back foot, free hand out in front to measure the distance.
+                stand(m.root, 0, 0, 0, 0, 0, w);
+                stand(m.body, 0, 1, 1.5f, -.12f, 0, w);
+                place(m.head, 0, 1, 1.5f, w);
+                place(sword, -5 * s, 3, 3, w); place(other, 5 * s, 3, 0, w);
+                stand(near, -2 * s, 12, .8f, .5f, 0, w); stand(far, 2 * s, 12, .8f, -.5f, 0, w);
+                reach(sword, mirror(WIND_HILT, s), s, w);
+                reach(other, mirror(WIND_HAND, s), -s, w);
+            }
+            case DASH -> {
+                stand(m.root, 0, 0, 0, 0, 0, w);
+                stand(m.body, 0, 4.2f, -4.5f, .42f, 0, w);
+                place(m.head, 0, 4.2f, -4.5f, w);
+                place(sword, -5 * s, 6, -3.8f, w); place(other, 5 * s, 6, -3.8f, w);
+                stand(far, 2 * s, 14.8f, .3f, -.95f, 0, w); stand(near, -2 * s, 14.8f, .3f, .75f, 0, w);
+                reach(sword, mirror(DASH_HILT, s), s, w);
+                reach(other, mirror(DASH_HAND, s), -s, w);
+            }
             case REEL -> {
                 // Knocked back on the heels, chest open, arms flung wide.
                 stand(m.root, 0, 0, 0, 0, 0, w);
@@ -186,7 +212,7 @@ public final class SwordPose {
             pose.mulPose(new Matrix4f().rotateAround(new Quaternionf().slerp(unarm.mul(e.heldTurn), w), x, y, z));
             return;
         }
-        var want = new Vector3f(switch (e.kind) { case GUARD -> GUARD_BLADE; case GROUND -> GROUND_BLADE; case PLUNGE -> PLUNGE_BLADE; case REEL -> REEL_BLADE; default -> WALL_BLADE; });
+        var want = new Vector3f(switch (e.kind) { case GUARD -> GUARD_BLADE; case GROUND -> GROUND_BLADE; case PLUNGE -> PLUNGE_BLADE; case REEL -> REEL_BLADE; case WIND -> WIND_BLADE; case DASH -> DASH_BLADE; default -> WALL_BLADE; });
         if (e.kind == Kind.GUARD) want.rotateX(Mth.clamp(state.xRot * Mth.DEG_TO_RAD, -.8f, .5f) * .6f);
         want = mirror(want, s).rotate(unarm);
         var turn = new Quaternionf().slerp(new Quaternionf().rotationTo(BLADE, want), e.weight);

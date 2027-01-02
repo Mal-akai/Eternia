@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:golden_crackling",
+    "minecraft:cooked_porkchop",
+    "minecraft:wheat",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "eternia:pork_futures",
+    "count": 2
+  }
+}

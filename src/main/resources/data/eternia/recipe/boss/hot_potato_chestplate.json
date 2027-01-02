@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:fireproof_peel",
+    "S": "eternia:magma_starch",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:hot_potato_chestplate",
+    "count": 1
+  }
+}

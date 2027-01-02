@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:static_heart",
+    "eternia:sky_lanolin",
+    "eternia:sky_lanolin",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "eternia:silver_lining",
+    "count": 4
+  }
+}

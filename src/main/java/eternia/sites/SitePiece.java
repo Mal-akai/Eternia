@@ -61,7 +61,7 @@ public final class SitePiece extends StructurePiece {
                 case LABYRINTH -> new int[]{-2, -22, -2, LAB_N * LAB_C + 1, 6, LAB_N * LAB_C + 1};
                 case TOWER -> new int[]{-4, -6, -4, 4, 19, 4};
                 case CAMP -> new int[]{-12, -4, -12, 12, 6, 12};
-                case VAULT -> new int[]{-6, -12, -4, 6, 7, 25};
+                case VAULT -> new int[]{-8, -12, -4, 8, 7, 33};
             };
         }
     }
@@ -215,6 +215,8 @@ public final class SitePiece extends StructurePiece {
             }
             l.addFreshEntityWithPassengers(e);
         }
+        /** The boss of the site, which never leaves its room. */
+        void boss(eternia.boss.BossSpec boss, int x, int y, int z, float yaw, double leash) { if (box.isInside(new BlockPos(x, y, z))) eternia.boss.HighBosses.keep(l, boss, new net.minecraft.world.phys.Vec3(x + .5, y, z + .5), yaw, leash); }
         static EntityType<?> beast(String id) {
             if (id.contains(":")) return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(id));
             var h = eternia.creature.Creatures.BEASTS.get(id);
@@ -359,14 +361,12 @@ public final class SitePiece extends StructurePiece {
                 b.set(x+2,L+1,cz+2,Blocks.LANTERN.defaultBlockState());
             }
         }
-        // The vault at the end, its keeper's hoard and its guards.
+        // The vault at the end, its keeper and the hoard.
         b.fill(ox - 2, L + 1, oz + 42, ox + 2, L + 1, oz + 44, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
         b.chest(ox - 1, L + 2, oz + 43, Direction.NORTH, "crypt_vault");
         b.chest(ox + 1, L + 2, oz + 43, Direction.NORTH, "crypt_vault");
-        b.spawner(ox - 4, L + 1, oz + 38, Foe.FLINT_SENTINEL);
-        b.spawner(ox + 4, L + 1, oz + 38, Foe.GHOUL);
-        b.creature("ghoul", ox, L + 1, oz + 40, 160, 14, "The Crypt Keeper");
-        for (int i = 0; i < 14; i++) b.set(ox - 5 + b.rng.nextInt(11), L + 5 + b.rng.nextInt(2), oz + 35 + b.rng.nextInt(10), Blocks.COBWEB.defaultBlockState());
+        b.boss(eternia.boss.HighBosses.PALLBEARER, ox, L + 1, oz + 39, 180, 11);
+        for (int i = 0; i < 14; i++) b.set(ox - 5 + b.rng.nextInt(11), L + 6, oz + 35 + b.rng.nextInt(10), Blocks.COBWEB.defaultBlockState());
         b.set(ox - 5, L + 1, oz + 44, Blocks.SOUL_LANTERN.defaultBlockState()); b.set(ox + 5, L + 1, oz + 44, Blocks.SOUL_LANTERN.defaultBlockState());
     }
 
@@ -402,7 +402,8 @@ public final class SitePiece extends StructurePiece {
         }
         // The heart: a 3×3-cell vault, lit, with the guardian and the hoard.
         int vx0 = ox + (mid - 1) * C + 1, vz0 = oz + (mid - 1) * C + 1, vx1 = ox + (mid + 2) * C - 1, vz1 = oz + (mid + 2) * C - 1;
-        b.air(vx0, L + 1, vz0, vx1, L + 4, vz1);
+        b.stoneBox(vx0 - 1, L + 5, vz0 - 1, vx1 + 1, L + 8, vz1 + 1);
+        b.air(vx0, L + 1, vz0, vx1, L + 7, vz1);
         for (int i = mid - 1; i <= mid + 1; i++) for (int j = mid - 1; j <= mid + 1; j++) {
             if (i == mid - 1 && (links[i][j] & 4) != 0) b.air(vx0 - 1, L + 1, oz + j * C + 1, vx0 - 1, L + 4, oz + j * C + C - 1);
         }
@@ -411,7 +412,7 @@ public final class SitePiece extends StructurePiece {
         b.chest(cx - 1, L + 1, cz, Direction.EAST, "labyrinth_vault");
         b.chest(cx + 1, L + 1, cz, Direction.WEST, "labyrinth_vault");
         for (int[] q : new int[][]{{vx0, vz0}, {vx1, vz0}, {vx0, vz1}, {vx1, vz1}}) b.set(q[0], L + 1, q[1], Blocks.LANTERN.defaultBlockState());
-        b.creature("basalt_warden", cx, L + 1, cz + 3, 220, 16, null);
+        b.boss(eternia.boss.HighBosses.COPYCAT, cx, L + 1, cz + 4, 180, 12);
         // Dead ends hold lairs and lost packs; plain corridors hide dart traps.
         int spawners = 0, chests = 0, traps = 0;
         for (int i = 0; i < N; i++) for (int j = 0; j < N; j++) {
@@ -478,6 +479,8 @@ public final class SitePiece extends StructurePiece {
         b.spawner(ox - 1, oy + 6, oz, Foe.FLINT_SENTINEL);
         if (b.rng.nextBoolean()) b.set(ox + 1, oy + 1, oz - 1, eternia.rewards.Rewards.FATE_CACHE.get().defaultBlockState());
         b.set(ox, oy + 1, oz, Blocks.COBWEB.defaultBlockState());
+        // On the roof stands what looks like a weathervane.
+        b.boss(eternia.boss.HighBosses.WEATHERCOCK, ox, oy + H, oz, 180, 32);
     }
 
     // ---- bandit camp: tents round a fire, stolen goods, and the bandits ----------------------------------------
@@ -504,7 +507,7 @@ public final class SitePiece extends StructurePiece {
         b.set(ox + 3, oy, oz - 3, Blocks.OAK_FENCE.defaultBlockState()); b.set(ox + 3, oy + 1, oz - 3, Blocks.LANTERN.defaultBlockState());
         b.creature("minecraft:pillager", ox + 2, oy, oz);
         b.creature("minecraft:pillager", ox - 2, oy, oz - 1);
-        b.creature("minecraft:vindicator", ox, oy, oz + 3);
+        b.boss(eternia.boss.HighBosses.RACCOONTEUR, ox, oy, oz - 4, 180, 20);
         b.creature("rakefox", ox - 4, oy, oz + 3);
     }
 
@@ -532,27 +535,27 @@ public final class SitePiece extends StructurePiece {
         b.air(ox - 1, L, oz + 10, ox + 1, L + 3, oz + 13);
         // The lock before the door, and the sealed treasury behind it.
         b.set(ox, L, oz + 13, Blocks.LODESTONE.defaultBlockState());
-        b.fill(ox - 5, L - 1, oz + 14, ox + 5, L + 5, oz + 24, seal);
-        b.air(ox - 4, L, oz + 15, ox + 4, L + 4, oz + 23);
+        b.fill(ox - 7, L - 1, oz + 14, ox + 7, L + 6, oz + 32, seal);
+        b.air(ox - 6, L, oz + 15, ox + 6, L + 5, oz + 31);
         b.set(ox - 1, L + 3, oz + 12, Blocks.SOUL_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
         b.set(ox + 1, L + 3, oz + 12, Blocks.SOUL_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true));
-        for (int[] c : new int[][]{{-4, 15}, {4, 15}, {-4, 23}, {4, 23}}) b.set(ox + c[0], L, oz + c[1], Blocks.GOLD_BLOCK.defaultBlockState());
-        for (int[] c : new int[][]{{-4, 16}, {4, 16}, {-4, 22}, {4, 22}}) b.set(ox + c[0], L, oz + c[1], Blocks.LANTERN.defaultBlockState());
-        b.fill(ox - 1, L, oz + 21, ox + 1, L, oz + 22, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
-        b.chest(ox - 1, L + 1, oz + 22, Direction.NORTH, "vault");
-        b.chest(ox + 1, L + 1, oz + 22, Direction.NORTH, "vault");
-        b.chest(ox - 3, L, oz + 19, Direction.EAST, "vault");
-        b.chest(ox + 3, L, oz + 19, Direction.WEST, "vault");
+        // The front is an open floor for the guardian, the hoard lies behind it.
+        for (int x : new int[]{ox - 6, ox + 6}) for (int z : new int[]{oz + 15, oz + 31}) b.set(x, L, z, Blocks.GOLD_BLOCK.defaultBlockState());
+        for (int x : new int[]{ox - 6, ox + 6}) for (int z : new int[]{oz + 16, oz + 21, oz + 26}) b.set(x, L + 3, z, Blocks.LANTERN.defaultBlockState());
+        for (int x : new int[]{ox - 6, ox + 6}) for (int z : new int[]{oz + 16, oz + 21, oz + 26}) b.set(x, L + 2, z, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+        b.fill(ox - 1, L, oz + 29, ox + 1, L, oz + 30, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+        b.chest(ox - 1, L + 1, oz + 30, Direction.NORTH, "vault");
+        b.chest(ox + 1, L + 1, oz + 30, Direction.NORTH, "vault");
+        b.chest(ox - 5, L, oz + 29, Direction.EAST, "vault");
+        b.chest(ox + 5, L, oz + 29, Direction.WEST, "vault");
         // Two treasure alcoves: an accessible lever beside each gate. No changes to the sealed key lock.
         for (int side : new int[]{-1, 1}) {
-            int x=ox+side*3;
-            for (int z : new int[]{oz+18,oz+20}) b.fill(x,L,z,x,L+1,z,Blocks.IRON_BARS.defaultBlockState());
-            b.fill(ox+side*4,L,oz+18,ox+side*4,L+1,oz+20,Blocks.IRON_BARS.defaultBlockState());
-            b.cacheGate(ox+side*2,L,oz+19,side<0?Direction.EAST:Direction.WEST);
-            b.set(ox+side*2,L-1,oz+19,Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
-            b.set(ox+side*4,L,oz+17,Blocks.MAGMA_BLOCK.defaultBlockState());
+            int x=ox+side*5;
+            for (int z : new int[]{oz+28,oz+30}) b.fill(x,L,z,x,L+1,z,Blocks.IRON_BARS.defaultBlockState());
+            b.fill(ox+side*6,L,oz+28,ox+side*6,L+1,oz+30,Blocks.IRON_BARS.defaultBlockState());
+            b.cacheGate(ox+side*4,L,oz+29,side<0?Direction.EAST:Direction.WEST);
+            b.set(ox+side*4,L-1,oz+29,Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
         }
-        b.creature("sourglass", ox - 2, L, oz + 17, 120, 13, null);
-        b.creature("quillwing", ox + 2, L, oz + 17, 120, 13, null);
+        b.boss(eternia.boss.HighBosses.DEADBOLT, ox, L, oz + 21, 180, 12);
     }
 }

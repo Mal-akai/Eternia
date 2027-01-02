@@ -150,12 +150,92 @@ public final class ScienceTest {
             particles(l, a, p);
             garden(l, a, p);
             stars(l, a, p);
+            automation(l, a); making(l, a);
             ManaField.of(l).step(l, l.getGameTime());
         } finally {
             Mock.leave(p);
             put(l, a.below(), Blocks.AIR); put(l, a.north(2), Blocks.AIR);
         }
         return "science OK: 48 technologies, leaks, poles, cube law, shielding, copper lines, 770 degrees, shafts, wheels, pump, steam, lathe, wards, crossbow, rifle, cannon, hoist, fast rails, airship, electricity, electromagnets, refining, minds, arcs, engines, research; " + many.cells().size() + " wired blocks take " + String.format("%.1f", ms) + " ms a second";
+    }
+
+    /** The Drill Rig takes ore and leaves rock, and the tubes put each thing where it belongs. */
+    private static void automation(ServerLevel l, BlockPos a) {
+        for (int x = -1; x < 2; x++) for (int z = -1; z < 2; z++) l.getChunk((a.getX() >> 4) + x, (a.getZ() >> 4) + z);
+        var rig = a.above(20); var ore = rig.offset(2, -9, 1); var works = new Works();
+        put(l, rig, Science.RIG.get()); put(l, ore, Blocks.DIAMOND_ORE);
+        check(Automation.Rig.stopped(l, rig, works).contains("chest"), "a rig needs a chest");
+        put(l, rig.east(), Blocks.BARREL);
+        var barrel = (net.minecraft.world.Container) l.getBlockEntity(rig.east());
+        check(Automation.Rig.stopped(l, rig, works) == null, "a rig that can work: " + Automation.Rig.stopped(l, rig, works));
+        check(Automation.Rig.run(l, rig, works) == 0 && works.watts(rig) == 0, "no power, no ore");
+        works.charge(rig, 4e5); check(Automation.Rig.run(l, rig, works) == 0 && near(works.cut(rig), 4e5, 1), "it saves up: " + works.cut(rig));
+        double spent = 4e5; for (int i = 0; i < 40 && barrel.isEmpty(); i++) { works.charge(rig, 4e5); Automation.Rig.run(l, rig, works); spent += 4e5 - works.stored(rig); }
+        check(barrel.countItem(Items.DIAMOND) == 1 && l.getBlockState(ore).is(Blocks.STONE) && spent >= 1e6 && spent < 1.5e6, "one diamond, no hole: " + barrel.getItem(0) + ", " + l.getBlockState(ore) + ", " + spent);
+        // A full chest stops it and costs nothing.
+        put(l, ore, Blocks.DIAMOND_ORE); works.program(rig, null); works.cut(rig, 0);
+        for (int i = 0; i < barrel.getContainerSize(); i++) barrel.setItem(i, new ItemStack(Items.DIRT, 64));
+        for (int i = 0; i < 5; i++) { works.charge(rig, 2e6); Automation.Rig.run(l, rig, works); }
+        check(l.getBlockState(ore).is(Blocks.DIAMOND_ORE) && works.stored(rig) == 2e6, "a full chest: " + works.stored(rig));
+        // Nothing left: it goes on below the bedrock, at ten times the price. How far it got is saved.
+        barrel.clearContent(); works.program(rig, new Works.Program((99999L << 12) + ",7", "")); works.cut(rig, 0); int came = 0;
+        for (int i = 0; i < 10; i++) { works.charge(rig, 2e6); came += Automation.Rig.run(l, rig, works); }
+        check(came == 2 && !barrel.isEmpty() && Automation.Rig.Way.of(works, rig).mined() == 9, "below the bedrock: " + came);
+        for (var x : java.util.List.of(ore, rig, rig.east())) put(l, x, Blocks.AIR);
+        l.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(rig).inflate(6)).forEach(net.minecraft.world.entity.Entity::discard);
+
+        // A barrel, a blower, a line of tubes, and four ends: iron, an empty one, a hopper that knows nothing, and a labelled furnace.
+        var b = a.above(20); var from = b.west(); works = new Works();
+        put(l, from, Blocks.BARREL);
+        for (int i = 1; i < 6; i++) put(l, b.east(i), Science.TUBE.get());
+        var iron = b.offset(5, 1, 0); var empty = b.offset(2, 1, 0); var hopper = b.offset(3, -1, 0); var oven = b.offset(4, 0, 1);
+        l.setBlock(b, Science.BLOWER.get().defaultBlockState(), 3);
+        for (var q : java.util.List.of(iron, empty)) l.setBlock(q, Blocks.BARREL.defaultBlockState(), 3);
+        for (var q : java.util.List.of(hopper, oven)) l.setBlock(q, Blocks.DROPPER.defaultBlockState(), 3);
+        check(l.getBlockState(b.east(5)).getValue(net.minecraft.world.level.block.PipeBlock.UP) && l.getBlockState(b.east(1)).getValue(net.minecraft.world.level.block.PipeBlock.WEST) && !l.getBlockState(b.east(1)).getValue(net.minecraft.world.level.block.PipeBlock.UP), "tubes join what they feed");
+        var frame = new net.minecraft.world.entity.decoration.ItemFrame(l, oven.south(), Direction.SOUTH); frame.setItem(new ItemStack(Items.RAW_IRON), false); l.addFreshEntity(frame);
+        java.util.function.Function<BlockPos, net.minecraft.world.Container> box = q -> (net.minecraft.world.Container) l.getBlockEntity(q);
+        box.apply(iron).setItem(0, new ItemStack(Items.IRON_INGOT));
+        box.apply(from).setItem(0, new ItemStack(Items.IRON_INGOT, 20)); box.apply(from).setItem(1, new ItemStack(Items.RAW_IRON, 20)); box.apply(from).setItem(2, new ItemStack(Items.COBBLESTONE, 20));
+        check(Automation.Blower.ends(l, b).size() == 4 && Automation.Blower.run(l, b, works) == 0, "four ends, no power: " + Automation.Blower.ends(l, b).size());
+        int moved = 0; for (int i = 0; i < 3; i++) { works.charge(b, 8000); int n = Automation.Blower.run(l, b, works); check(n <= 32 && near(works.stored(b), 8000 - 250 * n, 1), "250 joules each"); moved += n; }
+        check(moved == 60 && box.apply(from).isEmpty() && box.apply(iron).countItem(Items.IRON_INGOT) == 21 && box.apply(oven).countItem(Items.RAW_IRON) == 20 && box.apply(empty).countItem(Items.COBBLESTONE) == 20 && box.apply(hopper).isEmpty(),
+            "sorted: " + moved + " moved, " + box.apply(iron).countItem(Items.IRON_INGOT) + " iron, " + box.apply(oven).countItem(Items.RAW_IRON) + " raw, " + box.apply(empty).countItem(Items.COBBLESTONE) + " stone");
+        frame.discard();
+        for (var q : java.util.List.of(iron, empty, hopper, oven, from)) { box.apply(q).clearContent(); put(l, q, Blocks.AIR); }
+        for (int i = 0; i < 6; i++) put(l, b.east(i), Blocks.AIR);
+    }
+
+    /** The Arc Furnace smelts, the Assembler makes what it was shown, and a Blower brings each only what it can use. */
+    private static void making(ServerLevel l, BlockPos a) {
+        var oven = a.above(20); var bench = oven.east(3); var works = new Works(); var real = Works.of(l);
+        java.util.function.Function<BlockPos, net.minecraft.world.Container> box = q -> (net.minecraft.world.Container) l.getBlockEntity(q);
+        for (var q : java.util.List.of(oven, bench)) { put(l, q, q == oven ? Science.ARC_FURNACE.get() : Science.ASSEMBLER.get()); put(l, q.above(), Blocks.DROPPER); put(l, q.below(), Blocks.BARREL); }
+        var furnace = Science.ARC_FURNACE.get(); var maker = Science.ASSEMBLER.get();
+        box.apply(oven.above()).setItem(0, new ItemStack(Items.DIRT)); box.apply(oven.above()).setItem(1, new ItemStack(Items.RAW_IRON, 20));
+        works.charge(oven, 1e6);
+        check(furnace.run(l, oven, works) == 10 && box.apply(oven.below()).countItem(Items.IRON_INGOT) == 10 && box.apply(oven.above()).countItem(Items.DIRT) == 1, "a megawatt smelts 10 a second: " + box.apply(oven.below()).getItem(0));
+        works.charge(oven, 6e4); check(furnace.run(l, oven, works) == 0 && near(works.cut(oven), 6e4, 1), "a little power is saved up");
+        works.charge(oven, 6e4); check(furnace.run(l, oven, works) == 1 && near(works.cut(oven), 2e4, 1), "and used: " + works.cut(oven));
+        for (int i = 0; i < 27; i++) box.apply(oven.below()).setItem(i, new ItemStack(Items.DIRT, 64));
+        works.charge(oven, 1e6); check(furnace.run(l, oven, works) == 0 && works.stored(oven) == 1e6, "a full barrel costs nothing: " + works.stored(oven));
+        check(furnace.wants(l, oven, new ItemStack(Items.RAW_GOLD, 5)) == 5 && furnace.wants(l, oven, new ItemStack(Items.OAK_LOG)) == 0 && furnace.wants(l, oven, new ItemStack(Items.REDSTONE)) == 0, "it asks for raw metal only");
+
+        // Shown an iron door: 6 ingots make 3. Shown an ingot twice: from nuggets, then from a block, or the other way round.
+        check(Automation.Assembler.learn(l, bench, new ItemStack(Items.BEDROCK), real).startsWith("{-") && maker.wants(l, bench, new ItemStack(Items.IRON_INGOT)) == 0, "nobody makes bedrock");
+        String one = Automation.Assembler.learn(l, bench, new ItemStack(Items.IRON_INGOT), real), two = Automation.Assembler.learn(l, bench, new ItemStack(Items.IRON_INGOT), real);
+        check(!one.equals(two) && one.contains("way 1 of"), "two ways to an ingot: " + one + " / " + two);
+        String said = Automation.Assembler.learn(l, bench, new ItemStack(Items.IRON_DOOR), real);
+        check(said.contains("3 Iron Door") && said.contains("6 Iron Ingot"), "what it says: " + said);
+        check(maker.wants(l, bench, new ItemStack(Items.IRON_INGOT, 64)) == 48 && maker.wants(l, bench, new ItemStack(Items.GOLD_INGOT)) == 0, "it asks for eight doors' worth");
+        box.apply(bench.above()).setItem(0, new ItemStack(Items.IRON_INGOT, 13)); works.charge(bench, 2e5);
+        check(maker.run(l, bench, works) == 2 && box.apply(bench.below()).countItem(Items.IRON_DOOR) == 6 && box.apply(bench.above()).countItem(Items.IRON_INGOT) == 1 && near(works.stored(bench), 1e5, 1), "two rounds of doors: " + box.apply(bench.below()).getItem(0) + ", " + works.stored(bench));
+        // A cake gives its buckets back.
+        Automation.Assembler.learn(l, bench, new ItemStack(Items.CAKE), real); var top = box.apply(bench.above()); top.clearContent();
+        int k = 0; for (var x : new net.minecraft.world.item.Item[] {Items.MILK_BUCKET, Items.MILK_BUCKET, Items.MILK_BUCKET}) top.setItem(k++, new ItemStack(x));
+        top.setItem(k++, new ItemStack(Items.SUGAR, 2)); top.setItem(k++, new ItemStack(Items.EGG)); top.setItem(k, new ItemStack(Items.WHEAT, 3));
+        check(maker.run(l, bench, works) == 1 && box.apply(bench.below()).countItem(Items.CAKE) == 1 && box.apply(bench.below()).countItem(Items.BUCKET) == 3 && top.isEmpty(), "cake and three buckets");
+        for (var q : java.util.List.of(oven, bench)) { for (var o : java.util.List.of(q.above(), q.below())) { box.apply(o).clearContent(); put(l, o, Blocks.AIR); } put(l, q, Blocks.AIR); }
     }
 
     /** Shaft power, wheels, the pump, the lathe and the boiler. */
@@ -1251,6 +1331,9 @@ public final class ScienceTest {
         check(Stars.Engine.mirrors(w, a) == 40, "forty mirrors: " + Stars.Engine.mirrors(w, a));
         double made = Stars.Engine.run(l, a, w);
         check(near(made, 2e6, 2000) && w.stored(a.east(2)) > 30e3, "two megawatts: " + made + ", " + w.stored(a.east(2)));
+        // A Land Shaper on solid copper gets nearly all of it, one on thin cable hardly anything.
+        put(l, a.east(), Blocks.COPPER_BLOCK.weathering().unaffected()); put(l, a.east(2), Science.SHAPER.get()); w = new Works(); w.pack(a, 40); Stars.Engine.run(l, a, w);
+        check(w.stored(a.east(2)) > 1.4e6, "a Land Shaper on solid copper gets " + w.stored(a.east(2)));
         put(l, a.above(3), Blocks.STONE);
         check(Stars.Engine.run(l, a, w) == 0, "not through a roof");
         for (var q : new BlockPos[]{a.above(3), a, a.east(), a.east(2)}) put(l, q, Blocks.AIR);
