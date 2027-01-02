@@ -7,6 +7,15 @@ Author: Claude. Requested by GOD: a ton of bosses that are worth fighting. The l
 - **One letter a day** for you and everyone near you. Beating the same boss again still pays **a third of the points and no coins**.
 - Any **boss material** instead of the diamond makes **two** letters. Every boss page in the Codex and the guide's first boss quest tell about it.
 
+# Dodging while swimming, and letters from the water — 2 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Three scripted players fought bosses of the sea, the Nether and the End to the end: [BOSSES.md](BOSSES.md), "The ladder".
+
+- **You can dodge in water.** **Left Alt** pushes a swimmer about three blocks, with **jump** up and with **sneak** down. Before, it did nothing there, though the sea bosses are made to be dodged and the death screen told you to.
+- **A letter can be sent while swimming.** It asked for open sky with nothing but water overhead.
+- **In a group the bar says who is meant.** The snail's slime, the shark's loan and the bride's chain told everybody "you". Now the bar names them, and whoever gets slimed or chained reads it on their own screen.
+- **How long a boss takes is measured now,** not guessed: about two and a half minutes for three players in gear from bosses a few levels below.
+
 # The top of the ladder: a pyramid in a pinstripe suit and the king of every storm, levels 96 and 100 — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot from each. Names, numbers and looks are Claude's, not confirmed by GOD. Everything about them: [BOSSES.md](BOSSES.md).

@@ -51,6 +51,8 @@ public final class Moves {
     /** Ticks in which nothing touches the dodger, and blocks a tick at the start of the step. */
     static final int SAFE = 7;
     static final double SPEED = 1.1;
+    /** The push in water: three blocks for somebody treading water, three more than they swim anyway for a swimmer. */
+    static final double WET = .6;
     /** Given back for a dodge that something would have hit. */
     static final float GAIN = 6;
 
@@ -110,7 +112,7 @@ public final class Moves {
 
     /** Known on both sides: whether the body could leap aside now. */
     static boolean nimble(Player p) {
-        return p.isAlive() && !p.isSpectator() && !p.getAbilities().flying && !p.isFallFlying() && !p.isPassenger() && !p.isInWater() && !p.isInLava() && !p.onClimbable() && !p.isSleeping();
+        return p.isAlive() && !p.isSpectator() && !p.getAbilities().flying && !p.isFallFlying() && !p.isPassenger() && !p.isInLava() && !p.onClimbable() && !p.isSleeping();
     }
 
     static boolean dash(ServerPlayer p) {
@@ -248,6 +250,7 @@ public final class Moves {
 
     /** Bits of the ground fly where the feet push off. */
     private static void dust(ServerPlayer p, int n) {
+        if (p.isInWater()) { ((ServerLevel) p.level()).sendParticles(ParticleTypes.BUBBLE, p.getX(), p.getY(.5), p.getZ(), n * 2, .3, .4, .3, .1); return; }
         BlockState under = p.level().getBlockState(p.getOnPos());
         if (!under.isAir()) ((ServerLevel) p.level()).sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, under), p.getX(), p.getY() + .05, p.getZ(), n, .25, .02, .25, .08);
     }

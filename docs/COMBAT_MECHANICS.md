@@ -39,7 +39,7 @@ There is no bar of its own for fights. Moves are paid from the **Stamina** every
 
 - Nothing with an attacker behind it touches you for 7 ticks: blows, shots, skills and blasts. Fire, falls and damage marked as undodgeable do.
 - If something would have hit, the one who struck is open to **one blow half as strong again**, as after a parry, but does not reel.
-- It needs ground under your feet. It works the same against monsters.
+- It needs ground under your feet, or water around you. In water it goes up with the jump key and down with the sneak key, about three blocks either way. It works the same against monsters.
 - Lag is made up for as with the guard: at most 6 ticks, and the window moves, it does not grow.
 
 ### Heavy strike

@@ -147,16 +147,19 @@ public final class MovesClient {
     private static void weak(Minecraft mc) { mc.player.sendOverlayMessage(eternia.text.Emphasis.CHAT.of("{-Not enough Stamina.} Wait a moment")); }
 
     private static void dodge(Minecraft mc, LocalPlayer p) {
-        if (!Moves.nimble(p) || !p.onGround() || p.tickCount - dodged < Moves.DASH_WAIT || Swordplay.stance(p) == Swordplay.Stance.REEL) return;
+        if (!Moves.nimble(p) || !p.onGround() && !p.isInWater() || p.tickCount - dodged < Moves.DASH_WAIT || Swordplay.stance(p) == Swordplay.Stance.REEL) return;
         if (!can(p, Moves.DASH)) { weak(mc); return; }
         dodged = p.tickCount;
         var o = mc.options;
         double ahead = (o.keyUp.isDown() ? 1 : 0) - (o.keyDown.isDown() ? 1 : 0), aside = (o.keyLeft.isDown() ? 1 : 0) - (o.keyRight.isDown() ? 1 : 0), yaw = Math.toRadians(p.getYRot());
-        if (ahead == 0 && aside == 0) ahead = -1;
-        var to = new Vec3(-Math.sin(yaw) * ahead + Math.cos(yaw) * aside, 0, Math.cos(yaw) * ahead + Math.sin(yaw) * aside).normalize();
+        // In water there is an up and a down too.
+        boolean wet = p.isInWater(); double lift = !wet ? 0 : (o.keyJump.isDown() ? 1 : 0) - (o.keyShift.isDown() ? 1 : 0);
+        if (ahead == 0 && aside == 0 && lift == 0) ahead = -1;
+        var to = new Vec3(-Math.sin(yaw) * ahead + Math.cos(yaw) * aside, lift, Math.cos(yaw) * ahead + Math.sin(yaw) * aside).normalize();
         if (p.isUsingItem()) mc.gameMode.releaseUsingItem(p);
         end(false);   // the server lets go by itself
-        p.setDeltaMovement(to.x * Moves.SPEED, p.getDeltaMovement().y, to.z * Moves.SPEED);
+        double speed = wet ? Moves.WET : Moves.SPEED;
+        p.setDeltaMovement(to.x * speed, lift == 0 ? p.getDeltaMovement().y : to.y * speed, to.z * speed);
         ClientPacketDistributor.sendToServer(new Moves.Dash((float) to.x, (float) to.z));
     }
 

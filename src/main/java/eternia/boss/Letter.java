@@ -96,7 +96,7 @@ public final class Letter extends Item {
         if (left > 0) { long min = (left + 1199) / 1200; return "**One letter a day** for you and everyone near you. You can send the next in **" + min + " minute" + (min == 1 ? "" : "s") + "**."; }
         if (to != null && to.dimension() != w.dimension()) return "**" + to.name + "** lives in **" + world(to.dimension()) + "**. Send the letter from there.";
         if (!w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(Bosses.APART, 96, Bosses.APART), Bosses::is).isEmpty()) return "**Another boss is near.** Beat it first, or go **" + Bosses.APART + " blocks** away.";
-        boolean roof = w.dimensionType().hasCeiling(); if (!roof && w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) > p.getBlockY() + 1) return "Go **outside**. A letter needs **open sky**.";
+        boolean roof = w.dimensionType().hasCeiling(); if (!roof && indoors(w, p)) return "Go **outside**. A letter needs **open sky**.";
         BlockPos dry = null, wet = null; boolean water = false, ground = false;
         for (To t : to != null ? List.of(to) : anybody(w, p)) {
             if (t.swims() ? !water : !ground) { if (t.swims()) { water = true; wet = spot(w, p, t, roof); } else { ground = true; dry = spot(w, p, t, roof); } }
@@ -104,6 +104,11 @@ public final class Letter extends Item {
             if (come(w, p, t, at)) return "";
         }
         return to != null && to.swims() ? "**" + to.name + "** swims. Stand beside **deep, open water**." : "There is **no room** here. Find **flat, open ground** without buildings.";
+    }
+    /** Under a roof or the ground. Water overhead is no roof: whoever calls a swimmer may well be swimming. */
+    private static boolean indoors(ServerLevel w, ServerPlayer p) {
+        int x = p.getBlockX(), z = p.getBlockZ(), y = p.getBlockY() + 1;
+        return w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) > y && w.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z) > y;
     }
     private static String world(ResourceKey<Level> d) { return d == Level.NETHER ? "the Nether" : d == Level.END ? "the End" : "the Overworld"; }
     /** Any ground of this world with room for it, however much it would like a ruin at midnight. */
@@ -155,6 +160,8 @@ public final class Letter extends Item {
             ItemStack s = new ItemStack(Bosses.LETTER.get(), 3); p.setItemInHand(InteractionHand.MAIN_HAND, s);
             s.set(DataComponents.CUSTOM_NAME, Component.literal("Steve")); s.use(w, p, InteractionHand.MAIN_HAND); check(s.getCount() == 3, "a letter to nobody is used up");
             s.set(DataComponents.CUSTOM_NAME, Component.literal("Hot Potato")); var far = named("Hot Potato"); if (far.dimension() != w.dimension()) check(send(w, p, "Hot Potato").contains("lives in"), "it reaches another world");
+            var over = p.blockPosition().above(3); var air = w.getBlockState(over);
+            w.setBlock(over, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), 2); check(!indoors(w, p), "a swimmer is indoors"); w.setBlock(over, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2); check(indoors(w, p), "a stone roof is open sky"); w.setBlock(over, air, 2);
             s.set(DataComponents.CUSTOM_NAME, Component.literal("weathercock")); boolean sent = false; for (int i = 0; i < 12 && !sent; i++) sent = s.use(w, p, InteractionHand.MAIN_HAND).consumesAction();
             check(sent && s.getCount() == 2, "the letter was not sent: " + send(w, p, "weathercock"));
             var came = w.getEntitiesOfClass(Mob.class, new AABB(at).inflate(40, 20, 40), Bosses::is); check(came.size() == 1 && came.getFirst() instanceof Boss b && b.spec().id.equals("weathercock"), "these came: " + came);
