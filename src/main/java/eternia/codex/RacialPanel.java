@@ -104,7 +104,7 @@ public final class RacialPanel extends Screen {
     private int lineage(GuiGraphicsExtractor g) {
         String race = view.race(), traits = "";
         if (race.equals(Birth.ELF) || race.equals(Birth.HALFLING)) traits = Birth.traits(race) + "\n";
-        traits += Lineage.demon(race);
+        traits += Lineage.demon(race) + Lineage.dragon(race);
         for (var kind : FirstBreath.KINDS)
             if (kind.id().equals(Birth.humankind(race) ? "human" : Lineage.base(race))) traits += kind.passive();
         var text = Emphasis.CHAT.of(traits.strip().replace("\n",", "));

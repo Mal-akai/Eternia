@@ -72,7 +72,7 @@ public final class Demon {
     public static DemonKind kind(ServerPlayer p) { return is(p) ? DemonKind.of(j(p).getStringOr(KIND, "")) : DemonKind.PLAIN; }
 
     /** What the Codex shows for a race: demons add their tier and birth ("demon:3:greed"), see {@link Lineage}. */
-    public static String shown(ServerPlayer p) { String r = Physiology.race(p); return r.equals(RACE) ? r + ":" + tier(p) + ":" + kind(p).id() : r; }
+    public static String shown(ServerPlayer p) { String r = Physiology.race(p); return r.equals(RACE) ? r + ":" + tier(p) + ":" + kind(p).id() : r.equals("dragon") ? DragonKind.of(p).shown() : r; }
 
     /** The largest Mana a demon's journal holds. Everyone else's stays as it was. */
     public static int mana(CompoundTag j, int before) {
@@ -121,6 +121,7 @@ public final class Demon {
         var j = j(p);
         DragonBlood.clear(j); Vampire.clear(j);
         j.remove(Birth.AS);   // an elf's mana or a halfling's body belongs to humankind
+        j.remove(DragonKind.KIND);
         j.putString("race", RACE);
         j.putInt(TIER, tier);
         j.putInt(ESSENCE, Math.clamp(j.getIntOr(ESSENCE, 0), NEEDS[tier], tier == BARON ? Integer.MAX_VALUE : NEEDS[tier + 1] - 1));

@@ -85,7 +85,8 @@ public final class DragonForm {
     // ---- growing into it ---------------------------------------------------------------------------------------
 
     static boolean ranked(ServerPlayer p) { return !PlayerPoints.sealed(p) || PlayerPoints.trained(p) >= RANKS; }
-    static boolean flies(ServerPlayer p) { return PlayerPoints.journal(p).getBooleanOr(NaturalWings.FLIGHT, false); }
+    /** True Flight, for those who can learn it. */
+    static boolean flies(ServerPlayer p) { return !DragonKind.of(p).flies || NaturalWings.has(p, NaturalWings.FLIGHT); }
     static int progress(ServerPlayer p) { return ranked(p) ? flies(p) ? 100 : 99 : Math.min(99, PlayerPoints.trained(p) * 100 / RANKS); }
     /** What is still missing, in words, or null. */
     static String missing(ServerPlayer p) {

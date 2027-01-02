@@ -25,8 +25,9 @@ public final class WhiteRoomScreen extends Screen {
     private static final int INTRO = 0, BODY = 1, GIFT = 2, PAST = 3, SEAL = 4, WHEEL = 5, REROLL = 6;
     private int firstPlan() { return data.rerollsLeft() > 0 ? 0 : 1; }
     private boolean canBuy() { return plan >= firstPlan() && PRICES[plan] <= data.coins() && !waiting && (plan != RACE || canReroll()); }
-    /** Only humankind and demonkind are born as one of several races. */
-    private boolean canReroll() { return eternia.race.Birth.humankind(data.birth()) || demon(); }
+    /** Everybody who is what they were born as. The server also refuses half-dragons who were turned by hearts. */
+    private boolean canReroll() { return eternia.race.Birth.humankind(data.birth()) || demon() || dragon(); }
+    private boolean dragon() { return eternia.race.Lineage.base(data.birth()).equals("dragon"); }
     private boolean demon() { return eternia.race.Lineage.base(data.birth()).equals("demon"); }
     /** The body whose wheel was spun already, or -1. */
     private int spun() {
@@ -140,15 +141,16 @@ public final class WhiteRoomScreen extends Screen {
     private void legend(GuiGraphicsExtractor g, int x, int y, int w) {
         g.text(font, "The wheel picks your race...", x, y, INK, false);
         var now = under(turned());
-        y += 18;
+        int row = wheel.size() > 7 ? 13 : 20, inset = (row - 10) / 2;
+        y += wheel.size() > 7 ? 13 : 18;
         for (var s : wheel.stream().sorted((a, b) -> b.percent() - a.percent()).toList()) {
-            eternia.client.PaintedChoices.card(g, x, y, w, 18, true, s == now ? 2 : 0);
-            g.fill(x + 14, y + 5, x + 22, y + 13, 0xff2a1d18);
-            g.fill(x + 15, y + 6, x + 21, y + 12, s.color());
+            eternia.client.PaintedChoices.card(g, x, y, w, row > 13 ? row - 2 : row, true, s == now ? 2 : 0);
+            g.fill(x + 14, y + inset, x + 22, y + inset + 8, 0xff2a1d18);
+            g.fill(x + 15, y + inset + 1, x + 21, y + inset + 7, s.color());
             String odds = s.percent() + "%";
-            g.text(font, s.name(), x + 28, y + 5, s == now ? GOLD : INK, false);
-            g.text(font, odds, x + w - 24 - font.width(odds), y + 5, s == now ? GOLD : INK, false);
-            y += 20;
+            g.text(font, s.name(), x + 28, y + inset, s == now ? GOLD : INK, false);
+            g.text(font, odds, x + w - 24 - font.width(odds), y + inset, s == now ? GOLD : INK, false);
+            y += row;
         }
     }
 
@@ -258,7 +260,7 @@ public final class WhiteRoomScreen extends Screen {
             var demon = eternia.race.DemonKind.of(race.substring(race.lastIndexOf(':') + 1));
             return "**YOU ARE " + (demon == eternia.race.DemonKind.PLAIN ? "a Cambion" : demon.named()).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Lineage.demon(race);
         }
-        if (race.equals("dragon")) return "**YOU ARE A HALF-DRAGON**\n";
+        if (dragon()) return "**YOU ARE A " + eternia.race.Lineage.subrace(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Lineage.dragon(race);
         return race.equals("human") ? "**YOU ARE A HUMAN**\n" : "**YOU ARE " + eternia.race.Birth.name(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(race) + "\n";
     }
 
@@ -285,10 +287,10 @@ public final class WhiteRoomScreen extends Screen {
                 case 1 -> "Standard odds. Keeps your free rerolls.";
                 case 2 -> "Each card takes the better of two rarity rolls.";
                 case 3 -> "Ultimate+ gives three Mythic or Transcendent choices. With both tiers available, each has a 15% chance of Transcendent.";
-                case RACE -> canReroll() ? "**Spins the race wheel again.** " + (demon() ? eternia.race.DemonKind.odds() : eternia.race.Birth.odds()) + ".\n\nYou are **"
-                    + (demon() ? (eternia.race.Lineage.subrace(data.birth()).startsWith("A") ? "an " : "a ") + eternia.race.Lineage.subrace(data.birth()) : data.birth().equals("human") ? "a human" : eternia.race.Birth.name(data.birth())) + "** now. The result **replaces your race at once**, and it can be the same again. "
+                case RACE -> canReroll() ? "**Spins the race wheel again.** " + (demon() ? eternia.race.DemonKind.odds() : dragon() ? eternia.race.DragonKind.odds() : eternia.race.Birth.odds()) + ".\n\nYou are **"
+                    + (demon() || dragon() ? (eternia.race.Lineage.subrace(data.birth()).startsWith("A") ? "an " : "a ") + eternia.race.Lineage.subrace(data.birth()).replace("Half-d", "half-d") : data.birth().equals("human") ? "a human" : eternia.race.Birth.name(data.birth())) + "** now. The result **replaces your race at once**, and it can be the same again. "
                     + (!data.exchange() ? "Your three abilities stay." : "You keep your ability, levels and background" + (demon() ? ", and your **tier**." : "."))
-                    : "{-Only humankind and demonkind can do this.}";
+                    : "{-You are no longer what you were born as, so there is nothing to spin for.}";
                 default -> "Select a roll to see its odds and price.";
             };
             return message + "**God Coins    " + data.coins() + "**\n\n" + odds

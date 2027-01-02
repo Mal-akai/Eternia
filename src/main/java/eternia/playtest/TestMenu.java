@@ -110,7 +110,9 @@ public final class TestMenu {
     private static void races() {
         var e = page("Races", "One click turns you into it, **racial skills included**.");
         String[][] races = {{"human", "Human", "The plain body everyone is compared to."}, {"elf", "Elf", "4 times the Mana, half the Stamina."}, {"halfling", "Halfling", "Twice the Stamina, almost no Mana, small."},
-            {"lizardfolk", "Lizardfolk", "Halfway to a dragon: hide and breath."}, {"dragon", "Half-dragon", "Wings, tail, breath and claws."}, {"vampire", "Vampire", "Fast and strong. Sunlight burns you without a helmet."},
+            {"lizardfolk", "Lizardfolk", "Halfway to a dragon: hide and breath."}, {"dragon", "Half-dragon", "Wings, tail, breath and claws."}, {"drake", "Drake", "Dragonkind without wings. Toughest hide, and a charge."}, {"wyvern", "Wyvern", "Dragonkind that flies from birth. Venom, no breath."},
+            {"serpent", "Sea serpent", "Dragonkind of the water. Drags foes under."}, {"kobold", "Kobold", "Small Dragonkind. Digs fast, sets snares."},
+            {"faerie", "Faerie dragon", "Tiny Dragonkind with wings that can vanish."}, {"hydra", "Hydra", "Rare Dragonkind. A killing blow takes only a head."}, {"lung", "Lung", "Rare Dragonkind. Flies without wings, calls lightning."}, {"basilisk", "Basilisk", "Rare Dragonkind. Its stare turns foes to stone."}, {"vampire", "Vampire", "Fast and strong. Sunlight burns you without a helmet."},
             {"ghoul", "Ghoul", "Undead that eats flesh."}, {"skeleton", "Skeleton", "Undead with nothing left to eat."}};
         for (var r : races) put(e, r[1], r[2], "playtest race " + r[0]);
         put(e, "Half-dragon, flight trained", "Skips the 10 minutes of gliding and 100 boosts.", "playtest race dragon\nplaytest flight");
