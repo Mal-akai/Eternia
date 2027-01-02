@@ -18,6 +18,12 @@ Author: Claude. Requested by GOD, about a present standing in a pillar of lava: 
 - **About 540 effects** of bosses, items, machines and unique abilities got the right element.
 - **Skills:** shields that give "absorption health" are no longer green like healing, and thunder skills are lightning again.
 
+# Plants stand in their planters — 2 Jan 2027
+
+Author: Claude. Reported by GOD: "our planters arnt right the plants are floating".
+
+- **Plants in limestone planters and ceramic flower boxes now stand on the earth** instead of floating above it. Plants that were already placed are right too.
+
 # The people of the city move calmly — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "they wave there arms around when they talk for now reason".
