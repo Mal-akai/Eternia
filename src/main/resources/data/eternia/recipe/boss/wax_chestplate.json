@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:crypt_tallow",
+    "S": "eternia:spent_match",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:wax_chestplate",
+    "count": 1
+  }
+}

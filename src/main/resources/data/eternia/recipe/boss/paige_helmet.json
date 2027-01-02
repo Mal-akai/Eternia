@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:wyrm_binding",
+    "S": "eternia:dog_ear",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:paige_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:polished_limb",
+    "S": "eternia:loose_thread"
+  },
+  "result": {
+    "id": "eternia:mary_boots",
+    "count": 1
+  }
+}

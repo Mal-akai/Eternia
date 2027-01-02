@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "SJS",
+    " B "
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "S": "eternia:motley_silk",
+    "J": "eternia:jesters_bell",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:anchors_away",
+    "count": 1
+  }
+}

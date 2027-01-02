@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MMM",
+    "MGM",
+    " B "
+  ],
+  "key": {
+    "M": "eternia:verdict_marble",
+    "G": "eternia:golden_gavel",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:case_closed",
+    "count": 1
+  }
+}

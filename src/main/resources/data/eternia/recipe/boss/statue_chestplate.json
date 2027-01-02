@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:verdict_marble",
+    "S": "eternia:fine_print",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:statue_chestplate",
+    "count": 1
+  }
+}

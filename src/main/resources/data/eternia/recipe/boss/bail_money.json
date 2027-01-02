@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:golden_gavel",
+    "eternia:fine_print",
+    "eternia:fine_print",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "eternia:bail_money",
+    "count": 4
+  }
+}
