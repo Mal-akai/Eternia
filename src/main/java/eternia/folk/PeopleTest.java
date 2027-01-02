@@ -149,6 +149,17 @@ public final class PeopleTest {
             check(baker.getTradingPlayer() == q, "the next customer was not served");
             q.closeContainer(); Talk.open(p, smith);
 
+            // Somebody has something small for every race, once a day, and nobody likes to meet their own face.
+            for (var e : Lines.at("kinds").entrySet()) {
+                var kind = e.getValue().getAsJsonObject();
+                check(java.util.Arrays.stream(Lines.text(kind, "role").split(" ")).allMatch(Lines.at("roles")::has) && Lines.item(Lines.text(kind, "item")) != net.minecraft.world.item.Items.AIR && kind.get("count").getAsInt() > 0 && Lines.text(kind, "line").contains("**"), "the present for " + e.getKey());
+            }
+            eternia.race.PlaytestRace.become(p, "kobold"); p.getInventory().clearContent();
+            Talk.open(p, smith); say(p, smith, "treat");
+            check(p.getInventory().contains(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET)) && Talk.said(p).contains("gold nuggets"), "nothing for a kobold: " + Talk.said(p));
+            Talk.open(p, smith); check(!Talk.offers(p, "treat"), "a second present");
+            eternia.race.PlaytestRace.become(p, "human");
+
             // Friends pay less.
             Bonds.add(p, smith.who().key(), 100);
             check(Bonds.price(p, smith.who().key(), 100) == 80, "a dear friend pays " + Bonds.price(p, smith.who().key(), 100));
@@ -160,7 +171,7 @@ public final class PeopleTest {
             var who = Persona.of(v);
             check(who.village() && !who.name().isBlank() && Persona.of(v).equals(who), "a villager without a name");
             Talk.open(p, v); Talk.pick(p, v.getId(), "chat");
-            check(Bonds.points(p, who.key()) == Bonds.CHAT, "a villager cannot be talked to");
+            check(Bonds.points(p, who.key()) == Bonds.CHAT + 1, "a villager cannot be talked to, or likes a human no better: " + Bonds.points(p, who.key()));
 
             // A villager of the first Veyr becomes someone, with the same job at the same spot.
             var old = EntityTypes.VILLAGER.create(l, EntitySpawnReason.COMMAND); old.snapTo(at.getX() + 5.5, 300, at.getZ() + 1.5, 0, 0); old.addTag("eternia_capital_resident"); old.setCustomName(net.minecraft.network.chat.Component.literal("Master Smith")); l.addFreshEntity(old);

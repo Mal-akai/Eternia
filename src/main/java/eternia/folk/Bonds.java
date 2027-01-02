@@ -53,7 +53,7 @@ public final class Bonds {
     }
     static void told(ServerPlayer p, String key, int level) { var b = with(p, key); b.putInt("told", level); put(p, key, b); }
     /** Friends pay 10% less and dear friends 20%, citizens another 5%. */
-    static int price(ServerPlayer p, String key, int copper) { int l = level(p, key); return Math.max(1, Math.round(copper * (1 - (l >= 3 ? .2f : l == 2 ? .1f : 0) - (Persona.city(key).equals("veyr") && Civic.citizen(p) ? Civic.CITIZEN_PRICE : 0) - (eternia.look.Trait.has(p, eternia.look.Trait.THRIFTY) ? .05f : 0)))); }
+    static int price(ServerPlayer p, String key, int copper) { int l = level(p, key); return Math.max(1, Math.round(copper * (1 - (l >= 3 ? .2f : l == 2 || eternia.race.Knack.neighbour(p) ? .1f : 0) - (Persona.city(key).equals("veyr") && Civic.citizen(p) ? Civic.CITIZEN_PRICE : 0) - (eternia.look.Trait.has(p, eternia.look.Trait.THRIFTY) ? .05f : 0)))); }
 
     static CompoundTag favour(ServerPlayer p) { return all(p).getCompoundOrEmpty("favour").copy(); }
     static void favour(ServerPlayer p, CompoundTag f) { var d = all(p); if (f == null) d.remove("favour"); else d.put("favour", f); p.setData(DATA, d); }

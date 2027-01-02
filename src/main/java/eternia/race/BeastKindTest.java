@@ -124,7 +124,7 @@ public final class BeastKindTest {
             check(p.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER) == 0, "cats that fall badly");
 
             be(p, BeastKind.BEARFOLK);
-            check(p.getMaxHealth() >= 30, "a thin bear: " + p.getMaxHealth());
+            check(p.getMaxHealth() == 26, "a thin bear: " + p.getMaxHealth());
             p.setHealth(10); Physiology.act(p, "beast/rest"); p.tickCount = 20; BeastKind.second(p);
             check(p.getHealth() > 11, "no rest");
 

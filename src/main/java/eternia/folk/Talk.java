@@ -5,7 +5,8 @@ import eternia.artisans.PlayerPoints;
 import eternia.city.town.Town;
 import eternia.economy.Money;
 import eternia.hunt.Bounties;
-import eternia.race.Physiology;
+import eternia.race.Face;
+import eternia.race.Knack;
 import eternia.rewards.Rewards;
 import eternia.world.Disasters;
 import eternia.world.Seasons;
@@ -59,16 +60,33 @@ final class Talk {
         if (carried == null) carried = Civic.delivered(p, who);
         var r = p.getRandom();
         boolean asleep = v.isSleeping();
-        show(p, v, carried != null ? carried : asleep ? "Zzz... huh? {you}? It's the middle of the night..." : who.line(Bonds.level(p, who.key()) >= 2 ? "friend" : "hello", r, you(p)));
+        show(p, v, carried != null ? carried : asleep ? "Zzz... huh? {you}? It's the middle of the night..." : struck(p, who, r) instanceof String struck ? struck : who.line(Bonds.level(p, who.key()) >= 2 ? "friend" : "hello", r, you(p)));
         voice(v, SoundEvents.VILLAGER_AMBIENT);
+    }
+    /** What a stranger says to somebody who looks like that, now and then instead of a hello; null if nothing comes to mind. */
+    private static String struck(ServerPlayer p, Persona who, RandomSource r) {
+        if (Face.on(p) instanceof Face f && f.name().equals(who.name())) return Lines.pick(Lines.strings(Lines.at("see"), "my_face"), r);
+        if (Bonds.points(p, who.key()) > 0 || who.story() != null || r.nextInt(3) == 0) return null;
+        var first = Lines.strings(Lines.at("kinds", Knack.seen(p)), "first");
+        return first.isEmpty() ? null : Lines.pick(first, r);
+    }
+    /** Whether this person has something small for what this player is, once a day. */
+    private static boolean treats(ServerPlayer p, Persona who) { return List.of(Lines.text(Lines.at("kinds", Knack.told(p)), "role").split(" ")).contains(who.role()) && !Bonds.done(p, "kind", "treat"); }
+    private static String treat(ServerPlayer p, Persona who) {
+        if (!treats(p, who)) return "You had yours today. {-Come back tomorrow.}";
+        Bonds.first(p, "kind", "treat");
+        var kind = Lines.at("kinds", Knack.told(p));
+        Rewards.give(p, new ItemStack(Lines.item(Lines.text(kind, "item")), kind.get("count").getAsInt()));
+        return Lines.text(kind, "line");
     }
     /** For the launch test: the last words this player heard. */
     static String said(ServerPlayer p) { var page = OPEN.get(p.getUUID()); return page == null ? "" : page.text; }
+    static boolean offers(ServerPlayer p, String id) { return OPEN.get(p.getUUID()) instanceof Page page && page.can.contains(id); }
     static void close(ServerPlayer p) {
         var page = OPEN.remove(p.getUUID());
         if (page != null && page.with instanceof Citizen c) c.goodbye(p);
     }
-    static String you(ServerPlayer p) { return eternia.look.Self.name(p); }
+    static String you(ServerPlayer p) { var f = eternia.race.Face.on(p); return f != null ? f.name().split(" ")[0] : eternia.look.Self.name(p); }
     private static void voice(AbstractVillager v, SoundEvent s) {
         float pitch = .85f + (v.getUUID().hashCode() & 63) / 160f + (v.getScale() < .8f ? .5f : 0);
         v.level().playSound(null, v.blockPosition(), s, SoundSource.NEUTRAL, .5f, pitch);
@@ -107,6 +125,7 @@ final class Talk {
             Relatives.rules.menu(p, c, out);
             if (who.story() != null && !who.story().ask().isEmpty()) out.add(o("ask", "May I ask you something?", ""));
         }
+        if (treats(p, who)) out.add(o("treat", "Anything for my kind?", "once a day"));
         out.add(o("chat", "How are you?", ""));
         out.add(o("news", "Any news?", ""));
         out.add(o("work", "Tell me about your work", ""));
@@ -175,6 +194,7 @@ final class Talk {
             }
             case "work" -> show(p, v, r.nextInt(2) == 0 || who.village() && r.nextBoolean() ? Lines.pick(about(who, "about"), r) : Lines.pick(about(who, "tip").isEmpty() ? about(who, "about") : about(who, "tip"), r));
             case "news" -> { String here = v instanceof Citizen c && r.nextInt(3) > 0 ? Citizen.town.news(p, c) : null; show(p, v, here != null ? here : news(p, who, r)); }
+            case "treat" -> { voice(v, SoundEvents.VILLAGER_YES); show(p, v, treat(p, who)); }
             case "gift" -> gift(p, v, who);
             case "favour" -> favour(p, v, who);
             case "favour_yes" -> accept(p, v, who, false);
@@ -224,7 +244,7 @@ final class Talk {
 
     /** Adds points and, at a new level, what that brings. Returns the line to say. */
     static String grown(ServerPlayer p, AbstractVillager v, Persona who, int n, String line) {
-        int level = Bonds.add(p, who.key(), n + (n > 0 && eternia.look.Trait.has(p, eternia.look.Trait.CHARMING) ? 1 : 0));
+        int level = Bonds.add(p, who.key(), n + (n > 0 && eternia.look.Trait.has(p, eternia.look.Trait.CHARMING) ? 1 : 0) + (n > 0 && Knack.friendly(p) ? 1 : 0));
         if (v instanceof Villager w) w.getGossips().add(p.getUUID(), GossipType.MINOR_POSITIVE, 2);   // villagers have a memory of their own, which sets their prices
         ((ServerLevel) v.level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + v.getBbHeight() * .9, v.getZ(), 5, .3, .3, .3, 0);
         if (level < 0) return line;
@@ -531,7 +551,8 @@ final class Talk {
         if (p.getHealth() < p.getMaxHealth() * .4f) can.add("hurt");
         else if (level >= 1 && r.nextInt(3) > 0) return who.line("bubble", r, you(p));
         else {
-            String race = Physiology.race(p);
+            String race = Knack.seen(p);
+            if (Face.on(p) instanceof Face f && f.name().equals(who.name())) return Lines.pick(Lines.strings(see, "my_face"), r);
             if (see.has(race)) can.add(race);
             if (l.isThundering()) can.add("thunder"); else if (l.isRaining()) can.add("rain");
             if (l.isDarkOutside()) can.add("night");

@@ -127,6 +127,14 @@ public abstract class Town {
     /** Whether walls are growing here right now. */
     public static boolean rising(ServerLevel l, BlockPos p) { var t = at(l, p); return t != null && !t.ready(l); }
     static boolean stands(ServerLevel l, String city) { var t = of(city); return t == null ? Capital.ready(l.getServer().overworld()) : t.ready(l); }
+    /** The finished cities by name, and where they lie. */
+    public static java.util.Map<String, BlockPos> standing(ServerLevel l) {
+        var out = new java.util.LinkedHashMap<String, BlockPos>();
+        if (l.dimension() != Level.OVERWORLD) return out;
+        if (Capital.ready(l)) out.put("Veyr", BlockPos.ZERO);
+        for (var t : ALL) if (t.ready(l)) { var s = t.state(l); out.put(t.name, new BlockPos(s.x, 0, s.z)); }
+        return out;
+    }
     public static String called(String city) { var t = of(city); return t == null ? "Veyr" : t.name; }
     /** Where someone of this trade takes travellers now: wagons from Veyr to Ordel and to Keldran, a barge on to Thessa, wagons from all of them but Veyr to Harth, from Veyr and Ordel up to Serevan, and back. Empty if nowhere. */
     public static List<String> trips(ServerLevel l, String city, String role) {

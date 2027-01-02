@@ -35,7 +35,7 @@ public final class DemonClient {
             @Override public <T extends Avatar & net.minecraft.client.entity.ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
                 var look = avatar.getExistingDataOrNull(DemonLook.TYPE);
                 // Inside a creature, or inside another player: only the body shows, and no weapon floats above it.
-                if (look != null && look.host() >= 0 || avatar.getVehicle() instanceof Player) state.setRenderData(INSIDE, true);
+                if (look != null && look.host() >= 0 || avatar.getVehicle() instanceof Player && !eternia.race.Knack.rides(avatar)) state.setRenderData(INSIDE, true);
             }
         });
     }

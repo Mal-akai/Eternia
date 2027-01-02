@@ -15,6 +15,26 @@ For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage
 Author: Claude. Seen once in the launch tests, details in [SERVER_SETUP.md](SERVER_SETUP.md).
 
 - **A rare crash while land is being let go** can no longer stop a server or a world of your own. If something causes it again, the game goes on and the log says what it was.
+
+# Even fights between the races — 2 Jan 2027
+
+Author: Claude. The target and all numbers are Claude's, not confirmed by GOD. Details: [DRAGONKIND.md](DRAGONKIND.md) and [BEASTKIND.md](BEASTKIND.md), "How strong each birth is".
+
+- **Dragonkind and Beastkind births now stay within about 25% of a human** in test fights with iron gear; only the rare 1% births may be stronger. The halfling (133%) stays as it is, because GOD called it perfect.
+- **Softer:** drake (+1 heart instead of +4), half-dragon (12 hearts instead of 13, thinner scales), sea serpent, bearfolk (3 more hearts), minotaur, lizardfolk and basilisk.
+- **What makes each one special stays:** the drake has the toughest hide of all, the bear the most hearts of Beastkind.
+
+# Races that feel alive — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: "keep working on fleshing out the races", "get creative we can always change or remove it later". Ideas and numbers are Claude's, not confirmed. Details: [HUMANKIND.md](HUMANKIND.md), [BEASTKIND.md](BEASTKIND.md), [DRAGONKIND.md](DRAGONKIND.md), [PEOPLE.md](PEOPLE.md).
+
+- **Every birth has a small thing only it can do:** a faerie dragon **rides on a friend's head**, a kobold **smells ore**, an elf **makes crops grow**, a werewolf **tames wolves with a touch**, a minotaur **always finds the way out**. Yours is in **Codex > Racial**.
+- **People in the cities notice your race** and talk about it. One of them has **a small present for your kind, once a day**: ask "Anything for my kind?".
+- **Charges, leaps and traps hit players far too hard.** They took **three times** the damage they should. Fixed.
+- **Healing Light heals your friends** and no longer hurts them. Anyone who has just fought you is not a friend.
+- **Borrowed Face, Stone Gaze and the like now catch someone standing right in front of you.**
+- **Fairer races:** drake and bearfolk a little softer, seer 1 heart tougher, a werewolf turns people half as often, and a rabbitfolk's kick no longer throws players across the map.
+
 # Roleplay, and looks that fit your race — 2 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys: the characters and families part is now called **Roleplay**, and "a dog beastman equipping rabbit ears or something makes no sense to me". The lists are Claude's, not confirmed. Details: [ROLEPLAY.md](ROLEPLAY.md).
@@ -1051,6 +1071,7 @@ Author: Claude. Reported by GOD/Noxys: "chubby laggy messes with no visuals".
 - **Dragons move like living things again.** Lost in the move to 26.3 and now back: the head and neck **follow you**, the body **leans into turns**, feet find uneven ground, eyes blink, and sleeping dragons lower their heads. The tail sways.
 - **Tanks and Powerhouses are slimmer,** with longer necks. New dragons are Tanks **20%** of the time (was 30%).
 - **Fixed: a dragon that changed its model while in view** kept the joints of the old one and was pulled out of shape.
+
 # Shooting stars that light up the sky — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
