@@ -206,6 +206,13 @@ public final class Story {
         sound(p, SoundEvents.EXPERIENCE_ORB_PICKUP, .5f, 1.4f);
         if (s.scene().isEmpty()) advance(p, tale); else BEATS.put(key(p, tale), p.level().getGameTime() + s.scene().getFirst().after());
     }
+    /** For somebody who knows all this: the first story counts as told, with what it gives and without its words. */
+    public static void skip(ServerPlayer p) {
+        var c = chapter(p, Plot.MAIN); if (c == null) return;
+        save(p, Plot.MAIN, t -> { for (String k : List.copyOf(t.keySet())) t.remove(k); t.putInt("chapter", Plot.MAIN.chapters().size()); });
+        BEATS.remove(key(p, Plot.MAIN));
+        Money.reward(p, c.coins()); Bounties.esteem(p, c.guild()); Rewards.give(p, Rewards.satchel(Rewards.Tier.valueOf(c.satchel()))); newLight(p);
+    }
     private static void advance(ServerPlayer p, Plot.Tale tale) {
         var c = chapter(p, tale); if (c == null) return;
         boolean last = stepNumber(p, tale) + 1 >= c.steps().size();

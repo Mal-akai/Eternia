@@ -91,6 +91,8 @@ public final class Abilities {
         }));
     }
 
+    static { for (var a : eternia.margin.Tricks.all()) add(a); }
+
     /** Universal Skills written as data (universal_skills.json): learned from books by anyone. */
     public static final java.util.Map<String, com.google.gson.JsonObject> DATA_SKILLS = new java.util.LinkedHashMap<>();
     static {
