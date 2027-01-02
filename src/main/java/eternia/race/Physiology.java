@@ -126,10 +126,10 @@ public final class Physiology {
         mod(p, eternia.power.Stats.ACCURACY, ACCURACY, human ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, eternia.power.Stats.CRIT_CHANCE, CRIT, human ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, eternia.power.Stats.DODGE, DODGE, demon ? 1.5 : born == HumanKind.SEER ? 8 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR, ARMOR, dragon ? kind.armor : beast != null ? beast.armor : lizard ? 3 : scaled ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? kind.toughness : lizard ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ARMOR, ARMOR, dragon ? kind.armor : beast != null ? beast.armor : lizard ? 2 : scaled ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? kind.toughness : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? kind.health : beast != null ? beast.health : human ? born.health : r.equals(Undeath.SKELETON) ? -4 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0) + (demon ? 2 * (tier - 1) + (Demon.kind(p) == DemonKind.DIABLO ? 4 : 0) : 0), AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? kind.strength : beast != null ? beast.strength : human ? born.strength : lizard ? 1.5 : vampire ? 3 : demon && Demon.kind(p) == DemonKind.DIABLO ? 1 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? kind.strength : beast != null ? beast.strength : human ? born.strength : lizard ? 1 : vampire ? 3 : demon && Demon.kind(p) == DemonKind.DIABLO ? 1 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.SCALE, SIZE, dragon ? kind.size : beast != null ? beast.size : halfling ? -.3 : lizard ? .06 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? Demon.MANA[tier] - 1 : human ? born.mana - 1 : vampire ? Birth.mana(Birth.ELF) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_STAMINA, STAMINA, human ? born.stamina - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);

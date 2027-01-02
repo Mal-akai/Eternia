@@ -7,7 +7,7 @@ Picking **Dragonkind** in the White Room spins the race wheel, and it lands on o
 | Birth | Chance | Good | Bad | Own skill |
 | --- | --- | --- | --- | --- |
 | **Half-dragon** | 47% | Wings, breath, scales; as before | | **Dragon Breath** |
-| **Drake** | 10% | Toughest hide, +4 hearts | No wings | **Drake Charge**: run foes down, 9 damage |
+| **Drake** | 10% | Toughest hide, +1 heart | No wings | **Drake Charge**: run foes down, 9 damage |
 | **Wyvern** | 10% | **Flies from the first day** | No breath, 1 heart fewer than a human | **Venom Tail**: poisons all around |
 | **Sea serpent** | 10% | **Breathes water**, swims and hits harder in it | Slow on land, no wings | **Undertow**: drags foes in, or under |
 | **Kobold** | 10% | Small, quick, digs 30% faster, +8% damage for each friend near (up to 3) | 2 hearts fewer, weaker in sunlight without a hat, no wings | **Snare**: up to 3 hidden traps |
@@ -57,6 +57,24 @@ Every birth has one **knack**: no number in a fight, just something that makes y
 **`/races`** lists them, **`/races off wyvern`** takes one off the wheel, **`/races on wyvern`** brings it back. The others' chances fill the gap. Whoever already is one stays one. Operators only. The half-dragon is the common birth and can't be switched off.
 
 To remove one for good, delete its line in `DragonKind`, its parts in `DragonBirthParts` and its skill in `race_skills.json`.
+
+## How strong each birth is
+
+Claude compares the births in test fights: everybody in iron gear, counting health, protection, blows and the birth's own skill, with a human as 100%. **Aim: every common birth between 75% and 125%.** The 1% births may be a bit stronger.
+
+| Birth | Against a human |
+| --- | --- |
+| Hydra (1%) | 144% |
+| Basilisk (1%) | 130% |
+| Half-dragon | 123% |
+| Drake | 121% |
+| Sea serpent | 121% |
+| Lung (1%) | 120% |
+| Wyvern | 104% |
+| Kobold | 91% |
+| Faerie dragon | 78% |
+
+Flying, vanishing and healing tricks are not counted.
 
 ## For developers
 

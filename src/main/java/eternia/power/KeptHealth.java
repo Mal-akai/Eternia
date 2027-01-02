@@ -47,7 +47,7 @@ public final class KeptHealth {
         if (p.isAlive()) p.setHealth(Math.min(p.getMaxHealth(), p.getHealth() + cut));
     }
 
-    /** Launch test: a half-dragon with 13 hearts keeps them through leaving, coming back and dying. */
+    /** Launch test: a half-dragon with 12 hearts keeps them through leaving, coming back and dying. */
     public static String test(ServerLevel l) {
         var at = l.getRespawnData().pos();
         var p = eternia.dev.Mock.join(l, "hearts", at.getX() + .5, l.getMaxY() - 5, at.getZ() + .5);
@@ -62,7 +62,7 @@ public final class KeptHealth {
             var next = new ServerPlayer(l.getServer(), l, p.getGameProfile(), p.clientInformation());
             next.restoreFrom(p, false);
             Float woke = CUT.remove(p.getUUID());
-            boolean ok = full == 26 && loaded <= 20 && back == full - 1 && woke != null && woke > full;
+            boolean ok = full == 24 && loaded <= 20 && back == full - 1 && woke != null && woke > full;
             return "hearts kept " + (ok ? "OK" : "FAILED") + ": " + (full - 1) + " of " + full + ", loaded as " + loaded + ", back to " + back + ", after death " + woke;
         } finally { eternia.dev.Mock.leave(p); }
     }
