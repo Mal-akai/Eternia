@@ -15,6 +15,14 @@ For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage
 Author: Claude. Seen once in the launch tests, details in [SERVER_SETUP.md](SERVER_SETUP.md).
 
 - **A rare crash while land is being let go** can no longer stop a server or a world of your own. If something causes it again, the game goes on and the log says what it was.
+# Roleplay, and looks that fit your race — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: the characters and families part is now called **Roleplay**, and "a dog beastman equipping rabbit ears or something makes no sense to me". The lists are Claude's, not confirmed. Details: [ROLEPLAY.md](ROLEPLAY.md).
+
+- **Roleplay** has its own page: **Codex > Roleplay**, or **/roleplay**. Your looks, spouse and children are there.
+- **Dragons and Beastkind can change how they look:** **/mirror > Race**. Dragons pick a shade for their scales and the length of their horns. Beastkind pick their fur, feathers or scales and the shape of their ears, horns or fins.
+- **Only parts of your own kind.** A wolf can't wear rabbit ears. Gribble's rabbit and fox bottles no longer add a second pair of ears or a second tail; their bonus stays.
+- **Children inherit** the fur of their Beastkind parent.
 
 # Reply All: three bosses in a row — 2 Jan 2027
 
@@ -104,7 +112,7 @@ Author: Claude. Requested by GOD: "they wave there arms around when they talk fo
 
 # Get married, have children, and play on as them — 2 Jan 2027
 
-Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
+Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [ROLEPLAY.md](ROLEPLAY.md).
 
 - **Marry somebody of a city or another player.** Friends first, then walks, then a ring: **1 gold ingot and 1 diamond**. Players: **/family propose**.
 - **Children are really yours:** race, face, genes, traits and six D&D scores come from **both parents**. A raven brings them. No spouse? Ask a **healer** about adopting.
@@ -124,7 +132,7 @@ Author: Claude. Requested by GOD: lots of content around the bosses. The henchme
 
 # Make your own character, and be born with something rare — 2 Jan 2027
 
-Author: Claude. Requested by GOD: "creating a character choosing what they look like and there clothes plus traits", mixed with the cosmetics races already had. Rolled genes with rarity were asked for by Ketsu and approved by GOD. Names, numbers and odds are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
+Author: Claude. Requested by GOD: "creating a character choosing what they look like and there clothes plus traits", mixed with the cosmetics races already had. Rolled genes with rarity were asked for by Ketsu and approved by GOD. Names, numbers and odds are Claude's, not confirmed by GOD. Details: [ROLEPLAY.md](ROLEPLAY.md).
 
 - **The mirror** opens in the White Room before your wishes. Later: **/mirror** or Codex > **Appearance**. Face, hair, beard, height, 22 outfits in 12 colours, and a **name** that people call you. Your own Minecraft skin works too.
 - **Two traits for life** out of 14, such as Swift, Lucky or Green thumb. Small bonuses, and your children will inherit them.

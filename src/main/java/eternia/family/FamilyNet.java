@@ -62,7 +62,7 @@ public final class FamilyNet {
 
     static List<Row> rows(ServerPlayer p) {
         var s = p.level().getServer(); var k = Kin.of(s); var me = Kin.me(p); var out = new ArrayList<Row>(); var heirs = Heirs.heirs(k, me); var spouse = k.spouse(me);
-        var mine = new ArrayList<Button>();
+        var mine = new ArrayList<Button>(); mine.add(new Button("My looks", "mirror", false));
         if (spouse != null) { mine.add(new Button("Have a child", "family child", false)); mine.add(new Button("Separate", "family part", true)); }
         mine.add(new Button("End my story", "family end", false));
         out.add(new Row(me.id, me.name, "You", eternia.look.Self.of(p).look() < 0 ? -1 : me.face(), about(k, me) + (heirs.isEmpty() ? "\n{-No child could carry on yet.} Lost for good is lost." : "\nIf this character is ever **gone for good**, you play on as **" + heirs.getFirst().name + "**."), me.scores, -1, mine));

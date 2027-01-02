@@ -187,7 +187,7 @@ public enum HumanKind {
         if (Face.NONE.equals(p.getData(Face.TYPE))) return;
         p.setData(Face.TYPE, Face.NONE);
         p.refreshDisplayName();
-        RaceLook.update(p, Physiology.race(p));
+        RaceLook.update(p, Physiology.race(p)); RaceLook.appearance(p, Physiology.race(p));
         show(p, ParticleTypes.POOF, SoundEvents.ARMOR_EQUIP_LEATHER.value(), .8f);
         say(p, "You are **yourself** again.");
     }
@@ -197,12 +197,12 @@ public enum HumanKind {
         Face face;
         if (who instanceof ServerPlayer o) {
             var theirs = o.getData(Face.TYPE);   // somebody else's borrowed face is as good as their own
-            face = theirs.name().isEmpty() ? new Face(o.getUUID().toString(), o.getGameProfile().name(), eternia.look.Self.of(o).face(), o.getData(RaceLook.TYPE), until) : new Face(theirs.who(), theirs.name(), theirs.look(), theirs.race(), until);
-        } else if (who instanceof eternia.folk.Citizen c) face = new Face("", c.who().name(), c.look() & 0xffffffffL | (long) c.genes() << 32, "", until);
+            face = theirs.name().isEmpty() ? new Face(o.getUUID().toString(), o.getGameProfile().name(), eternia.look.Self.of(o).face(), o.getData(RaceLook.TYPE), o.getData(RaceLook.STYLE), until) : new Face(theirs.who(), theirs.name(), theirs.look(), theirs.race(), theirs.style(), until);
+        } else if (who instanceof eternia.folk.Citizen c) face = new Face("", c.who().name(), c.look() & 0xffffffffL | (long) c.genes() << 32, "", 0, until);
         else return false;
         p.setData(Face.TYPE, face);
         p.refreshDisplayName();
-        RaceLook.update(p, Physiology.race(p));
+        RaceLook.update(p, Physiology.race(p)); RaceLook.appearance(p, Physiology.race(p));
         show(p, ParticleTypes.POOF, SoundEvents.ILLUSIONER_MIRROR_MOVE, 1.1f);
         say(p, "You are **" + face.name() + "** for " + (master ? 15 : 5) + " minutes, or until you hurt a player. Cast again to stop.");
         Rise.did(p, Rise.DOPPELGANGER, 1);

@@ -18,19 +18,17 @@ public final class RaceLook {
     public static final Supplier<AttachmentType<Integer>> STYLE = ATTACHMENTS.register("appearance",
         () -> AttachmentType.builder(() -> 0).sync(ByteBufCodecs.VAR_INT).build());
 
-    // Low bits are hair ornaments, upper bits are horn type. Bit 4 only reports race eligibility.
+    // Bits 0-1 are hair ornaments, the rest belongs to the birth: see Coat. Bit 4 only says that the horns are a demon's.
     public static void choose(ServerPlayer p, int style) {
-        String r = Physiology.race(p);
-        if (style < 0 || style > 15 || (style & 3) == 3 || (style >> 2) == 3 || (style >= 4 && !"demon".equals(r))) return;
-        var journal = eternia.artisans.PlayerPoints.journal(p);
-        journal.putInt("appearance",style);
-        eternia.artisans.PlayerPoints.save(p);
-        appearance(p,r);
+        if ((style & ~(3 | Coat.SHAPES | Coat.COATS)) != 0 || (style & 3) == 3 || !Coat.of(p).allows(style)) return;
+        Coat.save(p, style);
+        appearance(p, Physiology.race(p));
     }
     static void appearance(ServerPlayer p, String r) {
-        int saved = eternia.artisans.PlayerPoints.journal(p).getIntOr("appearance",0);
-        int visible = "demon".equals(r) ? (saved & 15) | 16 : saved & 3;
+        int visible = Coat.saved(p) | ("demon".equals(r) ? Coat.DEMON : 0);
         if (Demon.kind(p) == DemonKind.DIABLO && (visible & 12) == 0) visible |= 8;   // beasts have horns whether they chose them or not
+        var face = Face.on(p);
+        if (face != null) visible = face.style();
         if (p.getData(STYLE) != visible) p.setData(STYLE,visible);
     }
 
