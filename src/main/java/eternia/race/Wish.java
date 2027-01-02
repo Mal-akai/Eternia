@@ -6,7 +6,8 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Humanity's Wish (CANON, GOD/Noxys): every human gets one extra random skill, of random rarity and category, that
  * benefits them. Dark's wish for a fun, goofy world means some of them are silly. The pool is the "wish_" skills in
- * race_skills.json. The roll is seeded by the soul, so it never changes.
+ * race_skills.json. Every new soul rolls
+ * its own, and it stays with them through a race reroll.
  * PROVISIONAL: the pool and the rarity odds are first versions.
  */
 public final class Wish {
@@ -36,11 +37,13 @@ public final class Wish {
     static void grant(ServerPlayer p) {
         var j = eternia.artisans.PlayerPoints.journal(p);
         if (!j.getStringOr("wishSkill", "").isEmpty()) return;
-        Entry e = pick(p.getUUID().getMostSignificantBits() ^ p.getUUID().getLeastSignificantBits());
+        Entry e = pick(p.getRandom().nextLong());   // was seeded by the account: every character of a player got the same wish
         j.putString("wishSkill", e.id);
         eternia.artisans.PlayerPoints.save(p);
+        eternia.artisans.PlayerPoints.learn(p, e.id);
+        eternia.progress.Progress.autoSlot(p, e.id);
         String name = e.id.substring(5).replace('_', ' ');
-        Voice.SYSTEMUS.say("Humanity's Wish is heard", "A **" + e.rarity + "** bonus skill: {+" + Character.toUpperCase(name.charAt(0)) + name.substring(1) + "}. Unlock it in **Codex > Racial**.").to(p);
+        Voice.SYSTEMUS.say("Humanity's Wish is heard", "A **" + e.rarity + "** bonus skill: {+" + Character.toUpperCase(name.charAt(0)) + name.substring(1) + "}. Only **humankind** gets one, and nobody chooses it.").to(p);
     }
 
     public static String test() {

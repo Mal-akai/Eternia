@@ -288,7 +288,7 @@ public final class Progress {
     }
 
     /** An evolved skill takes over its old skill's keys in every loadout. */
-    static void replaceOnKeys(ServerPlayer p, String old, String next) {
+    public static void replaceOnKeys(ServerPlayer p, String old, String next) {
         var all = new ArrayList<>(p.getData(SLOTTED));
         all.replaceAll(k -> k.equals(old) ? next : k);
         p.setData(SLOTTED, all);

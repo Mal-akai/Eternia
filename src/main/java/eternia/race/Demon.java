@@ -72,7 +72,7 @@ public final class Demon {
     public static DemonKind kind(ServerPlayer p) { return is(p) ? DemonKind.of(j(p).getStringOr(KIND, "")) : DemonKind.PLAIN; }
 
     /** What the Codex shows for a race: demons add their tier and birth ("demon:3:greed"), see {@link Lineage}. */
-    public static String shown(ServerPlayer p) { String r = Physiology.race(p); return r.equals(RACE) ? r + ":" + tier(p) + ":" + kind(p).id() : r.equals("dragon") ? DragonKind.of(p).shown() : r; }
+    public static String shown(ServerPlayer p) { String r = Physiology.race(p); return r.equals(RACE) ? r + ":" + tier(p) + ":" + kind(p).id() : r.equals("dragon") ? DragonKind.of(p).shown() : BeastKind.of(p) != null ? BeastKind.of(p).shown() : r; }
 
     /** The largest Mana a demon's journal holds. Everyone else's stays as it was. */
     public static int mana(CompoundTag j, int before) {
@@ -245,6 +245,14 @@ public final class Demon {
     private static String kindOf(String skill) { var d = Abilities.DATA_SKILLS.get(skill); return d != null && d.has("kind") ? d.get("kind").getAsString() : ""; }
 
     /** Every demon skill this demon has or can rise to, lowest tier first. */
+    /** The skill a demon is born with: its birth's own, or a low art for a demon without one. */
+    static String own(ServerPlayer p) { return own(kind(p)); }
+    static String own(DemonKind k) {
+        if (k == DemonKind.PLAIN) return "demon_art_hellspark";
+        if (k == DemonKind.DEVIL) return "demon_deal";
+        for (String id : Abilities.DATA_SKILLS.keySet()) if (kindOf(id).equals(k.id())) return id;
+        return "demon_art_hellspark";
+    }
     static List<String> skills(ServerPlayer p) {
         var out = new ArrayList<String>();
         for (String id : Abilities.DATA_SKILLS.keySet()) if (id.startsWith("demon_") && blood(p, id)) out.add(id);

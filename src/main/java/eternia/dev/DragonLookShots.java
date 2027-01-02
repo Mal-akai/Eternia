@@ -12,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
- * Test pictures of the half-dragon look, only with -Deternia.dragonlook=true in a singleplayer world (and -Deternia.dragonbirths=true for the births alone). Makes the player
+ * Test pictures of the half-dragon look, only with -Deternia.dragonlook=true in a singleplayer world (and -Deternia.dragonbirths=true for the births alone, with -Deternia.beasts=true for Beastkind). Makes the player
  * a half-dragon through the real race data and wing skill, then saves run/screenshots/dragon-*.png.
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
@@ -95,6 +95,7 @@ final class DragonLookShots {
         p.getAbilities().flying = true;
         p.onUpdateAbilities();
         p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        if (Boolean.getBoolean("eternia.beasts")) { beasts(p, turn); return; }
         var kinds = eternia.race.DragonKind.values();
         String[] of = {"fire", "earth", "poison", "water", "lightning", "psychic", "acid", "air", "darkness"};
         for (int i = 0; i < kinds.length; i++) {
@@ -106,6 +107,21 @@ final class DragonLookShots {
             m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE).setBaseValue(1 + kinds[i].size);
             m.setData(DragonLook.TYPE, new DragonLook(of[i], false, 3, kinds[i].id()));
             level.addFreshEntity(m);
+        }
+    }
+
+    /** The same for Beastkind, and the two that have another form. */
+    private static void beasts(ServerPlayer p, float turn) {
+        var kinds = eternia.race.BeastKind.values();
+        for (int i = 0; i < kinds.length + 2; i++) {
+            var m = net.minecraft.world.entity.EntityTypes.MANNEQUIN.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            if (m == null) return;
+            var k = i < kinds.length ? kinds[i] : i == kinds.length ? eternia.race.BeastKind.WEREWOLF : eternia.race.BeastKind.HAWKFOLK;
+            m.snapTo(p.getX() + 5 - (i % 5) * 2.5, 181.2 - (i / 5) * 3, p.getZ() + 8.5, 0, 0);
+            m.setNoGravity(true);
+            m.setYBodyRot(turn); m.setYHeadRot(turn);
+            m.setData(eternia.race.RaceLook.TYPE, "beast:" + k.id() + (i < kinds.length ? "" : ":form"));
+            p.level().addFreshEntity(m);
         }
     }
 

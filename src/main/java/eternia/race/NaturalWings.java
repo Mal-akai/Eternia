@@ -17,7 +17,9 @@ public final class NaturalWings {
         GUARD = Physiology.id("natural_guard"), LIFT = Physiology.id("natural_lift");
 
     /** Whether this part of flying is theirs: trained, or born with it. */
-    static boolean has(ServerPlayer p, String part) { return DragonKind.of(p).flier() || PlayerPoints.journal(p).getBooleanOr(part, false); }
+    static boolean has(ServerPlayer p, String part) { return DragonKind.of(p).flier() || BeastKind.of(p) == BeastKind.HAWKFOLK || PlayerPoints.journal(p).getBooleanOr(part, false); }
+    private static boolean winged(ServerPlayer p) { return Physiology.race(p).equals("dragon") || BeastKind.of(p) == BeastKind.HAWKFOLK; }
+    private static String skill(ServerPlayer p) { return BeastKind.of(p) == null ? "dragon_wings" : "beast_wings"; }
     private static boolean has(Player p, Identifier id) {
         var attr = p.getAttribute(NeoForgeMod.GLIDING_FLIGHT);
         return attr != null && attr.hasModifier(id);
@@ -32,8 +34,8 @@ public final class NaturalWings {
     }
 
     static void update(ServerPlayer p) {
-        boolean open = Physiology.wings(p) && Physiology.race(p).equals("dragon") && p.isAlive()
-            && !p.isSpectator() && (DragonForm.in(p) || PlayerPoints.skills(p).contains("dragon_wings"))
+        boolean open = Physiology.wings(p) && winged(p) && p.isAlive()
+            && !p.isSpectator() && (DragonForm.in(p) || PlayerPoints.skills(p).contains(skill(p)))
             && !(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).getItem() instanceof eternia.dragonkind.DragonWings);
         var add = AttributeModifier.Operation.ADD_VALUE;
         var flight = p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
@@ -60,7 +62,7 @@ public final class NaturalWings {
         if (sweeping(p) && p.level().getGameTime() >= Physiology.d(p).getLongOr("eternia_tail_until",0))
             marker(p, SWEEP, false);
         if (!Physiology.wings(p) && !has(p, GLIDE)) return;
-        if (!Physiology.race(p).equals("dragon")) Physiology.d(p).remove("eternia_wings");
+        if (!winged(p)) Physiology.d(p).remove("eternia_wings");
         if (p.tickCount % 5 == 0 || !Physiology.wings(p)) update(p);
         if (!has(p, GLIDE) || p.tickCount % 20 != 0 || p.isCreative()) return;
         var j = PlayerPoints.journal(p);
@@ -69,7 +71,7 @@ public final class NaturalWings {
             PlayerPoints.save(p);
         }
         if (p.getAbilities().flying && !DragonForm.in(p) && has(p, FLIGHT)
-            && !eternia.power.Vitals.of(p).spendStamina(eternia.progress.MasteryRules.cost(4, eternia.progress.Mastery.level(p, "dragon_wings"))))
+            && !eternia.power.Vitals.of(p).spendStamina(eternia.progress.MasteryRules.cost(4, eternia.progress.Mastery.level(p, skill(p)))))
             Physiology.setWings(p, false);
     }
 

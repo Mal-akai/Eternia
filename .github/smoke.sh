@@ -74,6 +74,8 @@ grep -q "Eternia smoke: messages OK" smoke-server.log || fail "messages: $(grep 
 grep -q "Eternia smoke: ascension OK" smoke-server.log || fail "outgrowing Systemus: $(grep -o "ascension FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dragon form OK" smoke-server.log || fail "dragon form: $(grep -o "dragon form FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dragonkind OK" smoke-server.log || fail "dragonkind births: $(grep -o "dragonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: beastkind OK" smoke-server.log || fail "beastkind births: $(grep -o "beastkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: humankind OK" smoke-server.log || fail "humankind births: $(grep -o "humankind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: demonkind OK" smoke-server.log || fail "demonkind: $(grep -o "demonkind FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: bodies OK" smoke-server.log || fail "bodies of dead players: $(grep -o "bodies FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: soulbinding OK" smoke-server.log || fail "soulbinding: $(grep -o "soulbinding FAILED.*" smoke-server.log | head -1)" smoke-server.log

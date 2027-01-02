@@ -23,8 +23,9 @@ public final class WhiteRoomScreen extends Screen {
     private int firstPlan() { return data.rerollsLeft() > 0 ? 0 : 1; }
     private boolean canBuy() { return plan >= firstPlan() && PRICES[plan] <= data.coins() && !waiting && (plan != RACE || canReroll()); }
     /** Everybody who is what they were born as. The server also refuses half-dragons who were turned by hearts. */
-    private boolean canReroll() { return eternia.race.Birth.humankind(data.birth()) || demon() || dragon(); }
+    private boolean canReroll() { return eternia.race.Birth.humankind(data.birth()) || demon() || dragon() || beast(); }
     private boolean dragon() { return eternia.race.Lineage.base(data.birth()).equals("dragon"); }
+    private boolean beast() { return eternia.race.Lineage.base(data.birth()).equals("beast"); }
     private boolean demon() { return eternia.race.Lineage.base(data.birth()).equals("demon"); }
     /** The body whose wheel was spun already, or -1. */
     private int spun() {
@@ -156,7 +157,7 @@ public final class WhiteRoomScreen extends Screen {
     String technique(String id) {
         var skill = eternia.progress.Abilities.ALL.get(id);
         if (skill == null) return "Unavailable";
-        return "**" + skill.name() + "**\n" + skill.cost() + " Stamina, " + skill.cooldownTicks()/20 + "s cooldown\n" + skill.description();
+        return "**" + skill.name() + "**\n" + skill.cost() + (skill.fuel() == eternia.progress.Ability.Fuel.STAMINA ? " Stamina, " : " Mana, ") + skill.cooldownTicks()/20 + "s cooldown\n" + skill.description();
     }
 
     /** Every rarity from lowest to highest with the rolled one marked, so a soul can see how high it landed. */
@@ -179,7 +180,8 @@ public final class WhiteRoomScreen extends Screen {
             return "**YOU ARE " + (demon == eternia.race.DemonKind.PLAIN ? "a Cambion" : demon.named()).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Lineage.demon(race);
         }
         if (dragon()) return "**YOU ARE A " + eternia.race.Lineage.subrace(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Lineage.dragon(race);
-        return race.equals("human") ? "**YOU ARE A HUMAN**\n" : "**YOU ARE " + eternia.race.Birth.name(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(race) + "\n";
+        if (beast()) { var beast = eternia.race.BeastKind.of(race.substring(race.lastIndexOf(':') + 1)); return "**YOU ARE " + beast.named().toUpperCase(java.util.Locale.ROOT) + "**\n" + beast.traits(); }
+        return "**YOU ARE " + eternia.race.Birth.name(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(race) + "\n";
     }
 
     /** The first line of {@link #born}, only the name. */
@@ -192,7 +194,7 @@ public final class WhiteRoomScreen extends Screen {
             + " {-You can't pick another one after.}\n\n";
     }
 
-    String race() { return born() + kind().passive() + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story(); }
+    String race() { return born() + kind().passive() + "\n\n" + technique(eternia.race.Lineage.skill(data.birth())) + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story(); }
 
     /** What the three choices have in common. */
     String theme() { return data.theme().isEmpty() ? "" : data.theme() + "\n\n"; }
@@ -208,8 +210,8 @@ public final class WhiteRoomScreen extends Screen {
                 case 1 -> "Standard odds. Keeps your free rerolls.";
                 case 2 -> "Each card takes the better of two rarity rolls.";
                 case 3 -> "Ultimate+ gives three Mythic or Transcendent choices. With both tiers available, each has a 15% chance of Transcendent.";
-                case RACE -> canReroll() ? "**Spins the race wheel again.** " + (demon() ? eternia.race.DemonKind.odds() : dragon() ? eternia.race.DragonKind.odds() : eternia.race.Birth.odds()) + ".\n\nYou are **"
-                    + (demon() || dragon() ? (eternia.race.Lineage.subrace(data.birth()).startsWith("A") ? "an " : "a ") + eternia.race.Lineage.subrace(data.birth()).replace("Half-d", "half-d") : data.birth().equals("human") ? "a human" : eternia.race.Birth.name(data.birth())) + "** now. The result **replaces your race at once**, and it can be the same again. "
+                case RACE -> canReroll() ? "**Spins the race wheel again.** " + (demon() ? eternia.race.DemonKind.odds() : dragon() ? eternia.race.DragonKind.odds() : beast() ? eternia.race.BeastKind.odds() : eternia.race.Birth.odds()) + ".\n\nYou are **"
+                    + (demon() || dragon() ? (eternia.race.Lineage.subrace(data.birth()).startsWith("A") ? "an " : "a ") + eternia.race.Lineage.subrace(data.birth()).replace("Half-d", "half-d") : beast() ? eternia.race.BeastKind.of(data.birth().substring(data.birth().lastIndexOf(':') + 1)).named() : data.birth().equals("human") ? "a human" : eternia.race.Birth.name(data.birth())) + "** now. The result **replaces your race at once**, and it can be the same again. "
                     + (!data.exchange() ? "Your three abilities stay." : "You keep your ability, levels and background" + (demon() ? ", and your **tier**." : "."))
                     : "{-You are no longer what you were born as, so there is nothing to spin for.}";
                 default -> "Select a roll to see its odds and price.";
@@ -226,11 +228,11 @@ public final class WhiteRoomScreen extends Screen {
             return "**" + data.names().get(power) + "**\n" + ladder(data.names().get(power)) + gift();
         }
         return switch (stage) {
-            case INTRO -> "The water remembers three faces.\n\n"
+            case INTRO -> "The water remembers many faces.\n\n"
                 + "The figure holds a finger to the surface. Three ripples travel toward you.\n\n"
                 + "“The first is the body that carries you. The second is the gift you will practice. The third is a life you almost remember.”\n\n"
                 + "Your Word is hidden. Your body does not decide your gift. **A wheel picks your race, and it spins only once.** You can change your gift and background before sealing. {-A reroll is spent immediately.}";
-            case BODY -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a **permanent trait** and **one active technique**. All three can choose any background."
+            case BODY -> lineage < 0 ? "Choose a reflection.\n\nEach body brings a **permanent trait** and **one active technique**. All of them can choose any background."
                 : spun() >= 0 ? race()
                 : confirm() + kind().passive() + "\n\n" + eternia.race.Lineage.about(kind().id()) + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story();
             case WHEEL -> race();
@@ -246,14 +248,15 @@ public final class WhiteRoomScreen extends Screen {
         };
     }
 
-    // A hand, horns and a pair of wings. Rendered in logical pixels at any GUI scale.
+    // A hand, horns, a pair of wings and a paw. Rendered in logical pixels at any GUI scale.
     private static final int[][] SIGILS = {
         {16,84,85,341,341,343,254,124,56},
         {257,387,198,108,254,186,124,40,16},
-        {257,387,455,511,186,124,84,16,16}
+        {257,387,455,511,186,124,84,16,16},
+        {108,108,325,325,56,124,254,254,108}
     };
     void sigil(GuiGraphicsExtractor g,int id,int x,int y,boolean selected){
-        int color = selected ? GOLD : id==0 ? 0xff815324 : id==1 ? 0xff893851 : SEA;
+        int color = selected ? GOLD : id==0 ? 0xff815324 : id==1 ? 0xff893851 : id==2 ? SEA : 0xff5d6b2c;
         for (int j=0;j<9;j++) for (int i=0;i<9;i++)
             if ((SIGILS[id][j] & (1<<i))!=0) g.fill(x+i*2,y+j*2,x+i*2+2,y+j*2+2,color);
     }
@@ -292,7 +295,7 @@ public final class WhiteRoomScreen extends Screen {
                 boolean hover = !shut && inside(mx, my, l + 5, y, w, h);
                 eternia.client.PaintedChoices.card(g,l+5,y,w,h,true,shut?3:active?2:hover?1:0);
                 String name = stage == REROLL ? PLANS[i + firstPlan()] + (i + firstPlan() == 0 ? " (" + data.rerollsLeft() + ")" : "  /  " + PRICES[i + firstPlan()] + " GC")
-                    : stage == BODY ? FirstBreath.KINDS.get(i).name() + "\n" + String.join(", ", eternia.race.Lineage.births(FirstBreath.KINDS.get(i).id()).stream().map(eternia.race.Lineage::subrace).toList())
+                    : stage == BODY ? FirstBreath.KINDS.get(i).name() + "\n" + some(eternia.race.Lineage.births(FirstBreath.KINDS.get(i).id()).stream().map(eternia.race.Lineage::subrace).toList())
                     : stage == GIFT ? data.names().get(i) : Creation.BACKGROUNDS.get(i).name() + "\n" + Creation.BACKGROUNDS.get(i).good();
                 int indent = stage == BODY && h >= 20 ? 24 : 0;
                 if (indent>0) sigil(g,i,l+11,y+(h-18)/2,active);
@@ -344,6 +347,9 @@ public final class WhiteRoomScreen extends Screen {
             : data.exchange() ? (replacing ? "Confirm" : "Replace...") : stage == SEAL ? "Enter Eternia" : stage == INTRO ? "Listen" : stage == BODY && lineage >= 0 && spun() < 0 ? "Confirm" : "Continue";
         button(g, mx, my, r - 112, 107, next, stage == REROLL ? canBuy() : turning() || ready());
     }
+
+    /** As many names as two short lines hold, and how many more there are. */
+    private static String some(java.util.List<String> names) { return names.size() <= 4 ? String.join(", ", names) : String.join(", ", names.subList(0, 3)) + " and " + (names.size() - 3) + " more"; }
 
     /** The bodies that were not chosen, once the wheel has spun. */
     private boolean shut(int row) { return stage == BODY && spun() >= 0 && spun() != row; }

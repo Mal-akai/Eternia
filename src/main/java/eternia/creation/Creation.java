@@ -20,7 +20,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Character creation in the White Room (#34; Noxys, 20 Dec 2026). When Systemus is active, a new soul is held in the
- * White Room until it makes three wishes: race (Humankind, Demonkind or Dragonkind), power (one of three abilities of its hidden Word,
+ * White Room until it makes three wishes: race (Humankind, Demonkind, Dragonkind or Beastkind), power (one of three abilities of its hidden Word,
  * as a weaker Systemus gift paid with Stamina; the Word is not named), and past (a background: what the person spent
  * their life getting good at). Two rerolls (three rolls in all); each reroll gives a different hidden Word.
  * Everything is decided and saved on the server; the client only shows the choices.
@@ -168,6 +168,7 @@ public final class Creation {
             case "human" -> eternia.race.Birth.offered(p);
             case "demon" -> "demon:1:" + eternia.race.Demon.offered(p).id();
             case "dragon" -> eternia.race.DragonKind.offered(p).shown();
+            case "beast" -> eternia.race.BeastKind.offered(p).shown();
             default -> body(p);
         };
     }
@@ -273,14 +274,20 @@ public final class Creation {
         boolean demon = made && eternia.race.Demon.is(p);
         boolean dragon = made ? eternia.race.DragonKind.born(p) : body(p).equals("dragon");
         if (!made && body(p).isEmpty()) return "{-Pick a body first. No coins spent.}";
-        if (made && !demon && !dragon && !eternia.race.Birth.humankind(eternia.race.Physiology.race(p))) return "{-You were turned into what you are, so there is no birth to reroll. No coins spent.}";
+        boolean beast = made ? eternia.race.BeastKind.of(p) != null : body(p).equals("beast");
+        if (made && !demon && !dragon && !beast && !eternia.race.Birth.humankind(eternia.race.Physiology.race(p))) return "{-You were turned into what you are, so there is no birth to reroll. No coins spent.}";
         if (!com.eternia.glory.shop.Purse.spend(p, RACE_PRICE)) return "{-Not enough God Coins.}";
         if (dragon) {
             var birth = eternia.race.DragonKind.reroll(p);
             if (made) { eternia.race.DragonKind.give(p, birth); eternia.progress.Progress.sync(p); }
             return "{+You are now " + birth.named() + ".}\n" + birth.traits();
         }
-        var kind = demon || body(p).equals("demon") ? eternia.race.Demon.reroll(p) : null;
+        if (beast) {
+            var birth = eternia.race.BeastKind.reroll(p);
+            if (made) { eternia.race.BeastKind.give(p, birth); eternia.progress.Progress.sync(p); }
+            return "{+You are now " + birth.named() + ".}\n" + birth.traits();
+        }
+        var kind = demon || !made && body(p).equals("demon") ? eternia.race.Demon.reroll(p) : null;
         if (demon) {
             eternia.race.Demon.give(p, kind);
             eternia.progress.Progress.sync(p);
@@ -289,8 +296,8 @@ public final class Creation {
         if (kind != null) return "{+You are now " + kind.named() + ".}";   // a demon still in the White Room
         String birth = eternia.race.Birth.again(p, made);
         if (made) eternia.progress.Progress.sync(p);
-        String result = "You are now " + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + ".";   // no message: the wheel is still turning
-        return "{+" + result + "}" + (birth.equals("human") ? "" : "\n" + eternia.race.Birth.traits(birth));
+        String result = "You are now " + eternia.race.Birth.name(birth) + ".";   // no message: the wheel is still turning
+        return "{+" + result + "}\n" + eternia.race.Birth.traits(birth);
     }
 
     /** Launch test, once the test character is made: a paid race reroll changes the race and nothing else. */
@@ -322,10 +329,13 @@ public final class Creation {
             if (!buyRace(p).startsWith("{-") || com.eternia.glory.shop.Purse.total(p) != had) throw new IllegalStateException("Somebody turned by hearts rerolled a birth");
             j.remove(eternia.race.Birth.AS);
             if (!buyRace(p).startsWith("{+") || com.eternia.glory.shop.Purse.total(p) != had - RACE_PRICE || !eternia.race.DragonKind.born(p)) throw new IllegalStateException("A dragon could not reroll its birth");
+            inv.setItem(0, new ItemStack(com.eternia.glory.GloryMod.GOD_COIN.get(), RACE_PRICE));
+            j.putString("race", "beast");
+            if (!buyRace(p).startsWith("{+") || com.eternia.glory.shop.Purse.total(p) != had - RACE_PRICE || eternia.race.BeastKind.of(p) == null) throw new IllegalStateException("Beastkind could not reroll its birth");
             return "race reroll OK " + races;
         } finally {
             inv.setItem(0, before);
-            j.putInt("leaning", 50);
+            eternia.race.Birth.offer(p, "human");
             eternia.race.Birth.give(p, "human");
         }
     }
@@ -432,12 +442,13 @@ public final class Creation {
         eternia.progress.Progress.autoSlot(p, kind.innate());
         if (kind.id().equals("demon")) eternia.race.Demon.give(p, eternia.race.Demon.offered(p));
         if (kind.id().equals("dragon")) eternia.race.DragonKind.give(p, eternia.race.DragonKind.offered(p));
+        if (kind.id().equals("beast")) eternia.race.BeastKind.give(p, eternia.race.BeastKind.offered(p));
         if (pack.mythic() != null) eternia.mythic.Mythic.grant(p, pack.mythic());
         p.removeEffect(eternia.power.Status.PARALYSIS);
         OPEN.remove(p.getUUID());
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
-        Voice.SYSTEMUS.say("Your wishes are granted", "**" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals("dragon") ? eternia.race.DragonKind.of(p).title : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, **" + bg.name() + "**, bearer of **" + pack.name() + "**. Your first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**. **Use it, and the others wake.**").to(p);
+        Voice.SYSTEMUS.say("Your wishes are granted", "**" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals("dragon") ? eternia.race.DragonKind.of(p).title : born.equals("beast") ? eternia.race.BeastKind.of(p).title : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, **" + bg.name() + "**, bearer of **" + pack.name() + "**. Your first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**. **Use it, and the others wake.**").to(p);
         Voice.SYSTEMUS.say("Use your scroll", "Then cast your **gift**, your **innate technique** and your **scroll skill** once each {+for another scroll}.").to(p);
         return true;
     }

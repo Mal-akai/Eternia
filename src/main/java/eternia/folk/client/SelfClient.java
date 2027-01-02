@@ -41,14 +41,23 @@ public final class SelfClient {
     /** Hair ornaments and horns as the mirror shows them, or as they are. */
     public static Integer style(LivingEntity who) { return style >= 0 && who == Minecraft.getInstance().player ? Integer.valueOf(style) : who.getExistingDataOrNull(eternia.race.RaceLook.STYLE); }
 
-    private static long look(LivingEntity who) { return trying != null && who == Minecraft.getInstance().player ? trying : Self.of(who).face(); }
+    private static long look(LivingEntity who) { return trying != null && who == Minecraft.getInstance().player ? trying : eternia.race.Face.on(who) instanceof eternia.race.Face f ? f.look() : Self.of(who).face(); }
     /** The skin they chose, or null for their own. */
-    public static PlayerSkin skin(LivingEntity who, PlayerSkin own) { long look = look(who); return look < 0 ? null : Wardrobe.player(look, own); }
+    public static PlayerSkin skin(LivingEntity who, PlayerSkin own) {
+        long look = look(who);
+        if (look >= 0) return Wardrobe.player(look, own);
+        var face = eternia.race.Face.on(who);   // a borrowed face: the skin of whoever it belongs to, while they are here
+        if (face == null || face.who().isEmpty() || Minecraft.getInstance().getConnection() == null) return null;
+        var info = Minecraft.getInstance().getConnection().getPlayerInfo(java.util.UUID.fromString(face.who()));
+        return info == null ? null : info.getSkin();
+    }
 
     @SubscribeEvent static void state(RegisterRenderStateModifiersEvent e) {
         e.registerAvatarEntityModifier(new AvatarRenderStateModifier() {
             @Override public <T extends Avatar & ClientAvatarEntity> void accept(T avatar, AvatarRenderState state) {
                 long look = look(avatar);
+                var face = eternia.race.Face.on(avatar);
+                if (face != null && state.nameTag != null) state.nameTag = net.minecraft.network.chat.Component.literal(face.name());
                 if (look < 0 || state.isSpectator || eternia.race.DragonForm.in(avatar)) return;
                 state.setRenderData(LOOK, look);
                 // A step under a long skirt is a short one.

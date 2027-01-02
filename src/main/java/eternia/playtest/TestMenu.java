@@ -110,12 +110,18 @@ public final class TestMenu {
     private static void races() {
         var e = page("Races", "One click turns you into it, **racial skills included**.");
         String[][] races = {{"human", "Human", "The plain body everyone is compared to."}, {"elf", "Elf", "4 times the Mana, half the Stamina."}, {"halfling", "Halfling", "Twice the Stamina, almost no Mana, small."},
+            {"dhampir", "Dhampir", "Born half vampire. Kills heal, and blood is a blade."}, {"seer", "Seer", "Dodges, and sees who hunts them."}, {"aasimar", "Aasimar", "Strong by day, heals friends."},
+            {"berserker", "Berserker", "Refuses to die once, and rages."}, {"polymorph", "Polymorph", "Borrows faces and smells."}, {"nullborn", "Nullborn", "Magic barely touches them. Silences others."},
             {"lizardfolk", "Lizardfolk", "Halfway to a dragon: hide and breath."}, {"dragon", "Half-dragon", "Wings, tail, breath and claws."}, {"drake", "Drake", "Dragonkind without wings. Toughest hide, and a charge."}, {"wyvern", "Wyvern", "Dragonkind that flies from birth. Venom, no breath."},
             {"serpent", "Sea serpent", "Dragonkind of the water. Drags foes under."}, {"kobold", "Kobold", "Small Dragonkind. Digs fast, sets snares."},
-            {"faerie", "Faerie dragon", "Tiny Dragonkind with wings that can vanish."}, {"hydra", "Hydra", "Rare Dragonkind. A killing blow takes only a head."}, {"lung", "Lung", "Rare Dragonkind. Flies without wings, calls lightning."}, {"basilisk", "Basilisk", "Rare Dragonkind. Its stare turns foes to stone."}, {"vampire", "Vampire", "Fast and strong. Sunlight burns you without a helmet."},
+            {"faerie", "Faerie dragon", "Tiny Dragonkind with wings that can vanish."}, {"hydra", "Hydra", "Rare Dragonkind. A killing blow takes only a head."}, {"lung", "Lung", "Rare Dragonkind. Flies without wings, calls lightning."}, {"basilisk", "Basilisk", "Rare Dragonkind. Its stare turns foes to stone."},
+            {"werewolf", "Werewolf", "Beastkind. Lets the beast out at will."}, {"merfolk", "Merfolk", "Beastkind of the water. Sings enemies calm."}, {"catfolk", "Catfolk", "Beastkind. Sees in the dark and pounces."},
+            {"bearfolk", "Bearfolk", "Beastkind with the most health. Hugs."}, {"hawkfolk", "Hawkfolk", "Beastkind that flies from birth and dives."}, {"foxfolk", "Foxfolk", "Beastkind. Fox fire and a double."},
+            {"rabbitfolk", "Rabbitfolk", "Fastest Beastkind. Kicks and hops."}, {"minotaur", "Minotaur", "Beastkind with horns. Charges and stomps."}, {"vampire", "Vampire", "Fast and strong. Sunlight burns you without a helmet."},
             {"ghoul", "Ghoul", "Undead that eats flesh."}, {"skeleton", "Skeleton", "Undead with nothing left to eat."}};
         for (var r : races) put(e, r[1], r[2], "playtest race " + r[0]);
         put(e, "Half-dragon, flight trained", "Skips the 10 minutes of gliding and 100 boosts.", "playtest race dragon\nplaytest flight");
+        put(e, "Grow to your highest form", "A dragon's **fifth rank**, or the higher form of your race: dark elf, saint, vampire lord and more.", "playtest grow");
         put(e, "Turn into a dragon", "A half-dragon's **Dragonification**, at once and without its Mana or recharge. 30 seconds.", "playtest race dragon\nplaytest flight\nplaytest dragon", CLOSE);
         for (int tier = 1; tier <= 5; tier++) put(e, eternia.race.PlaytestRace.tier(tier) + " (demon tier " + tier + ")", "A demon with no special birth.", "playtest race demon\ndemonkind @s " + tier + " plain");
         for (var k : DemonKind.values()) if (k != DemonKind.PLAIN)

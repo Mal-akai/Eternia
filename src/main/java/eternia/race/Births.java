@@ -44,6 +44,9 @@ public final class Births {
     /** The births of each choice. The first is the common one: it takes whatever the others leave, unless its weight says otherwise. */
     private static final Map<String, List<Birth>> ALL = new LinkedHashMap<>();
     static {
+        ALL.put("human", java.util.Arrays.stream(HumanKind.values()).map(k -> new Birth(k.id(), k.title(), k.weight)).toList());
+        // No common birth here: a weight on the first one makes all of them share the wheel.
+        ALL.put(BeastKind.RACE, java.util.Arrays.stream(BeastKind.values()).map(k -> new Birth(k.id(), k.title, 1)).toList());
         ALL.put("dragon", java.util.Arrays.stream(DragonKind.values()).map(k -> new Birth(k == DragonKind.PLAIN ? "half-dragon" : k.id(), k.title, k.weight)).toList());
     }
     /** Switched off in this world. Clients hold a copy for the wheel. */

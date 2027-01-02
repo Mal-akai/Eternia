@@ -226,6 +226,24 @@
    ]
   },
   {
+   "id": "dragon_heads",
+   "name": "Three Heads",
+   "desc": "**Three bites** for the 3 nearest enemies within 5 blocks: 5 damage each and poison. {+A lone enemy takes all three.}",
+   "fuel": "STAMINA",
+   "cost": 24,
+   "cd": 9,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "heads"
+    ]
+   ]
+  },
+  {
    "id": "dragon_gaze",
    "name": "Stone Gaze",
    "desc": "**Look at an enemy** within 16 blocks: 5 damage, and it is half stone for 4 seconds. {-A raised shield turns you to stone instead.}",
@@ -240,6 +258,294 @@
     [
      "race",
      "gaze"
+    ]
+   ]
+  },
+  {
+   "id": "beast_form",
+   "name": "Beast Form",
+   "desc": "**Let the beast out for 30 seconds:** bigger, 20% faster, +4 damage and +5 armor. Cast again to end it.",
+   "fuel": "STAMINA",
+   "cost": 30,
+   "cd": 75,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/form"
+    ]
+   ]
+  },
+  {
+   "id": "beast_howl",
+   "name": "Howl",
+   "desc": "You and your allies nearby gain **Strength for 8 seconds**. Enemies within 10 blocks are slowed and hit weaker.",
+   "fuel": "STAMINA",
+   "cost": 22,
+   "cd": 20,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/howl"
+    ]
+   ]
+  },
+  {
+   "id": "beast_song",
+   "name": "Siren Song",
+   "desc": "Creatures within 10 blocks **forget their target**, drift toward you, and are slow and weak for 6 seconds. Bosses don't listen.",
+   "fuel": "STAMINA",
+   "cost": 22,
+   "cd": 18,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/song"
+    ]
+   ]
+  },
+  {
+   "id": "beast_wave",
+   "name": "Breaking Wave",
+   "desc": "A **wave** rolls 7 blocks ahead. 7 damage, 10 while you are wet, and throws everyone back. Puts out fire.",
+   "fuel": "STAMINA",
+   "cost": 20,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "WATER",
+   "do": [
+    [
+     "race",
+     "beast/wave"
+    ]
+   ]
+  },
+  {
+   "id": "beast_pounce",
+   "name": "Pounce",
+   "desc": "**Leap where you look.** The first enemy you meet takes 9 damage.",
+   "fuel": "STAMINA",
+   "cost": 16,
+   "cd": 7,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/pounce"
+    ]
+   ]
+  },
+  {
+   "id": "beast_scratch",
+   "name": "Cat Scratch",
+   "desc": "Scratch everyone within 3 blocks for 5 damage. The wounds **poison** them for 4 seconds.",
+   "fuel": "STAMINA",
+   "cost": 14,
+   "cd": 7,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/scratch"
+    ]
+   ]
+  },
+  {
+   "id": "beast_hug",
+   "name": "Bear Hug",
+   "desc": "**Crush the nearest enemy** within 3 blocks for 10 damage. It can hardly move for 3 seconds.",
+   "fuel": "STAMINA",
+   "cost": 20,
+   "cd": 12,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/hug"
+    ]
+   ]
+  },
+  {
+   "id": "beast_rest",
+   "name": "Short Hibernation",
+   "desc": "**Heal 40% of your health** over 5 seconds. You take less damage but can hardly move.",
+   "fuel": "STAMINA",
+   "cost": 25,
+   "cd": 50,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/rest"
+    ]
+   ]
+  },
+  {
+   "id": "beast_wings",
+   "name": "Hawk Wings",
+   "desc": "Open or fold your wings. Glide, or **double-jump to fly** for up to 4 stamina a second.",
+   "fuel": "STAMINA",
+   "cost": 5,
+   "cd": 1,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/wings"
+    ]
+   ]
+  },
+  {
+   "id": "beast_dive",
+   "name": "Talon Dive",
+   "desc": "**Shoot where you look** and hit everyone on the way for 7 damage, or 12 from the air.",
+   "fuel": "STAMINA",
+   "cost": 20,
+   "cd": 9,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/dive"
+    ]
+   ]
+  },
+  {
+   "id": "beast_foxfire",
+   "name": "Fox Fire",
+   "desc": "**Blue flames** find the 3 nearest enemies within 12 blocks. 7 damage each, and they burn.",
+   "fuel": "STAMINA",
+   "cost": 22,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "FIRE",
+   "do": [
+    [
+     "race",
+     "beast/foxfire"
+    ]
+   ]
+  },
+  {
+   "id": "beast_decoy",
+   "name": "Foxy Double",
+   "desc": "Leave a **double** behind for 8 seconds. Enemies go for it while you are invisible and fast for 4 seconds.",
+   "fuel": "STAMINA",
+   "cost": 25,
+   "cd": 25,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/decoy"
+    ]
+   ]
+  },
+  {
+   "id": "beast_kick",
+   "name": "Lucky Foot",
+   "desc": "**Kick the nearest enemy** within 3 blocks for 8 damage and send it flying.",
+   "fuel": "STAMINA",
+   "cost": 16,
+   "cd": 7,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/kick"
+    ]
+   ]
+  },
+  {
+   "id": "beast_hop",
+   "name": "Moon Hop",
+   "desc": "A **huge jump** forward, a soft landing and 6 seconds of speed.",
+   "fuel": "STAMINA",
+   "cost": 14,
+   "cd": 8,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/hop"
+    ]
+   ]
+  },
+  {
+   "id": "beast_gore",
+   "name": "Horn Charge",
+   "desc": "**Run straight ahead** for most of a second. Everyone in the way takes 10 damage and is thrown back.",
+   "fuel": "STAMINA",
+   "cost": 25,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/gore"
+    ]
+   ]
+  },
+  {
+   "id": "beast_stomp",
+   "name": "Earthshaker",
+   "desc": "Stomp: everyone on the ground within 5 blocks takes 7 damage, **flies up** and is slowed.",
+   "fuel": "STAMINA",
+   "cost": 24,
+   "cd": 13,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "beast/stomp"
     ]
    ]
   },
@@ -1443,6 +1749,222 @@
    ],
    "stamina": 10,
    "rarity": "Legendary"
+  },
+  {
+   "id": "human_grit",
+   "name": "Human Spirit",
+   "desc": "**Shake off every bad effect**, heal a good part of your wounds, and gain speed and strength for 6 seconds.",
+   "fuel": "STAMINA",
+   "cost": 25,
+   "cd": 35,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "human/grit"
+    ]
+   ]
+  },
+  {
+   "id": "human_moonlance",
+   "name": "Moonlance",
+   "desc": "A **lance of moonlight** flies 20 blocks and goes through everyone in its way for 9 damage.",
+   "fuel": "MANA",
+   "cost": 30,
+   "cd": 8,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "LIGHT",
+   "do": [
+    [
+     "race",
+     "human/moonlance"
+    ]
+   ]
+  },
+  {
+   "id": "human_tumble",
+   "name": "Tumble",
+   "desc": "**Roll ahead: nothing can hurt you** for most of a second. Monsters lose you, and you hit harder for 3 seconds.",
+   "fuel": "STAMINA",
+   "cost": 16,
+   "cd": 9,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "human/tumble"
+    ]
+   ]
+  },
+  {
+   "id": "human_crimson",
+   "name": "Crimson Edge",
+   "desc": "Costs **1.5 hearts**. A blade of your blood cuts everyone within 7 blocks ahead for 10 damage, and {+each hit heals 1 heart}.",
+   "fuel": "STAMINA",
+   "cost": 14,
+   "cd": 9,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "do": [
+    [
+     "race",
+     "human/crimson"
+    ]
+   ]
+  },
+  {
+   "id": "human_omen",
+   "name": "Omen",
+   "desc": "You **see blows coming** for 6 seconds: most of them miss. Enemies within 24 blocks glow and show their weak spots.",
+   "fuel": "MANA",
+   "cost": 30,
+   "cd": 24,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PSYCHIC",
+   "do": [
+    [
+     "race",
+     "human/omen"
+    ]
+   ]
+  },
+  {
+   "id": "human_halo",
+   "name": "Healing Light",
+   "desc": "You and your friends within 9 blocks **heal 3 hearts**. Enemies nearby take 5 damage, the undead 12.",
+   "fuel": "MANA",
+   "cost": 32,
+   "cd": 18,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "LIGHT",
+   "do": [
+    [
+     "race",
+     "human/halo"
+    ]
+   ]
+  },
+  {
+   "id": "human_rage",
+   "name": "Blood Rage",
+   "desc": "12 seconds of **rage**: much stronger, faster, quicker hands. {-You take a quarter more damage.}",
+   "fuel": "STAMINA",
+   "cost": 28,
+   "cd": 35,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "human/rage"
+    ]
+   ]
+  },
+  {
+   "id": "human_face",
+   "name": "Borrowed Face",
+   "desc": "Look at a person: **take their face and name** for 5 minutes. Look at a monster: **its kind leaves you alone** for 1 minute.",
+   "fuel": "STAMINA",
+   "cost": 15,
+   "cd": 10,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PSYCHIC",
+   "do": [
+    [
+     "race",
+     "human/face"
+    ]
+   ]
+  },
+  {
+   "id": "human_hush",
+   "name": "Dead Silence",
+   "desc": "Within 8 blocks: **magic effects end**, arrows and spells in the air vanish, and enemies take 6 damage and grow weak.",
+   "fuel": "STAMINA",
+   "cost": 26,
+   "cd": 18,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "do": [
+    [
+     "race",
+     "human/hush"
+    ]
+   ]
+  },
+  {
+   "id": "human_mist",
+   "name": "Blood Mist",
+   "desc": "**Turn to mist for 4 seconds:** unseen, very fast, and hard to hurt. Hunters lose you.",
+   "fuel": "MANA",
+   "cost": 25,
+   "cd": 20,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "do": [
+    [
+     "race",
+     "human/mist"
+    ]
+   ]
+  },
+  {
+   "id": "human_lunge",
+   "name": "Grave Lunge",
+   "desc": "**Leap at the nearest enemy** ahead for 9 damage with the chill of the grave. Feeds you a little.",
+   "fuel": "STAMINA",
+   "cost": 18,
+   "cd": 8,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "DARK",
+   "do": [
+    [
+     "race",
+     "human/lunge"
+    ]
+   ]
+  },
+  {
+   "id": "human_bones",
+   "name": "Bone Volley",
+   "desc": "Throw **three ribs** at the nearest enemies ahead, up to 14 blocks: 7 damage each, and they slow down.",
+   "fuel": "STAMINA",
+   "cost": 20,
+   "cd": 8,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "human/bones"
+    ]
+   ]
   }
  ]
 }
