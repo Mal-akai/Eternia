@@ -32,6 +32,8 @@ public final class TalkScreen extends Screen {
         } else if (!s.options().isEmpty()) mc.gui.setScreen(new TalkScreen(s));
     }
 
+    /** How long ago they began what they are saying, in ticks. */
+    float spoken() { return (System.currentTimeMillis() - said) / 50f; }
     boolean with(net.minecraft.world.entity.Entity e) { return e.getId() == data.entity(); }
     @Override public boolean isPauseScreen() { return false; }
     /** The server forgets the talk however the page was closed. */
