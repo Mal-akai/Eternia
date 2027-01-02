@@ -10,6 +10,12 @@ Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks
 
 For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
 
+# A rare server crash — 2 Jan 2027
+
+Author: Claude. Seen once in the launch tests, details in [SERVER_SETUP.md](SERVER_SETUP.md).
+
+- **A rare crash while land is being let go** can no longer stop a server or a world of your own. If something causes it again, the game goes on and the log says what it was.
+
 # Even fights between the races — 2 Jan 2027
 
 Author: Claude. The target and all numbers are Claude's, not confirmed by GOD. Details: [DRAGONKIND.md](DRAGONKIND.md) and [BEASTKIND.md](BEASTKIND.md), "How strong each birth is".
@@ -1065,6 +1071,7 @@ Author: Claude. Reported by GOD/Noxys: "chubby laggy messes with no visuals".
 - **Dragons move like living things again.** Lost in the move to 26.3 and now back: the head and neck **follow you**, the body **leans into turns**, feet find uneven ground, eyes blink, and sleeping dragons lower their heads. The tail sways.
 - **Tanks and Powerhouses are slimmer,** with longer necks. New dragons are Tanks **20%** of the time (was 30%).
 - **Fixed: a dragon that changed its model while in view** kept the joints of the old one and was pulled out of shape.
+
 # Shooting stars that light up the sky — 31 Dec 2026
 
 Author: Claude. Requested by GOD/Noxys.
