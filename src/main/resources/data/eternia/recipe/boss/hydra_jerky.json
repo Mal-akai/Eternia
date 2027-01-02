@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:knotted_neck",
+    "minecraft:cooked_beef",
+    "minecraft:cooked_beef",
+    "minecraft:blaze_powder"
+  ],
+  "result": {
+    "id": "eternia:hydra_jerky",
+    "count": 3
+  }
+}

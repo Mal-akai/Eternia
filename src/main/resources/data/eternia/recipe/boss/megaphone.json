@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GG ",
+    "GNL",
+    "GG "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "N": "eternia:bossy_nerve",
+    "L": "eternia:glaring_lens"
+  },
+  "result": {
+    "id": "eternia:megaphone",
+    "count": 1
+  }
+}

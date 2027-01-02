@@ -67,7 +67,7 @@ public final class Simon extends Islander {
             if (k == 1) { did.clear(); was.clear(); state(order.ordinal() + 1); playSound(SoundEvents.VILLAGER_NO, 3, .5f); playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 3, .6f + order.ordinal() * .2f); SpellFx.spawn(w, position().add(0, 5, 0), SpellFx.FLASH, order.color, 2.4f, 16, null, 0); for (LivingEntity e : foes(w, 24)) if (e instanceof ServerPlayer p) DeepGear.tell(p, (meant ? "Simon says: " : "") + "**" + order.word + "!**"); }
             if (k >= FROM && k < UNTIL) for (LivingEntity e : foes(w, 24)) {
                 Vec3 before = was.putIfAbsent(e.getUUID(), e.position());
-                if (!e.onGround() && e.getY() > (before == null ? e.getY() : before.y) + .3) did(e.getUUID(), Order.JUMP); if (e.isCrouching()) did(e.getUUID(), Order.CROUCH);
+                if (!e.onGround() && e.getY() > floor(w, e.position()) + .3) did(e.getUUID(), Order.JUMP); if (e.isCrouching()) did(e.getUUID(), Order.CROUCH);
                 // The first ticks of these two are for stopping or getting going.
                 if (k == FROM + 10) was.put(e.getUUID(), e.position()); else if (before != null && k > FROM + 10 && e.position().distanceTo(before) > .25) did(e.getUUID(), Order.FREEZE); if (before != null && e.position().subtract(before).horizontalDistance() > 2) did(e.getUUID(), Order.RUN);
             }

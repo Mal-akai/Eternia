@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 /** Launch test, high above spawn: the bosses of the deep, the one thing each does that no other does, and what their items do. */
 public final class DeepTest {
     private DeepTest() {}
-    private static final int R = 24; private static final String[] ALL = {"motherlode", "peekaboo", "hothead", "loan_shark", "deja_vu", "second_opinion", "soul_mate", "florence", "escargone", "hangover", "smelvin", "hot_potato", "deadline", "checkmate"};
+    private static final int R = 24; private static final String[] ALL = {"motherlode", "peekaboo", "hothead", "loan_shark", "deja_vu", "second_opinion", "soul_mate", "florence", "escargone", "hangover", "smelvin", "hot_potato", "deadline", "checkmate", "web_developer", "head_count", "simon"};
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(230); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1); var out = new StringBuilder();
@@ -39,7 +39,7 @@ public final class DeepTest {
             p = Mock.join(w, "deep", at.getX() + .5, at.getY(), at.getZ() + 5.5); p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
             for (String id : ALL) { clear(w, at); home(p, at, 5); fight(w, at, p, id, out); }
             clear(w, at); home(p, at, 5); mole(w, at, p); clear(w, at); home(p, at, 5); statue(w, at, p); clear(w, at); home(p, at, 5); toad(w, at, p); clear(w, at); home(p, at, 5); shark(w, at, p); clear(w, at); home(p, at, 5); cat(w, at, p);
-            for (Case c : List.<Case>of(DeepTest::ettin, DeepTest::bride, DeepTest::nurse, DeepTest::snail, DeepTest::bat, DeepTest::smith, DeepTest::potato, DeepTest::clock, DeepTest::queen, DeepTest::more, DeepTest::most, DeepTest::wardrobe)) { clear(w, at); home(p, at, 5); c.run(w, at, p); }
+            for (Case c : List.<Case>of(DeepTest::ettin, DeepTest::bride, DeepTest::nurse, DeepTest::snail, DeepTest::bat, DeepTest::smith, DeepTest::potato, DeepTest::clock, DeepTest::queen, DeepTest::more, DeepTest::spider, DeepTest::hydra, DeepTest::eye, DeepTest::most, DeepTest::last, DeepTest::wardrobe)) { clear(w, at); home(p, at, 5); c.run(w, at, p); }
             clear(w, at); home(p, at, 5); items(w, at, p);
             return "deep bosses OK (" + out + ")";
         } catch (Exception e) { return "deep bosses FAILED: " + e + " at " + List.of(e.getStackTrace()).subList(0, Math.min(4, e.getStackTrace().length)) + " after " + out; }
@@ -236,6 +236,9 @@ public final class DeepTest {
                 case "hot_potato" -> { trick.hurt(p, w, hand, 1); turns(30); check(front.getHealth() == 400, "too soon"); turns(14); check(front.getHealth() < 395, "no potato"); }
                 case "deadline" -> { check(near(trick.hurt(p, w, hand, 10), 10), "there was time"); p.setHealth(100); trick.worn(p, w); check(near(trick.hurt(p, w, hand, 10), 7.5) && front.hasEffect(MobEffects.SLOWNESS), "no time"); front.removeAllEffects(); }
                 case "checkmate" -> { check(near(trick.hit(p, w, front, 10, true), 10) && near(trick.hurt(p, w, hand, 10), 8) && near(trick.hit(p, w, front, 10, true), 12.5) && near(trick.hit(p, w, front, 10, true), 10), "nobody takes turns"); }
+                case "web_developer" -> { check(near(trick.hit(p, w, front, 10, true), 10), "it is not sneaking"); p.setShiftKeyDown(true); check(near(trick.hit(p, w, front, 10, true), 14) && near(trick.hit(p, w, front, 10, true), 10), "no ambush"); p.setShiftKeyDown(false); }
+                case "head_count" -> { p.setHealth(600); trick.worn(p, w); check(p.getHealth() == 600, "it grows too early"); p.setHealth(400); trick.worn(p, w); check(p.getHealth() == 410, "it grew " + (p.getHealth() - 400)); }
+                case "simon" -> { var kept = p.getPersistentData(); check(near(trick.hit(p, w, front, 10, true), 10), "nobody said so"); p.setLastHurtMob(front); trick.worn(p, w); int o = kept.getIntOr("eternia_wear_order", 0); check(o > 0, "he says nothing"); boolean floor = p.onGround(); p.setOnGround(true); trick.worn(p, w); check(near(trick.hit(p, w, front, 10, true), 10), "nobody did it"); if (o == 1) p.setOnGround(false); else p.setShiftKeyDown(true); trick.worn(p, w); check(near(trick.hit(p, w, front, 10, true), 12), "he doesn't thank for " + o); p.setShiftKeyDown(false); p.setOnGround(floor); }
                 default -> check(near(trick.hurt(p, w, src.mobAttack(back), 10), 5) && near(trick.hurt(p, w, hand, 10), 10), "no shell");
             }
             p.removeAllEffects();
@@ -256,4 +259,47 @@ public final class DeepTest {
         ItemEntity lost = new ItemEntity(w, p.getX() + 9, p.getY(), p.getZ(), new ItemStack(Items.APPLE)); lost.setNoPickUpDelay(); w.addFreshEntity(lost); check(use(p, w, "lost_and_found") && lost.distanceTo(p) < 1, "it lies " + lost.distanceTo(p) + " away"); lost.discard();
         new ItemStack(item("humble_pie")).finishUsingItem(w, p); check(p.hasEffect(MobEffects.RESISTANCE), "the pie is proud"); p.removeAllEffects(); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     }
+
+    // ---- the fourth wave --------------------------------------------------------------------------------------
+    private static void spider(ServerLevel w, BlockPos at, ServerPlayer p) {
+        WebDeveloper b = boss(w, at, "web_developer"); blow(w, b, p, 10); check(Math.abs(b.getMaxHealth() - b.getHealth() - 10 * WebDeveloper.SHELL) < .1, "the wool let through " + (b.getMaxHealth() - b.getHealth())); p.setShiftKeyDown(true); p.setPose(net.minecraft.world.entity.Pose.CROUCHING);
+        try {
+            for (int n = 1; n <= WebDeveloper.SURPRISES; n++) {
+                check(!b.stunned(), "stunned after " + (n - 1)); for (int i = 0; i < WebDeveloper.LOST + 2; i++) { home(p, at, 9); p.setShiftKeyDown(true); p.setPose(net.minecraft.world.entity.Pose.CROUCHING); tick(b); } check(b.lost(), "she still feels a sneaker"); float h = b.getHealth(); blow(w, b, p, 10); check(h - b.getHealth() > 21, "out of nowhere it took " + (h - b.getHealth())); tick(b); tick(b);
+                if (n == 1) { check(b.now() == WebDeveloper.STAB, "she doesn't stab back: " + b.now()); check(b.last().distanceTo(p.position()) < .1, "she stabs elsewhere"); }
+            }
+            check(b.stunned(), "three surprises did nothing");
+        } finally { p.setShiftKeyDown(false); p.setPose(net.minecraft.world.entity.Pose.STANDING); }
+        for (int i = 0; i < 130; i++) tick(b); tick(b); check(!b.lost(), "she can't feel steps"); kill(w, at, b, p, "world_wide_web", "bug_report", "debugged_silk", "blind_eye");
+    }
+    private static void hydra(ServerLevel w, BlockPos at, ServerPlayer p) {
+        HeadCount b = boss(w, at, "head_count"); b.hurtServer(w, w.damageSources().playerAttack(p), 17); tick(b); tick(b); check(b.heads() == 2 && b.bleeding() && b.state() == 5, "no head fell: " + b.state()); for (int i = 0; i < HeadCount.GROWS; i++) { p.setHealth(1000); tick(b); } check(b.heads() == 4 && !b.bleeding(), "left alone it has " + b.heads());
+        for (int head = 4; head > 0; head--) { b.damageCooldownTime = 0; blow(w, b, p, 17); tick(b); tick(b); check(b.bleeding() && b.heads() == head - 1, "head " + head + " stayed: " + b.state()); for (int i = 0; i < HeadCount.SHUTS; i++) { check(b.bleeding(), "shut after " + i); blow(w, b, p, 1); } check(!b.bleeding(), "the stump is open"); }
+        tick(b); tick(b); check(b.stunned() && b.heads() == 0, "headless and standing: " + b.now()); for (int i = 0; i < 190; i++) { p.setHealth(1000); tick(b); } check(b.heads() == HeadCount.HEADS, "it stays headless: " + b.heads()); kill(w, at, b, p, "three_heads", "headless_portrait", "regrowing_scale", "knotted_neck", "hydra_jerky");
+    }
+    /** Plays one order; what the player does, they do all the time. */
+    private static float plays(ServerLevel w, BlockPos at, ServerPlayer p, Simon b, Simon.Order o, boolean simon, Simon.Order does) {
+        home(p, at, 7); p.setOnGround(true); p.setHealth(1000); b.say(o, simon); for (int i = 0; i < 46; i++) {
+            p.damageCooldownTime = 0; if (does == Simon.Order.JUMP) { p.setOnGround(i % 10 == 0); p.setPos(p.getX(), at.getY() + (i % 10 == 0 ? 0 : .9), p.getZ()); } if (does == Simon.Order.CROUCH) { p.setShiftKeyDown(true); p.setPose(net.minecraft.world.entity.Pose.CROUCHING); } if (does == Simon.Order.RUN) p.setPos(p.getX() + .15, p.getY(), p.getZ()); if (does == Simon.Order.HIT && i % 12 == 1) blow(w, b, p, 1); tick(b);
+        }
+        p.setShiftKeyDown(false); p.setPose(net.minecraft.world.entity.Pose.STANDING); return 1000 - p.getHealth();
+    }
+    private static void eye(ServerLevel w, BlockPos at, ServerPlayer p) {
+        Simon b = boss(w, at, "simon"); blow(w, b, p, 1);
+        for (var o : Simon.Order.values()) { float idle = plays(w, at, p, b, o, true, Simon.Order.FREEZE); check(idle > 0 == (o != Simon.Order.FREEZE), o + " and nobody moved: " + idle); check(b.row() == (o == Simon.Order.FREEZE ? 1 : 0), "in a row " + b.row()); b.begin(Boss.NONE); }
+        check(plays(w, at, p, b, Simon.Order.FREEZE, true, Simon.Order.RUN) > 0, "they ran and he didn't mind"); check(plays(w, at, p, b, Simon.Order.JUMP, false, Simon.Order.JUMP) > 0, "Simon didn't say so"); check(b.row() == 0, "a row of wrong ones");
+        int n = 0; for (var o : List.of(Simon.Order.JUMP, Simon.Order.CROUCH, Simon.Order.HIT, Simon.Order.RUN)) { if (++n > Simon.ROW) break; check(!b.stunned(), "dizzy too early"); float lost = plays(w, at, p, b, o, true, o); check(lost == 0, o + " done and punished: " + lost); } for (int i = 0; i < 4; i++) tick(b); check(b.stunned(), "three right and not dizzy: " + b.row());
+        for (int i = 0; i < 130; i++) tick(b); check(plays(w, at, p, b, Simon.Order.RUN, true, Simon.Order.RUN) == 0, "running is punished"); b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5); kill(w, at, b, p, "because_i_said_so", "simons_monocle", "glaring_lens", "bossy_nerve");
+    }
+    /** What the fourth wave leaves. */
+    private static void last(ServerLevel w, BlockPos at, ServerPlayer p) {
+        p.setXRot(0); Mob m = dummy(w, p.position().add(0, 0, -4)), by = dummy(w, p.position().add(2, 0, -5)); check(use(p, w, "world_wide_web") && m.hasEffect(MobEffects.SLOWNESS) && by.hasEffect(MobEffects.SLOWNESS), "the web holds nobody"); double in = strikes(w, p, m); turns(122); double out = strikes(w, p, m); check(in > out * 1.1, "in the web " + in + ", outside " + out); by.discard();
+        float h = m.getHealth(); DeepTopGear.stack(p, w, m, true); check(h == m.getHealth(), "the first one counts"); double was = 0; for (int i = 0; i < 6; i++) { h = m.getHealth(); DeepTopGear.stack(p, w, m, true); double did = h - m.getHealth(); check(i == 5 ? near(did, was) : did > was, "trace " + i + " did " + did + " after " + was); was = did; } m.discard();
+        check(!use(p, w, "hyperlink"), "a link to nowhere"); w.setBlock(at.offset(0, 1, -6), Blocks.STONE.defaultBlockState(), 2); check(use(p, w, "hyperlink"), "a dead link"); turns(1); check(p.getDeltaMovement().z < -.5, "it pulls " + p.getDeltaMovement()); p.setShiftKeyDown(true); turns(1); p.setShiftKeyDown(false); w.setBlock(at.offset(0, 1, -6), Blocks.AIR.defaultBlockState(), 2); home(p, at, 5);
+        m = dummy(w, p.position().add(0, 0, -2)); double one = strikes(w, p, m); m.setHealth(400); check(use(p, w, "three_heads"), "one head"); strikes(w, p, m); turns(12); check(Math.abs(400 - m.getHealth() - one * 1.6) < .2, "three heads did " + (400 - m.getHealth()) + ", one " + one); turns(160);
+        m.setHealth(400); DeepTopGear.behead(p, w, m, true); check(m.getHealth() < 400, "its head is safe"); m.setHealth(200); DeepTopGear.behead(p, w, m, true); check(m.getHealth() == 200, "it takes from the weak"); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item("off_with_their_heads"))); p.setHealth(500); m.damageCooldownTime = 0; m.hurtServer(w, w.damageSources().playerAttack(p), 9999); check(p.getHealth() == 600, "the kill healed " + (p.getHealth() - 500)); m.discard();
+        new ItemStack(item("hydra_jerky")).finishUsingItem(w, p); check(p.hasEffect(MobEffects.REGENERATION), "old jerky"); home(p, at, 5);
+        m = dummy(w, p.position().add(0, 0, -3)); check(use(p, w, "because_i_said_so") && m.getDeltaMovement().y > .9, "it stays down"); turns(18); check(m.getHealth() < 400, "no slam"); m.setHealth(400); p.getPersistentData().remove("eternia_order"); DeepTopGear.order(p, w, m, true); h = m.getHealth(); DeepTopGear.order(p, w, m, true); check(h < 400 && h == m.getHealth(), "he said it " + h); check(use(p, w, "megaphone") && m.hasEffect(MobEffects.GLOWING) && m.hasEffect(MobEffects.WEAKNESS), "nobody heard"); m.discard(); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+    private static double strikes(ServerLevel w, ServerPlayer p, Mob m) { float h = m.getHealth(); m.damageCooldownTime = 0; m.hurtServer(w, w.damageSources().playerAttack(p), 10); return h - m.getHealth(); }
 }

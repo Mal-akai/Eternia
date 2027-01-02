@@ -54,7 +54,7 @@ final class DeepBosses {
 
     /** Called before the registries close. */
     static void all() {
-        motherlode(); peekaboo(); hothead(); loanShark(); dejaVu(); secondOpinion(); soulMate(); florence(); escargone(); hangover(); smelvin(); hotPotato(); deadline(); checkmate(); DeepGear.register(); DeeperGear.register(); DeepestGear.register(); DeepArmour.all();
+        motherlode(); peekaboo(); hothead(); loanShark(); dejaVu(); secondOpinion(); soulMate(); florence(); escargone(); hangover(); smelvin(); hotPotato(); deadline(); checkmate(); webDeveloper(); headCount(); simon(); DeepGear.register(); DeeperGear.register(); DeepestGear.register(); DeepTopGear.register(); DeepArmour.all();
         ECHO = Bosses.ENTITIES.registerEntityType("deja_vu_echo", DejaVu.Echo::new, MobCategory.MISC, b -> b.sized(1.8f, 2.9f).noSave().noSummon().fireImmune().clientTrackingRange(8).updateInterval(1));
         GLIMPSE = Bosses.ENTITIES.registerEntityType("ore_glimpse", DeepGear.Glimpse::new, MobCategory.MISC, b -> b.noLootTable().sized(0, 0).noSave().noSummon().clientTrackingRange(4).updateInterval(20));
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) DeepClient.install(ModLoadingContext.get().getActiveContainer().getEventBus());
@@ -260,5 +260,46 @@ final class DeepBosses {
         b.material("chequered_ivory", Rarity.UNCOMMON, "White on one side. It depends who asks."); b.material("royal_void", Rarity.UNCOMMON, "A square with nothing on it. Not even the square.");
         b.weapon("queens_gambit", 1.6, 1800, Rarity.RARE, BossSpec.mends("chequered_ivory"), "Accepted.", List.of("Every third full hit also strikes in eight lines", "around you, 6 blocks far, for 60% of a hit."), DeepestGear::lines);
         b.item("promotion", p -> new BossItem(p, null, "You walked all the way across. You earned it.", List.of("Use: heals 40% of your health. Strength II", "and Speed II for 30 seconds."), 600, true, DeepestGear::promote), () -> new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    }
+
+    // ---- the fourth wave --------------------------------------------------------------------------------------
+    static DeferredItem<? extends Item> OFF_WITH_THEIR_HEADS;
+    private static void webDeveloper() {
+        var b = BossSpec.of("web_developer", "Web Developer", "She Feels You Typing").level(75).body(WebDeveloper::new, 3.2f, 3.1f).color(0xff90c0)
+            .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK), (w, p, at) -> at.getY() < 0), "A thread just moved", "**Something with eight legs and a cardigan** is knitting to the **{way}**. **Walk softly.**")
+            .codex("A spider as big as a cart, so old that **she can't see any more**. She feels your steps in her threads, and every attack goes **where she felt you last**.",
+                "**Sneak.** After a second without a step she has lost you: then a hit from you does **more than twice the damage**. Move away at once, for she stabs at the spot it came from. **Three such hits** and she is stunned for 6 seconds. While she feels you, a third of every hit is lost in the wool. When she pulls her **eight threads** tight, stand between them.",
+                "In the deepest caves, below height 0.", "**World Wide Web** catches everyone around an enemy. They take 20% more damage from you.", "The deepest caves");
+        b.special("world_wide_web", "You have been added to the group.", List.of("Use on an enemy within 20 blocks: everyone within", "4 blocks of it is stuck for 3 seconds and takes", "20% more damage from you for 6. Every 20 seconds."), 400, DeepTopGear::web);
+        b.material("bug_report", Rarity.RARE, "It says: works as intended.");
+        b.material("debugged_silk", Rarity.UNCOMMON, "All the flies have been taken out."); b.material("blind_eye", Rarity.UNCOMMON, "Somebody turned it.");
+        b.weapon("stack_trace", 1.7, 1600, Rarity.RARE, BossSpec.mends("debugged_silk"), "The problem is always further up.", List.of("Each full hit in a row on the same enemy", "does 8% more, up to 40%."), DeepTopGear::stack);
+        b.item("hyperlink", p -> new BossItem(p, null, "Click here.", List.of("Use: a thread pulls you to the block you look at,", "up to 24 blocks away. Sneak to let go.", "Every 6 seconds."), 120, false, DeepTopGear::link) {
+            @Override boolean useful() { return false; }        // not at the open sky: DeepTest tries it
+        }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    }
+    private static void headCount() {
+        var b = BossSpec.of("head_count", "Head Count", "It Was Three a Moment Ago").level(83).body(HeadCount::new, 3.6f, 4.9f).in(Level.NETHER).fireproof().color(0x50d070)
+            .arrives(under(x -> x.is(BiomeTags.IS_NETHER), (w, p, at) -> molten(w, at)), "Somebody is arguing with itself", "**A hydra** lies by the lava to the **{way}**. It has **three heads**. For now.")
+            .codex("A hydra that **gets stronger the harder you hit it**. Enough damage cuts off a head, and **two grow back**, up to five. Every head bites, and every head breathes fire.",
+                "When a head falls, its stump glows for 5 seconds. **Hit the stump 4 times** (twice more for each friend) and that head stays gone. So save your Stamina for that moment. **No heads left**, and it lies there for 7 seconds, taking 80% more damage. Between the jets of fire there is room to stand.",
+                "Beside lava in the Nether.", "**Three Heads Are Better:** for 8 seconds two more heads bite after each of your hits.", "Beside lava in the Nether");
+        b.special("three_heads", "You are not hearing voices. They are right there.", List.of("Use: for 8 seconds two heads bite along with", "every hit of yours, for 30% of it each.", "Every 45 seconds."), 900, DeepTopGear::heads);
+        b.material("headless_portrait", Rarity.RARE, "A very good likeness, up to the neck.");
+        b.material("regrowing_scale", Rarity.UNCOMMON, "Break it in half and you have two."); b.material("knotted_neck", Rarity.UNCOMMON, "They never could agree which way to go.");
+        OFF_WITH_THEIR_HEADS = b.weapon("off_with_their_heads", 1.05, 1700, Rarity.RARE, BossSpec.mends("regrowing_scale"), "All of them, please.", List.of("Full hits do 35% more to foes above", "three quarters of their health. A kill", "heals you by 10% of your health."), DeepTopGear::behead);
+        b.item("hydra_jerky", p -> new BossItem(p, null, "Chew. It may chew back.", List.of("Regeneration II for 20 seconds", "and Absorption II for 2 minutes."), 0, false, null), () -> food(11, .9f, new MobEffectInstance(MobEffects.REGENERATION, 400, 1), new MobEffectInstance(MobEffects.ABSORPTION, 2400, 1)).rarity(Rarity.RARE));
+    }
+    private static void simon() {
+        var b = BossSpec.of("simon", "Simon Glares", "Do as He Says").level(91).body(Simon::new, 2.9f, 4.8f).in(Level.END).color(0xffd040)
+            .arrives(under(x -> x.is(BiomeTags.IS_END), (w, p, at) -> island(at)), "Simon says: come here", "**An enormous eye in a hat** is staring at you from the **{way}**. It looks **disappointed**.")
+            .codex("An eye with five smaller eyes and a lot of opinions. He plays one game with everybody: **Simon says**.",
+                "He calls out an order and one of his eyes lights up: **jump** (green), **sneak** (blue), **don't move** (red), **run** (yellow) or **hit me** (purple). You have 2 seconds. **Do it only if he said \"Simon says\"!** Wrong, and his glare hits you wherever you are. **Three right answers in a row**, from everybody, make him dizzy for 6 seconds, and he takes 80% more damage.",
+                "On the outer islands of the End.", "**Because I Said So** throws an enemy into the air and slams them down.", "The End");
+        b.special("because_i_said_so", "That is the whole reason.", List.of("Use on an enemy within 16 blocks: throws them up", "and slams them down for 120% of a hit. Bosses", "only get the slam. Every 12 seconds."), 240, DeepTopGear::said);
+        b.material("simons_monocle", Rarity.RARE, "He could see perfectly well. It was for the look.");
+        b.material("glaring_lens", Rarity.UNCOMMON, "It disapproves of you from every side."); b.material("bossy_nerve", Rarity.UNCOMMON, "The nerve of it.");
+        b.weapon("what_did_i_say", 1.5, 1700, Rarity.RARE, BossSpec.mends("glaring_lens"), "He won't say it again.", List.of("Every 5 seconds, a full hit", "does 70% more."), DeepTopGear::order);
+        gadget(b, "megaphone", "FOR WHEN YOU ARE RIGHT.", List.of("Use: enemies within 16 blocks glow through walls", "for 15 seconds and hit 20% weaker for 8.", "Every 30 seconds."), 600, DeepTopGear::shout);
     }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SES",
+    "SHS"
+  ],
+  "key": {
+    "S": "eternia:debugged_silk",
+    "E": "eternia:blind_eye",
+    "H": "minecraft:tripwire_hook"
+  },
+  "result": {
+    "id": "eternia:hyperlink",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:regrowing_scale",
+    "S": "eternia:knotted_neck"
+  },
+  "result": {
+    "id": "eternia:head_count_boots",
+    "count": 1
+  }
+}

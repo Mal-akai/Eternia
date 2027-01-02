@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E",
+    "D ",
+    "S "
+  ],
+  "key": {
+    "E": "eternia:blind_eye",
+    "D": "minecraft:diamond_block",
+    "S": "eternia:debugged_silk"
+  },
+  "result": {
+    "id": "eternia:stack_trace",
+    "count": 1
+  }
+}

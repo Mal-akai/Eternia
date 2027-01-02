@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRK",
+    "RS ",
+    " S "
+  ],
+  "key": {
+    "R": "eternia:regrowing_scale",
+    "K": "eternia:knotted_neck",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:off_with_their_heads",
+    "count": 1
+  }
+}
