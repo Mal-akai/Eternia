@@ -151,7 +151,7 @@ public final class DeathTest {
             stage = "a room that will not last"; var room = l.getServer().getLevel(eternia.progress.Sanctum.DIMENSION); pack(a);
             a.teleportTo(room, .5, 100, .5, Set.of(), 0, 0, true); a = die(a); body = Fallen.list(a).get(0);
             check(body.getStringOr("dim", "").equals("minecraft:overworld") && Fallen.zone(body) == Zones.Zone.SAFE, "left in " + body.getStringOr("dim", "")); body.putInt("zone", 1);
-            go(a, 4.5); step(a, 25);   // where somebody wakes up is random: on top of the body, they would take it
+            go(a, .5); step(a, 25);   // where somebody wakes up is random: next to the body, which lies at 4.5, they would take it
             check(Fallen.list(a).contains(body), "took its own body from " + a.position());
             stage = "a friend"; a.teleportTo(l, AT.getX() + 300, AT.getY(), AT.getZ(), Set.of(), 0, 0, true);
             l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(AT), 1);
