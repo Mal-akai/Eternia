@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "eternia:night_mane",
+    "minecraft:pumpkin",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "eternia:pumpkin_spice",
+    "count": 3
+  }
+}

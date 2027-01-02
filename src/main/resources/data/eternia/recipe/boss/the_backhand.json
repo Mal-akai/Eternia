@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PSP",
+    "PLP",
+    " H "
+  ],
+  "key": {
+    "P": "eternia:polished_shell",
+    "S": "minecraft:string",
+    "L": "eternia:lucky_headband",
+    "H": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:the_backhand",
+    "count": 1
+  }
+}

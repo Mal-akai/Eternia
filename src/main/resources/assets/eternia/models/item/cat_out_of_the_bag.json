@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "eternia:item/boss/cat_out_of_the_bag"
+  }
+}

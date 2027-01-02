@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PEP",
+    " S "
+  ],
+  "key": {
+    "P": "eternia:spiral_shell",
+    "E": "eternia:eye_on_a_stalk",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:shell_shock",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "eternia:item/boss/two_for_one_bud"
+  }
+}

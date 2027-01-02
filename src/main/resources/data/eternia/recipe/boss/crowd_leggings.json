@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:lions_share",
+    "S": "eternia:scapegoat_wool",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:crowd_leggings",
+    "count": 1
+  }
+}

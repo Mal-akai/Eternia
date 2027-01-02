@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:polished_shell",
+    "S": "eternia:well_rolled_clay",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:rollo_leggings",
+    "count": 1
+  }
+}

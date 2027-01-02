@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:golden_carrot",
+    "minecraft:sugar",
+    "eternia:well_rolled_clay"
+  ],
+  "result": {
+    "id": "eternia:half_time_orange",
+    "count": 3
+  }
+}

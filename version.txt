@@ -1,1 +1,1 @@
-0.42 Bosses
+0.43 Creature discovery

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:tarrasque_plate",
+    "S": "eternia:ungraded_paper",
+    "I": "minecraft:netherite_scrap"
+  },
+  "result": {
+    "id": "eternia:terry_chestplate",
+    "count": 1
+  }
+}

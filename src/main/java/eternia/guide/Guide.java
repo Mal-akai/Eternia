@@ -163,7 +163,7 @@ public final class Guide {
         var last = Quest.of(steps.getLast());
         var next = next(done);
         Voice.STORY.say(steps.size() == 1 ? "Done: " + last.title() : steps.size() + " steps done!", next == null ? "{+You finished the whole guide.} The rest you write yourself."
-            : "Next: **" + next.title() + "**. Press <key.eternia.character> and click **Guide**.").from("Traveller's guide").to(p);
+            : "Next: **" + next.title() + "**. Press <key.eternia.character> and click **Library**, then **Guide**.").from("Traveller's guide").to(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, .5f, 1.4f);
     }
 }

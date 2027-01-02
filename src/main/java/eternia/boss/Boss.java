@@ -103,6 +103,8 @@ public abstract class Boss extends Monster implements Animated {
     protected void answered(ServerPlayer p, String how) { }
     /** A player within 24 blocks pulled off a move of the combat system: guard, parry, riposte, dodge, heavy, plunge... Only while it is angry. */
     protected void watched(ServerPlayer p, String move) { }
+    /** One of its props is about to take a blow. True when this boss deals with that itself, so the prop keeps whole. */
+    protected boolean touched(ServerLevel w, Prop prop, LivingEntity by) { return false; }
     /** One of its props was smashed. */
     protected void smashed(ServerLevel w, Prop prop, LivingEntity by) { }
     /** A move has just ended by itself. Begin another here to chain them. */

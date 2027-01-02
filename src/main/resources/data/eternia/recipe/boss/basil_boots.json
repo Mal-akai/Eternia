@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:basilisk_scale",
+    "S": "eternia:giant_basil_leaf"
+  },
+  "result": {
+    "id": "eternia:basil_boots",
+    "count": 1
+  }
+}
