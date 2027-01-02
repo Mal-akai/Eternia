@@ -197,6 +197,14 @@ public final class Messages {
     /** For ChatCopyMixin. */
     public static boolean hides(GuiMessage m) { return m.tag() != null && LOG.equals(m.tag().logTag()) && !(Minecraft.getInstance().gui.screen() instanceof ChatScreen); }
 
+    private static int bossAt = -100; private static boolean bossNear;
+    /** Whether an angry boss or mythical beast is near. The life bar stands where the messages would. */
+    private static boolean boss(Minecraft mc) {
+        int t = mc.player.tickCount; if (Math.abs(t - bossAt) < 10) return bossNear; bossAt = t; bossNear = false;
+        for (var e : mc.level.entitiesForRendering()) if ((eternia.boss.Bosses.is(e) || e instanceof eternia.mythical.MythicalBeast) && e instanceof net.minecraft.world.entity.Mob m && m.isAlive() && m.isAggressive() && m.distanceToSqr(mc.player) < 40 * 40) bossNear = true;
+        return bossNear;
+    }
+
     // ---- drawing ----
 
     private static void draw(GuiGraphicsExtractor g, DeltaTracker partial) {
@@ -205,8 +213,8 @@ public final class Messages {
         float step = Math.min(100, now - last); last = now;
         if (mc.player == null || mc.gui.hud.isHidden() || mc.getCameraEntity() != mc.player) return;
         boolean wait = mc.gui.screen() != null && !(mc.gui.screen() instanceof ChatScreen);
-        // Nobody can read a letter with a sword at their throat: in a fight with a player only danger and questions show.
-        boolean fight = eternia.combat.Clash.known(mc.player);
+        // Nobody can read a letter with a sword at their throat: in a fight with a player or a boss only danger and questions show.
+        boolean fight = eternia.combat.Clash.known(mc.player) || boss(mc);
         if (fight) for (int i = SHOWN.size() - 1; i >= 0; i--) if (!SHOWN.get(i).urgent()) { var c = SHOWN.remove(i); if (c.age < c.life * .6f) { c.age = 0; c.y = -1; queue(c, true); } }
         if (fight && !OMENS.isEmpty()) OMENS.peek().age = 0;   // told again when it is over
         else if (!wait) omen(g, mc, step);

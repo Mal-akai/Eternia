@@ -182,7 +182,7 @@ public final class Growth {
         Tribes.feast(w, hunter, prey);
         if (prey instanceof ServerPlayer p) {
             got = (int) (Souls.of(p).capacity() * PLAYER_MEAL);
-            if (hunter instanceof Enemy) Voice.DANGER.say("It feeds on your death", Component.empty().append(hunter.getDisplayName()).append(" has grown stronger.")).to(p);
+            if (hunter instanceof Enemy && !eternia.boss.Bosses.is(hunter)) Voice.DANGER.say("It feeds on your death", Component.empty().append(hunter.getDisplayName()).append(" has grown stronger.")).to(p);
         } else {
             got = Souls.take(prey, hunter instanceof InfernoDragon ? Extraction.SOUL_DEVOURING : Extraction.PREY);
         }

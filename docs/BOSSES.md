@@ -24,7 +24,10 @@ Asked for by GOD, 1 Jan 2027: *"i dont want to make 100 bosses that can be kille
 - **You see it before you fight:** the level stands over a calm boss, and the message about it says how it compares to you. It is also in the Codex. Nobody has to fight: a boss is calm until hit.
 - **Bosses near your own level come more often.** Much stronger ones still turn up now and then.
 - **A higher boss also rests less** between two moves, down to 60% of the time at level 100, and no single hit takes more than 12% of its health (18% while it is stunned).
-- **Everybody who hit it and is still within 64 blocks is paid in full.** Points are Physical **and** Magika Points. A free soul gets Tao instead (one for each of the two points), a soul without a Monarch gets half more Physical Points in place of Magika.
+- **Everybody who hit it and is within 64 blocks is paid in full. So is whoever died in the fight,** as soon as they respawn, if the others win within five minutes. Points are Physical **and** Magika Points. A free soul gets Tao instead (one for each of the two points), a soul without a Monarch gets half more Physical Points in place of Magika.
+- **A friend who dies or leaves:** after 30 seconds the boss loses the health it had for them, and it stays as hurt as it was. When they hit it again it gets it back.
+- **Whoever only looks on is left alone.** A boss goes for those who hit it, and for others only when no fighter is in sight and they stand within 12 blocks. Its circles still hit everybody in them. A tamed animal fights for its owner.
+- **The world remembers who was first** to beat each boss, and everybody hears of it. A first win from level 35 on earns a [statue](STATUES.md).
 - **Later wins over the same boss** pay a third of the points, no coins, and a satchel one tier lower. Loot and experience stay the same.
 - **Weapons and armour of a boss follow its level too.** A weapon does a little more than diamond at level 1 and ends between adamantite and hihiirokane. Armour is between iron and diamond below level 35, better than diamond from 35, better than netherite from 70.
 
@@ -387,7 +390,7 @@ Every boss leaves **two materials** and **one trophy** besides its weapon, toy a
 
 ## Where bosses turn up
 
-Once a minute, each player has a 1 in 4 chance that one of the bosses that fit the place comes out of the ground 18 to 48 blocks away. A player waits half a day (10 minutes) for any other boss and a day for the same one, and never meets one within 160 blocks of another. None come on the first day of a world.
+Once a minute, each player has a 1 in 4 chance that one of the bosses that fit the place comes out of the ground 18 to 48 blocks away. Everybody within 160 blocks of that player then waits a day (20 minutes) for any other boss, so **a group meets one boss, not one each**. Whoever hunts a boss for the Guild waits half as long. Nobody meets the same boss twice in a day, or one within 160 blocks of another. An unbeaten boss leaves after a day. None come on the first day of a world.
 
 ## Making a boss
 

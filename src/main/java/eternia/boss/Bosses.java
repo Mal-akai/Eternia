@@ -88,7 +88,7 @@ public final class Bosses {
     }
 
     public static void register(IEventBus bus) {
-        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen(); BossArmour.listen(); Spoils.register(bus);
+        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen(); Ladder.listen(); BossArmour.listen(); Spoils.register(bus);
         ENTITIES.register(bus); ITEMS.register(bus);
         TABS.register("bosses", () -> net.minecraft.world.item.CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.bosses")).icon(() -> new ItemStack(MOBILE_HOME.get()))
             .displayItems((params, out) -> { out.accept(MOBILE_HOME.get()); BossSpec.each(b -> b.items.forEach(i -> out.accept(i.get()))); }).build());
@@ -99,37 +99,57 @@ public final class Bosses {
             BossSpec.PROPS.values().forEach(p -> e.put(p.type().get(), Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 20).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1).build()));
             e.put(VACANCY.get(), Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, Vacancy.SOLID).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1).build());
         });
-        NeoForge.EVENT_BUS.addListener(Bosses::tick); NeoForge.EVENT_BUS.addListener(Bosses::commands);
+        NeoForge.EVENT_BUS.addListener(Bosses::tick); NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> LOOKING.clear()); NeoForge.EVENT_BUS.addListener(Bosses::commands);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) BossClient.install(bus);
     }
 
     // ---- being found ------------------------------------------------------------------------------------------
     /** A world this young is left alone; ticks between tries, one in so many of them works, ticks before the same player meets another, distances. */
     static final long YOUNG = 24000, TRY = 1200, AGAIN = 24000; static final int ONE_IN = 4, HUNTED = 2, NEAR = 20, FAR = 52, HEARD = 96;
-    /** Ticks before the same player meets any other boss, and how near no second one turns up. */
-    static final long PAUSE = 12000; static final int APART = 160;
+    /** Ticks before the same player, or anybody who was near, meets any other boss, and how near no second one turns up. */
+    static final long PAUSE = 24000; static final int APART = 160;
     private static final String NEXT = "eternia_rentfree_next", ANY = "eternia_boss_next";
 
     /** Everything that counts as a boss here, Rentfree included. */
     public static boolean is(net.minecraft.world.entity.Entity e) { return e instanceof Boss || e instanceof Rentfree; }
 
     static void tick(LevelTickEvent.Post e) {
-        if (!(e.getLevel() instanceof ServerLevel w) || w.getGameTime() % TRY != 600) return;
+        if (!(e.getLevel() instanceof ServerLevel w)) return; look(w); if (w.getGameTime() % TRY != 600) return;
         if (w.getGameTime() < YOUNG || w.getDifficulty() == Difficulty.PEACEFUL) return;
         for (ServerPlayer p : List.copyOf(w.players())) if (p.isAlive() && !p.isSpectator() && w.getRandom().nextInt(hunted(w, p) ? HUNTED : ONE_IN) == 0 && free(w, p)) come(w, p);
     }
     /** Whether this player has a price of the Guild for a boss of this world: that one comes first and sooner. */
     private static boolean hunted(ServerLevel w, ServerPlayer p) { var b = BossSpec.ALL.get(eternia.hunt.Bounties.wanted(p)); return b != null && b.dimension == w.dimension(); }
-    private static boolean free(ServerLevel w, ServerPlayer p) { return w.getGameTime() >= p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(ANY, 0) && w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(APART, 96, APART), Bosses::is).isEmpty(); }
+    static boolean free(ServerLevel w, ServerPlayer p) { return w.getGameTime() + (hunted(w, p) ? PAUSE / 2 : 0) >= p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(ANY, 0) && w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(APART, 96, APART), Bosses::is).isEmpty(); }
     /** One of those that fit here turns up near this player, most often one near their own strength. */
     private static void come(ServerLevel w, ServerPlayer p) {
         var all = new java.util.ArrayList<BossSpec>(); BossSpec.each(b -> { if (b.place != null && b.dimension == w.dimension()) all.add(b); });
         if (w.dimension() == Level.OVERWORLD) all.add(null);          // Rentfree, who was here before there were specs
         int mine = Ladder.strength(p); var turn = new java.util.HashMap<BossSpec, Double>(); for (BossSpec b : all) turn.put(b, Ladder.order(b == null ? Ladder.RENTFREE : b.level(), mine, w.getRandom().nextDouble())); var hunt = BossSpec.ALL.get(eternia.hunt.Bounties.wanted(p)); if (hunt != null) turn.replace(hunt, -1.0); all.sort(java.util.Comparator.comparingDouble(turn::get));
-        for (BossSpec b : all) if (b == null ? meet(w, p) != null : meet(w, p, b) != null) return;
+        LOOKING.put(p.getUUID(), new Search(w, all.iterator()));
+    }
+    /** Looking for room for seventy bosses takes too long for one tick, so it goes on over the next ones. */
+    private record Search(ServerLevel in, java.util.Iterator<BossSpec> left) { }
+    private static final java.util.Map<java.util.UUID, Search> LOOKING = new java.util.HashMap<>(); private static final long BUDGET = 2_000_000;
+    private static void look(ServerLevel w) {
+        if (LOOKING.isEmpty()) return; long start = System.nanoTime();
+        for (var it = LOOKING.entrySet().iterator(); it.hasNext(); ) {
+            var x = it.next(); var s = x.getValue(); if (s.in != w) continue;
+            var p = w.getServer().getPlayerList().getPlayer(x.getKey()); boolean over = p == null || p.level() != w || !p.isAlive() || !free(w, p);   // a friend's search may have found one meanwhile
+            while (!over) {
+                if (!s.left.hasNext()) { over = true; break; }
+                BossSpec b = s.left.next(); over = b == null ? meet(w, p) != null : meet(w, p, b) != null;
+                if (System.nanoTime() - start > BUDGET) break;
+            }
+            if (over) it.remove(); if (System.nanoTime() - start > BUDGET) return;
+        }
     }
     private static void note(ServerPlayer p, String key, long until, ServerLevel w) {
-        var kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(key, until); kept.putLong(ANY, w.getGameTime() + PAUSE); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+        var kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(key, until); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept); pause(p, w);
+    }
+    /** Everybody near this player waits for the next boss: one for the whole group, otherwise every friend would bring the next as soon as the last is gone. */
+    static void pause(ServerPlayer p, ServerLevel w) {
+        for (ServerPlayer q : w.players()) if (q == p || q.distanceToSqr(p) < APART * APART) { var kept = q.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(ANY, w.getGameTime() + PAUSE); q.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept); }
     }
     /** Looks for a fitting place near this player and lets this boss turn up there. */
     static Boss meet(ServerLevel w, ServerPlayer p, BossSpec b) {
@@ -155,7 +175,7 @@ public final class Bosses {
         for (int i = 0; i < 40; i++) {
             double a = rng.nextDouble() * Math.PI * 2, r = NEAR + rng.nextDouble() * (FAR - NEAR);
             BlockPos at = top(w, p.blockPosition().offset((int) (Math.cos(a) * r), 0, (int) (Math.sin(a) * r)));
-            if (!w.isPositionEntityTicking(at) || !w.getBiome(at).is(Tags.Biomes.IS_BEACH) || Math.abs(at.getY() - p.getY()) > 24 || !fits(w, at)) continue;
+            if (!w.isPositionEntityTicking(at) || !eternia.world.Loaded.biome(w, at).is(Tags.Biomes.IS_BEACH) || Math.abs(at.getY() - p.getY()) > 24 || !fits(w, at)) continue;
             Rentfree c = arrive(w, Vec3.atBottomCenterOf(at)); if (c == null) return null;
             note(p, NEXT, now + AGAIN, w);
             for (var q : w.players()) if (q.position().distanceTo(c.position()) < HEARD)
