@@ -7,6 +7,16 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# A race wheel, and wood on every creation page — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Every White Room page** has the wood and parchment look of the gift page. On small windows a background and what it is good at share one line.
+- **Race wheel:** picking a body asks "Are you sure?". **Confirm** spins a wheel with the real odds (unchanged), and what it lands on is your race. The server keeps it (journal key `chosenBody`): no other body can be picked after, also not by reconnecting. Dragonkind has one race, so it shows the result without a spin.
+- **The free ability rerolls no longer roll the race again.** The paid race reroll does, and spins the wheel, in the White Room and in `/gifts`.
+- **The First Lesson page is gone,** with its one scroll. New characters start with their background's scroll. Trying their three starting skills still earns another scroll.
+- Launch test: "race wheel OK".
+
 # Every visual fits the thing it comes from — 2 Jan 2027
 
 Author: Claude. Requested by GOD, about a present standing in a pillar of lava: "this visual does not match the object at all, lets make sure all visuals make sense". Rules: [EFFECT_RULES.md](EFFECT_RULES.md).

@@ -132,6 +132,7 @@ grep -q "Eternia smoke: undead players OK" smoke-client.log || fail "undead play
 grep -q "natural ground OK" smoke-client.log || fail "quakes no longer know natural ground from built blocks" smoke-client.log
 grep -q "Eternia smoke: glory shop OK" smoke-client.log || fail "glory shop: $(grep -o "glory shop FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "gift themes OK" smoke-client.log || fail "the three abilities of a roll do not belong together" smoke-client.log
+grep -q "Eternia smoke: race wheel OK" smoke-client.log || fail "race wheel: $(grep -o "race wheel FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: race reroll OK" smoke-client.log || fail "the paid race reroll" smoke-client.log
 grep -q "Eternia smoke: backgrounds OK" smoke-client.log || fail "backgrounds: $(grep -o "backgrounds FAILED.*" smoke-client.log | head -1)" smoke-client.log
 grep -q "Eternia smoke: earning points OK" smoke-client.log || fail "earning points: $(grep -o "earning points FAILED.*" smoke-client.log | head -1)" smoke-client.log

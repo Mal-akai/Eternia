@@ -165,6 +165,7 @@ public final class Smoke {
             boolean pending = eternia.creation.Creation.pending(player);
             LOG.info("Eternia smoke: {}", eternia.creation.Creation.smokeRolls(player));
             LOG.info("Eternia smoke: {}", com.eternia.glory.shop.GloryShop.smoke(player));
+            LOG.info("Eternia smoke: {}", eternia.creation.Creation.smokeWheel(player));
             boolean rerolled = eternia.creation.Creation.reroll(player);
             String second = eternia.artisans.PlayerWord.key(player);
             eternia.artisans.PlayerPoints.journal(player).putInt("leaning", 50);   // an ordinary human, so no test depends on the roll

@@ -155,8 +155,46 @@ public final class Creation {
         TICKETS.put(p.getUUID(), new Ticket(ticket, !exchange, shown.stream().map(o -> o.id()).toList()));
         int coins = (int) Math.min(Integer.MAX_VALUE, com.eternia.glory.shop.Purse.total(p));
         PacketDistributor.sendToPlayer(p, new CreationOpen(names, desc, exchange ? 0 : rerollsLeft(p),
-            exchange ? eternia.race.Demon.shown(p) : eternia.race.Birth.offered(p), coins, ticket, exchange, notice, eternia.progress.GiftTheme.line(shown),
-            "demon:1:" + eternia.race.Demon.offered(p).id()));
+            exchange ? eternia.race.Demon.shown(p) : born(p), coins, ticket, exchange, notice, eternia.progress.GiftTheme.line(shown)));
+    }
+
+    /** Journal key: the body whose wheel this soul has spun. It can't pick another one after that. */
+    private static final String BODY = "chosenBody";
+    private static String body(ServerPlayer p) { return PlayerPoints.journal(p).getStringOr(BODY, ""); }
+
+    /** The race the wheel gave a soul that is still in the White Room, or nothing before it spins. */
+    private static String born(ServerPlayer p) {
+        return switch (body(p)) {
+            case "human" -> eternia.race.Birth.offered(p);
+            case "demon" -> "demon:1:" + eternia.race.Demon.offered(p).id();
+            default -> body(p);
+        };
+    }
+
+    /** Spins the wheel of a body (GOD/Noxys, 1 Jan 2027: "whatever it lands on is your race"). Once per soul. */
+    static boolean spin(ServerPlayer p, String kind) {
+        if (!pending(p) || !body(p).isEmpty() || FirstBreath.kind(kind) == null) return false;
+        PlayerPoints.journal(p).putString(BODY, kind);
+        PlayerPoints.save(p);
+        return true;
+    }
+
+    /** Launch test, before the test character is made: the wheel's answer stays, whatever is tried after it. */
+    public static String smokeWheel(ServerPlayer p) {
+        var bad = new StringBuilder();
+        for (var kind : FirstBreath.KINDS) {
+            if (!born(p).isEmpty()) bad.append(" a race before the spin");
+            if (spin(p, "nobody") || !spin(p, kind.id())) bad.append(" spin ").append(kind.id());
+            String born = born(p);
+            if (!eternia.race.Lineage.wheel(kind.id()).contains(eternia.race.Lineage.slice(born))) bad.append(" lands outside the wheel: ").append(born);
+            for (var other : FirstBreath.KINDS) if (spin(p, other.id())) bad.append(" a second spin as ").append(other.id());
+            String wrong = kind.id().equals("dragon") ? "human" : "dragon";
+            if (finish(p, 0, new FirstBreath.Seal(FirstBreath.kind(wrong), "warrior"))) return "race wheel FAILED: sealed as " + wrong + " after spinning " + kind.id();
+            if (!born.equals(born(p))) bad.append(" the race changed");
+            PlayerPoints.journal(p).remove(BODY);
+        }
+        PlayerPoints.save(p);
+        return bad.isEmpty() ? "race wheel OK" : "race wheel FAILED:" + bad;
     }
 
     static int rerollsLeft(ServerPlayer p) { return Math.max(0, REROLLS - PlayerPoints.journal(p).getIntOr("creationRerolls", 0)); }
@@ -232,18 +270,19 @@ public final class Creation {
     static String buyRace(ServerPlayer p) {
         boolean made = !pending(p);
         boolean demon = made && eternia.race.Demon.is(p);
+        if (!made && !body(p).equals("human") && !body(p).equals("demon")) return "{-Only humankind and demonkind can reroll. No coins spent.}";
         if (made && !demon && !eternia.race.Birth.humankind(eternia.race.Physiology.race(p))) return "{-Only demons and living humankind can reroll. No coins spent.}";
         if (!com.eternia.glory.shop.Purse.spend(p, RACE_PRICE)) return "{-Not enough God Coins.}";
-        var kind = demon || !made ? eternia.race.Demon.reroll(p) : null;
+        var kind = demon || body(p).equals("demon") ? eternia.race.Demon.reroll(p) : null;
         if (demon) {
             eternia.race.Demon.give(p, kind);
             eternia.progress.Progress.sync(p);
             return "{+You are now " + kind.named() + ".} Your tier stays.\n" + kind.power + "\n" + kind.shared();
         }
+        if (kind != null) return "{+You are now " + kind.named() + ".}";   // a demon still in the White Room
         String birth = eternia.race.Birth.again(p, made);
         if (made) eternia.progress.Progress.sync(p);
-        String result = (made ? "You are now " : "Choose Humankind and you are born ") + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + "." + (made ? "" : " Choose Demonkind and you are born " + kind.named() + ".");
-        if (made) Voice.SYSTEMUS.line(result).to(p);
+        String result = "You are now " + (birth.equals("human") ? "a human" : eternia.race.Birth.name(birth)) + ".";   // no message: the wheel is still turning
         return "{+" + result + "}" + (birth.equals("human") ? "" : "\n" + eternia.race.Birth.traits(birth));
     }
 
@@ -305,10 +344,11 @@ public final class Creation {
             } else open(p);
             return;
         }
+        if (c.action() == CreationChoice.SPIN) { spin(p, c.background()); open(p); return; }
         if (c.action() == CreationChoice.REROLL) { reroll(p); open(p); }
         else if (c.action() == CreationChoice.CONFIRM) {
             var seal = FirstBreath.decode(c.background(), rerollsLeft(p));
-            if (seal == null || !finish(p, c.ability(), seal)) open(p);
+            if (seal == null || !seal.kind().id().equals(body(p)) || !finish(p, c.ability(), seal)) open(p);
         }
     }
 
@@ -320,8 +360,6 @@ public final class Creation {
         if (hand.size() != 3) return false;
         d.putInt("creationRerolls", d.getIntOr("creationRerolls", 0) + 1);
         if (!GiftRolls.fixed(p)) PlayerWord.reroll(p);
-        eternia.race.Birth.reroll(p);
-        eternia.race.Demon.reroll(p);
         GiftRolls.save(p, hand, 0);
         PlayerPoints.save(p);
         return true;
@@ -330,27 +368,28 @@ public final class Creation {
     /** Makes the character: validates the choices, saves them once, and gives the background's gifts. */
     public static boolean complete(ServerPlayer p, int ability, String backgroundId) {
         var human = FirstBreath.KINDS.get(0);
-        return finish(p, ability, new FirstBreath.Seal(human, human.answers().get(0), backgroundId));
+        if (pending(p)) PlayerPoints.journal(p).remove(BODY);   // skipped: whatever was spun no longer counts
+        return finish(p, ability, new FirstBreath.Seal(human, backgroundId));
     }
 
     /** A child carries on where a parent's story ended: no wishes, but the parent's gift if it can still be had. */
     public static boolean inherit(ServerPlayer p, String race, String blood, String gift, String background) {
         if (!pending(p)) return false;
+        PlayerPoints.journal(p).remove(BODY);   // born, not spun
         eternia.race.Blood.give(p, race, blood);
         GiftRolls.save(p, List.of(), 0);
         var theirs = eternia.progress.Packages.resolve(gift);
         var hand = GiftRolls.draw(p, 0, GiftRolls.legal(p, theirs) ? List.of(theirs) : List.of());
         GiftRolls.save(p, hand, 0);
         var kind = FirstBreath.KINDS.stream().filter(x -> x.id().equals(race)).findFirst().orElse(FirstBreath.KINDS.get(0));
-        return finish(p, 0, new FirstBreath.Seal(kind, kind.answers().get(0), background));
+        return finish(p, 0, new FirstBreath.Seal(kind, background));
     }
 
     private static boolean finish(ServerPlayer p, int ability, FirstBreath.Seal seal) {
         if (!pending(p)) return false;
         var kind = seal.kind();
         String backgroundId = seal.memory();
-        if (!eternia.progress.Abilities.ALL.containsKey(kind.innate())
-            || !eternia.progress.Skills.universal().contains(seal.answer().scroll())) return false;
+        if (!eternia.progress.Abilities.ALL.containsKey(kind.innate()) || !body(p).isEmpty() && !body(p).equals(kind.id())) return false;
         var offers = GiftRolls.current(p);
         var bg = BACKGROUNDS.stream().filter(b -> b.id().equals(backgroundId)).findFirst().orElse(null);
         if (bg == null || ability < 0 || ability >= offers.size()) return false;
@@ -365,7 +404,7 @@ public final class Creation {
         d.putString("race", kind.id());
         String born = kind.id().equals("human") ? eternia.race.Birth.offered(p) : kind.id();
         if (kind.id().equals("human")) eternia.race.Birth.give(p, born);
-        d.putString("firstLesson", seal.answer().scroll());
+        d.remove(BODY);
         d.putInt("lessonMask", 0);
         PlayerPoints.settleGranted(p);
         d.putString("background", bg.id());
@@ -376,8 +415,9 @@ public final class Creation {
         PlayerPoints.learn(p, kind.innate());
         eternia.race.Physiology.grant(p);
         for (String spec : bg.items()) give(p, spec);
-        grantScroll(p, scroll(p, bg.book()));
-        grantScroll(p, seal.answer().scroll());
+        String scroll = scroll(p, bg.book());
+        d.putString("firstLesson", scroll);   // the scroll practice() waits for; the key is older than the rule
+        grantScroll(p, scroll);
         eternia.progress.Progress.autoSlot(p, gift);
         eternia.progress.Progress.autoSlot(p, kind.innate());
         if (kind.id().equals("demon")) eternia.race.Demon.give(p, eternia.race.Demon.offered(p));
@@ -387,11 +427,11 @@ public final class Creation {
         if (WhiteRoom.in(p)) WhiteRoom.back(p);
         eternia.progress.Progress.sync(p);
         Voice.SYSTEMUS.say("Your wishes are granted", "**" + (born.equals("demon") ? eternia.race.Demon.offered(p).full() : born.equals(kind.id()) ? kind.name() : eternia.race.Birth.title(born)) + "**, **" + bg.name() + "**, bearer of **" + pack.name() + "**. Your first skill is **" + eternia.progress.Abilities.ALL.get(gift).name() + "**. **Use it, and the others wake.**").to(p);
-        Voice.SYSTEMUS.say("First lesson", "Cast your **gift**, your **innate technique** and your **scroll skill** once each {+for a reward}. " + seal.answer().lesson()).to(p);
+        Voice.SYSTEMUS.say("Use your scroll", "Then cast your **gift**, your **innate technique** and your **scroll skill** once each {+for another scroll}.").to(p);
         return true;
     }
 
-    /** A non-blocking lesson in the actual world. Old saves without a lesson have no pending reward. */
+    /** A reward for trying the three skills a new soul starts with. Characters without a starting scroll have none pending. */
     public static void practice(ServerPlayer p, String cast) {
         var d = PlayerPoints.journal(p);
         int before = d.getIntOr("lessonMask", 0);
@@ -405,10 +445,10 @@ public final class Creation {
         PlayerPoints.save(p);
         if (after == 7) {
             grantScroll(p, reward);
-            Voice.SYSTEMUS.say("First lesson complete", "You earned a scroll of **" + eternia.progress.Abilities.ALL.get(reward).name() + "**. You may survive after all.").to(p);
+            Voice.SYSTEMUS.say("All 3 skills tried", "You earned a scroll of **" + eternia.progress.Abilities.ALL.get(reward).name() + "**. You may survive after all.").to(p);
         } else {
-            String next = (after & 1)==0 ? "Use your innate technique." : (after & 2)==0 ? "Cast your starting gift." : "Learn and cast your first lesson scroll.";
-            Voice.SYSTEMUS.say("First lesson: " + Integer.bitCount(after) + " of 3", next).to(p);
+            String next = (after & 1)==0 ? "Use your innate technique." : (after & 2)==0 ? "Cast your starting gift." : "Read your scroll and cast its skill.";
+            Voice.SYSTEMUS.say("Your first skills: " + Integer.bitCount(after) + " of 3", next).to(p);
         }
     }
 
