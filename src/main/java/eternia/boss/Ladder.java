@@ -69,7 +69,7 @@ public final class Ladder {
     }
     /** What a message about a boss ends with. */
     static String verdict(int level, ServerPlayer p) { int mine = strength(p); return " **Level " + level + "**, and you are about level " + mine + ". " + verdict(level, mine); }
-    static Component named(int level, Component name) { return Component.literal("Lv " + level + "  ").withColor(color(level)).append(name.copy().withColor(0xffffff)); }
+    static Component named(int level, Component name) { return Component.literal("Lv " + level + " ").withColor(color(level)).append(name.copy().withColor(0xffffff)); }
     private static int color(int level) { return level <= 10 ? 0x93dbb6 : level <= 30 ? 0x8ac6ff : level <= 55 ? 0xc9a0ff : level <= 80 ? 0xffce71 : 0xff7a6b; }
     /** Which bosses come near a player first: mostly those near their own level, now and then one far above. Smallest first. */
     static double order(int level, int mine, double roll) { int over = level - mine; return roll + (over > 30 ? .8 : over > 15 ? .5 : over < -30 ? .5 : 0); }
@@ -87,9 +87,38 @@ public final class Ladder {
     private static final String WINS = "eternia_boss_wins";
     static int wins(ServerPlayer p, String id) { return p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getCompoundOrEmpty(WINS).getIntOr(id, 0); }
     /** Pays everybody who fought it and is still near, however many they are. */
-    static void pay(ServerLevel w, LivingEntity boss, String id, String name, int level, java.util.Set<java.util.UUID> fighters) {
-        for (ServerPlayer p : List.copyOf(w.players())) if (fighters.contains(p.getUUID()) && !p.isSpectator() && p.distanceToSqr(boss) < 64 * 64) pay(p, id, name, level);
+    static void pay(ServerLevel w, LivingEntity boss, String id, String name, int level, java.util.Set<java.util.UUID> fighters, net.minecraft.world.damagesource.DamageSource last) {
+        var all = earned(w, boss, fighters); if (all.isEmpty()) return;
+        ServerPlayer hero = last.getEntity() instanceof ServerPlayer k && all.contains(k) ? k : all.getFirst();
+        for (ServerPlayer p : all) if (p.isAlive()) pay(p, id, name, level); else OWED.computeIfAbsent(p.getUUID(), u -> new ArrayList<>()).add(q -> pay(q, id, name, level));
+        for (ServerPlayer p : all) FELL.remove(p.getUUID());
+        // The world remembers the first who beat each boss, not every fight: there are many bosses, and they come back.
+        var others = all.stream().filter(p -> p != hero).map(p -> "**" + p.getGameProfile().name() + "**").toList(); String with = others.isEmpty() ? "" : " together with " + (others.size() == 1 ? others.getFirst() : String.join(", ", others.subList(0, others.size() - 1)) + " and " + others.getLast());
+        eternia.land.Chronicle.first(hero, "boss:" + id, "**" + hero.getGameProfile().name() + "** was the first to beat **" + name + "**, level " + level + with + ".", "beat " + name);
     }
+    /** How near a fighter has to be when a boss falls, and where and when those fell who can't be. */
+    static final double PAID = 64;
+    private record Grave(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> in, net.minecraft.world.phys.Vec3 at, long when) { }
+    private static final java.util.Map<java.util.UUID, Grave> FELL = new java.util.HashMap<>(); private static final long MOURNED = 6000;
+    private static final java.util.Map<java.util.UUID, List<java.util.function.Consumer<ServerPlayer>>> OWED = new java.util.HashMap<>();
+    /** Everybody who fought it and is near, or died near it in this fight: whoever falls has earned their part when the others win. */
+    static List<ServerPlayer> earned(ServerLevel w, LivingEntity boss, java.util.Set<java.util.UUID> fighters) {
+        var out = new ArrayList<ServerPlayer>();
+        for (ServerPlayer p : w.getServer().getPlayerList().getPlayers()) {
+            if (!fighters.contains(p.getUUID()) || p.isSpectator()) continue; var g = FELL.get(p.getUUID());
+            if (p.level() == w && p.distanceToSqr(boss) < PAID * PAID || g != null && g.in == w.dimension() && w.getGameTime() - g.when < MOURNED && g.at.distanceToSqr(boss.position()) < PAID * PAID) out.add(p);
+        }
+        return out;
+    }
+    static void listen() {
+        var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        bus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) FELL.put(p.getUUID(), new Grave(p.level().dimension(), p.position(), p.level().getGameTime())); });
+        // A prize given to the dead would lie where they fell.
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) settle(p); });
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p && p.isAlive()) settle(p); });
+        bus.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { FELL.clear(); OWED.clear(); });
+    }
+    static void settle(ServerPlayer p) { var all = OWED.remove(p.getUUID()); if (all != null) all.forEach(x -> x.accept(p)); }
     static void pay(ServerPlayer p, String id, String name, int level) {
         eternia.hunt.Bounties.beat(p, id);
         boolean first = wins(p, id) == 0; CompoundTag kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG), all = kept.getCompoundOrEmpty(WINS);
@@ -124,6 +153,15 @@ public final class Ladder {
             if (p.getInventory().countItem(com.eternia.glory.GloryMod.GOD_COIN.get()) != coins(40) || p.getInventory().countItem(Rewards.satchel(Rewards.Tier.EPIC).getItem()) != 1) bad.add("a first win gave no coins or satchel");
             pay(p, "test", "Test", 40); int two = PlayerPoints.naturalPoints(p) - had - one; if (two >= one / 2 || two <= 0) bad.add("a second win gave " + two);
             if (p.getInventory().countItem(com.eternia.glory.GloryMod.GOD_COIN.get()) != coins(40) || p.getInventory().countItem(Rewards.satchel(Rewards.Tier.RARE).getItem()) != 1) bad.add("a second win gave the wrong things");
+            // A group: who fell is paid on coming back, and a friend who is gone no longer makes the boss tougher.
+            var spec = BossSpec.ALL.get("hayfever"); var b = Bosses.arrive(w, p.position().add(4, 0, 0), spec); b.begin(Boss.NONE); b.provoke(p); var q = java.util.UUID.randomUUID(); var two2 = new java.util.HashSet<>(java.util.Set.of(p.getUUID(), q));
+            if (earned(w, b, two2).size() != 1) bad.add("who earned a prize near a boss");
+            p.snapTo(p.getX() + 500, p.getY(), p.getZ()); if (!earned(w, b, two2).isEmpty()) bad.add("somebody far away earned a prize");
+            FELL.put(p.getUUID(), new Grave(w.dimension(), b.position(), w.getGameTime())); if (earned(w, b, two2).size() != 1) bad.add("who fell in the fight earned nothing"); FELL.remove(p.getUUID());
+            int had2 = wins(p, "test"); OWED.computeIfAbsent(p.getUUID(), u -> new ArrayList<>()).add(x -> pay(x, "test", "Test", 40)); settle(p); settle(p); if (wins(p, "test") != had2 + 1) bad.add("what was owed was paid " + (wins(p, "test") - had2) + " times");
+            b.discard();
+            var friend = eternia.dev.Mock.join(w, "friend", p.getX() + 20, p.getY(), p.getZ());
+            try { boolean was = Bosses.free(w, friend); Bosses.pause(p, w); if (!was || Bosses.free(w, friend)) bad.add("every friend brings a boss of their own"); } finally { eternia.dev.Mock.leave(friend); }
         } finally { eternia.dev.Mock.leave(p); }
         return "boss ladder " + (bad.isEmpty() ? "OK: " + String.join(", ", steps()) : "FAILED: " + bad);
     }

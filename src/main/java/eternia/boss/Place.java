@@ -35,7 +35,7 @@ public interface Place {
             for (int i = 0; i < 40; i++) {
                 BlockPos at = around(p, r); if (!Loaded.column(w, at)) continue;
                 at = at.atY(w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()));
-                if (Math.abs(at.getY() - p.getY()) < 24 && where.test(w.getBiome(at)) && fits(boss, w, at) && Seasons.natural(w, at)) return at;
+                if (Math.abs(at.getY() - p.getY()) < 24 && where.test(Loaded.biome(w, at)) && fits(boss, w, at) && Seasons.natural(w, at)) return at;
             }
             return null;
         };
@@ -46,7 +46,7 @@ public interface Place {
             for (int i = 0; i < 60; i++) {
                 BlockPos at = around(p, r).atY(p.getBlockY() + r.nextInt(13) - 6); if (!Loaded.at(w, at)) continue;
                 double y = search(w, Vec3.atBottomCenterOf(at), 1, 12); if (Double.isNaN(y)) continue;
-                at = at.atY(Mth.floor(y + .01)); if (where.test(w.getBiome(at)) && fits(boss, w, at) && Seasons.natural(w, at)) return at;
+                at = at.atY(Mth.floor(y + .01)); if (where.test(Loaded.biome(w, at)) && fits(boss, w, at) && Seasons.natural(w, at)) return at;
             }
             return null;
         };
@@ -57,7 +57,7 @@ public interface Place {
             for (int i = 0; i < 40; i++) {
                 BlockPos at = around(p, r); if (!Loaded.column(w, at)) continue;
                 at = at.atY(w.getHeight(Heightmap.Types.MOTION_BLOCKING, at.getX(), at.getZ()) - 1);
-                if (Math.abs(at.getY() - p.getY()) > 24 || !where.test(w.getBiome(at))) continue;
+                if (Math.abs(at.getY() - p.getY()) > 24 || !where.test(Loaded.biome(w, at))) continue;
                 boolean wet = true; for (int d = 0; d < deep && wet; d++) for (int x = -2; x <= 2 && wet; x += 2) for (int z = -2; z <= 2 && wet; z += 2) { BlockPos q = at.offset(x, -d, z); wet = Loaded.at(w, q) && w.getFluidState(q).is(FluidTags.WATER); }
                 if (wet) return at;
             }

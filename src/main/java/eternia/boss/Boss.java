@@ -59,7 +59,7 @@ public abstract class Boss extends Monster implements Animated {
     /** What each further fighter adds to its health, and how many of them count. */
     public static final double COMPANY = .6; public static final int CROWD = 4;
     /** Ticks it stays angry, ticks of calm before it starts over, how far it follows, and how long it waits unbeaten. */
-    static final int GRUDGE = 600, FORGET = 200, SIGHT = 40; static final long STAYS = 24000L;
+    static final int GRUDGE = 600, FORGET = 200, SIGHT = 40, BESIDE = 12; static final long STAYS = 24000L;
 
     private static final EntityDataAccessor<Integer> MOVE = SynchedEntityData.defineId(Boss.class, EntityDataSerializers.INT);
     /** For subclasses: a number every client knows, such as a phase or how many shells are left. It picks nothing by itself. */
@@ -76,10 +76,12 @@ public abstract class Boss extends Monster implements Animated {
     private final List<Later> later = new ArrayList<>();
     private final List<Ring> rings = new ArrayList<>();
     private final Set<UUID> fighters = new HashSet<>();
+    /** When each fighter was last seen alive near it. Whoever falls is missed for {@link #GONE} ticks before the fight gets easier, and still gets paid. */
+    private final java.util.Map<UUID, Long> seen = new java.util.HashMap<>(); static final long GONE = 600;
     private final BossSpec spec; private final boolean even;
     private double crowd = 1, leash;
     private int moveTicks, moveLasts, angry, calm, graze, lost; private long born = -1;
-    private boolean saved, kept;
+    private boolean kept;
     /** Where it lives, and where it is walking while nobody fights it. */
     protected Vec3 den, goal;
     /** Ticks until it picks its next move. */
@@ -206,13 +208,22 @@ public abstract class Boss extends Monster implements Animated {
         if (by == this || by instanceof Boss || !fair(by) || !(level() instanceof ServerLevel w)) return;
         boolean first = angry <= 0 && getTarget() == null;
         angry = GRUDGE; setLastHurtByMob(by); if (getTarget() == null) setTarget(by);
-        if (by instanceof ServerPlayer && fighters.add(by.getUUID()) && fighters.size() > people()) gather(fighters.size());
+        if (by instanceof net.minecraft.world.entity.OwnableEntity pet && pet.getOwner() instanceof ServerPlayer p && p.level() == w && p.distanceToSqr(this) < SIGHT * SIGHT) joins(p);
+        if (by instanceof ServerPlayer p) joins(p);
         if (!first) return;
         for (ServerPlayer p : w.players()) if (p.distanceToSqr(this) < SIGHT * SIGHT) {
             p.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("Level " + rank() + ": " + spec.epithet).withStyle(ChatFormatting.GOLD)));
             p.connection.send(new ClientboundSetTitleTextPacket(Component.literal(spec.name.toUpperCase(java.util.Locale.ROOT)).withStyle(ChatFormatting.RED)));
         }
         begun(w, by);
+    }
+    private void joins(ServerPlayer p) { fighters.add(p.getUUID()); seen.put(p.getUUID(), p.level().getGameTime()); if (here(p.level()) > people()) gather(here(p.level())); }
+    /** How many fighters are here, or left so short a time ago that they may still come back. */
+    private int here(ServerLevel w) { int n = 0; for (UUID u : fighters) if (w.getGameTime() - seen.getOrDefault(u, 0L) < GONE) n++; return n; }
+    /** Fighters who are gone for good no longer make it tougher for those who stay. */
+    private void count(ServerLevel w) {
+        for (ServerPlayer p : w.players()) if (fighters.contains(p.getUUID()) && p.isAlive() && p.distanceToSqr(this) < Ladder.PAID * Ladder.PAID) seen.put(p.getUUID(), w.getGameTime());
+        int n = Math.min(CROWD, here(w)); if (n > 0 && n < people()) gather(n);
     }
     private int people() { return (int) Math.round((crowd - 1) / COMPANY) + 1; }
     /** More players, a tougher boss, also when a friend joins late. How hurt it is stays the same. */
@@ -228,7 +239,7 @@ public abstract class Boss extends Monster implements Animated {
         super.customServerAiStep(w);
         LOADED.add(this);
         if (born < 0) born = w.getGameTime();
-        if (!kept && saved && w.getGameTime() - born > STAYS && getTarget() == null) { discard(); return; }
+        if (!kept && w.getGameTime() - born > STAYS && getTarget() == null) { discard(); return; }
         if (den == null) den = position();
         setAirSupply(getMaxAirSupply());
         if (now() != NONE && ++moveTicks > moveLasts) { Move was = now(); begin(NONE); wait = (int) Math.round(rest() * Ladder.pause(rank())); ended(w, was); }
@@ -248,9 +259,11 @@ public abstract class Boss extends Monster implements Animated {
     /** How it turns up: out of the ground, unless a boss has another way. */
     protected void arriving(ServerLevel w, int k) { if (k < 24) { dust(w, position(), 12, getBbWidth() * .6); if (k % 4 == 0) playSound(w.getBlockState(BlockPos.containing(getX(), getY() - .5, getZ())).getSoundType().getBreakSound(), 2, .5f); } }
     private void choose(ServerLevel w) {
-        angry = Math.max(0, angry - 10); LivingEntity best = null; double near = SIGHT * SIGHT;
+        angry = Math.max(0, angry - 10); LivingEntity best = null; double near = SIGHT * SIGHT; if (!fighters.isEmpty()) count(w);
         if (angry > 0) {
-            for (ServerPlayer p : w.players()) if (wanted(p) && p.distanceToSqr(this) < near) { near = p.distanceToSqr(this); best = p; }
+            for (ServerPlayer p : w.players()) if (fighters.contains(p.getUUID()) && wanted(p) && p.distanceToSqr(this) < near) { near = p.distanceToSqr(this); best = p; }
+            // Whoever only looks on is left alone, unless nobody who fights is here and they stand right beside it.
+            if (best == null) { near = BESIDE * BESIDE; for (ServerPlayer p : w.players()) if (wanted(p) && p.distanceToSqr(this) < near) { near = p.distanceToSqr(this); best = p; } }
             if (best == null && wanted(getLastHurtByMob()) && getLastHurtByMob().distanceToSqr(this) < SIGHT * SIGHT) best = getLastHurtByMob();
             if (best != null && best.distanceToSqr(this) < 24 * 24) angry = GRUDGE;
         }
@@ -259,7 +272,7 @@ public abstract class Boss extends Monster implements Animated {
     }
     private boolean wanted(LivingEntity e) { return fair(e) && (leash <= 0 || den == null || e.position().distanceToSqr(den) < leash * leash); }
     /** Left alone, it mends itself, so a lost fight starts over. */
-    public void settle(ServerLevel w) { angry = 0; fighters.clear(); calm(); gather(1); setHealth(getMaxHealth()); clear(w); restart(w); }
+    public void settle(ServerLevel w) { angry = 0; fighters.clear(); seen.clear(); calm(); gather(1); setHealth(getMaxHealth()); clear(w); restart(w); }
     /** Forgets everything it has under way. */
     protected final void calm() { later.clear(); rings.clear(); }
     private void clear(ServerLevel w) { for (Prop p : props(w)) p.discard(); }
@@ -403,9 +416,9 @@ public abstract class Boss extends Monster implements Animated {
     }
 
     // ---- the end ----------------------------------------------------------------------------------------------
-    @Override public void die(DamageSource source) { boolean was = dead; super.die(source); if (!was && dead && level() instanceof ServerLevel w) Ladder.pay(w, this, spec.id, spec.name, rank(), fighters); }
+    @Override public void die(DamageSource source) { boolean was = dead; super.die(source); if (!was && dead && level() instanceof ServerLevel w) Ladder.pay(w, this, spec.id, spec.name, rank(), fighters, source); }
     /** Its loot table once for everybody who fought, up to as many as made it tougher. */
-    @Override protected void dropFromLootTable(ServerLevel w, DamageSource source, boolean byPlayer) { for (int i = 0; i < Math.min(people(), CROWD); i++) super.dropFromLootTable(w, source, byPlayer); }
+    @Override protected void dropFromLootTable(ServerLevel w, DamageSource source, boolean byPlayer) { for (int i = 0; i < Mth.clamp(Ladder.earned(w, this, fighters).size(), 1, CROWD); i++) super.dropFromLootTable(w, source, byPlayer); }
     @Override protected void tickDeath() {
         deathTime++;
         if (!(level() instanceof ServerLevel w)) return;
@@ -427,7 +440,7 @@ public abstract class Boss extends Monster implements Animated {
         if (den != null) { out.putDouble("DenX", den.x); out.putDouble("DenY", den.y); out.putDouble("DenZ", den.z); }
     }
     @Override protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
-        super.readAdditionalSaveData(in); saved = true; crowd = in.getDoubleOr("Crowd", 1); born = in.getLongOr("Born", -1); leash = in.getDoubleOr("Leash", 0); kept = in.getBooleanOr("Kept", false);
+        super.readAdditionalSaveData(in); crowd = in.getDoubleOr("Crowd", 1); born = in.getLongOr("Born", -1); leash = in.getDoubleOr("Leash", 0); kept = in.getBooleanOr("Kept", false);
         double x = in.getDoubleOr("DenX", Double.NaN); if (!Double.isNaN(x)) den = new Vec3(x, in.getDoubleOr("DenY", 0), in.getDoubleOr("DenZ", 0));
     }
 }

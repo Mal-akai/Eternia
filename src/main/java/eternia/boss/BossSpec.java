@@ -51,6 +51,8 @@ public final class BossSpec {
     /** {@code name} is what people call it, {@code epithet} what stands under the name when the fight begins. */
     public static BossSpec of(String id, String name, String epithet) { var s = new BossSpec(id, name, epithet); if (ALL.put(id, s) != null) throw new IllegalStateException("two bosses called " + id); return s; }
     static BossSpec of(EntityType<?> type) { var s = ALL.get(BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath()); if (s == null) throw new IllegalStateException("no spec for " + type); return s; }
+    /** The level of the boss with this id, Rentfree included. */
+    public static int levelOf(String id) { var s = ALL.get(id); return s == null ? Ladder.RENTFREE : s.level(); }
     public static java.util.Collection<BossSpec> all() { return java.util.Collections.unmodifiableCollection(ALL.values()); }
 
     /** The class of the boss, and how wide and high it is in blocks. */

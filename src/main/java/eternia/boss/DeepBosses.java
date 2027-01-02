@@ -47,7 +47,7 @@ final class DeepBosses {
                 double a = r.nextDouble() * Math.PI * 2, d = 14 + r.nextDouble() * 34; var at = net.minecraft.core.BlockPos.containing(p.getX() + Math.cos(a) * d, p.getY() + r.nextInt(25) - 12, p.getZ() + Math.sin(a) * d);
                 if (!eternia.world.Loaded.at(w, at) || !w.getBlockState(at).isAir()) continue;
                 double y = Place.search(w, net.minecraft.world.phys.Vec3.atBottomCenterOf(at), 1, 8); if (Double.isNaN(y)) continue;
-                at = at.atY(net.minecraft.util.Mth.floor(y + .01)); if (where.test(w.getBiome(at)) && Place.fits(boss, w, at) && eternia.world.Seasons.natural(w, at) && also.ok(w, p, at)) return at;
+                at = at.atY(net.minecraft.util.Mth.floor(y + .01)); if (where.test(eternia.world.Loaded.biome(w, at)) && Place.fits(boss, w, at) && eternia.world.Seasons.natural(w, at) && also.ok(w, p, at)) return at;
             }
             return null;
         };

@@ -84,7 +84,7 @@ public final class Lands {
 
     private static void slain(ServerPlayer p, net.minecraft.world.entity.LivingEntity e) {
         boolean dragon = e instanceof eternia.dragonkind.InfernoDragon;
-        if (!dragon && !(e instanceof eternia.mythical.MythicalBeast) && !eternia.boss.Bosses.is(e)) return;
+        if (!dragon && !(e instanceof eternia.mythical.MythicalBeast)) return;   // bosses: Ladder.pay
         String what = e.getType().getDescription().getString(), n = p.getGameProfile().name();
         if (dragon) what = "a dragon, " + what;
         Chronicle.deed(p, "slain", "**" + n + "** defeated **" + what + "**.", "defeated " + what);
