@@ -1,4 +1,6 @@
 # Forged blade art — first batch
+> **Replaced on 2 Jan 2027:** both blades now use the art of `tools/metal_swords.py` in the bag and in the hand ([ART_STYLE.md](../ART_STYLE.md)). The 3D models and their generator are gone. Only the dragon handoff below still applies.
+
 
 Noxys asked to focus art efforts on actual models and textures rather than redesigning existing icons. See #19. These are original dimensional Minecraft-style asset prototypes for the two registered V0.10.2 blades.
 

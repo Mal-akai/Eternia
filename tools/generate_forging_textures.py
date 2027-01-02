@@ -55,5 +55,4 @@ def blade(name,p):
     d.polygon([(3,24),(6,25),(8,28),(5,30),(2,27)],fill="#d8b272")
     d.point((5,26),fill="#fff3c1")
     im.save(DEST/(name+".png"))
-blade("adamantite_blade",PALETTES["adamantite_ingot"])
-blade("hihiirokane_blade",PALETTES["hihiirokane_ingot"])
+# The adamantite and hihiirokane blades are drawn by metal_swords.py.

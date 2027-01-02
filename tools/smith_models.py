@@ -16,7 +16,7 @@ def box(x,y,z,w,h,d,tint=-1,texture='silver'):
 def strip(x,y,w,h,thick,tint,texture='silver'):
     box(x,y,8-thick/2,w,h,thick,tint,texture)
 tex={'silver':'minecraft:item/iron_ingot','rim':'minecraft:item/netherite_ingot','shine':'minecraft:item/quartz','particle':'minecraft:item/iron_ingot'}
-display=json.loads((root/'models/item/forging/hihiirokane_blade_held.json').read_text())['display']
+display=json.loads((root/'models/item/forged_sword.json').read_text())['display']
 display['gui']={'rotation':[0,0,-40],'translation':[0,-2,0],'scale':[.77,.77,.77]}
 tints=[{'type':'minecraft:custom_model_data','index':i,'default':col} for i,col in enumerate((0x6eece8,0x9676b6,0x423345))]
 for tool in ('sword','axe','pickaxe'):
@@ -60,7 +60,7 @@ for tool in ('sword','axe','pickaxe'):
     name='forged_'+tool
     save('models/item/'+name,{'textures':tex,'display':display,'elements':elements})
     save('items/'+name,{'model':{'type':'minecraft:model','model':'eternia:item/'+name,'tints':tints}})
-save('items/orichalcum_sword',{'model':{'type':'minecraft:model','model':'eternia:item/forged_sword','tints':tints}})
+# The ready-made Star Metal Sword is drawn by metal_swords.py.
 elements=[]
 for a,b,w,h,t in [(1,3,14,7,1),(2,4,12,7,0),(4,5,8,7,-1),(2,3,3,2,1),(8,5,3,2,0)]:
     strip(a,b,w,h,6+(a+b)*.2,t,'silver' if t>=0 else 'shine')

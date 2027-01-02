@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:item/handheld",
+  "parent": "eternia:item/slim_sword",
   "textures": {
     "layer0": "eternia:item/forging/hihiirokane_blade"
   }
