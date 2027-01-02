@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SNS",
+    " CN",
+    "B  "
+  ],
+  "key": {
+    "S": "eternia:sprinkled_stars",
+    "N": "eternia:night_pelt",
+    "C": "eternia:lost_nightcap",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:bear_necessities",
+    "count": 1
+  }
+}

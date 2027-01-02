@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  I",
+    "FD ",
+    "SF "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "F": "eternia:bandit_fur",
+    "D": "eternia:loaded_dice",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:five_finger_discount",
+    "count": 1
+  }
+}

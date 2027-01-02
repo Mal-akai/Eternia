@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:bottled_gust",
+    "S": "eternia:wind_ribbon",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:gustav_leggings",
+    "count": 1
+  }
+}

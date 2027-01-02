@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cracked_clapper",
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "eternia:belfry_fluff"
+  ],
+  "result": {
+    "id": "eternia:hush_puppy",
+    "count": 4
+  }
+}

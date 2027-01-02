@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " FI",
+    "TGF",
+    "ST "
+  ],
+  "key": {
+    "F": "eternia:postage_feather",
+    "I": "minecraft:gold_ingot",
+    "T": "eternia:red_tape",
+    "G": "eternia:golden_stamp",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:letter_opener",
+    "count": 1
+  }
+}

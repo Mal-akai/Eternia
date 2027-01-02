@@ -150,13 +150,15 @@ public final class DeathTest {
 
             stage = "a room that will not last"; var room = l.getServer().getLevel(eternia.progress.Sanctum.DIMENSION); pack(a);
             a.teleportTo(room, .5, 100, .5, Set.of(), 0, 0, true); a = die(a); body = Fallen.list(a).get(0);
-            check(body.getStringOr("dim", "").equals("minecraft:overworld") && Fallen.zone(body) == Zones.Zone.SAFE, "left in " + body.getStringOr("dim", "")); body.putInt("zone", 1); step(a, 25);
+            check(body.getStringOr("dim", "").equals("minecraft:overworld") && Fallen.zone(body) == Zones.Zone.SAFE, "left in " + body.getStringOr("dim", "")); body.putInt("zone", 1);
+            go(a, 4.5); step(a, 25);   // where somebody wakes up is random: on top of the body, they would take it
+            check(Fallen.list(a).contains(body), "took its own body from " + a.position());
             stage = "a friend"; a.teleportTo(l, AT.getX() + 300, AT.getY(), AT.getZ(), Set.of(), 0, 0, true);
             l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(AT), 1);
             // Bodies are only shown where things move, and the friend's chunk gets there a while after its entities are loaded: later on a slow computer.
             long since = System.nanoTime(); l.getServer().managedBlock(() -> l.isPositionEntityTicking(AT) || System.nanoTime() - since > 20_000_000_000L);
-            check(l.isPositionEntityTicking(AT), "the friend's chunk never woke up, friend at " + b.position()); step(a, 25);
-            check(!l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, new net.minecraft.world.phys.AABB(AT).inflate(8)).isEmpty(), "a friend beside it can't see the body while its owner is far away: friend at " + b.position() + ", body at " + Fallen.at(body) + ", awake " + l.isPositionEntityTicking(BlockPos.containing(Fallen.at(body))) + ", shown " + Fallen.show(a, l, body));
+            check(l.isPositionEntityTicking(AT), "the friend's chunk never woke up, friend at " + b.position()); String seen = Fallen.figures(a, l, body, b) + " | "; step(a, 25); seen += Fallen.figures(a, l, body, b);
+            check(!l.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, new net.minecraft.world.phys.AABB(AT).inflate(8)).isEmpty(), "a friend beside it can't see the body while its owner is far away: " + seen + "; friend at " + b.position() + ", body at " + Fallen.at(body) + ", awake " + l.isPositionEntityTicking(BlockPos.containing(Fallen.at(body))) + ", shown " + Fallen.show(a, l, body));
             check(eternia.progress.Abilities.foes(b, 24).stream().noneMatch(Fallen::figure), "a body counts as a foe");
             go(a, 4.5); Fallen.found(b, a, body); check(packed(a) && !Fallen.waiting(a), "the friend kept it");
 

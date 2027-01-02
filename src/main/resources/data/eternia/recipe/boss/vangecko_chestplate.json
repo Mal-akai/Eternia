@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:gecko_skin",
+    "S": "eternia:unsold_painting",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:vangecko_chestplate",
+    "count": 1
+  }
+}

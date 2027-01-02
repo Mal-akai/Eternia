@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " MM",
+    "PKM",
+    "SP "
+  ],
+  "key": {
+    "M": "eternia:castle_marble",
+    "K": "eternia:missing_king",
+    "P": "eternia:captured_pawn",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:pawns_revenge",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:bell_bronze",
+    "S": "eternia:belfry_fluff",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "eternia:dingbat_chestplate",
+    "count": 1
+  }
+}

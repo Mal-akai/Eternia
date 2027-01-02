@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:wet_paint",
+    "minecraft:stick",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "minecraft:painting",
+    "count": 4
+  }
+}
