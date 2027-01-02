@@ -10,6 +10,14 @@ Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks
 
 For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
 
+# Even fights between the races — 2 Jan 2027
+
+Author: Claude. The target and all numbers are Claude's, not confirmed by GOD. Details: [DRAGONKIND.md](DRAGONKIND.md) and [BEASTKIND.md](BEASTKIND.md), "How strong each birth is".
+
+- **Dragonkind and Beastkind births now stay within about 25% of a human** in test fights with iron gear; only the rare 1% births may be stronger. The halfling (133%) stays as it is, because GOD called it perfect.
+- **Softer:** drake (+1 heart instead of +4), half-dragon (12 hearts instead of 13, thinner scales), sea serpent, bearfolk (3 more hearts), minotaur, lizardfolk and basilisk.
+- **What makes each one special stays:** the drake has the toughest hide of all, the bear the most hearts of Beastkind.
+
 # Races that feel alive — 2 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys: "keep working on fleshing out the races", "get creative we can always change or remove it later". Ideas and numbers are Claude's, not confirmed. Details: [HUMANKIND.md](HUMANKIND.md), [BEASTKIND.md](BEASTKIND.md), [DRAGONKIND.md](DRAGONKIND.md), [PEOPLE.md](PEOPLE.md).

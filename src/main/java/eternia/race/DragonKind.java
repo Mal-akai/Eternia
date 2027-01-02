@@ -30,13 +30,13 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
  * PROVISIONAL: the kinds are Claude's proposal (2 Jan 2027), and every number is a first playtest value.
  */
 public enum DragonKind {
-    PLAIN("Half-dragon", 0, 0xff146664, 5, 2, 6, 1, .12, 0, true, true, "**Thick scales, more health** and wings you learn to fly with", "",
+    PLAIN("Half-dragon", 0, 0xff146664, 3, 0, 4, .5, .12, 0, true, true, "**Thick scales, more health** and wings you learn to fly with", "",
         "dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_tail", DragonForm.ID),
-    DRAKE("Drake", 10, 0xffa8552f, 6, 2, 8, 1, .15, 0, false, false, "**Toughest hide of all**, and a charge that runs foes down", "No wings",
+    DRAKE("Drake", 10, 0xffa8552f, 5, 2, 2, 0, .15, 0, false, false, "**Toughest hide of all**, and a charge that runs foes down", "No wings",
         "dragon_eye", "dragon_claw", "dragon_breath", "dragons_presence", "dragon_tail", "dragon_charge", DragonForm.ID),
     WYVERN("Wyvern", 10, 0xff6f9a4a, 2, 0, -2, .5, .05, .05, true, true, "**Flies from the first day**, and has a venomous tail", "No breath, and 1 heart fewer than a human",
         "dragon_eye", "dragon_claw", "dragon_wings", "dragons_presence", "dragon_venom", DragonForm.ID),
-    SERPENT("Sea serpent", 10, 0xff3d7fa6, 4, 1, 4, 1, .08, -.08, false, false, "**Breathes water**, swims fast, hits harder in it and drags foes under", "Slow on land, no wings",
+    SERPENT("Sea serpent", 10, 0xff3d7fa6, 3, 0, 4, .5, .08, -.08, false, false, "**Breathes water**, swims fast, hits harder in it and drags foes under", "Slow on land, no wings",
         "dragon_eye", "dragon_claw", "dragon_breath", "dragons_presence", "dragon_tail", "dragon_undertow", DragonForm.ID),
     KOBOLD("Kobold", 10, 0xffc79a45, 2, 0, -4, 0, -.35, .1, false, false, "**Small and quick**, digs fast, sets snares, and hits harder beside friends", "2 hearts fewer than a human, weaker in sunlight, no wings",
         "dragon_eye", "dragon_claw", "dragon_breath", "dragon_snare", DragonForm.ID),
@@ -46,7 +46,7 @@ public enum DragonKind {
         "dragon_eye", "dragon_claw", "dragon_breath", "dragons_presence", "dragon_tail", "dragon_heads", DragonForm.ID),
     LUNG("Lung", 1, 0xff57b5a8, 1, 0, 4, .5, .1, 0, false, true, "**Flies without wings** from the first day, and calls lightning", "Thin hide",
         "dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_storm", DragonForm.ID),
-    BASILISK("Basilisk", 1, 0xff8a8f5a, 6, 3, 4, 1, .1, -.05, false, false, "**A stare that turns foes to stone** for a while", "A raised shield throws the stare back, no wings",
+    BASILISK("Basilisk", 1, 0xff8a8f5a, 4, 2, 4, 1, .1, -.05, false, false, "**A stare that turns foes to stone** for a while", "A raised shield throws the stare back, no wings",
         "dragon_eye", "dragon_claw", "dragon_breath", "dragons_presence", "dragon_tail", "dragon_gaze", DragonForm.ID);
 
     /** Journal keys: what they were born as, and the roll that waits in the White Room. */

@@ -9,7 +9,7 @@ GOD/Noxys, 2 Jan 2027: "anything animal should be beastkind which is the half an
 | **Werewolf** | Hits harder at night | Golden weapons hurt twice as much | **Beast Form**: 30 seconds bigger, faster, stronger | **Howl** |
 | **Merfolk** | **Breathes water**, swims fast, water heals | Dries out after 5 minutes on land | **Siren Song**: enemies forget you | **Breaking Wave** |
 | **Catfolk** | **Sees in the dark**, falls never hurt | 1 heart fewer, weaker hits while wet | **Pounce** | **Cat Scratch** |
-| **Bearfolk** | **4 more hearts**, heavy paws | Slow, hungry | **Bear Hug** | **Short Hibernation**: heals 40% |
+| **Bearfolk** | **3 more hearts**, heavy paws | Slow, hungry | **Bear Hug** | **Short Hibernation**: heals 40% |
 | **Hawkfolk** | **Flies from the first day** | 3 hearts fewer | **Hawk Wings** | **Talon Dive** |
 | **Foxfolk** | Small and quick | 2 hearts fewer | **Fox Fire** | **Foxy Double**: enemies go for your copy |
 | **Rabbitfolk** | **Fastest feet**, jumps 2 blocks, lucky | 3 hearts fewer | **Lucky Foot** | **Moon Hop** |
@@ -34,6 +34,23 @@ Every birth has one **knack**: no number in a fight, just something that makes y
 | **Foxfolk** | **Berry thief:** berry bushes don't scratch you and give 2 berries more | Farmer or greengrocer, 3 egg |
 | **Rabbitfolk** | **Light feet, sharp teeth:** you never trample a field, and carrots heal 2 hearts | Farmer or greengrocer, 6 carrot |
 | **Minotaur** | **Never lost:** sneak for 2 seconds underground and you know the way out | Farmer or greengrocer, 1 hay block |
+
+## How strong each birth is
+
+Claude compares the births in test fights: everybody in iron gear, counting health, protection, blows and the birth's own skill, with a human as 100%. **Aim: every common birth between 75% and 125%.** The 1% births may be a bit stronger.
+
+| Birth | Against a human |
+| --- | --- |
+| Minotaur | 124% |
+| Bearfolk | 123% |
+| Werewolf | 113% |
+| Catfolk | 105% |
+| Merfolk | 103% |
+| Foxfolk | 93% |
+| Rabbitfolk | 88% |
+| Hawkfolk | 82% |
+
+Flying, vanishing and healing tricks are not counted.
 
 ## For developers
 

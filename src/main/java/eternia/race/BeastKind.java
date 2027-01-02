@@ -51,11 +51,11 @@ public enum BeastKind {
     WEREWOLF("Werewolf", 0xff6c7078, 0, 2, 1, .05, .05, "**Turns into a beast at will**, and hits harder at night", "Golden weapons hurt twice as much", "beast_form", "beast_howl"),
     MERFOLK("Merfolk", 0xff3f9fa8, 0, 2, 0, 0, 0, "**Breathes water**, swims fast, and the water heals", "Dries out after 5 minutes without water or rain", "beast_song", "beast_wave"),
     CATFOLK("Catfolk", 0xffd98a3a, 0, -2, .5, -.08, .12, "**Sees in the dark**, and falls never hurt", "1 heart fewer than a human, weaker hits while wet", "beast_pounce", "beast_scratch"),
-    BEARFOLK("Bearfolk", 0xff7a5535, 2, 8, 1.5, .18, -.06, "**4 more hearts** and heavy paws", "Slow, and gets hungry faster", "beast_hug", "beast_rest"),
+    BEARFOLK("Bearfolk", 0xff7a5535, 0, 6, .5, .18, -.06, "**3 more hearts** and heavy paws", "Slow, and gets hungry faster", "beast_hug", "beast_rest"),
     HAWKFOLK("Hawkfolk", 0xffe3c04a, 0, -6, 0, 0, .05, "**Flies from the first day**, and strikes from the sky", "3 hearts fewer than a human", "beast_wings", "beast_dive"),
     FOXFOLK("Foxfolk", 0xffe0702c, 0, -4, 0, -.06, .1, "**Fox fire** that finds its foes, and a double to fool them", "2 hearts fewer than a human", "beast_foxfire", "beast_decoy"),
     RABBITFOLK("Rabbitfolk", 0xffc9b79a, 0, -6, 0, -.12, .2, "**Fastest feet of all**, jumps 2 blocks high, and is lucky", "3 hearts fewer than a human", "beast_kick", "beast_hop"),
-    MINOTAUR("Minotaur", 0xff8a3f2c, 2, 6, 2, .2, -.04, "**Hits 30% harder below half health**", "Arrows and other shots hurt a quarter more", "beast_gore", "beast_stomp");
+    MINOTAUR("Minotaur", 0xff8a3f2c, 0, 4, 1, .2, -.04, "**Hits 30% harder below half health**", "Arrows and other shots hurt a quarter more", "beast_gore", "beast_stomp");
 
     public static final String RACE = "beast";
     /** Journal keys: what they were born as, and the roll that waits in the White Room. */
