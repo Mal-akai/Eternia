@@ -20,6 +20,8 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
         boolean story;
         Look look = Look.of(0);
         long packed; int act, id;
+        /** How far a hand is up, from 0 to 1: a small movement with something they say, and a wave. Both begin and end at rest. */
+        float gesture, wave;
         boolean child;
         java.util.List<net.minecraft.util.FormattedCharSequence> bubble = java.util.List.of();
     }
@@ -95,12 +97,12 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
             rightArm.xRot = leftArm.xRot = -.62f; rightArm.zRot = -.05f; leftArm.zRot = .05f;
             if (gown) { skirt.xRot = -1.35f; skirt.zRot = 0; }
         } else if (s.act == Citizen.CHAT) {
-            // Both hands help to talk, never quite together.
-            rightArm.xRot = -.75f + Mth.sin(t * .19f) * .28f; rightArm.zRot = .1f + Mth.sin(t * .13f) * .16f;
-            leftArm.xRot = -.35f + Math.max(0, Mth.sin(t * .11f)) * -.55f; leftArm.zRot = -.1f - Mth.sin(t * .17f) * .1f;
-            head.xRot += Mth.sin(t * .23f) * .05f; head.zRot = Mth.sin(t * .09f) * .06f;
+            // They stand and talk. With some of their lines the free hand comes up once, no higher than the belt, and they nod.
+            leftArm.xRot -= s.gesture * .5f; leftArm.zRot -= s.gesture * .07f;
+            head.xRot += s.gesture * .09f;
         } else if (s.act == Citizen.WAVE) {
-            leftArm.xRot = -.25f; leftArm.zRot = -2.55f + Mth.sin(t * .55f) * .32f;
+            // A hand beside the head, for people they know.
+            leftArm.xRot = Mth.lerp(s.wave, leftArm.xRot, -.3f); leftArm.zRot = Mth.lerp(s.wave, leftArm.zRot, -2.2f + Mth.sin(t * .4f) * .14f);
         } else if (s.act >= eternia.combat.Spar.READY) spar(s, t);
     }
 }

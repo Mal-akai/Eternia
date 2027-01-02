@@ -51,6 +51,8 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
         s.packed = c.face(); s.look = Look.of(c.look()); s.act = c.act(); s.id = c.getId(); s.marks = c.marks();
         s.child = c.getScale() < .7f;
         String said = c.bubble();
+        float spoken = net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen open && open.with(c) ? open.spoken() : said.isEmpty() || (said.hashCode() & 1) == 0 ? -1 : c.tickCount - c.spokeAt + dt;
+        s.gesture = once(spoken - 4, 32); s.wave = Math.min(1, once(c.tickCount - c.actAt + dt, Citizen.WAVING) * 1.6f);
         s.bubble = said.isEmpty() || s.distanceToCameraSq > HEARD ? java.util.List.of() : getFont().split(Component.literal(said), WIDE);
         s.isDiscrete = true;
         if (net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen page) {
@@ -64,6 +66,8 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
         s.story = me != null && !panel && s.distanceToCameraSq < MARKED && !(net.minecraft.client.Minecraft.getInstance().gui.screen() instanceof TalkScreen) && (c.made().isEmpty() ? eternia.story.Story.targets(me).stream().anyMatch(id -> eternia.folk.StoryTalk.is(c, id)) : eternia.maker.Quests.marked(me, c.made()));
         if (!s.bubble.isEmpty()) s.nameTag = null;   // one thing at a time over their head
     }
+    /** From 0 to 1 and back in this many ticks, without a jerk at either end. */
+    private static float once(float age, int ticks) { return age <= 0 || age >= ticks ? 0 : (1 - net.minecraft.util.Mth.cos(age / ticks * net.minecraft.util.Mth.TWO_PI)) / 2; }
     /** Names from close by and never through a wall, or a street would be nothing but names. */
     @Override protected boolean shouldShowName(Citizen c, double far) { return far < NAMED && super.shouldShowName(c, far); }
     @Override public Identifier getTextureLocation(CitizenModel.State s) { return Wardrobe.skin(s.packed); }
