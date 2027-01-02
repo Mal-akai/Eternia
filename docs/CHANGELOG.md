@@ -1,3 +1,15 @@
+# A better race wheel — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks good". The look is Claude's, not confirmed.
+
+- **The wheel looks like a real one:** a wooden rim with brass studs that light up, a gem in the middle, and a pointer that **clicks past every stud**.
+- **While it spins**, the race under the pointer shows in **large letters**.
+- **When it stops**, your race lights up, the others go dark, and **your new race pops up big**. A race with a 1 or 2% chance gets its own sound.
+- **Skip:** a button for anyone who does not want to wait.
+- **Room for more races:** the list stays readable with up to 16 on one wheel. The odds are still the real odds.
+
+For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
+
 # Reply All: three bosses in a row — 2 Jan 2027
 
 Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. This challenge is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Reply All".

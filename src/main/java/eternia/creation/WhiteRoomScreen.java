@@ -5,10 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /** White Room wishes. The race wheel is spun once; only the final seal commits a character. */
@@ -62,96 +59,17 @@ public final class WhiteRoomScreen extends Screen {
     }
 
     // ---- The race wheel ----
-    private static final int SPIN_MS = 4200, TURNS = 5;
     /** The server was asked for a race and has not answered yet. */
     private boolean spinning;
-    private java.util.List<eternia.race.Lineage.Slice> wheel = java.util.List.of();
-    private eternia.race.Lineage.Slice won;
-    /** Where on the wheel it stops, from 0 to 1. The server chose the race; the place inside its part is only for show. */
-    private double stop;
-    private long started;
-    private int lastTick;
-
-    /** Shows the race the server gave. A body with a single race has nothing to spin for. */
-    private void turn() {
-        stage = WHEEL;
-        wheel = eternia.race.Lineage.wheel(FirstBreath.KINDS.get(lineage).id());
-        won = eternia.race.Lineage.slice(data.birth());
-        stop = (won.from() + won.percent() * (.02 + .96 * Math.random())) / 100;
-        started = System.currentTimeMillis() - (wheel.size() > 1 ? 0 : SPIN_MS);
-        lastTick = 0;
-    }
-    private boolean turning() { return stage == WHEEL && won != null; }
-    /** How far the wheel has gone, in turns: fast at first, easing into its stop. */
-    private double turned() {
-        double t = Math.clamp((System.currentTimeMillis() - started) / (double) SPIN_MS, 0, 1);
-        return (TURNS + stop) * (1 - Math.pow(1 - t, 3));
-    }
-    private static void sound(SoundEvent sound, float pitch) { Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch)); }
-
+    /** The last spin, or null. */
+    RaceWheel wheel;
+    /** Shows the race the server gave. */
+    private void turn() { turn(eternia.race.Lineage.wheel(FirstBreath.KINDS.get(lineage).id()), eternia.race.Lineage.slice(data.birth())); }
+    void turn(java.util.List<eternia.race.Lineage.Slice> parts, eternia.race.Lineage.Slice won) { stage = WHEEL; wheel = new RaceWheel(parts, won); }
+    private boolean turning() { return stage == WHEEL && wheel != null && wheel.turning(); }
     @Override public void tick() {
         super.tick();
-        if (!turning()) return;
-        int step = (int) (turned() * 24);
-        if (step != lastTick) { lastTick = step; sound(SoundEvents.UI_BUTTON_CLICK.value(), 1.6f); }
-        if (System.currentTimeMillis() - started >= SPIN_MS) { won = null; scroll = 0; sound(SoundEvents.PLAYER_LEVELUP, 1); }
-    }
-
-    /** What the pointer stands on now. */
-    private eternia.race.Lineage.Slice under(double at) {
-        double place = (at - Math.floor(at)) * 100;
-        for (var s : wheel) if (place < s.from() + s.percent()) return s;
-        return wheel.getLast();
-    }
-
-    /** Drawn in pixels of two, like the rest of the art. The wheel turns under a pointer that stands still at the top. */
-    private void wheel(GuiGraphicsExtractor g, int cx, int cy, int r) {
-        double at = turned();
-        for (int y = -r; y < r; y += 2) {
-            int from = -r, color = 0;
-            for (int x = -r; x <= r; x += 2) {
-                int c = x == r ? 0 : pixel(x + 1, y + 1, r, at);
-                if (c == color) continue;
-                if (color != 0) g.fill(cx + from, cy + y, cx + x, cy + y + 2, color);
-                from = x; color = c;
-            }
-        }
-        for (int i = 0; i < 5; i++) {
-            g.fill(cx - 10 + i * 2, cy - r - 8 + i * 4, cx + 10 - i * 2, cy - r - 4 + i * 4, 0xff2a1d18);
-            if (i < 4) g.fill(cx - 8 + i * 2, cy - r - 6 + i * 4, cx + 8 - i * 2, cy - r - 2 + i * 4, i == 0 ? 0xfffff0b8 : GOLD);
-        }
-    }
-    private int pixel(int x, int y, int r, double at) {
-        double d = Math.sqrt(x * x + y * y);
-        if (d > r) return 0;
-        if (d > r - 2) return 0xff2a1d18;
-        if (d > r - 6) return y < 0 ? 0xffe0a94e : 0xffa8743a;
-        if (d > r - 8 || d < 10 && d > 7) return 0xff2a1d18;
-        if (d <= 7) return y < 0 ? 0xffffe29a : 0xffbf9550;
-        double place = at + Math.atan2(x, -y) / (Math.PI * 2);
-        var slice = under(place);
-        // A dark line where one part ends and the next begins, unless the part is too thin to have one.
-        double edge = ((place - Math.floor(place)) * 100 - slice.from()) / 100 * Math.PI * 2 * d;
-        if (wheel.size() > 1 && slice.percent() > 2 && edge < 2) return 0xff2a1d18;
-        int c = slice.color() & 0xffffff;
-        return 0xff000000 | (d > r - 14 ? mix(c, 0, 50) : y < -r / 3 ? mix(c, 0xffffff, 26) : c);
-    }
-
-    /** The parts of the wheel with their odds, the one under the pointer marked. */
-    private void legend(GuiGraphicsExtractor g, int x, int y, int w) {
-        g.text(font, "The wheel picks your race...", x, y, INK, false);
-        var now = under(turned());
-        int row = wheel.size() > 7 ? 13 : 20, inset = (row - 10) / 2;
-        y += wheel.size() > 7 ? 13 : 18;
-        for (var s : wheel.stream().sorted((a, b) -> b.percent() - a.percent()).toList()) {
-            eternia.client.PaintedChoices.card(g, x, y, w, row > 13 ? row - 2 : row, true, s == now ? 2 : 0);
-            g.fill(x + 14, y + inset, x + 22, y + inset + 8, 0xff2a1d18);
-            g.fill(x + 15, y + inset + 1, x + 21, y + inset + 7, s.color());
-            String odds = s.percent() + "%";
-            g.text(font, s.name(), x + 28, y + inset, s == now ? GOLD : INK, false);
-            g.text(font, odds, x + w - 24 - font.width(odds), y + inset, s == now ? GOLD : INK, false);
-            y += row;
-        }
+        if (stage == WHEEL && wheel != null && wheel.tick()) scroll = 0;
     }
 
     @Override public boolean shouldCloseOnEsc() { return true; }
@@ -263,6 +181,9 @@ public final class WhiteRoomScreen extends Screen {
         if (dragon()) return "**YOU ARE A " + eternia.race.Lineage.subrace(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Lineage.dragon(race);
         return race.equals("human") ? "**YOU ARE A HUMAN**\n" : "**YOU ARE " + eternia.race.Birth.name(race).toUpperCase(java.util.Locale.ROOT) + "**\n" + eternia.race.Birth.traits(race) + "\n";
     }
+
+    /** The first line of {@link #born}, only the name. */
+    private String won() { return born().split("\n")[0].replace("**", "").replaceFirst("^YOU ARE (AN? )?", ""); }
 
     /** The question before the wheel, above everything there is to know about the body. */
     String confirm() {
@@ -392,12 +313,17 @@ public final class WhiteRoomScreen extends Screen {
         if (stage == WHEEL) {
             x = split() + 10;
             eternia.client.PaintedChoices.rail(g,l+2,head+2,split()-l-2,b-32-head);
-            int wide = split() - l - 2, high = b - 32 - head, size = (Math.min(wide, high - 8) / 2 - 8) / 2 * 2;
-            wheel(g, l + 2 + wide / 2, head + 6 + high / 2, size);
+            wheel.draw(g, l + 2, head + 2, split() - l - 2, b - 32 - head);
         }
-        int y = head + 10, room = (b - 34 - y) / 11;
-        var lines = font.split(eternia.text.Emphasis.PAPER.of(turning() ? "" : details()), r - x - 15);
-        if (turning()) legend(g, x, y, r - x - 15);
+        int y = head + 10, line = y;
+        String words = turning() ? "" : details();
+        if (stage == WHEEL && !turning()) {   // "YOU ARE ..." is drawn large instead
+            y += wheel.title(g, font, won(), x, y, r - x - 15); line = y;
+            words = words.substring(words.indexOf('\n') + 1);
+        }
+        int room = (b - 34 - y) / 11;
+        var lines = font.split(eternia.text.Emphasis.PAPER.of(words), r - x - 15);
+        if (turning()) wheel.legend(g, font, x, y, r - x - 15, b - 34);
         limit = Math.max(0, lines.size() - room);
         scroll = Math.clamp(scroll, 0, limit);
         for (int i = scroll; i < Math.min(lines.size(), scroll + room); i++) {
@@ -406,17 +332,17 @@ public final class WhiteRoomScreen extends Screen {
         }
         if (limit > 0) {
             int track = room * 11, thumb = Math.max(8, track * room / lines.size());
-            int start = head + 9 + scroll * (track - thumb) / limit;
-            g.fill(r - 7, head + 9, r - 5, head + 9 + track, 0xffc1d5d5);
+            int start = line - 1 + scroll * (track - thumb) / limit;
+            g.fill(r - 7, line - 1, r - 5, line - 1 + track, 0xffc1d5d5);
             g.fill(r - 7, start, r - 5, start + thumb, SEA);
         }
         eternia.client.PaintedChoices.rail(g,l+2,b-30,r-l-4,28);
         if (stage > 0 && stage != WHEEL) button(g, mx, my, l + 5, 52, data.exchange() && !replacing && (stage == GIFT || data.names().isEmpty()) ? "Close" : "Back", !waiting);
         if (stage == GIFT && !preview && !replacing)
             button(g, mx, my, l + 61, 104, "Reroll options", !waiting);
-        String next = stage == WHEEL ? turning() ? "Spinning..." : "Continue" : stage == REROLL ? (plan < 1 ? "Roll" : "Pay " + PRICES[plan] + " GC")
+        String next = stage == WHEEL ? turning() ? "Skip" : "Continue" : stage == REROLL ? (plan < 1 ? "Roll" : "Pay " + PRICES[plan] + " GC")
             : data.exchange() ? (replacing ? "Confirm" : "Replace...") : stage == SEAL ? "Enter Eternia" : stage == INTRO ? "Listen" : stage == BODY && lineage >= 0 && spun() < 0 ? "Confirm" : "Continue";
-        button(g, mx, my, r - 112, 107, next, stage == REROLL ? canBuy() : ready());
+        button(g, mx, my, r - 112, 107, next, stage == REROLL ? canBuy() : turning() || ready());
     }
 
     /** The bodies that were not chosen, once the wheel has spun. */
@@ -436,9 +362,10 @@ public final class WhiteRoomScreen extends Screen {
 
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         if (e.button() != InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(e, doubleClick);
-        if (waiting || turning() || doubleClick) return true;
+        if (waiting || doubleClick) return true;
         double x = e.x(), y = e.y();
         int l = left(), by = bottom() - 24;
+        if (turning()) { if (inside(x, y, l + panelW() - 112, by, 107, 18)) wheel.skip(); return true; }
         if (choosing()) for (int i = 0; i < count(); i++) {
             if (inside(x, y, l + 5, rowY(i), split() - l - 10, rowH() - 2)) {
                 if (shut(i)) return true;
