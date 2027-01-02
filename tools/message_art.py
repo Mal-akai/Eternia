@@ -293,6 +293,15 @@ def small():
             if (x in (87, 88)) and 4 <= y <= 10: a.put(x, y, tone('navy', 0))
     a.save('omen')
 
+def wing():
+    """The ends of Systemus's banner, 20x32 each, left and right: a blade of steel, a gem, and brass behind them."""
+    a = Art(20, 32)
+    a.heights(poly([(19.5, 3), (15, 5), (9, 11), (12, 16), (9, 21), (15, 27), (19.5, 29)], 1.6), 'brass', .5, .4)
+    a.heights(poly([(19.5, 8), (12, 11), (1, 16), (12, 21), (19.5, 24)], 2.4), 'steel', .5, .32)
+    for x in range(4, 13): a.put(x, 16, tone('steel', 1))
+    for x, y, ramp, t in gem('teal', 14, 16, 4): a.put(x, y, tone(ramp, t))
+    a.outline(0x050b17); both = Art(40, 32); both.a[:, :20] = a.a; both.a[:, 20:] = a.a[:, ::-1]; both.save('wing')
+
 # ---- crests, 32x32 ----
 def ball(cx, cy, rx, ry, h=1.0):
     def f(x, y):
@@ -430,6 +439,17 @@ def crests():
         for i, j, k in ((0, 0, 5), (1, 0, 6), (0, 1, 3), (1, 1, 4), (-1, 0, 2), (2, 0, 2), (0, -1, 1), (1, 2, 1)): c.put(x + i, 16 + j, tone('ember', k))
     c.outline(0x060408); c.save('crest_voice')
 
+    c = Art(32, 32)   # the world: the sun behind two peaks
+    for k in range(12):
+        t = k / 12 * math.tau; c.heights(line(16 + 9.5 * math.cos(t), 12 + 9.5 * math.sin(t), 16 + 11.6 * math.cos(t), 12 + 11.6 * math.sin(t), 1.0, .5), 'brass', .7, .3)
+    c.heights(ball(16, 12, 8, 8), 'brass', .62, .16)
+    c.heights(poly([(10, 29), (21, 12), (31, 29)], 3.0), 'slate', .5, .3); c.heights(poly([(1, 29), (11, 15), (21, 29)], 3.0), 'slate', .62, .3)
+    for top, x0, n in ((12, 21, 5), (15, 11, 4)):   # snow
+        for y in range(n):
+            for x in range(-y * 2 // 3 - 1, y * 2 // 3 + 2):
+                if c.solid(x0 + x, top + y) and not (y == n - 1 and x % 2): c.put(x0 + x, top + y, tone('steel', 6 if x < 1 else 5))
+    c.outline(0x0a0a12); c.save('crest_omen')
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    for f in (system, guild, story, folk, city, soul, danger, coin, science, staff, small, crests): f()
+    for f in (system, guild, story, folk, city, soul, danger, coin, science, staff, small, wing, crests): f()

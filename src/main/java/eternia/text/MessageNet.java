@@ -30,8 +30,12 @@ public final class MessageNet {
 
     static void send(ServerPlayer p, Voice.Say s) {
         if (heard != null) heard.accept(p, s);
+        SENT.merge(p.getUUID(), 1, Integer::sum);
         PacketDistributor.sendToPlayer(p, new Message(s.voice().ordinal(), s.sender(), s.title(), s.text(), s.face()));
     }
+    private static final java.util.Map<java.util.UUID, Integer> SENT = new java.util.HashMap<>();
+    /** How many messages this player got since the server started. */
+    public static int count(ServerPlayer p) { return SENT.getOrDefault(p.getUUID(), 0); }
     /** For the launch tests: hears everything that is said, or null. */
     public static java.util.function.BiConsumer<ServerPlayer, Voice.Say> heard;
 }

@@ -7,6 +7,13 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# Read old messages, and a banner for Systemus — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. [MESSAGES.md](MESSAGES.md).
+
+- **Press M to read old messages.** The last 300 are kept, newest first, also after you close the game. Click a sender on the left to see only theirs.
+- **Systemus speaks in a banner** at the top of the screen, no longer in a small box with everything else. It stands below boss bars.
+
 # Get married, have children, and play on as them — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
