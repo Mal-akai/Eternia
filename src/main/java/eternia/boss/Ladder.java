@@ -91,6 +91,7 @@ public final class Ladder {
         for (ServerPlayer p : List.copyOf(w.players())) if (fighters.contains(p.getUUID()) && !p.isSpectator() && p.distanceToSqr(boss) < 64 * 64) pay(p, id, name, level);
     }
     static void pay(ServerPlayer p, String id, String name, int level) {
+        eternia.hunt.Bounties.beat(p, id);
         boolean first = wins(p, id) == 0; CompoundTag kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG), all = kept.getCompoundOrEmpty(WINS);
         all.putInt(id, all.getIntOr(id, 0) + 1); kept.put(WINS, all); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
         var got = new ArrayList<String>(); String points = PlayerPoints.award(p, first ? points(level) : points(level) / 3); if (!points.isEmpty()) got.add(points);

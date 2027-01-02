@@ -343,6 +343,10 @@ public final class Progress {
         int level = Mastery.level(p, ability.id()), cost = cost(p, ability);
         boolean overcharge = eternia.magic.Magic.overcharge(p, ability.id());
         if (overcharge) cost *= 2;
+        // A piece of a boss in the other hand pays for a scroll spell and makes it stronger.
+        var fuel = eternia.magic.Magic.of(ability.id()) != null && !ability.id().equals(SpellPacts.ID) ? eternia.boss.Spoils.fuel(p) : net.minecraft.world.item.ItemStack.EMPTY;
+        int fire = fuel.isEmpty() ? 0 : eternia.boss.Spoils.fire(eternia.boss.Spoils.boss(fuel).level());
+        if (fire > 0) cost = 0;
         if (!canPay(p, ability, cost)) {
             p.sendOverlayMessage(Component.literal(switch (ability.fuel()) {
                 case STAMINA -> "Not enough Stamina";
@@ -362,7 +366,7 @@ public final class Progress {
             ability.fuel() == Ability.Fuel.STAMINA, aimedAt));
         eternia.word.SpecPowers.begin(p, ability.fuel() == Ability.Fuel.MANA);
         var build = Builds.begin(p, ability.id());
-        Might.begin(p, ability);
+        Might.begin(p, ability, fire / 100.0);
         boolean hit, fight = Mastery.fighting(p);
         eternia.race.Legends.casting(p);
         try { hit = pact ? SpellPacts.seal(p, signer) : Mastery.cast(p, ability); } finally { eternia.race.Legends.casting(null); eternia.word.SpecPowers.end(); Builds.end(); Might.end(); }
@@ -372,6 +376,11 @@ public final class Progress {
         // off or hit a tree. Only a refusal with a creature in sight (some other rule) stops it.
         if (!hit && eternia.power.Vfx.aimed(p, 24) != null) { p.sendOverlayMessage(Component.literal(ability.name() + " can't be used right now")); return; }
         pay(p, ability, cost);
+        if (fire > 0) {
+            p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of("**" + fuel.getHoverName().getString() + "** burned: {+no Mana, " + fire + "% stronger}"));
+            p.level().sendParticles(new net.minecraft.core.particles.ItemParticleOption(net.minecraft.core.particles.ParticleTypes.ITEM, net.minecraft.world.item.ItemStackTemplate.fromNonEmptyStack(fuel)), p.getX(), p.getY() + 1.1, p.getZ(), 14, .3, .3, .3, .08);
+            fuel.consume(1, p);
+        }
         if (ability.fuel() == Ability.Fuel.MANA) eternia.science.Jammer.cast(p);
         eternia.mythical.Pindrop.overhear(p);
         int rest = MasteryRules.cooldown(ability.cooldownTicks(), level, Buffs.percent(p, Buffs.Kind.READY));

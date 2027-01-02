@@ -135,6 +135,7 @@ public final class SettleTest {
             stage = "a storm and an earthquake"; int bare = peril(l, s, Perils.Kind.QUAKE); check(bare >= 20, "an earthquake broke " + bare + " blocks"); mend(l, s);
             int wind = peril(l, s, Perils.Kind.STORM); check(wind >= 8, "a storm broke " + wind + " blocks"); mend(l, s);
             stage = "raiders"; s.stage = 1; int raid = peril(l, s, Perils.Kind.RAID); check(raid >= 0 && s.book.size() >= 3, "the raid was not written down"); mend(l, s);
+            stage = "the Trophy Hall"; Trophies.test(l, p, q, s, mid); Settlers.assign(l, s);
             stage = "the six that protect"; s.stage = 2; int put = s.sites.size(); for (String id : new String[] {"arc", "ward", "engine", "circle", "glasshouse", "shrine"}) check(Desk.pitch(l, s, id), "no room for the " + id); mend(l, s);
             while (s.people.size() < 20) Life.arrive(l, s); Settlers.assign(l, s); for (var x : s.sites.subList(put, s.sites.size())) check(x.works() && Perils.staffed(s, x), "nobody works at the " + x.plan);
             int held = peril(l, s, Perils.Kind.QUAKE); check(held * 5 < bare, "protected, and still " + held + " of " + bare + " blocks broke"); mend(l, s);

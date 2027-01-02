@@ -32,9 +32,11 @@ public final class Might {
         NeoForge.EVENT_BUS.addListener((LivingHealEvent e) -> { if (now != null && exact == 0) e.setAmount((float) (e.getAmount() * joined(now.soul))); });
     }
 
-    static void begin(ServerPlayer p, Ability a) {
+    static void begin(ServerPlayer p, Ability a) { begin(p, a, 0); }
+    /** {@code burned} is what something burned with the cast adds to all of it: harm, healing and shields. */
+    static void begin(ServerPlayer p, Ability a, double burned) {
         now = plain ? null : new Cast(p, eternia.mythic.Mythic.is(a.id()) ? Scaling.rarity(PowerRarity.MYTHIC) : mine(p, a.id()) ? rarity(p) : 0,
-            (a.fuel() == Ability.Fuel.STAMINA ? strength(p) : 0) + Buffs.part(p, Buffs.Kind.SKILL), soul(p, a.fuel()), a.fuel() == Ability.Fuel.MANA);
+            (a.fuel() == Ability.Fuel.STAMINA ? strength(p) : 0) + Buffs.part(p, Buffs.Kind.SKILL), soul(p, a.fuel()) + burned, a.fuel() == Ability.Fuel.MANA);
     }
     /** A Word is the pinnacle: as strong as the highest rarity, with the whole soul behind it. */
     public static void word(ServerPlayer p) { now = plain ? null : new Cast(p, Scaling.rarity(PowerRarity.TRANSCENDENT), 0, soul(p), false); }

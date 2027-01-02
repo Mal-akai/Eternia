@@ -19,6 +19,10 @@ The existing half-dragon and half-demon race IDs are `dragon` and `demon`. Activ
 
 Hold Sneak while casting a Draconic spell to pay twice its mastery-adjusted cost. The enhanced cast multiplies base damage and durations by 1.5 and area reach by 1.4. Push strength scales by the square root of 1.5. Reinforcement drawbacks last longer too. If Mana is short the cast is refused. Release Sneak to cast normally.
 
+## Boss materials as fuel
+
+Hold a material from a boss in the **other hand** and cast a scroll spell: it burns one, the spell costs **no Mana** and is 20 to 80% stronger by the level of the boss. Pacts can't burn anything. The capacity requirement and the cooldown stay.
+
 ## Mutual Aid
 
 The caster aims at another living player within eight blocks and uses the bound key. The recipient sees the terms and a numbered offer in chat. Use `/eterniapact accept 1` or `/eterniapact decline 1`, substituting the displayed number. The caster can withdraw with `/eterniapact cancel`.

@@ -298,6 +298,26 @@
       "letter": "Six plates of slateback shell. The armourer says they will make a fine cuirass."
     },
     {
+      "id": "evidence_please",
+      "slot": "rare",
+      "kind": "deliver",
+      "name": "Evidence, please",
+      "item": "boss:material",
+      "count": 4,
+      "reward": "rare",
+      "letter": "Everybody says they fought a boss. Our clerk would like to hold something."
+    },
+    {
+      "id": "boss_museum",
+      "slot": "epic",
+      "kind": "deliver",
+      "name": "A loan for the museum",
+      "item": "boss:trophy",
+      "count": 1,
+      "reward": "legendary",
+      "letter": "The Guild opens a museum of bosses. So far it is one empty shelf and a guard."
+    },
+    {
       "id": "trophy_hall",
       "slot": "epic",
       "kind": "deliver",

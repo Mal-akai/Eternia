@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia_artisans:magic_ink",
+    {
+      "neoforge:ingredient_type": "eternia:boss_part",
+      "tier": 4
+    },
+    {
+      "neoforge:ingredient_type": "eternia:boss_part",
+      "tier": 4
+    }
+  ],
+  "result": {
+    "id": "eternia_artisans:legendary_magic_ink",
+    "count": 1
+  }
+}

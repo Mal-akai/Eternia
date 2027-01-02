@@ -112,10 +112,10 @@ final class DeepGear {
     private static boolean digging; static final int VEIN = 8;
     /** Seam Ripper: the ore you break takes up to eight more of its vein with it. */
     private static void vein(BreakBlockEvent e) {
-        if (digging || e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || p.isCreative() || p.isShiftKeyDown() || !p.getMainHandItem().is(DeepBosses.SEAM_RIPPER) || !e.getState().is(Tags.Blocks.ORES)) return;
+        if (digging || e.isCanceled() || !(e.getPlayer() instanceof ServerPlayer p) || p.isCreative() || p.isShiftKeyDown() || !Spoils.like(p.getMainHandItem(), DeepBosses.SEAM_RIPPER) || !e.getState().is(Tags.Blocks.ORES)) return;
         ServerLevel w = p.level(); var block = e.getState().getBlock(); Set<BlockPos> seen = new HashSet<>(Set.of(e.getPos())); var open = new ArrayDeque<>(List.of(e.getPos())); var vein = new ArrayList<BlockPos>();
         while (!open.isEmpty() && vein.size() < VEIN) { BlockPos at = open.poll(); for (BlockPos q : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) { BlockPos k = q.immutable(); if (vein.size() < VEIN && seen.add(k) && w.getBlockState(k).is(block)) { vein.add(k); open.add(k); } } }
-        digging = true; try { for (BlockPos q : vein) if (p.getMainHandItem().is(DeepBosses.SEAM_RIPPER)) p.gameMode.destroyBlock(q); } finally { digging = false; }
+        digging = true; try { for (BlockPos q : vein) if (Spoils.like(p.getMainHandItem(), DeepBosses.SEAM_RIPPER)) p.gameMode.destroyBlock(q); } finally { digging = false; }
     }
 
     // ---- Peekaboo ---------------------------------------------------------------------------------------------

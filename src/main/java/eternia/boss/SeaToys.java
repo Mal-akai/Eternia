@@ -157,8 +157,8 @@ final class SeaToys {
     // ---- worn, and in the hand ---------------------------------------------------------------------------------
     @SubscribeEvent static void blow(LivingIncomingDamageEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p) return; var hand = p.getMainHandItem(); LivingEntity foe = e.getEntity();
-        if (hand.is(SeaBosses.NEEDLE.get()) && p.level().getMaxLocalRawBrightness(BlockPos.containing(p.getEyePosition())) < 8) e.setAmount(e.getAmount() * (1 + DARKER));
-        if (hand.is(SeaBosses.BUCK_AXE.get()) && foe.getHealth() >= foe.getMaxHealth() * .5f) e.setAmount(e.getAmount() * 1.25f);
+        if (Spoils.like(hand, SeaBosses.NEEDLE) && p.level().getMaxLocalRawBrightness(BlockPos.containing(p.getEyePosition())) < 8) e.setAmount(e.getAmount() * (1 + DARKER));
+        if (Spoils.like(hand, SeaBosses.BUCK_AXE) && foe.getHealth() >= foe.getMaxHealth() * .5f) e.setAmount(e.getAmount() * 1.25f);
     }
     @SubscribeEvent static void tick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 0 || p.isSpectator()) return;

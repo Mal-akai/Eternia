@@ -37,7 +37,7 @@ final class Life {
             if (s.ruined) { if (second) ruin(l, s); continue; }
             boolean awake = players(l, s).stream().findAny().isPresent();
             if (Perils.now(s) == null) Crew.tick(l, s, awake ? 1 : 0);
-            if (second) { if (awake) { second(l, s); Perils.second(l, s); Guards.second(l, s); } Settlers.tend(l, s); Settlements.of(l).setDirty(); }
+            if (second) { if (awake) { second(l, s); Perils.second(l, s); Guards.second(l, s); } Settlers.tend(l, s); Trophies.show(l, s); Settlements.of(l).setDirty(); }
             if (now % 30 == 0) watch(l, s);
         }
     }
@@ -109,6 +109,7 @@ final class Life {
         if (all > 0 && good < 0 && s.count("tent") > 0) out.add(new Reason("People without a bed", Math.round(25f * good / all)));
         for (var k : Rules.KINDS.values()) if (k.mood() > 0) { int n = (int) Math.min(2, s.sites.stream().filter(x -> x.works() && x.plan.equals(k.id())).count()); if (n > 0) out.add(new Reason(k.title(), k.mood() * (n + 1) / 2)); }
         if (s.has(Stuff.FOOD) < 1) out.add(new Reason("Nothing to eat", -45));
+        if (Trophies.mood(s) > 0) out.add(new Reason("Trophies of beaten bosses", Trophies.mood(s)));
         if (s.proud > 0) out.add(new Reason("Proud of coming through", 8));
         if (s.harvest < 1) out.add(new Reason("The " + s.sky + " ruins the harvest", -5));
         double gone = s.damage();
