@@ -44,7 +44,7 @@ public final class BossSpec {
     float width = 2, height = 2.5f, shadow = 1.2f; boolean fireproof, glows = true;
     boolean swims;
     private int level; int color = 0xff7a3d;
-    ResourceKey<Level> dimension = Level.OVERWORLD; Place place; String title = "", words = "", lives = "", beat = "", where = "", about = "", prize = "", armour = "";
+    ResourceKey<Level> dimension = Level.OVERWORLD; Place place; String title = "", words = "", lives = "", beat = "", where = "", about = "", prize = "", armour = "", trick = "";
     final List<DeferredItem<? extends Item>> items = new ArrayList<>();
 
     private BossSpec(String id, String name, String epithet) { this.id = id; this.name = name; this.epithet = epithet; }
@@ -101,6 +101,8 @@ public final class BossSpec {
     public void armour(String joke, BossArmour.Trick trick) { armour = String.join(" ", trick.lines); BossArmour.make(this, joke, trick); }
     /** Harm that an item of this boss does as a plain number, written as for level 1 and raised to its own level. Put the result into the tooltip too. */
     public double gear(double harm) { return Math.round(harm * Ladder.power(level()) / Ladder.power(1)); }
+    /** What a forged tool does that carries the trophy of this boss, when that is no {@link #weapon}'s trick. */
+    public BossSpec trick(String does) { trick = does; return this; }
     /** An item tag under eternia:repairs/, for weapons and armour. Write its file with boss_kit's repairs=. */
     public static TagKey<Item> mends(String name) { return TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", "repairs/" + name)); }
     /** Something it sets down in the fight, {@link Boss#prop}: smashed after so many blows, however strong they are. */
@@ -114,9 +116,11 @@ public final class BossSpec {
             .add(Attributes.MOVEMENT_SPEED, .3).add(Attributes.FOLLOW_RANGE, Boss.SIGHT).add(Attributes.STEP_HEIGHT, 1.6);
     }
     static void each(Consumer<BossSpec> work) { ALL.values().forEach(work); }
+    /** Every item made for it. */
+    public List<Item> loot() { return items.stream().<Item>map(DeferredItem::get).toList(); }
     public double health() { return Ladder.health(level()); }
     public double attack() { return Ladder.attack(level()); }
     public String lives() { return lives; }
     /** The Codex page in one piece. */
-    public String page() { return "**Level " + level() + ". " + epithet + ".** Meant for **" + Ladder.meant(level()) + "**. " + about + "\n**How to beat it:** " + beat + "\n**Where to find it:** " + where + "\n**Prize:** " + prize + (armour.isEmpty() ? "" : "\n**Armour,** all four pieces: " + armour) + "\n**First win:** {+" + Ladder.points(level()) + " Physical and " + Ladder.points(level()) + " Magika Points}, {+" + Ladder.coins(level()) + " God Coin" + (Ladder.coins(level()) == 1 ? "" : "s") + "} and {+" + Ladder.satchel(level(), true).title() + " Satchel}. A third of the points after that."; }
+    public String page() { return "**Level " + level() + ". " + epithet + ".** Meant for **" + Ladder.meant(level()) + "**. " + about + "\n**How to beat it:** " + beat + "\n**Where to find it:** " + where + "\n**Prize:** " + prize + (armour.isEmpty() ? "" : "\n**Armour,** all four pieces: " + armour) + "\n**First win:** {+" + Ladder.points(level()) + " Physical and " + Ladder.points(level()) + " Magika Points}, {+" + Ladder.coins(level()) + " God Coin" + (Ladder.coins(level()) == 1 ? "" : "s") + "} and {+" + Ladder.satchel(level(), true).title() + " Satchel}. A third of the points after that.\n" + Spoils.page(this); }
 }

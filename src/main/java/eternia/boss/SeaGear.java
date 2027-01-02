@@ -243,7 +243,7 @@ public final class SeaGear {
         LivingEntity hurt = e.getEntity(); Entity by = e.getSource().getEntity();
         if (UNDER.contains(hurt.getUUID())) { e.setCanceled(true); return; }
         if (e.getSource().is(DamageTypeTags.IS_FREEZING) && hurt instanceof ServerPlayer p && scarfed(p)) { e.setCanceled(true); return; }
-        if (by instanceof ServerPlayer p && e.getSource().getDirectEntity() == p && p.getMainHandItem().is(SeaBosses.ICE_BREAKER.get()) && hurt.hasEffect(MobEffects.SLOWNESS)) e.setAmount(e.getAmount() * (1 + DEEPER));
+        if (by instanceof ServerPlayer p && e.getSource().getDirectEntity() == p && Spoils.like(p.getMainHandItem(), SeaBosses.ICE_BREAKER) && hurt.hasEffect(MobEffects.SLOWNESS)) e.setAmount(e.getAmount() * (1 + DEEPER));
         Plates v = PLATES.get(hurt.getUUID());
         if (v != null && v.left > 0 && by instanceof LivingEntity who && who != hurt && hurt instanceof ServerPlayer p && e.getAmount() > 1 && p.tickCount <= v.until && hurt.damageCooldownTime <= 10) {
             PLATES.put(p.getUUID(), new Plates(v.left - 1, v.until)); e.setAmount(e.getAmount() * (1 - STOPS)); who.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2));

@@ -68,6 +68,9 @@ public final class Settle {
             // The store pays to put it back, so a stranger can break it but not carry it off.
             else if (!p.isCreative() && Crew.mends(s, e.getPos(), e.getState())) { e.setCanceled(true); p.level().destroyBlock(e.getPos(), false, p); Wand.say(p, "This belongs to **" + s.name + "**. {-You get nothing for it.}"); }
         });
+        game.addListener((net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) -> {
+            if (e.getHand() == net.minecraft.world.InteractionHand.MAIN_HAND && e.getEntity() instanceof ServerPlayer p && p.level().dimension() == Level.OVERWORLD && !p.isSpectator() && Trophies.click(p, e.getPos(), e.getItemStack())) { e.setCanceled(true); e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS); }
+        });
         game.addListener(Settle::commands);
         TestMenu.add("World", "Found a settlement", "Plants a City Banner where you stand. Pick a flat, open place.", "settlement admin found", TestMenu.CLOSE);
         TestMenu.add("World", "Fill my City Store", "As much of everything as fits.", "settlement admin fill");
@@ -77,6 +80,7 @@ public final class Settle {
         TestMenu.add("World", "Raiders for my settlement", "They come in 10 seconds. It has to be a Village.", "settlement admin peril raid", TestMenu.CLOSE);
         TestMenu.add("World", "Earthquake for my settlement", "The ground shakes in 10 seconds.", "settlement admin peril quake", TestMenu.CLOSE);
         TestMenu.add("World", "Storm for my settlement", "Thunder in 10 seconds.", "settlement admin peril storm", TestMenu.CLOSE);
+        TestMenu.add("World", "Trophies for my settlement", "20 trophies of bosses. Build a Trophy Hall to see them.", "settlement admin trophies", TestMenu.CLOSE);
         TestMenu.add("World", "Let it fall to ruin", "Everyone leaves. Click the banner to claim it back.", "settlement admin ruin", TestMenu.CLOSE | TestMenu.CONFIRM);
     }
 
@@ -125,6 +129,7 @@ public final class Settle {
             .then(Commands.literal("grow").executes(c -> run(c, (p, l, s) -> { if (s.stage < Rules.STAGES.size() - 1) s.stage++; while (s.people.size() < Math.min(s.beds(), s.stage().people())) Life.arrive(l, s); Settlers.assign(l, s); return "**" + s.name + "** is a **" + s.stage().title() + "** now."; })))
             .then(Commands.literal("hurt").executes(c -> run(c, (p, l, s) -> { hurt(l, s, 10); return ""; })))
             .then(Commands.literal("peril").then(Commands.argument("kind", StringArgumentType.word()).executes(c -> run(c, (p, l, s) -> { for (var k : Perils.Kind.values()) if (k != Perils.Kind.HARVEST && k.name().equalsIgnoreCase(StringArgumentType.getString(c, "kind"))) { if (s.stage == 0) return "It has to be a **Village** first."; if (Perils.now(s) != null) return "One thing at a time."; Perils.announce(l, s, k); s.perilIn = 11; return ""; } return "raid, quake or storm."; }))))
+            .then(Commands.literal("trophies").executes(c -> run(c, (p, l, s) -> { int n = Trophies.fill(l, s, 20); return "**" + s.name + "** has **" + n + " trophies** now."; })))
             .then(Commands.literal("ruin").executes(c -> run(c, (p, l, s) -> { Life.fall(l, s); return ""; })))
             .then(Commands.literal("roll").executes(c -> run(c, (p, l, s) -> Settlers.roll(l, s))))
             .then(Commands.literal("plan").then(Commands.argument("building", StringArgumentType.word()).executes(c -> run(c, (p, l, s) -> { String id = StringArgumentType.getString(c, "building"); return !Plans.has(id) ? "No such plan." : Desk.pitch(l, s, id) ? "Planned." : "{-No room.}"; }))))

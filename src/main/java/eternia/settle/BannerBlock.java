@@ -40,6 +40,7 @@ final class BannerBlock extends Block {
         if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         var town = Settlements.at(p.level(), at, 8);
         if (town == null) return InteractionResult.CONSUME;
+        if (Trophies.give(p, town, p.getMainHandItem())) return InteractionResult.CONSUME;
         if (!banner && !p.isShiftKeyDown() && !town.ruined && town.friend(p.getUUID())) { int n = Desk.put(town, p.getMainHandItem()); if (n > 0) { Wand.say(p, "{+" + n + "} put in the City Store."); return InteractionResult.CONSUME; } }
         if (town.ruined || town.friend(p.getUUID())) Desk.open(p, town, banner || town.ruined ? "home" : "store");
         else Wand.say(p, "**" + town.name + "**, a " + town.stage().title().toLowerCase(java.util.Locale.ROOT) + " of **" + town.people.size() + "** led by **" + town.ownerName + "**");

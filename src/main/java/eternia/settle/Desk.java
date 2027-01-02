@@ -181,7 +181,7 @@ final class Desk {
             case "drop" -> {
                 var x = s.site(n); if (x == null) return "";
                 if (x.plan.equals("store")) return "The **City Store** has to stay.";
-                boolean new_ = !x.done && x.cursor == 0; Crew.drop(s, x); Settlers.assign(l, s);
+                boolean new_ = !x.done && x.cursor == 0; Trophies.clear(l, s, x); Crew.drop(s, x); Settlers.assign(l, s);
                 return new_ ? "Cancelled." : "Your people leave the **" + s.title(x.plan) + "** alone now. What stands stays standing.";
             }
             case "focus" -> { s.focus = k == s.focus ? null : k; return s.focus == null ? "Everyone works as usual." : "{+More " + s.focus.id() + "}, a little less of the rest."; }

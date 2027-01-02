@@ -166,7 +166,7 @@ final class Perils {
 
     private static boolean muster(ServerLevel l, Settlement s, Now n) {
         if (l.getDifficulty() == Difficulty.PEACEFUL) return false;
-        var r = l.getRandom(); int count = RAIDERS[s.stage]; BlockPos from = null;
+        var r = l.getRandom(); int count = Trophies.raiders(s, RAIDERS[s.stage]); BlockPos from = null;
         for (int i = 0; i < 12 && from == null; i++) {
             double a = (s.side - 1 + (i + 1) / 2 * (i % 2 == 0 ? 1 : -1) * .35) * Math.PI / 2, d = Math.min(s.stage().radius(), 56) - i;
             var p = s.banner.offset((int) (Math.cos(a) * d), 0, (int) (Math.sin(a) * d));
