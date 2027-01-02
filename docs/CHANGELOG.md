@@ -10,6 +10,12 @@ Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks
 
 For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
 
+# A rare server crash — 2 Jan 2027
+
+Author: Claude. Seen once in the launch tests, details in [SERVER_SETUP.md](SERVER_SETUP.md).
+
+- **A rare crash while land is being let go** can no longer stop a server or a world of your own. If something causes it again, the game goes on and the log says what it was.
+
 # Reply All: three bosses in a row — 2 Jan 2027
 
 Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. This challenge is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Reply All".
