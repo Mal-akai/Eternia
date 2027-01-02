@@ -13,6 +13,14 @@ Author: Claude. Reported by GOD: "our planters arnt right the plants are floatin
 
 - **Plants in limestone planters and ceramic flower boxes now stand on the earth** instead of floating above it. Plants that were already placed are right too.
 
+# The people of the city move calmly — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "they wave there arms around when they talk for now reason".
+
+- **People stand still when they talk.** Now and then one hand comes up a little, with a nod.
+- **Only friends wave goodbye**, with a smaller wave. Strangers just say it.
+- **No more swinging books, bread and fishing rods at the air.** Only smiths, farmers, gardeners, sweepers and butchers use their tools.
+
 # Get married, have children, and play on as them — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
