@@ -110,7 +110,7 @@ public final class DeepTest {
     private static boolean use(ServerPlayer p, ServerLevel w, String id) { ItemStack s = new ItemStack(item(id)); return use(p, w, s); }
     private static boolean use(ServerPlayer p, ServerLevel w, ItemStack s) { p.setItemInHand(InteractionHand.MAIN_HAND, s); p.getCooldowns().removeCooldown(p.getCooldowns().getCooldownGroup(s)); return s.use(w, p, InteractionHand.MAIN_HAND).consumesAction(); }
     /** Its health is set after it joined, in case it woke up with a soul of its own. */
-    private static Mob dummy(ServerLevel w, Vec3 at) { Mob m = EntityTypes.HUSK.create(w, EntitySpawnReason.COMMAND); m.setNoAi(true); m.snapTo(at.x, at.y, at.z, 180, 0); m.setYHeadRot(180); w.addFreshEntity(m); m.getAttribute(Attributes.MAX_HEALTH).removeModifiers(); m.getAttribute(Attributes.MAX_HEALTH).setBaseValue(400); m.setHealth(400); return m; }
+    private static Mob dummy(ServerLevel w, Vec3 at) { Mob m = EntityTypes.HUSK.create(w, EntitySpawnReason.COMMAND); eternia.progress.Awakened.ordinary(m); m.setNoAi(true); m.snapTo(at.x, at.y, at.z, 180, 0); m.setYHeadRot(180); w.addFreshEntity(m); m.getAttribute(Attributes.MAX_HEALTH).removeModifiers(); m.getAttribute(Attributes.MAX_HEALTH).setBaseValue(400); m.setHealth(400); return m; }
     private static void items(ServerLevel w, BlockPos at, ServerPlayer p) {
         // Motherlode
         w.setBlock(at.offset(4, -2, 4), Blocks.DIAMOND_ORE.defaultBlockState(), 2); check(use(p, w, "nose_that_knows"), "the nose smells nothing"); check(w.getEntitiesOfClass(DeepGear.Glimpse.class, new AABB(at).inflate(30)).size() == 1, "the nose shows nothing"); w.setBlock(at.offset(4, -2, 4), Blocks.SMOOTH_STONE.defaultBlockState(), 2);
