@@ -85,6 +85,8 @@ public abstract class Boss extends Monster implements Animated {
     private boolean kept;
     /** Where it lives, and where it is walking while nobody fights it. */
     protected Vec3 den, goal;
+    /** Where it last had something under its feet, and how far it may fall from there before it comes back. */
+    private Vec3 stood; static final int FALLS = 12;
     /** Ticks until it picks its next move. */
     protected int wait = 20;
     /** How much more a blow does while it is stunned. */
@@ -252,6 +254,7 @@ public abstract class Boss extends Monster implements Animated {
         setAirSupply(getMaxAirSupply());
         if (now() != NONE && ++moveTicks > moveLasts) { Move was = now(); begin(NONE); wait = (int) Math.round(rest() * Ladder.pause(rank())); ended(w, was); }
         if (tickCount % 10 == 0) choose(w);
+        if (onGround() || isInLiquid()) stood = position(); else if (falling(w)) back(w);
         pending(w); always(w);
         boolean on = getTarget() != null || stunned(); setAggressive(on); life.setVisible(on); if (!on) gauge.setVisible(false);
         life.setProgress(Mth.clamp(share(), 0, 1)); life.setName(stunned() ? Component.literal("Stunned! Hit it now!") : Ladder.named(rank(), title()));
@@ -320,6 +323,10 @@ public abstract class Boss extends Monster implements Animated {
         }
         return false;
     }
+
+    /** It charged or was thrown over an edge, and there is nothing below for a long way: a ravine, or the End. */
+    private boolean falling(ServerLevel w) { return stood != null && !isNoGravity() && now() != ARRIVE && getDeltaMovement().y < 0 && getY() < stood.y - FALLS && Double.isNaN(Place.search(w, position(), 0, FALLS)); }
+    private void back(ServerLevel w) { setDeltaMovement(Vec3.ZERO); resetFallDistance(); teleportTo(stood.x, stood.y, stood.z); begin(ARRIVE, 24); }
 
     private void pending(ServerLevel w) {
         for (var it = List.copyOf(later).iterator(); it.hasNext(); ) { Later l = it.next(); if (l.at <= tickCount && later.remove(l)) l.what.run(); }

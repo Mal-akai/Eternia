@@ -28,6 +28,13 @@ Author: Claude. Requested by GOD, who picked the sword all of these are built on
 - **Nth Metal** is black like tree bark, with **gold light** running from the handle to the tip.
 - Swords you forge yourself at the anvil keep their old look for now.
 
+# Bosses no longer fall out of the fight — 2 Jan 2027
+
+Author: Claude. Found by a launch test that failed now and then.
+
+- A boss that charges **over an edge with no ground below** (a deep ravine, or the End) **comes back** to where it last stood. Before, it fell until the fight was lost, and in the End it fell into the void.
+- GitHub's launch check now goes red when a test of any boss fails.
+
 # Nine ways to be born Dragonkind — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "i want to add more humankind races and dragon kind races". The list and numbers are Claude's, not confirmed. Details: [DRAGONKIND.md](DRAGONKIND.md).
