@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:basilisk_scale",
+    "S": "eternia:giant_basil_leaf",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:basil_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "eternia:piece_of_the_hill",
+    "minecraft:cocoa_beans",
+    "minecraft:beetroot"
+  ],
+  "result": {
+    "id": "eternia:hill_of_beans",
+    "count": 3
+  }
+}

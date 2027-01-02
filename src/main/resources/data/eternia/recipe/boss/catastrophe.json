@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "TST",
+    " A "
+  ],
+  "key": {
+    "P": "eternia:sphinx_plush",
+    "T": "eternia:ancient_tale",
+    "S": "minecraft:diamond_sword",
+    "A": "eternia:the_right_answer"
+  },
+  "result": {
+    "id": "eternia:catastrophe",
+    "count": 1
+  }
+}

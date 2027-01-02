@@ -358,9 +358,9 @@ G.boss('web_developer', 'Web Developer', web_developer,
     [shaped('stack_trace', [' E', 'D ', 'S '], E='blind_eye', D='minecraft:diamond_block', S='debugged_silk'), shaped('hyperlink', ['SSS', 'SES', 'SHS'], S='debugged_silk', E='blind_eye', H='minecraft:tripwire_hook')],
     repairs={'debugged_silk': ['debugged_silk']})
 G.boss('head_count', 'Head Count', head_count,
-    items(three_heads=('Three Heads Are Better', 'hand'), headless_portrait=('Headless Portrait', 'trophy'), regrowing_scale=('Regrowing Scale', ''), knotted_neck=('Knotted Neck', ''), off_with_their_heads=('Off With Their Heads', 'axes'), hydra_jerky=('Hydra Jerky', '')),
-    [('three_heads', 1, 1), ('headless_portrait', 1, 1), ('regrowing_scale', 3, 6), ('knotted_neck', 2, 4), ('hydra_jerky', 2, 4), ('minecraft:magma_cream', 4, 10), ('minecraft:blaze_rod', 2, 6), ('minecraft:gold_ingot', 8, 18), ('minecraft:diamond', 3, 7), ('minecraft:ancient_debris', 1, 2), ('off_with_their_heads', 1, 1, .15)],
-    [shaped('off_with_their_heads', ['RRK', 'RS ', ' S '], R='regrowing_scale', K='knotted_neck', S='minecraft:blaze_rod'), shapeless('hydra_jerky', 'knotted_neck', 'minecraft:cooked_beef', 'minecraft:cooked_beef', 'minecraft:blaze_powder', count=3)],
+    items(three_heads=('Three Heads Are Better', 'hand'), headless_portrait=('Headless Portrait', 'trophy'), regrowing_scale=('Regrowing Scale', ''), knotted_neck=('Knotted Neck', ''), severance_package=('Severance Package', 'axes'), hydra_jerky=('Hydra Jerky', '')),
+    [('three_heads', 1, 1), ('headless_portrait', 1, 1), ('regrowing_scale', 3, 6), ('knotted_neck', 2, 4), ('hydra_jerky', 2, 4), ('minecraft:magma_cream', 4, 10), ('minecraft:blaze_rod', 2, 6), ('minecraft:gold_ingot', 8, 18), ('minecraft:diamond', 3, 7), ('minecraft:ancient_debris', 1, 2), ('severance_package', 1, 1, .15)],
+    [shaped('severance_package', ['RRK', 'RS ', ' S '], R='regrowing_scale', K='knotted_neck', S='minecraft:blaze_rod'), shapeless('hydra_jerky', 'knotted_neck', 'minecraft:cooked_beef', 'minecraft:cooked_beef', 'minecraft:blaze_powder', count=3)],
     repairs={'regrowing_scale': ['regrowing_scale']})
 G.boss('simon', 'Simon Glares', simon,
     items(because_i_said_so=('Because I Said So', 'hand'), simons_monocle=("Simon's Monocle", 'trophy'), glaring_lens=('Glaring Lens', ''), bossy_nerve=('Bossy Nerve', ''), what_did_i_say=('What Did I Say', 'swords'), megaphone=('Megaphone', '')),

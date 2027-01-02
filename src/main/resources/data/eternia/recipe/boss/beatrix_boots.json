@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:royal_fuzz",
+    "S": "eternia:royal_jelly"
+  },
+  "result": {
+    "id": "eternia:beatrix_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LJL",
+    " S ",
+    " W "
+  ],
+  "key": {
+    "L": "eternia:lions_share",
+    "J": "eternia:joint_agreement",
+    "S": "minecraft:diamond_sword",
+    "W": "eternia:scapegoat_wool"
+  },
+  "result": {
+    "id": "eternia:triple_threat",
+    "count": 1
+  }
+}

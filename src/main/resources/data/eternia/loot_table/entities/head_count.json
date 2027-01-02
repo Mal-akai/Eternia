@@ -176,7 +176,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "eternia:off_with_their_heads"
+          "name": "eternia:severance_package"
         }
       ],
       "condition": {

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:tarrasque_plate",
+    "S": "eternia:ungraded_paper"
+  },
+  "result": {
+    "id": "eternia:terry_boots",
+    "count": 1
+  }
+}

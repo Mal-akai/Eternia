@@ -263,7 +263,7 @@ final class DeepBosses {
     }
 
     // ---- the fourth wave --------------------------------------------------------------------------------------
-    static DeferredItem<? extends Item> OFF_WITH_THEIR_HEADS;
+    static DeferredItem<? extends Item> SEVERANCE_PACKAGE;
     private static void webDeveloper() {
         var b = BossSpec.of("web_developer", "Web Developer", "She Feels You Typing").level(75).body(WebDeveloper::new, 3.2f, 3.1f).color(0xff90c0)
             .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK), (w, p, at) -> at.getY() < 0), "A thread just moved", "**Something with eight legs and a cardigan** is knitting to the **{way}**. **Walk softly.**")
@@ -287,7 +287,7 @@ final class DeepBosses {
         b.special("three_heads", "You are not hearing voices. They are right there.", List.of("Use: for 8 seconds two heads bite along with", "every hit of yours, for 30% of it each.", "Every 45 seconds."), 900, DeepTopGear::heads);
         b.material("headless_portrait", Rarity.RARE, "A very good likeness, up to the neck.");
         b.material("regrowing_scale", Rarity.UNCOMMON, "Break it in half and you have two."); b.material("knotted_neck", Rarity.UNCOMMON, "They never could agree which way to go.");
-        OFF_WITH_THEIR_HEADS = b.weapon("off_with_their_heads", 1.05, 1700, Rarity.RARE, BossSpec.mends("regrowing_scale"), "All of them, please.", List.of("Full hits do 35% more to foes above", "three quarters of their health. A kill", "heals you by 10% of your health."), DeepTopGear::behead);
+        SEVERANCE_PACKAGE = b.weapon("severance_package", 1.05, 1700, Rarity.RARE, BossSpec.mends("regrowing_scale"), "All of them, please.", List.of("Full hits do 35% more to foes above", "three quarters of their health. A kill", "heals you by 10% of your health."), DeepTopGear::behead);
         b.item("hydra_jerky", p -> new BossItem(p, null, "Chew. It may chew back.", List.of("Regeneration II for 20 seconds", "and Absorption II for 2 minutes."), 0, false, null), () -> food(11, .9f, new MobEffectInstance(MobEffects.REGENERATION, 400, 1), new MobEffectInstance(MobEffects.ABSORPTION, 2400, 1)).rarity(Rarity.RARE));
     }
     private static void simon() {

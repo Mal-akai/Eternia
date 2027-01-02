@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "eternia:pointy_felt",
+    "minecraft:carrot",
+    "minecraft:beetroot"
+  ],
+  "result": {
+    "id": "eternia:gnome_grown_salad",
+    "count": 3
+  }
+}

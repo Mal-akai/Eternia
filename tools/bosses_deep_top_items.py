@@ -48,7 +48,7 @@ def regrowing_scale():                                          # broken, with t
 def knotted_neck():
     i = Icon().path([(2, 15), (4, 10), (10, 9.4), (12.4, 5.6), (9, 3), (5.4, 5.4), (7, 10), (12, 12.4), (14.4, 9.4)], 3.2, SCALE, t=.2, grain=.7); i.path([(4.4, 9.8), (9.8, 9.4)], 3.2, SCALE, t=.6, rim=False); i.path([(2.6, 14), (4.4, 11), (9, 10.6)], 1, BELLY, rim=False, cut=.35).path([(11.4, 5.4), (9, 4), (6.6, 5.6)], 1, BELLY, rim=False, cut=.35)
     return i.oval(12.4, 7.4, 15.8, 10.4, MOUTH, t=.6).oval(.6, 13.2, 4, 15.8, MOUTH, t=.5).dots(BONE[4], (14, 9), (2, 14)).dots(SCALE[5], (10, 2), (7, 8), (12, 4))
-def off_with_their_heads():
+def severance_package():
     i = Icon().path([(1.8, 15), (11, 3.4)], 2, WOOD); i.poly([(9.4, 1.6), (13, 4.6), (12, 8), (13.6, 12.6), (8.4, 10.4), (5.8, 6.4), (7.4, 4.6)], STEEL, t=.1); i.path([(13.2, 12), (8.6, 9.8), (6.2, 6.6)], 1, STEEL, t=1.9, rim=False, cut=.35); i.poly([(8.6, 2.4), (9.6, .4), (12.6, 1), (15.4, 3.4), (15, 6), (12.4, 5.4)], SCALE, t=.4)
     return i.dots(FIRE[3], (13, 3), (12, 2)).dots(BONE[4], (14, 5), (13, 6), (15, 5)).dots(GOLD[4], (2, 14), (4, 12), (5, 11)).dots(MOUTH[2], (8, 9), (10, 10)).dots(WHITE, (7, 8), (12, 11))
 def hydra_jerky():

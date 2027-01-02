@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:sun_petal",
+    "S": "eternia:toasted_seed",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:helia_helmet",
+    "count": 1
+  }
+}

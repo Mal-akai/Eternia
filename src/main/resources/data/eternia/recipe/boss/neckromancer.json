@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " MM",
+    " SM",
+    "HU "
+  ],
+  "key": {
+    "M": "eternia:night_mane",
+    "S": "minecraft:diamond_sword",
+    "H": "eternia:head_of_the_household",
+    "U": "eternia:unlucky_horseshoe"
+  },
+  "result": {
+    "id": "eternia:neckromancer",
+    "count": 1
+  }
+}

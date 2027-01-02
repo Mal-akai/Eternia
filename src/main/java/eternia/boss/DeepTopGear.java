@@ -34,7 +34,7 @@ final class DeepTopGear {
         });
         NeoForge.EVENT_BUS.addListener((LivingDeathEvent e) -> {
             WEB.remove(e.getEntity()); HEADS.remove(e.getEntity());
-            if (e.getSource().isDirect() && e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity() && p.isAlive() && DeepBosses.OFF_WITH_THEIR_HEADS.is(p.getMainHandItem().typeHolder())) { p.heal(p.getMaxHealth() * .1f); p.level().sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.6, p.getZ(), 5, .4, .3, .4, 0); }
+            if (e.getSource().isDirect() && e.getSource().getEntity() instanceof ServerPlayer p && p != e.getEntity() && p.isAlive() && DeepBosses.SEVERANCE_PACKAGE.is(p.getMainHandItem().typeHolder())) { p.heal(p.getMaxHealth() * .1f); p.level().sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.6, p.getZ(), 5, .4, .3, .4, 0); }
         });
     }
 
@@ -64,7 +64,7 @@ final class DeepTopGear {
     // ---- Head Count -------------------------------------------------------------------------------------------
     /** Three Heads Are Better: two more bite after every blow. */
     static boolean heads(ServerPlayer p, ServerLevel w, ItemStack stack) { HEADS.put(p, DeepGear.clock() + 160); DeepGear.sound(w, p, SoundEvents.ENDER_DRAGON_GROWL, .6f, 1.5f); w.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.6, p.getZ(), 20, .6, .4, .6, 0); return true; }
-    /** Off With Their Heads: best while they still feel fine. */
+    /** Severance Package: best while they still feel fine. */
     static void behead(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (full && foe.getHealth() > foe.getMaxHealth() * .75 && DeepGear.extra(p, w, foe, DeepestGear.part(p, .35), null)) { w.sendParticles(ParticleTypes.SWEEP_ATTACK, foe.getX(), foe.getEyeY(), foe.getZ(), 1, 0, 0, 0, 0); DeepGear.sound(w, foe, SoundEvents.PLAYER_ATTACK_CRIT, 1, .6f); } }
 
     // ---- Simon Glares -----------------------------------------------------------------------------------------

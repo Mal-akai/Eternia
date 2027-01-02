@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:hydra_vine",
+    "S": "eternia:two_for_one_bud"
+  },
+  "result": {
+    "id": "eternia:hydrangea_boots",
+    "count": 1
+  }
+}
