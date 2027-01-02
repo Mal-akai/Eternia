@@ -10,6 +10,14 @@ Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks
 
 For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
 
+# New pictures for drinks and hides — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: food and loot with a realistic look and real shading.
+
+- **17 drinks and remedies** have new pictures. Every drink has **its own bottle** and keeps its colour, so you can tell them apart at a glance.
+- **Two hides** look like real hides.
+- Based on "Unused Textures" by Malcolm Riley (CC BY 4.0), recoloured and reshaded by us: [CREDITS.md](CREDITS.md).
+
 # Roleplay: moods, hugs, chores, twins and a family tree — 2 Jan 2027
 
 Author: Claude. GOD/Noxys asked whether Roleplay has everything Minecraft Comes Alive has; these are the next parts of it. Names and numbers are Claude's, not confirmed. Details: [ROLEPLAY.md](ROLEPLAY.md).
