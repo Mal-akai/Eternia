@@ -66,7 +66,7 @@ final class Talk {
         var page = OPEN.remove(p.getUUID());
         if (page != null && page.with instanceof Citizen c) c.goodbye(p);
     }
-    static String you(ServerPlayer p) { return p.getGameProfile().name(); }
+    static String you(ServerPlayer p) { return eternia.look.Self.name(p); }
     private static void voice(AbstractVillager v, SoundEvent s) {
         float pitch = .85f + (v.getUUID().hashCode() & 63) / 160f + (v.getScale() < .8f ? .5f : 0);
         v.level().playSound(null, v.blockPosition(), s, SoundSource.NEUTRAL, .5f, pitch);
@@ -211,7 +211,7 @@ final class Talk {
 
     /** Adds points and, at a new level, what that brings. Returns the line to say. */
     private static String grown(ServerPlayer p, AbstractVillager v, Persona who, int n, String line) {
-        int level = Bonds.add(p, who.key(), n);
+        int level = Bonds.add(p, who.key(), n + (n > 0 && eternia.look.Trait.has(p, eternia.look.Trait.CHARMING) ? 1 : 0));
         if (v instanceof Villager w) w.getGossips().add(p.getUUID(), GossipType.MINOR_POSITIVE, 2);   // villagers have a memory of their own, which sets their prices
         ((ServerLevel) v.level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + v.getBbHeight() * .9, v.getZ(), 5, .3, .3, .3, 0);
         if (level < 0) return line;

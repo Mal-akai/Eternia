@@ -20,12 +20,20 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 /** Draws a citizen, and what they say in a bubble over their head. */
 final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.State, CitizenModel> {
-    private static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("eternia", "citizen"), "main");
+    static final ModelLayerLocation LAYER = new ModelLayerLocation(Identifier.fromNamespaceAndPath("eternia", "citizen"), "main");
     private static final int WIDE = 130, PAPER = 0xe8f4ead0, INK = 0xff3a2a1c;
     /** Bubbles are read from close by. */
     private static final double HEARD = 20 * 20, NAMED = 9 * 9, MARKED = 64 * 64;
 
-    CitizenRenderer(EntityRendererProvider.Context c) { super(c, new CitizenModel(c.bakeLayer(LAYER)), .45f); }
+    CitizenRenderer(EntityRendererProvider.Context c) {
+        super(c, new CitizenModel(c.bakeLayer(LAYER)), .45f);
+        addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<>(this) {   // eyes, hair and marks that shine in the dark
+            @Override public void submit(PoseStack pose, SubmitNodeCollector out, int light, CitizenModel.State s, float yRot, float xRot) {
+                var glow = s.isInvisible ? null : Wardrobe.glow(s.packed);
+                if (glow != null) out.order(1).submitModel(getParentModel(), s, pose, net.minecraft.client.renderer.rendertype.RenderTypes.eyes(glow), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, s.outlineColor);
+            }
+        });
+    }
 
     @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
     static final class Setup {
@@ -36,7 +44,7 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
     @Override public CitizenModel.State createRenderState() { return new CitizenModel.State(); }
     @Override public void extractRenderState(Citizen c, CitizenModel.State s, float dt) {
         super.extractRenderState(c, s, dt);
-        s.packed = c.look(); s.look = Look.of(s.packed); s.act = c.act(); s.id = c.getId();
+        s.packed = c.face(); s.look = Look.of(c.look()); s.act = c.act(); s.id = c.getId();
         s.child = c.getScale() < .7f;
         String said = c.bubble();
         s.bubble = said.isEmpty() || s.distanceToCameraSq > HEARD ? java.util.List.of() : getFont().split(Component.literal(said), WIDE);

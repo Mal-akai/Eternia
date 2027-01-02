@@ -164,7 +164,6 @@ public final class Progress {
     private static void action(ProgressAction a, IPayloadContext ctx) {
         if (!(ctx.player() instanceof ServerPlayer p)) return;
         switch (a.kind()) {
-            case ProgressAction.APPEARANCE -> eternia.race.RaceLook.choose(p, a.slot());
             case ProgressAction.BUY -> buy(p, a.id());
             case ProgressAction.CAST -> cast(p, a.slot());
             case ProgressAction.ASSIGN -> assign(p, a.id(), a.slot());

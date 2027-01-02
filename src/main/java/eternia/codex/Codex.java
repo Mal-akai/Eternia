@@ -189,7 +189,7 @@ public final class Codex extends Screen implements CharacterPanel.Host {
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
         if (motion.closing()) return true;
         if (inside(e.x(), e.y(), width - MARGIN - 92, MARGIN, 92, HEADER - 4)) {
-            Minecraft.getInstance().gui.setScreen(new AppearancePanel(this));
+            eternia.folk.client.MirrorScreen.open(this);
             return true;
         }
         for (int half = 0; half < HALVES.length; half++)

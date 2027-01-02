@@ -46,6 +46,7 @@ public final class RaceLook {
     public static void copy(ServerPlayer from, net.minecraft.world.entity.LivingEntity to) {
         to.setData(TYPE, from.getData(TYPE));
         to.setData(STYLE, from.getData(STYLE));
+        to.setData(eternia.look.Self.TYPE, eternia.look.Self.of(from));
         to.setData(DragonLook.TYPE, from.getData(DragonLook.TYPE));
         var demon = from.getData(DemonLook.TYPE);
         to.setData(DemonLook.TYPE, new DemonLook(demon.tier(), demon.kind(), false, -1));

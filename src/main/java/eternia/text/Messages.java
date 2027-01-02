@@ -319,7 +319,7 @@ public final class Messages {
     private static void emblem(GuiGraphicsExtractor g, Minecraft mc, Card c, int x, int y) {
         String[] f = c.face.split(":", 2);
         switch (f[0]) {
-            case "look" -> { niche(g, x, y); eternia.folk.client.Face.draw(g, Integer.parseInt(f[1]), x + 4, y + 4, 24); }
+            case "look" -> { niche(g, x, y); eternia.folk.client.Face.draw(g, Long.parseLong(f[1]), x + 4, y + 4, 24); }
             case "player" -> {
                 var info = mc.getConnection() == null ? null : mc.getConnection().getPlayerInfo(UUID.fromString(f[1]));
                 if (info == null) crest(g, "voice", x, y); else { niche(g, x, y); PlayerFaceExtractor.extractRenderState(g, info.getSkin(), x + 4, y + 4, 24); }

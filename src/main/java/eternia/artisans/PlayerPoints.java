@@ -297,7 +297,7 @@ public final class PlayerPoints {
         currency.setOrdinary(p.getUUID(),0);
         p.removeData(eternia.progress.Progress.SLOTTED);
         p.removeData(eternia.power.Power.VITALS); p.removeData(eternia.power.Power.RESISTANCES);
-        p.removeData(eternia.evolution.Evolution.PAST);
+        p.removeData(eternia.evolution.Evolution.PAST); eternia.look.Self.forget(p);
         eternia.guide.Guide.forget(p); eternia.codex.Discovery.forget(p); eternia.hunt.Bounties.forget(p); eternia.folk.Civic.forget(p); eternia.story.Story.forget(p); eternia.maker.Quests.forget(p);
         // Forget character-local Eternia flags, not other mods' data, operator tags or server permissions.
         var persistent=p.getPersistentData();

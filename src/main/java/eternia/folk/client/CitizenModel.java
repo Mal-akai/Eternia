@@ -18,7 +18,7 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
         /** The player's story waits at them. */
         boolean story;
         Look look = Look.of(0);
-        int packed, act, id;
+        long packed; int act, id;
         boolean child;
         java.util.List<net.minecraft.util.FormattedCharSequence> bubble = java.util.List.of();
     }
@@ -44,7 +44,7 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
         return LayerDefinition.create(mesh, 128, 64);
     }
 
-    private static boolean skirted(String suit) { return switch (suit) { case "gown", "healer", "scholar", "ballgown", "regal", "king", "robe" -> true; default -> false; }; }
+    static boolean skirted(String suit) { return switch (suit) { case "gown", "healer", "scholar", "ballgown", "regal", "king", "robe" -> true; default -> false; }; }
 
     /** Sparring: each move can be told apart at a glance, long before it lands. */
     private void spar(State s, float t) {
