@@ -28,6 +28,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 final class DeepBosses {
     private DeepBosses() {}
     static DeferredItem<? extends Item> SEAM_RIPPER, BOTTLED_TEMPER, YESTERDAYS_COLLAR;
+    static BossSpec.PropType POLE, WAX_PUDDLE, WAY_IN, WAY_OUT;
     static BossSpec.PropType HOLLOW, NIGHT_BELL, STALE_BOTTLE, PAWN;
     static DeferredHolder<EntityType<?>, EntityType<DejaVu.Echo>> ECHO;
     static DeferredHolder<EntityType<?>, EntityType<DeepGear.Glimpse>> GLIMPSE;
@@ -54,7 +55,7 @@ final class DeepBosses {
 
     /** Called before the registries close. */
     static void all() {
-        motherlode(); peekaboo(); hothead(); loanShark(); dejaVu(); secondOpinion(); soulMate(); florence(); escargone(); hangover(); smelvin(); hotPotato(); deadline(); checkmate(); webDeveloper(); headCount(); simon(); lostTrain(); piggyBank(); whiteDwarf(); DeepGear.register(); DeeperGear.register(); DeepestGear.register(); DeepTopGear.register(); DeepLastGear.register(); DeepArmour.all();
+        motherlode(); peekaboo(); hothead(); loanShark(); dejaVu(); secondOpinion(); soulMate(); florence(); escargone(); hangover(); smelvin(); hotPotato(); deadline(); checkmate(); webDeveloper(); headCount(); simon(); lostTrain(); piggyBank(); whiteDwarf(); minor(); knockKnock(); magnet(); waxPoetic(); loophole(); DeepGear.register(); DeeperGear.register(); DeepestGear.register(); DeepTopGear.register(); DeepLastGear.register(); DeepOddGear.register(); DeepArmour.all();
         ECHO = Bosses.ENTITIES.registerEntityType("deja_vu_echo", DejaVu.Echo::new, MobCategory.MISC, b -> b.sized(1.8f, 2.9f).noSave().noSummon().fireImmune().clientTrackingRange(8).updateInterval(1));
         GLIMPSE = Bosses.ENTITIES.registerEntityType("ore_glimpse", DeepGear.Glimpse::new, MobCategory.MISC, b -> b.noLootTable().sized(0, 0).noSave().noSummon().clientTrackingRange(4).updateInterval(20));
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) DeepClient.install(ModLoadingContext.get().getActiveContainer().getEventBus());
@@ -348,5 +349,70 @@ final class DeepBosses {
         b.material("beard_of_light", Rarity.UNCOMMON, "One hair is enough to read by."); b.material("dense_matter", Rarity.UNCOMMON, "A spoonful weighs as much as a house. This is two spoonfuls.");
         b.weapon("heavy_metal", 1.0, 1900, Rarity.RARE, BossSpec.mends("dense_matter"), "Best played loud.", List.of("Full hits pull foes within 5 blocks to the one", "you hit, and do 35% of a hit to them."), DeepLastGear::weigh);
         gadget(b, "pocket_moon", "Please put it back when you are done.", List.of("Use: jump 4 blocks high", "and fall slowly for 12 seconds.", "Every 30 seconds."), 600, DeepLastGear::moon);
+    }
+    private static void minor() {
+        var b = BossSpec.of("minor_inconvenience", "Minor Inconvenience", "Three Feet Tall").level(3).body(Minor::new, 1.3f, 2.6f).color(0xf4c438)
+            .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK), (w, p, at) -> at.getY() < 55 && !w.canSeeSky(at)), "Your torch went out", "**Something small** is giggling in the dark to the **{way}**. Bring **torches**.")
+            .codex("A kobold who works nights, and would like it to be night all day. It steals **torches**. Yours, mostly.",
+                "**It can't stand light.** Place a **torch** within 9 blocks of it: dazzled, it stands still for 5 seconds and takes 70% more damage. Then it squints for a while, and the next torch has to wait. In the dark your hits do 30% less. It blows torches out, and **every fourth hit** knocks one out of its bag, so you never run dry.",
+                "In caves below height 55.", "**Who Turned Off the Lights:** blinds foes near you, and you see in the dark.", "Caves below height 55");
+        b.special("lights_off", "It wasn't me.", List.of("Use: foes within 8 blocks are blind and 20% weaker", "for 4 seconds, and you see in the dark for 30.", "Every 30 seconds."), 600, DeepOddGear::dark);
+        b.material("employee_badge", Rarity.RARE, "Employee of the month. There is one employee.");
+        b.material("scuffed_scale", Rarity.UNCOMMON, "It has been through a lot. Mostly tunnels."); b.material("borrowed_wick", Rarity.UNCOMMON, "It meant to give it back.");
+        b.weapon("small_claims", 1.7, 700, Rarity.RARE, BossSpec.mends("scuffed_scale"), "This one is mine. And this one.", List.of("Full hits do 30% more to anyone", "who stands in the dark."), DeepOddGear::claim);
+        gadget(b, "lightbulb_moment", "You had one, once.", List.of("Use: see in the dark for 2 minutes. Foes within", "16 blocks glow for 10 seconds.", "Every minute."), 1200, DeepOddGear::idea);
+    }
+    private static void knockKnock() {
+        var b = BossSpec.of("knock_knock", "Knock Knock", "Who's There?").level(11).body(KnockKnock::new, 2.4f, 4.4f).color(0xcc7440)
+            .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK), (w, p, at) -> at.getY() < 45 && !w.canSeeSky(at)), "Somebody knocked", "**A door** stands in the cave to the **{way}**. There is **no house**.")
+            .codex("A door that leads nowhere. Something moved in behind it, and it has **very long arms**. Nobody has ever finished the joke.",
+                "Shut, the door stops 40% of every hit. After **three knocks** it opens, and the thing inside reaches for you. Now **right-click the door and slam it** on its fingers: stunned for 6 seconds. Too slow, and it pulls you in. Step aside when the whole door falls over, no guard stops that.",
+                "In caves below height 45.", "**Not Today:** for 3 seconds hits on you do 60% less, and throw the attacker back.", "Caves below height 45");
+        b.special("not_today", "We don't want any.", List.of("Use: for 3 seconds hits on you do 60% less,", "and whoever hits you by hand is thrown back.", "Every 20 seconds."), 400, DeepOddGear::shut);
+        b.material("brass_knocker", Rarity.RARE, "It still has an opinion about visitors.");
+        b.material("stubborn_oak", Rarity.UNCOMMON, "It refuses to be a table."); b.material("creaky_hinge", Rarity.UNCOMMON, "Oil does not help. It likes the noise.");
+        b.weapon("door_prize", 1.05, 900, Rarity.RARE, BossSpec.mends("stubborn_oak"), "Congratulations.", List.of("Knock, knock: every third full hit does", "75% more and throws the foe back."), DeepOddGear::prize);
+        b.item("back_door", p -> new BossItem(p, null, "Every wall has one, if you ask nicely.", List.of("Use before a wall: step through it,", "if there is room behind it, up to 8 blocks.", "Every 20 seconds."), 400, false, DeepOddGear::back) {
+            @Override boolean useful() { return false; }        // not in the open: DeepTest tries it
+        }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+    }
+    private static void magnet() {
+        var b = BossSpec.of("magnetic_personality", "Magnetic Personality", "People Are Drawn to Him").level(23).body(Magnet::new, 2.6f, 4.9f).color(0x5094f4)
+            .arrives(under(x -> x.is(BiomeTags.IS_OVERWORLD) && !x.is(Biomes.DEEP_DARK), (w, p, at) -> at.getY() < 30 && !w.canSeeSky(at)), "Your compass spins", "**Something heavy** hums to the **{way}**. Your **armour** wants to go there.")
+            .codex("A golem that somebody gave a horseshoe magnet for a head. Everything he meets **sticks to him**: swords, shields, one minecart.",
+                "You are **plus** or **minus**, and so is he. **With the other pole** your hits do 25% more, but he can pull you in. **With the same pole** he can't, but your hits do 55% less. **Hit a switch** to change yours. When he starts to pull, be the **same** as he is: if he catches nobody, his own scrap buries him, stunned for 6 seconds.",
+                "In caves below height 30.", "**Animal Magnetism:** pulls all foes within 10 blocks to you.", "Caves below height 30");
+        POLE = b.prop("pole", 1, 1.6f, 1, () -> Blocks.IRON_BLOCK, true);
+        b.special("animal_magnetism", "You have it. Nobody knows why.", List.of("Use: pulls all foes within 10 blocks to you", "and slows them for 3 seconds.", "Every 20 seconds."), 400, DeepOddGear::draw);
+        b.material("moral_compass", Rarity.RARE, "It points at whoever is wrong. It points at you.");
+        b.material("heart_of_lodestone", Rarity.UNCOMMON, "It beats whenever you walk past an anvil."); b.material("polar_scrap", Rarity.UNCOMMON, "Two pieces of it will not stay in one pocket.");
+        b.weapon("pole_position", 1.0, 1200, Rarity.RARE, BossSpec.mends("polar_scrap"), "Hot and cold, near and far.", List.of("Full hits take turns: one pulls the foe to you,", "the next does 60% more and throws it away."), DeepOddGear::poles);
+        b.item("iron_rations", p -> new BossItem(p, null, "High in iron. Only iron.", List.of("Haste II for 2 minutes,", "Resistance for 30 seconds."), 0, false, null), () -> food(8, .9f, new MobEffectInstance(MobEffects.HASTE, 2400, 1), new MobEffectInstance(MobEffects.RESISTANCE, 600)).rarity(Rarity.RARE));
+    }
+    private static void waxPoetic() {
+        var b = BossSpec.of("wax_poetic", "Lord Byrn", "A Poem in Eleven Hundred Verses").level(35).body(WaxPoetic::new, 1.9f, 4.7f).in(Level.NETHER).fireproof().color(0xffc848)
+            .arrives(under(x -> x.is(BiomeTags.IS_NETHER), (w, p, at) -> true), "Somebody clears his throat", "**A candle in a velvet coat** is reading aloud to the **{way}**. Nobody asked.")
+            .codex("He was a poet who swore to read until his candle went out. It never did, so now he **is** the candle.",
+                "His **big verse** sets everybody within 22 blocks on fire, wherever they stand. **Step into the wax** he drips on the floor: a coat of it makes you slow, but it **stops that fire**. If everybody wears one, he burns out and is stunned for 6 seconds. You have 2 seconds from his deep breath.",
+                "Anywhere in the Nether.", "**Wax On, Wax Off:** foes near you get stuck, and fire can't hurt you.", "The Nether");
+        WAX_PUDDLE = b.prop("wax_puddle", 1.9f, .25f, 1, () -> Blocks.HONEYCOMB_BLOCK, true);
+        b.special("wax_on_wax_off", "It takes years to learn the second half.", List.of("Use: foes within 6 blocks are stuck in wax for 4 seconds,", "players for a second and a half. Fire can't hurt you", "for 20 seconds. Every 25 seconds."), 500, DeepOddGear::wax);
+        b.material("rejected_poem", Rarity.RARE, "It rhymes 'inferno' with 'inferno'.");
+        b.material("vintage_wax", Rarity.UNCOMMON, "A good year. Notes of smoke and regret."); b.material("velvet_wick", Rarity.UNCOMMON, "It only burns for people of taste.");
+        b.weapon("purple_prose", 1.6, 1400, Rarity.RARE, BossSpec.mends("vintage_wax"), "Never use one word where forty would do.", List.of("Every fourth full hit ends the verse: fire", "for 90% of a hit to all before you, 5 blocks far."), DeepOddGear::prose);
+        gadget(b, "midnight_oil", "Burn it at both ends.", List.of("Use: Speed II and Haste II", "for 20 seconds.", "Every minute."), 1200, DeepOddGear::oil);
+    }
+    private static void loophole() {
+        var b = BossSpec.of("loophole", "Loophole", "Attorney at Large").level(55).body(Loophole::new, 2, 5.2f).in(Level.END).color(0x2c9cff)
+            .arrives(under(x -> x.is(BiomeTags.IS_END), (w, p, at) -> island(at)), "You have been served", "**Somebody in a suit** is waiting to the **{way}**. There is a **hole** where his stomach should be.")
+            .codex("He found a way out of every contract, and then out of the world. He objects to **everything**.",
+                "He leaves **two holes** that are one: what goes into the **blue** one comes out of the **orange** one behind him. When he takes aim, **get the blue hole between you and his beam**: it hits him in the back, and he is stunned for 6 seconds. You can **walk through** them too, and for 4 seconds your hits do 30% more. Otherwise he objects to 30% of every hit.",
+                "On the outer islands of the End.", "**On a Technicality:** an enemy falls through the floor and lands on it, hard.", "The End");
+        WAY_IN = b.prop("way_in", 1.9f, 2.5f, 1, () -> Blocks.OBSIDIAN, true); WAY_OUT = b.prop("way_out", 1.9f, 2.5f, 1, () -> Blocks.OBSIDIAN, true);
+        b.special("technicality", "Read the floor before you stand on it.", List.of("Use on an enemy within 18 blocks: it falls out of the air", "onto the place it stood, for 140% of a hit.", "Every 20 seconds."), 400, DeepOddGear::technicality);
+        b.material("exhibit_a", Rarity.RARE, "Your fingerprints are on it now.");
+        b.material("loose_ends", Rarity.UNCOMMON, "Somebody forgot to tie these."); b.material("bent_glass", Rarity.UNCOMMON, "You can see the back of your own head.");
+        b.weapon("cross_examination", 1.6, 1600, Rarity.RARE, BossSpec.mends("bent_glass"), "And where were you when I hit him?", List.of("Full hits also do 45% of a hit to", "the last other foe you hit."), DeepOddGear::cross);
+        gadget(b, "escape_clause", "Paragraph nine. It is always paragraph nine.", List.of("Use: back 8 blocks, unseen for 4 seconds, and rid of", "Slowness, Blindness and Weakness.", "Every 20 seconds."), 400, DeepOddGear::escape);
     }
 }
