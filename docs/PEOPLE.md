@@ -46,6 +46,10 @@ Children play in the parks. Shopkeepers, guards, the healer and everyone else pl
 People walk along the streets while a player is within 64 blocks. Where nobody sees them they are put where they would be, which costs nothing.
 They talk to each other, and call out to players: race, wounds, weapons, weather and Guild rank are noticed.
 
+## How they move
+
+Calm, on purpose (GOD, 2 Jan 2027: "they wave there arms around when they talk for now reason"). Arms hang at rest. With each answer on the talk page, and about half of what they say on the street, one free hand comes up to the belt once, with a nod. Only friends get a wave. Only smiths, farmers, gardeners, sweepers and butchers swing their tool, and only standing at their work. Every movement begins and ends at rest: see `once` in `CitizenRenderer`.
+
 ## Friendship
 
 Kept per player and person, through death.

@@ -17,6 +17,14 @@ Author: Claude. Requested by GOD/Noxys.
 - **The First Lesson page is gone,** with its one scroll. New characters start with their background's scroll. Trying their three starting skills still earns another scroll.
 - Launch test: "race wheel OK".
 
+# The people of the city move calmly — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "they wave there arms around when they talk for now reason".
+
+- **People stand still when they talk.** Now and then one hand comes up a little, with a nod.
+- **Only friends wave goodbye**, with a smaller wave. Strangers just say it.
+- **No more swinging books, bread and fishing rods at the air.** Only smiths, farmers, gardeners, sweepers and butchers use their tools.
+
 # Get married, have children, and play on as them — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).

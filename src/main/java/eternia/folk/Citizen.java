@@ -87,6 +87,11 @@ public final class Citizen extends AbstractVillager {
     /** People who hold a thing because it is theirs, not to work with it. */
     private static final java.util.Set<String> IDLE_HANDS = java.util.Set.of("monarch", "househead", "deputy", "official", "envoy", "elder", "harbourmaster", "captain", "housefolk", "wagoner", "weigher");
 
+    /** Trades whose work is a stroke of the hand. Nobody swings a book, a loaf or a fishing rod at the air. */
+    private static final java.util.Set<String> STROKES = java.util.Set.of("smith", "farmer", "gardener", "sweeper", "butcher");
+    /** How long a wave takes, up and down again. */
+    public static final int WAVING = 34;
+
     private Persona who = new Persona("", "Someone", "cheerful", "resident", "", false);
     /** The place in the town's list this person fills, or empty for one who only stands about. */
     public String slot = "";
@@ -135,6 +140,13 @@ public final class Citizen extends AbstractVillager {
     public String busy() { return (talking() ? "talk " : "") + (partner != null ? "gossip " : "") + act(); }
     public String way() { return plan + (route.isEmpty() ? "" : ">" + route.peek().toShortString().replace(" ", "")); }
     public String bubble() { return entityData.get(BUBBLE); }
+    /** On a player's screen: when they last changed what they do, and when they last said something, in their own ticks. */
+    public int actAt = -1000, spokeAt = -1000;
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (ACT.equals(key)) actAt = tickCount;
+        if (BUBBLE.equals(key) && !bubble().isEmpty()) spokeAt = tickCount;
+    }
     private void act(int a) { if (act() != a) entityData.set(ACT, a); }
 
     /** Makes them this person. {@code size} is their height next to a grown human. */
@@ -235,7 +247,7 @@ public final class Citizen extends AbstractVillager {
     }
     public boolean talking() { return !talkers.isEmpty(); }
     void talkTo(ServerPlayer p) { talkers.put(p, 1200); facing = p; script = List.of(); entityData.set(BUBBLE, ""); }
-    void goodbye(ServerPlayer p) { if (talkers.remove(p) != null && !talking() && act() != SIT && act() < eternia.combat.Spar.READY && !isSleeping()) { act(WAVE); waveLeft = 30; } }
+    void goodbye(ServerPlayer p) { if (talkers.remove(p) != null && !talking() && act() != SIT && act() < eternia.combat.Spar.READY && !isSleeping()) { if (Bonds.level(p, who.key()) > 0) { act(WAVE); waveLeft = WAVING; } else act(STAND); } }
 
     /** What they are doing at this hour. The offset keeps the whole street from moving at once. */
     static String plan(String role, long clock, int offset, boolean rain) {
@@ -321,7 +333,7 @@ public final class Citizen extends AbstractVillager {
             case "work" -> {
                 if (who.role().equals("monarch") && (act() == SIT || seat(l, s -> net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().equals("royal_throne"), BlockPos.betweenClosed(work.offset(-6, -1, -8), work.offset(6, 6, 8))))) { if (r.nextInt(30) == 0) say(Lines.pick(who.lines("work"), r), 70); break; }
                 if (roams() ? r.nextInt(4) == 0 : r.nextInt(14) == 0) stroll(l, roams() ? 5 : 2, WALK);
-                if (r.nextInt(3) == 0 && !IDLE_HANDS.contains(who.role()) && !getMainHandItem().isEmpty() && !getMainHandItem().is(Items.IRON_SPEAR)) {
+                if (r.nextInt(5) == 0 && STROKES.contains(who.role()) && getNavigation().isDone() && !getMainHandItem().isEmpty()) {
                     swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
                     if (who.role().equals("smith")) { playSound(SoundEvents.ANVIL_LAND, .15f, 1.4f + r.nextFloat() * .3f); }
                 }
@@ -421,7 +433,7 @@ public final class Citizen extends AbstractVillager {
         GREETED.put(p.getUUID(), now + 90);
         greetAt = now + 1200 + getRandom().nextInt(1200);
         say(Talk.notice(p, this), 80);
-        if (Bonds.level(p, who.key()) > 0 && route.isEmpty() && act() == STAND) { act(WAVE); waveLeft = 30; getLookControl().setLookAt(p, 60, 30); }
+        if (Bonds.level(p, who.key()) > 0 && route.isEmpty() && act() == STAND) { act(WAVE); waveLeft = WAVING; getLookControl().setLookAt(p, 60, 30); }
     }
     static void forget(UUID p) { GREETED.remove(p); }
 
