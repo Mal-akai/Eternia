@@ -7,7 +7,7 @@ voice in your own head. Each has a **voice** (`eternia.text.Voice`) with its own
 
 | Voice | Who or what | Manner | For |
 | --- | --- | --- | --- |
-| SYSTEMUS | the system that runs the world | short, exact, a little proud | levels, skills, gifts, rules |
+| SYSTEMUS | the system that runs the world | short, exact, a little proud | levels, skills, gifts, rules. Shown as a **banner** |
 | GUILD | a letter with a wax seal | "Clean work. Enclosed: ..." | quests, ranks, ravens, dogs |
 | STORY | a page of a book about the player | past or present tense, quiet | chapters, what to do next |
 | FOLK | somebody with a face | spoken words, as that person talks | people, pets, other players |
@@ -53,6 +53,18 @@ On a small screen the cards make room for big words in the middle, and stay abov
 - Replies to a command (`sendSuccess`) stay in the chat: whoever types there reads there.
 - Quick words over the hotbar (no Mana, not ready yet) stay there.
 - The chat keeps a copy of each message, seen only while the chat is open.
+
+## Systemus
+
+Systemus matters more than the rest, so it has a banner at the top of the screen in the middle, one at a time. The banner
+stands below boss bars and the dungeon's bar, and waits while a fight with a player, big words or a world event is on.
+Just say it with `Voice.SYSTEMUS`. Keep it for what is important: a banner for every small thing is soon ignored.
+
+## Old messages
+
+**M** ("Read Old Messages" in the controls) opens a page with the last 300 messages of this world, newest first, and a
+list of senders to pick from. They are kept after the game closes: in the world's own folder, or for a server in
+`eternia/messages` in the game's folder, on the player's computer. `MessageLog` keeps them, `MessageScreen` shows them.
 
 ## Size
 

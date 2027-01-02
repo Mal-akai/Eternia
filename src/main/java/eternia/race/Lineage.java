@@ -26,6 +26,7 @@ public final class Lineage {
     private static DemonKind kind(String race) { return DemonKind.of(parts(race)[2]); }
 
     public static String subrace(String race) {
+        if (race.startsWith("dragon:")) return dragonKind(race).title;
         if (race.startsWith("demon:0:")) { String s = parts(race)[2]; return Character.toUpperCase(s.charAt(0)) + s.substring(1); }   // a birth in a list, without a tier
         if (base(race).equals("demon")) {
             var kind = kind(race);
@@ -48,8 +49,12 @@ public final class Lineage {
         return "**Mana is your life:** {-at 0 you die}\n**Marks on your skin** show your tier: higher tiers have more\n" + (kind == DemonKind.PLAIN ? "" : kind.power + "\n" + (kind.shared().isEmpty() ? "" : kind.shared() + "\n"));
     }
 
+    private static DragonKind dragonKind(String race) { return DragonKind.of(parts(race)[2]); }
+    /** What a Dragonkind birth gives, or nothing for plain half-dragons and other races. */
+    public static String dragon(String race) { return base(race).equals("dragon") ? dragonKind(race).traits() : ""; }
+
     /** Subraces a White Room choice ("human", "demon" or "dragon") can be born as. */
-    public static List<String> births(String kind) { return kind.equals("human") ? HUMANKIND : kind.equals("demon") ? DEMONKIND : List.of(kind); }
+    public static List<String> births(String kind) { return kind.equals("human") ? HUMANKIND : kind.equals("demon") ? DEMONKIND : Births.chances("dragon").keySet().stream().map(id -> DragonKind.of(id).shown()).toList(); }
     private static final List<String> DEMONKIND = List.of("demon", "demon:0:djinn", "demon:0:fae", "demon:0:devil", "demon:0:diablo", "demon:0:virtue", "demon:0:sin");
 
     /** One part of the wheel a new soul spins: where it starts and how wide it is, out of 100. */
@@ -69,7 +74,7 @@ public final class Lineage {
             add(out, "Devil", DemonKind.COMMON_ODDS, 0xffb03a34);
             add(out, "Diablo", DemonKind.COMMON_ODDS, 0xffb5703a);
             add(out, "Cambion", 100 - DemonKind.LEGEND - 4 * DemonKind.COMMON_ODDS, 0xff7a5590);
-        } else add(out, subrace(kind), 100, 0xff146664);
+        } else for (var e : Births.chances("dragon").entrySet()) { var k = DragonKind.of(e.getKey()); add(out, k.title, e.getValue(), k.color); }
         return out;
     }
     private static void add(List<Slice> out, String name, int percent, int color) {
@@ -80,10 +85,9 @@ public final class Lineage {
     public static Slice slice(String race) {
         String base = base(race);
         var wheel = wheel(Birth.humankind(base) ? "human" : base);
-        if (base.equals("dragon")) return wheel.getFirst();
         var kind = kind(race);
         String name = !base.equals("demon") ? subrace(race) : kind == DemonKind.PLAIN ? "Cambion" : kind.legend() ? "Virtue or Sin" : kind.title;
-        return wheel.stream().filter(s -> s.name().equals(name)).findFirst().orElseThrow();
+        return wheel.stream().filter(s -> s.name().equals(name)).findFirst().orElse(wheel.getFirst());   // one that was switched off a moment ago
     }
 
     /** Every form that can be reached from {@code race} during play, nearest first. Forms it can be born as are left out. */
@@ -107,7 +111,11 @@ public final class Lineage {
             for (int t = Demon.CAMBION; t <= Demon.BARON; t++) out.append("\n**").append(t).append(" ").append(Demon.NAMES[t]).append(":** ").append(Demon.GAINS[t].replace("**", ""));
             return out.toString();
         }
-        if (!kind.equals("human")) return "**Subraces:** only " + subrace(kind) + " for now.";
+        if (!kind.equals("human")) {
+            var out = new StringBuilder("**WHAT YOU CAN BE BORN AS**\n").append(DragonKind.odds());
+            for (String id : Births.chances("dragon").keySet()) { var k = DragonKind.of(id); if (k != DragonKind.PLAIN) out.append("\n**").append(k.title).append(":** ").append(k.power).append(". {-").append(k.weakness).append("}"); }
+            return out.toString();
+        }
         int human = 100 - 2 * Birth.ODDS;
         var out = new StringBuilder("**SUBRACES YOU CAN BE BORN AS**");
         for (String b : HUMANKIND) out.append("\n**").append(subrace(b)).append("** ").append(b.equals("human") ? human : Birth.ODDS).append("% chance")

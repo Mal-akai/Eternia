@@ -35,7 +35,7 @@ public final class HalfDragonClient {
     private HalfDragonClient() {}
 
     /** What one drawn half-dragon looks like this frame. */
-    public record Look(String affinity, boolean slim, boolean wings, boolean tail, boolean horns, boolean hide, HalfDragonModel.Pose pose) {
+    public record Look(String affinity, boolean slim, boolean wings, boolean tail, boolean horns, boolean hide, String kind, HalfDragonModel.Pose pose) {
         Identifier parts() { return texture(affinity); }
         Identifier scales() { return texture(affinity + (hide ? "_hide" : "_scales") + (slim ? "_slim" : "")); }
     }
@@ -48,7 +48,7 @@ public final class HalfDragonClient {
     static final ModelLayerLocation ORNAMENTS = new ModelLayerLocation(id("appearance"), "main");
     static final ContextKey<Look> LOOK = new ContextKey<>(id("half_dragon"));
     static final ModelLayerLocation PARTS = new ModelLayerLocation(id("half_dragon"), "main"),
-        HORNS = new ModelLayerLocation(id("half_dragon"), "horns"), SCALES = new ModelLayerLocation(id("half_dragon_scales"), "main"), SCALES_SLIM = new ModelLayerLocation(id("half_dragon_scales"), "slim"),
+        BIRTHS = new ModelLayerLocation(id("half_dragon"), "births"), HORNS = new ModelLayerLocation(id("half_dragon"), "horns"), SCALES = new ModelLayerLocation(id("half_dragon_scales"), "main"), SCALES_SLIM = new ModelLayerLocation(id("half_dragon_scales"), "slim"),
         HIDE = new ModelLayerLocation(id("lizardfolk"), "main"), HIDE_SLIM = new ModelLayerLocation(id("lizardfolk"), "slim");
     /** Scales sit just outside the skin's own jacket and sleeve layer (0.25), and inside worn armour. */
     private static final CubeDeformation LIFT = new CubeDeformation(.32f);
@@ -56,6 +56,7 @@ public final class HalfDragonClient {
     @SubscribeEvent static void shapes(EntityRenderersEvent.RegisterLayerDefinitions e) {
         e.registerLayerDefinition(PARTS, HalfDragonModel::createLayer);
         e.registerLayerDefinition(ORNAMENTS, Ornaments::create);
+        e.registerLayerDefinition(BIRTHS, DragonBirthParts::create);
         e.registerLayerDefinition(HORNS, DragonHorns::createLayer);
         e.registerLayerDefinition(SCALES, () -> LayerDefinition.create(PlayerModel.createMesh(LIFT, false), 64, 64));
         e.registerLayerDefinition(HIDE, () -> hide(false));
@@ -111,14 +112,14 @@ public final class HalfDragonClient {
                 var look = avatar.getExistingDataOrNull(DragonLook.TYPE);
                 if (look == null || !look.dragon() || state.isSpectator) return;
                 boolean full = look.stage() == DragonLook.FULL;
-                if (full) state.showCape = false;   // it would hang through the wings
+                if (full && look.winged()) state.showCape = false;   // it would hang through the wings
                 state.setRenderData(LOOK, new Look(look.affinity(), state.skin.model() == PlayerModelType.SLIM,
-                    full && !state.chestEquipment.has(DataComponents.GLIDER),
+                    full && look.winged() && !state.chestEquipment.has(DataComponents.GLIDER),
                     // A crafted Dragonkind set brings its own wings and tail; any other glider replaces only the wings.
                     look.stage() >= DragonLook.HIDE && !(state.chestEquipment.getItem() instanceof eternia.dragonkind.DragonWings),
                     full && state.headItem.isEmpty() && state.wornHeadType == null,   // not through a carved pumpkin or mob head
-                    look.stage() == DragonLook.HIDE || eternia.race.DragonForm.in(avatar),   // in dragon form only the first-person arm is drawn
-                    pose(avatar, state, look.open())));
+                    look.stage() == DragonLook.HIDE || look.kind().equals("kobold") || eternia.race.DragonForm.in(avatar),   // in dragon form only the first-person arm is drawn
+                    look.kind(), pose(avatar, state, look.open())));
             }
         });
     }

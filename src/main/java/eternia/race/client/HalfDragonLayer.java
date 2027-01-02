@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     private final HalfDragonModel parts;
     private final PlayerModel scales;
-    private final ModelPart horns, ornaments;
+    private final ModelPart horns, ornaments, births;
     private final PlayerModel hide;
 
     HalfDragonLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityModelSet models, boolean slim) {
@@ -23,6 +23,7 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         parts = new HalfDragonModel(models.bakeLayer(HalfDragonClient.PARTS));
         hide = HalfDragonClient.scaleModel(models.bakeLayer(slim ? HalfDragonClient.HIDE_SLIM : HalfDragonClient.HIDE), slim);
         ornaments = models.bakeLayer(HalfDragonClient.ORNAMENTS);
+        births = models.bakeLayer(HalfDragonClient.BIRTHS);
         horns = models.bakeLayer(HalfDragonClient.HORNS);
         scales = HalfDragonClient.scaleModel(models.bakeLayer(slim ? HalfDragonClient.SCALES_SLIM : HalfDragonClient.SCALES), slim);
     }
@@ -56,15 +57,22 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         if (look == null || state.isInvisible) return;
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);
         out.submitModel(look.hide() ? hide : scales, state, pose, RenderTypes.entityCutout(look.scales()), light, overlay, state.outlineColor);
+        String body = "body_" + look.kind(), head = "head_" + look.kind();
+        if (births.hasChild(body) && state.chestEquipment.isEmpty()) {   // armour covers what grows from the shoulders
+            pose.pushPose();
+            getParentModel().body.translateAndRotate(pose);
+            out.submitModelPart(births.getChild(body), pose, RenderTypes.entityCutout(look.parts()), light, overlay, null, -1, state.outlineColor);
+            pose.popPose();
+        }
         if (!look.wings() && !look.tail()) return;
         pose.pushPose();
         getParentModel().body.translateAndRotate(pose);
         out.submitModel(parts, state, pose, RenderTypes.entityCutoutCull(look.parts()), light, overlay, state.outlineColor);
         pose.popPose();
-        if (!look.horns()) return;
+        if (!look.horns() || look.hide()) return;   // a hide has a crest already
         pose.pushPose();
         getParentModel().head.translateAndRotate(pose);
-        out.submitModelPart(horns, pose, RenderTypes.entityCutoutCull(look.parts()), light, overlay, null, -1, state.outlineColor);
+        out.submitModelPart(births.hasChild(head) ? births.getChild(head) : horns, pose, RenderTypes.entityCutout(look.parts()), light, overlay, null, -1, state.outlineColor);
         pose.popPose();
     }
 }

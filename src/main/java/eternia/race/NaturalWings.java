@@ -16,6 +16,8 @@ public final class NaturalWings {
     private static final Identifier GLIDE = Physiology.id("natural_glide"), THRUST = Physiology.id("natural_thrust"),
         GUARD = Physiology.id("natural_guard"), LIFT = Physiology.id("natural_lift");
 
+    /** Whether this part of flying is theirs: trained, or born with it. */
+    static boolean has(ServerPlayer p, String part) { return DragonKind.of(p).flier() || PlayerPoints.journal(p).getBooleanOr(part, false); }
     private static boolean has(Player p, Identifier id) {
         var attr = p.getAttribute(NeoForgeMod.GLIDING_FLIGHT);
         return attr != null && attr.hasModifier(id);
@@ -30,17 +32,16 @@ public final class NaturalWings {
     }
 
     static void update(ServerPlayer p) {
-        var j = PlayerPoints.journal(p);
         boolean open = Physiology.wings(p) && Physiology.race(p).equals("dragon") && p.isAlive()
-            && !p.isSpectator() && PlayerPoints.skills(p).contains("dragon_wings")
+            && !p.isSpectator() && (DragonForm.in(p) || PlayerPoints.skills(p).contains("dragon_wings"))
             && !(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).getItem() instanceof eternia.dragonkind.DragonWings);
         var add = AttributeModifier.Operation.ADD_VALUE;
         var flight = p.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         boolean lifted = flight != null && flight.hasModifier(LIFT);
-        boolean fly = open && (j.getBooleanOr(FLIGHT, false) || DragonForm.in(p));
+        boolean fly = open && (has(p, FLIGHT) || DragonForm.in(p));
         if (open != has(p, GLIDE)) Physiology.mod(p, NeoForgeMod.GLIDING_FLIGHT, GLIDE, open ? 1 : 0, add);
-        marker(p, THRUST, open && j.getBooleanOr(POWER, false));
-        marker(p, GUARD, open && j.getBooleanOr(BLOCK, false));
+        marker(p, THRUST, open && has(p, POWER));
+        marker(p, GUARD, open && has(p, BLOCK));
         if (fly != lifted) Physiology.mod(p, NeoForgeMod.CREATIVE_FLIGHT, LIFT, fly ? 1 : 0, add);
         if (lifted && !fly && !p.mayFly() && p.getAbilities().flying) {
             p.getAbilities().flying = false;
@@ -67,7 +68,7 @@ public final class NaturalWings {
             j.putInt(AIR, j.getIntOr(AIR, 0) + 1);
             PlayerPoints.save(p);
         }
-        if (p.getAbilities().flying && !DragonForm.in(p) && j.getBooleanOr(FLIGHT, false)
+        if (p.getAbilities().flying && !DragonForm.in(p) && has(p, FLIGHT)
             && !eternia.power.Vitals.of(p).spendStamina(eternia.progress.MasteryRules.cost(4, eternia.progress.Mastery.level(p, "dragon_wings"))))
             Physiology.setWings(p, false);
     }

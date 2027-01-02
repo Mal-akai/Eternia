@@ -16,6 +16,14 @@ Author: Claude. Requested by GOD, who picked the sword all of these are built on
 - **Nth Metal** is black like tree bark, with **gold light** running from the handle to the tip.
 - Swords you forge yourself at the anvil keep their old look for now.
 
+# Nine ways to be born Dragonkind — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "i want to add more humankind races and dragon kind races". The list and numbers are Claude's, not confirmed. Details: [DRAGONKIND.md](DRAGONKIND.md).
+
+- **Eight new births** beside the half-dragon: **drake, wyvern, sea serpent, kobold, faerie dragon**, and three that are **one in a hundred: hydra, lung, basilisk**. Each has its own body, strengths, weakness and look.
+- **Seven new racial skills:** charge, venom tail, undertow, snare, vanish, storm and a stone gaze.
+- **Switch off any race:** `/races off wyvern` takes it off the wheel, `/races on wyvern` brings it back.
+
 # A race wheel, and wood on every creation page — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys.
@@ -79,6 +87,13 @@ Author: Claude. Requested by GOD: "creating a character choosing what they look 
 - **Two traits for life** out of 14, such as Swift, Lucky or Green thumb. Small bonuses, and your children will inherit them.
 - **Genes nobody can choose:** two-coloured eyes, albinism, ember hair, eclipse eyes, skin like the night sky. **28 of them, Common to Transcendent**, and the rare ones **glow in the dark**. Two free rerolls, then 2 God Coins. People of the cities have them too.
 - **Ribbons, circlet and horns** moved from their old page into the mirror. Ears, scales, wings and marks of your race grow on the look you choose.
+
+# Read old messages, and a banner for Systemus — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. [MESSAGES.md](MESSAGES.md).
+
+- **Press M to read old messages.** The last 300 are kept, newest first, also after you close the game. Click a sender on the left to see only theirs.
+- **Systemus speaks in a banner** at the top of the screen, no longer in a small box with everything else. It stands below boss bars.
 
 # A letter that calls a boss — 1 Jan 2027
 
