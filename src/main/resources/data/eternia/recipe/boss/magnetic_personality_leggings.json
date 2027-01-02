@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:heart_of_lodestone",
+    "S": "eternia:polar_scrap",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:magnetic_personality_leggings",
+    "count": 1
+  }
+}

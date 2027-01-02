@@ -12,8 +12,8 @@ from bosses_deep_more_items import ICONS as MORE
 from bosses_deep_high import smelvin, hot_potato, deadline, hangover, stale_bottle, checkmate, pawn
 from bosses_deep_top import web_developer, head_count, simon
 from bosses_deep_last import lost_train, rail_signal, piggy_bank, lucky_coin, white_dwarf
-import bosses_deep_high_items as HIGH, bosses_deep_top_items as TOP, bosses_deep_last_items as LAST
-ICONS = {**ICONS, **MORE, **{k: f for m in (HIGH, TOP, LAST) for k, f in vars(m).items() if callable(f) and getattr(f, '__module__', '') == m.__name__}}
+import bosses_deep_high_items as HIGH, bosses_deep_top_items as TOP, bosses_deep_last_items as LAST, bosses_deep_odd as OD, bosses_deep_odd_items as ODD
+ICONS = {**ICONS, **MORE, **{k: f for m in (HIGH, TOP, LAST, ODD) for k, f in vars(m).items() if callable(f) and getattr(f, '__module__', '') == m.__name__}}
 from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, clip, eyes, hump, lerp, limbs, ramp, CLAW, IVORY, MOSS, NOSE
 from creatures_deep import shard
 from deep_kit import S, C, TAU, Z, act, ease, hold, ring, shown
@@ -384,6 +384,27 @@ G.boss('white_dwarf', 'White Dwarf', white_dwarf,
     [shaped('heavy_metal', ['DDD', 'DSD', ' S '], D='dense_matter', S='minecraft:end_rod'), shaped('pocket_moon', ['EBE', 'BDB', 'EBE'], E='minecraft:end_stone', B='beard_of_light', D='dense_matter')],
     repairs={'dense_matter': ['dense_matter']})
 
-import armour_deep, armour_deep_high, armour_deep_top, armour_deep_last; armour_deep.wardrobe(G)
+G.boss('minor_inconvenience', 'Minor Inconvenience', OD.minor,
+    items(lights_off=('Who Turned Off the Lights', 'hand'), employee_badge=('Employee of the Month', 'trophy'), scuffed_scale=('Scuffed Scale', ''), borrowed_wick=('Borrowed Wick', ''), small_claims=('Small Claims', 'swords'), lightbulb_moment=('Lightbulb Moment', '')),
+    [('lights_off', 1, 1), ('employee_badge', 1, 1), ('scuffed_scale', 3, 6), ('borrowed_wick', 2, 4), ('minecraft:torch', 12, 32), ('minecraft:coal', 4, 12), ('minecraft:raw_iron', 3, 8), ('minecraft:lantern', 1, 2), ('small_claims', 1, 1, .15)],
+    [shaped('small_claims', ['C', 'C', 'S'], C='scuffed_scale', S='minecraft:stick'), shaped('lightbulb_moment', [' W ', 'WGW', ' I '], W='borrowed_wick', G='minecraft:glass', I='minecraft:iron_ingot')], repairs={'scuffed_scale': ['scuffed_scale']})
+G.boss('knock_knock', 'Knock Knock', OD.knock,
+    items(not_today=('Not Today', 'hand'), brass_knocker=('Brass Knocker', 'trophy'), stubborn_oak=('Stubborn Oak', ''), creaky_hinge=('Creaky Hinge', ''), door_prize=('Door Prize', 'axes'), back_door=('Back Door', '')),
+    [('not_today', 1, 1), ('brass_knocker', 1, 1), ('stubborn_oak', 3, 6), ('creaky_hinge', 2, 4), ('minecraft:iron_ingot', 4, 10), ('minecraft:oak_door', 2, 5), ('minecraft:lantern', 1, 3), ('minecraft:book', 2, 5), ('door_prize', 1, 1, .15)],
+    [shaped('door_prize', ['OO', 'OS', ' S'], O='stubborn_oak', S='minecraft:stick'), shaped('back_door', ['OH', 'OO', 'OH'], O='stubborn_oak', H='creaky_hinge')], repairs={'stubborn_oak': ['stubborn_oak']})
+G.boss('magnetic_personality', 'Magnetic Personality', OD.magnet,
+    items(animal_magnetism=('Animal Magnetism', 'hand'), moral_compass=('Moral Compass', 'trophy'), heart_of_lodestone=('Heart of Lodestone', ''), polar_scrap=('Polar Scrap', ''), pole_position=('Pole Position', 'axes'), iron_rations=('Iron Rations', '')),
+    [('animal_magnetism', 1, 1), ('moral_compass', 1, 1), ('heart_of_lodestone', 2, 4), ('polar_scrap', 3, 6), ('minecraft:iron_ingot', 10, 24), ('minecraft:copper_ingot', 8, 20), ('minecraft:redstone', 6, 14), ('minecraft:minecart', 1, 1), ('minecraft:diamond', 1, 2), ('pole_position', 1, 1, .15)],
+    [shaped('pole_position', ['P P', 'PLP', ' S '], P='polar_scrap', L='heart_of_lodestone', S='minecraft:iron_ingot'), shapeless('iron_rations', 'polar_scrap', 'minecraft:cooked_beef', 'minecraft:iron_nugget', 'minecraft:iron_nugget', count=2)], props={'pole': ('Switch', OD.pole)}, repairs={'polar_scrap': ['polar_scrap']})
+G.boss('wax_poetic', 'Lord Byrn', OD.wax,
+    items(wax_on_wax_off=('Wax On, Wax Off', 'hand'), rejected_poem=('Rejected Poem', 'trophy'), vintage_wax=('Vintage Wax', ''), velvet_wick=('Velvet Wick', ''), purple_prose=('Purple Prose', 'swords'), midnight_oil=('Midnight Oil', '')),
+    [('wax_on_wax_off', 1, 1), ('rejected_poem', 1, 1), ('vintage_wax', 3, 6), ('velvet_wick', 2, 4), ('minecraft:candle', 6, 16), ('minecraft:honeycomb', 4, 10), ('minecraft:gold_ingot', 6, 14), ('minecraft:blaze_rod', 2, 5), ('minecraft:writable_book', 1, 2), ('minecraft:diamond', 1, 3), ('purple_prose', 1, 1, .15)],
+    [shaped('purple_prose', ['W', 'W', 'S'], W='vintage_wax', S='minecraft:blaze_rod'), shaped('midnight_oil', [' V ', 'GWG', ' G '], V='velvet_wick', G='minecraft:glass', W='vintage_wax')], props={'wax_puddle': ('Wax', OD.puddle)}, repairs={'vintage_wax': ['vintage_wax']})
+G.boss('loophole', 'Loophole', OD.loophole,
+    items(technicality=('On a Technicality', 'hand'), exhibit_a=('Exhibit A', 'trophy'), loose_ends=('Loose Ends', ''), bent_glass=('Bent Glass', ''), cross_examination=('Cross-Examination', 'swords'), escape_clause=('Escape Clause', '')),
+    [('technicality', 1, 1), ('exhibit_a', 1, 1), ('loose_ends', 2, 5), ('bent_glass', 2, 4), ('minecraft:ender_pearl', 6, 14), ('minecraft:chorus_fruit', 4, 10), ('minecraft:paper', 10, 24), ('minecraft:diamond', 2, 6), ('minecraft:ender_eye', 2, 5), ('minecraft:netherite_scrap', 1, 2, .5), ('cross_examination', 1, 1, .15)],
+    [shaped('cross_examination', ['G', 'G', 'S'], G='bent_glass', S='minecraft:end_rod'), shaped('escape_clause', ['TTT', 'LPL', 'LLL'], T='loose_ends', L='minecraft:leather', P='minecraft:ender_pearl')], props={'way_in': ('Way In', OD.way_in), 'way_out': ('Way Out', OD.way_out)}, repairs={'bent_glass': ['bent_glass']})
+
+import armour_deep, armour_deep_high, armour_deep_top, armour_deep_last, armour_deep_odd; armour_deep.wardrobe(G)
 
 if __name__ == '__main__': G.main(); ghost()

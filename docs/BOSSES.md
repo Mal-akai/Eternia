@@ -34,9 +34,9 @@ Measured with a scripted player that backs away from every move and never uses a
 
 | Levels | Bosses |
 | --- | --- |
-| 1-10 | **1** Hayfever, **2** Rentfree, **4** Bill, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
-| 11-30 | **12** The Raccoonteur, **13** Prickly Pete, **14** Meltdown, **15** Florence Nightshade, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **27** Hangover, **28** Weathercock, **29** Bumbershoot, **30** Finn |
-| 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **39** Second Opinion, **40** Cumulonimbaa, **41** Rollo, **42** Thermidor, **43** Loan Shark, **44** Curfew, **45** Queen Beatrix, **46** Buster, **47** Lost Train of Thought, **48** Knightmare, **49** Helia, **50** Plié, **51** Soul Mate, **52** Ding Bat, **53** Escargoliath, **54** Sir Tuskwell |
+| 1-10 | **1** Hayfever, **2** Rentfree, **3** Minor Inconvenience, **4** Bill, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
+| 11-30 | **11** Knock Knock, **12** The Raccoonteur, **13** Prickly Pete, **14** Meltdown, **15** Florence Nightshade, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **23** Magnetic Personality, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **27** Hangover, **28** Weathercock, **29** Bumbershoot, **30** Finn |
+| 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **35** Lord Byrn, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **39** Second Opinion, **40** Cumulonimbaa, **41** Rollo, **42** Thermidor, **43** Loan Shark, **44** Curfew, **45** Queen Beatrix, **46** Buster, **47** Lost Train of Thought, **48** Knightmare, **49** Helia, **50** Plié, **51** Soul Mate, **52** Ding Bat, **53** Escargoliath, **54** Sir Tuskwell, **55** Loophole |
 | 56-100 | **56** Gustav, **57** Tollbert, **58** Atoll, **59** Piggy Bankrupt, **60** Wrap Star, **61** Basil, **62** Nightcap, **63** Snailed It, **64** Vincent van Gecko, **65** Hill Billy, **66** Old Beamer, **67** Déjà Vu, **68** Ursa, **69** Miss Placed, **70** Aurora & Boris, **71** Smelvin, **72** Paige Turner, **73** Barkimedes, **74** Woolworth, **75** Web Developer, **76** Mary O'Nette, **77** Three's a Crowd, **78** Jormungarry, **79** Hot Potato, **80** Hare Apparent, **81** Gnorman, **82** Kraig, **83** Head Count, **84** Wax Lyrical, **85** Hydrangea, **86** Crocodial, **87** Deadline, **88** Statue of Limitations, **89** Cat o' Nine Tales, **90** The Mothership, **91** Simon Glares, **92** Hot Air Buffoon, **93** Headless Horace, **94** The Unsinkable III, **95** White Dwarf, **96** Pyramid Schemer, **97** Terry Rasque, **98** Proteus, **99** Checkmate, **100** Rain Supreme |
 
 `/boss ladder` lists them in the game.
@@ -166,8 +166,13 @@ Caves, volcanoes, the Nether and the End. The same rules as above, and **each as
 | **Lost Train of Thought**, Now Where Was It Going? | caves below height 30 | Rings its bell and takes **three runs** straight at you. Steam goes out to both sides, and it throws burning coal | Step off the track and **hit the signal beside it** before the train is past: stunned for 6 seconds. Stand in front or behind for the steam, **jump** when it whistles | **One-Track Mind**: charge 12 blocks straight ahead for 120% of a hit to everybody in the way |
 | **Piggy Bankrupt**, Your Savings Are Safe With Him | the Nether | Solid gold: a third of each hit is lost, but every hit **knocks a coin out**. When it hits you, you drop your coins | **Carry 5 coins and hit it**: 60% more damage and a crack. Three cracks: stunned for 6 seconds | **Savings Account**: each hit saves a coin, up to 20, and each coin heals 2% of your health |
 | **White Dwarf**, Small, Dense and Very Bright | the End, outer islands | Turns **gravity off**: you go round him like a moon, and at the end you drop. Pulls everybody in, then his hammer comes down | **Hit him 6 times** while you float (3 more for each friend): he drops instead, stunned for 6 seconds. A **bell** means guard | **Centre of Attention**: for 2 seconds foes fall toward one of them, then it bursts for 130% of a hit |
+| **Minor Inconvenience**, Three Feet Tall | caves below height 55 | A kobold who can't stand light: in the dark it takes 30% less. **Blows torches out**, throws them, and digs under your feet to come up behind you | **Place a torch** within 9 blocks: dazzled for 5 seconds, 70% more damage. Then it squints for 10 seconds. Every fourth hit knocks a torch out of its bag | **Who Turned Off the Lights**: foes within 8 blocks are blind and weaker for 4 seconds, and you see in the dark |
+| **Knock Knock**, Who's There? | caves below height 45 | A door that hops. Shut, it stops 40% of a hit. After **three knocks** it opens and something pulls you in. Falls flat on its face, past any guard | **Right-click the open door** to slam it on the fingers: stunned for 6 seconds | **Not Today**: for 3 seconds hits on you do 60% less, and whoever hits you by hand is thrown back |
+| **Magnetic Personality**, People Are Drawn to Him | caves below height 30 | Everybody is **plus or minus**, and so is he. With the other pole you hit 25% harder, but he pulls you in; with the same one he can't, and you hit 55% softer. He turns his own round too | Hit a **switch** to change yours. Be the **same** when he pulls: if he catches nobody, his scrap buries him, stunned for 6 seconds | **Animal Magnetism**: pulls all foes within 10 blocks to you |
+| **Lord Byrn**, A Poem in Eleven Hundred Verses | the Nether | His **big verse** burns everybody within 22 blocks, wherever they stand | **Step into the wax** he drips: slow, but safe from that one fire. If everybody wears a coat, he burns out, stunned for 6 seconds | **Wax On, Wax Off**: foes within 6 blocks are stuck for 4 seconds, and fire can't hurt you for 20 |
+| **Loophole**, Attorney at Large | the End, outer islands | Leaves **two holes that are one** and objects to 30% of every hit. Aims a beam that follows you, and steps out of the air behind you | Get the **blue hole** between you and his beam: it comes out of the orange one and hits him in the back, stunned for 6 seconds. Walk through one yourself: 30% more damage for 4 seconds | **On a Technicality**: an enemy falls out of the air onto the place it stood, for 140% of a hit |
 
-Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key, Ice Bag, Seal of Approval, Last Fuse, Stopped Watch, Fallen Crown, Bug Report, Headless Portrait, Simon's Monocle, Lost Ticket, Last Penny, Burnt-Out Crown), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come 20 weapons and tools and 20 other things:
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key, Ice Bag, Seal of Approval, Last Fuse, Stopped Watch, Fallen Crown, Bug Report, Headless Portrait, Simon's Monocle, Lost Ticket, Last Penny, Burnt-Out Crown, Employee of the Month, Brass Knocker, Moral Compass, Rejected Poem, Exhibit A), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come 25 weapons and tools and 25 other things:
 
 | Made from | Weapon or tool | And |
 | --- | --- | --- |
@@ -191,10 +196,15 @@ Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, B
 | Ghost Coal, Whistling Brass | **Derailer**, a hammer: 45% more and a big push when you come running | **All Aboard**: you and everyone with you within 12 blocks get Speed II and Jump Boost for 15 seconds |
 | Cold Hard Cash, Golden Crackling | **Jackpot**, a sword: one full hit in six does 150% more | **Pork Futures**: Absorption IV and Luck for 3 minutes |
 | Beard of Light, Dense Matter | **Heavy Metal**, a hammer: full hits pull foes within 5 blocks together and do 35% of a hit to them | **Pocket Moon**: jump 4 blocks high and fall slowly for 12 seconds |
+| Scuffed Scale, Borrowed Wick | **Small Claims**, a sword: 30% more to anyone who stands in the dark | **Lightbulb Moment**: see in the dark for 2 minutes, foes within 16 blocks glow |
+| Stubborn Oak, Creaky Hinge | **Door Prize**, an axe: every third full hit does 75% more and throws the foe back | **Back Door**: step through a wall, up to 8 blocks |
+| Heart of Lodestone, Polar Scrap | **Pole Position**, an axe: one full hit pulls the foe in, the next does 60% more and throws it away | **Iron Rations**: Haste II for 2 minutes, Resistance for 30 seconds |
+| Vintage Wax, Velvet Wick | **Purple Prose**, a sword: every fourth full hit burns all before you, 5 blocks far, for 90% of a hit | **Midnight Oil**: Speed II and Haste II for 20 seconds |
+| Loose Ends, Bent Glass | **Cross-Examination**, a sword: 45% of a hit also goes to the last other foe you hit | **Escape Clause**: back 8 blocks, unseen for 4 seconds, rid of Slowness, Blindness and Weakness |
 
 ### Armour from the bosses of the deep
 
-Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py`, `armour_deep_high.py`, `armour_deep_top.py` and `armour_deep_last.py`, tricks: `DeepArmour`.
+Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py`, `armour_deep_high.py`, `armour_deep_top.py`, `armour_deep_last.py` and `armour_deep_odd.py`, tricks: `DeepArmour`.
 
 | Set | Looks like | All four pieces |
 | --- | --- | --- |
@@ -218,8 +228,13 @@ Same guard as every other boss set, one trick for **all four pieces**. Shapes: `
 | **Lost Train of Thought** | a smoking chimney for a hat, a conductor's coat, wheels on the boots | Every 10 seconds a hit on you lets off steam: foes within 4 blocks are thrown back and hit 20% weaker for 5 seconds |
 | **Piggy Bankrupt** | a gold snout under a banker's hat, coins on the back | Every full hit saves a coin; ten buy you 4 golden hearts for 30 seconds |
 | **White Dwarf** | a crown and a beard of light, small moons round the belt | Your hits do 8% more for every foe within 8 blocks, up to 24% |
+| **Minor Inconvenience** | a miner's helmet two sizes too big, a pack of torches | In the dark you see everything, and your hits do 10% more to whoever stands in it |
+| **Knock Knock** | a stone arch for a helmet, a front door with its knocker on the chest | Every 8 seconds the next hit on you does 50% less |
+| **Magnetic Personality** | a horseshoe magnet on the head, one red half and one blue | Arrows and other shots do 60% less, and nothing knocks you back |
+| **Lord Byrn** | a burning candle for a hat, a ruff, a velvet coat with a quill on the back | Full hits make the foe slow for 2 seconds, and hits on slowed foes do 12% more |
+| **Loophole** | a halo on a stick, two lenses, a suit with a hole through it | Every 20 seconds one hit on you goes in at the front and out at the back: no damage |
 
-Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, `bosses_deep_high.py`, `bosses_deep_top.py`, `bosses_deep_last.py`, their `_items.py` and `icon_kit.py`.
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, `bosses_deep_high.py`, `bosses_deep_top.py`, `bosses_deep_last.py`, `bosses_deep_odd.py`, their `_items.py` and `icon_kit.py`.
 
 ## Bosses of water and ice
 

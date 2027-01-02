@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "LPL",
+    "LLL"
+  ],
+  "key": {
+    "T": "eternia:loose_ends",
+    "L": "minecraft:leather",
+    "P": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "eternia:escape_clause",
+    "count": 1
+  }
+}

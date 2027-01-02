@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "C",
+    "S"
+  ],
+  "key": {
+    "C": "eternia:scuffed_scale",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:small_claims",
+    "count": 1
+  }
+}
