@@ -39,7 +39,7 @@ public final class Present extends LivingEntity implements Animated {
         g.first = first;
         g.snapTo(at.getX() + .5, at.getY() + 11, at.getZ() + .5, 0, 0);
         l.addFreshEntity(g);
-        g.light = SpellFx.spawn(l, Vec3.atBottomCenterOf(at), SpellFx.PILLAR, 0xffd75e, .35f, STAY, null, 24, -1);
+        g.light = SpellFx.spawn(l, Vec3.atBottomCenterOf(at), SpellFx.GIFT, 0xffd75e, 1.5f, STAY, null, 0, eternia.power.Vfx.Theme.LIGHT);
         Fun.sound(l, p.position(), SoundEvents.NOTE_BLOCK_BELL.value(), 1.4f, 1.5f);
         Fun.cheer(p, "SPECIAL DELIVERY!", "A present for you! {+Go and pop it!}", 0x6bb4e4);
         return true;
@@ -50,6 +50,7 @@ public final class Present extends LivingEntity implements Animated {
         if (!(level() instanceof ServerLevel l)) return;
         age++;
         if (age % 6 == 0) l.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 1.4, getZ(), 2, .5, .8, .5, .4);
+        if (age % 20 == 10 && !onGround()) l.sendParticles(ParticleTypes.FIREWORK, getX(), getY() + .6, getZ(), 3, .3, .2, .3, .02);   // something to look up at while it floats down
         if (age % 30 == 0) playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.2f, 1.3f);
         if (age > 20) for (var p : l.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(.3), Fun::playing)) { open(l, p); return; }
         if (age >= STAY) { l.sendParticles(ParticleTypes.POOF, getX(), getY() + .5, getZ(), 15, .4, .4, .4, .05); discard(); }

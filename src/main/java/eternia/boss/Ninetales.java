@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The Sphinx. What no other boss does: she asks. Three stones come up, each with an answer, and only one is right. Tests what is between your ears. */
 public final class Ninetales extends Boss {
@@ -56,7 +57,7 @@ public final class Ninetales extends Boss {
     /** Whoever guessed pays for it. When nobody did, everybody does. */
     void wrong(ServerLevel w, LivingEntity by) {
         stones(w); playSound(SoundEvents.ELDER_GUARDIAN_CURSE, 2, 1.2f);
-        for (LivingEntity e : foes(w, 30)) if (by == null || e == by) { eternia.vfx.SpellFx.spawn(w, position().add(0, 3.4, 0), eternia.vfx.SpellFx.BEAM, 0x40e0d0, .3f, 9, e.position().add(0, 1, 0).subtract(position().add(0, 3.4, 0)), (float) e.distanceTo(this)); if (harm(w, e, 1.5, Element.LIGHT)) { e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0)); e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1)); } }
+        for (LivingEntity e : foes(w, 30)) if (by == null || e == by) { eternia.vfx.SpellFx.spawn(w, position().add(0, 3.4, 0), eternia.vfx.SpellFx.BEAM, 0x40e0d0, .3f, 9, e.position().add(0, 1, 0).subtract(position().add(0, 3.4, 0)), (float) e.distanceTo(this), Vfx.Theme.LIGHT); if (harm(w, e, 1.5, Element.LIGHT)) { e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0)); e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1)); } }
     }
     @Override protected float struck(ServerLevel w, DamageSource source, float amount) { return stunned() || source.getEntity() == null ? amount : amount * (CALM + TALE * state()); }
     @Override public void bend(eternia.model.Pose pose, float partial) { int n = state(); for (int i = 0; i < n; i++) { int b = pose.bone("tail" + (i % 2 == 0 ? i / 2 : TALES - 1 - i / 2)); if (b >= 0) pose.setScale(b, 0, 0, 0); } }

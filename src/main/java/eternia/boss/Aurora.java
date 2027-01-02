@@ -24,6 +24,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Aurora, and her brother Boris: the northern lights, in two parts. What no other beast does: there are two of them and one
@@ -60,7 +61,7 @@ final class Aurora extends Elder implements Minion.Chief {
         } else if (m == CURTAIN) {
             if (k < 6 && t != null) face(t.position(), 20); int n = furious() ? 2 : 1;
             for (int s = 0; s < n; s++) if (k == 4 + s * 12 && t != null) {
-                Vec3 c = t.position(); double a = random.nextDouble() * Math.PI; for (int side = 0; side < 2; side++) { Vec3 d = new Vec3(Math.cos(a + side * Math.PI / 2), 0, Math.sin(a + side * Math.PI / 2)), across = new Vec3(-d.z, 0, d.x); int rgb = side == 0 ? 0x48f0a0 : 0xc060ff; for (int i = -1; i <= 1; i++) { Vec3 p = c.add(across.scale(i * 4.4)).subtract(d.scale(9)); p = new Vec3(p.x, c.y, p.z); Vec3 at = p; SpellFx.spawn(w, at.add(0, .3, 0), SpellFx.BEAM, rgb, .35f, 20, d, 18); later(20, () -> veil(w, at, d)); } } playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 3, .6f);
+                Vec3 c = t.position(); double a = random.nextDouble() * Math.PI; for (int side = 0; side < 2; side++) { Vec3 d = new Vec3(Math.cos(a + side * Math.PI / 2), 0, Math.sin(a + side * Math.PI / 2)), across = new Vec3(-d.z, 0, d.x); int rgb = side == 0 ? 0x48f0a0 : 0xc060ff; for (int i = -1; i <= 1; i++) { Vec3 p = c.add(across.scale(i * 4.4)).subtract(d.scale(9)); p = new Vec3(p.x, c.y, p.z); Vec3 at = p; SpellFx.spawn(w, at.add(0, .3, 0), SpellFx.PATH, rgb, .35f, 20, d, 18, Vfx.Theme.LIGHT); later(20, () -> veil(w, at, d)); } } playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 3, .6f);
             }
         } else if (m == CROUCH) {
             int lock = furious() ? 18 : 13; if (t != null && k < lock) { Vec3 off = position().subtract(t.position()).multiply(1, 0, 1); off = off.lengthSqr() < .1 ? look().scale(-1) : off.normalize(); Vec3 want = t.position().add(off.scale(8.5)).subtract(position()).multiply(1, 0, 1); if (want.length() > .8 && !cliff(w, position().add(want.normalize().scale(1.5)))) rush(want.normalize(), Math.min(.8, want.length())); else halt(); face(t.position(), 360); centre = t.position(); }
@@ -70,7 +71,7 @@ final class Aurora extends Elder implements Minion.Chief {
     private void bite(ServerLevel w, Minion m) { Vec3 look = Vec3.directionFromRotation(0, m.getYRot()); for (LivingEntity e : foes(w, 24)) { Vec3 off = e.position().subtract(m.position()); if (off.length() < 3.8 && off.normalize().dot(look) > .5) hit(w, e, 1.05, .3); } m.playSound(SoundEvents.FOX_BITE, 2, .5f); }
     private void land(ServerLevel w, Vec3 at) { strike(w, at, 2.7, 1.35, .7); dust(w, at, 40, 1); playSound(SoundEvents.MACE_SMASH_AIR, 1.6f, .8f); if (furious()) ring(at, .5, 8, .7, ParticleTypes.END_ROD); }
     /** A curtain of light falls along a line. */
-    private void veil(ServerLevel w, Vec3 at, Vec3 d) { for (int j = 0; j < 18; j += 1) { Vec3 q = at.add(d.scale(j)); w.sendParticles(ParticleTypes.END_ROD, q.x, q.y + 1.4, q.z, 3, .1, 1, .1, .01); } SpellFx.spawn(w, at.add(0, 1.2, 0), SpellFx.BEAM, 0xa0ffd0, .5f, 8, d, 18); for (LivingEntity e : along(w, at, d, 18, .7)) harm(w, e, 1, Element.LIGHT); playSound(SoundEvents.AMETHYST_BLOCK_BREAK, 2, .7f); }
+    private void veil(ServerLevel w, Vec3 at, Vec3 d) { for (int j = 0; j < 18; j += 1) { Vec3 q = at.add(d.scale(j)); w.sendParticles(ParticleTypes.END_ROD, q.x, q.y + 1.4, q.z, 3, .1, 1, .1, .01); } SpellFx.spawn(w, at.add(0, 1.2, 0), SpellFx.BEAM, 0xa0ffd0, .5f, 8, d, 18, Vfx.Theme.LIGHT); for (LivingEntity e : along(w, at, d, 18, .7)) harm(w, e, 1, Element.LIGHT); playSound(SoundEvents.AMETHYST_BLOCK_BREAK, 2, .7f); }
     private void dash(ServerLevel w, int k) {
         if (k < 1) return;
         if (centre == null || boris == null) { begin(NONE); return; } if (k == 1) { run.clear(); struckOne = false; playSound(SoundEvents.FOX_SCREECH, 3, .9f); from = centre.subtract(position()).multiply(1, 0, 1).normalize(); hisFrom = centre.subtract(boris.position()).multiply(1, 0, 1).normalize(); }
@@ -100,7 +101,7 @@ final class Aurora extends Elder implements Minion.Chief {
     }
     @Override protected void always(ServerLevel w) {
         super.always(w); if (isDeadOrDying()) return; if (boris == null || boris.isRemoved()) { Vec3 q = position().add(Vec3.directionFromRotation(0, getYRot() + 90).scale(2.4)); boris = Minion.put(w, SeaBosses.BORIS.get(), this, new Vec3(q.x, floor(w, q), q.z), Integer.MAX_VALUE); }
-        if (getTarget() != null && !stunned() && tickCount > until) { his = !his; blows = 0; until = tickCount + (furious() ? 110 : 170); LivingEntity on = his ? boris : this; if (on != null) { SpellFx.spawn(w, on.position().add(0, 1.4, 0), SpellFx.FLASH, his ? 0xc060ff : 0x48f0a0, 3, 12, null, 0); on.playSound(SoundEvents.BEACON_POWER_SELECT, 2, 1.5f); } }
+        if (getTarget() != null && !stunned() && tickCount > until) { his = !his; blows = 0; until = tickCount + (furious() ? 110 : 170); LivingEntity on = his ? boris : this; if (on != null) { SpellFx.spawn(w, on.position().add(0, 1.4, 0), SpellFx.FLASH, his ? 0xc060ff : 0x48f0a0, 3, 12, null, 0, Vfx.Theme.LIGHT); on.playSound(SoundEvents.BEACON_POWER_SELECT, 2, 1.5f); } }
         boolean fighting = getTarget() != null; setGlowingTag(fighting && (!his || stunned())); if (boris != null) boris.setGlowingTag(fighting && (his || stunned()));
         if (fighting && tickCount % 3 == 0) { LivingEntity on = his ? boris : this; if (on != null) w.sendParticles(his ? ParticleTypes.WITCH : ParticleTypes.HAPPY_VILLAGER, on.getX(), on.getY() + 1.6, on.getZ(), 3, .6, .7, .6, 0); }
         gauge(stunned() || !fighting ? null : his ? "Boris shines: hit the purple one" : "Aurora shines: hit the green one", Mth.clamp((until - tickCount) / 170.0, 0, 1), his ? BossEvent.BossBarColor.PURPLE : BossEvent.BossBarColor.GREEN);

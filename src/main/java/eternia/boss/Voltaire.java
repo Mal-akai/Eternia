@@ -19,6 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Voltaire, a storm that learned to drift. What no other beast does: it puts the whole sea under power. Before every big
@@ -71,7 +72,7 @@ final class Voltaire extends Boss {
     private void bolt(ServerLevel w, Vec3 at, int lead) {
         Vec3 p = new Vec3(at.x, surface(w, at), at.z); mark(w, p, 1.9, lead);
         later(lead, () -> {
-            eternia.vfx.SpellFx.spawn(w, p.add(0, 14, 0), eternia.vfx.SpellFx.ARC, SPARK, .6f, 7, new Vec3(0, -1, 0), 14); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y + .4, p.z, 30, .8, .4, .8, .3);
+            eternia.vfx.SpellFx.spawn(w, p.add(0, 14, 0), eternia.vfx.SpellFx.ARC, SPARK, .6f, 7, new Vec3(0, -1, 0), 14, Vfx.Theme.LIGHTNING); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.x, p.y + .4, p.z, 30, .8, .4, .8, .3);
             w.playSound(null, BlockPos.containing(p), SoundEvents.LIGHTNING_BOLT_IMPACT, getSoundSource(), 1.2f, 1.3f);
             for (LivingEntity e : foes(w, 30)) if (e.position().subtract(p).horizontalDistance() < 1.9 + e.getBbWidth() * .5 && e.getY() < p.y + 3 && e.getY() > p.y - 9) harm(w, e, 1.1, eternia.power.Element.LIGHTNING);
         });
@@ -82,12 +83,12 @@ final class Voltaire extends Boss {
 
     private void charge(ServerLevel w, int k) {
         if (k <= LETS_GO) gauge("Get off the water and the ground! Jelly carries you", (double) k / LETS_GO, BossEvent.BossBarColor.BLUE); else gauge(null, 0, BossEvent.BossBarColor.BLUE);
-        if (k == 1) { caught = 0; eternia.vfx.SpellFx.spawn(w, position().add(0, .2, 0), eternia.vfx.SpellFx.CIRCLE, SPARK, (float) SEA, LETS_GO, null, 0); playSound(SoundEvents.BEACON_ACTIVATE, 3, .6f); }
+        if (k == 1) { caught = 0; eternia.vfx.SpellFx.spawn(w, position().add(0, .2, 0), eternia.vfx.SpellFx.ZONE, SPARK, (float) SEA, LETS_GO, null, 0, Vfx.Theme.LIGHTNING); playSound(SoundEvents.BEACON_ACTIVATE, 3, .6f); }
         if (k < LETS_GO && k % 3 == 0) for (int i = 0; i < 8; i++) { Vec3 q = position().add(scatter(SEA * .7)); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, getY() + .3, q.z, 3, .4, .1, .4, .1); }
         if (k == 15 || k == 27 || k == 37) playSound(SoundEvents.BEACON_POWER_SELECT, 3, .5f + k * .02f);
         if (k != LETS_GO) return;
-        shake(w, 3, 0xd4faff); playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 3, 1.3f); eternia.vfx.SpellFx.spawn(w, position().add(0, .4, 0), eternia.vfx.SpellFx.RING, SPARK, (float) SEA, 16, null, 0);
-        for (int i = 0; i < 10; i++) { double a = i / 10.0 * Math.PI * 2; eternia.vfx.SpellFx.spawn(w, position().add(0, .5, 0), eternia.vfx.SpellFx.ARC, SPARK, .4f, 9, new Vec3(Math.cos(a), 0, Math.sin(a)), (float) SEA * .8f); }
+        shake(w, 3, 0xd4faff); playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 3, 1.3f); eternia.vfx.SpellFx.spawn(w, position().add(0, .4, 0), eternia.vfx.SpellFx.RING, SPARK, (float) SEA, 16, null, 0, Vfx.Theme.LIGHTNING);
+        for (int i = 0; i < 10; i++) { double a = i / 10.0 * Math.PI * 2; eternia.vfx.SpellFx.spawn(w, position().add(0, .5, 0), eternia.vfx.SpellFx.ARC, SPARK, .4f, 9, new Vec3(Math.cos(a), 0, Math.sin(a)), (float) SEA * .8f, Vfx.Theme.LIGHTNING); }
         for (LivingEntity e : foes(w, SEA)) if (e.position().subtract(position()).horizontalDistance() < SEA && grounded(e)) { caught++; harm(w, e, 2.1, eternia.power.Element.LIGHTNING); }
     }
     @Override protected void ended(ServerLevel w, Move m) {

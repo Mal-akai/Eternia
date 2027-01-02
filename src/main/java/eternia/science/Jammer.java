@@ -26,6 +26,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import eternia.power.Vfx;
 
 /**
  * The Spell Breaker beams messy arcana at a caster, so that their circuits cannot shape any of their own. It has to stay
@@ -95,7 +96,7 @@ public final class Jammer {
             var on = Arcs.Gauntlet.aim(l, p, RANGE);
             var from = p.getEyePosition().add(p.getLookAngle().scale(.7)).add(0, -.3, 0);
             var to = on == null ? from.add(p.getLookAngle().scale(6)) : on.position().add(0, on.getBbHeight() * .6, 0);
-            SpellFx.spawn(l, from, SpellFx.ARC, 0xb07cff, .25f, 5, to.subtract(from), (float) to.distanceTo(from));
+            SpellFx.spawn(l, from, SpellFx.ARC, 0xb07cff, .25f, 5, to.subtract(from), (float) to.distanceTo(from), Vfx.Theme.LIGHTNING);
             if (p.tickCount % 8 < EVERY) l.playSound(null, p.blockPosition(), SoundEvents.BEE_LOOP, SoundSource.PLAYERS, .5f, .5f);
             if (on == null) return true;
             jam(on);

@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A spider so old that her eyes have closed for good. What no other beast does: she only knows where you are by your steps.
@@ -72,7 +73,7 @@ public final class WebDeveloper extends Boss {
             if (k == 4) { heading = Vec3.directionFromRotation(0, random.nextInt(45)); for (int i = 0; i < 8; i++) line(w, position(), heading.yRot((float) (i * Math.PI / 4)), 14, 17); playSound(SoundEvents.COBWEB_PLACE, 3, .6f); }
             if (k == 21) { playSound(SoundEvents.CROSSBOW_SHOOT, 3, .5f); for (int i = 0; i < 8; i++) { Vec3 d = heading.yRot((float) (i * Math.PI / 4)); for (double r = 1.5; r < 14; r += .5) { Vec3 q = position().add(d.scale(r)); w.sendParticles(ParticleTypes.ITEM_COBWEB, q.x, q.y + .5, q.z, 1, .03, .2, .03, 0); } for (LivingEntity e : along(w, position(), d, 14, .5)) if (e.damageCooldownTime <= 10 && hit(w, e, 1.2, .2)) e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 2, false, false)); } }
         } else if (m == LISTEN) {                                     // whoever makes a step now is found
-            if (k % 16 == 4) SpellFx.spawn(w, position().add(0, .2, 0), SpellFx.RING, 0xff90c0, 16, 16, null, 0);
+            if (k % 16 == 4) SpellFx.spawn(w, position().add(0, .2, 0), SpellFx.RING, 0xff90c0, 16, 16, null, 0, Vfx.Theme.PHYSICAL);
             if (k % 8 == 0) playSound(SoundEvents.NOTE_BLOCK_HAT.value(), 2, .6f);
             if (k > 10 && quiet == 0) begin(random.nextBoolean() ? LEAP : STAB);
         }

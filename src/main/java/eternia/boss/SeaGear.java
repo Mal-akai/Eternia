@@ -50,6 +50,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import eternia.power.Vfx;
 
 /** What the things left by the bosses of water and ice do. The same against players and monsters. */
 @EventBusSubscriber(modid = "eternia")
@@ -77,7 +78,7 @@ public final class SeaGear {
     static Vec3 middle(Entity e) { return e.position().add(0, e.getBbHeight() * .5, 0); }
     static boolean open(ServerPlayer p, Vec3 a, Vec3 b) { return p.level().clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS; }
     static void sound(ServerPlayer p, Vec3 at, SoundEvent s, float volume, float pitch) { p.level().playSound(null, at.x, at.y, at.z, s, SoundSource.PLAYERS, volume, pitch); }
-    private static void arc(ServerLevel w, Vec3 a, Vec3 b) { SpellFx.spawn(w, a, SpellFx.ARC, 0x3cc8ff, .45f, 8, b.subtract(a).normalize(), (float) a.distanceTo(b)); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 14, .3, .4, .3, .2); }
+    private static void arc(ServerLevel w, Vec3 a, Vec3 b) { SpellFx.spawn(w, a, SpellFx.ARC, 0x3cc8ff, .45f, 8, b.subtract(a).normalize(), (float) a.distanceTo(b), Vfx.Theme.LIGHTNING); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, b.x, b.y, b.z, 14, .3, .4, .3, .2); }
     static ParticleOptions bits(net.minecraft.world.level.block.Block b) { return new BlockParticleOption(ParticleTypes.BLOCK, b.defaultBlockState()); }
     static void say(ServerPlayer p, String text) { p.sendOverlayMessage(eternia.text.Emphasis.CHAT.of(text)); }
     /** Where the player looks, on something solid, at most so far away. */
@@ -155,10 +156,10 @@ public final class SeaGear {
     }
     static final double BOTTLE = 13, SPLASH = 2.6;
     static boolean bottledBolt(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 at = aim(p, 24); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, 0x3cc8ff, (float) SPLASH, 10, null, 0); sound(p, p.position(), SoundEvents.BOTTLE_EMPTY, 1, .8f);
+        Vec3 at = aim(p, 24); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, 0x3cc8ff, (float) SPLASH, 10, null, 0, Vfx.Theme.LIGHTNING); sound(p, p.position(), SoundEvents.BOTTLE_EMPTY, 1, .8f);
         go(p, k -> {
             if (k < 10) return true;
-            SpellFx.spawn(w, at.add(0, 14, 0), SpellFx.ARC, 0x3cc8ff, .7f, 8, new Vec3(0, -1, 0), 14); sound(p, at, SoundEvents.LIGHTNING_BOLT_IMPACT, 1.4f, 1.2f); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + .4, at.z, 40, 1, .5, 1, .3);
+            SpellFx.spawn(w, at.add(0, 14, 0), SpellFx.ARC, 0x3cc8ff, .7f, 8, new Vec3(0, -1, 0), 14, Vfx.Theme.LIGHTNING); sound(p, at, SoundEvents.LIGHTNING_BOLT_IMPACT, 1.4f, 1.2f); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + .4, at.z, 40, 1, .5, 1, .3);
             for (LivingEntity e : foes(p, at, SPLASH)) hurt(p, e, BOTTLE, Element.LIGHTNING); return false;
         });
         return true;
@@ -202,7 +203,7 @@ public final class SeaGear {
     static final double GLOBE = 6; static final int SNOWS = 200;
     /** Shakes a small blizzard out over the place you look at. */
     static boolean snowGlobe(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 at = aim(p, 20); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, 0xbfe8ff, (float) GLOBE, SNOWS, null, 0); sound(p, at, SoundEvents.PLAYER_HURT_FREEZE, 1.5f, .6f);
+        Vec3 at = aim(p, 20); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, 0xbfe8ff, (float) GLOBE, SNOWS, null, 0, Vfx.Theme.ICE); sound(p, at, SoundEvents.PLAYER_HURT_FREEZE, 1.5f, .6f);
         go(p, k -> {
             var r = w.getRandom();
             for (int i = 0; i < 6; i++) { double a = r.nextDouble() * Math.PI * 2, d = Math.sqrt(r.nextDouble()) * GLOBE; w.sendParticles(ParticleTypes.SNOWFLAKE, at.x + Math.cos(a) * d, at.y + .5 + r.nextDouble() * 4, at.z + Math.sin(a) * d, 0, -Math.sin(a), -.4, Math.cos(a), .35); }
@@ -224,7 +225,7 @@ public final class SeaGear {
             boolean here = p.isAlive() && !p.hasDisconnected() && p.level() == w;
             if (here && n < SWIM) { var under = w.getBlockState(BlockPos.containing(p.getX(), p.getY() - .4, p.getZ())); w.sendParticles(under.isAir() ? ParticleTypes.SNOWFLAKE : new BlockParticleOption(ParticleTypes.BLOCK, under), p.getX(), p.getY() + .2, p.getZ(), 8, .3, .1, .3, .05); w.sendParticles(bits(Blocks.BLUE_ICE), p.getX(), p.getY() + .5, p.getZ(), 3, .1, .3, .1, 0); return true; }
             UNDER.remove(p.getUUID()); if (!here) return false;
-            Vec3 at = p.position(); sound(p, at, SoundEvents.GLASS_BREAK, 1.5f, .6f); sound(p, at, SoundEvents.GENERIC_EXPLODE.value(), .6f, 1.5f); w.sendParticles(bits(Blocks.PACKED_ICE), at.x, at.y + .4, at.z, 90, 1.2, .5, 1.2, .2); SpellFx.spawn(w, at.add(0, .2, 0), SpellFx.RING, 0xbfe8ff, 3.2f, 10, null, 0);
+            Vec3 at = p.position(); sound(p, at, SoundEvents.GLASS_BREAK, 1.5f, .6f); sound(p, at, SoundEvents.GENERIC_EXPLODE.value(), .6f, 1.5f); w.sendParticles(bits(Blocks.PACKED_ICE), at.x, at.y + .4, at.z, 90, 1.2, .5, 1.2, .2); SpellFx.spawn(w, at.add(0, .2, 0), SpellFx.RING, 0xbfe8ff, 3.2f, 10, null, 0, Vfx.Theme.ICE);
             for (LivingEntity e : foes(p, at, 3.2)) if (hurt(p, e, BREACH, Element.ICE)) { Vec3 away = e.position().subtract(at).multiply(1, 0, 1); Boss.shove(e, (away.lengthSqr() < .01 ? Vec3.ZERO : away.normalize().scale(.35)).add(0, .6, 0)); }
             Boss.shove(p, new Vec3(0, .45, 0)); return false;
         }));

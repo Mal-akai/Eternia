@@ -211,20 +211,20 @@ public final class Encore extends MythicalBeast {
             case SHOWSTOPPER -> showstopper(w, k);
             case ASH -> {
                 if (k % 20 == 0) sound(SoundEvents.WARDEN_HEARTBEAT, 4, .7f + k * .005f);
-                if (k == 150) SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.CIRCLE, STAGE, 9, 48, null, 0);
+                if (k == 150) SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.ZONE, STAGE, 9, 48, null, 0, Vfx.Theme.LIGHT);
                 if (k >= 198) rebirth(w);
             }
             case REBIRTH -> {
                 if (k == 4) {
                     sound(SoundEvents.GENERIC_EXPLODE.value(), 6, .8f); sound(SoundEvents.ENDER_DRAGON_GROWL, 5, 1.6f);
-                    SpellFx.spawn(w, position(), SpellFx.PILLAR, learned().rgb, 4, 30, null, 50); SpellFx.spawn(w, position().add(0, 1, 0), SpellFx.DOME, learned().rgb, 9, 16, null, 0, Vfx.Theme.FIRE.ordinal()); shake(w, 40, 2, learned().rgb);
+                    SpellFx.spawn(w, position(), SpellFx.PILLAR, learned().rgb, 4, 30, null, 50, Vfx.Theme.FIRE); SpellFx.spawn(w, position().add(0, 1, 0), SpellFx.DOME, learned().rgb, 9, 16, null, 0, Vfx.Theme.FIRE.ordinal()); shake(w, 40, 2, learned().rgb);
                     for (LivingEntity e : foes(w, 9)) if (burn(w, e, 1.6f)) fling(e, position(), 1.6, .6);
                 }
                 if (k >= 30) { setNoGravity(true); setDeltaMovement(0, .5, 0); aloft = 170; begin(Move.NONE); }
             }
             case ARRIVE -> {
                 if (k % 3 == 0 && k < 18) w.sendParticles(ParticleTypes.FLAME, getX(), getY() + 8 - k * .4, getZ(), 30, 2, 1, 2, .05);
-                if (k == 18) { quakeDust(w, 5); hitAround(w, position(), 5, .5f, 1.4); SpellFx.spawn(w, position(), SpellFx.RING, GOLD, 18, 22, null, 0); sound(SoundEvents.FIRECHARGE_USE, 5, .5f); }
+                if (k == 18) { quakeDust(w, 5); hitAround(w, position(), 5, .5f, 1.4); SpellFx.spawn(w, position(), SpellFx.RING, GOLD, 18, 22, null, 0, Vfx.Theme.FIRE); sound(SoundEvents.FIRECHARGE_USE, 5, .5f); }
                 if (k == 28) { sound(SoundEvents.ENDER_DRAGON_GROWL, 6, 1.7f); shake(w, 48, 2, GOLD); announce(w, "ENCORE", ChatFormatting.GOLD, "The Curtain Call", ChatFormatting.RED); }
             }
             default -> { }
@@ -242,7 +242,7 @@ public final class Encore extends MythicalBeast {
 
     private void fan(ServerLevel w, Vec3 look) {
         sound(SoundEvents.ENDER_DRAGON_FLAP, 5, .7f); sound(SoundEvents.FIRECHARGE_USE, 3, .7f);
-        Vec3 from = position().add(0, 2, 0); SpellFx.spawn(w, from.add(look), SpellFx.FAN, colour(), 12, 14, look, 12);
+        Vec3 from = position().add(0, 2, 0); SpellFx.spawn(w, from.add(look), SpellFx.FAN, colour(), 12, 14, look, 12, Vfx.Theme.FIRE);
         for (int i = 0; i < 40; i++) { double a = (random.nextDouble() - .5) * 1.1, r = 2 + random.nextDouble() * 9; Vec3 d = look.yRot((float) a); w.sendParticles(ParticleTypes.FLAME, from.x + d.x * r, from.y - .8 + random.nextDouble() * 1.6, from.z + d.z * r, 0, d.x, .1, d.z, .5); }
         int n = 0;
         for (LivingEntity e : foes(w, 13)) { Vec3 to = e.position().subtract(position()).multiply(1, 0, 1); if (e.getY() < getY() + 5 && (to.length() < 3 || to.normalize().dot(look) > .78) && burn(w, e, .9f)) { fling(e, position(), 1.9, .45); n++; } }
@@ -258,10 +258,10 @@ public final class Encore extends MythicalBeast {
     private void shed(ServerLevel w, Vec3 at, int fuse) {
         if (feathers.size() >= 40) return;
         Vec3 from = heart().add(0, 2, 0); feathers.add(new Feather(at, tickCount + fuse));
-        SpellFx.spawn(w, from, SpellFx.DART, colour(), .6f, 8, at.subtract(from), (float) at.distanceTo(from)); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, colour(), 2f, fuse, null, 0);
+        SpellFx.spawn(w, from, SpellFx.DART, colour(), .6f, 8, at.subtract(from), (float) at.distanceTo(from), Vfx.Theme.FIRE); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, colour(), 2f, fuse, null, 0, Vfx.Theme.FIRE);
     }
     private void burst(ServerLevel w, Vec3 at) {
-        SpellFx.spawn(w, at, SpellFx.FLAME, colour(), 2f, 14, null, 0); w.sendParticles(ParticleTypes.FLAME, at.x, at.y + .4, at.z, 14, .7, .5, .7, .06);
+        SpellFx.spawn(w, at, SpellFx.FLAME, colour(), 2f, 14, null, 0, Vfx.Theme.FIRE); w.sendParticles(ParticleTypes.FLAME, at.x, at.y + .4, at.z, 14, .7, .5, .7, .06);
         w.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, getSoundSource(), 1.2f, 1.1f); int n = 0;
         for (LivingEntity e : foes(w, 60)) if (e.distanceToSqr(at) < 2.2 * 2.2 && burn(w, e, .7f)) n++;
         applaud(n);
@@ -273,7 +273,7 @@ public final class Encore extends MythicalBeast {
         if (k == 20) {
             Vec3 to = t == null ? position().add(Vec3.directionFromRotation(20, getYRot()).scale(16)) : t.position(); heading = to.add(0, .4, 0).subtract(position()); heading = heading.lengthSqr() < 1 ? new Vec3(0, -1, 0) : heading.normalize();
             sound(SoundEvents.ENDER_DRAGON_GROWL, 4, 1.9f); swept.clear(); trail = null; Vec3 flat = heading.multiply(1, 0, 1);
-            SpellFx.spawn(w, ground(w, to.subtract(flat.scale(8)).add(0, 1, 0)).add(0, .4, 0), SpellFx.BEAM, colour(), .5f, 12, flat.lengthSqr() < .01 ? look() : flat, 24);
+            SpellFx.spawn(w, ground(w, to.subtract(flat.scale(8)).add(0, 1, 0)).add(0, .4, 0), SpellFx.BEAM, colour(), .5f, 12, flat.lengthSqr() < .01 ? look() : flat, 24, Vfx.Theme.FIRE);
         }
         if (k < 30) { setDeltaMovement(getDeltaMovement().scale(.5)); return; }
         double low = floor(w, position()) + .3; boolean level = getY() <= low + .6 || heading.y > -.05;
@@ -298,20 +298,20 @@ public final class Encore extends MythicalBeast {
     /** Everything burns but the spotlights, which is the one time a circle on the ground is good news. */
     private void showstopper(ServerLevel w, int k) {
         if (k == 1) {
-            lights.clear(); sound(SoundEvents.WARDEN_SONIC_CHARGE, 5, .8f); SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.CIRCLE, STAGE, (float) THEATRE, 100, null, 0);
+            lights.clear(); sound(SoundEvents.WARDEN_SONIC_CHARGE, 5, .8f); SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.ZONE, STAGE, (float) THEATRE, 100, null, 0, Vfx.Theme.LIGHT);
             var crowd = foes(w, THEATRE + 6); double a = random.nextDouble() * Math.PI * 2;
             for (int i = 0; i < Mth.clamp(crowd.size(), 3, 6); i++) {
                 Vec3 by = i < crowd.size() ? crowd.get(i).position() : position(); double r = i < crowd.size() ? 7 : 14, turn = a + i * 2.1; Vec3 at = by.add(Math.cos(turn) * r, 1, Math.sin(turn) * r), in = at.subtract(position());
                 if (in.horizontalDistance() > THEATRE - LIGHT) at = position().add(in.normalize().scale(THEATRE - LIGHT - 1)); at = ground(w, at); lights.add(at);
-                SpellFx.spawn(w, at.add(0, .15, 0), SpellFx.CIRCLE, 0xffe04a, (float) LIGHT, 100, null, 0); SpellFx.spawn(w, at.add(0, .2, 0), SpellFx.FIELD, 0xfff0a8, (float) LIGHT, 100, null, 0); SpellFx.spawn(w, at, SpellFx.PILLAR, 0xffe27a, 2.2f, 100, null, 34);
+                SpellFx.spawn(w, at.add(0, .15, 0), SpellFx.ZONE, 0xffe04a, (float) LIGHT, 100, null, 0, Vfx.Theme.LIGHT); SpellFx.spawn(w, at.add(0, .2, 0), SpellFx.FIELD, 0xfff0a8, (float) LIGHT, 100, null, 0, Vfx.Theme.LIGHT); SpellFx.spawn(w, at, SpellFx.PILLAR, 0xffe27a, 2.2f, 100, null, 34, Vfx.Theme.LIGHT);
             }
             for (LivingEntity e : crowd) if (e instanceof net.minecraft.server.level.ServerPlayer p) p.sendSystemMessage(Emphasis.CHAT.of("{+Get into a spotlight!} Everything else is about to burn."), true);
         }
         if (k % 20 == 0 && k < 90) { sound(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 6, .6f + k * .008f); SpellFx.spawn(w, heart(), SpellFx.SPHERE, colour(), 2 + k * .03f, 18, null, 0, Vfx.Theme.FIRE.ordinal()); }
         if (k != 100) return;
         sound(SoundEvents.GENERIC_EXPLODE.value(), 8, .5f); sound(SoundEvents.FIRECHARGE_USE, 8, .4f); shake(w, 64, 2, STAGE);
-        SpellFx.spawn(w, position(), SpellFx.RING, colour(), (float) THEATRE, 18, null, 0); SpellFx.spawn(w, position(), SpellFx.PILLAR, colour(), 5, 28, null, 60);
-        for (int i = 0; i < 26; i++) { double a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * THEATRE; Vec3 at = position().add(Math.cos(a) * r, 2, Math.sin(a) * r); if (!lit(at)) SpellFx.spawn(w, ground(w, at), SpellFx.FLAME, colour(), 4, 22, null, 0); }
+        SpellFx.spawn(w, position(), SpellFx.RING, colour(), (float) THEATRE, 18, null, 0, Vfx.Theme.FIRE); SpellFx.spawn(w, position(), SpellFx.PILLAR, colour(), 5, 28, null, 60, Vfx.Theme.FIRE);
+        for (int i = 0; i < 26; i++) { double a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * THEATRE; Vec3 at = position().add(Math.cos(a) * r, 2, Math.sin(a) * r); if (!lit(at)) SpellFx.spawn(w, ground(w, at), SpellFx.FLAME, colour(), 4, 22, null, 0, Vfx.Theme.FIRE); }
         for (LivingEntity e : foes(w, THEATRE)) if (!lit(e.position()) && burn(w, e, 3f)) fling(e, position(), 1.6, .6);
         setEnergy(0); begin(Move.BOW);
     }
@@ -385,7 +385,7 @@ public final class Encore extends MythicalBeast {
         if (!(level() instanceof ServerLevel w)) return;
         if (deathTime == 1) { lanes.clear(); feathers.clear(); lights.clear(); sound(SoundEvents.ENDER_DRAGON_DEATH, 6, 1.4f); }
         if (deathTime % 10 == 0 && deathTime < 90) w.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 2.5, getZ(), 24, 1.6, 1.4, 1.6, .02);
-        if (deathTime == 96) { SpellFx.spawn(w, position(), SpellFx.PILLAR, GOLD, 3, 36, null, 80); shake(w, 64, 2, GOLD); sound(SoundEvents.FIRE_EXTINGUISH, 8, .4f); }
+        if (deathTime == 96) { SpellFx.spawn(w, position(), SpellFx.PILLAR, GOLD, 3, 36, null, 80, Vfx.Theme.FIRE); shake(w, 64, 2, GOLD); sound(SoundEvents.FIRE_EXTINGUISH, 8, .4f); }
         if (deathTime >= 130 && !isRemoved()) { w.sendParticles(ParticleTypes.FLAME, getX(), getY() + 2, getZ(), 200, 3, 1.5, 3, .1); remove(RemovalReason.KILLED); }
     }
     @Override protected SoundEvent getAmbientSound() { return SoundEvents.PARROT_AMBIENT; }

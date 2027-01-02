@@ -12,6 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A toad with a volcano on its back. What no other beast does: hitting it makes it angrier, and its anger is what makes it
@@ -74,13 +75,13 @@ public final class Hothead extends Boss {
             if (landed > 0) halt();
         } else if (m == SPIT) {
             if (t != null) face(t.position(), 9);
-            if (k == 12) { playSound(SoundEvents.FIRECHARGE_USE, 2, .5f); w.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2.8, getZ(), 24, .3, .1, .3, 0); if (t != null) for (int i = 0; i < 5; i++) { Vec3 at = t.position().add(i == 0 ? Vec3.ZERO : scatter(4.5)); at = new Vec3(at.x, floor(w, at), at.z); lob(w, at, 1.7, 20 + i * 4, .8, ParticleTypes.FLAME, q -> { SpellFx.spawn(w, q.add(0, .1, 0), SpellFx.MOLTEN, 0xff8a1c, 1.7f, 50, null, 0); for (int n = 10; n <= 40; n += 10) later(n, () -> { for (LivingEntity e : foes(w, 30)) if (e.onGround() && e.position().distanceToSqr(q) < 1.8 * 1.8 && harm(w, e, .3, Element.FIRE)) e.igniteForSeconds(1); }); }); } }
+            if (k == 12) { playSound(SoundEvents.FIRECHARGE_USE, 2, .5f); w.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2.8, getZ(), 24, .3, .1, .3, 0); if (t != null) for (int i = 0; i < 5; i++) { Vec3 at = t.position().add(i == 0 ? Vec3.ZERO : scatter(4.5)); at = new Vec3(at.x, floor(w, at), at.z); lob(w, at, 1.7, 20 + i * 4, .8, ParticleTypes.FLAME, q -> { SpellFx.spawn(w, q.add(0, .1, 0), SpellFx.MOLTEN, 0xff8a1c, 1.7f, 50, null, 0, Vfx.Theme.FIRE); for (int n = 10; n <= 40; n += 10) later(n, () -> { for (LivingEntity e : foes(w, 30)) if (e.onGround() && e.position().distanceToSqr(q) < 1.8 * 1.8 && harm(w, e, .3, Element.FIRE)) e.igniteForSeconds(1); }); }); } }
         } else if (m == BLOW) {
             if (k == 1) { mark(w, position(), REACH, 30); playSound(SoundEvents.WARDEN_SONIC_CHARGE, 2, .7f); }
             if (k < 30 && k % 3 == 0) w.sendParticles(ParticleTypes.LAVA, getX(), getY() + 2.7, getZ(), k / 2, .4, .1, .4, 0);
             if (k == 31) {
                 for (LivingEntity e : foes(w, REACH)) if (e.position().subtract(position()).horizontalDistance() < REACH && crush(w, e, 2.4, 1.6)) e.igniteForSeconds(3);
-                SpellFx.spawn(w, position(), SpellFx.PILLAR, 0xff8a1c, 2.4f, 16, null, 9); SpellFx.spawn(w, position().add(0, .2, 0), SpellFx.RING, 0xffb040, REACH, 14, null, 0); w.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 2, getZ(), 2, 1, .5, 1, 0); w.sendParticles(ParticleTypes.LAVA, getX(), getY() + 3, getZ(), 80, 3, 1, 3, 0);
+                SpellFx.spawn(w, position(), SpellFx.PILLAR, 0xff8a1c, 2.4f, 16, null, 9, Vfx.Theme.FIRE); SpellFx.spawn(w, position().add(0, .2, 0), SpellFx.RING, 0xffb040, REACH, 14, null, 0, Vfx.Theme.FIRE); w.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 2, getZ(), 2, 1, .5, 1, 0); w.sendParticles(ParticleTypes.LAVA, getX(), getY() + 3, getZ(), 80, 3, 1, 3, 0);
                 playSound(SoundEvents.GENERIC_EXPLODE.value(), 3, .6f); shake(w, 3, 0xffb060); heat = 0; heal(getMaxHealth() * .05f);
             }
         }

@@ -16,6 +16,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The king of the storm, the last name on the ladder. What no other beast does: he gives everybody a thundercloud of their own, and that cloud is the only thing that can light his rods. */
 public final class RainSupreme extends Boss {
@@ -57,12 +58,12 @@ public final class RainSupreme extends Boss {
             if (k == 52 && share() > .5f) { begin(NONE); return; } int s = (k - 6) % 20, n = (k - 6) / 20; if (k < 6 || n > 2) return; if (k == 6 && t != null) face(t.position(), 90);
             for (int i = 0; i < 4; i++) {
                 Vec3 d = Vec3.directionFromRotation(0, getYRot() + 90 * i + 45 * n); if (s == 0) line(w, position().add(0, .2, 0), d, 13, 14);
-                if (s == 14) { SpellFx.spawn(w, position().add(0, .8, 0), SpellFx.BEAM, 0xffffff, .9f, 6, d, 13); for (double x = 1; x < 13; x += .8) { Vec3 q = position().add(d.scale(x)); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y + .5, q.z, 3, .2, .4, .2, .1); } for (LivingEntity e : along(w, position(), d, 13, .9)) harm(w, e, 1.3, Element.LIGHTNING); }
+                if (s == 14) { SpellFx.spawn(w, position().add(0, .8, 0), SpellFx.BEAM, 0xffffff, .9f, 6, d, 13, Vfx.Theme.LIGHTNING); for (double x = 1; x < 13; x += .8) { Vec3 q = position().add(d.scale(x)); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y + .5, q.z, 3, .2, .4, .2, .1); } for (LivingEntity e : along(w, position(), d, 13, .9)) harm(w, e, 1.3, Element.LIGHTNING); }
             }
             if (s == 0) playSound(SoundEvents.BEACON_ACTIVATE, 2, 1.6f); if (s == 14) { playSound(SoundEvents.TRIDENT_THUNDER.value(), 2, 1.1f); shake(w, 1, VOLT); }
         } else reign(w, k);
     }
-    private void bolt(ServerLevel w, Vec3 at) { Kettledrum.bolt(w, at); SpellFx.spawn(w, at.add(0, 14, 0), SpellFx.BEAM, VOLT, .45f, 7, new Vec3(0, -1, 0), 14); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + .5, at.z, 40, .8, .5, .8, .3); }
+    private void bolt(ServerLevel w, Vec3 at) { Kettledrum.bolt(w, at); SpellFx.spawn(w, at.add(0, 14, 0), SpellFx.BEAM, VOLT, .45f, 7, new Vec3(0, -1, 0), 14, Vfx.Theme.LIGHTNING); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + .5, at.z, 40, .8, .5, .8, .3); }
     private Vec3 stand(ServerLevel w, int i) { double a = turn + Math.PI * 2 / rods * i; Vec3 q = mid.add(Math.cos(a) * WIDE, 0, Math.sin(a) * WIDE); return new Vec3(q.x, floor(w, q), q.z); }
     private void put(ServerLevel w, int i, boolean on) { if (rod[i] != null) rod[i].discard(); lit[i] = on; rod[i] = prop(w, on ? HighBosses.ROD_LIT : HighBosses.ROD, stand(w, i)); if (rod[i] != null) rod[i].glide(rod[i].position(), 0); }
     private void reign(ServerLevel w, int k) {
@@ -75,7 +76,7 @@ public final class RainSupreme extends Boss {
             if (s < STOPS) { Vec3 d = e.position().subtract(at).multiply(1, 0, 1); at = at.add(d.length() <= DRIFT ? d : d.normalize().scale(DRIFT)); at = new Vec3(at.x, floor(w, new Vec3(at.x, e.getY(), at.z)), at.z); clouds.put(e.getUUID(), at); }
             if (k % 2 == 0) { w.sendParticles(ParticleTypes.LARGE_SMOKE, at.x, at.y + 4.6, at.z, 5, .6, .12, .6, 0); w.sendParticles(ParticleTypes.CLOUD, at.x, at.y + 4.9, at.z, 3, .5, .1, .5, 0); w.sendParticles(s < STOPS ? ParticleTypes.FALLING_WATER : ParticleTypes.ELECTRIC_SPARK, at.x, at.y + 4.3, at.z, 4, .6, .1, .6, 0); }
             // Its shadow on the ground, because nobody looks up in a fight.
-            if (s < STOPS && k % 6 == 0) SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, 0x6c8cd8, 1.3f, 9, null, 0);
+            if (s < STOPS && k % 6 == 0) SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, 0x6c8cd8, 1.3f, 9, null, 0, Vfx.Theme.WATER);
             if (s == STOPS) { mark(w, at, BOLT, FALLS - STOPS); w.playSound(null, e.blockPosition(), SoundEvents.CREEPER_PRIMED, getSoundSource(), 1.5f, .7f); }
             if (s == FALLS) strikes(w, at);
             if (now() != REIGN) return;
@@ -88,7 +89,7 @@ public final class RainSupreme extends Boss {
         bolt(w, at); for (LivingEntity q : foes(w, 30)) if (q.position().multiply(1, 0, 1).distanceTo(at.multiply(1, 0, 1)) < BOLT && Math.abs(q.getY() - at.y) < 5) harm(w, q, 1.5, Element.LIGHTNING);
         for (int i = 0; i < rods; i++) if (rod[i] != null && !lit[i] && stand(w, i).multiply(1, 0, 1).distanceTo(at.multiply(1, 0, 1)) < BOLT) { put(w, i, true); playSound(SoundEvents.BEACON_POWER_SELECT, 4, .7f + .2f * burning()); }
         if (rods == 0 || burning() < rods) return;
-        for (int i = 0; i < rods; i++) { Vec3 a = stand(w, i).add(0, 3, 0), d = position().add(0, 4, 0).subtract(a); SpellFx.spawn(w, a, SpellFx.BEAM, VOLT, .7f, 18, d.normalize(), (float) d.length()); }
+        for (int i = 0; i < rods; i++) { Vec3 a = stand(w, i).add(0, 3, 0), d = position().add(0, 4, 0).subtract(a); SpellFx.spawn(w, a, SpellFx.BEAM, VOLT, .7f, 18, d.normalize(), (float) d.length(), Vfx.Theme.LIGHTNING); }
         playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 4, .6f); playSound(SoundEvents.BEACON_DEACTIVATE, 4, .5f); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 3, getZ(), 150, 1.6, 2.4, 1.6, .5); shake(w, 4, VOLT); gone(); clock = tickCount + NEXT; stun(136);
     }
     /** The king of storms does not mind lightning. */

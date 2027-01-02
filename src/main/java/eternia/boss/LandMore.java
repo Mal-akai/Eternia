@@ -26,6 +26,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
+import eternia.power.Vfx;
 
 /** The third five bosses of the land: badlands, sunflower fields, flower forests, birch woods and wet woods. */
 final class LandMore {
@@ -62,7 +63,7 @@ final class LandMore {
         LandBosses.sunHedge = b.prop("sun_hedge", 2f, 2f, 5, () -> Blocks.AZALEA_LEAVES, false);
         b.special("place_in_the_sun", "There is only room for one.", List.of("Use: a sunbeam burns whoever you look at, up to", "24 blocks away, for " + (int) b.gear(12) + " damage. Every 10 seconds."), 200, (p, w, s) -> {
             LivingEntity e = aim(p, 24); if (e == null) return false; Vec3 from = p.getEyePosition().add(0, -.3, 0), to = e.position().add(0, e.getBbHeight() * .6, 0).subtract(from);
-            SpellFx.spawn(w, from, SpellFx.BEAM, 0xffd044, .3f, 9, to, (float) to.length()); harm(p, e, (float) b.gear(12), Element.FIRE); e.igniteForSeconds(4); w.sendParticles(ParticleTypes.FLAME, e.getX(), e.getY() + 1, e.getZ(), 30, .4, .6, .4, .05); sound(w, p, SoundEvents.FIRECHARGE_USE, 1.4f, 1.3f); return true;
+            SpellFx.spawn(w, from, SpellFx.BEAM, 0xffd044, .3f, 9, to, (float) to.length(), Vfx.Theme.FIRE); harm(p, e, (float) b.gear(12), Element.FIRE); e.igniteForSeconds(4); w.sendParticles(ParticleTypes.FLAME, e.getX(), e.getY() + 1, e.getZ(), 30, .4, .6, .4, .05); sound(w, p, SoundEvents.FIRECHARGE_USE, 1.4f, 1.3f); return true;
         });
         b.material("sun_petal", Rarity.UNCOMMON, "Warm on one side, vain on both.");
         b.material("toasted_seed", Rarity.UNCOMMON, "Roasted by her own opinion of herself.");

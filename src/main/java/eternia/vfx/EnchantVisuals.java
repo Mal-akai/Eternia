@@ -294,7 +294,7 @@ public final class EnchantVisuals {
     }
 
     private static void sparkle(ServerLevel level, Active a, Vec3 at) {
-        SpellFx.spawn(level, at, SpellFx.RAIN_SPARKLE, a.color(), .45f, 14, null, 0);
+        SpellFx.spawn(level, at, SpellFx.RAIN_SPARKLE, a.color(), .45f, 14, null, 0, eternia.power.Vfx.Theme.LIGHT);
         dust(level, a, at, 4 + 2 * a.level(), .3, .3);
     }
 

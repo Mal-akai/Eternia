@@ -40,6 +40,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * The Xenari. They have no magikas and never had any, so everything they do they do with energy. They came to see who
@@ -76,7 +77,7 @@ public final class Xenari extends PathfinderMob implements RangedAttackMob {
         if (!asleep && shield > 0 && damage > 0 && !s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             float took = Math.min(shield, damage);
             shield -= took;
-            SpellFx.spawn(l, position().add(0, 1.2, 0), SpellFx.SPHERE, 0x7fe9ff, 1.5f, 6, null, 0);
+            SpellFx.spawn(l, position().add(0, 1.2, 0), SpellFx.SPHERE, 0x7fe9ff, 1.5f, 6, null, 0, Vfx.Theme.LIGHT);
             l.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, getSoundSource(), 1, 1.6f);
             if (damage <= took) { if (s.getEntity() instanceof LivingEntity by && by != this && !(by instanceof Player p && p.isCreative())) setLastHurtByMob(by); return false; }
             damage -= took;
@@ -87,7 +88,7 @@ public final class Xenari extends PathfinderMob implements RangedAttackMob {
         if (!(level() instanceof ServerLevel l) || Stars.Dormancy.sleeps(this)) return;   // the weapon only clicks
         var from = getEyePosition().add(0, -.4, 0);
         var way = target.position().add(0, target.getBbHeight() * .6, 0).subtract(from);
-        SpellFx.spawn(l, from, SpellFx.BEAM, 0x7fe9ff, .12f, 6, way, (float) way.length());
+        SpellFx.spawn(l, from, SpellFx.BEAM, 0x7fe9ff, .12f, 6, way, (float) way.length(), Vfx.Theme.LIGHT);
         l.playSound(null, blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), getSoundSource(), .5f, 2);
         if (target.hurtServer(l, l.damageSources().mobProjectile(this, this), SHOT) && target instanceof ServerPlayer p && !eternia.dev.Mock.is(p)) Research.quest(p, "f8");
     }
@@ -104,7 +105,7 @@ public final class Xenari extends PathfinderMob implements RangedAttackMob {
         discard();
     }
     static void beam(ServerLevel l, Vec3 at) {
-        SpellFx.spawn(l, at, SpellFx.PILLAR, 0x9ff4ff, 1.6f, 50, new Vec3(0, 1, 0), 48);
+        SpellFx.spawn(l, at, SpellFx.PILLAR, 0x9ff4ff, 1.6f, 50, new Vec3(0, 1, 0), 48, Vfx.Theme.LIGHT);
         l.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 1, at.z, 40, .4, 1, .4, .05);
         l.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.BEACON_ACTIVATE, net.minecraft.sounds.SoundSource.NEUTRAL, 3, 1.7f);
     }

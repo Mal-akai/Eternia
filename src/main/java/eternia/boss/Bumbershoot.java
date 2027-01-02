@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The Lonely Parasol. What no other boss does: nothing gets through his front, and shots come back. Tests your footwork: he turns slowly. */
 public final class Bumbershoot extends Boss {
@@ -72,7 +73,7 @@ public final class Bumbershoot extends Boss {
         Vec3 at = source.getSourcePosition(); if (at == null) return amount; Vec3 to = at.subtract(position()).multiply(1, 0, 1); if (to.lengthSqr() < .01) return amount; double d = to.normalize().dot(look());
         if (d < FRONT) { if (d < -.3) { w.sendParticles(ParticleTypes.CRIT, getX(), getY() + 1.8, getZ(), 12, .4, .5, .4, .2); return amount * BACK; } return amount; }
         playSound(SoundEvents.SHIELD_BLOCK.value(), 1.4f, 1.3f); w.sendParticles(ParticleTypes.CHERRY_LEAVES, getX() + look().x, getY() + 1.6, getZ() + look().z, 10, .5, .5, .5, .1);
-        if (source.getDirectEntity() instanceof Projectile && source.getEntity() instanceof LivingEntity by && fair(by)) { eternia.vfx.SpellFx.spawn(w, position().add(0, 1.8, 0), eternia.vfx.SpellFx.BEAM, spec().color, .1f, 5, by.getEyePosition().subtract(position().add(0, 1.8, 0)), by.distanceTo(this)); harm(w, by, .5, Element.WIND); }
+        if (source.getDirectEntity() instanceof Projectile && source.getEntity() instanceof LivingEntity by && fair(by)) { eternia.vfx.SpellFx.spawn(w, position().add(0, 1.8, 0), eternia.vfx.SpellFx.BEAM, spec().color, .1f, 5, by.getEyePosition().subtract(position().add(0, 1.8, 0)), by.distanceTo(this), Vfx.Theme.WIND); harm(w, by, .5, Element.WIND); }
         return 0;
     }
     @Override protected void answered(ServerPlayer p, String how) { if (now() == POKE && (how.equals("dodge") || how.equals("parry"))) dodged = true; }

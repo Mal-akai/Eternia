@@ -22,6 +22,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import eternia.power.Vfx;
 
 /** Fun Size (nobody is big near it) and Event Horizon (everything falls in). */
 final class Sizes {
@@ -46,7 +47,7 @@ final class Sizes {
         var t = pick(p, 24);
         if (t == null) return nobody(p);
         double less = Uniques.boss(t) ? .8 : .6; int ticks = Uniques.ticks(10, power);
-        shrink(t, .3, ticks); fx(p, t.position(), SpellFx.SHATTER, VIOLET, 2, 24, 0); sound(p, t.position(), SoundEvents.PUFFER_FISH_BLOW_OUT, 1.2f, 1.7f);
+        shrink(t, .3, ticks); fx(p, t.position(), SpellFx.SHATTER, VIOLET, 2, 24, 0, Vfx.Theme.GRAVITY); sound(p, t.position(), SoundEvents.PUFFER_FISH_BLOW_OUT, 1.2f, 1.7f);
         Rule.start(new Rule(p, TINY + "_1", 0, ticks) {
             @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) { if (from == t) e.setAmount((float) (e.getAmount() * less)); }
         });
@@ -56,25 +57,25 @@ final class Sizes {
         int ticks = Uniques.ticks(15, power);
         for (var e : Laws.company(p, 8)) {
             shrink(e, .35, ticks); Rule.lend(e, Stats.DODGE, "pocket", 30, AttributeModifier.Operation.ADD_VALUE, ticks);
-            fx(p, e.position(), SpellFx.WARD, VIOLET, 1.2, 24, 0);
+            fx(p, e.position(), SpellFx.WARD, VIOLET, 1.2, 24, 0, Vfx.Theme.GRAVITY);
         }
         sound(p, p.position(), SoundEvents.PUFFER_FISH_BLOW_OUT, 1, 2); return true;
     }
     private static boolean noBigDeal(ServerPlayer p, double power) {
         int ticks = Uniques.ticks(10, power);
-        fx(p, p.position(), SpellFx.FIELD, VIOLET, 12, ticks, 0);
+        fx(p, p.position(), SpellFx.FIELD, VIOLET, 12, ticks, 0, Vfx.Theme.GRAVITY);
         Rule.start(new Rule(p, TINY + "_3", 12, ticks) { @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) { if (in(who)) cap(e); } });
         Laws.tell(p.level(), p.position(), 14, "No blow here can do more than " + (int) CAP + " damage"); return true;
     }
     private static boolean squish(ServerPlayer p, double power) {
         var at = spot(p, 24);
-        fx(p, at, SpellFx.PILLAR, VIOLET, 3, 14, 8); fx(p, at, SpellFx.FRACTURE, VIOLET, 5, 24, 0); sound(p, at, SoundEvents.SLIME_BLOCK_BREAK, 1.6f, .5f); shake(p, at, 20, 1, 10);
+        fx(p, at, SpellFx.PILLAR, VIOLET, 3, 14, 8, Vfx.Theme.GRAVITY); fx(p, at, SpellFx.FRACTURE, VIOLET, 5, 24, 0, Vfx.Theme.GRAVITY); sound(p, at, SoundEvents.SLIME_BLOCK_BREAK, 1.6f, .5f); shake(p, at, 20, 1, 10);
         for (var e : Rule.foes(p, at, 5)) { blow(p, e, (small(e) ? 26 : 13) * power, Element.SPACE); if (e.isAlive()) slow(e, 40, 2); }
         return true;
     }
     private static boolean nothing(ServerPlayer p, double power) {
         int ticks = Uniques.ticks(12, power);
-        fx(p, p.position(), SpellFx.DOME, VIOLET, 14, ticks, 0); sound(p, p.position(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), 1.5f, 1.6f);
+        fx(p, p.position(), SpellFx.DOME, VIOLET, 14, ticks, 0, Vfx.Theme.GRAVITY); sound(p, p.position(), SoundEvents.RESPAWN_ANCHOR_DEPLETE.value(), 1.5f, 1.6f);
         Laws.tell(p.level(), p.position(), 18, "Everyone is tiny! No blow does more than " + (int) CAP + ", until everything grows back");
         Rule.start(new Rule(p, TINY + "_5", 14, ticks) {
             { tick(); }
@@ -82,7 +83,7 @@ final class Sizes {
             @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) { if (in(who)) cap(e); }
             @Override void end(boolean over) {
                 if (!over) return;
-                fx(by, at, SpellFx.FLASH, 0xffffff, 6, 8, 0); fx(by, at, SpellFx.RING, VIOLET, 14, 16, 0); shake(by, at, 30, 1.6, 14); sound(by, at, SoundEvents.GENERIC_EXPLODE.value(), 1.4f, 1.3f);
+                fx(by, at, SpellFx.FLASH, 0xffffff, 6, 8, 0, Vfx.Theme.GRAVITY); fx(by, at, SpellFx.RING, VIOLET, 14, 16, 0, Vfx.Theme.GRAVITY); shake(by, at, 30, 1.6, 14); sound(by, at, SoundEvents.GENERIC_EXPLODE.value(), 1.4f, 1.3f);
                 for (var e : foes()) { blow(by, e, 24 * power, Element.SPACE); if (e.isAlive()) away(e, at, 1.1, .6); }
             }
         });
@@ -91,7 +92,7 @@ final class Sizes {
 
     // ---- Event Horizon ----
 
-    private static void swirl(ServerPlayer p, Vec3 at, double r, int life) { fx(p, at.add(0, .2, 0), SpellFx.VORTEX, VOID, r, life, 0); }
+    private static void swirl(ServerPlayer p, Vec3 at, double r, int life) { fx(p, at.add(0, .2, 0), SpellFx.VORTEX, VOID, r, life, 0, Vfx.Theme.GRAVITY); }
 
     private static boolean gulp(ServerPlayer p, double power) {
         int n = 0;
@@ -103,7 +104,7 @@ final class Sizes {
         return n + hit.size() > 0 || Uniques.refuse(p, "Nothing here to swallow");
     }
     private static boolean bottomless(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.AURA, VOID, 2, ticks, 0);
+        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.AURA, VOID, 2, ticks, 0, Vfx.Theme.GRAVITY);
         Rule.start(new Rule(p, HOLE + "_2", 0, ticks) {
             @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) {
                 if (who != by || from == null || !Hit.read(e.getSource()).magical() && !e.getSource().is(net.neoforged.neoforge.common.Tags.DamageTypes.IS_MAGIC)) return;
@@ -156,7 +157,7 @@ final class Sizes {
     }
     private static boolean horizon(ServerPlayer p, double power) {
         int ticks = Uniques.ticks(12, power);
-        swirl(p, p.position(), 14, ticks); fx(p, p.position().add(0, 2.5, 0), SpellFx.SPHERE, 0x1b1030, 1.6, ticks, 0); fx(p, p.position(), SpellFx.FIELD, VOID, 14, ticks, 0);
+        swirl(p, p.position(), 14, ticks); fx(p, p.position().add(0, 2.5, 0), SpellFx.SPHERE, 0x1b1030, 1.6, ticks, 0, Vfx.Theme.GRAVITY); fx(p, p.position(), SpellFx.FIELD, VOID, 14, ticks, 0, Vfx.Theme.GRAVITY);
         Rule.start(new Horizon(p, ticks, power)); Laws.tell(p.level(), p.position(), 18, "Nobody walks out of here. Stay away from the middle"); return true;
     }
 }

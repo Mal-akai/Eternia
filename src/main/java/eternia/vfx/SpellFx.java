@@ -40,6 +40,16 @@ public class SpellFx extends Entity {
     public static final int FALLING_STAR = 54, STAR_IMPACT = 55;
     /** A pool of lava lying over the real ground, {@code size} blocks out from its middle; drawn by {@link LavaFx}. */
     public static final int MOLTEN = 56;
+    /** A marked place on the ground, {@code size} blocks out: where a blow will land or what a power covers. One that lasts up to 6 seconds fills up until its time is over. No sigils: those belong to spells. */
+    public static final int ZONE = 57;
+    /** A marked way on the ground, {@code length} long and {@code size} to each side, with arrow heads running along it. */
+    public static final int PATH = 58;
+    /** A real cord, {@code size} thick: silk, string, a bandage, a tongue. Lit by the world, it does not glow. */
+    public static final int CORD = 59;
+    /** What marks a present: a soft warm light at its foot, paper scraps drifting round it, small stars. */
+    public static final int GIFT = 60;
+    /** Paper scraps and curled ribbons thrown up that flutter down; {@code length} is how many scraps. */
+    public static final int PARTY = 61;
     /** Client: the lie of the land under molten ground. */
     float[] ground;
     /** Client: the camera has shaken for it. */
@@ -76,10 +86,15 @@ public class SpellFx extends Entity {
     public float length() { return entityData.get(LENGTH); }
     public int style() { return entityData.get(STYLE); }
 
-    /** Spawns one effect. {@code dir} (may be null) aims beams; {@code length} is the beam length. */
-    public static void spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length) {
-        spawn(level, at, kind, rgb, size, life, dir, length, -1);
+    /**
+     * Spawns one effect. {@code dir} (may be null) aims beams; {@code length} is the beam length. The element decides what it
+     * is made of (a beam of light, running water, rushing air, lightning) and what it leaves where it hits, so name the one
+     * that fits the thing it comes from. docs/EFFECT_RULES.md says which.
+     */
+    public static SpellFx spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length, eternia.power.Vfx.Theme element) {
+        return spawn(level, at, kind, rgb, size, life, dir, length, element.ordinal());
     }
+    /** {@code style} is an element's ordinal; for the set pieces it can be something else, or -1. */
     public static SpellFx spawn(ServerLevel level, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length, int style) {
         var fx = new SpellFx(TYPE.get(), level);
         fx.setPos(at.x, at.y, at.z);

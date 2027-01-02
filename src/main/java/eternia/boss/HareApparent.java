@@ -13,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The prince of the moon. What no other beast does: he makes everybody as light as on the moon, and hangs it up where only a jump like that will reach it. */
 public final class HareApparent extends Boss {
@@ -66,17 +67,17 @@ public final class HareApparent extends Boss {
         if (k <= FALLS) moon.glide(hang(w, HIGH + 9 * down * down + .25 * Math.sin(k * .1)), 0);
         for (LivingEntity e : foes(w, 24)) { e.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 12, 3, false, false)); e.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 12, 0, false, false)); if (k % 5 == 0) w.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() + .1, e.getZ(), 1, .3, 0, .3, .01); }
         gauge("Jump and hit the moon!", 1 - k / (double) FALLS, BossEvent.BossBarColor.WHITE); Vec3 under = new Vec3(moon.getX(), floor(w, position()), moon.getZ());
-        if (k % 8 == 0 && k < FALLS - 20) SpellFx.spawn(w, under.add(0, .1, 0), SpellFx.RING, PALE, 1.5f, 8, null, 0);
+        if (k % 8 == 0 && k < FALLS - 20) SpellFx.spawn(w, under.add(0, .1, 0), SpellFx.RING, PALE, 1.5f, 8, null, 0, Vfx.Theme.LIGHT);
         // He keeps pounding. A jump on the moon is a long one, so it clears the ring, if you go at the right time.
         if (k > UP && k < FALLS - 20 && k % 44 == 0) { playSound(SoundEvents.MACE_SMASH_GROUND, 2, .8f); dust(w, ahead(3), 20, 1.4); ring(position(), .42, 13, .8, ParticleTypes.END_ROD); }
         if (k == FALLS - 24) { mark(w, under, WIDE, 36); playSound(SoundEvents.WARDEN_SONIC_CHARGE, 3, .6f); land = moon.position(); }
         if (k >= FALLS - 24) turn -= .011; if (k > FALLS) moon.glide(new Vec3(land.x, land.y - HIGH * Math.min(1, fall * fall), land.z), 0);
         if (k == FALLS + 12) { Vec3 at = moon.position(); gone(); crash(w, at); strike(w, at, WIDE, 1.7, 1.2); heal(getMaxHealth() * .03f); begin(NONE); clock = tickCount + NEXT; }
     }
-    private void crash(ServerLevel w, Vec3 at) { playSound(SoundEvents.GENERIC_EXPLODE.value(), 3, .6f); w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 1, at.z, 6, 2, .6, 2, 0); w.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 1, at.z, 50, 1.6, .8, 1.6, .15); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, PALE, (float) WIDE, 12, null, 0); shake(w, 3, PALE); }
+    private void crash(ServerLevel w, Vec3 at) { playSound(SoundEvents.GENERIC_EXPLODE.value(), 3, .6f); w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 1, at.z, 6, 2, .6, 2, 0); w.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 1, at.z, 50, 1.6, .8, 1.6, .15); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, PALE, (float) WIDE, 12, null, 0, Vfx.Theme.LIGHT); shake(w, 3, PALE); }
     private void gone() { if (moon != null) moon.discard(); moon = null; }
     @Override protected void smashed(ServerLevel w, Prop p, LivingEntity by) {
-        if (p != moon) return; Vec3 at = p.position(), d = position().add(0, 3, 0).subtract(at); moon = null; crash(w, position().add(0, 2.5, 0)); SpellFx.spawn(w, at, SpellFx.BEAM, PALE, .6f, 12, d.normalize(), (float) d.length()); clock = tickCount + NEXT; stun(116);
+        if (p != moon) return; Vec3 at = p.position(), d = position().add(0, 3, 0).subtract(at); moon = null; crash(w, position().add(0, 2.5, 0)); SpellFx.spawn(w, at, SpellFx.BEAM, PALE, .6f, 12, d.normalize(), (float) d.length(), Vfx.Theme.LIGHT); clock = tickCount + NEXT; stun(116);
     }
     @Override protected void always(ServerLevel w) { if (moon != null && now() != MOON) gone(); }
     @Override protected void ended(ServerLevel w, Move m) { if (m == MOON) { clock = tickCount + NEXT; gone(); } }

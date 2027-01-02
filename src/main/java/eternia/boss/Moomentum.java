@@ -16,6 +16,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A cow with no patience and an hourglass to prove it. What no other beast does: your own steps are her weapon. Every spot
@@ -51,7 +52,7 @@ public final class Moomentum extends Boss {
         if (k == 1) { hurt = seen = false; spared.clear(); playSound(SoundEvents.BELL_BLOCK, 3, .6f); playSound(SoundEvents.GOAT_HORN_SOUND_VARIANTS.get(3).value(), 2, .6f); }
         if (k % 20 == 0 && k < LAST + BEHIND) playSound(SoundEvents.BELL_BLOCK, 2, .8f);
         if (k >= 4 && k <= LAST && k % STEP == 4) for (LivingEntity e : foes(w, 20)) {
-            seen = true; Vec3 at = new Vec3(e.getX(), floor(w, e.position()), e.getZ()); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, spec().color, (float) WIDE, BEHIND, null, 0);
+            seen = true; Vec3 at = new Vec3(e.getX(), floor(w, e.position()), e.getZ()); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, spec().color, (float) WIDE, BEHIND, null, 0, Vfx.Theme.PHYSICAL);
             later(BEHIND, () -> {
                 w.sendParticles(ParticleTypes.FLAME, at.x, at.y + .3, at.z, 26, .5, .3, .5, .07); w.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + .5, at.z, 1, 0, 0, 0, 0); dust(w, at, 14, .8); w.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), .8f, 1.5f);
                 for (LivingEntity q : foes(w, 34)) if (q.position().subtract(at).horizontalDistance() < WIDE + q.getBbWidth() * .3 && Math.abs(q.getY() - at.y) < 2.5 && spared.getOrDefault(q.getUUID(), 0) <= tickCount) { spared.put(q.getUUID(), tickCount + 14); if (harm(w, q, .9, Element.FIRE)) hurt = true; }

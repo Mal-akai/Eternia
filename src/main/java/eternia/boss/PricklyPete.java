@@ -16,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The Desert Gunslinger. What no other boss does: he challenges you to a duel and shoots when he feels like it. Tests patience. State 1 = spines gone, flowers open. */
 public final class PricklyPete extends Boss {
@@ -63,7 +64,7 @@ public final class PricklyPete extends Boss {
             if (k == 1) { dodged = false; line(w, position().add(0, .8, 0), look(), 18, 9); playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 3, 1.4f); }
             if (k == 9) {
                 playSound(SoundEvents.FIREWORK_ROCKET_BLAST, 3, .6f); shake(w, 1, 0xffe88a); Vec3 d = look();
-                eternia.vfx.SpellFx.spawn(w, position().add(0, 1.4, 0), eternia.vfx.SpellFx.BEAM, 0xffe88a, .2f, 5, d, 18);
+                eternia.vfx.SpellFx.spawn(w, position().add(0, 1.4, 0), eternia.vfx.SpellFx.BEAM, 0xffe88a, .2f, 5, d, 18, Vfx.Theme.PHYSICAL);
                 for (LivingEntity e : along(w, position(), d, 18, .6)) hit(w, e, 1.7, .9);
                 if (dodged) { playSound(SoundEvents.VILLAGER_NO, 2, .5f); state(1); bare = BARE; stun(80); }
             }

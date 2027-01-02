@@ -26,6 +26,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A cat that walks past twice. What no other beast does: everything happens again. Three seconds after each of its attacks
@@ -101,7 +102,7 @@ public final class DejaVu extends Islander {
             if (landed > 0) halt();
         } else if (m == TAILS) {
             if (k == 1) mark(w, position(), 4, 11);
-            if (k == 12) { Vec3 at = position(); twice(w, 1, x -> { for (LivingEntity e : near(w, at, 4.2)) hit(w, e, x, 1); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.PLAYER_ATTACK_SWEEP, getSoundSource(), 2, .7f); SpellFx.spawn(w, at.add(0, .5, 0), SpellFx.RING, 0xa85cf0, 4, 8, null, 0); }); warn(w, at, 4); }
+            if (k == 12) { Vec3 at = position(); twice(w, 1, x -> { for (LivingEntity e : near(w, at, 4.2)) hit(w, e, x, 1); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.PLAYER_ATTACK_SWEEP, getSoundSource(), 2, .7f); SpellFx.spawn(w, at.add(0, .5, 0), SpellFx.RING, 0xa85cf0, 4, 8, null, 0, Vfx.Theme.PSYCHIC); }); warn(w, at, 4); }
         } else if (m == YOWL) {
             if (k == 5) playSound(cat().strayAmbientSound().value(), 3, .5f);
             if (k == 14) { Vec3 at = position(); twice(w, .8, x -> { ring(at, .4, 13, x, ParticleTypes.WITCH); w.playSound(null, net.minecraft.core.BlockPos.containing(at), cat().hurtSound().value(), getSoundSource(), 3, .4f); }); }

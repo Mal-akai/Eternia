@@ -21,6 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * The queen of a board without edges. What no other beast does: she plays by rules you may know. She shows a piece, and every
@@ -81,7 +82,7 @@ public final class Checkmate extends Islander {
             boolean late = share() < .5; if (k == (late ? 32 : 16)) squares(w, q -> { mark(w, q, 1.5, FALLS - k); return true; });
             if (k >= (late ? 32 : 16) && k < FALLS && k % 6 == 0) squares(w, q -> { for (int i = 0; i < 4; i++) { double a = i * Math.PI / 2; w.sendParticles(ParticleTypes.WITCH, q.x + Math.cos(a) * 1.3, q.y + .15, q.z + Math.sin(a) * 1.3, 1, .05, 0, .05, 0); } return true; });
             if (k == FALLS) {
-                squares(w, q -> { SpellFx.spawn(w, q, SpellFx.PILLAR, 0xb060ff, 1.2f, 10, null, 4.5f); return true; }); playSound(SoundEvents.STONE_BREAK, 4, .4f); playSound(SoundEvents.GENERIC_EXPLODE.value(), 2, .8f); shake(w, 2, 0xe0c0ff);
+                squares(w, q -> { SpellFx.spawn(w, q, SpellFx.PILLAR, 0xb060ff, 1.2f, 10, null, 4.5f, Vfx.Theme.EARTH); return true; }); playSound(SoundEvents.STONE_BREAK, 4, .4f); playSound(SoundEvents.GENERIC_EXPLODE.value(), 2, .8f); shake(w, 2, 0xe0c0ff);
                 int near = 0; for (LivingEntity e : foes(w, SQUARES * SIDE + 3)) { if (Math.abs(e.getY() - board.y) > 5) continue; near++; if (takes(e.position()) && harm(w, e, 2.1, Element.NONE)) { taken = true; shove(e, new Vec3(0, .55, 0)); } }
                 if (taken) more = 0; if (near > 0 && !taken && more == 0) { next = tickCount + 300; later(3, () -> { stun(100); playSound(SoundEvents.TOTEM_USE, 2, .7f); }); } else if (more == 0) next = tickCount + 220;
             }
@@ -102,7 +103,7 @@ public final class Checkmate extends Islander {
                 for (Vec3 q : new Vec3[]{mine, yours}) { w.sendParticles(ParticleTypes.REVERSE_PORTAL, q.x, q.y + 1, q.z, 60, .5, .9, .5, .1); w.playSound(null, net.minecraft.core.BlockPos.containing(q), SoundEvents.ENDERMAN_TELEPORT, getSoundSource(), 2, .7f); }
                 Vec3 at = new Vec3(mine.x, floor(w, mine), mine.z); mark(w, at, 3, 18); heading = at;
             }
-            if (k == 29) { for (LivingEntity e : foes(w, 30)) if (e.getBoundingBox().distanceToSqr(heading) < 9) crush(w, e, 1.8, .6); SpellFx.spawn(w, heading, SpellFx.PILLAR, 0xe8d8ff, 2.6f, 14, null, 7); dust(w, heading, 140, 1.8); w.playSound(null, net.minecraft.core.BlockPos.containing(heading), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 2, .6f); shake(w, 2, 0xe0c0ff); ring(heading, .4, 8, .8, ParticleTypes.WITCH); }
+            if (k == 29) { for (LivingEntity e : foes(w, 30)) if (e.getBoundingBox().distanceToSqr(heading) < 9) crush(w, e, 1.8, .6); SpellFx.spawn(w, heading, SpellFx.PILLAR, 0xe8d8ff, 2.6f, 14, null, 7, Vfx.Theme.EARTH); dust(w, heading, 140, 1.8); w.playSound(null, net.minecraft.core.BlockPos.containing(heading), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 2, .6f); shake(w, 2, 0xe0c0ff); ring(heading, .4, 8, .8, ParticleTypes.WITCH); }
         } else if (m == PAWNS && k == 12) {
             playSound(SoundEvents.EVOKER_PREPARE_SUMMON, 2, .8f);
             for (int i = -1; i <= 1; i++) { Vec3 l = look(), q = position().add(l.scale(2.6)).add(new Vec3(l.z, 0, -l.x).scale(i * 2.6)); double y = Place.search(w, q, 3, 4); if (!Double.isNaN(y)) { prop(w, DeepBosses.PAWN, new Vec3(q.x, y, q.z)); w.sendParticles(ParticleTypes.REVERSE_PORTAL, q.x, y + .7, q.z, 24, .3, .5, .3, .05); } }

@@ -26,6 +26,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
+import eternia.power.Vfx;
 
 /** The fourth five bosses of the land, for the strong: peaks, hills, dark woods, old woods and high savannas. */
 final class LandHigh {
@@ -39,7 +40,7 @@ final class LandHigh {
                 "{+look away when he stares}, or step behind him. Better: {+look at him with your guard up}, sword or shield, and hold it for a second. His own stare comes back and **he** is the statue, stunned for 6 seconds. Jump his ring, and keep out of his poison.",
                 "on **stony peaks, windswept hills and stony shores**. Calm until you hit him.", "**Stone Cold Stare**. Turn whoever you look at to stone for 4 seconds.", "Stony peaks and windswept hills");
         b.special("stone_cold_stare", "Because somebody said so.", List.of("Use: whoever you look at, up to 20 blocks away, can barely", "move for 4 seconds and takes " + (int) b.gear(15) + " damage. Every 20 seconds."), 400, (p, w, s) -> {
-            LivingEntity e = aim(p, 20); if (e == null) return false; Vec3 from = p.getEyePosition(), to = e.position().add(0, e.getBbHeight() * .6, 0).subtract(from); SpellFx.spawn(w, from, SpellFx.BEAM, 0xffb82a, .3f, 9, to, (float) to.length());
+            LivingEntity e = aim(p, 20); if (e == null) return false; Vec3 from = p.getEyePosition(), to = e.position().add(0, e.getBbHeight() * .6, 0).subtract(from); SpellFx.spawn(w, from, SpellFx.BEAM, 0xffb82a, .3f, 9, to, (float) to.length(), Vfx.Theme.LIGHT);
             harm(p, e, (float) b.gear(15), Element.EARTH); give(e, MobEffects.SLOWNESS, e instanceof ServerPlayer ? 30 : 80, e instanceof ServerPlayer ? 2 : 5, p); give(e, MobEffects.WEAKNESS, 80, 0, p); bits(w, e.position().add(0, 1, 0), Blocks.STONE, 60, .5); sound(w, p, SoundEvents.STONE_PLACE, 2, .5f); return true;
         });
         b.material("basilisk_scale", Rarity.RARE, "Do not use as a mirror. Do use as a mirror.");

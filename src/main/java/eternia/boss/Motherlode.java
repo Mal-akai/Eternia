@@ -25,6 +25,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A mole that wears the seam it dug through. What no other beast does: it can be mined. Three seams of ore lie over its
@@ -116,7 +117,7 @@ public final class Motherlode extends Boss {
             if (k == 19) { playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 3, .6f); shake(w, 1, 0xb0fff8); }
             if (k >= 19 && k < 33 && k % 2 == 1) {
                 int n = (k - 19) / 2; Vec3 at = position().add(heading.scale(3 + n * 2)); at = new Vec3(at.x, floor(w, at), at.z); Vec3 q = at; mark(w, q, 1.5, 9);
-                later(9, () -> { strike(w, q, 1.5, 1.1, .3); w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIAMOND_BLOCK.defaultBlockState()), q.x, q.y + .6, q.z, 34, .4, .7, .4, .1); SpellFx.spawn(w, q, SpellFx.PILLAR, 0x7ceae8, .7f, 9, null, 2.4f); w.playSound(null, BlockPos.containing(q), SoundEvents.AMETHYST_CLUSTER_PLACE, getSoundSource(), 1.6f, .8f); });
+                later(9, () -> { strike(w, q, 1.5, 1.1, .3); w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DIAMOND_BLOCK.defaultBlockState()), q.x, q.y + .6, q.z, 34, .4, .7, .4, .1); SpellFx.spawn(w, q, SpellFx.PILLAR, 0x7ceae8, .7f, 9, null, 2.4f, Vfx.Theme.ICE); w.playSound(null, BlockPos.containing(q), SoundEvents.AMETHYST_CLUSTER_PLACE, getSoundSource(), 1.6f, .8f); });
             }
         } else if (m == RUSH) {                                       // redstone in its legs
             if (k < 12 && t != null) { face(t.position(), 12); halt(); }

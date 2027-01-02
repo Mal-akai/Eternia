@@ -7,6 +7,17 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# Every visual fits the thing it comes from — 2 Jan 2027
+
+Author: Claude. Requested by GOD, about a present standing in a pillar of lava: "this visual does not match the object at all, lets make sure all visuals make sense". Rules: [EFFECT_RULES.md](EFFECT_RULES.md).
+
+- **Presents** float down in a **small warm glow** with sparkles and paper scraps. **No more pillar into the sky.** Opening one throws real **confetti and ribbons**, and so do other rewards and parties.
+- **Beams and pillars are made of their element:** rays of light, running water, rushing air, dust, lightning. Only **fire** looks like fire.
+- **Boss warnings are clear:** a **ring that fills up** where a blow lands, and **arrows** along a charge. No more magic circles and explosions for a warning.
+- **String, silk, bandages and the frog's tongue** look like cords, not lasers.
+- **About 540 effects** of bosses, items, machines and unique abilities got the right element.
+- **Skills:** shields that give "absorption health" are no longer green like healing, and thunder skills are lightning again.
+
 # Get married, have children, and play on as them — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).

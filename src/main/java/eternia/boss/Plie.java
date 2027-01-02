@@ -17,6 +17,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Plie, a swan who was told she would never dance. What no other beast does: she has a stage light. It wanders, and only who
@@ -73,7 +74,7 @@ final class Plie extends Boss {
             if (light != null && applause == 0) quiet = true;
             Vec3 best = null; for (int i = 0; i < 10 && best == null; i++) { double a = random.nextDouble() * Math.PI * 2, r = light == null ? 0 : 5 + random.nextDouble() * 3; Vec3 q = t.position().lerp(position(), .5).add(Math.cos(a) * r, 0, Math.sin(a) * r); if (!cliff(w, q)) best = new Vec3(q.x, floor(w, q), q.z); }
             light = best == null ? position() : best; until = tickCount + STAYS; applause = Math.max(0, applause - 2);
-            SpellFx.spawn(w, light.add(0, .12, 0), SpellFx.CIRCLE, 0xffe9a0, (float) WIDE, STAYS, null, 0); playSound(SoundEvents.BEACON_ACTIVATE, 1, 1.8f);
+            SpellFx.spawn(w, light.add(0, .12, 0), SpellFx.ZONE, 0xffe9a0, (float) WIDE, STAYS, null, 0, Vfx.Theme.LIGHT); playSound(SoundEvents.BEACON_ACTIVATE, 1, 1.8f);
         }
         if (tickCount % 3 == 0) for (int i = 0; i < 10; i++) { double a = (i + tickCount * .02) * Math.PI / 5; w.sendParticles(ParticleTypes.END_ROD, light.x + Math.cos(a) * WIDE, light.y + .2 + random.nextDouble() * 3, light.z + Math.sin(a) * WIDE, 1, 0, 0, 0, 0); }
         if (now() != BOW) gauge(stunned() ? null : "Strike from the light: " + applause + " of " + CURTAIN, applause / (double) CURTAIN, BossEvent.BossBarColor.PINK);

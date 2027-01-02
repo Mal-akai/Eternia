@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** A dragon bound like a book. What no other beast does: she turns a page as high as a house over the whole field, and somebody has torn a hole in it. */
 public final class PaigeTurner extends Boss {
@@ -91,7 +92,7 @@ public final class PaigeTurner extends Boss {
         for (int i = -STRIPS; i <= STRIPS; i++) if (i != 0) { Prop p = prop(w, HighBosses.PAGE, mid); if (p == null) continue; p.setNoGravity(true); p.noPhysics = true; sheet.add(p); }
         place(w, 0); playSound(SoundEvents.BOOK_PAGE_TURN, 4, .8f);
     }
-    private void edge(ServerLevel w, int s) { Vec3 q = mid.add(side.scale(hole + s * STRIP * .5)).add(way.scale(-FAR)); SpellFx.spawn(w, q.add(0, .25, 0), SpellFx.BEAM, GOLD, .22f, 8, way, (float) (2 * FAR)); }
+    private void edge(ServerLevel w, int s) { Vec3 q = mid.add(side.scale(hole + s * STRIP * .5)).add(way.scale(-FAR)); SpellFx.spawn(w, q.add(0, .25, 0), SpellFx.PATH, GOLD, .22f, 8, way, (float) (2 * FAR), Vfx.Theme.PHYSICAL); }
     private void place(ServerLevel w, double up) {
         float yaw = (float) Math.toDegrees(Math.atan2(way.z, way.x)) - 90; int i = 0;
         for (int n = -STRIPS; n <= STRIPS; n++) { if (n == 0) continue; if (i >= sheet.size()) return; Prop p = sheet.get(i++); Vec3 q = mid.add(way.scale(front)).add(side.scale(hole + n * STRIP)); double y = Place.floor(w, q.add(0, 1, 0), 2, 5); p.glide(new Vec3(q.x, y - 4.4 * (1 - up), q.z), yaw); }
