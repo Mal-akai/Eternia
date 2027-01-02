@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "F",
+    "F"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "F": "eternia:bandit_fur"
+  },
+  "result": {
+    "id": "minecraft:bundle",
+    "count": 1
+  }
+}

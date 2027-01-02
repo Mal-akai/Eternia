@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:royal_linen",
+    "S": "eternia:golden_record"
+  },
+  "result": {
+    "id": "eternia:wrapstar_boots",
+    "count": 1
+  }
+}

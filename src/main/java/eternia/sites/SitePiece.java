@@ -507,7 +507,7 @@ public final class SitePiece extends StructurePiece {
         b.set(ox + 3, oy, oz - 3, Blocks.OAK_FENCE.defaultBlockState()); b.set(ox + 3, oy + 1, oz - 3, Blocks.LANTERN.defaultBlockState());
         b.creature("minecraft:pillager", ox + 2, oy, oz);
         b.creature("minecraft:pillager", ox - 2, oy, oz - 1);
-        b.creature("minecraft:vindicator", ox, oy, oz + 3);
+        b.boss(eternia.boss.HighBosses.RACCOONTEUR, ox, oy, oz - 4, 180, 20);
         b.creature("rakefox", ox - 4, oy, oz + 3);
     }
 

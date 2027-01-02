@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:loaded_dice",
+    "eternia:bandit_fur",
+    "minecraft:sugar",
+    "minecraft:leather"
+  ],
+  "result": {
+    "id": "eternia:getaway_bag",
+    "count": 4
+  }
+}

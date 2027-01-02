@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:copper_plume",
+    "S": "eternia:verdigris_flake"
+  },
+  "result": {
+    "id": "eternia:weathercock_boots",
+    "count": 1
+  }
+}

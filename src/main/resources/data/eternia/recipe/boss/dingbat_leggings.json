@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:bell_bronze",
+    "S": "eternia:belfry_fluff",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "eternia:dingbat_leggings",
+    "count": 1
+  }
+}
