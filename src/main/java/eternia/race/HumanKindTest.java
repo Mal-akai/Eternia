@@ -133,6 +133,7 @@ public final class HumanKindTest {
             be(p, "hydra");
             husk = foe(p, EntityTypes.HUSK, 3); Physiology.act(p, "heads"); check(husk.getHealth() < 194, "two heads too few: " + husk.getHealth()); husk.discard();
             Rise.test(p);
+            Lycan.test(p);
             return "humankind OK, " + HumanKind.values().length + " births, and a skill for each of " + PlaytestRace.ALL.size() + " races";
         } catch (RuntimeException e) {
             return "humankind FAILED: " + e.getMessage();

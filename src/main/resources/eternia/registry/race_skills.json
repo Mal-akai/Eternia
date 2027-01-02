@@ -1913,6 +1913,24 @@
    ]
   },
   {
+   "id": "human_moon",
+   "name": "Moon Howl",
+   "desc": "**Howl:** 8 seconds of strength and speed, and enemies within 10 blocks are slow and weak. {+At night it also heals 3 hearts.}",
+   "fuel": "STAMINA",
+   "cost": 22,
+   "cd": 22,
+   "target": "self",
+   "range": 0,
+   "radius": 0,
+   "theme": "PHYSICAL",
+   "do": [
+    [
+     "race",
+     "human/moon"
+    ]
+   ]
+  },
+  {
    "id": "human_mist",
    "name": "Blood Mist",
    "desc": "**Turn to mist for 4 seconds:** unseen, very fast, and hard to hurt. Hunters lose you.",

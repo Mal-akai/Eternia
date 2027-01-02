@@ -189,6 +189,7 @@ public final class MirrorScreen extends Screen {
             case "demon" -> "{+Marks} cover the skin you choose, more with every tier.";
             case "elf" -> "Your {+long ears} take the colour of your skin.";
             case "vampire" -> "A {+pale shade} lies over your skin, and your ears are long.";
+            case "lycan" -> "You look as you choose by day. {-Every night the beast comes out.}";
             case "ghoul" -> "{+Dead flesh} lies over the skin you choose.";
             case "skeleton" -> "{-Bones have no skin.} Your face and clothes come back when you are alive again.";
             case "halfling" -> "You are {+small}, whatever height you choose.";

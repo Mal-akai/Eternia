@@ -15,7 +15,7 @@ import net.minecraft.commands.arguments.selector.EntitySelector;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Mob;
 
-/** {@code /evolve <creatures>} takes undead straight to their next form, for testing without waiting days. {@code /evolve <players> human|elf|halfling|lizardfolk|dragon|vampire|ghoul|skeleton} changes the form of a player born to humankind. */
+/** {@code /evolve <creatures>} takes undead straight to their next form, for testing without waiting days. {@code /evolve <players> human|elf|halfling|lizardfolk|dragon|vampire|lycan|ghoul|skeleton} changes the form of a player born to humankind. */
 final class EvolveCommand {
     private EvolveCommand() {}
 
@@ -31,7 +31,7 @@ final class EvolveCommand {
                 int changed = n;
                 c.getSource().sendSuccess(() -> Component.literal(changed + " changed form"), true);
                 return changed;
-            }).then(race(DragonBlood.LIZARDFOLK)).then(race("dragon")).then(race(Vampire.VAMPIRE)).then(race(Undeath.GHOUL)).then(race(Undeath.SKELETON)))));
+            }).then(race(DragonBlood.LIZARDFOLK)).then(race("dragon")).then(race(Vampire.VAMPIRE)).then(race(eternia.race.Lycan.LYCAN)).then(race(Undeath.GHOUL)).then(race(Undeath.SKELETON)))));
     }
     /** Every birth of humankind is a word of its own. */
     private static RequiredArgumentBuilder<CommandSourceStack, EntitySelector> births(RequiredArgumentBuilder<CommandSourceStack, EntitySelector> to) { for (var k : eternia.race.HumanKind.values()) to.then(race(k.id())); return to; }
@@ -42,7 +42,7 @@ final class EvolveCommand {
     private static LiteralArgumentBuilder<CommandSourceStack> race(String race) {
         return Commands.literal(race).executes(c -> {
             int n = 0;
-            for (var p : EntityArgument.getPlayers(c, "creatures")) if (Undeath.kind(p).equals(Undeath.HUMAN) && !Physiology.race(p).equals(race)) { if (Birth.humankind(race)) Birth.set(p, race); else if (race.equals(Vampire.VAMPIRE)) Vampire.force(p); else if (!Undeath.undead(race)) DragonBlood.force(p, race); else Undeath.become(p, race); n++; }
+            for (var p : EntityArgument.getPlayers(c, "creatures")) if (Undeath.kind(p).equals(Undeath.HUMAN) && !Physiology.race(p).equals(race)) { if (Birth.humankind(race)) Birth.set(p, race); else if (race.equals(Vampire.VAMPIRE)) Vampire.force(p); else if (race.equals(eternia.race.Lycan.LYCAN)) eternia.race.Lycan.force(p); else if (!Undeath.undead(race)) DragonBlood.force(p, race); else Undeath.become(p, race); n++; }
             int changed = n;
             c.getSource().sendSuccess(() -> Component.literal(changed + " changed form"), true);
             return changed;

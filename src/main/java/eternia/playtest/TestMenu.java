@@ -117,7 +117,7 @@ public final class TestMenu {
             {"faerie", "Faerie dragon", "Tiny Dragonkind with wings that can vanish."}, {"hydra", "Hydra", "Rare Dragonkind. A killing blow takes only a head."}, {"lung", "Lung", "Rare Dragonkind. Flies without wings, calls lightning."}, {"basilisk", "Basilisk", "Rare Dragonkind. Its stare turns foes to stone."},
             {"werewolf", "Werewolf", "Beastkind. Lets the beast out at will."}, {"merfolk", "Merfolk", "Beastkind of the water. Sings enemies calm."}, {"catfolk", "Catfolk", "Beastkind. Sees in the dark and pounces."},
             {"bearfolk", "Bearfolk", "Beastkind with the most health. Hugs."}, {"hawkfolk", "Hawkfolk", "Beastkind that flies from birth and dives."}, {"foxfolk", "Foxfolk", "Beastkind. Fox fire and a double."},
-            {"rabbitfolk", "Rabbitfolk", "Fastest Beastkind. Kicks and hops."}, {"minotaur", "Minotaur", "Beastkind with horns. Charges and stomps."}, {"vampire", "Vampire", "Fast and strong. Sunlight burns you without a helmet."},
+            {"rabbitfolk", "Rabbitfolk", "Fastest Beastkind. Kicks and hops."}, {"minotaur", "Minotaur", "Beastkind with horns. Charges and stomps."}, {"lycan", "Lycan", "A human bitten by a werewolf. The beast comes out every night."}, {"vampire", "Vampire", "Fast and strong. Sunlight burns you without a helmet."},
             {"ghoul", "Ghoul", "Undead that eats flesh."}, {"skeleton", "Skeleton", "Undead with nothing left to eat."}};
         for (var r : races) put(e, r[1], r[2], "playtest race " + r[0]);
         put(e, "Half-dragon, flight trained", "Skips the 10 minutes of gliding and 100 boosts.", "playtest race dragon\nplaytest flight");

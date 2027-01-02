@@ -21,6 +21,10 @@ Picking **Humankind** spins the race wheel. All nine look like people, whatever 
 - **All of them can turn** into a ghoul or lizardfolk, as humans do. Only elves become vampires.
 - **`/races off seer`** takes one off the wheel, **`/races on seer`** brings it back. The human's chance fills the gap.
 
+## Bitten: the lycan
+
+Somebody of Humankind who is hit by an **angry wolf at night** (4% a bite) or by a **werewolf in its beast form** (10% a blow) can become a **lycan**. By day a lycan looks human, with 2 more hearts. **Every night the beast comes out**, wanted or not: stronger, faster, tougher, bigger, hungrier. Gold hurts twice as much. Skill: **Moon Howl**. **Cure:** a golden apple while you have Weakness; you are again what you were born as. Code: `eternia.race.Lycan`.
+
 ## Higher forms
 
 Every birth has one higher form, reached by living the way its kind does. The race and the look stay the same. The bar is in **Codex > Racial**. Code: `eternia.race.Rise`.
@@ -36,6 +40,7 @@ Every birth has one higher form, reached by living the way its kind does. The ra
 | Berserker | **Warlord** | Slaying 100 monsters below half health | Refuses death every 3 minutes, stronger hits |
 | Polymorph | **Doppelganger** | Borrowing 15 faces or smells | A face lasts 15 minutes, 2 hearts |
 | Nullborn | **Magebane** | Taking 300 magic damage | Magic hurts a quarter as much, 1 heart |
+| Lycan | **Lord of the pack** | Slaying 100 monsters at night | 2 hearts, stronger hits |
 | Vampire | **Vampire lord** | 40 more drinks | **The sun no longer burns**, 2 hearts |
 
 ## Humanity's Wish

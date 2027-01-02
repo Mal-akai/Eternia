@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 /** Temporary, for the playtest menu ({@link eternia.playtest.Playtest}): changes anyone into any race, whatever they were. */
 public final class PlaytestRace {
     private PlaytestRace() {}
-    public static final List<String> ALL = List.of(Undeath.HUMAN, Birth.ELF, Birth.HALFLING, "dhampir", "seer", "aasimar", "berserker", "polymorph", "nullborn", DragonBlood.LIZARDFOLK, "dragon", Vampire.VAMPIRE, Undeath.GHOUL, Undeath.SKELETON, "drake", "wyvern", "serpent", "kobold", "faerie", "hydra", "lung", "basilisk",
+    public static final List<String> ALL = List.of(Undeath.HUMAN, Birth.ELF, Birth.HALFLING, "dhampir", "seer", "aasimar", "berserker", "polymorph", "nullborn", Lycan.LYCAN, DragonBlood.LIZARDFOLK, "dragon", Vampire.VAMPIRE, Undeath.GHOUL, Undeath.SKELETON, "drake", "wyvern", "serpent", "kobold", "faerie", "hydra", "lung", "basilisk",
         "werewolf", "merfolk", "catfolk", "bearfolk", "hawkfolk", "foxfolk", "rabbitfolk", "minotaur", "demon");
     /** What the journal keeps about somebody's race, so a reset can put it back. */
     public static final List<String> KEPT = java.util.stream.Stream.concat(Rise.keys().stream(), java.util.stream.Stream.of("race", Birth.AS, Birth.LEANING, Birth.OFFER, Demon.KIND, "dragonHearts", "dragonTurned", "dragonKinds", "dragonLast", DragonKind.KIND, BeastKind.KIND)).toList();
@@ -49,6 +49,7 @@ public final class PlaytestRace {
         }
         else if (Birth.humankind(race)) { Birth.set(p, race); Physiology.grant(p); }
         else if (race.equals(Vampire.VAMPIRE)) Vampire.force(p);
+        else if (race.equals(Lycan.LYCAN)) Lycan.force(p);
         else if (race.equals("demon")) Demon.set(p, 1, DemonKind.PLAIN);
         else if (Undeath.undead(race)) Undeath.become(p, race);
         else DragonBlood.force(p, race);

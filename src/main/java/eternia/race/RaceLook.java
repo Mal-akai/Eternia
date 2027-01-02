@@ -38,7 +38,7 @@ public final class RaceLook {
 
     /** Sends the look only when it changed. */
     static void update(ServerPlayer p, String race) {
-        String now = Undeath.undead(race) || race.equals(Birth.ELF) || race.equals(Vampire.VAMPIRE) ? race : BeastKind.look(p);
+        String now = Undeath.undead(race) || race.equals(Birth.ELF) || race.equals(Vampire.VAMPIRE) ? race : Lycan.out(p) ? "beast:werewolf:form" : BeastKind.look(p);
         var face = Face.on(p);
         if (face != null) now = face.race();
         if (!now.equals(p.getData(TYPE))) p.setData(TYPE, now);
