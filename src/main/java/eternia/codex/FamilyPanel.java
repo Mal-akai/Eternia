@@ -19,10 +19,12 @@ public final class FamilyPanel extends Screen {
     private static long asked;
     private int chosen, scroll, down;
     private String armed = "";
+    private static final TreeView TREE = new TreeView();
+    private boolean tree, dragged;
 
     FamilyPanel() { super(Component.literal("Roleplay")); }
     public static void receive(FamilyNet.View v) {
-        rows = v.rows();
+        rows = v.rows(); TREE.set(v.tree());
         if (v.open()) Codex.open(Codex.FAMILY);
     }
     private static void ask() { long now = System.currentTimeMillis(); if (now - asked > SHOWN / 6) { asked = now; ClientPacketDistributor.sendToServer(new FamilyNet.Ask(true)); } }
@@ -34,9 +36,14 @@ public final class FamilyPanel extends Screen {
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         ask();
         if (rows.isEmpty()) { g.text(font, "Looking for your family...", 8, 8, Codex.MUTED, false); return; }
-        chosen = Math.clamp(chosen, 0, rows.size() - 1); scroll = Math.clamp(scroll, 0, Math.max(0, rows.size() * ROW - height + 4));
-        int lw = listW();
-        g.enableScissor(0, 0, lw + 2, height);
+        chosen = Math.clamp(chosen, 0, rows.size() - 1); scroll = Math.clamp(scroll, 0, Math.max(0, rows.size() * ROW - height + 22));
+        if (tree) {
+            int heir = rows.stream().filter(r -> r.who().startsWith("your heir")).mapToInt(FamilyNet.Row::id).findFirst().orElse(0);
+            TREE.draw(g, font, (gg, c, x, y, size) -> face(gg, new FamilyNet.Row(c.id(), c.name(), c.who(), c.face() == -1 && !c.who().equals("You") ? -1 : c.face(), "", new int[0], -1, List.of()), x, y, size), width, height - 18, mx, my, heir);
+            key(g, "Back to the list", 2, height - 16, 100, mx, my); g.text(font, fit("Drag to look around, click somebody", width - 110), 108, height - 12, Codex.MUTED, false); return;
+        }
+        int lw = listW(); key(g, "Family tree", 2, height - 16, lw - 2, mx, my);
+        g.enableScissor(0, 0, lw + 2, height - 18);
         for (int i = 0; i < rows.size(); i++) {
             var r = rows.get(i); int y = 2 + i * ROW - scroll; if (y > height || y + ROW < 0) continue;
             g.fill(2, y, lw, y + ROW - 2, i == chosen ? 0xff3b3020 : Codex.inside(mx, my, 2, y, lw - 2, ROW - 2) ? 0xff2b2119 : Codex.PANEL);
@@ -69,6 +76,7 @@ public final class FamilyPanel extends Screen {
             String label = fit(sure ? "Sure? Click again" : b.label(), at[2] - 4); g.text(font, label, at[0] + (at[2] - font.width(label)) / 2, at[1] + 4, Codex.CREAM, false);
         }
     }
+    private void key(GuiGraphicsExtractor g, String s, int x, int y, int w, int mx, int my) { g.fill(x, y, x + w, y + 15, Codex.inside(mx, my, x, y, w, 15) ? 0xff77582a : 0xff48351b); g.text(font, s, x + (w - font.width(s)) / 2, y + 4, Codex.CREAM, false); }
     private void face(GuiGraphicsExtractor g, FamilyNet.Row r, int x, int y, int size) {
         g.fill(x - 1, y - 1, x + size + 1, y + size + 1, 0xff3d3424);
         if (r.face() < -1 && Minecraft.getInstance().level != null && Minecraft.getInstance().level.getEntity((int) (-2 - r.face())) instanceof net.minecraft.client.player.AbstractClientPlayer a) net.minecraft.client.gui.components.PlayerFaceExtractor.extractRenderState(g, a.getSkin(), x, y, size);
@@ -80,6 +88,9 @@ public final class FamilyPanel extends Screen {
 
     @Override public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
         if (e.button() != InputConstants.MOUSE_BUTTON_LEFT || rows.isEmpty()) return false;
+        dragged = false;
+        if (tree) { if (Codex.inside(e.x(), e.y(), 2, height - 16, 100, 15)) tree = false; return true; }
+        if (Codex.inside(e.x(), e.y(), 2, height - 16, listW() - 2, 15)) { tree = true; TREE.centre(); return true; }
         if (e.x() < listW()) { int i = (int) (e.y() - 2 + scroll) / ROW; if (i >= 0 && i < rows.size()) { chosen = i; down = 0; armed = ""; } return true; }
         var r = rows.get(Math.clamp(chosen, 0, rows.size() - 1));
         for (int i = 0; i < r.buttons().size(); i++) {
@@ -92,7 +103,13 @@ public final class FamilyPanel extends Screen {
         }
         armed = ""; return false;
     }
-    @Override public boolean mouseScrolled(double x, double y, double sx, double sy) { if (x < listW()) scroll -= (int) (sy * 12); else down -= (int) (sy * 10); return true; }
+    @Override public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) { if (!tree) return false; TREE.drag(dx, dy); dragged = true; return true; }
+    @Override public boolean mouseReleased(MouseButtonEvent e) {
+        if (!tree || dragged || e.y() > height - 18) return false;
+        int id = TREE.at(e.x(), e.y()); for (int i = 0; id != 0 && i < rows.size(); i++) if (rows.get(i).id() == id) { chosen = i; down = 0; armed = ""; tree = false; scroll = Math.max(0, (i - 2) * ROW); return true; }
+        return false;
+    }
+    @Override public boolean mouseScrolled(double x, double y, double sx, double sy) { if (tree) { TREE.drag(0, sy * 12); return true; } if (x < listW()) scroll -= (int) (sy * 12); else down -= (int) (sy * 10); return true; }
     /** For the harness: what is on the page. */
     public static String read() { return String.join(" | ", rows.stream().map(r -> r.name() + ", " + r.who()).toList()); }
 }

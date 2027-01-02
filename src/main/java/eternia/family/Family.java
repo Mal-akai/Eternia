@@ -43,6 +43,8 @@ public final class Family {
     public static final int MOST = 6, WAIT = 12000;
     /** What it takes to marry somebody of a city: dear friends, and this many good days together. */
     static final int DATES = 3;
+    /** One child in this many is two children; one pair in three looks the same. */
+    static final int TWINS = 12;
 
     public static void register(IEventBus bus) {
         Relatives.rules = new Bodies();
@@ -70,6 +72,7 @@ public final class Family {
             if (c.stage() != was) grew(s, k, c);
             if (!c.trip.isEmpty() && s.overworld().getGameTime() >= c.back) Work.home(s, k, c);
             if (c.own) { Work.own(s, k, c); continue; }
+            Mood.day(c, s.overworld().getGameTime() / Kin.DAY, s.overworld().getRandom());
             Bodies.keep(s, k, c);
         }
         long now = s.overworld().getGameTime();
@@ -184,7 +187,18 @@ public final class Family {
         var a = k.get(c.mum()); var b = k.get(c.dad()); if (a == null) return;
         var baby = k.born(a, b == null ? a : b, p.getRandom()); baby.heart = 20; baby.job = "follow"; baby.boss = p.getUUID();
         set(p, k, baby);
+        if (small(k, a) < MOST && p.getRandom().nextInt(TWINS) == 0) {
+            var twin = twin(k, baby, a, b == null ? a : b, p.getRandom()); set(p, k, twin);
+            for (var o : ears(p.level().getServer(), k, baby)) say(baby, "Twins!", "The raven is out of breath. **" + baby.first() + "** and **" + twin.first() + "**" + (twin.look == baby.look ? ", {+alike as two eggs}" : "") + ". Another name: talk to them.").button("SEE", "/family").to(o);
+            return;
+        }
         for (var o : ears(p.level().getServer(), k, baby)) say(baby, "Say hello to " + baby.first() + "!", born(baby) + " Another name: talk to them.").button("SEE", "/family").to(o);
+    }
+    /** A brother or sister of the same day. */
+    static Person twin(Kin k, Person of, Person a, Person b, net.minecraft.util.RandomSource r) {
+        var c = k.born(a, b, r); c.heart = of.heart; c.job = of.job; c.boss = of.boss; c.twin = of.id; of.twin = c.id;
+        if (r.nextInt(3) == 0) { c.look = of.look; c.genes = of.genes; c.race = of.race; c.blood = of.blood; c.size = of.size; }
+        return c;
     }
     static String born(Person c) {
         var genes = eternia.look.Gene.list(c.genes);
@@ -229,6 +243,7 @@ public final class Family {
             .then(Commands.literal("end").then(Commands.argument("player", EntityArgument.player()).executes(c -> { var p = EntityArgument.getPlayer(c, "player"); Heirs.fatal(p); c.getSource().sendSuccess(() -> Emphasis.CHAT.of("The story of **" + Self.name(p) + "** ends here."), true); return 1; })))
             .then(Commands.literal("age").then(Commands.argument("days", IntegerArgumentType.integer(1, 100)).executes(c -> { var p = c.getSource().getPlayerOrException(); return older(p, IntegerArgumentType.getInteger(c, "days")); })))
             .then(Commands.literal("hurry").executes(c -> { var k = Kin.of(c.getSource().getServer()); k.coming.replaceAll(x -> new Kin.Coming(x.mum(), x.dad(), 0)); for (var x : k.all.values()) if (!x.trip.isEmpty()) x.back = 0; return 1; }))
+            .then(Commands.literal("twins").executes(c -> { var p = c.getSource().getPlayerOrException(); var k = Kin.of(c.getSource().getServer()); var me = Kin.me(p); var b = k.spouse(me) == null ? me : k.spouse(me); var one = k.born(me, b, p.getRandom()); one.job = "follow"; one.boss = p.getUUID(); set(p, k, one); set(p, k, twin(k, one, me, b, p.getRandom())); return 1; }))
             .then(Commands.literal("test").executes(c -> { example(c.getSource().getPlayerOrException()); return 1; })));
         e.getDispatcher().register(root);
     }

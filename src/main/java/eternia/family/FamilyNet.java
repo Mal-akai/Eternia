@@ -25,12 +25,13 @@ public final class FamilyNet {
     public record Button(String label, String command, boolean sure) {}
     /** Somebody on the page. {@code growth} is how much of the way to being grown up is behind them, or -1. */
     public record Row(int id, String name, String who, long face, String about, int[] scores, int growth, List<Button> buttons) {}
-    public record View(boolean open, List<Row> rows) implements CustomPacketPayload {
+    public record View(boolean open, List<Row> rows, List<Tree.Leaf> tree) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "family_view"));
         @Override public Type<View> type() { return TYPE; }
         static final StreamCodec<RegistryFriendlyByteBuf, View> CODEC = StreamCodec.of((b, v) -> {
             b.writeBoolean(v.open); b.writeVarInt(v.rows.size());
             for (var r : v.rows) { b.writeVarInt(r.id); b.writeUtf(r.name); b.writeUtf(r.who); b.writeLong(r.face); b.writeUtf(r.about); b.writeVarIntArray(r.scores); b.writeVarInt(r.growth + 1); b.writeVarInt(r.buttons.size()); for (var x : r.buttons) { b.writeUtf(x.label); b.writeUtf(x.command); b.writeBoolean(x.sure); } }
+            b.writeVarInt(v.tree.size()); for (var c : v.tree) { b.writeVarInt(c.id()); b.writeUtf(c.name()); b.writeUtf(c.who()); b.writeLong(c.face()); b.writeVarInt(c.mum()); b.writeVarInt(c.dad()); b.writeVarInt(c.spouse()); b.writeBoolean(c.gone()); }
         }, b -> {
             boolean open = b.readBoolean(); var rows = new ArrayList<Row>();
             for (int i = b.readVarInt(); i > 0; i--) {
@@ -38,7 +39,8 @@ public final class FamilyNet {
                 for (int n = b.readVarInt(); n > 0; n--) buttons.add(new Button(b.readUtf(), b.readUtf(), b.readBoolean()));
                 rows.add(new Row(id, name, who, face, about, scores, growth, buttons));
             }
-            return new View(open, rows);
+            var tree = new ArrayList<Tree.Leaf>(); for (int i = b.readVarInt(); i > 0; i--) tree.add(new Tree.Leaf(b.readVarInt(), b.readUtf(), b.readUtf(), b.readLong(), b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readBoolean()));
+            return new View(open, rows, tree);
         });
     }
     /** The page was opened or closed. */
@@ -58,7 +60,7 @@ public final class FamilyNet {
     }
     static void open(ServerPlayer p) { WATCHING.add(p.getUUID()); send(p, true); }
     static void refresh(ServerPlayer p) { if (WATCHING.contains(p.getUUID())) send(p, false); }
-    private static void send(ServerPlayer p, boolean open) { if (p.connection != null) PacketDistributor.sendToPlayer(p, new View(open, rows(p))); }
+    private static void send(ServerPlayer p, boolean open) { if (p.connection != null) PacketDistributor.sendToPlayer(p, new View(open, rows(p), Tree.leaves(p))); }
 
     static List<Row> rows(ServerPlayer p) {
         var s = p.level().getServer(); var k = Kin.of(s); var me = Kin.me(p); var out = new ArrayList<Row>(); var heirs = Heirs.heirs(k, me); var spouse = k.spouse(me);
@@ -76,7 +78,7 @@ public final class FamilyNet {
         return out;
     }
     /** A player who wears their own skin is shown with it: -2 and below names the player. */
-    private static long skin(net.minecraft.server.MinecraftServer s, Person c) { var q = c.player == null ? null : s.getPlayerList().getPlayer(c.player); return q != null && eternia.look.Self.of(q).look() < 0 ? -2L - q.getId() : c.face(); }
+    static long skin(net.minecraft.server.MinecraftServer s, Person c) { var q = c.player == null ? null : s.getPlayerList().getPlayer(c.player); return q != null && eternia.look.Self.of(q).look() < 0 ? -2L - q.getId() : c.face(); }
     private static Row row(net.minecraft.server.MinecraftServer s, Kin k, Person me, Person c, List<Person> heirs) {
         var b = new ArrayList<Button>();
         if (c.player == null && !c.gone) {
@@ -84,9 +86,9 @@ public final class FamilyNet {
             if (heirs.contains(c) && heirs.getFirst() != c) b.add(new Button("Make heir", "family heir " + c.id, false));
         }
         String doing = c.gone ? "Gone." : c.player != null ? "Played by **" + c.account + "**." : !c.trip.isEmpty() ? "On a journey to **" + Work.Trip.of(c.trip).place + "**, back in **" + Math.max(1, (c.back - s.overworld().getGameTime()) / 1200) + " min**." : c.own ? "Lives **a life of their own**" + (k.spouse(c) != null && c.spouse != me.id ? " with **" + k.spouse(c).name + "**" : "") + "."
-            : c.rest > s.overworld().getGameTime() ? "{-Resting after a fight.}" : switch (c.job) { case "follow" -> "With " + (me.player != null && me.player.equals(c.boss) ? "**you**" : "the family") + "."; case "farm" -> "Looks after **the fields**."; case "guard" -> "Guards **the house**."; default -> "At **home**."; };
+            : c.rest > s.overworld().getGameTime() ? "{-Resting after a fight.}" : switch (c.job) { case "follow" -> "With " + (me.player != null && me.player.equals(c.boss) ? "**you**" : "the family") + "."; case "farm" -> "Looks after **the fields**."; case "chop" -> "Chops **wood** and plants new trees."; case "fish" -> "Goes **fishing**."; case "cook" -> "Cooks at **the fire**."; case "guard" -> "Guards **the house**."; default -> "At **home**."; };
         boolean small = c.player == null && !c.grown();
-        return new Row(c.id, c.name, !heirs.isEmpty() && heirs.getFirst() == c ? "your heir, " + c.stage().after() : FamilyTalk.relation(k, me, c).toLowerCase(java.util.Locale.ROOT), skin(s, c), doing + "\n" + about(k, c) + (small ? "\n**Grown up in " + Math.max(1, Math.ceilDiv(Stage.ADULT.day * (long) Kin.DAY - c.age, Kin.DAY)) + " days** that you are here." : ""), c.scores, small ? (int) (100 * c.age / (Stage.ADULT.day * (long) Kin.DAY)) : -1, b);
+        return new Row(c.id, c.name, !heirs.isEmpty() && heirs.getFirst() == c ? "your heir, " + c.stage().after() : FamilyTalk.relation(k, me, c).toLowerCase(java.util.Locale.ROOT), skin(s, c), doing + (c.player == null && !c.gone && !c.own ? " Feels **" + Mood.of(c.mood).word + "**" + (c.why.isEmpty() ? "" : ": \"" + c.why + ".\"") + "\nClose to you: **" + c.heart + "%**" : "") + (k.get(c.twin) instanceof Person t ? "\nTwin of **" + t.first() + "**." : "") + "\n" + about(k, c) + (small ? "\n**Grown up in " + Math.max(1, Math.ceilDiv(Stage.ADULT.day * (long) Kin.DAY - c.age, Kin.DAY)) + " days** that you are here." : ""), c.scores, small ? (int) (100 * c.age / (Stage.ADULT.day * (long) Kin.DAY)) : -1, b);
     }
     private static String about(Kin k, Person c) {
         var genes = Gene.list(c.genes); String race = Kin.race(c);

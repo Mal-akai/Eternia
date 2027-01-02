@@ -84,10 +84,27 @@ They grow only while a player of their family is online: baby, **toddler** after
 Talk to them. Everybody can follow, wait, or live somewhere ("This is your home"). From teenager on:
 
 - **Come with me**: fights beside you with what you put in their hand. Damage is 2 + the weapon + Strength modifier, 70% for teenagers; health 20 + 2 for each point of the Constitution modifier. Whoever falls gets up again after 2 minutes. **Nobody of a family dies**, and children cannot be hurt at all. They leave creepers alone.
+- **Work around the house** (within 12 blocks of their home; they stop only when they are *miserable*):
+  - **Chop wood**: fells whole trees and plants new ones. A tree has leaves that grew by themselves and touches nothing that was built, so houses are safe (`Chores.tree`). Never inside a city.
+  - **Go fishing**: one catch every 40 seconds from still water, from Minecraft's own fishing table.
+  - **Cook for us**: takes raw food from a chest or barrel within 3 blocks of a furnace, smoker or lit campfire, cooks one thing every 8 seconds without fuel, and puts it back.
 - **Look after the fields**: cuts ripe crops within 12 blocks of home and sows again. Ask for the harvest.
 - **Guard the house**: fights monsters within 14 blocks.
 - **Go on a journey**: 10 minutes, then a **d20 plus a score**: gather (Wisdom), hunt (Dexterity), dig (Intelligence), adventure (Charisma). A 1 brings nothing and a limp, a 20 an uncommon satchel.
 - **Live your own life** (grown-ups): they move out, write letters with a small present every one and a half days, may marry, and have up to three children. All of them can be called for a visit.
+
+## Showing that you care, and moods
+
+*Show that you care*: a **hug**, a **kiss** (only the one you married), a **flower** or **food** from your hand, and for small children a guessing game (*Which hand is it in?*). Each counts once a day.
+
+Everybody has a **mood** from 0 to 100: miserable, sad, fine, happy, overjoyed. Every Minecraft day something small happens to them ("a goose looked at me") and the mood drifts back towards the middle (`Mood.day`). Hugs and the rest add 7 to 9, a lesson 4, a fight they lose takes 12. Children who are not talked to for more than 3 days miss you.
+
+- On a journey the mood counts on the **d20**: miserable -2, sad -1, happy +1, overjoyed +2.
+- Who is happy and **50% close** to you has a small present for you now and then.
+
+## Twins and the family tree
+
+One raven in 12 brings **twins**; one pair in three looks the same. Codex > Roleplay > **Family tree** shows everybody related to you, the dead and the in-laws included (up to 90). `family.Tree` decides who stands where, `codex.TreeView` draws it.
 
 ## Playing on as your child
 
@@ -99,4 +116,4 @@ The heir is the one you chose (*Make heir*), or else the eldest child, then gran
 
 `Kin` is the saved list of everybody (`eternia:families`), players included; `Kin.me(p)` is a player's entry. `Bodies` keeps one `Citizen` for everybody who should be somewhere, and makes missing ones again; a citizen with a `kin()` number gets its orders there through `folk.Relatives`, the only door between the two packages. `Work` is farming, journeys and a life of their own; `Heirs` is the last death; `FamilyNet` and `codex.FamilyPanel` are the page. `Folks.dress` gives a place a new person once the old one has married (`Kin.left`).
 
-Testing: playtest menu > Me > *Give me a family*, *My children are 1 day older*; `/family admin age <days>`, `/family admin hurry` (raven and journeys come at once). `FAMILY_ONLY=1 ./gradlew runServer -Psmoke` ("characters OK", "families OK").
+Testing: playtest menu > Me > *Give me a family*, *My children are 1 day older*; `/family admin age <days>`, `/family admin twins`, `/family admin hurry` (raven and journeys come at once). `FAMILY_ONLY=1 ./gradlew runServer -Psmoke` ("characters OK", "families OK").
