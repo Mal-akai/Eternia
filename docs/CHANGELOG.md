@@ -10,14 +10,17 @@ Author: Claude. Requested by GOD: bosses must be tough and worth it. Everything 
 - **All five change at half their health**: new tricks and shorter warnings.
 - **35 new items and five sets of armour** (20 pieces).
 
-# A spider, a hydra and a very large eye — 2 Jan 2027
+# A gold pig, a ghost train and four more — 2 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, tough ones, each with loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
 
 - **Web Developer, level 75** (the deepest caves). A blind spider who feels your steps. **Sneak**, and your hits do more than double.
 - **Head Count, level 83** (beside lava in the Nether). Count its heads and **hit it exactly that many times**. Wrong, and one more wakes up.
 - **Simon Glares, level 91** (the End). He plays **Simon says**. Do what he says, but **only when Simon says so**.
-- **18 new items and three sets of armour** (12 pieces).
+- **Lost Train of Thought, level 47** (caves). A ghost train that runs you over three times. **Hit the signal** beside the track to stop it.
+- **Piggy Bankrupt, level 59** (the Nether). A boar of solid gold. **Pick up 5 coins**, then hit it to crack it open.
+- **White Dwarf, level 95** (the End). He turns **gravity off**. Hit him **6 times** before it comes back.
+- **36 new items and six sets of armour** (24 pieces).
 
 # Armour from the bosses of water and ice — 1 Jan 2027
 
