@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EBE",
+    "BDB",
+    "EBE"
+  ],
+  "key": {
+    "E": "minecraft:end_stone",
+    "B": "eternia:beard_of_light",
+    "D": "eternia:dense_matter"
+  },
+  "result": {
+    "id": "eternia:pocket_moon",
+    "count": 1
+  }
+}

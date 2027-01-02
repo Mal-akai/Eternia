@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DDD",
+    "DSD",
+    " S "
+  ],
+  "key": {
+    "D": "eternia:dense_matter",
+    "S": "minecraft:end_rod"
+  },
+  "result": {
+    "id": "eternia:heavy_metal",
+    "count": 1
+  }
+}

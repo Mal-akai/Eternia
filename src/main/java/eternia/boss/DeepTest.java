@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 /** Launch test, high above spawn: the bosses of the deep, the one thing each does that no other does, and what their items do. */
 public final class DeepTest {
     private DeepTest() {}
-    private static final int R = 24; private static final String[] ALL = {"motherlode", "peekaboo", "hothead", "loan_shark", "deja_vu", "second_opinion", "soul_mate", "florence", "escargone", "hangover", "smelvin", "hot_potato", "deadline", "checkmate", "web_developer", "head_count", "simon"};
+    private static final int R = 24; private static final String[] ALL = {"motherlode", "peekaboo", "hothead", "loan_shark", "deja_vu", "second_opinion", "soul_mate", "florence", "escargone", "hangover", "smelvin", "hot_potato", "deadline", "checkmate", "web_developer", "head_count", "simon", "lost_train", "piggy_bank", "white_dwarf"};
     private static void check(boolean ok, String what) { if (!ok) throw new IllegalStateException(what); }
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(230); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1); var out = new StringBuilder();
@@ -39,7 +39,7 @@ public final class DeepTest {
             p = Mock.join(w, "deep", at.getX() + .5, at.getY(), at.getZ() + 5.5); p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
             for (String id : ALL) { clear(w, at); home(p, at, 5); fight(w, at, p, id, out); }
             clear(w, at); home(p, at, 5); mole(w, at, p); clear(w, at); home(p, at, 5); statue(w, at, p); clear(w, at); home(p, at, 5); toad(w, at, p); clear(w, at); home(p, at, 5); shark(w, at, p); clear(w, at); home(p, at, 5); cat(w, at, p);
-            for (Case c : List.<Case>of(DeepTest::ettin, DeepTest::bride, DeepTest::nurse, DeepTest::snail, DeepTest::bat, DeepTest::smith, DeepTest::potato, DeepTest::clock, DeepTest::queen, DeepTest::more, DeepTest::spider, DeepTest::hydra, DeepTest::eye, DeepTest::most, DeepTest::last, DeepTest::wardrobe)) { clear(w, at); home(p, at, 5); c.run(w, at, p); }
+            for (Case c : List.<Case>of(DeepTest::ettin, DeepTest::bride, DeepTest::nurse, DeepTest::snail, DeepTest::bat, DeepTest::smith, DeepTest::potato, DeepTest::clock, DeepTest::queen, DeepTest::more, DeepTest::spider, DeepTest::hydra, DeepTest::eye, DeepTest::most, DeepTest::last, DeepTest::train, DeepTest::pig, DeepTest::dwarf, DeepTest::latest, DeepTest::wardrobe)) { clear(w, at); home(p, at, 5); c.run(w, at, p); }
             clear(w, at); home(p, at, 5); items(w, at, p);
             return "deep bosses OK (" + out + ")";
         } catch (Exception e) { return "deep bosses FAILED: " + e + " at " + List.of(e.getStackTrace()).subList(0, Math.min(4, e.getStackTrace().length)) + " after " + out; }
@@ -239,6 +239,9 @@ public final class DeepTest {
                 case "web_developer" -> { check(near(trick.hit(p, w, front, 10, true), 10), "it is not sneaking"); p.setShiftKeyDown(true); check(near(trick.hit(p, w, front, 10, true), 14) && near(trick.hit(p, w, front, 10, true), 10), "no ambush"); p.setShiftKeyDown(false); }
                 case "head_count" -> { p.setHealth(600); trick.worn(p, w); check(p.getHealth() == 600, "it grows too early"); p.setHealth(400); trick.worn(p, w); check(p.getHealth() == 410, "it grew " + (p.getHealth() - 400)); }
                 case "simon" -> { var kept = p.getPersistentData(); check(near(trick.hit(p, w, front, 10, true), 10), "nobody said so"); p.setLastHurtMob(front); trick.worn(p, w); int o = kept.getIntOr("eternia_wear_order", 0); check(o > 0, "he says nothing"); boolean floor = p.onGround(); p.setOnGround(true); trick.worn(p, w); check(near(trick.hit(p, w, front, 10, true), 10), "nobody did it"); if (o == 1) p.setOnGround(false); else p.setShiftKeyDown(true); trick.worn(p, w); check(near(trick.hit(p, w, front, 10, true), 12), "he doesn't thank for " + o); p.setShiftKeyDown(false); p.setOnGround(floor); }
+                case "lost_train" -> { trick.hurt(p, w, hand, 1); check(front.hasEffect(MobEffects.WEAKNESS), "no steam"); front.removeAllEffects(); trick.hurt(p, w, hand, 1); check(!front.hasEffect(MobEffects.WEAKNESS), "steam again"); }
+                case "piggy_bank" -> { for (int i = 0; i < 10; i++) { check(!p.hasEffect(MobEffects.ABSORPTION), "rich after " + i); trick.hit(p, w, front, 1, true); } check(p.hasEffect(MobEffects.ABSORPTION), "ten coins buy nothing"); }
+                case "white_dwarf" -> check(near(trick.hit(p, w, front, 10, true), 11.6), "two foes give " + trick.hit(p, w, front, 10, true));
                 default -> check(near(trick.hurt(p, w, src.mobAttack(back), 10), 5) && near(trick.hurt(p, w, hand, 10), 10), "no shell");
             }
             p.removeAllEffects();
@@ -305,4 +308,40 @@ public final class DeepTest {
         m = dummy(w, p.position().add(0, 0, -3)); check(use(p, w, "because_i_said_so") && m.getDeltaMovement().y > .9, "it stays down"); turns(18); check(m.getHealth() < 400, "no slam"); m.setHealth(400); p.getPersistentData().remove("eternia_order"); DeepTopGear.order(p, w, m, true); h = m.getHealth(); DeepTopGear.order(p, w, m, true); check(h < 400 && h == m.getHealth(), "he said it " + h); check(use(p, w, "megaphone") && m.hasEffect(MobEffects.GLOWING) && m.hasEffect(MobEffects.WEAKNESS), "nobody heard"); m.discard(); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     }
     private static double strikes(ServerLevel w, ServerPlayer p, Mob m) { float h = m.getHealth(); m.damageCooldownTime = 0; m.hurtServer(w, w.damageSources().playerAttack(p), 10); return h - m.getHealth(); }
+
+    // ---- the fifth wave ---------------------------------------------------------------------------------------
+    private static void train(ServerLevel w, BlockPos at, ServerPlayer p) {
+        LostTrain b = boss(w, at, "lost_train"); home(p, at, 9); blow(w, b, p, 1);
+        for (int round = 0; round < 2; round++) {
+            b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5); home(p, at, 9); b.begin(LostTrain.EXPRESS); for (int i = 0; i < 6; i++) tick(b); check(b.props(w).size() == 1, b.props(w).size() + " signals"); Prop signal = b.props(w).getFirst(); double off = Math.abs(signal.getX() - b.getX()); check(off > 2 && off < 4 && Math.abs(signal.getZ() - p.getZ()) < 2.5, "the signal is at " + signal.position() + ", the player at " + p.position());
+            if (round == 0) { for (int i = 0; i < 31; i++) { p.damageCooldownTime = 0; tick(b); } check(p.getHealth() < 1000, "it ran over nobody"); check(b.getZ() > at.getZ() + 8, "it ran to " + b.position()); b.begin(Boss.NONE); tick(b); tick(b); check(b.props(w).isEmpty(), "the signal stays"); }
+            else { for (int i = 0; i < 20; i++) tick(b); smash(w, signal, p); tick(b); tick(b); check(b.stunned() && b.props(w).isEmpty(), "red, and it runs on: " + b.now()); }
+        }
+        kill(w, at, b, p, "one_track_mind", "lost_ticket", "ghost_coal", "whistling_brass");
+    }
+    private static void pig(ServerLevel w, BlockPos at, ServerPlayer p) {
+        PiggyBank b = boss(w, at, "piggy_bank"); home(p, at, 20); float h = b.getHealth(); blow(w, b, p, 10); check(Math.abs(h - b.getHealth() - 10 * PiggyBank.GOLD) < .1 && b.props(w).size() == 1, "gold: " + (h - b.getHealth()) + ", coins " + b.props(w).size());
+        Prop coin = b.props(w).getFirst(); for (int i = 0; i < 10; i++) { coin.tickCount++; b.always(w); } stand(p, coin.position(), 180); b.always(w); check(b.purse(p) == 1 && b.props(w).isEmpty(), "nobody picks up a coin: " + b.purse(p));
+        home(p, at, 5); p.setHealth(1000); p.hurtServer(w, w.damageSources().mobAttack(b), 5); b.always(w); check(b.purse(p) == 0 && b.props(w).size() == 1, "a blow shakes out nothing: " + b.purse(p) + ", " + b.props(w).size()); home(p, at, 20);
+        for (int n = 1; n <= PiggyBank.BREAKS; n++) { check(!b.stunned(), "broken early"); for (int i = 0; i < PiggyBank.PAYS + 1; i++) b.take(w, p); check(b.purse(p) == PiggyBank.PAYS, "a purse of " + b.purse(p)); h = b.getHealth(); blow(w, b, p, 10); check(h - b.getHealth() > 15 && b.purse(p) == 0, "the payment did " + (h - b.getHealth())); tick(b); tick(b); } check(b.stunned() && b.cracks() == 0, "three cracks and whole: " + b.cracks());
+        b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5); kill(w, at, b, p, "savings_account", "last_penny", "cold_cash", "golden_crackling", "pork_futures");
+    }
+    private static void dwarf(ServerLevel w, BlockPos at, ServerPlayer p) {
+        WhiteDwarf b = boss(w, at, "white_dwarf"); blow(w, b, p, 1);
+        for (int round = 0; round < 2; round++) {
+            b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5); home(p, at, 6); p.setDeltaMovement(Vec3.ZERO); p.setHealth(1000); b.begin(WhiteDwarf.WEIGHTLESS); for (int i = 0; i < 60; i++) { tick(b); p.setPos(p.position().add(p.getDeltaMovement())); }
+            check(p.getY() > at.getY() + 4 && p.distanceTo(b) < 5 && b.getY() > at.getY() + 3, "nobody flies: " + p.position() + ", he at " + b.position()); float was = p.getHealth();
+            if (round == 0) { for (int i = 0; i < 88; i++) { p.damageCooldownTime = 0; tick(b); p.setPos(p.position().add(p.getDeltaMovement())); if (i == 70) was = p.getHealth(); } check(was - p.getHealth() > 7, "the fall took " + (was - p.getHealth())); check(!b.isNoGravity(), "he still floats"); b.begin(Boss.NONE); home(p, at, 28); for (int i = 0; i < 30; i++) { tick(b); b.begin(Boss.NONE); } }
+            else { for (int i = 0; i < WhiteDwarf.HOLD; i++) { check(!b.stunned(), "let go after " + i); blow(w, b, p, 1); } tick(b); tick(b); check(b.stunned() && !b.isNoGravity() && p.hasEffect(MobEffects.SLOW_FALLING), "he holds on: " + b.now()); for (int i = 0; i < 40; i++) tick(b); check(b.getY() < at.getY() + 1, "he hangs at " + b.getY()); }
+        }
+        home(p, at, 5); kill(w, at, b, p, "centre_of_attention", "burnt_out_crown", "beard_of_light", "dense_matter");
+    }
+    /** What the fifth wave leaves. */
+    private static void latest(ServerLevel w, BlockPos at, ServerPlayer p) {
+        p.setXRot(0); Mob m = dummy(w, p.position().add(0, 0, -2)), by = dummy(w, p.position().add(3, 0, -3)); check(use(p, w, "one_track_mind"), "off the rails"); for (int i = 0; i < 10; i++) { turns(1); p.setPos(p.position().add(p.getDeltaMovement().multiply(1, 0, 1))); } check(m.getHealth() < 400 && by.getHealth() == 400, "on the track " + m.getHealth() + ", beside it " + by.getHealth()); check(p.getZ() < at.getZ() - 4, "it ends at " + p.position()); m.discard(); home(p, at, 5);
+        m = dummy(w, p.position().add(0, 0, -2)); turns(20); DeepLastGear.derail(p, w, m, true); check(m.getHealth() == 400, "no run-up needed"); DeepLastGear.ran(p); DeepLastGear.derail(p, w, m, true); check(m.getHealth() < 400 && m.getDeltaMovement().z < 0, "it stays on the rails"); check(use(p, w, "all_aboard") && p.hasEffect(MobEffects.SPEED), "nobody boards"); p.removeAllEffects(); m.discard();
+        m = dummy(w, p.position().add(0, 0, -2)); ItemStack bank = new ItemStack(item("savings_account")); p.setHealth(500); check(!use(p, w, bank), "credit"); for (int i = 0; i < 5; i++) strikes(w, p, m); check(DeepLastGear.coins(bank) == 5, "it holds " + DeepLastGear.coins(bank)); check(use(p, w, bank) && p.getHealth() == 600 && DeepLastGear.coins(bank) == 0, "it paid " + (p.getHealth() - 500));
+        int hits = 0; for (int i = 0; i < 90; i++) { m.setHealth(400); DeepLastGear.jackpot(p, w, m, true); if (m.getHealth() < 400) hits++; } check(hits > 3 && hits < 32, hits + " of 90 jackpots"); m.discard(); new ItemStack(item("pork_futures")).finishUsingItem(w, p); check(p.hasEffect(MobEffects.ABSORPTION), "the market fell"); home(p, at, 5);
+        m = dummy(w, p.position().add(0, 0, -6)); by = dummy(w, p.position().add(4, 0, -6)); check(use(p, w, "centre_of_attention"), "nobody looks"); turns(2); check(by.getDeltaMovement().x < 0, "nothing falls: " + by.getDeltaMovement()); turns(40); check(m.getHealth() < 400, "no burst"); m.setHealth(400); by.setHealth(400); DeepLastGear.weigh(p, w, m, true); check(by.getHealth() < 400 && m.getHealth() == 400, "not heavy: " + by.getHealth()); m.discard(); by.discard(); check(use(p, w, "pocket_moon") && p.hasEffect(MobEffects.SLOW_FALLING), "no moon"); p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
 }

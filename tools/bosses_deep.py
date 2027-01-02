@@ -11,8 +11,9 @@ from bosses_deep_more import night_bell, escargone, florence, second_opinion, so
 from bosses_deep_more_items import ICONS as MORE
 from bosses_deep_high import smelvin, hot_potato, deadline, hangover, stale_bottle, checkmate, pawn
 from bosses_deep_top import web_developer, head_count, simon
-import bosses_deep_high_items as HIGH, bosses_deep_top_items as TOP
-ICONS = {**ICONS, **MORE, **{k: f for m in (HIGH, TOP) for k, f in vars(m).items() if callable(f) and getattr(f, '__module__', '') == m.__name__}}
+from bosses_deep_last import lost_train, rail_signal, piggy_bank, lucky_coin, white_dwarf
+import bosses_deep_high_items as HIGH, bosses_deep_top_items as TOP, bosses_deep_last_items as LAST
+ICONS = {**ICONS, **MORE, **{k: f for m in (HIGH, TOP, LAST) for k, f in vars(m).items() if callable(f) and getattr(f, '__module__', '') == m.__name__}}
 from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, clip, eyes, hump, lerp, limbs, ramp, CLAW, IVORY, MOSS, NOSE
 from creatures_deep import shard
 from deep_kit import S, C, TAU, Z, act, ease, hold, ring, shown
@@ -367,6 +368,22 @@ G.boss('simon', 'Simon Glares', simon,
     [shaped('what_did_i_say', ['G', 'N', 'S'], G='glaring_lens', N='bossy_nerve', S='minecraft:end_rod'), shaped('megaphone', ['GG ', 'GNL', 'GG '], G='minecraft:gold_ingot', N='bossy_nerve', L='glaring_lens')],
     repairs={'glaring_lens': ['glaring_lens']})
 
-import armour_deep, armour_deep_high, armour_deep_top; armour_deep.wardrobe(G)
+G.boss('lost_train', 'Lost Train of Thought', lost_train,
+    items(one_track_mind=('One-Track Mind', 'hand'), lost_ticket=('Lost Ticket', 'trophy'), ghost_coal=('Ghost Coal', ''), whistling_brass=('Whistling Brass', ''), derailer=('Derailer', 'axes'), all_aboard=('All Aboard', '')),
+    [('one_track_mind', 1, 1), ('lost_ticket', 1, 1), ('ghost_coal', 3, 6), ('whistling_brass', 2, 4), ('minecraft:coal', 10, 24), ('minecraft:iron_ingot', 8, 18), ('minecraft:rail', 12, 32), ('minecraft:powered_rail', 3, 8), ('minecraft:redstone', 6, 14), ('minecraft:diamond', 1, 4), ('derailer', 1, 1, .15)],
+    [shaped('derailer', ['BRB', 'BSB', ' S '], B='whistling_brass', R='minecraft:powered_rail', S='minecraft:stick'), shaped('all_aboard', ['WWS', 'WWS', ' BS'], W='minecraft:red_wool', B='whistling_brass', S='minecraft:stick')],
+    props={'rail_signal': ('Rail Signal', rail_signal)}, repairs={'whistling_brass': ['whistling_brass']})
+G.boss('piggy_bank', 'Piggy Bankrupt', piggy_bank,
+    items(savings_account=('Savings Account', 'hand'), last_penny=('Last Penny', 'trophy'), cold_cash=('Cold Hard Cash', ''), golden_crackling=('Golden Crackling', ''), jackpot=('Jackpot', 'swords'), pork_futures=('Pork Futures', '')),
+    [('savings_account', 1, 1), ('last_penny', 1, 1), ('cold_cash', 3, 6), ('golden_crackling', 2, 4), ('pork_futures', 1, 3), ('minecraft:gold_ingot', 14, 32), ('minecraft:gold_nugget', 20, 48), ('minecraft:cooked_porkchop', 4, 10), ('minecraft:gilded_blackstone', 3, 8), ('minecraft:netherite_scrap', 1, 2, .5), ('jackpot', 1, 1, .15)],
+    [shaped('jackpot', ['C', 'C', 'S'], C='cold_cash', S='minecraft:blaze_rod'), shapeless('pork_futures', 'golden_crackling', 'minecraft:cooked_porkchop', 'minecraft:wheat', 'minecraft:gold_nugget', count=2)],
+    props={'lucky_coin': ('Lucky Coin', lucky_coin)}, repairs={'cold_cash': ['cold_cash']})
+G.boss('white_dwarf', 'White Dwarf', white_dwarf,
+    items(centre_of_attention=('Centre of Attention', 'hand'), burnt_out_crown=('Burnt-Out Crown', 'trophy'), beard_of_light=('Beard of Light', ''), dense_matter=('Dense Matter', ''), heavy_metal=('Heavy Metal', 'axes'), pocket_moon=('Pocket Moon', '')),
+    [('centre_of_attention', 1, 1), ('burnt_out_crown', 1, 1), ('beard_of_light', 2, 5), ('dense_matter', 2, 4), ('minecraft:end_stone_bricks', 8, 20), ('minecraft:ender_pearl', 6, 14), ('minecraft:glowstone', 6, 14), ('minecraft:diamond', 4, 9), ('minecraft:netherite_ingot', 1, 2), ('minecraft:nether_star', 1, 1, .5), ('heavy_metal', 1, 1, .15)],
+    [shaped('heavy_metal', ['DDD', 'DSD', ' S '], D='dense_matter', S='minecraft:end_rod'), shaped('pocket_moon', ['EBE', 'BDB', 'EBE'], E='minecraft:end_stone', B='beard_of_light', D='dense_matter')],
+    repairs={'dense_matter': ['dense_matter']})
+
+import armour_deep, armour_deep_high, armour_deep_top, armour_deep_last; armour_deep.wardrobe(G)
 
 if __name__ == '__main__': G.main(); ghost()

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWS",
+    "WWS",
+    " BS"
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "B": "eternia:whistling_brass",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:all_aboard",
+    "count": 1
+  }
+}
