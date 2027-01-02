@@ -10,7 +10,8 @@ When a player does something great, a city puts up a statue of them. Code: `eter
 
 | Deed | Rank | Pose |
 |---|---|---|
-| A mythical beast or a boss defeated | 5 | Sword |
+| A mythical beast defeated | 5 | Sword |
+| First on this world to beat a boss | 5 from level 70, 3 from level 35, 2 below | Sword |
 | A dragon defeated | 4 | Sword |
 | A volcano put to sleep | 4 | Staff |
 | A settlement grown to a City | 4 | Banner |

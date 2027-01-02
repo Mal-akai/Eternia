@@ -8,6 +8,19 @@ Author: Claude. Requested by GOD: bosses that are tough and worth it. Everything
 - **Proteus, All of the Above** (level 98). A crab, a shark and an eel. **Strike him as he changes back**.
 - **28 new items and four sets of armour** (16 pieces).
 
+# Bosses fought by three players at once — 2 Jan 2027
+
+Author: Claude. GOD left the choices to Claude. Tried with three real players between level 1 and level 97.
+
+- **Dying in a boss fight no longer costs you the prize.** When your friends win, you get your points, coins and satchel as you respawn.
+- **When a friend is gone for 30 seconds, the boss gets weaker again,** so the others can still win.
+- **A boss goes for those who fight it,** not for whoever walks past.
+- **One boss for a group.** Before, every friend brought the next one as soon as the last was gone. There is now about one boss every 24 minutes, and an unbeaten one leaves after a day.
+- **No more hiccups when a boss looks for its place.** That could stop the whole server for up to 1.7 seconds.
+- **Messages wait while a boss fights you.** News of a city used to cover its life bar.
+- **Everybody hears who beat a boss first,** not of every win. Statues are for first wins from level 35 on.
+- "It has grown stronger" no longer shows when a boss kills you: bosses don't grow.
+
 # The last five bosses of the land, and the hardest — 1 Jan 2027
 
 Author: Claude. Requested by GOD: bosses must be tough, each one stronger than the last, and worth it. Everything about them: [BOSSES.md](BOSSES.md).

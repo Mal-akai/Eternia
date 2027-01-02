@@ -146,6 +146,7 @@ public final class Statues extends SavedData {
     /** How great a deed is: 0 deserves no statue, {@link #GREAT} and more one in a city of the world. */
     static int rank(String kind, String text) {
         return switch (kind.contains(":") ? kind.substring(0, kind.indexOf(':')) : kind) {
+            case "boss" -> { int n = eternia.boss.BossSpec.levelOf(kind.substring(kind.indexOf(':') + 1)); yield n >= 70 ? 5 : n >= 35 ? 3 : 2; }
             case "slain" -> text.contains("a dragon") ? 4 : 5; case "volcano", "grown" -> 4; case "study" -> 3; case "raid" -> 2; case "city", "land" -> 1; default -> 0; };
     }
     static Hero.Pose pose(String kind) {
