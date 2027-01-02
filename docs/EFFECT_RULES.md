@@ -66,6 +66,33 @@ The energy tiers do not have their own visuals yet.
      - Ordinary unranked lightning is blue.
 7. Only The One's authored legendary scenes keep their hand-picked colours.
 
+Words only refine a label. Only real healing is green: "absorption health" is a shield, and a blow that also feeds its owner keeps its element. Lightning with the word thunder stays lightning.
+
+## The effect must fit the thing it comes from
+
+GOD, 2 Jan 2027, about a present that stood in a pillar of lava: "this visual does not match the object at all, lets make sure all visuals make sense".
+
+`SpellFx.spawn` always asks for an element (`Vfx.Theme`); there is no version without one. Choose what the thing is **made of**, not a theme that has the right colour. Colour only tints.
+
+| Element | A pillar, beam or jet is | Use it for |
+| --- | --- | --- |
+| Fire | burning cords | flames, lava, a forge |
+| Light, healing, mind, space, gravity, Tao | rays of light | lamps, eyes, gold, blessings |
+| Water, acid, poison | running liquid with foam | springs, waves, spit |
+| Wind, physical, sound | streaks of air | blows, shots, bells, music |
+| Earth, dark | rolling dust or smoke | falling stone, collapses |
+| Lightning | real bolts | sparks, storms, machines |
+| Ice | a crystal when short, else rays | spikes, frost |
+
+Falling lances of ice or steel are real spikes that stay in the ground.
+
+Things that are **no magic** have kinds of their own:
+
+- `ZONE`: a marked place, for a warned blow or the reach of an ability. Short ones fill up until the blow lands. Magic circles are for spells and great magical beasts only.
+- `PATH`: a marked way with arrow heads, for charges and lines.
+- `CORD`: silk, string, bandages, tongues. Lit by the world, no glow, no explosion at the end.
+- `GIFT` and `PARTY`: presents, and confetti with ribbons (`Fun.confetti`) for anything worth a cheer.
+
 ## Enchantments
 
 Enchantments follow the same rules: each has one element, and takes its colours from it. The list is `eternia/registry/enchantment_visuals.json`, and `eternia.vfx.EnchantVisuals` and `EnchantHeld` draw it. An effect plays only when the enchantment really does something (Smite only on undead, Fire Protection only in fire). Element choices are provisional.

@@ -17,6 +17,23 @@ Author: Claude. Requested by GOD/Noxys.
 - **The First Lesson page is gone,** with its one scroll. New characters start with their background's scroll. Trying their three starting skills still earns another scroll.
 - Launch test: "race wheel OK".
 
+# Every visual fits the thing it comes from — 2 Jan 2027
+
+Author: Claude. Requested by GOD, about a present standing in a pillar of lava: "this visual does not match the object at all, lets make sure all visuals make sense". Rules: [EFFECT_RULES.md](EFFECT_RULES.md).
+
+- **Presents** float down in a **small warm glow** with sparkles and paper scraps. **No more pillar into the sky.** Opening one throws real **confetti and ribbons**, and so do other rewards and parties.
+- **Beams and pillars are made of their element:** rays of light, running water, rushing air, dust, lightning. Only **fire** looks like fire.
+- **Boss warnings are clear:** a **ring that fills up** where a blow lands, and **arrows** along a charge. No more magic circles and explosions for a warning.
+- **String, silk, bandages and the frog's tongue** look like cords, not lasers.
+- **About 540 effects** of bosses, items, machines and unique abilities got the right element.
+- **Skills:** shields that give "absorption health" are no longer green like healing, and thunder skills are lightning again.
+
+# Plants stand in their planters — 2 Jan 2027
+
+Author: Claude. Reported by GOD: "our planters arnt right the plants are floating".
+
+- **Plants in limestone planters and ceramic flower boxes now stand on the earth** instead of floating above it. Plants that were already placed are right too.
+
 # The people of the city move calmly — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "they wave there arms around when they talk for now reason".

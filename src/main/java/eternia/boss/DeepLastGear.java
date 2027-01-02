@@ -21,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import eternia.power.Vfx;
 
 /** What the things left by the Lost Train of Thought, Piggy Bankrupt and White Dwarf do. Extra harm is a share of a hit, see {@link DeepestGear#part}. PROVISIONAL BALANCE. */
 final class DeepLastGear {
@@ -52,7 +53,7 @@ final class DeepLastGear {
     static void ran(ServerPlayer p) { RAN.put(p, DeepGear.clock()); }
     /** All Aboard: for everybody who is not a foe. */
     static boolean aboard(ServerPlayer p, ServerLevel w, ItemStack stack) {
-        DeepGear.sound(w, p, SoundEvents.BELL_BLOCK, 2, 1.1f); SpellFx.spawn(w, p.position().add(0, .2, 0), SpellFx.RING, 0x90f4ff, 12, 12, null, 0);
+        DeepGear.sound(w, p, SoundEvents.BELL_BLOCK, 2, 1.1f); SpellFx.spawn(w, p.position().add(0, .2, 0), SpellFx.RING, 0x90f4ff, 12, 12, null, 0, Vfx.Theme.SOUND);
         for (ServerPlayer o : w.players()) if (o == p || o.distanceTo(p) < 12 && o.isAlive() && !o.isSpectator() && o.getLastHurtByMob() != p && p.getLastHurtByMob() != o) { o.addEffect(new MobEffectInstance(MobEffects.SPEED, 300, 1, false, true)); o.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 300, 0, false, true)); } return true;
     }
 

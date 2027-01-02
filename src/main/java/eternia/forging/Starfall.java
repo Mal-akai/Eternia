@@ -25,6 +25,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.registries.*;
+import eternia.power.Vfx;
 
 /** Short flights are transient. The deposited fragment cools by saved block ticks. Never excavate a build. */
 public final class Starfall {
@@ -61,7 +62,7 @@ public final class Starfall {
     private static void fall(ServerLevel l,BlockPos at){
         FLIGHTS.put(l,new Flight(at,l.getGameTime()+FALL));
         double a=l.getRandom().nextDouble()*Math.PI*2;
-        SpellFx.spawn(l,Vec3.atCenterOf(at),SpellFx.FALLING_STAR,0xffffff,1,FALL,new Vec3(Math.cos(a),0,Math.sin(a)),0);
+        SpellFx.spawn(l,Vec3.atCenterOf(at),SpellFx.FALLING_STAR,0xffffff,1,FALL,new Vec3(Math.cos(a),0,Math.sin(a)),0, -1);
     }
     /** For local pictures: a star falls here and three stones of different heat stand beside {@code stones}. */
     public static void film(ServerLevel l,BlockPos at,BlockPos stones){
@@ -130,7 +131,7 @@ public final class Starfall {
         l.scheduleTick(at,ROCK.get(),20);
         l.playSound(null,at,SoundEvents.LIGHTNING_BOLT_THUNDER,SoundSource.AMBIENT,4f,1.6f);
         l.playSound(null,at,SoundEvents.GENERIC_EXPLODE.value(),SoundSource.AMBIENT,4f,.6f);
-        SpellFx.spawn(l,Vec3.atCenterOf(at),SpellFx.STAR_IMPACT,0xffffff,1,COOLING,null,0);
+        SpellFx.spawn(l,Vec3.atCenterOf(at),SpellFx.STAR_IMPACT,0xffffff,1,COOLING,null,0, -1);
         for(var p:l.players()){
             double near=1-Math.sqrt(p.distanceToSqr(Vec3.atCenterOf(at)))/72;
             if(near>0)eternia.world.Disasters.shake(p,(float)(.4+1.4*near),24);

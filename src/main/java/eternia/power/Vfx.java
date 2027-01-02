@@ -99,13 +99,15 @@ public final class Vfx {
         String s = text == null ? "" : text.toLowerCase(java.util.Locale.ROOT);
         String m = motif == null ? "" : motif;
         if (t == Theme.PHYSICAL) return Theme.PHYSICAL;
-        if (m.startsWith("MEND") || s.matches(".*\\b(heal|healing|mend|regenerat|restore health|cure)\\w*.*")) return Theme.HEALING;
+        boolean broad = t == Theme.NATURE || t == Theme.LIGHT || t == Theme.DARK || t == Theme.TAO;   // labels that say little; fire, water, wind, ice, stone and lightning stay what they are
+        // really healing someone: not "absorption health", not a blow that also feeds its owner
+        if (m.startsWith("MEND") || t != Theme.DARK && s.matches(".*\\b(heal|heals|healed|healing|healer|mend|mends|mending|regenerate|regenerates|regeneration|restore \\d* ?health|cure|cures)\\b.*") && !s.matches(".*\\b(damage|steal|drain|lower)\\w*.*")) return Theme.HEALING;
+        if (s.matches(".*\\b(acid|caustic" + (t == Theme.EARTH ? "" : "|corro|dissolv") + ")\\w*.*")) return Theme.ACID;
         if (s.matches(".*\\b(poison|venom|toxi|blight|miasma)\\w*.*")) return Theme.POISON;
-        if (s.matches(".*\\b(acid|corro|dissolv|caustic)\\w*.*")) return Theme.ACID;
-        if (s.matches(".*\\b(psychic|mind|telepath|thought|mental|psi)\\w*.*")) return Theme.PSYCHIC;
-        if (s.matches(".*\\b(gravit|weight|crush|compress)\\w*.*") || (t == Theme.DARK && m.equals("VORTEX"))) return Theme.GRAVITY;
-        if (s.matches(".*\\b(space|spatial|warp|rift|portal|dimension|teleport)\\w*.*")) return Theme.SPACE;
-        if (s.matches(".*\\b(thunder|roar|boom|sonic)\\w*.*")) return Theme.SOUND;
+        if (broad && s.matches(".*\\b(psychic|mind|telepath|thought|mental|psi)\\w*.*")) return Theme.PSYCHIC;
+        if (s.matches(".*\\bgravit\\w*.*") || (broad || t == Theme.EARTH) && s.matches(".*\\b(weight|crush|compress)\\w*.*") || t == Theme.DARK && m.equals("VORTEX")) return Theme.GRAVITY;
+        if (broad && s.matches(".*\\b(space|spatial|warp|rift|portal|dimension|teleport)\\w*.*")) return Theme.SPACE;
+        if (t != Theme.LIGHTNING && s.matches(".*\\b(thunder|roar|boom|sonic)\\w*.*")) return Theme.SOUND;
         if (t == Theme.NATURE) return Theme.EARTH;
         if (t == Theme.TAO) {
             var a = caster == null ? null : eternia.dragonkind.TaoAffinity.of(caster);
@@ -196,15 +198,15 @@ public final class Vfx {
         int rgb = color(theme);
         // Locks onto a creature you look at; otherwise it goes where you look (a tree, the ground, the sky).
         Vec3 at = target != null ? target.getBoundingBox().getCenter() : lookPoint(p, 24);
-        if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.6f * size, 22, null, 0);
+        if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.6f * size, 22, null, 0, theme);
         if (theme == Theme.LIGHTNING)
-            eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.PILLAR, rgb, .22f * size, 12, null, 12);
+            eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.PILLAR, rgb, .22f * size, 12, null, 12, theme);
         else if (theme == Theme.PHYSICAL)
-            eternia.vfx.SpellFx.spawn(level, at.add(0,-.5,0), eternia.vfx.SpellFx.RING, Theme.PHYSICAL.core, 2.1f * size, 12, null, 0);
+            eternia.vfx.SpellFx.spawn(level, at.add(0,-.5,0), eternia.vfx.SpellFx.RING, Theme.PHYSICAL.core, 2.1f * size, 12, null, 0, theme);
         else {
             Vec3 from = eye.add(0,-.3,0), dir = at.subtract(from);
             eternia.vfx.SpellFx.spawn(level, from, eternia.vfx.SpellFx.BEAM, rgb, .16f * size, 12, dir, (float)dir.length(), theme.ordinal());
-            if (target == null) eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.FLASH, rgb, size, 12, null, 0);
+            if (target == null) eternia.vfx.SpellFx.spawn(level, at, eternia.vfx.SpellFx.FLASH, rgb, size, 12, null, 0, theme);
         }
         level.playSound(null, at.x, at.y, at.z, theme.sound, SoundSource.PLAYERS, .65f, 1.1f);
     }
@@ -213,8 +215,8 @@ public final class Vfx {
         var level = (ServerLevel) p.level();
         float size = (float)Math.clamp(power, 1, 3);
         int rgb = color(theme);
-        if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.8f * size, 24, null, 0);
-        else if (theme == Theme.PHYSICAL) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.RING, Theme.PHYSICAL.core, 2f * size, 14, null, 0);
+        if (spell) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.CIRCLE, rgb, 1.8f * size, 24, null, 0, theme);
+        else if (theme == Theme.PHYSICAL) eternia.vfx.SpellFx.spawn(level, p.position(), eternia.vfx.SpellFx.RING, Theme.PHYSICAL.core, 2f * size, 14, null, 0, theme);
         else eternia.vfx.SpellFx.spawn(level, p.position().add(0,1,0), eternia.vfx.SpellFx.SPHERE, rgb, .7f * size, 16, null, 0, theme.ordinal());
         level.playSound(null, p.blockPosition(), theme.sound, SoundSource.PLAYERS, .6f, 1.2f);
     }

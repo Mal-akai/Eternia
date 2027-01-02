@@ -45,6 +45,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import eternia.power.Vfx;
 
 /** The Xenari Age. No Mana is in any of it: solid light, the power of a sun, energy put to sleep, and a hole in space. */
 public final class Stars {
@@ -171,7 +172,7 @@ public final class Stars {
             double used = works.share(l, at, to, made);
             used += works.share(l, at, packs, made - used);
             works.saw(at, used);
-            if (l.getGameTime() % 40 < 20) SpellFx.spawn(l, Vec3.atCenterOf(at).add(0, .5, 0), SpellFx.PILLAR, 0xfff2b0, .5f + n * .02f, 45, new Vec3(0, 1, 0), 40);
+            if (l.getGameTime() % 40 < 20) SpellFx.spawn(l, Vec3.atCenterOf(at).add(0, .5, 0), SpellFx.PILLAR, 0xfff2b0, .5f + n * .02f, 45, new Vec3(0, 1, 0), 40, Vfx.Theme.LIGHT);
             return made;
         }
         /** Sends one mirror up. Returns what to say. */
@@ -279,7 +280,7 @@ public final class Stars {
         @Override String warning() { return "**Singularity Bomb.** {-Nothing within 32 blocks gets away on foot.}"; }
         @Override void go(ServerLevel l, BlockPos at) {
             HOLES.computeIfAbsent(l, k -> new ArrayList<>()).add(new Hole(at.immutable()));
-            SpellFx.spawn(l, Vec3.atCenterOf(at), SpellFx.SPHERE, 0x050308, 2.4f, LASTS, null, 0);
+            SpellFx.spawn(l, Vec3.atCenterOf(at), SpellFx.SPHERE, 0x050308, 2.4f, LASTS, null, 0, Vfx.Theme.GRAVITY);
             l.playSound(null, at, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.BLOCKS, 16, .5f);
         }
     }
@@ -319,7 +320,7 @@ public final class Stars {
         }
         if (h.age == 40) Neutrino.FADING.computeIfAbsent(l, k -> new ArrayList<>()).add(new Neutrino.Fade(h.at, l.getRandom().nextLong(), SIZE));
         if (h.age < LASTS) return true;
-        SpellFx.spawn(l, c, SpellFx.RING, 0xe9d8ff, (float) SHUT * 2, 20, new Vec3(0, 1, 0), 0);
+        SpellFx.spawn(l, c, SpellFx.RING, 0xe9d8ff, (float) SHUT * 2, 20, new Vec3(0, 1, 0), 0, Vfx.Theme.GRAVITY);
         l.playSound(null, h.at, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 12, .4f);
         for (var e : l.getEntitiesOfClass(LivingEntity.class, new AABB(h.at).inflate(SHUT), x -> x.isAlive() && !(x instanceof Player p && (p.isCreative() || p.isSpectator())))) {
             double d = e.position().distanceTo(c);

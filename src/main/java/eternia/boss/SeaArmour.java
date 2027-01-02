@@ -17,6 +17,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** Armour made from the bosses of water and ice: what a full set of each does. */
 final class SeaArmour {
@@ -113,7 +114,7 @@ final class SeaArmour {
             @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource s, float amount) { return s.is(DamageTypeTags.IS_FALL) ? 0 : p.isSprinting() ? amount * DANCE : amount; }
         });
         wear("beamer", "The light is on. You are home.", new BossArmour.Trick("Every 10 seconds, whoever strikes you by hand", "is dazzled: " + n("beamer", 4) + " damage, blind for 3 seconds.") {
-            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource s, float amount) { if (!(striker(p, s) instanceof LivingEntity e) || !ready(p, "dazzle", 200)) return amount; eternia.vfx.SpellFx.spawn(w, p.getEyePosition().add(0, .6, 0), eternia.vfx.SpellFx.FLASH, 0xffe488, 3, 10, null, 0); sound(p, p.position(), SoundEvents.BEACON_ACTIVATE, 1.4f, 1.8f); e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0), p); later(p, () -> SeaGear.hurt(p, e, n("beamer", 4), Element.LIGHT)); return amount; }
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource s, float amount) { if (!(striker(p, s) instanceof LivingEntity e) || !ready(p, "dazzle", 200)) return amount; eternia.vfx.SpellFx.spawn(w, p.getEyePosition().add(0, .6, 0), eternia.vfx.SpellFx.FLASH, 0xffe488, 3, 10, null, 0, Vfx.Theme.LIGHT); sound(p, p.position(), SoundEvents.BEACON_ACTIVATE, 1.4f, 1.8f); e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0), p); later(p, () -> SeaGear.hurt(p, e, n("beamer", 4), Element.LIGHT)); return amount; }
         });
         wear("aurora", "They take turns. They were asked to.", new BossArmour.Trick("Full hits take turns:", "green heals you by 2 hearts,", "purple does " + n("aurora", 3) + " more damage.") {
             @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { if (!full) return amount; boolean green = count(p, "turns", 1200) % 2 == 1; w.sendParticles(green ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.WITCH, foe.getX(), foe.getY(.6), foe.getZ(), 14, .4, .5, .4, .02); if (green) p.heal(4); return green ? amount : amount + n("aurora", 3); }

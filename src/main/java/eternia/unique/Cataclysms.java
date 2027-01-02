@@ -27,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Six Transcendents that act on the world itself (GOD/Noxys, 30 Dec 2026: "it would be cool if some of the transcendant
@@ -84,7 +85,7 @@ final class Cataclysms {
     }
     static void slow(LivingEntity e, int ticks, int amp) { Uniques.effect(e, MobEffects.SLOWNESS, ticks, amp); }
     static void chill(LivingEntity e, int ticks) { e.setTicksFrozen(Math.min(300, e.getTicksFrozen() + ticks)); }
-    static void fx(ServerPlayer p, Vec3 at, int kind, int rgb, double size, int life, double length) { SpellFx.spawn(p.level(), at, kind, rgb, (float) size, life, UP, (float) length); }
+    static void fx(ServerPlayer p, Vec3 at, int kind, int rgb, double size, int life, double length, eternia.power.Vfx.Theme element) { SpellFx.spawn(p.level(), at, kind, rgb, (float) size, life, UP, (float) length, element); }
     static void sound(ServerPlayer p, Vec3 at, SoundEvent what, float loud, float pitch) { p.level().playSound(null, BlockPos.containing(at), what, SoundSource.PLAYERS, loud, pitch); }
     /** The view of everyone near shakes, less with distance. */
     static void shake(ServerPlayer p, Vec3 at, double r, double strength, int ticks) {
@@ -119,7 +120,7 @@ final class Cataclysms {
     // ---- Meltdown: the volcano ----
 
     private static void vent(ServerPlayer p, Vec3 at, double damage) {
-        fx(p, at, SpellFx.PILLAR, LAVA, 1.7, 22, 11); fx(p, at, SpellFx.FRACTURE, 0xffc04a, 4, 26, 0); fx(p, at, SpellFx.FLAME, LAVA, 3.5, 24, 0);
+        fx(p, at, SpellFx.PILLAR, LAVA, 1.7, 22, 11, Vfx.Theme.FIRE); fx(p, at, SpellFx.FRACTURE, 0xffc04a, 4, 26, 0, Vfx.Theme.EARTH); fx(p, at, SpellFx.FLAME, LAVA, 3.5, 24, 0, Vfx.Theme.FIRE);
         p.level().sendParticles(ParticleTypes.LAVA, at.x, at.y + .5, at.z, 18, .8, .4, .8, 0);
         sound(p, at, SoundEvents.FIRECHARGE_USE, 1.2f, .5f); shake(p, at, 20, .8, 10);
         burst(p, at, 3.5, damage, Element.FIRE, e -> { e.igniteForSeconds(5); toss(e, 0, .7, 0); });
@@ -132,13 +133,13 @@ final class Cataclysms {
     private static boolean summer(ServerPlayer p, double power) {
         String no = Cataclysm.local(p, "a borrowed summer", 1.1f, -.3f, 48, 10);
         if (no != null) return Uniques.refuse(p, no);
-        fx(p, p.position(), SpellFx.RING, 0xffd060, 24, 30, 0);
+        fx(p, p.position(), SpellFx.RING, 0xffd060, 24, 30, 0, Vfx.Theme.EARTH);
         Laws.tell(p.level(), p.position(), 48, "It is summer here for ten minutes. Snow and ice will melt."); return true;
     }
     private static boolean floorIsLava(ServerPlayer p, double power) {
         var c = p.position();
-        repeat(p, 1, 10, 6, () -> { fx(p, c, SpellFx.FLAME, LAVA, 9, 14, 0); burst(p, c, 9, 4 * power, Element.FIRE, e -> { e.igniteForSeconds(3); if (e.onGround()) toss(e, 0, .45, 0); }); });
-        fx(p, c, SpellFx.FRACTURE, LAVA, 9, 62, 0); return true;
+        repeat(p, 1, 10, 6, () -> { fx(p, c, SpellFx.FLAME, LAVA, 9, 14, 0, Vfx.Theme.FIRE); burst(p, c, 9, 4 * power, Element.FIRE, e -> { e.igniteForSeconds(3); if (e.onGround()) toss(e, 0, .45, 0); }); });
+        fx(p, c, SpellFx.FRACTURE, LAVA, 9, 62, 0, Vfx.Theme.FIRE); return true;
     }
     private static boolean lavaLamp(ServerPlayer p, double power) {
         var c = p.position(); int n = 8;
@@ -154,7 +155,7 @@ final class Cataclysms {
     // ---- Thousand Fragments: the earthquake ----
 
     private static void quake(ServerPlayer p, Vec3 at, double r, double damage, double up) {
-        fx(p, at, SpellFx.FRACTURE, STONE, r, 28, 0); fx(p, at, SpellFx.RING, STONE, r, 16, 0);
+        fx(p, at, SpellFx.FRACTURE, STONE, r, 28, 0, Vfx.Theme.EARTH); fx(p, at, SpellFx.RING, STONE, r, 16, 0, Vfx.Theme.EARTH);
         sound(p, at, SoundEvents.GENERIC_EXPLODE.value(), 1.4f, .5f); shake(p, at, r * 3, 1.6, 20);
         burst(p, at, r, damage, Element.EARTH, e -> { if (e.onGround()) toss(e, 0, up, 0); });
     }
@@ -164,7 +165,7 @@ final class Cataclysms {
         for (int i = 1; i <= 8; i++) {
             Vec3 at = from.add(way.scale(i * 2.6));
             Laws.later(p, i * 2, () -> {
-                fx(p, at, SpellFx.FRACTURE, STONE, 2.8, 40, 0); shake(p, at, 16, 1, 8); sound(p, at, SoundEvents.DEEPSLATE_BREAK, 1.5f, .5f);
+                fx(p, at, SpellFx.FRACTURE, STONE, 2.8, 40, 0, Vfx.Theme.EARTH); shake(p, at, 16, 1, 8); sound(p, at, SoundEvents.DEEPSLATE_BREAK, 1.5f, .5f);
                 for (var e : Laws.around(p.level(), at, 2.6)) if (!Laws.friend(p, e) && hit.add(e.getUUID())) { blow(p, e, 15 * power, Element.EARTH); if (e.isAlive()) Uniques.effect(e, Status.BURDENED, Uniques.ticks(4, power), 0); }
             });
         }
@@ -174,7 +175,7 @@ final class Cataclysms {
     private static boolean wobble(ServerPlayer p, double power) {
         var all = Laws.foes(p, 14);
         if (all.isEmpty()) return Uniques.refuse(p, "Nobody here to knock over");
-        shake(p, p.position(), 24, 2.2, 60); fx(p, p.position(), SpellFx.WAVE, STONE, 14, 40, 0);
+        shake(p, p.position(), 24, 2.2, 60); fx(p, p.position(), SpellFx.WAVE, STONE, 14, 40, 0, Vfx.Theme.EARTH);
         for (var e : all) { blow(p, e, 6 * power, Element.EARTH); if (Uniques.boss(e)) slow(e, Uniques.ticks(4, power), 1); else Laws.hold(e, Uniques.ticks(2.5, power)); }
         return true;
     }
@@ -188,29 +189,29 @@ final class Cataclysms {
     private static boolean shoulder(ServerPlayer p, double power) {
         var t = Laws.foe(p, 24);
         if (t == null) return Uniques.refuse(p, "Look at the one who gets the cold shoulder");
-        fx(p, t.position(), SpellFx.FROST, FROST, 3, 30, 0); sound(p, t.position(), SoundEvents.GLASS_BREAK, 1.2f, .7f);
+        fx(p, t.position(), SpellFx.FROST, FROST, 3, 30, 0, Vfx.Theme.ICE); sound(p, t.position(), SoundEvents.GLASS_BREAK, 1.2f, .7f);
         blow(p, t, 14 * power, Element.ICE); chill(t, 200); slow(t, Uniques.ticks(5, power), 3); return true;
     }
     private static boolean snowGlobe(ServerPlayer p, double power) {
         String no = Cataclysm.local(p, "a borrowed winter", -1.3f, .3f, 48, 10);
         if (no != null) return Uniques.refuse(p, no);
-        fx(p, p.position(), SpellFx.DOME, FROST, 16, 40, 0);
+        fx(p, p.position(), SpellFx.DOME, FROST, 16, 40, 0, Vfx.Theme.ICE);
         Laws.tell(p.level(), p.position(), 48, "It is winter here for ten minutes. Water will freeze."); return true;
     }
     private static void hail(ServerPlayer p, double r, double damage) {
         var at = somewhere(p, r);
-        SpellFx.spawn(p.level(), at, SpellFx.RAIN_LANCE, FROST, .35f, 22, null, 16);
-        Laws.later(p, 6, () -> { sound(p, at, SoundEvents.GLASS_BREAK, .8f, 1.2f); fx(p, at, SpellFx.FROST, FROST, 2.2, 18, 0); burst(p, at, 2.4, damage, Element.ICE, e -> { chill(e, 80); slow(e, 60, 1); }); });
+        SpellFx.spawn(p.level(), at, SpellFx.RAIN_LANCE, FROST, .35f, 22, null, 16, Vfx.Theme.ICE);
+        Laws.later(p, 6, () -> { sound(p, at, SoundEvents.GLASS_BREAK, .8f, 1.2f); fx(p, at, SpellFx.FROST, FROST, 2.2, 18, 0, Vfx.Theme.ICE); burst(p, at, 2.4, damage, Element.ICE, e -> { chill(e, 80); slow(e, 60, 1); }); });
     }
     private static boolean hail(ServerPlayer p, double power) { repeat(p, 1, 5, 24, () -> hail(p, 14, 6 * power)); return true; }
     private static boolean freeze(ServerPlayer p, double power) {
         burst(p, p.position(), 12, 8 * power, Element.ICE, e -> { chill(e, 300); if (Uniques.boss(e)) slow(e, Uniques.ticks(4, power), 2); else Laws.hold(e, Uniques.ticks(3, power)); });
-        fx(p, p.position(), SpellFx.FROST, FROST, 12, 60, 0); fx(p, p.position(), SpellFx.RING, FROST, 12, 20, 0);
+        fx(p, p.position(), SpellFx.FROST, FROST, 12, 60, 0, Vfx.Theme.ICE); fx(p, p.position(), SpellFx.RING, FROST, 12, 20, 0, Vfx.Theme.ICE);
         for (var shot : Laws.shots(p.level(), p.position(), 12)) if (shot.getOwner() != p) Laws.drop(shot);
         p.clearFire(); return true;
     }
     private static boolean snowDay(ServerPlayer p, double power) {
-        fx(p, p.position(), SpellFx.DOME, FROST, 22, 60, 0); freeze(p, power * 1.5); repeat(p, 10, 5, 24, () -> hail(p, 18, 6 * power));
+        fx(p, p.position(), SpellFx.DOME, FROST, 22, 60, 0, Vfx.Theme.ICE); freeze(p, power * 1.5); repeat(p, 10, 5, 24, () -> hail(p, 18, 6 * power));
         return work(p, Cataclysm.season(p, Seasons.Season.WINTER), "Snow day. Winter has come early.");
     }
 
@@ -218,7 +219,7 @@ final class Cataclysms {
 
     private static boolean hairdryer(ServerPlayer p, double power) {
         Vec3 way = flat(p), at = p.position().add(way.scale(6));
-        SpellFx.spawn(p.level(), p.getEyePosition(), SpellFx.FAN, SKY, 12, 18, way, 12); sound(p, at, SoundEvents.BREEZE_WHIRL, 1.4f, .8f);
+        SpellFx.spawn(p.level(), p.getEyePosition(), SpellFx.FAN, SKY, 12, 18, way, 12, Vfx.Theme.WIND); sound(p, at, SoundEvents.BREEZE_WHIRL, 1.4f, .8f);
         for (var e : Laws.around(p.level(), p.position(), 12)) {
             if (Laws.friend(p, e) || e.position().subtract(p.position()).normalize().dot(way) < .5) continue;
             blow(p, e, 9 * power, Element.WIND); toss(e, way.x * 1.8, .5, way.z * 1.8);
@@ -247,7 +248,7 @@ final class Cataclysms {
     private static void bolt(ServerPlayer p, Vec3 at, double damage) {
         var b = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
         b.setVisualOnly(true); b.snapTo(at); p.level().addFreshEntity(b);
-        fx(p, at, SpellFx.RING, 0xbfe0ff, 3, 10, 0); shake(p, at, 20, .7, 8);
+        fx(p, at, SpellFx.RING, 0xbfe0ff, 3, 10, 0, Vfx.Theme.PHYSICAL); shake(p, at, 20, .7, 8);
         burst(p, at, 3, damage, Element.LIGHTNING, e -> {});
     }
     private static boolean bolts(ServerPlayer p, double power) {
@@ -277,27 +278,27 @@ final class Cataclysms {
             bag.setItem(free, held);
         }
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, Conjured.sword(p, edge(Packages.level(p)), 60));
-        fx(p, p.position(), SpellFx.PILLAR, STEEL, .8, 20, 24); sound(p, p.position(), SoundEvents.ANVIL_USE, .8f, 1.6f); return true;
+        fx(p, p.position(), SpellFx.PILLAR, STEEL, .8, 20, 24, Vfx.Theme.PHYSICAL); sound(p, p.position(), SoundEvents.ANVIL_USE, .8f, 1.6f); return true;
     }
     private static boolean strikeHot(ServerPlayer p, double power) {
         Crafts.heat(p, 10); p.clearFire();
-        fx(p, p.position(), SpellFx.AURA, 0xffa040, 2, 40, 0); sound(p, p.position(), SoundEvents.ANVIL_USE, 1, .8f);
+        fx(p, p.position(), SpellFx.AURA, 0xffa040, 2, 40, 0, Vfx.Theme.FIRE); sound(p, p.position(), SoundEvents.ANVIL_USE, 1, .8f);
         Uniques.say(p, "Begin a piece at the forge within 10 minutes: it is made as if you were 5 smith ranks higher"); return true;
     }
     private static void blade(ServerPlayer p, Vec3 at, double damage) {
-        SpellFx.spawn(p.level(), at, SpellFx.RAIN_LANCE, STEEL, .3f, 24, null, 18);
-        Laws.later(p, 6, () -> { sound(p, at, SoundEvents.ANVIL_LAND, .5f, 1.7f); fx(p, at, SpellFx.RING, STEEL, 2.4, 12, 0); burst(p, at, 2.2, damage, Element.NONE, e -> {}); });
+        SpellFx.spawn(p.level(), at, SpellFx.RAIN_LANCE, STEEL, .3f, 24, null, 18, Vfx.Theme.PHYSICAL);
+        Laws.later(p, 6, () -> { sound(p, at, SoundEvents.ANVIL_LAND, .5f, 1.7f); fx(p, at, SpellFx.RING, STEEL, 2.4, 12, 0, Vfx.Theme.PHYSICAL); burst(p, at, 2.2, damage, Element.NONE, e -> {}); });
     }
     private static boolean swords(ServerPlayer p, double power) { repeat(p, 1, 4, 10, () -> blade(p, somewhere(p, 14), 9 * power)); return true; }
     private static boolean jacket(ServerPlayer p, double power) {
         int t = Uniques.ticks(8, power);
-        for (var e : Laws.company(p, 8)) { Uniques.effect(e, MobEffects.RESISTANCE, t, e == p ? 1 : 0); Uniques.effect(e, MobEffects.FIRE_RESISTANCE, t, 0); fx(p, e.position(), SpellFx.WARD, STEEL, 1.6, 30, 0); }
+        for (var e : Laws.company(p, 8)) { Uniques.effect(e, MobEffects.RESISTANCE, t, e == p ? 1 : 0); Uniques.effect(e, MobEffects.FIRE_RESISTANCE, t, 0); fx(p, e.position(), SpellFx.WARD, STEEL, 1.6, 30, 0, Vfx.Theme.PHYSICAL); }
         return true;
     }
     private static void meteor(ServerPlayer p, Vec3 at, double r, double damage) {
-        fx(p, at, SpellFx.METEOR, 0xfff0a8, r * 1.4, 30, 0);
+        fx(p, at, SpellFx.METEOR, 0xfff0a8, r * 1.4, 30, 0, Vfx.Theme.FIRE);
         Laws.later(p, 14, () -> {
-            fx(p, at, SpellFx.FLASH, 0xffffff, r, 8, 0); fx(p, at, SpellFx.PILLAR, 0xffe9a0, r * .5, 16, 20); fx(p, at, SpellFx.FRACTURE, LAVA, r * 1.3, 26, 0);
+            fx(p, at, SpellFx.FLASH, 0xffffff, r, 8, 0, Vfx.Theme.FIRE); fx(p, at, SpellFx.PILLAR, 0xffe9a0, r * .5, 16, 20, Vfx.Theme.FIRE); fx(p, at, SpellFx.FRACTURE, LAVA, r * 1.3, 26, 0, Vfx.Theme.FIRE);
             sound(p, at, SoundEvents.GENERIC_EXPLODE.value(), 1.6f, .7f); shake(p, at, 32, 1.4, 12);
             burst(p, at, r, damage, Element.FIRE, e -> { e.igniteForSeconds(4); away(e, at, .7, .5); });
         });
@@ -311,7 +312,7 @@ final class Cataclysms {
 
     private static boolean snack(ServerPlayer p, double power) {
         for (var e : Laws.company(p, 10)) {
-            e.heal((float) (7 * power)); fx(p, e.position(), SpellFx.MEND, LEAF, 1.6, 26, 0);
+            e.heal((float) (7 * power)); fx(p, e.position(), SpellFx.MEND, LEAF, 1.6, 26, 0, Vfx.Theme.HEALING);
             if (e instanceof ServerPlayer o) o.getFoodData().eat(5, .8f);
         }
         return true;
@@ -319,12 +320,12 @@ final class Cataclysms {
     private static boolean thumb(ServerPlayer p, double power) {
         int n = p.mayBuild() ? Cataclysm.grow(p, 9, (int) Math.round(24 * power)) : 0;
         if (n == 0) return Uniques.refuse(p, "Nothing here that can still grow");
-        fx(p, p.position(), SpellFx.FIELD, LEAF, 9, 40, 0); Uniques.say(p, n + (n == 1 ? " plant grows" : " plants grow")); return true;
+        fx(p, p.position(), SpellFx.FIELD, LEAF, 9, 40, 0, Vfx.Theme.HEALING); Uniques.say(p, n + (n == 1 ? " plant grows" : " plants grow")); return true;
     }
     private static boolean springHere(ServerPlayer p, double power) {
         String no = Cataclysm.local(p, "a borrowed spring", .15f, .6f, 48, 10);
         if (no != null) return Uniques.refuse(p, no);
-        fx(p, p.position(), SpellFx.RING, LEAF, 24, 30, 0); Cataclysm.bloom(p);
+        fx(p, p.position(), SpellFx.RING, LEAF, 24, 30, 0, Vfx.Theme.HEALING); Cataclysm.bloom(p);
         Laws.tell(p.level(), p.position(), 48, "It is spring here for ten minutes. The soil drinks and everything grows."); return true;
     }
     private static boolean roots(ServerPlayer p, double power) {
@@ -333,7 +334,7 @@ final class Cataclysms {
         double taken = 0;
         for (var e : all) {
             float was = e.getHealth(); blow(p, e, 7 * power, Element.EARTH); taken += Math.max(0, was - e.getHealth());
-            fx(p, e.position(), SpellFx.BIND, LEAF, 1.8, 50, 0);
+            fx(p, e.position(), SpellFx.BIND, LEAF, 1.8, 50, 0, Vfx.Theme.HEALING);
             if (Uniques.boss(e)) slow(e, Uniques.ticks(4, power), 1); else Laws.hold(e, Uniques.ticks(3, power));
         }
         var mine = Laws.company(p, 12).stream().filter(e -> !all.contains(e)).toList();   // nobody who just paid for it
@@ -344,9 +345,9 @@ final class Cataclysms {
         for (var e : Laws.company(p, 20)) {
             e.heal((float) (e.getMaxHealth() * Math.min(1, .6 * power)));
             for (var x : List.of(MobEffects.POISON, MobEffects.WITHER, MobEffects.WEAKNESS, MobEffects.SLOWNESS, MobEffects.HUNGER)) e.removeEffect(x);
-            fx(p, e.position(), SpellFx.MEND, LEAF, 2, 40, 0);
+            fx(p, e.position(), SpellFx.MEND, LEAF, 2, 40, 0, Vfx.Theme.HEALING);
         }
-        fx(p, p.position(), SpellFx.PILLAR, LEAF, 3, 50, 40); fx(p, p.position(), SpellFx.RING, LEAF, 20, 40, 0);
+        fx(p, p.position(), SpellFx.PILLAR, LEAF, 3, 50, 40, Vfx.Theme.HEALING); fx(p, p.position(), SpellFx.RING, LEAF, 20, 40, 0, Vfx.Theme.HEALING);
         if (p.mayBuild()) { Cataclysm.grow(p, 14, 64); for (int i = 0; i < 3; i++) Cataclysm.bloom(p); }
         return work(p, Cataclysm.season(p, Seasons.Season.SPRING), "Spring break. The world turns green.");
     }

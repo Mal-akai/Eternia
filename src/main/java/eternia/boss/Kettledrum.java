@@ -18,6 +18,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * An ape that plays the storm. What no other beast does: it tells you its attack in music first. It drums a short tune, and
@@ -53,7 +54,7 @@ public final class Kettledrum extends Boss {
     }
     private void beat(ServerLevel w, int i, boolean real) {
         begin(i % 2 == 0 ? BEAT_L : BEAT_R); playSound(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 4, i % 2 == 0 ? .6f : .8f); playSound(SoundEvents.LIGHTNING_BOLT_IMPACT, .6f, 1.6f);
-        Vec3 at = position().add(0, getBbHeight() * .5, 0).add(look().scale(1.2)); SpellFx.spawn(w, at, SpellFx.RING, 0x9fe8ff, real ? 3 : 1.6f, 8, null, 0);
+        Vec3 at = position().add(0, getBbHeight() * .5, 0).add(look().scale(1.2)); SpellFx.spawn(w, at, SpellFx.RING, 0x9fe8ff, real ? 3 : 1.6f, 8, null, 0, Vfx.Theme.SOUND);
         if (real) { ring(position(), .5, 14, .9, ParticleTypes.ELECTRIC_SPARK); shake(w, 0, 0); playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, .5f, 1.4f); }
     }
     private void verdict(ServerLevel w) {

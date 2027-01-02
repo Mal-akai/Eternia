@@ -21,6 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * An executioner who keeps to the minute. What no other beast does: you set the pace. Sand runs in his chest, every blow costs
@@ -84,7 +85,7 @@ public final class Deadline extends Boss {
             if (k < FALLS && k % 2 == 0) for (int i = 0; i < 12; i++) { double a = random.nextDouble() * Math.PI * 2, r = REACH * (1 - k / 90.); w.sendParticles(ParticleTypes.SOUL, getX() + Math.cos(a) * r, getY() + .3, getZ() + Math.sin(a) * r, 1, 0, .2, 0, .01); }
             if (k == FALLS) {
                 int n = 0; for (LivingEntity e : foes(w, REACH + 1)) if (e.position().subtract(position()).horizontalDistance() < REACH && Math.abs(e.getY() - getY()) < 6 && crush(w, e, 3.4, 1.4)) n++;
-                SpellFx.spawn(w, position(), SpellFx.RING, 0xffd060, (float) REACH, 16, null, 0); SpellFx.spawn(w, position(), SpellFx.PILLAR, 0xffd060, 2, 18, null, 10); dust(w, position(), 200, 4); w.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1, getZ(), 3, 2, .3, 2, 0); playSound(SoundEvents.GENERIC_EXPLODE.value(), 4, .5f); shake(w, 3, 0xffe0a0);
+                SpellFx.spawn(w, position(), SpellFx.RING, 0xffd060, (float) REACH, 16, null, 0, Vfx.Theme.EARTH); SpellFx.spawn(w, position(), SpellFx.PILLAR, 0xffd060, 2, 18, null, 10, Vfx.Theme.EARTH); dust(w, position(), 200, 4); w.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 1, getZ(), 3, 2, .3, 2, 0); playSound(SoundEvents.GENERIC_EXPLODE.value(), 4, .5f); shake(w, 3, 0xffe0a0);
                 left = share() < .5 ? TIME * 3 / 4 : TIME; if (n == 0) later(1, () -> stun(100)); else heal(getMaxHealth() * .04f);
             }
         }

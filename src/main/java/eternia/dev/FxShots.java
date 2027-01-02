@@ -24,6 +24,7 @@ final class FxShots {
     private static void fx(ServerLevel l, Vec3 at, int kind, Vfx.Theme th, double heat, float size, int life, Vec3 dir, float length) {
         SpellFx.spawn(l, at, kind, Vfx.shade(th, heat), size, life, dir, length, th.ordinal());
     }
+    private static void raw(ServerLevel l, Vec3 at, int kind, int rgb, float size, int life, Vec3 dir, float length, Vfx.Theme th) { SpellFx.spawn(l, at, kind, rgb, size, life, dir, length, th); }
     private static Shot line(String name, int kind, Vfx.Theme th, double heat, float width, int life) {
         return new Shot(name, (l, at) -> { fx(l, at.add(-6, 0, 0), SpellFx.CIRCLE, th, heat, 1.55f, 20, null, 0); fx(l, at.add(-6, 1.3, 0), kind, th, heat, width, life, new Vec3(1, 0, 0), 11); });
     }
@@ -44,6 +45,15 @@ final class FxShots {
         new Shot("strike", (l, at) -> fx(l, at.add(0, 1, 0), SpellFx.STRIKE, Vfx.Theme.PHYSICAL, .3, .8f, 10, new Vec3(1, 0, 0), 0)),
         area("ice-ward", SpellFx.WARD, Vfx.Theme.ICE, .3, 1.3f), area("healing", SpellFx.MEND, Vfx.Theme.HEALING, .3, 1.2f), area("aura", SpellFx.AURA, Vfx.Theme.ACID, .3, 1),
         new Shot("flash-pillar", (l, at) -> { fx(l, at, SpellFx.PILLAR, Vfx.Theme.LIGHTNING, .7, .5f, 18, null, 12); fx(l, at.add(0, 1, 0), SpellFx.FLASH, Vfx.Theme.LIGHTNING, .7, 2, 14, null, 0); fx(l, at, SpellFx.RING, Vfx.Theme.LIGHTNING, .7, 5, 18, null, 0); }),
+        new Shot("x-fountain", (l, at) -> { raw(l, at, SpellFx.FIELD, 0x7fd8ff, 6, 40, null, 0, Vfx.Theme.WATER); raw(l, at, SpellFx.PILLAR, 0x7fd8ff, .7f, 40, null, 4, Vfx.Theme.WATER); }),
+        new Shot("x-light", (l, at) -> raw(l, at.add(-6, 1.3, 0), SpellFx.BEAM, 0xfff0a0, .3f, 20, new Vec3(1, 0, 0), 12, Vfx.Theme.LIGHT)),
+        new Shot("x-string", (l, at) -> { for (int i = -1; i < 2; i++) raw(l, at.add(-6, 2.6 + i * .5, i), SpellFx.CORD, 0xf0e0b8, .14f, 20, new Vec3(1, -.12, 0), 8, Vfx.Theme.PHYSICAL); }),
+        new Shot("x-warning", (l, at) -> { raw(l, at.add(-3, .1, 0), SpellFx.ZONE, 0xffb84a, 2.5f, 20, null, 0, Vfx.Theme.PHYSICAL); raw(l, at.add(1, .3, -3), SpellFx.PATH, 0xffb84a, .3f, 20, new Vec3(.4, 0, 1), 8, Vfx.Theme.PHYSICAL); }),
+        new Shot("x-spring", (l, at) -> raw(l, at, SpellFx.PILLAR, 0x9be36b, 1.5f, 40, null, 20, Vfx.Theme.HEALING)),
+        new Shot("x-blades", (l, at) -> { for (int i = -2; i < 3; i++) raw(l, at.add(i * 2, 0, i % 2), SpellFx.RAIN_LANCE, 0x7feaf2, .3f, 24, null, 18, Vfx.Theme.PHYSICAL); }),
+        new Shot("x-party", (l, at) -> eternia.fun.Fun.confetti(l, at.add(0, 1, 4), 150)),
+        new Shot("x-gift", (l, at) -> { var g = eternia.fun.Fun.PRESENT.get().create(l, net.minecraft.world.entity.EntitySpawnReason.EVENT); g.snapTo(at.x - 1, at.y + .2, at.z + 5, 0, 0); l.addFreshEntity(g); raw(l, at.add(-1, 0, 5), SpellFx.GIFT, 0xffd75e, 1.5f, 30, null, 0, Vfx.Theme.LIGHT); }),
+        new Shot("x-pillars", (l, at) -> { var of = new Vfx.Theme[]{Vfx.Theme.FIRE, Vfx.Theme.LIGHT, Vfx.Theme.WATER, Vfx.Theme.WIND, Vfx.Theme.EARTH, Vfx.Theme.LIGHTNING}; for (int i = 0; i < of.length; i++) fx(l, at.add(i * 2.4 - 6, 0, -1), SpellFx.PILLAR, of[i], .3, .7f, 24, null, 6); }),
         new Shot("sphere", (l, at) -> fx(l, at.add(0, 1.2, 0), SpellFx.SPHERE, Vfx.Theme.FIRE, .7, 1.6f, 18, null, 0)));
 
     private static final boolean OWN = Boolean.getBoolean("eternia.smoke.fx.own");   // cast by the camera itself

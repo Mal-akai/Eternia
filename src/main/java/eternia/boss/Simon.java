@@ -64,7 +64,7 @@ public final class Simon extends Islander {
         halt();
         if (m == SAYS) {
             if (t != null) face(t.position(), 20);
-            if (k == 1) { did.clear(); was.clear(); state(order.ordinal() + 1); playSound(SoundEvents.VILLAGER_NO, 3, .5f); playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 3, .6f + order.ordinal() * .2f); SpellFx.spawn(w, position().add(0, 5, 0), SpellFx.FLASH, order.color, 2.4f, 16, null, 0); for (LivingEntity e : foes(w, 24)) if (e instanceof ServerPlayer p) DeepGear.tell(p, (meant ? "Simon says: " : "") + "**" + order.word + "!**"); }
+            if (k == 1) { did.clear(); was.clear(); state(order.ordinal() + 1); playSound(SoundEvents.VILLAGER_NO, 3, .5f); playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 3, .6f + order.ordinal() * .2f); SpellFx.spawn(w, position().add(0, 5, 0), SpellFx.FLASH, order.color, 2.4f, 16, null, 0, eternia.power.Vfx.Theme.LIGHT); for (LivingEntity e : foes(w, 24)) if (e instanceof ServerPlayer p) DeepGear.tell(p, (meant ? "Simon says: " : "") + "**" + order.word + "!**"); }
             if (k >= FROM && k < UNTIL) for (LivingEntity e : foes(w, 24)) {
                 Vec3 before = was.putIfAbsent(e.getUUID(), e.position());
                 if (!e.onGround() && e.getY() > floor(w, e.position()) + .3) did(e.getUUID(), Order.JUMP); if (e.isCrouching()) did(e.getUUID(), Order.CROUCH);
@@ -82,7 +82,7 @@ public final class Simon extends Islander {
             if (k == 17) { strike(w, position(), 4.6, 1.6, .9); ring(position(), .42, 12, .9, ParticleTypes.WITCH); dust(w, position(), 160, 2.5); playSound(SoundEvents.GENERIC_EXPLODE.value(), 2, .6f); shake(w, 2, 0xf0d0ff); }
         } else if (m == SPARKS) {
             if (t != null) face(t.position(), 12);
-            if (k >= 6 && k <= 26 && k % 5 == 1 && t != null) { Vec3 at = new Vec3(t.getX(), floor(w, t.position()), t.getZ()); int c = Order.values()[(k / 5 - 1) % 5].color; mark(w, at, 1.8, 11); later(11, () -> { strike(w, at, 1.8, 1, .4); SpellFx.spawn(w, at, SpellFx.PILLAR, c, 1, 9, null, 4); playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 3, .6f); }); }
+            if (k >= 6 && k <= 26 && k % 5 == 1 && t != null) { Vec3 at = new Vec3(t.getX(), floor(w, t.position()), t.getZ()); int c = Order.values()[(k / 5 - 1) % 5].color; mark(w, at, 1.8, 11); later(11, () -> { strike(w, at, 1.8, 1, .4); SpellFx.spawn(w, at, SpellFx.PILLAR, c, 1, 9, null, 4, eternia.power.Vfx.Theme.SOUND); playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 3, .6f); }); }
         } else if (m == SPIN) {
             if (k == 3) mark(w, position(), 5.4, 12);
             if (k >= 12 && k <= 32 && k % 10 == 2) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 3, .5f); for (LivingEntity e : foes(w, 8)) if (e.position().subtract(position()).horizontalDistance() < 5.4 && Math.abs(e.getY() - getY()) < 4) hit(w, e, .8, 1.2); }

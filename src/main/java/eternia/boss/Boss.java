@@ -44,6 +44,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+import eternia.power.Vfx;
 
 /**
  * What every boss shares (docs/BOSSES.md, "Making a boss"): it is calm until someone hits it, remembers who fights, gets
@@ -158,7 +159,7 @@ public abstract class Boss extends Monster implements Animated {
     /** Knocks it down: it stops whatever it does, and blows do {@link #soft} times as much. The bar says so. */
     public void stun(int ticks) {
         if (isDeadOrDying() || !(level() instanceof ServerLevel w)) return;
-        calm(); begin(STUNNED, ticks); shake(w, 2, 0xffe0c0); SpellFx.spawn(w, position().add(0, getBbHeight() * .6, 0), SpellFx.FLASH, 0xffe9a8, getBbWidth(), 10, null, 0);
+        calm(); begin(STUNNED, ticks); shake(w, 2, 0xffe0c0); SpellFx.spawn(w, position().add(0, getBbHeight() * .6, 0), SpellFx.FLASH, 0xffe9a8, getBbWidth(), 10, null, 0, Vfx.Theme.LIGHT);
     }
     protected final int state() { return entityData.get(STATE); }
     protected final void state(int v) { entityData.set(STATE, v); }
@@ -370,9 +371,9 @@ public abstract class Boss extends Monster implements Animated {
         return out;
     }
     /** A circle on the floor: something lands there in {@code lead} ticks. */
-    protected final void mark(ServerLevel w, Vec3 at, double r, int lead) { SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, spec.color, (float) r, lead, null, 0); }
+    protected final void mark(ServerLevel w, Vec3 at, double r, int lead) { SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, spec.color, (float) r, lead, null, 0, Vfx.Theme.PHYSICAL); }
     /** A line on the floor, the same way. */
-    protected final void line(ServerLevel w, Vec3 from, Vec3 dir, double length, int lead) { SpellFx.spawn(w, from.add(0, .3, 0), SpellFx.BEAM, spec.color, .3f, lead, dir, (float) length); }
+    protected final void line(ServerLevel w, Vec3 from, Vec3 dir, double length, int lead) { SpellFx.spawn(w, from.add(0, .3, 0), SpellFx.PATH, spec.color, .3f, lead, dir, (float) length, Vfx.Theme.PHYSICAL); }
     /** Something falls into a marked circle and hits whoever still stands there; {@code onto} also runs there. */
     protected final void lob(ServerLevel w, Vec3 at, double r, int lead, double times, ParticleOptions look, java.util.function.Consumer<Vec3> onto) {
         mark(w, at, r, lead);

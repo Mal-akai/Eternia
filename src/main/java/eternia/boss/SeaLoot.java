@@ -34,6 +34,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import eternia.power.Vfx;
 
 /** What the third five bosses of water and ice leave behind does. */
 @EventBusSubscriber(modid = "eternia")
@@ -61,7 +62,7 @@ final class SeaLoot {
         Vec3 at = aim(p, 20); sound(p, p.position(), SoundEvents.SPLASH_POTION_THROW, 1, .7f);
         go(p, k -> {
             if (k < 8) return true;
-            if (k == 8) { sound(p, at, SoundEvents.PUFFER_FISH_STING, 1.6f, .7f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, 0xffc040, 3, 100, null, 0); }
+            if (k == 8) { sound(p, at, SoundEvents.PUFFER_FISH_STING, 1.6f, .7f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, 0xffc040, 3, 100, null, 0, Vfx.Theme.PHYSICAL); }
             if (k % 4 == 0) w.sendParticles(ParticleTypes.CRIT, at.x, at.y + .2, at.z, 10, 1.4, .05, 1.4, .02);
             if (k % 20 == 8) for (LivingEntity e : foes(p, at, 3)) { hurt(p, e, 3, Element.WATER); e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1)); }
             return k < 108;
@@ -72,7 +73,7 @@ final class SeaLoot {
     // ---- Atoll -------------------------------------------------------------------------------------------------
     /** Everybody else takes it easy for a while. */
     static boolean islandTime(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 at = p.position(); sound(p, at, SoundEvents.NOTE_BLOCK_XYLOPHONE.value(), 1.5f, .8f); sound(p, at, SoundEvents.NOTE_BLOCK_GUITAR.value(), 1.5f, .8f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, 0xffe090, 9, 40, null, 0);
+        Vec3 at = p.position(); sound(p, at, SoundEvents.NOTE_BLOCK_XYLOPHONE.value(), 1.5f, .8f); sound(p, at, SoundEvents.NOTE_BLOCK_GUITAR.value(), 1.5f, .8f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, 0xffe090, 9, 40, null, 0, Vfx.Theme.SOUND);
         for (LivingEntity e : foes(p, at, 9)) { e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 2)); e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0)); w.sendParticles(ParticleTypes.NOTE, e.getX(), e.getY(1.1), e.getZ(), 5, .3, .1, .3, 1); }
         p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1)); return true;
     }
@@ -130,7 +131,7 @@ final class SeaLoot {
     // ---- Plie --------------------------------------------------------------------------------------------------
     static final int SHOW = 200; static final double STAGE = 4;
     static boolean spotlight(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 at = aim(p, 16); sound(p, at, SoundEvents.BEACON_ACTIVATE, 1.2f, 1.6f); SpellFx.spawn(w, at.add(0, .12, 0), SpellFx.CIRCLE, 0xffe9a0, (float) STAGE, SHOW, null, 0);
+        Vec3 at = aim(p, 16); sound(p, at, SoundEvents.BEACON_ACTIVATE, 1.2f, 1.6f); SpellFx.spawn(w, at.add(0, .12, 0), SpellFx.ZONE, 0xffe9a0, (float) STAGE, SHOW, null, 0, Vfx.Theme.LIGHT);
         go(p, k -> {
             if (k % 3 == 0) for (int i = 0; i < 8; i++) { double a = (i + k * .02) * Math.PI / 4; w.sendParticles(ParticleTypes.END_ROD, at.x + Math.cos(a) * STAGE, at.y + .2 + w.getRandom().nextDouble() * 2.5, at.z + Math.sin(a) * STAGE, 1, 0, 0, 0, 0); }
             if (k % 10 == 0) for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at, at).inflate(STAGE, 3, STAGE), e -> e.position().subtract(at).horizontalDistance() < STAGE)) {

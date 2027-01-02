@@ -44,6 +44,7 @@ import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import eternia.power.Vfx;
 
 /** Mythical beasts: registration, their items and the operator commands. Rules shared by all of them: {@link MythicalBeast}. */
 public final class Mythical {
@@ -224,7 +225,7 @@ public final class Mythical {
                 && !(e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(p)) && !(e instanceof Player other && !p.canHarmPlayer(other))))
             if (MythicalBeast.gap(e.getBoundingBox(), from.add(up), end.add(up)) < 1) { var source = w.damageSources().indirectMagic(p, p); Hit.of(source).element(Element.LIGHTNING); e.hurtServer(w, source, eternia.progress.Might.later(p, e, SURGE)); }
         p.stopRiding(); p.teleportTo(to.x, to.y, to.z); p.resetFallDistance();
-        SpellFx.spawn(w, from.add(up), SpellFx.ARC, Ohmen.HEAT[1], 1.2f, 12, to.subtract(from), (float) to.distanceTo(from));
+        SpellFx.spawn(w, from.add(up), SpellFx.ARC, Ohmen.HEAT[1], 1.2f, 12, to.subtract(from), (float) to.distanceTo(from), Vfx.Theme.LIGHTNING);
         w.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1.2f, 1.4f);
         return true;
     }

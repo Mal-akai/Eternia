@@ -43,6 +43,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import eternia.power.Vfx;
 
 /** What the things left by the bosses of the deep do. Their names, texts and waits are in {@link DeepBosses}. PROVISIONAL BALANCE. */
 final class DeepGear {
@@ -130,7 +131,7 @@ final class DeepGear {
     }
     /** Boo Horn: everything near jumps out of its skin. */
     static boolean boo(ServerPlayer p, ServerLevel w, ItemStack stack) {
-        sound(w, p, SoundEvents.ENDER_DRAGON_GROWL, 1, 1.6f); SpellFx.spawn(w, p.position().add(0, .2, 0), SpellFx.RING, 0x9ffff0, 8, 12, null, 0);
+        sound(w, p, SoundEvents.ENDER_DRAGON_GROWL, 1, 1.6f); SpellFx.spawn(w, p.position().add(0, .2, 0), SpellFx.RING, 0x9ffff0, 8, 12, null, 0, Vfx.Theme.SOUND);
         for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8), e -> enemy(p, e) && !(e instanceof Boss) && !(e instanceof Rentfree))) {
             Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1); Boss.shove(e, (away.lengthSqr() < .01 ? p.getLookAngle() : away.normalize()).scale(e instanceof Player ? .7 : 1.1).add(0, .35, 0));
             e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 2, false, true), p); if (e instanceof Mob m) { m.setTarget(null); m.getNavigation().stop(); }
@@ -154,7 +155,7 @@ final class DeepGear {
     /** Bottled Temper: everything you took, all at once, for everyone around you. */
     static boolean uncork(ServerPlayer p, ServerLevel w, ItemStack stack) {
         float held = temper(stack); if (held < 5) { tell(p, "It is not angry enough yet. Get hit a little."); return false; }
-        temper(stack, 0); SpellFx.spawn(w, p.position().add(0, .2, 0), SpellFx.RING, 0xff8a1c, 6, 12, null, 0); SpellFx.spawn(w, p.position(), SpellFx.PILLAR, 0xffb040, 1.4f, 10, null, 4); w.sendParticles(ParticleTypes.LAVA, p.getX(), p.getY() + 1, p.getZ(), 40, 2, .5, 2, 0); sound(w, p, SoundEvents.GENERIC_EXPLODE.value(), 1.4f, .9f);
+        temper(stack, 0); SpellFx.spawn(w, p.position().add(0, .2, 0), SpellFx.RING, 0xff8a1c, 6, 12, null, 0, Vfx.Theme.FIRE); SpellFx.spawn(w, p.position(), SpellFx.PILLAR, 0xffb040, 1.4f, 10, null, 4, Vfx.Theme.FIRE); w.sendParticles(ParticleTypes.LAVA, p.getX(), p.getY() + 1, p.getZ(), 40, 2, .5, 2, 0); sound(w, p, SoundEvents.GENERIC_EXPLODE.value(), 1.4f, .9f);
         for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(6), e -> enemy(p, e) && e.distanceToSqr(p) < 42)) if (extra(p, w, e, held, Element.FIRE)) { e.igniteForSeconds(3); Vec3 away = e.position().subtract(p.position()).multiply(1, 0, 1); if (away.lengthSqr() > .01) Boss.shove(e, away.normalize().scale(.9).add(0, .3, 0)); }
         return true;
     }
@@ -163,7 +164,7 @@ final class DeepGear {
     static void boil(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
         if (!full) return; int[] b = BOIL.computeIfAbsent(p.getUUID(), x -> new int[2]); b[0] = clock - b[1] > 80 ? 1 : b[0] + 1; b[1] = clock;
         w.sendParticles(ParticleTypes.FLAME, foe.getX(), foe.getY() + 1, foe.getZ(), b[0] * 2, .3, .4, .3, .02); if (b[0] < BOILS) return;
-        b[0] = 0; SpellFx.spawn(w, foe.position().add(0, .2, 0), SpellFx.RING, 0xff8a1c, 3, 10, null, 0); w.sendParticles(ParticleTypes.LAVA, foe.getX(), foe.getY() + 1, foe.getZ(), 20, .6, .4, .6, 0); sound(w, foe, SoundEvents.GENERIC_EXPLODE.value(), .8f, 1.3f);
+        b[0] = 0; SpellFx.spawn(w, foe.position().add(0, .2, 0), SpellFx.RING, 0xff8a1c, 3, 10, null, 0, Vfx.Theme.FIRE); w.sendParticles(ParticleTypes.LAVA, foe.getX(), foe.getY() + 1, foe.getZ(), 20, .6, .4, .6, 0); sound(w, foe, SoundEvents.GENERIC_EXPLODE.value(), .8f, 1.3f);
         for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, foe.getBoundingBox().inflate(2.5), e -> e == foe || enemy(p, e))) if (extra(p, w, e, DeepestGear.part(p, 1), Element.FIRE)) e.igniteForSeconds(3);
     }
 

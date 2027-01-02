@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A whirlwind of good family. What no other beast does: when he lets himself go, the whole field is in the storm but for his
@@ -63,7 +64,7 @@ public final class Gustav extends Boss {
         if (k == 1) { hurt = seen = false; way = random.nextDouble() * Math.PI * 2; eye = position(); playSound(SoundEvents.BREEZE_INHALE, 4, .5f); }
         // The eye starts at his feet and then goes for a walk round him.
         if (k > BLOWS - 10 && k < CALM) { way += .024 + .01 * Math.sin(k * .1); double r = Math.min(5, (k - BLOWS + 10) * .11); Vec3 q = position().add(Math.cos(way) * r, 0, Math.sin(way) * r); eye = new Vec3(q.x, floor(w, q), q.z); }
-        if (k < CALM && k % 4 == 1) SpellFx.spawn(w, eye.add(0, .12, 0), SpellFx.RING, 0xa8f0ff, (float) WIDE, 6, null, 0);
+        if (k < CALM && k % 4 == 1) SpellFx.spawn(w, eye.add(0, .12, 0), SpellFx.RING, 0xa8f0ff, (float) WIDE, 6, null, 0, Vfx.Theme.WIND);
         if (k < CALM && k % 2 == 0) for (int i = 0; i < 10; i++) { double a = i * Math.PI / 5 + k * .08; w.sendParticles(ParticleTypes.END_ROD, eye.x + Math.cos(a) * WIDE, eye.y + .2, eye.z + Math.sin(a) * WIDE, 1, 0, .05, 0, 0); }
         if (k == BLOWS) { playSound(SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 4, .5f); shake(w, 2, 0xd0d8dc); }
         if (k < BLOWS || k >= CALM) { if (k == CALM && seen && !hurt) { clock = tickCount + NEXT; stun(110); } return; }
