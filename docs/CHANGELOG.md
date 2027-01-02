@@ -1,3 +1,11 @@
+# The top of the ladder: a pyramid in a pinstripe suit and the king of every storm, levels 96 and 100 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot from each. Names, numbers and looks are Claude's, not confirmed by GOD. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Pyramid Schemer** (level 96, near ruins by day). He recruits, and his recruits grow. **Knock them over, biggest first.**
+- **Rain Supreme** (level 100, on land in a thunderstorm). **The strongest boss in the game.** He gives you a thundercloud of your own. **Lead its lightning to his copper rods.**
+- **12 new items** and **two more sets of armour**, 8 pieces.
+
 # A candle giant, a marble judge and a balloon that thinks it is a jester, levels 84 to 92 — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).

@@ -38,7 +38,7 @@ final class HighTest {
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
         boolean ok = true;
         try {
-            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> knightmare(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> wrapstar(w, at), () -> vangecko(w, at), () -> ursa(w, at), () -> paige(w, at), () -> mary(w, at), () -> hare(w, at), () -> wax(w, at), () -> statue(w, at), () -> buffoon(w, at), () -> sets(w, at), () -> gear(w, at))) {
+            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> knightmare(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> wrapstar(w, at), () -> vangecko(w, at), () -> ursa(w, at), () -> paige(w, at), () -> mary(w, at), () -> hare(w, at), () -> wax(w, at), () -> statue(w, at), () -> buffoon(w, at), () -> schemer(w, at), () -> supreme(w, at), () -> sets(w, at), () -> gear(w, at))) {
                 try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
                 clear(w, at);
             }
@@ -322,6 +322,31 @@ final class HighTest {
         }
         String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.RISE::get); return "Buffoon" + s;
     }
+    private static String schemer(ServerLevel w, BlockPos at) {
+        PyramidSchemer b = start(w, at, HighBosses.SCHEMER, PyramidSchemer.class); LivingEntity foe = dummy(w, at, 5); blow(w, b, foe, 5);
+        // Nobody knocks them over, then the biggest first at a running player's pace.
+        for (boolean knocks : new boolean[]{false, true}) {
+            check(until(b, foe, 1500, () -> b.now().id().equals("pitch")) > 0, "no pitch"); near(foe, b.position().add(0, 0, 3)); foe.setHealth(1000); boolean[] down = {false}; int[] n = {0, 0}; Vec3[] was = {foe.position()};
+            until(b, foe, 350, () -> {
+                if (b.stunned()) return down[0] = true; if (!b.now().id().equals("pitch")) return true; if (++n[0] < 24) return false; int big = -1; for (int i = 0; i < PyramidSchemer.RECRUITS; i++) if (b.recruit(i) != null) { n[1] = Math.max(n[1], b.steps(i)); if (big < 0 || b.steps(i) > b.steps(big)) big = i; }
+                if (!knocks || big < 0) return false; Vec3 d = b.recruit(big).position().subtract(was[0]); if (d.length() > 1.8) { was[0] = was[0].add(d.normalize().scale(.24)); near(foe, was[0]); } else tap(w, b.recruit(big), foe); return false; });
+            check(down[0] == knocks, "knocked over " + knocks + ", stunned " + down[0] + " after " + n[0]); check(knocks || n[1] == 4 && 1000 - foe.getHealth() > 1, "they grew to " + n[1] + " and took " + (1000 - foe.getHealth())); until(b, foe, 200, () -> !b.stunned() && b.now() == Boss.NONE); check(b.props(w).isEmpty(), "a recruit was left");
+        }
+        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.INCOME::get); return "Schemer" + s;
+    }
+    private static String supreme(ServerLevel w, BlockPos at) {
+        RainSupreme b = start(w, at, HighBosses.SUPREME, RainSupreme.class); LivingEntity foe = dummy(w, at, 5); blow(w, b, foe, 5);
+        // 0 stands in the middle of nowhere, 1 waits at every rod and runs, 2 does so with four rods.
+        for (int how = 0; how < 3; how++) {
+            b.setHealth(b.getMaxHealth() * (how == 2 ? .4f : 1)); check(until(b, foe, 1500, () -> b.now().id().equals("reign")) > 0, "no reign"); near(foe, b.position().add(0, 0, 3)); foe.setHealth(1000); boolean[] down = {false}; int[] n = {0, 0}; Vec3[] was = {foe.position()}; int kind = how; float[] lost = {0};
+            until(b, foe, 400, () -> {
+                if (b.stunned()) return down[0] = true; if (!b.now().id().equals("reign")) return true; if (++n[0] < 24) return false; n[1] = Math.max(n[1], b.rods()); lost[0] = Math.max(lost[0], 1000 - foe.getHealth()); int to = -1; for (int i = 0; i < b.rods(); i++) if (!b.lit(i) && (to < 0 || b.rod(i).position().distanceTo(was[0]) < b.rod(to).position().distanceTo(was[0]))) to = i;
+                if (kind == 0 || to < 0) return false; Vec3 d = b.rod(to).position().subtract(was[0]); double far = d.length(); if (b.falling() ? far < 4 : far > 1) { was[0] = was[0].add(d.normalize().scale(b.falling() ? -.24 : .24)); near(foe, was[0]); } return false; });
+            check(down[0] == (kind > 0), "reign " + kind + ": stunned " + down[0] + " after " + n[0]); if (kind > 0) check(n[1] == kind + 2, n[1] + " rods"); else check(lost[0] > 2, "the clouds took " + lost[0]); until(b, foe, 200, () -> !b.stunned() && b.now() == Boss.NONE); check(b.props(w).isEmpty(), "a rod was left");
+        }
+        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.REIGN::get); return "Supreme" + s;
+    }
+    private static void near(float got, double want, String what, double off) { check(Math.abs(got - want) < off, what + ": " + got + " instead of " + want); }
     private static void near(float got, double want, String what) { check(Math.abs(got - want) < .05, what + ": " + got + " instead of " + want); }
     /** What each of the first eleven sets does, without the armour's own protection. */
     private static String sets(ServerLevel w, BlockPos at) {
@@ -344,12 +369,14 @@ final class HighTest {
             foe.clearFire(); near(HighArmour.MELT.hurt(p, w, w.damageSources().onFire(), 10), 2, "fire on the candle"); near(HighArmour.MELT.hurt(p, w, hand, 10), 10, "a blow on the candle"); check(foe.isOnFire(), "whoever hit the candle did not burn"); foe.clearFire();
             for (int i = 1; i <= 12; i++) near(HighArmour.DISMISS.hurt(p, w, hand, 10), i % 6 == 0 ? 0 : 10, "blow " + i + " in court");
             near(HighArmour.FLOAT.hurt(p, w, w.damageSources().fall(), 20), 0, "the balloon's fall"); p.setHealth(most); near(HighArmour.FLOAT.hit(p, w, foe, 10, true), 11.5, "the balloon, full"); p.setHealth(most * .4f); near(HighArmour.FLOAT.hit(p, w, foe, 10, true), 10, "the balloon, half empty"); p.setHealth(most);
-            return "20 sets";
+            foe.snapTo(p.getX() + 2, p.getY(), p.getZ()); int around = Math.min(6, HighGear.foes(p, p.position(), 8).size()); check(around > 0, "nobody to pay"); near(HighArmour.FOUNDER.hurt(p, w, hand, 10), 10 * (1 - .04 * around), "the founder"); near(HighArmour.FOUNDER.hurt(p, w, w.damageSources().fall(), 10), 10, "the founder's fall");
+            p.tickCount += 200; near(HighArmour.CROWNED.hit(p, w, foe, 10, true), 12.5, "the king"); HighArmour.CROWNED.hurt(p, w, hand, 1); near(HighArmour.CROWNED.hit(p, w, foe, 10, true), 10, "a king somebody touched"); p.tickCount += 121; near(HighArmour.CROWNED.hit(p, w, foe, 10, true), 12.5, "the king again");
+            return "22 sets";
         } finally { foe.discard(); eternia.dev.Mock.leave(p); }
     }
 
     private static String gear(ServerLevel w, BlockPos at) {
-        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.KNIGHTMARE, HighBosses.DINGBAT, HighBosses.GUSTAV, HighBosses.WRAPSTAR, HighBosses.VANGECKO, HighBosses.URSA, HighBosses.PAIGE, HighBosses.MARY, HighBosses.HARE, HighBosses.WAXY, HighBosses.STATUE, HighBosses.BUFFOON)) for (var i : b.items) {
+        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.KNIGHTMARE, HighBosses.DINGBAT, HighBosses.GUSTAV, HighBosses.WRAPSTAR, HighBosses.VANGECKO, HighBosses.URSA, HighBosses.PAIGE, HighBosses.MARY, HighBosses.HARE, HighBosses.WAXY, HighBosses.STATUE, HighBosses.BUFFOON, HighBosses.SCHEMER, HighBosses.SUPREME)) for (var i : b.items) {
             var id = BuiltInRegistries.ITEM.getKey(i.get()); check(HighTest.class.getResource("/assets/eternia/items/" + id.getPath() + ".json") != null, "no picture for " + id);
         }
         ServerPlayer p = Mock.join(w, "high", at.getX() + .5, at.getY(), at.getZ() + .5);
@@ -398,7 +425,12 @@ final class HighTest {
             p.setHealth(100); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 200)); check(HighGear.bail(p, w, ItemStack.EMPTY) && !p.hasEffect(net.minecraft.world.effect.MobEffects.WITHER) && p.getHealth() >= 108, "no bail: " + p.getHealth());
             for (int i = 0; i < 2; i++) { husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.nail(p, w, husk, true); check(husk.getHealth() < 200 == (i == 0), "Anchors Away, swing " + i + ", left " + husk.getHealth()); } check(HighGear.party(p, w, ItemStack.EMPTY) && husk.hasEffect(net.minecraft.world.effect.MobEffects.LEVITATION), "nobody came to the party"); husk.removeAllEffects();
             husk.setHealth(200); husk.damageCooldownTime = 0; use(p, HighBosses.RISE.get()); check(husk.getHealth() < 200 && p.getDeltaMovement().y > 1.5, "you stayed down: " + p.getDeltaMovement());
-            return "78 items";
+            p.snapTo(stood); near(husk, stood.add(0, 0, 3)); husk.removeAllEffects(); husk.setHealth(200); husk.damageCooldownTime = 0; p.setHealth(50); use(p, HighBosses.INCOME.get()); HighGear.due(w); near(200 - husk.getHealth(), 10 * (int) HighBosses.SCHEMER.gear(2), "Passive Income", 2); check(p.getHealth() >= 60, "nobody paid: " + p.getHealth());
+            p.removeAllEffects(); HighGear.takeover(p, w, husk, true); check(husk.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS) && p.hasEffect(net.minecraft.world.effect.MobEffects.STRENGTH), "no takeover"); p.removeAllEffects(); husk.removeAllEffects();
+            husk.setHealth(200); husk.damageCooldownTime = 0; use(p, HighBosses.REIGN.get()); HighGear.due(w); check(husk.getHealth() < 200 - 6 * HighBosses.SUPREME.gear(6), "it rained " + (200 - husk.getHealth()));
+            for (int i = 0; i < 2; i++) { husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.bolt(p, w, husk, true); check(husk.getHealth() < 200 == (i == 0 || w.isRainingAt(p.blockPosition().above())), "Bolt from the Blue, swing " + i + ", left " + husk.getHealth()); }
+            husk.setDeltaMovement(Vec3.ZERO); husk.setHealth(200); husk.damageCooldownTime = 0; check(HighGear.flush(p, w, ItemStack.EMPTY) && husk.getHealth() < 200 && husk.getDeltaMovement().z > .8, "Royal Flush: " + husk.getDeltaMovement());
+            return "84 items";
         } finally { Mock.leave(p); }
     }
     private static void use(ServerPlayer p, net.minecraft.world.item.Item i) { var s = new ItemStack(i); p.setItemInHand(InteractionHand.MAIN_HAND, s); check(s.use(p.level(), p, InteractionHand.MAIN_HAND).consumesAction(), i + " did nothing"); }

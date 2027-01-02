@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:load_bearing_lie",
+    "S": "eternia:glossy_brochure",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:schemer_leggings",
+    "count": 1
+  }
+}

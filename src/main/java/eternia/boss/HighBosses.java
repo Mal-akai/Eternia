@@ -28,15 +28,15 @@ public final class HighBosses {
         return false;
     };
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, KNIGHTMARE, DINGBAT, GUSTAV, WRAPSTAR, VANGECKO, URSA, PAIGE, MARY, HARE, WAXY, STATUE, BUFFOON;
-    static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL, CHAPEL, PAGE, MOON, WAX, FLAME, SEAL, ANCHOR;
-    static BossSpec.PropType[] POTS;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER, STORM, SONG, MASTERSTROKE, WISH, TWIST, MAGIC, BOUNCE, DAWN, ADJOURN, RISE;
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, KNIGHTMARE, DINGBAT, GUSTAV, WRAPSTAR, VANGECKO, URSA, PAIGE, MARY, HARE, WAXY, STATUE, BUFFOON, SCHEMER, SUPREME;
+    static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL, CHAPEL, PAGE, MOON, WAX, FLAME, SEAL, ANCHOR, ROD, ROD_LIT;
+    static BossSpec.PropType[] POTS, RECRUITS;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER, STORM, SONG, MASTERSTROKE, WISH, TWIST, MAGIC, BOUNCE, DAWN, ADJOURN, RISE, INCOME, REIGN;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); knightmare(); dingbat(); gustav(); wrapstar(); vangecko(); ursa(); paige(); mary(); hare(); waxy(); statue(); buffoon();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); knightmare(); dingbat(); gustav(); wrapstar(); vangecko(); ursa(); paige(); mary(); hare(); waxy(); statue(); buffoon(); schemer(); supreme();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -395,6 +395,38 @@ public final class HighBosses {
         b.material("jesters_bell", Rarity.RARE, "It laughs when nobody is near.");
         b.material("loose_ballast", Rarity.COMMON, "Sand. Very sarcastic sand.");
         b.armour("Nothing can bring you down.", HighArmour.FLOAT);
+    }
+    private static void schemer() {
+        var b = SCHEMER = BossSpec.of("schemer", "Pyramid Schemer", "Be your own boss").level(96).body(PyramidSchemer::new, 2.7f, 4.6f).color(0xffcc40)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(RUINS).when(Place.DAY), "Have you got a minute to talk about your future?", "The **Pyramid Schemer** is holding a seminar by the ruins, to the **{way}**.")
+            .codex("The smallest pyramid of the old kingdom. He never forgave the others, bought a suit, and now everybody works for him.",
+                "In his **pitch** he takes on **five recruits**. They **grow step by step**, and one with **four steps** soon pays him: it blows up and heals him. **Hit them, biggest first.** If **one pays at most**, his whole scheme falls in: **stunned for 6.4 seconds**. If more do, he **cashes in**, 8 blocks wide. He **rushes twice** while he spins, and after his stomp comes a **ring to jump**.",
+                "**Near ruins and dungeons, by day.**",
+                "**Passive Income** makes every foe near you pay, in hearts.", "Near ruins and dungeons, by day");
+        RECRUITS = new BossSpec.PropType[4]; for (int i = 0; i < 4; i++) RECRUITS[i] = b.prop("schemer_recruit_" + (i + 1), 1 + .28f * i, .9f + .4f * i, 1, () -> Blocks.SANDSTONE, false);
+        INCOME = b.special("passive_income", "It works while you sleep.", List.of("Use: for 10 seconds, foes within 8 blocks", "pay every second: " + (int) b.gear(2) + " damage each, and half", "a heart for you. Every 45 seconds."), 900, HighGear::income);
+        b.weapon("hostile_takeover", 1.2, 2600, Rarity.RARE, BossSpec.mends("load_bearing_lie"), "It was never personal.", List.of("Full swings take a share of the foe's strength:", "for 5 seconds it hits weaker and you harder."), HighGear::takeover);
+        b.charge("golden_handshake", "Firm, and very final.", List.of("Use: the foe you look at, up to 5 blocks", "away, takes " + (int) b.gear(12) + " damage and flies off."), 100, HighGear::handshake);
+        b.material("load_bearing_lie", Rarity.UNCOMMON, "Take it away and everything falls down.");
+        b.material("golden_capstone", Rarity.RARE, "There is always room at the top. For one.");
+        b.material("glossy_brochure", Rarity.COMMON, "You will be rich by Thursday.");
+        b.armour("Ask me how.", HighArmour.FOUNDER);
+    }
+    private static void supreme() {
+        var b = SUPREME = BossSpec.of("supreme", "Rain Supreme", "Long may he rain").level(100).body(RainSupreme::new, 2.9f, 6.3f).color(0x9fe8ff)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(Place.STORM), "The thunder has stopped to let somebody speak", "**Rain Supreme**, king of every storm, holds court to the **{way}**. **Nobody in this world is stronger.**")
+            .codex("The king of every storm there ever was. All the others, the drum, the rooster and the sheep, only work for him. **He is the last name on the ladder.**",
+                "When he **reigns**, a **thundercloud of your own follows you**, and **copper rods** rise round him: three, and four from half health. The cloud stops, a circle appears, and lightning falls there. **Wait beside a rod until the cloud stops over it, then run.** With **every rod lit**, they all fire at him: **stunned for 6.8 seconds**. Too slow, and the sky falls 10 blocks wide. His **cross of lightning** comes twice, the second between the arms of the first, and three times once he is angry.",
+                "**Anywhere on land, in a thunderstorm.**",
+                "**Reign Check** brings lightning down on your foes, one a second.", "On land, in a thunderstorm");
+        ROD = b.prop("supreme_rod", 1, 3.2f, 1, () -> Blocks.RAW_COPPER_BLOCK, false); ROD_LIT = b.prop("supreme_rod_lit", 1, 3.2f, 1, () -> Blocks.RAW_COPPER_BLOCK, true);
+        REIGN = b.special("reign_check", "Valid in any weather.", List.of("Use: for 8 seconds, lightning strikes the", "nearest foe within 16 blocks every second:", (int) b.gear(6) + " damage. Every 50 seconds."), 1000, HighGear::reign);
+        b.weapon("bolt_from_the_blue", 1.4, 3000, Rarity.RARE, BossSpec.mends("storm_ermine"), "Nobody ever sees it coming.", List.of("Full swings call down a bolt: " + (int) b.gear(9) + " more", "damage. Every 3 seconds, and with", "every full swing while it rains on you."), HighGear::bolt);
+        b.charge("royal_flush", "The best hand in the sky.", List.of("Use: a wave throws foes within 8 blocks back,", "for " + (int) b.gear(6) + " damage, and puts out your fire."), 200, HighGear::flush);
+        b.material("storm_ermine", Rarity.UNCOMMON, "Only kings may wear it. It rains on everybody else.");
+        b.material("crown_of_thunder", Rarity.RARE, "Heavy is the head. And loud.");
+        b.material("royal_raindrop", Rarity.COMMON, "Blue blood, strictly speaking.");
+        b.armour("Nobody stands above you.", HighArmour.CROWNED);
     }
     /** The hour around sunrise and sunset. */
     static boolean twilight(long clock) { long t = Math.floorMod(clock, 24000L); return t > 11500 && t < 13800 || t > 22300 || t < 700; }
