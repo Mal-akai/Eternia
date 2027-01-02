@@ -143,7 +143,7 @@ public final class Growth {
 
     /** A creature Eternia gives its own growth, or a boss: its soul grows, its body does not. */
     static boolean special(LivingEntity e) {
-        return e instanceof InfernoDragon || e instanceof MythicalBeast || eternia.boss.Bosses.is(e) || e instanceof eternia.mimic.Mimic
+        return e instanceof InfernoDragon || e instanceof MythicalBeast || eternia.boss.Bosses.is(e) || e instanceof eternia.boss.Henchman || e instanceof eternia.mimic.Mimic
             || e.getAttributeBaseValue(Attributes.MAX_HEALTH) >= 300;
     }
 
@@ -182,7 +182,7 @@ public final class Growth {
         Tribes.feast(w, hunter, prey);
         if (prey instanceof ServerPlayer p) {
             got = (int) (Souls.of(p).capacity() * PLAYER_MEAL);
-            if (hunter instanceof Enemy && !eternia.boss.Bosses.is(hunter)) Voice.DANGER.say("It feeds on your death", Component.empty().append(hunter.getDisplayName()).append(" has grown stronger.")).to(p);
+            if (hunter instanceof Enemy && !eternia.boss.Bosses.is(hunter) && !(hunter instanceof eternia.boss.Henchman)) Voice.DANGER.say("It feeds on your death", Component.empty().append(hunter.getDisplayName()).append(" has grown stronger.")).to(p);
         } else {
             got = Souls.take(prey, hunter instanceof InfernoDragon ? Extraction.SOUL_DEVOURING : Extraction.PREY);
         }

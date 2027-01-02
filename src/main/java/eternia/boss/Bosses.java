@@ -91,18 +91,18 @@ public final class Bosses {
     }
 
     public static void register(IEventBus bus) {
-        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen(); Ladder.listen(); BossArmour.listen(); Spoils.register(bus);
+        LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Henchman.register(); Boss.listen(); Ladder.listen(); BossArmour.listen(); Spoils.register(bus);
         ENTITIES.register(bus); ITEMS.register(bus);
         TABS.register("bosses", () -> net.minecraft.world.item.CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.bosses")).icon(() -> new ItemStack(MOBILE_HOME.get()))
             .displayItems((params, out) -> { out.accept(MOBILE_HOME.get()); out.accept(LETTER.get()); BossSpec.each(b -> b.items.forEach(i -> out.accept(i.get()))); }).build());
         TABS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> {
-            e.put(RENTFREE.get(), Rentfree.attributes().build());
+            e.put(RENTFREE.get(), Rentfree.attributes().build()); Henchman.TYPES.values().forEach(t -> e.put(t.get(), Henchman.attributes()));
             BossSpec.each(b -> e.put(b.type.get(), b.attributes().build()));
             BossSpec.PROPS.values().forEach(p -> e.put(p.type().get(), Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 20).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1).build()));
             e.put(VACANCY.get(), Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, Vacancy.SOLID).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1).build());
         });
-        NeoForge.EVENT_BUS.addListener(Bosses::tick); NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> LOOKING.clear()); NeoForge.EVENT_BUS.addListener(Bosses::commands);
+        NeoForge.EVENT_BUS.addListener(Bosses::tick); NeoForge.EVENT_BUS.addListener(Henchman::roam); NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> LOOKING.clear()); NeoForge.EVENT_BUS.addListener(Bosses::commands);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) BossClient.install(bus);
     }
 
@@ -214,8 +214,10 @@ public final class Bosses {
     private static void commands(RegisterCommandsEvent event) {
         var summon = Commands.literal("summon").then(Commands.literal("rentfree").executes(c -> arrive(c.getSource().getLevel(), c.getSource().getPosition()) == null ? 0 : 1));
         BossSpec.each(b -> summon.then(Commands.literal(b.id).executes(c -> arrive(c.getSource().getLevel(), c.getSource().getPosition(), b) == null ? 0 : 1)));
+        var hench = Commands.literal("henchman"); BossSpec.each(b -> hench.then(Commands.literal(b.id).executes(c -> { var at = c.getSource().getPosition(); var w = c.getSource().getLevel(); return Henchman.arrive(w, at, Henchman.fitting(w, BlockPos.containing(at), b), b) == null ? 0 : 1; })
+            .then(Commands.argument("kind", StringArgumentType.word()).suggests((c, s) -> { for (var k : Henchman.Kind.values()) s.suggest(k.id); return s.buildFuture(); }).executes(c -> { for (var k : Henchman.Kind.values()) if (k.id.equals(StringArgumentType.getString(c, "kind"))) return Henchman.arrive(c.getSource().getLevel(), c.getSource().getPosition(), k, b) == null ? 0 : 1; return 0; }))));
         event.getDispatcher().register(Commands.literal("boss").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-            .then(summon)
+            .then(summon).then(hench)
             .then(Commands.literal("ladder").executes(c -> { var steps = Ladder.steps(); c.getSource().sendSuccess(() -> Component.literal("Level and boss: " + String.join(", ", steps)), false); return steps.size(); }))
             .then(Commands.literal("stun").executes(c -> others(c.getSource().getLevel(), b -> b.stun(100))))
             .then(Commands.literal("hurt").executes(c -> others(c.getSource().getLevel(), b -> b.setHealth(b.getHealth() * .5f))))

@@ -405,6 +405,29 @@ The **Strongly Worded Letter** (`eternia.boss.Letter`) calls a boss to whoever s
 
 Price, wait and distances are Claude's and *provisional*.
 
+## Henchmen
+
+Bosses have staff (`eternia.boss.Henchman`). One or two of them roam where a boss itself could turn up, and their name tag says whom they work for: "Lv 24 Paparazzo, works for Deadbolt". So a player learns which bosses are about, and what their fights ask for.
+
+| Henchman | Where | Its trick | What to do |
+| --- | --- | --- | --- |
+| **Bouncer**, a rhino in a dinner jacket | grassland, forests | takes 80% less from the front; charges along a line | get behind him; step aside, and he trips |
+| **Paparazzo**, a camera in a trench coat | ruins, around cities | a flash that hurts and blinds whoever looks into it | look away, and its film jams |
+| **Roadie**, a yak with an amplifier | hills, mountains, thunderstorms | two rings of noise along the floor | jump |
+| **Lifeguard**, a pelican | beaches, river banks | a ring buoy along a line that pulls you to him | step out of the line |
+| **Ice Breaker**, an arctic fox with a drill | snow and ice | cracks the ground three times where you stand, and slows | keep moving |
+| **Understudy**, a mole with a mask | caves | plays dead at half health and gets up with 40% more | keep hitting: 100% more harm while it lies there |
+| **Pit Boss**, an imp | the Nether | as many circles of fire as his die shows | leave the circles; on a one he falls over |
+| **Stage Hand**, a hand | the End | follows you from above and claps down | run when the circle stops |
+
+- **Strength** follows from the level of the boss: about 8% of its health and half its attack. Only staff of bosses from 15 levels below the player to 5 above turn up, and those of the boss the Guild wants more often.
+- **Loot:** 1 or 2 materials of the boss, which is far less than the boss leaves, and 1 in 5 has a **letter that is already addressed** to it. No points and no coins.
+- **How often:** every 8 seconds the game tries three bosses near each player; after a meeting everybody within 64 blocks waits 5 minutes. Not in the first day of a world, not in peaceful, and not when monsters are switched off. They are never saved.
+- Operators: `/boss henchman <boss>` brings the kind that fits the place, `/boss henchman <boss> <kind>` any.
+- Files: `tools/henchmen.py`. Their launch test is part of `BOSS_ONLY=1`.
+
+All names and numbers are Claude's and *provisional*.
+
 ## Making a boss
 
 1. **The fight** is a class that extends `Boss`: list its `moves()`, `pick` one, and `act` it out tick by tick with the tools there (`hit`, `crush`, `sweep`, `line`, `mark`, `lob`, `ring`, `ram`, `prop`, `stun`, `gauge`...). `answered` tells it that somebody guarded, parried or dodged it; `struck` changes what a blow does. `state()` is a number the clients know too.
