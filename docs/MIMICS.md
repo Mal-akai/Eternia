@@ -35,6 +35,6 @@ Right-click, hit, shoot or blow it up and it opens. If you get away, it looks fo
 ## For developers
 
 - `eternia.mimic`: `Kind` (numbers), `Mimic` (the creature), `Disguise` (hiding, loot, creeping, Perception), `MimicTest` (server launch test).
-- Models, animations, skins, loot tables, spawn eggs and bestiary text come from `python3 tools/generate_mimics.py`. Edit that, not its output.
+- Models, animations, skins, loot tables, spawn eggs and Codex text come from `python3 tools/generate_mimics.py`. Edit that, not its output.
 - Bones named `chest_*`, `pot_side`, `pot_base`, `juke_side` and `juke_top` borrow the game's own textures through `Animated.boneTexture`, so the creature matches the block it came from.
 - To add one: a `Kind`, its box in `Kind.of/state/facing`, its trick in `Mimic.trick`, and its model in the generator.
