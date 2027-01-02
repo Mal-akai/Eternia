@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bread",
+    "eternia:royal_jelly",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "eternia:royal_toast",
+    "count": 3
+  }
+}

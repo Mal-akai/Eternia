@@ -1,3 +1,30 @@
+# The last five bosses of the land, and the hardest — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, each one stronger than the last, and worth it. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Gnorman, the Lawn Ornament** (level 81, plains). He fishes for you. **On his hook, run the other way and pull him over.**
+- **Hydrangea, the Cutting Garden** (level 85, flower forests). Cut a head and two grow back. **Burn the stump.**
+- **Cat o' Nine Tales, the Sphinx** (level 89, deserts). She asks a riddle. **Hit the stone with the right answer.**
+- **Headless Horace, the Night Rider** (level 93, forests by night). He throws his head. **Smash it.**
+- **Terry Rasque, the Final Exam** (level 97, high badlands). Four plates, and **each breaks to another combat move**.
+- **30 new items** and **five more sets of armour**, 20 pieces.
+
+# Ten more bosses of the land, the last five for the strong — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Rollo, the Ball Boy** (badlands). A beetle who serves balls of clay. **Hit them back.**
+- **Helia, Her Radiance** (sunflower plains). When she shines, **hide behind a hedge**.
+- **Queen Beatrix, Her Buzzesty** (flower forests, meadows). Her swarm hunts you. **Lead it into her.**
+- **Tollbert, the Bridge Troll** (birch and oak forests). He heals all the time, until you **burn him**. Emeralds help too.
+- **Escargoliath, the Slow Doom** (swamps, old forests). He never stops. **Jump and hit his eyes.**
+- **Basil, the Stone Stare** (stony peaks). **Don't look at him**, or look with your guard up.
+- **Hill Billy, the Hill Giant** (windswept hills). He lifts a foot: **hit the other leg**.
+- **Miss Placed, the Lost Cat** (dark forests by night). She isn't where you see her. **Follow her shadow.**
+- **Barkimedes, the Old Wood** (old forests). A ring of thorns closes in. **Cut it** before you hit him.
+- **Three's a Crowd, the Chimera** (savannas). Three heads, three breaths. **Hit the one that breathes in.**
+- **60 new items** and **ten more sets of armour**, 40 pieces, each set with a trick for wearing all four.
+
 # Five bosses for players well past diamond — 1 Jan 2027
 
 Author: Claude. Requested by GOD: bosses must be tough and worth it. Everything about them: [BOSSES.md](BOSSES.md).

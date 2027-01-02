@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " BE",
+    "BSB",
+    "DB "
+  ],
+  "key": {
+    "B": "eternia:basilisk_scale",
+    "E": "eternia:lidded_eye",
+    "S": "minecraft:diamond_sword",
+    "D": "eternia:giant_basil_leaf"
+  },
+  "result": {
+    "id": "eternia:pesto_mortem",
+    "count": 1
+  }
+}

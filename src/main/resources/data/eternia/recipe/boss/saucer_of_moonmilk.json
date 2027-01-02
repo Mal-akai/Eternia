@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:milk_bucket",
+    "eternia:shadow_fur",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "eternia:saucer_of_moonmilk",
+    "count": 3
+  }
+}

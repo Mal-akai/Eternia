@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " CC",
+    " SH",
+    "F  "
+  ],
+  "key": {
+    "C": "eternia:gnome_ceramic",
+    "S": "minecraft:diamond_sword",
+    "H": "eternia:second_smallest_hat",
+    "F": "minecraft:fishing_rod"
+  },
+  "result": {
+    "id": "eternia:catch_of_the_day",
+    "count": 1
+  }
+}

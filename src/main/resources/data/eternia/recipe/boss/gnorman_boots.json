@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:gnome_ceramic",
+    "S": "eternia:pointy_felt"
+  },
+  "result": {
+    "id": "eternia:gnorman_boots",
+    "count": 1
+  }
+}

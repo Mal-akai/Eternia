@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:giant_denim",
+    "S": "eternia:piece_of_the_hill",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:billy_helmet",
+    "count": 1
+  }
+}

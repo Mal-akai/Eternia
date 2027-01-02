@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LHL",
+    "LAL",
+    " D "
+  ],
+  "key": {
+    "L": "minecraft:oak_log",
+    "H": "eternia:somebodys_house",
+    "A": "minecraft:diamond_axe",
+    "D": "eternia:giant_denim"
+  },
+  "result": {
+    "id": "eternia:clubhouse",
+    "count": 1
+  }
+}

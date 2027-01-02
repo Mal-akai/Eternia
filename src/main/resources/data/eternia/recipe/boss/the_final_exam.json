@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "PAP",
+    " U "
+  ],
+  "key": {
+    "P": "eternia:tarrasque_plate",
+    "C": "eternia:graduation_cap",
+    "A": "minecraft:diamond_axe",
+    "U": "eternia:ungraded_paper"
+  },
+  "result": {
+    "id": "eternia:the_final_exam",
+    "count": 1
+  }
+}
