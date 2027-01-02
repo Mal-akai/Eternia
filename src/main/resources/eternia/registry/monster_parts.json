@@ -686,6 +686,358 @@
      "chance": 1
     }
    ]
+  },
+  {
+   "id": "bramble_burr",
+   "name": "Bramble Burr",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "earth",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "brambleback",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "prickle_paste"
+  },
+  {
+   "id": "reed_down",
+   "name": "Reed Down",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "water",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "reedstrider",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "reed_snorkel"
+  },
+  {
+   "id": "moss_fleece",
+   "name": "Moss Fleece",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "earth",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "mossgrazer",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "moss_bandage"
+  },
+  {
+   "id": "pebble_paw",
+   "name": "Pebble Paw",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "earth",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "stonehare",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "skipping_stone"
+  },
+  {
+   "id": "amber_flake",
+   "name": "Amber Flake",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "light",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "amberwing",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "amber_lozenge"
+  },
+  {
+   "id": "silt_scale",
+   "name": "Silt Scale",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "water",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "siltfin",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "mud_mask"
+  },
+  {
+   "id": "runner_thorn",
+   "name": "Runner's Thorn",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "earth",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "thornrunner",
+     "min": 1,
+     "max": 2,
+     "chance": 0.8
+    }
+   ],
+   "makes": "thorn_caltrops"
+  },
+  {
+   "id": "mire_gland",
+   "name": "Mire Gland",
+   "provisional": true,
+   "rarity": "uncommon",
+   "affinity": "water",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "mirejaw",
+     "min": 1,
+     "max": 2,
+     "chance": 0.8
+    }
+   ],
+   "makes": "venom_vial"
+  },
+  {
+   "id": "flint_fang",
+   "name": "Flint Fang",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "earth",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "flintmaw",
+     "min": 1,
+     "max": 2,
+     "chance": 0.8
+    }
+   ],
+   "makes": "miners_molar"
+  },
+  {
+   "id": "warm_ash",
+   "name": "Warm Ash",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "fire",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "ashcrawler",
+     "min": 1,
+     "max": 2,
+     "chance": 0.8
+    }
+   ],
+   "makes": "ash_blanket"
+  },
+  {
+   "id": "lurking_root",
+   "name": "Lurking Root",
+   "provisional": true,
+   "rarity": "uncommon",
+   "affinity": "earth",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "rootlurker",
+     "min": 1,
+     "max": 2,
+     "chance": 1
+    }
+   ],
+   "makes": "grab_root"
+  },
+  {
+   "id": "hollow_fang",
+   "name": "Hollow Fang",
+   "provisional": true,
+   "rarity": "uncommon",
+   "affinity": "neutral",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "riftadder",
+     "min": 1,
+     "max": 2,
+     "chance": 1
+    }
+   ],
+   "makes": "numbing_needle"
+  },
+  {
+   "id": "fen_glow",
+   "name": "Fen Glow",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "light",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "fen_lantern",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "jar_of_glow"
+  },
+  {
+   "id": "sleepy_spore",
+   "name": "Sleepy Spore",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "darkness",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "sporebell",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "spore_puff"
+  },
+  {
+   "id": "skipper_plume",
+   "name": "Skipper Plume",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "air",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "sunskipper",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "skipper_snack"
+  },
+  {
+   "id": "iron_burr",
+   "name": "Iron Burr",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "lightning",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "ironburr",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "burr_magnet"
+  },
+  {
+   "id": "sun_scale",
+   "name": "Sun Scale",
+   "provisional": true,
+   "rarity": "common",
+   "affinity": "light",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "sunspine",
+     "min": 1,
+     "max": 1,
+     "chance": 0.6
+    }
+   ],
+   "makes": "pocket_sun"
+  },
+  {
+   "id": "mud_clapper",
+   "name": "Mud Clapper",
+   "provisional": true,
+   "rarity": "uncommon",
+   "affinity": "darkness",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "mud_bell",
+     "min": 1,
+     "max": 2,
+     "chance": 1
+    }
+   ],
+   "makes": "supper_bell"
+  },
+  {
+   "id": "ghoul_nail",
+   "name": "Ghoul Nail",
+   "provisional": true,
+   "rarity": "uncommon",
+   "affinity": "darkness",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "ghoul",
+     "min": 1,
+     "max": 2,
+     "chance": 0.8
+    }
+   ],
+   "makes": "grave_salt"
+  },
+  {
+   "id": "mimic_tongue",
+   "name": "Mimic Tongue",
+   "provisional": true,
+   "rarity": "uncommon",
+   "affinity": "neutral",
+   "art": "field",
+   "drops": [
+    {
+     "creature": "lockjaw",
+     "min": 1,
+     "max": 1,
+     "chance": 1
+    },
+    {
+     "creature": "crackpot",
+     "min": 1,
+     "max": 1,
+     "chance": 1
+    },
+    {
+     "creature": "earworm",
+     "min": 1,
+     "max": 1,
+     "chance": 1
+    }
+   ],
+   "makes": "grabby_tongue"
   }
  ]
 }

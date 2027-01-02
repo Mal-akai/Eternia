@@ -28,6 +28,12 @@
     "eternia_dragonkind:water_heavy_helmet",
     "eternia_dragonkind:water_heavy_chestplate",
     "eternia_dragonkind:water_heavy_leggings",
-    "eternia_dragonkind:water_heavy_boots"
+    "eternia_dragonkind:water_heavy_boots",
+    "eternia:reed_snorkel",
+    "eternia:mud_mask",
+    "eternia:venom_vial",
+    "eternia:reed_down",
+    "eternia:silt_scale",
+    "eternia:mire_gland"
   ]
 }

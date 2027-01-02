@@ -201,6 +201,26 @@
       "required": false
     },
     "eternia:stardust",
-    "eternia:aetherium_ingot"
+    "eternia:aetherium_ingot",
+    "eternia:bramble_burr",
+    "eternia:reed_down",
+    "eternia:moss_fleece",
+    "eternia:pebble_paw",
+    "eternia:amber_flake",
+    "eternia:silt_scale",
+    "eternia:runner_thorn",
+    "eternia:mire_gland",
+    "eternia:flint_fang",
+    "eternia:warm_ash",
+    "eternia:lurking_root",
+    "eternia:hollow_fang",
+    "eternia:fen_glow",
+    "eternia:sleepy_spore",
+    "eternia:skipper_plume",
+    "eternia:iron_burr",
+    "eternia:sun_scale",
+    "eternia:mud_clapper",
+    "eternia:ghoul_nail",
+    "eternia:mimic_tongue"
   ]
 }

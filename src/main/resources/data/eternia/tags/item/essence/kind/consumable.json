@@ -7,6 +7,26 @@
     "minecraft:potion",
     "minecraft:splash_potion",
     "eternia:resin_draught",
-    "eternia:stoneward_tonic"
+    "eternia:stoneward_tonic",
+    "eternia:prickle_paste",
+    "eternia:reed_snorkel",
+    "eternia:moss_bandage",
+    "eternia:skipping_stone",
+    "eternia:amber_lozenge",
+    "eternia:mud_mask",
+    "eternia:thorn_caltrops",
+    "eternia:venom_vial",
+    "eternia:miners_molar",
+    "eternia:ash_blanket",
+    "eternia:grab_root",
+    "eternia:numbing_needle",
+    "eternia:jar_of_glow",
+    "eternia:spore_puff",
+    "eternia:skipper_snack",
+    "eternia:burr_magnet",
+    "eternia:pocket_sun",
+    "eternia:supper_bell",
+    "eternia:grave_salt",
+    "eternia:grabby_tongue"
   ]
 }

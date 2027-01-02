@@ -449,7 +449,8 @@ def main():
         egg(shell, spots, shell[0]).save(A / f"textures/item/creature/{e}.png")
         write(A / f"items/{e}.json", {"model": {"type": "minecraft:model", "model": f"eternia:item/{e}"}})
         write(A / f"models/item/{e}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"eternia:item/creature/{e}"}})
-        write(D / f"loot_table/entities/{name}.json", {"type": "minecraft:entity", "pools": info["loot"]})
+        tongue = item("eternia:mimic_tongue", 1, 1)   # as in eternia/registry/monster_parts.json: only for a player's kill
+        write(D / f"loot_table/entities/{name}.json", {"type": "minecraft:entity", "pools": [*info["loot"], {"condition": {"type": "minecraft:killed_by_player"}, **tongue}]})
         lang[f"entity.eternia.{name}"] = info["name"]; lang[f"item.eternia.{e}"] = f"{info['name']} Spawn Egg"
         notes.append(f"{info['name']}|{info['note']}\\n\\nDanger: {'*' * info['danger']}{'.' * (5 - info['danger'])}  (mimic, overworld and nether)")
         souls["typical_tao"][f"eternia:{name}"] = info["tao"]

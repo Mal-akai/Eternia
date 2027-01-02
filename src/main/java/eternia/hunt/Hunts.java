@@ -63,7 +63,7 @@ public final class Hunts {
     static final DeferredItem<BlockItem> BOARD_ITEM = ITEMS.registerSimpleBlockItem(BOARD);
 
     static {
-        Parts.register();
+        Parts.register(); Fieldcraft.register();
         armour("hunter", new ArmorMaterial(22, Map.of(ArmorType.BOOTS, 2, ArmorType.LEGGINGS, 5, ArmorType.CHESTPLATE, 6, ArmorType.HELMET, 3, ArmorType.BODY, 6),
             15, SoundEvents.ARMOR_EQUIP_LEATHER, 1f, 0f, repairs("hunter"), asset("hunter")), .02, Rarity.UNCOMMON);
         armour("slateback", new ArmorMaterial(35, Map.of(ArmorType.BOOTS, 3, ArmorType.LEGGINGS, 6, ArmorType.CHESTPLATE, 8, ArmorType.HELMET, 3, ArmorType.BODY, 11),
@@ -110,6 +110,7 @@ public final class Hunts {
         out.add(BOARD_ITEM.get());
         out.add(Ravens.WHISTLE.get());
         GEAR.values().forEach(i -> out.add(i.get()));
+        Fieldcraft.ITEMS.values().forEach(i -> out.add(i.get()));
         Parts.ITEMS.values().forEach(i -> out.add(i.get()));
         return out;
     }
@@ -123,5 +124,6 @@ public final class Hunts {
             .displayItems((params, out) -> all().forEach(out::accept)).build());
         TABS.register(bus);
         Bounties.register(bus);
+        Fieldcraft.events(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
     }
 }

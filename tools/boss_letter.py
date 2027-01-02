@@ -1,6 +1,5 @@
 """The Strongly Worded Letter, which calls a boss: its picture, name and two recipes. Original art. How it works: docs/BOSSES.md."""
-import json
-from boss_kit import ASSETS, DATA, Icon, write
+from boss_kit import ASSETS, DATA, RES, Icon, write
 from sculpt import ramp
 
 ID = 'strongly_worded_letter'
@@ -21,7 +20,7 @@ def icon():
 def main():
     icon().image().save(ASSETS / f'textures/item/boss/{ID}.png', optimize=True)
     write(ASSETS / f'items/{ID}.json', {'model': {'type': 'minecraft:model', 'model': f'eternia:item/{ID}'}}); write(ASSETS / f'models/item/{ID}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'eternia:item/boss/{ID}'}})
-    lang = ASSETS / 'lang/en_us.json'; words = json.loads(lang.read_text()); words[f'item.eternia.{ID}'] = 'Strongly Worded Letter'; lang.write_text(json.dumps(words, indent=2, ensure_ascii=False) + '\n')
+    write(RES / 'assets/eternia_boss_letter/lang/en_us.json', {f'item.eternia.{ID}': 'Strongly Worded Letter'})
     part = {'neoforge:ingredient_type': 'neoforge:compound', 'children': [{'neoforge:ingredient_type': 'eternia:boss_part', 'tier': n} for n in range(1, 6)]}
     for name, price, count in ((ID, 'minecraft:diamond', 1), (ID + '_from_loot', part, 2)):   # the first needs no boss at all
         write(DATA / f'recipe/boss/{name}.json', {'type': 'minecraft:crafting_shapeless', 'ingredients': ['minecraft:paper', 'minecraft:feather', 'minecraft:ink_sac', price], 'result': {'id': f'eternia:{ID}', 'count': count}})

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:flint_fang",
+    "minecraft:coal"
+  ],
+  "result": {
+    "id": "eternia:miners_molar",
+    "count": 2
+  }
+}

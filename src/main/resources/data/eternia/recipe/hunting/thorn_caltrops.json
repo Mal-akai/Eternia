@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:runner_thorn",
+    "eternia:runner_thorn",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "eternia:thorn_caltrops",
+    "count": 4
+  }
+}

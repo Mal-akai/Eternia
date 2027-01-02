@@ -37,6 +37,12 @@
     "eternia_dragonkind:withered_spear",
     "eternia_dragonkind:withered_talisman",
     "eternia_dragonkind:withered_wings",
-    "eternia:darkness_mote"
+    "eternia:darkness_mote",
+    "eternia:spore_puff",
+    "eternia:supper_bell",
+    "eternia:grave_salt",
+    "eternia:sleepy_spore",
+    "eternia:mud_clapper",
+    "eternia:ghoul_nail"
   ]
 }

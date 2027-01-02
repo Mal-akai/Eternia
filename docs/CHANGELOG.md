@@ -15,6 +15,16 @@ Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, 
 - **Rain Supreme** (level 100, on land in a thunderstorm). **The strongest boss in the game.** He gives you a thundercloud of your own. **Lead its lightning to his copper rods.**
 - **12 new items** and **two more sets of armour**, 8 pieces.
 
+# Every creature is worth hunting — 2 Jan 2027
+
+Author: Claude. Part of GOD's wish for lots of items and materials. Details: [HUNTING_AND_BOUNTIES.md](HUNTING_AND_BOUNTIES.md), "Field tools".
+
+- **20 new materials.** Every creature of Eternia now drops **something of its own**, and so do the three mimics.
+- **20 new things to craft,** one from each. A **Moss Bandage** heals you, **Grave Salt** makes the undead ignore you, a **Skipping Stone** lets you hop, a **Burr Magnet** pulls in what lies around, a **Supper Bell** calls your animals, and a **Grabby Tongue** does what you think.
+- **Cheap, quick, and weaker than boss loot.** They don't work on bosses.
+- **The tooltip tells you** who drops a material and what it makes.
+- **Five new Guild deliveries** ask for them.
+
 # A candle giant, a marble judge and a balloon that thinks it is a jester, levels 84 to 92 — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
