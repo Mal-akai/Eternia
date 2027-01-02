@@ -113,9 +113,10 @@ public final class FunTest {
         var tip = Coach.pick(p);
         check(bad, "the coach said " + (tip == null ? "nothing" : tip.id()), tip != null && tip.id().equals("gobbler"));
         Coach.did(p, "gobbler");
+        Coach.did(p, "messages");   // this player has heard enough by now to be told where the old ones are
         var reborn = new net.neoforged.neoforge.common.util.FakePlayer(l, p.getGameProfile());
         reborn.restoreFrom(p, false);
-        check(bad, "death made the coach forget", Coach.done(reborn, "gobbler") && Coach.pick(p) == null);
+        check(bad, "death made the coach forget", Coach.done(reborn, "gobbler") && Coach.pick(p) == null && Coach.pick(reborn) == null);
         // A sword meets a blow in time and is held up against arrows; a shield is held up against both.
         var q = eternia.dev.Mock.join(l, "pupil", p.getX(), p.getY(), p.getZ());
         try {

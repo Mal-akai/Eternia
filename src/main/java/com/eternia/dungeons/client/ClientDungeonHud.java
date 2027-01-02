@@ -29,6 +29,12 @@ public final class ClientDungeonHud {
       event.registerAboveAll(Identifier.fromNamespaceAndPath("eternia_dungeons", "dungeon_status"), ClientDungeonHud::draw);
    }
 
+   /** Where the bar at the top ends, or 0 without one. */
+   public static int bottom() {
+      var mc = Minecraft.getInstance();
+      return latest != null && latest.active() && mc.player != null && mc.player.level().dimension().identifier().equals(Identifier.fromNamespaceAndPath("eternia_dungeons", "dungeon")) ? latest.collapsing() ? 36 : 29 : 0;
+   }
+
    private static void draw(GuiGraphicsExtractor g, DeltaTracker partial) {
       Minecraft mc = Minecraft.getInstance();
       if (mc.player != null && latest != null && latest.active()) {

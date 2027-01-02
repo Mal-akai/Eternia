@@ -71,6 +71,13 @@ Author: Claude. Requested by GOD: "creating a character choosing what they look 
 - **Genes nobody can choose:** two-coloured eyes, albinism, ember hair, eclipse eyes, skin like the night sky. **28 of them, Common to Transcendent**, and the rare ones **glow in the dark**. Two free rerolls, then 2 God Coins. People of the cities have them too.
 - **Ribbons, circlet and horns** moved from their old page into the mirror. Ears, scales, wings and marks of your race grow on the look you choose.
 
+# Read old messages, and a banner for Systemus — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. [MESSAGES.md](MESSAGES.md).
+
+- **Press M to read old messages.** The last 300 are kept, newest first, also after you close the game. Click a sender on the left to see only theirs.
+- **Systemus speaks in a banner** at the top of the screen, no longer in a small box with everything else. It stands below boss bars.
+
 # A letter that calls a boss — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses that are worth fighting. The letter is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Calling a boss".

@@ -23,15 +23,27 @@ public final class MessageNet {
         @Override public Type<Message> type() { return TYPE; }
     }
 
+    /** The player opened the page of old messages, so nobody has to tell them about it any more. */
+    public record Opened() implements CustomPacketPayload {
+        public static final Type<Opened> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "messages_opened"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Opened> CODEC = StreamCodec.unit(new Opened());
+        @Override public Type<Opened> type() { return TYPE; }
+    }
+
     public static void register(IEventBus bus) {
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(Message.TYPE, Message.CODEC, (m, c) -> Messages.receive(m)));
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(Message.TYPE, Message.CODEC, (m, c) -> Messages.receive(m))
+            .playToServer(Opened.TYPE, Opened.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) eternia.fun.Coach.did(p, "messages"); }));
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) Messages.install(bus);
     }
 
     static void send(ServerPlayer p, Voice.Say s) {
         if (heard != null) heard.accept(p, s);
+        SENT.merge(p.getUUID(), 1, Integer::sum);
         PacketDistributor.sendToPlayer(p, new Message(s.voice().ordinal(), s.sender(), s.title(), s.text(), s.face()));
     }
+    private static final java.util.Map<java.util.UUID, Integer> SENT = new java.util.HashMap<>();
+    /** How many messages this player got since the server started. */
+    public static int count(ServerPlayer p) { return SENT.getOrDefault(p.getUUID(), 0); }
     /** For the launch tests: hears everything that is said, or null. */
     public static java.util.function.BiConsumer<ServerPlayer, Voice.Say> heard;
 }
