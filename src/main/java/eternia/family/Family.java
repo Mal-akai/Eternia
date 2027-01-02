@@ -35,7 +35,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * Getting married and having children (GOD/Noxys, 2 Jan 2027: "players can have children that are actually compatible and
  * has stats and can grow up and do its own things"). Who belongs to whom is {@link Kin}, their bodies {@link Bodies}, what
- * they say {@link FamilyTalk}, playing on as your child {@link Heirs}. Rules and numbers: docs/FAMILIES.md. PROVISIONAL.
+ * they say {@link FamilyTalk}, playing on as your child {@link Heirs}. Rules and numbers: docs/ROLEPLAY.md. PROVISIONAL.
  */
 public final class Family {
     private Family() {}
@@ -51,7 +51,7 @@ public final class Family {
         game.addListener((ServerTickEvent.Post e) -> { if (e.getServer().getTickCount() % 20 == 0) second(e.getServer()); });
         game.addListener((RegisterCommandsEvent e) -> commands(e));
         Bodies.listen(game); Heirs.listen(game);
-        TestMenu.add("Me", "Give me a family", "A spouse and four children, from baby to grown up.", "family admin test", TestMenu.CLOSE);
+        TestMenu.add("Me", "Roleplay: a family", "A spouse and four children, from baby to grown up.", "family admin test", TestMenu.CLOSE);
         TestMenu.add("Me", "My children are 1 day older", "", "family admin age 1");
     }
 
@@ -212,6 +212,7 @@ public final class Family {
     private static int tell(ServerPlayer p, String what) { if (what != null) Voice.FOLK.say("", what).from("Your family").icon(new ItemStack(Items.POPPY)).to(p); FamilyNet.refresh(p); return what == null ? 1 : 0; }
 
     private static void commands(RegisterCommandsEvent e) {
+        e.getDispatcher().register(Commands.literal("roleplay").executes(c -> { FamilyNet.open(c.getSource().getPlayerOrException()); return 1; }));
         var root = Commands.literal("family").executes(c -> { FamilyNet.open(c.getSource().getPlayerOrException()); return 1; })
             .then(Commands.literal("propose").then(Commands.argument("player", EntityArgument.player()).executes(c -> { var p = c.getSource().getPlayerOrException(); return tell(p, propose(p, EntityArgument.getPlayer(c, "player"))); })))
             .then(Commands.literal("yes").executes(c -> { var p = c.getSource().getPlayerOrException(); return tell(p, answer(p, true)); }))

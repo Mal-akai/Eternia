@@ -95,6 +95,7 @@ final class DragonLookShots {
         p.getAbilities().flying = true;
         p.onUpdateAbilities();
         p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        if (Boolean.getBoolean("eternia.coats")) { coats(p, turn); return; }
         if (Boolean.getBoolean("eternia.beasts")) { beasts(p, turn); return; }
         var kinds = eternia.race.DragonKind.values();
         String[] of = {"fire", "earth", "poison", "water", "lightning", "psychic", "acid", "air", "darkness"};
@@ -121,6 +122,22 @@ final class DragonLookShots {
             m.setNoGravity(true);
             m.setYBodyRot(turn); m.setYHeadRot(turn);
             m.setData(eternia.race.RaceLook.TYPE, "beast:" + k.id() + (i < kinds.length ? "" : ":form"));
+            p.level().addFreshEntity(m);
+        }
+    }
+
+    /** What can be chosen at the mirror: every Beastkind birth and a half-dragon, each row with the next coat and shape. From behind: the coats after those. */
+    private static void coats(ServerPlayer p, float turn) {
+        var kinds = eternia.race.BeastKind.values();
+        for (int i = 0; i < (kinds.length + 1) * 3; i++) {
+            var m = net.minecraft.world.entity.EntityTypes.MANNEQUIN.create(p.level(), net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            if (m == null) return;
+            int n = i % (kinds.length + 1), row = i / (kinds.length + 1);
+            m.snapTo(p.getX() + 6.4 - n * 1.6, 182.2 - row * 2.5, p.getZ() + 9, 0, 0);
+            m.setNoGravity(true);
+            m.setYBodyRot(turn); m.setYHeadRot(turn);
+            if (n < kinds.length) m.setData(eternia.race.RaceLook.TYPE, "beast:" + kinds[n].id()); else m.setData(DragonLook.TYPE, new DragonLook("fire", false));
+            m.setData(eternia.race.RaceLook.STYLE, row << eternia.race.Coat.SHAPE | (turn > 100 ? row + 1 : row + 4) << eternia.race.Coat.COAT);
             p.level().addFreshEntity(m);
         }
     }

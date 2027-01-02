@@ -41,7 +41,7 @@ public final class Hero {
         if (p == null) { if (profile == null) profile = ResolvableProfile.createUnresolved(id); return; }
         profile = ResolvableProfile.createResolved(p.getGameProfile());
         String race = p.getData(eternia.race.RaceLook.TYPE); int style = p.getData(eternia.race.RaceLook.STYLE);
-        body = (race.equals("elf") || race.equals("vampire") ? EARS : 0) | ((style & 12) != 0 ? HORNS : 0) | (p.getData(eternia.race.DragonLook.TYPE).stage() >= eternia.race.DragonLook.FULL ? WINGS : 0);
+        body = (race.equals("elf") || race.equals("vampire") ? EARS : 0) | ((style & eternia.race.Coat.DEMON) != 0 && (style & 12) != 0 ? HORNS : 0) | (p.getData(eternia.race.DragonLook.TYPE).stage() >= eternia.race.DragonLook.FULL ? WINGS : 0);
     }
     /** Another great deed of the same hero: the greatest decides the pose, the others stand below it. False if the plate tells it already. */
     boolean also(Pose pose, int rank, String text, String brief, long day) {

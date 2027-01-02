@@ -20,7 +20,7 @@ public final class FamilyPanel extends Screen {
     private int chosen, scroll, down;
     private String armed = "";
 
-    FamilyPanel() { super(Component.literal("Family")); }
+    FamilyPanel() { super(Component.literal("Roleplay")); }
     public static void receive(FamilyNet.View v) {
         rows = v.rows();
         if (v.open()) Codex.open(Codex.FAMILY);

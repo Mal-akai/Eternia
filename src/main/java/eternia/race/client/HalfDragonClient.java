@@ -35,7 +35,8 @@ public final class HalfDragonClient {
     private HalfDragonClient() {}
 
     /** What one drawn half-dragon looks like this frame. */
-    public record Look(String affinity, boolean slim, boolean wings, boolean tail, boolean horns, boolean hide, String kind, HalfDragonModel.Pose pose) {
+    public record Look(String affinity, boolean slim, boolean wings, boolean tail, boolean horns, boolean hide, String kind, int style, HalfDragonModel.Pose pose) {
+        int tint() { return eternia.race.Coat.shade("dragon", style).tint(); }
         Identifier parts() { return texture(affinity); }
         Identifier scales() { return texture(affinity + (hide ? "_hide" : "_scales") + (slim ? "_slim" : "")); }
     }
@@ -107,7 +108,7 @@ public final class HalfDragonClient {
                 var mutation=avatar.getExistingDataOrNull(eternia.vesper.Vesper.LOOK);
                 if(!state.isSpectator&&mutation!=null&&mutation!=0)state.setRenderData(MUTATION,mutation);
                 var style = eternia.folk.client.SelfClient.style(avatar);
-                if (!state.isSpectator && style != null && (style & 15) != 0)
+                if (!state.isSpectator && style != null && ((style & 3) != 0 || (style & eternia.race.Coat.DEMON) != 0))
                     state.setRenderData(STYLE, style);
                 var look = avatar.getExistingDataOrNull(DragonLook.TYPE);
                 if (look == null || !look.dragon() || state.isSpectator) return;
@@ -119,7 +120,7 @@ public final class HalfDragonClient {
                     look.stage() >= DragonLook.HIDE && !(state.chestEquipment.getItem() instanceof eternia.dragonkind.DragonWings),
                     full && state.headItem.isEmpty() && state.wornHeadType == null,   // not through a carved pumpkin or mob head
                     look.stage() == DragonLook.HIDE || look.kind().equals("kobold") || eternia.race.DragonForm.in(avatar),   // in dragon form only the first-person arm is drawn
-                    look.kind(), pose(avatar, state, look.open())));
+                    look.kind(), full && style != null ? style : 0, pose(avatar, state, look.open())));
             }
         });
     }
@@ -155,6 +156,6 @@ public final class HalfDragonClient {
         var arm = right ? model.rightArm : model.leftArm;
         arm.resetPose();
         arm.zRot = right ? .1f : -.1f;   // the same rest angle as the arm underneath
-        e.getSubmitNodeCollector().submitModelPart(arm, e.getPoseStack(), RenderTypes.entityCutout(look.scales()), e.getLightCoords(), OverlayTexture.NO_OVERLAY, null);
+        e.getSubmitNodeCollector().submitModelPart(arm, e.getPoseStack(), RenderTypes.entityCutout(look.scales()), e.getLightCoords(), OverlayTexture.NO_OVERLAY, null, look.tint(), 0);
     }
 }

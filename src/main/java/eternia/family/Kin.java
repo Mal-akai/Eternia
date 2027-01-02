@@ -78,7 +78,7 @@ public final class Kin extends SavedData {
             boolean small = !teen(); return new Look(l.skin(), l.hair() == 6 ? 0 : l.hair(), l.colour(), l.eyes(), 0, small ? Look.suit((id & 1) == 0 ? "tunic" : "gown") : l.suit(), l.dye(), l.ears(), 0).pack();
         }
         public long face() { return seen() & 0xffffffffL | (long) genes << 32; }
-        String marks() { return race.equals("dragon") || race.equals("demon") || race.equals("beast") ? race + ":" + eternia.race.Blood.element(blood) : ""; }
+        String marks() { return race.equals("dragon") || race.equals("demon") || race.equals("beast") ? race + ":" + (race.equals("beast") ? blood : eternia.race.Blood.element(blood)) : ""; }
 
         private Person() {}
         private Person(CompoundTag t) {
@@ -219,6 +219,6 @@ public final class Kin extends SavedData {
     }
 
     static String race(Person p) {
-        return switch (p.race) { case "dragon" -> eternia.race.Blood.kind(p.blood).title.toLowerCase(Locale.ROOT); case "beast" -> eternia.race.BeastKind.of(p.blood) == null ? "beastkind" : eternia.race.BeastKind.of(p.blood).title.toLowerCase(Locale.ROOT); case "demon" -> p.blood.isEmpty() ? "demon" : p.blood.toLowerCase(Locale.ROOT); default -> p.race; };
+        return switch (p.race) { case "dragon" -> eternia.race.Blood.kind(p.blood).title.toLowerCase(Locale.ROOT); case "beast" -> eternia.race.BeastKind.of(eternia.race.Blood.element(p.blood)) == null ? "beastkind" : eternia.race.BeastKind.of(eternia.race.Blood.element(p.blood)).title.toLowerCase(Locale.ROOT); case "demon" -> p.blood.isEmpty() ? "demon" : p.blood.toLowerCase(Locale.ROOT); default -> p.race; };
     }
 }
