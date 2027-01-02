@@ -76,6 +76,9 @@ public final class Bosses {
         }
     }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
+    /** Calls a boss. All about it: {@link Letter}. */
+    static final DeferredItem<Letter> LETTER = ITEMS.registerItem("strongly_worded_letter", Letter::new, () -> new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
+
     /** Puts a house round a player for a moment. */
     static Vacancy shelter(ServerPlayer p) {
         ServerLevel w = p.level(); Vacancy v = VACANCY.get().create(w, EntitySpawnReason.EVENT);
@@ -91,7 +94,7 @@ public final class Bosses {
         LandBosses.all(); SeaBosses.all(); DeepBosses.all(); HighBosses.all(); Boss.listen(); Ladder.listen(); BossArmour.listen(); Spoils.register(bus);
         ENTITIES.register(bus); ITEMS.register(bus);
         TABS.register("bosses", () -> net.minecraft.world.item.CreativeModeTab.builder().title(Component.translatable("itemGroup.eternia.bosses")).icon(() -> new ItemStack(MOBILE_HOME.get()))
-            .displayItems((params, out) -> { out.accept(MOBILE_HOME.get()); BossSpec.each(b -> b.items.forEach(i -> out.accept(i.get()))); }).build());
+            .displayItems((params, out) -> { out.accept(MOBILE_HOME.get()); out.accept(LETTER.get()); BossSpec.each(b -> b.items.forEach(i -> out.accept(i.get()))); }).build());
         TABS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(RENTFREE.get(), Rentfree.attributes().build());
@@ -108,7 +111,7 @@ public final class Bosses {
     static final long YOUNG = 24000, TRY = 1200, AGAIN = 24000; static final int ONE_IN = 4, HUNTED = 2, NEAR = 20, FAR = 52, HEARD = 96;
     /** Ticks before the same player, or anybody who was near, meets any other boss, and how near no second one turns up. */
     static final long PAUSE = 24000; static final int APART = 160;
-    private static final String NEXT = "eternia_rentfree_next", ANY = "eternia_boss_next";
+    static final String NEXT = "eternia_rentfree_next", ANY = "eternia_boss_next";
 
     /** Everything that counts as a boss here, Rentfree included. */
     public static boolean is(net.minecraft.world.entity.Entity e) { return e instanceof Boss || e instanceof Rentfree; }
@@ -144,7 +147,7 @@ public final class Bosses {
             if (over) it.remove(); if (System.nanoTime() - start > BUDGET) return;
         }
     }
-    private static void note(ServerPlayer p, String key, long until, ServerLevel w) {
+    static void note(ServerPlayer p, String key, long until, ServerLevel w) {
         var kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(key, until); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept); pause(p, w);
     }
     /** Everybody near this player waits for the next boss: one for the whole group, otherwise every friend would bring the next as soon as the last is gone. */
@@ -193,7 +196,7 @@ public final class Bosses {
         }
         return w.canSeeSky(at) && Seasons.natural(w, at);
     }
-    private static String way(Vec3 from, BlockPos to) {
+    static String way(Vec3 from, BlockPos to) {
         double dx = to.getX() + .5 - from.x, dz = to.getZ() + .5 - from.z;
         String ns = Math.abs(dz) * 2 < Math.abs(dx) ? "" : dz > 0 ? "south" : "north", ew = Math.abs(dx) * 2 < Math.abs(dz) ? "" : dx > 0 ? "east" : "west";
         return ns + (ns.isEmpty() || ew.isEmpty() ? "" : "-") + ew;

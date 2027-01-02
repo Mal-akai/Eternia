@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:feather",
+    "minecraft:ink_sac",
+    {
+      "neoforge:ingredient_type": "neoforge:compound",
+      "children": [
+        {
+          "neoforge:ingredient_type": "eternia:boss_part",
+          "tier": 1
+        },
+        {
+          "neoforge:ingredient_type": "eternia:boss_part",
+          "tier": 2
+        },
+        {
+          "neoforge:ingredient_type": "eternia:boss_part",
+          "tier": 3
+        },
+        {
+          "neoforge:ingredient_type": "eternia:boss_part",
+          "tier": 4
+        },
+        {
+          "neoforge:ingredient_type": "eternia:boss_part",
+          "tier": 5
+        }
+      ]
+    }
+  ],
+  "result": {
+    "id": "eternia:strongly_worded_letter",
+    "count": 2
+  }
+}

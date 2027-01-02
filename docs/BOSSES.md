@@ -392,6 +392,19 @@ Every boss leaves **two materials** and **one trophy** besides its weapon, toy a
 
 Once a minute, each player has a 1 in 4 chance that one of the bosses that fit the place comes out of the ground 18 to 48 blocks away. Everybody within 160 blocks of that player then waits a day (20 minutes) for any other boss, so **a group meets one boss, not one each**. Whoever hunts a boss for the Guild waits half as long. Nobody meets the same boss twice in a day, or one within 160 blocks of another. An unbeaten boss leaves after a day. None come on the first day of a world.
 
+## Calling a boss
+
+The **Strongly Worded Letter** (`eternia.boss.Letter`) calls a boss to whoever sends it, so nobody has to wait for a full moon beside a ruin.
+
+- **Make it** from paper, a feather, an ink sac and a **diamond**. With **any boss material** instead of the diamond you get **two**. The first way needs no boss, so a new player can write to one they never met.
+- **Without a name** it goes to the boss the Guild has a price on for you, or else to the one **nearest your level that you never beat**.
+- **Named at an anvil** after a boss, it goes to that one: `Rain Supreme`, `deja vu`, `weather`. Capitals and accents don't matter, and a part of the name is enough if it fits only one. The tooltip says who it is for and their level. A stack is named at once.
+- **Right-click outside.** The boss comes 18 to 48 blocks away, whatever the place, hour and weather. Its world must be right, and bosses that swim need open water 3 blocks deep nearby.
+- **One letter a day** (20 minutes) for you and everybody within 160 blocks, because friends fight and are paid together. It counts as a meeting, so the next boss that comes by itself waits as usual. The pay stays the same: the full prize for a first win, a third of the points and no coins after that.
+- A letter that can't be delivered is not used up, and it says what is in the way.
+
+Price, wait and distances are Claude's and *provisional*.
+
 ## Making a boss
 
 1. **The fight** is a class that extends `Boss`: list its `moves()`, `pick` one, and `act` it out tick by tick with the tools there (`hit`, `crush`, `sweep`, `line`, `mark`, `lob`, `ring`, `ram`, `prop`, `stun`, `gauge`...). `answered` tells it that somebody guarded, parried or dodged it; `struck` changes what a blow does. `state()` is a number the clients know too.

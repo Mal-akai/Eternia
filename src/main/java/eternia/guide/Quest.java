@@ -178,6 +178,7 @@ public record Quest(String level, String id, String icon, String title, List<Str
             .grid("- gold_ingot - gold_ingot eternia_dungeons:dungeon_key_common gold_ingot - gold_ingot -", "eternia_dungeons:dungeon_key_uncommon"),
         q(HERO, "boss", "eternia:mobile_home", "Beat your first boss", "Its prize is the **Mobile Home**. Hold it and **right-click** to hide in a house!",
             "Wear **iron armour** and go to a **beach**. A message tells you when **Rentfree** is near. It is a **giant crab** that lives in a house.",
+            "It does not come? Make a **Strongly Worded Letter** from **paper, a feather, an ink sac and a diamond**. Write **Rentfree** on it at an **anvil**, then **right-click** outside.",
             "**Smash its 2 empty houses** first. Then it can't hide in them.",
             "**Break the house** on its back. {+Now hit the soft crab!}",
             "See a **circle** on the ground? {-Run out of it!}"),
