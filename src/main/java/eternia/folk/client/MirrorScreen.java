@@ -5,6 +5,7 @@ import eternia.folk.Look;
 import eternia.look.Gene;
 import eternia.look.Self;
 import eternia.look.Trait;
+import eternia.race.Coat;
 import eternia.race.Lineage;
 import eternia.race.RaceLook;
 import eternia.text.Emphasis;
@@ -25,7 +26,7 @@ import org.joml.Vector3f;
 public final class MirrorScreen extends Screen {
     private static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, FRAME = 0xff5f4630, PANEL = 0xff1c1511, BUTTON = 0xff2a2019, OVER = 0xff453827, GREEN = 0xff6fe08a;
     private static final String[] TABS = {"Face", "Genes", "Race", "Clothes", "Traits", "Name"};
-    private static final String[] HAIR = {"Short", "Parted", "Long", "Tied", "Shaggy", "Bob", "Balding"}, BEARD = {"None", "Full", "Long", "Whiskers"}, HEIGHT = {"Short", "Normal", "Tall"}, HAIRPIECE = {"Nothing", "Rose ribbons", "Gold circlet"}, HORNS = {"None", "Ruby", "Ivory"};
+    private static final String[] HAIR = {"Short", "Parted", "Long", "Tied", "Shaggy", "Bob", "Balding"}, BEARD = {"None", "Full", "Long", "Whiskers"}, HEIGHT = {"Short", "Normal", "Tall"}, HAIRPIECE = {"Nothing", "Rose ribbons", "Gold circlet"};
     private static final int GENES = 1, TRAITS = 4, NAME = 5;
     private static final int FIGURE = 112, LINE = 19;
     private final boolean making; private final Screen back; private final boolean sealed;
@@ -34,11 +35,11 @@ public final class MirrorScreen extends Screen {
     private EditBox name; private String typed;
 
     private MirrorScreen(boolean making, int coins, Screen back) {
-        super(Component.literal("The mirror"));
+        super(Component.literal("Roleplay: your character"));
         this.making = making; this.back = back; this.coins = coins;
         var me = Self.of(Minecraft.getInstance().player);
         sealed = me.made(); traits = sealed ? me.traits() : 0; height2 = me.height(); hides = Gene.hides(me.genes()); typed = me.name(); own = me.look() < 0 && sealed;
-        style = Minecraft.getInstance().player.getData(RaceLook.STYLE) & 15;
+        style = Minecraft.getInstance().player.getData(RaceLook.STYLE) & ~Coat.DEMON;
         look = me.look() >= 0 ? me.look() : any(RandomSource.create());
     }
     public static void receive(Self.Mirror m) {
@@ -107,6 +108,13 @@ public final class MirrorScreen extends Screen {
         for (int i = 0; i < of.length; i++) { int k = i; word(x() + 52 + i * w, y, w - 2, 16, of[i], now == i, true, () -> act.accept(k)); }
     }
 
+    /** A title with its words in rows of three; returns where the next one starts. */
+    private int choices(String title, java.util.List<String> of, int now, int y, java.util.function.IntConsumer act) {
+        text(title, x(), y, MUTED);
+        int w = room() / 3;
+        for (int i = 0; i < of.size(); i++) { int n = i; word(x() + i % 3 * w, y + 10 + i / 3 * 16, w - 2, 15, of.get(i), now == i, true, () -> act.accept(n)); }
+        return y + 14 + (of.size() + 2) / 3 * 16;
+    }
     private void page() {
         int l = left(), t = top(), x = x(), room = room();
         var k = Look.of(look);
@@ -143,13 +151,12 @@ public final class MirrorScreen extends Screen {
             }
             case 2 -> {
                 String race = eternia.progress.ProgressClient.snapshot().race();
-                boolean demon = Lineage.base(race).equals("demon");
+                var coat = Coat.of(race);
                 lines(race.isEmpty() ? "**You choose your race next.** What it gives you grows on this body: long ears, scales, wings, a tail or demon marks." : "**" + Lineage.species(race) + "**, " + Lineage.subrace(race) + "\n" + shows(race), x, y, room);
-                text("In your hair", x, y + 50, MUTED);
-                int cw = room / 3;
-                for (int i = 0; i < 3; i++) { int n = i; word(x + i * cw, y + 61, cw - 2, 17, HAIRPIECE[i], (style & 3) == i, true, () -> style = style & 12 | n); }
-                text(demon ? "Your horns" : "Horns grow on demons only", x, y + 88, MUTED);
-                if (demon) for (int i = 0; i < 3; i++) { int n = i; word(x + i * cw, y + 99, cw - 2, 17, HORNS[i], style >> 2 == i, true, () -> style = style & 3 | n << 2); }
+                int at = y + 42;
+                if (!coat.coats().isEmpty()) at = choices(coat.coat(), coat.coats().stream().map(Coat.Shade::name).toList(), Coat.coat(style), at, n -> style = style & ~Coat.COATS | n << Coat.COAT);
+                if (!coat.shapes().isEmpty()) at = choices(coat.part(), coat.shapes(), Coat.shape(style), at, n -> style = style & ~Coat.SHAPES | n << Coat.SHAPE);
+                choices("In your hair", java.util.List.of(HAIRPIECE), style & 3, at, n -> style = style & ~3 | n);
             }
             case 3 -> {
                 swatches("Colour", Look.DYES, Self.DYES, k.dye(), y, i -> with(k.skin(), k.hair(), k.colour(), k.eyes(), k.beard(), k.suit(), i));
@@ -184,8 +191,8 @@ public final class MirrorScreen extends Screen {
     /** What everybody sees of this race. */
     private static String shows(String race) {
         return switch (Lineage.base(race)) {
-            case "dragon" -> "Your {+scales, horns, wings and tail} grow over the skin you choose.";
-            case "beast" -> "Your {+animal parts} grow over the skin you choose.";
+            case "dragon" -> "Your {+scales, horns, wings and tail} grow over your skin. Their shade is yours to choose.";
+            case "beast" -> "You have the parts of {+your own animal}, and only of that one. How they look is yours to choose.";
             case "demon" -> "{+Marks} cover the skin you choose, more with every tier.";
             case "elf" -> "Your {+long ears} take the colour of your skin.";
             case "vampire" -> "A {+pale shade} lies over your skin, and your ears are long.";
@@ -218,7 +225,7 @@ public final class MirrorScreen extends Screen {
     }
     private void figure(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1) {
         var me = Minecraft.getInstance().player; if (me == null) return;
-        SelfClient.trying = own ? -1L : look | (long) genes() << 32; SelfClient.style = style; SelfClient.close = tab <= GENES;
+        SelfClient.trying = own ? -1L : look | (long) genes() << 32; SelfClient.style = style | (Lineage.base(eternia.progress.ProgressClient.snapshot().race()).equals("demon") ? Coat.DEMON : 0); SelfClient.close = tab <= GENES;
         try {
             var s = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(me).createRenderState(me, 1);
             s.shadowPieces.clear(); s.outlineColor = 0; s.nameTag = null;

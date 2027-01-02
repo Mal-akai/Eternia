@@ -1,4 +1,6 @@
-# Characters and families
+# Roleplay: characters and families
+
+"Roleplay" is GOD's name for this whole part of the mod (2 Jan 2027): the mirror, traits, genes, marriage and children. Players find it under Codex > **Roleplay** (`/roleplay`).
 
 Who a player is to look at, and what they were born with. Code: `eternia.look` (rules), `eternia.family` (marriage, children, heirs), `eternia.folk.client` (`MirrorScreen`, `SelfClient`, `Wardrobe`). Everything marked PROVISIONAL is Claude's draft.
 
@@ -10,12 +12,31 @@ Opens in the White Room before the three wishes, and later with `/mirror` or Cod
 |---|---|---|
 | Face | skin, hair, colour, eyes, beard, height (short -6%, tall +5%) | yes, free |
 | Genes | hair, eyes and skin nobody can choose, rolled with a rarity | reroll: 2 free, then 2 God Coins; each can be hidden |
-| Race | ribbons or a circlet for everybody, horns for demons; what the race shows | yes, free |
+| Race | ribbons or a circlet for everybody, and what your own birth can look like (next section) | yes, free |
 | Clothes | 22 outfits in 12 colours; uniforms and the colours of Great Houses are not among them | yes, free |
 | Traits | two of 14 | **never** |
 | Name | what people call the player. The tag over the head stays the account's name | yes, if nobody online has it |
 
 "Use my own skin" keeps the player's Minecraft skin. Race parts (ears, scales, wings, tail, horns, marks, dead flesh) are drawn over the chosen look, so the two mix.
+
+## Looks that fit the birth
+
+GOD: "a dog beastman equipping rabbit ears or something makes no sense to me". So nobody picks parts; they pick how **their own** parts look. `race.Coat` is the list, and the server refuses anything that is not in the list of that birth. A new birth starts as it is born.
+
+| Birth | Colour | Shape |
+|---|---|---|
+| Half-dragons and their kinds | 5 shades of their own scales | horns, fins, antlers, feelers or crown: normal, long, short (kobolds have none) |
+| Werewolf, catfolk | 9 furs each | ears upright, large, folded |
+| Foxfolk | 4 furs | ears upright, large, folded |
+| Rabbitfolk | 6 furs | ears upright, hanging, one down |
+| Bearfolk | 5 furs | ears round, large, small |
+| Hawkfolk | 5 plumages | head feathers normal, long, short |
+| Minotaur | 3 hides | horns normal, long, short |
+| Merfolk | 6 scale colours | fins normal, long, short |
+| Lycan | 9 furs for the night | |
+| Demons | | horns none, curved, swept |
+
+Children of Beastkind inherit the coat. A borrowed face borrows the coat too. Gribble's rabbit and fox bottles still work on everybody, but a body with animal, dragon or demon parts of its own **keeps only its own** (`Coat.keeps`); elves and vampires keep their ears. Coats use Minecraft's own animal textures and tints, no new art.
 
 ## Genes
 
@@ -29,11 +50,11 @@ Pixels are painted by `Wardrobe`: grey layers from `textures/entity/citizen`, co
 
 ## Saved as
 
-Attachment `eternia:self` (synced, kept through death), cleared when a soul starts again (`PlayerPoints.reincarnate`). Ornaments and horns stay in the journal key `appearance`.
+Attachment `eternia:self` (synced, kept through death), cleared when a soul starts again (`PlayerPoints.reincarnate`). Ornaments, coat and shape are in the journal key `appearance`, with the birth they were chosen for in `appearanceOf`.
 
 # Families
 
-Asked for by GOD, 2 Jan 2027: "players can have children that are actually compatible and has stats and can grow up and do its own things [...] or maybe you can even play as your kid if you perm die or something or rp die". Every number, name and line below is Claude's draft. All commands also have buttons: Codex > **Family**, or `/family`.
+Asked for by GOD, 2 Jan 2027: "players can have children that are actually compatible and has stats and can grow up and do its own things [...] or maybe you can even play as your kid if you perm die or something or rp die". Every number, name and line below is Claude's draft. All commands also have buttons: Codex > **Roleplay**, or `/family`.
 
 ## Getting married
 
