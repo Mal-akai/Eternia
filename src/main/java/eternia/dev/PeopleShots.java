@@ -113,7 +113,8 @@ public final class PeopleShots {
             case 175 -> { Citizen c = null; for (var x : mc.level.entitiesForRendering()) if (x instanceof Citizen o && (c == null || o.distanceTo(mc.player) < c.distanceTo(mc.player))) c = o; if (c != null) { mc.gameMode.interact(mc.player, c, new net.minecraft.world.phys.EntityHitResult(c), net.minecraft.world.InteractionHand.MAIN_HAND); } }
             case 205 -> { step("talk"); if (mc.gui.screen() instanceof TalkScreen s && s.spot("chat") instanceof int[] at) SmokeClient.click(mc, at[0], at[1]); }
             case 222 -> step("talk-2");
-            case 250 -> { mc.gui.setScreen(null); }
+            case 225 -> op("people admin friends");
+            case 235 -> mc.gui.setScreen(null);   // a friend waves goodbye
             case 275 -> op("people admin clear");
             default -> { }
         }
