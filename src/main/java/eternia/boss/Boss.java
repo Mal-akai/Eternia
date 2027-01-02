@@ -225,6 +225,13 @@ public abstract class Boss extends Monster implements Animated {
         for (ServerPlayer p : w.players()) if (fighters.contains(p.getUUID()) && p.isAlive() && p.distanceToSqr(this) < Ladder.PAID * Ladder.PAID) seen.put(p.getUUID(), w.getGameTime());
         int n = Math.min(CROWD, here(w)); if (n > 0 && n < people()) gather(n);
     }
+    /** Whether one player fights it alone. */
+    protected final boolean duel() { return people() < 2; }
+    /** Their names, for a bar that everybody reads: in a group "you" could be anyone. */
+    protected final String names(ServerLevel w, java.util.Collection<UUID> who) {
+        var out = new java.util.ArrayList<String>(); for (UUID u : who) if (w.getPlayerByUUID(u) instanceof Player p) out.add(p.getScoreboardName());
+        return out.size() > 3 ? out.get(0) + ", " + out.get(1) + " and " + (out.size() - 2) + " more" : String.join(", ", out);
+    }
     private int people() { return (int) Math.round((crowd - 1) / COMPANY) + 1; }
     /** More players, a tougher boss, also when a friend joins late. How hurt it is stays the same. */
     void gather(int players) {

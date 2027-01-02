@@ -33,6 +33,18 @@ Asked for by GOD, 1 Jan 2027: *"i dont want to make 100 bosses that can be kille
 
 Measured with a scripted player that backs away from every move and never uses a boss's weakness: a player without points in diamond gear wins most fights up to level 10, a few up to 21 (three to five minutes without a mistake), and none of those tried from 22 to 30. With all 120 ranks it wins most up to the middle thirties. No real player has tried it yet.
 
+Fought to the end by three scripted players of the boss's own level, without skills, food or potions:
+
+| Fight | In plain netherite | In gear from bosses a few levels below |
+| --- | --- | --- |
+| **Buster** (46), in the ocean | lost after 3 min 27 s, a third of his health left | **won in 2 min 35 s**, nobody died |
+| **Loan Shark** (43), in the Nether | lost after 48 s | **won in 2 min 28 s**, nobody died |
+| **Jormungarry** (78), called with a letter in the ocean | not tried | lost after 2 min 13 s, **15% of his health left** |
+| **Snailed It** (63), in the End | not measured | lost after 2 min 6 s, **less than 40% of its health left** |
+| **Hot Potato** (79), in the Nether | not tried | lost after 40 s: nobody played his game with the bomb |
+
+Strength is about right when a group that knows the basics, but not the boss, gets this close. Knowing the boss, skills and potions come on top. The scripted players learned a little between the two tries (when to dodge, and to guard the shark's bite), so not all of the difference is the gear. Most of it should be: a boss weapon of level 43 does **twice** the damage of netherite.
+
 ### Who stands where
 
 | Levels | Bosses |

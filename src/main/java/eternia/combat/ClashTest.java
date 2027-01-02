@@ -113,6 +113,11 @@ public final class ClashTest {
             float riposte = hit(b, a); check("the blow after it is harder", riposte > light * 1.3f, riposte + " against " + light);
             check("no second dodge at once", !Moves.dash(b), ""); b.tickCount += Moves.SAFE; rest(a);
             check("it does not last", hit(a, b) > 0, b.getHealth());
+            // In water too: half the bosses of the sea are beaten by it.
+            ready(Items.IRON_SWORD, Items.IRON_SWORD); var pool = b.blockPosition(); var dry = l.getBlockState(pool);
+            l.setBlockAndUpdate(pool, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState()); b.baseTick(); b.setOnGround(false);
+            check("a dodge in water", b.isInWater() && Moves.dash(b) && hit(a, b) == 0, b.isInWater() + ", left " + Guard.left(b)); b.tickCount += Moves.SAFE;
+            l.setBlockAndUpdate(pool, dry); b.baseTick();
             ready(Items.IRON_SWORD, Items.IRON_SWORD); Moves.dash(b); b.tickCount += 2;
             check("a heavy strike misses a dodger", heavy(Moves.need(a)) == 0, b.getHealth());
             b.hurtServer(l, b.damageSources().onFire(), 2); check("fire does not", b.getHealth() < b.getMaxHealth(), b.getHealth());

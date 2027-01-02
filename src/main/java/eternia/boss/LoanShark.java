@@ -71,7 +71,7 @@ public final class LoanShark extends Boss {
         if (under() && tickCount % 2 == 0) dust(w, position(), 5, .7);
         float all = 0; int last = 0;
         for (var it = loans.entrySet().iterator(); it.hasNext(); ) { var l = it.next(); if (l.getValue().until <= tickCount) { float keep = (float) (l.getValue().owed * INTEREST); it.remove(); if (getTarget() != null && keep > .5f) { heal(keep); playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 2, .7f); w.sendParticles(ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 2, getZ(), 30, 1.4, .8, 1.4, 0); } continue; } all += l.getValue().owed; last = Math.max(last, l.getValue().until - tickCount); }
-        gauge(all > .5f ? "It owes you " + Math.max(1, Math.round(all / 2)) + (Math.round(all / 2) > 1 ? " hearts" : " heart") + ": hit it to get them back" : under() && getTarget() != null ? "Nothing reaches it down there. Guard its bite!" : null, all > .5f ? last / (double) TERM : 1, all > .5f ? BossEvent.BossBarColor.GREEN : BossEvent.BossBarColor.WHITE);
+        gauge(all > .5f && !duel() ? "It owes hearts to " + names(w, loans.keySet()) + ": hit it to get yours back" : all > .5f ? "It owes you " + Math.max(1, Math.round(all / 2)) + (Math.round(all / 2) > 1 ? " hearts" : " heart") + ": hit it to get them back" : under() && getTarget() != null ? "Nothing reaches it down there. Guard its bite!" : null, all > .5f ? last / (double) TERM : 1, all > .5f ? BossEvent.BossBarColor.GREEN : BossEvent.BossBarColor.WHITE);
     }
     @Override protected void restart(ServerLevel w) { loans.clear(); state(0); }
     @Override protected void begun(ServerLevel w, LivingEntity by) { up = SURFACED - 8; }

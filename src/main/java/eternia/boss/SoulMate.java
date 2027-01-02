@@ -40,7 +40,7 @@ public final class SoulMate extends Boss {
         }
         return amount;
     }
-    void bind(ServerLevel w, LivingEntity e) { if (e instanceof ServerPlayer) { bound.put(e.getUUID(), tickCount + VOWS); w.playSound(null, e.blockPosition(), SoundEvents.CHAIN_PLACE, getSoundSource(), 2, .6f); w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, e.getX(), e.getY() + 1, e.getZ(), 30, .4, .6, .4, .03); } }
+    void bind(ServerLevel w, LivingEntity e) { if (e instanceof ServerPlayer p) { bound.put(e.getUUID(), tickCount + VOWS); DeepGear.tell(p, "You are chained to her! Your hits hurt you too. Run until it snaps"); w.playSound(null, e.blockPosition(), SoundEvents.CHAIN_PLACE, getSoundSource(), 2, .6f); w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, e.getX(), e.getY() + 1, e.getZ(), 30, .4, .6, .4, .03); } }
     @Override protected void always(ServerLevel w) {
         double far = 0;
         for (var it = bound.entrySet().iterator(); it.hasNext(); ) {
@@ -54,7 +54,7 @@ public final class SoulMate extends Boss {
             }
             far = Math.max(far, d.horizontalDistance()); if (tickCount % 2 == 0) for (double k = .6; k < d.length(); k += .7) { Vec3 q = from.add(d.normalize().scale(k)); w.sendParticles(k % 1.4 < .7 ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.WAX_OFF, q.x, q.y - Math.sin(Math.PI * k / d.length()) * .6, q.z, 1, 0, 0, 0, 0); }
         }
-        gauge(getTarget() == null || stunned() ? null : bound.isEmpty() ? "Don't let the chain catch you" : "Chained! Your hits hurt you too. RUN until it snaps", bound.isEmpty() ? 1 : far / SNAP, BossEvent.BossBarColor.BLUE);
+        gauge(getTarget() == null || stunned() ? null : bound.isEmpty() ? "Don't let the chain catch you" : !duel() ? "Chained: " + names(w, bound.keySet()) + ". RUN until it snaps" : "Chained! Your hits hurt you too. RUN until it snaps", bound.isEmpty() ? 1 : far / SNAP, BossEvent.BossBarColor.BLUE);
     }
     @Override protected void restart(ServerLevel w) { bound.clear(); }
 

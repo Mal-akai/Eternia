@@ -50,14 +50,14 @@ public final class Escargone extends Islander {
     }
     void slime(ServerLevel w, LivingEntity e) {
         w.sendParticles(ParticleTypes.ITEM_SLIME, e.getX(), e.getY() + 1, e.getZ(), 30, .4, .5, .4, 0); if (!(e instanceof ServerPlayer p) || p.getMainHandItem().isEmpty()) return;
-        slimy.put(p.getUUID(), new Slime(p.getMainHandItem().getItem(), tickCount + DRIES)); w.playSound(null, p.blockPosition(), SoundEvents.SLIME_BLOCK_PLACE, getSoundSource(), 2, .6f);
+        slimy.put(p.getUUID(), new Slime(p.getMainHandItem().getItem(), tickCount + DRIES)); DeepGear.tell(p, "Your weapon is slimy! Hit it " + WIPES + " times with something else, or your fists"); w.playSound(null, p.blockPosition(), SoundEvents.SLIME_BLOCK_PLACE, getSoundSource(), 2, .6f);
     }
     /** It missed, and the tongue is stuck to the floor. */
     @Override protected void answered(ServerPlayer p, String how) { if (now() == LICK && (how.equals("dodge") || how.equals("parry"))) later(1, () -> { stun(80); playSound(SoundEvents.SLIME_ATTACK, 3, .5f); }); }
     @Override protected void always(ServerLevel w) {
         comeBack(w); slimy.values().removeIf(s -> s.until <= tickCount); if (getTarget() != null && tickCount % 4 == 0 && getDeltaMovement().horizontalDistanceSqr() > .002) w.sendParticles(ParticleTypes.ITEM_SLIME, getX(), getY() + .1, getZ(), 3, .8, 0, .8, 0);
         Slime s = slimy.isEmpty() ? null : slimy.values().iterator().next();
-        gauge(getTarget() == null || stunned() ? null : s == null ? "Dodge its tongue" : slimy.size() > 1 ? "Your weapons are slimy! Hit it with something else" : s.item.getDefaultInstance().getHoverName().getString() + ": slimy! Hit it " + s.left + (s.left == 1 ? " time" : " times") + " with something else, or your fists", s == null ? 1 : s.left / (double) WIPES, s == null ? BossEvent.BossBarColor.WHITE : BossEvent.BossBarColor.GREEN);
+        gauge(getTarget() == null || stunned() ? null : s == null ? "Dodge its tongue" : !duel() ? "Slimy weapon: " + names(w, slimy.keySet()) : s.item.getDefaultInstance().getHoverName().getString() + ": slimy! Hit it " + s.left + (s.left == 1 ? " time" : " times") + " with something else, or your fists", s == null ? 1 : s.left / (double) WIPES, s == null ? BossEvent.BossBarColor.WHITE : BossEvent.BossBarColor.GREEN);
     }
     @Override protected void restart(ServerLevel w) { slimy.clear(); }
 
