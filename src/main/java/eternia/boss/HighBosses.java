@@ -20,14 +20,15 @@ public final class HighBosses {
     static final int HIGH = 110;
     private static final Place.Test SUBURBS = (w, p, at) -> Capital.intersects(w, at, SUBURB) && !Capital.intersects(w, at, 8);
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, KNIGHTMARE, DINGBAT, GUSTAV;
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, KNIGHTMARE, DINGBAT, GUSTAV, WRAPSTAR, VANGECKO, URSA;
     static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL, CHAPEL;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER, STORM;
+    static BossSpec.PropType[] POTS;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER, STORM, SONG, MASTERSTROKE, WISH;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); knightmare(); dingbat(); gustav();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); knightmare(); dingbat(); gustav(); wrapstar(); vangecko(); ursa();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -245,6 +246,52 @@ public final class HighBosses {
         b.armour("One does not chase after things. Things come.", new BossArmour.Trick("Items and experience within", "12 blocks fly to you.") {
             @Override protected void worn(net.minecraft.server.level.ServerPlayer p, net.minecraft.server.level.ServerLevel w) { HighGear.gather(p, w); }
         });
+    }
+    private static void wrapstar() {
+        var b = WRAPSTAR = BossSpec.of("wrapstar", "Wrap Star", "Number one for three thousand years").level(60).body(WrapStar::new, 2.1f, 4.9f).color(0xffcf50)
+            .arrives(Place.land(x -> x.is(Tags.Biomes.IS_DESERT)).when(Place.NIGHT), "You have front row tickets", "**Wrap Star** is back on tour, in the sand to the **{way}**.")
+            .codex("A pharaoh who sang. He has been dead for three thousand years and has not cancelled one show.",
+                "In his **encore** he ties you to himself with his own bandages. **Run once all the way round him** and he is wrapped up: **stunned for 5.5 seconds**. Too slow, and he **pulls you in**. His **mic drop** sends a ring over the ground: **jump**. Step out of the three rows of **beetles**.",
+                "**In deserts, at night.**",
+                "**One More Song** ties up everybody near you.", "Deserts, at night");
+        SONG = b.special("one_more_song", "They never ask twice.", List.of("Use: bandages hold up to 5 foes within", "10 blocks for 4 seconds, then they do " + (int) b.gear(7), "damage. Bosses only get the damage.", "Every 40 seconds."), 800, HighGear::song);
+        b.weapon("mic_drop", 1.0, 1800, Rarity.RARE, BossSpec.mends("royal_linen"), "Nothing left to say.", List.of("Every third full swing drops the mic:", (int) b.gear(4) + " damage to foes within 4 blocks."), HighGear::drop);
+        b.charge("gift_wrap", "It is you. You are the gift.", List.of("Use: wraps you up. Heals 6 hearts", "over 6 seconds."), 300, (p, w, s) -> { p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 145, 2)); w.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.WOOL_PLACE, net.minecraft.sounds.SoundSource.PLAYERS, 1, .8f); return true; });
+        b.material("royal_linen", Rarity.UNCOMMON, "Three thousand years old. Hand wash only.");
+        b.material("golden_record", Rarity.RARE, "It only has one song, and it is about him.");
+        b.material("tour_dust", Rarity.COMMON, "From every stage he ever stood on.");
+        b.armour("Some things only hurt afterwards.", HighArmour.LATER);
+    }
+    private static void vangecko() {
+        var b = VANGECKO = BossSpec.of("vangecko", "Vincent van Gecko", "He has not sold one yet").level(64).body(VanGecko::new, 2.3f, 4.2f).color(0x6cc8ff)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(SUBURBS).when(Place.DAY), "Somebody wants to paint you. All over.", "**Vincent van Gecko** has set up his easel outside the city, to the **{way}**.")
+            .codex("A gecko in a straw hat who paints outside the walls, because the city asked him to stop painting the walls.",
+                "He is always **one colour**: look at his **crest and brush**, or at the bar. **Step into the paint of that colour**, and your blows count in full. In any other they do **65% less**. **Six good blows** in his colour **stun him for 5 seconds**. Then he **changes colour**, and so must you. His **tongue** pulls you in: step aside.",
+                "**Outside the walls of a city**, by day.",
+                "**Masterstroke** paints a stripe of fire, frost or light.", "Near cities, by day");
+        POTS = new BossSpec.PropType[]{b.prop("vangecko_red", 1.1f, .9f, 1, () -> Blocks.SLIME_BLOCK, true), b.prop("vangecko_blue", 1.1f, .9f, 1, () -> Blocks.SLIME_BLOCK, true), b.prop("vangecko_yellow", 1.1f, .9f, 1, () -> Blocks.SLIME_BLOCK, true)};
+        MASTERSTROKE = b.special("masterstroke", "Worth a fortune, once you are dead.", List.of("Use: paints a stripe 12 blocks ahead that", "does " + (int) b.gear(6) + " damage. Red burns, blue slows,", "yellow shows foes and weakens them.", "In turns, every 20 seconds."), 400, HighGear::paint);
+        b.weapon("brush_with_death", 1.6, 1800, Rarity.RARE, BossSpec.mends("gecko_skin"), "It was nearly a still life.", List.of("Each full swing paints a foe. The third coat", "bursts for " + (int) b.gear(6) + " more damage."), HighGear::coat);
+        b.charge("paint_thinner", "Do not drink. Well, just this once.", List.of("Use: takes every bad effect off you,", "and you run faster for 8 seconds."), 300, HighGear::thinner);
+        b.material("gecko_skin", Rarity.UNCOMMON, "It still can't decide on a colour.");
+        b.material("unsold_painting", Rarity.RARE, "Sunflowers. Nobody wanted sunflowers.");
+        b.material("wet_paint", Rarity.COMMON, "You touched it. Everybody does.");
+        b.armour("It grows back.", HighArmour.TAIL);
+    }
+    private static void ursa() {
+        var b = URSA = BossSpec.of("ursa", "Ursa Minor Inconvenience", "She was asleep for a million years").level(68).body(Ursa::new, 3, 4.4f).color(0x9a8cff)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER) && !x.is(BiomeTags.IS_FOREST) && !x.is(BiomeTags.IS_JUNGLE)).when(Place.NIGHT).when((w, p, at) -> !w.isRaining()), "Seven stars are missing from the sky", "**Ursa** climbed down to see who is making that noise, to the **{way}**.")
+            .codex("A bear made of night sky, in a nightcap. Somebody woke her up, and she thinks it was you.",
+                "When she **stands up**, five stars fall, one after another. This time the **gold circle is where you want to be**: **stand in it when the star lands**. Each star you catch **heals you**, each one you miss **bursts**. **Catch four of five** and she is **stunned for 5.5 seconds**. Keep away from her **yawn**: it makes you slow.",
+                "**In open country, on clear nights.**",
+                "**When You Wish** lets stars fall on your foes.", "Open country, on clear nights");
+        WISH = b.special("when_you_wish", "Makes no difference who you are.", List.of("Use: seven stars fall on foes within 14", "blocks of where you look. Each does " + (int) b.gear(4), "damage. Every 40 seconds."), 800, HighGear::wish);
+        b.weapon("bear_necessities", 1.8, 1900, Rarity.RARE, BossSpec.mends("night_pelt"), "The simple ones.", List.of("Full swings also take 4% of the health", "your foe has left, " + (int) b.gear(8) + " at most."), HighGear::maul);
+        b.charge("star_cookie", "Left out for somebody else. Oh well.", List.of("Use: blows do 20% less to you", "for 20 seconds, and you see in the dark."), 600, (p, w, s) -> { p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 400, 0)); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 2400, 0, false, false)); w.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.GENERIC_EAT.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1.3f); return true; });
+        b.material("night_pelt", Rarity.UNCOMMON, "Look long enough and something looks back.");
+        b.material("lost_nightcap", Rarity.RARE, "Please give it back. Please.");
+        b.material("sprinkled_stars", Rarity.COMMON, "They get everywhere.");
+        b.armour("Somebody up there likes you.", HighArmour.STARS);
     }
     /** The hour around sunrise and sunset. */
     static boolean twilight(long clock) { long t = Math.floorMod(clock, 24000L); return t > 11500 && t < 13800 || t > 22300 || t < 700; }

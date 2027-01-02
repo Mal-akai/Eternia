@@ -38,7 +38,7 @@ final class HighTest {
         floor(w, at, Blocks.SMOOTH_STONE); clear(w, at); var out = new StringBuilder();
         boolean ok = true;
         try {
-            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> knightmare(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> sets(w, at), () -> gear(w, at))) {
+            for (Supplier<String> s : List.<Supplier<String>>of(() -> pallbearer(w, at), () -> copycat(w, at), () -> deadbolt(w, at), () -> coo(w, at), () -> kettledrum(w, at), () -> weathercock(w, at), () -> curfew(w, at), () -> cumulonimbaa(w, at), () -> raccoonteur(w, at), () -> moomentum(w, at), () -> bill(w, at), () -> knightmare(w, at), () -> dingbat(w, at), () -> gustav(w, at), () -> wrapstar(w, at), () -> vangecko(w, at), () -> ursa(w, at), () -> sets(w, at), () -> gear(w, at))) {
                 try { out.append(' ').append(s.get()).append(','); } catch (Exception e) { ok = false; out.append(" [").append(e.getMessage() == null ? e.toString() : e.getMessage()).append("],"); }
                 clear(w, at);
             }
@@ -217,6 +217,36 @@ final class HighTest {
         String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.STORM::get); return "Gustav" + s;
     }
 
+    private static String wrapstar(ServerLevel w, BlockPos at) {
+        WrapStar b = start(w, at, HighBosses.WRAPSTAR, WrapStar.class); LivingEntity foe = dummy(w, at, 5); blow(w, b, foe, 5);
+        for (double pace : new double[]{.1, .26}) {
+            check(until(b, foe, 1500, () -> b.now().id().equals("encore")) > 0, "no encore"); foe.setHealth(1000); double[] way = {0}; float[] got = {0}; boolean[] down = {false};
+            until(b, foe, 165, () -> { if (b.stunned()) return down[0] = true; if (!b.now().id().equals("encore")) return true; if (b.ticksInTest() > WrapStar.THROW) way[0] += pace / 5; near(foe, b.position().add(Math.cos(way[0]) * 5, 0, Math.sin(way[0]) * 5)); got[0] = Math.max(got[0], 1000 - foe.getHealth()); return false; });
+            check(down[0] == pace > .2, "at " + pace + " a tick, " + b.turned() + " of the way round, stunned " + down[0]); check(pace > .2 || 1000 - foe.getHealth() > 4, "he pulled for " + (1000 - foe.getHealth())); until(b, foe, 200, () -> !b.stunned() && b.now() == Boss.NONE);
+        }
+        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.SONG::get); return "Wrap Star" + s;
+    }
+    private static String vangecko(ServerLevel w, BlockPos at) {
+        VanGecko b = start(w, at, HighBosses.VANGECKO, VanGecko.class); LivingEntity foe = dummy(w, at, 3); blow(w, b, foe, 5); check(b.props(w).size() == 3, b.props(w).size() + " pots");
+        float[] took = new float[2]; for (int i = 0; i < 2; i++) {
+            int want = (b.colour() + 1 - i) % 3; Prop pot = b.props(w).stream().filter(p -> p.getType() == HighBosses.POTS[want].type().get()).findFirst().orElseThrow(); near(foe, pot.position()); int c = b.colour(); until(b, foe, 4, () -> false); check(b.colour() == c, "he changed his mind in the middle"); near(foe, b.position().add(0, 0, 3)); b.setHealth(b.getMaxHealth()); blow(w, b, foe, 20); took[i] = b.getMaxHealth() - b.getHealth();
+        }
+        check(Math.abs(took[0] - took[1] * VanGecko.WRONG) < .6, "in the wrong colour a blow took " + took[0] + ", in his " + took[1]); for (int i = 0; i < 8 && !b.stunned(); i++) { b.setHealth(b.getMaxHealth()); blow(w, b, foe, 5); run(b); } check(b.stunned(), "six blows in his colour did not stun him, " + b.right());
+        b.setHealth(b.getMaxHealth()); int was = b.colour(); check(until(b, foe, 500, () -> b.colour() != was) > 0, "he stays " + VanGecko.NAMES[was]); tap(w, b.props(w).getFirst(), foe); check(b.props(w).size() == 3, "a pot broke");
+        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.MASTERSTROKE::get); return "Vincent" + s;
+    }
+    private static String ursa(ServerLevel w, BlockPos at) {
+        Ursa b = start(w, at, HighBosses.URSA, Ursa.class); LivingEntity foe = dummy(w, at, 5); blow(w, b, foe, 5); near(foe, b.position().add(0, 0, 5));
+        for (boolean runs : new boolean[]{false, true}) {
+            check(until(b, foe, 1500, () -> b.now().id().equals("wish")) > 0, "no star falls"); foe.setHealth(1000); boolean[] down = {false}; Vec3 home = foe.position(); int[] most = {0};
+            until(b, foe, 165, () -> { if (b.stunned()) return down[0] = true; if (!b.now().id().equals("wish")) return true; most[0] = Math.max(most[0], b.caught());
+                // At a player's running pace, straight to the star that lands next.
+                Vec3 q = b.next(); if (runs && q != null) { Vec3 d = q.subtract(foe.position()).multiply(1, 0, 1); if (d.length() > .3) near(foe, foe.position().add(d.normalize().scale(Math.min(.26, d.length())))); } return false; });
+            check(down[0] == runs, (runs ? "running, " : "standing still, ") + most[0] + " stars caught, stunned " + down[0]); check(runs || 1000 - foe.getHealth() > 3, "missed stars took " + (1000 - foe.getHealth())); until(b, foe, 200, () -> !b.stunned() && b.now() == Boss.NONE);
+        }
+        String s = spar(w, b, foe, 2400); slay(w, at, b, foe, HighBosses.WISH::get); return "Ursa" + s;
+    }
+
     private static void near(float got, double want, String what) { check(Math.abs(got - want) < .05, what + ": " + got + " instead of " + want); }
     /** What each of the first eleven sets does, without the armour's own protection. */
     private static String sets(ServerLevel w, BlockPos at) {
@@ -232,12 +262,14 @@ final class HighTest {
             foe.setTarget(p); HighArmour.QUIET.worn(p, w); check(foe.getTarget() == p, "a foe beside you forgot you"); foe.snapTo(p.getX() + 12, p.getY(), p.getZ()); HighArmour.QUIET.worn(p, w); check(foe.getTarget() == null, "a foe 12 blocks away still knows you");
             p.setSprinting(true); for (int i = 0; i < 5; i++) HighArmour.DASH.worn(p, w); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED), "fast too early"); HighArmour.DASH.worn(p, w); check(p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED), "not fast after 3 seconds"); p.setSprinting(false);
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 200)); HighArmour.POST.worn(p, w); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "the poison was delivered");
-            return "11 sets";
+            p.setHealth(most); near(HighArmour.LATER.hurt(p, w, hand, 8), 4, "half now"); for (int i = 0; i < 12; i++) HighArmour.LATER.worn(p, w); near(p.getHealth(), most - 4, "half later"); p.setHealth(2); HighArmour.LATER.hurt(p, w, hand, 40); for (int i = 0; i < 20; i++) HighArmour.LATER.worn(p, w); near(p.getHealth(), 1, "the half that can't kill"); p.setHealth(most);
+            near(HighArmour.TAIL.hurt(p, w, hand, 2), 2, "a scratch on the tail"); near(HighArmour.TAIL.hurt(p, w, hand, 9), 0, "the tail"); near(HighArmour.TAIL.hurt(p, w, hand, 9), 9, "no tail left"); foe.snapTo(p.getX() + 2, p.getY(), p.getZ()); for (int i = 1; i <= 4; i++) near(HighArmour.STARS.hit(p, w, foe, 10, true), i == 4 ? 16 : 10, "hit " + i + " under the stars");
+            return "14 sets";
         } finally { foe.discard(); eternia.dev.Mock.leave(p); }
     }
 
     private static String gear(ServerLevel w, BlockPos at) {
-        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.KNIGHTMARE, HighBosses.DINGBAT, HighBosses.GUSTAV)) for (var i : b.items) {
+        for (BossSpec b : List.of(HighBosses.PALLBEARER, HighBosses.COPYCAT, HighBosses.DEADBOLT, HighBosses.COO, HighBosses.KETTLEDRUM, HighBosses.WEATHERCOCK, HighBosses.CURFEW, HighBosses.CUMULONIMBAA, HighBosses.RACCOONTEUR, HighBosses.MOOMENTUM, HighBosses.BILL, HighBosses.KNIGHTMARE, HighBosses.DINGBAT, HighBosses.GUSTAV, HighBosses.WRAPSTAR, HighBosses.VANGECKO, HighBosses.URSA)) for (var i : b.items) {
             var id = BuiltInRegistries.ITEM.getKey(i.get()); check(HighTest.class.getResource("/assets/eternia/items/" + id.getPath() + ".json") != null, "no picture for " + id);
         }
         ServerPlayer p = Mock.join(w, "high", at.getX() + .5, at.getY(), at.getZ() + .5);
@@ -266,7 +298,13 @@ final class HighTest {
             near(husk, stood.add(0, 0, 4)); for (boolean bites : new boolean[]{false, true}) { husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.spin(p, w, bites ? 20 : 4); check(husk.getHealth() < 200 == bites && husk.getDeltaMovement().horizontalDistance() > .3, "Eye of the Storm left the husk " + husk.getHealth() + ", moving " + husk.getDeltaMovement()); }
             for (boolean up : new boolean[]{false, true}) { husk.setDeltaMovement(Vec3.ZERO); husk.setOnGround(!up); husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.seat(p, w, husk, true); check(husk.getHealth() < 200 == up && husk.getDeltaMovement().y > .3, "The Chairman, foe in the air " + up + ", left the husk " + husk.getHealth()); } husk.setOnGround(true); husk.setDeltaMovement(Vec3.ZERO);
             var coin = new net.minecraft.world.entity.item.ItemEntity(w, p.getX() + 8, p.getY(), p.getZ(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND)); coin.setNoPickUpDelay(); w.addFreshEntity(coin); coin.setDeltaMovement(Vec3.ZERO); HighGear.gather(p, w); check(coin.getDeltaMovement().x < -.3, "the coat left a diamond lying there: " + coin.getDeltaMovement()); coin.discard();
-            p.removeAllEffects(); HighGear.rush(p, w, husk, false); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "a rushed swing was enough for Rush Hour"); HighGear.rush(p, w, husk, true); check(p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED) && p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "Rush Hour gave nothing"); return "42 items";
+            p.removeAllEffects(); HighGear.rush(p, w, husk, false); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "a rushed swing was enough for Rush Hour"); HighGear.rush(p, w, husk, true); check(p.hasEffect(net.minecraft.world.effect.MobEffects.SPEED) && p.hasEffect(net.minecraft.world.effect.MobEffects.HASTE), "Rush Hour gave nothing");
+            p.snapTo(stood); p.setYRot(0); p.setXRot(0); near(husk, stood.add(0, 0, 4)); husk.removeAllEffects(); husk.setHealth(200); husk.damageCooldownTime = 0; use(p, HighBosses.SONG.get()); check(husk.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS) && husk.getHealth() == 200, "One More Song holds nobody"); HighGear.due(w); check(husk.getHealth() < 200, "One More Song hurt nobody");
+            for (int i = 0; i < 3; i++) { husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.drop(p, w, husk, true); check(husk.getHealth() < 200 == i > 1, "Mic Drop, hit " + i + ", left " + husk.getHealth()); } for (int i = 0; i < 3; i++) { husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.coat(p, w, husk, true); check(husk.getHealth() < 200 == i > 1, "Brush with Death, coat " + i + ", left " + husk.getHealth()); }
+            husk.removeAllEffects(); for (int i = 0; i < 3; i++) { husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.paint(p, w, ItemStack.EMPTY); check(husk.getHealth() < 200, "Masterstroke " + i + " missed"); } check(husk.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS) && husk.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS), "the paint does nothing");
+            husk.setHealth(200); husk.damageCooldownTime = 0; HighGear.maul(p, w, husk, true); float bite = 200 - husk.getHealth(); check(bite > 2 && bite <= 8.1, "Bear Necessities took " + bite); husk.setHealth(200); husk.damageCooldownTime = 0; use(p, HighBosses.WISH.get()); HighGear.due(w); check(husk.getHealth() < 200, "no star fell on the husk");
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 200)); HighGear.thinner(p, w, ItemStack.EMPTY); check(!p.hasEffect(net.minecraft.world.effect.MobEffects.POISON), "Paint Thinner left the poison");
+            return "51 items";
         } finally { Mock.leave(p); }
     }
     private static void use(ServerPlayer p, net.minecraft.world.item.Item i) { var s = new ItemStack(i); p.setItemInHand(InteractionHand.MAIN_HAND, s); check(s.use(p.level(), p, InteractionHand.MAIN_HAND).consumesAction(), i + " did nothing"); }

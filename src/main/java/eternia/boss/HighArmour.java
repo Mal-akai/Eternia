@@ -17,7 +17,7 @@ import net.minecraft.world.level.LightLayer;
 /** What a full set from the first eleven bosses of dungeons, cities and storms does. PROVISIONAL BALANCE. */
 final class HighArmour {
     private HighArmour() {}
-    private static final class Worn { int graves, dash, still; float seen = -1; }
+    private static final class Worn { int graves, dash, still, tail, hits; float owed; float seen = -1; }
     private static final Map<ServerPlayer, Worn> WORN = new WeakHashMap<>();
     private static Worn of(ServerPlayer p) { return WORN.computeIfAbsent(p, x -> new Worn()); }
 
@@ -57,5 +57,25 @@ final class HighArmour {
     };
     static final BossArmour.Trick POST = new BossArmour.Trick("Poison, slowness and weakness", "are returned within half a second.") {
         @Override protected void worn(ServerPlayer p, ServerLevel w) { p.removeEffect(MobEffects.POISON); p.removeEffect(MobEffects.SLOWNESS); p.removeEffect(MobEffects.WEAKNESS); }
+    };
+    static final BossArmour.Trick LATER = new BossArmour.Trick("Half of every blow comes later, over", "5 seconds, and that half can't kill you.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (amount >= 1000) return amount; of(p).owed += amount * .5f; return amount * .5f; }
+        @Override protected void worn(ServerPlayer p, ServerLevel w) {
+            Worn t = of(p); if (t.owed <= 0) return; float now = Math.min(t.owed, Math.max(.5f, p.getMaxHealth() * .02f + t.owed * .1f)); t.owed = p.isAlive() ? t.owed - now : 0;
+            if (p.isAlive()) { p.setHealth(Math.max(Math.min(1, p.getHealth()), p.getHealth() - now)); w.sendParticles(ParticleTypes.WHITE_ASH, p.getX(), p.getY() + 1, p.getZ(), 6, .3, .5, .3, 0); }
+        }
+    };
+    static final BossArmour.Trick TAIL = new BossArmour.Trick("Once a minute, a blow of 3 hearts or", "more only gets your tail.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
+            Worn t = of(p); if (amount < 6 || amount >= 1000 || t.tail > p.tickCount) return amount; t.tail = p.tickCount + 1200;
+            w.playSound(null, p.blockPosition(), SoundEvents.SLIME_BLOCK_BREAK, SoundSource.PLAYERS, 1.5f, 1.3f); w.sendParticles(ParticleTypes.ITEM_SLIME, p.getX(), p.getY() + .6, p.getZ(), 30, .3, .3, .3, .1); return 0;
+        }
+        @Override protected void worn(ServerPlayer p, ServerLevel w) { Worn t = of(p); if (t.tail - p.tickCount > 1200) t.tail = 0; }   // somebody who died starts counting again
+    };
+    static final BossArmour.Trick STARS = new BossArmour.Trick("With every fourth full hit a star falls", "and does 60% of it to foes within 3 blocks.") {
+        @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) {
+            if (!full || ++of(p).hits % 4 != 0) return amount;
+            HighGear.star(w, foe.position()); for (LivingEntity e : HighGear.foes(p, foe.position(), 3)) if (e != foe) HighGear.extra(p, w, e, amount * .6f, eternia.power.Element.LIGHT); return amount * 1.6f;
+        }
     };
 }

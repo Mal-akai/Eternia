@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " RG",
+    " LR",
+    "B  "
+  ],
+  "key": {
+    "R": "eternia:royal_linen",
+    "G": "eternia:golden_record",
+    "L": "minecraft:lapis_block",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:mic_drop",
+    "count": 1
+  }
+}
