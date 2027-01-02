@@ -47,6 +47,7 @@ public enum Rise {
     DOPPELGANGER("polymorph", "Doppelganger", 15, "faces and smells borrowed", "{+A borrowed face lasts 15 minutes}\n{+2 more hearts}", 4, 0),
     MAGEBANE("nullborn", "Magebane", 300, "magic damage taken", "{+Magic hurts a quarter as much}\n{+1 more heart}", 2, 0),
     VAMPIRE_LORD(Vampire.VAMPIRE, "Vampire lord", 40, "drinks of blood", "{+The sun no longer burns you}\n{+2 more hearts}", 4, 1),
+    PACK_LORD(Lycan.LYCAN, "Lord of the pack", 100, "monsters slain at night", "{+2 more hearts}\n{+Stronger hits}", 4, 1),
     ALPHA("beast", "Alpha", 150, "monsters slain", "{+2 more hearts}\n{+Stronger hits}\n{+5% faster}", 4, 1);
 
     public final String race, title, deed, gives;
@@ -164,7 +165,7 @@ public enum Rise {
         boolean counts = switch (r) {
             case HERO, ALPHA -> true;
             case FOLK_HERO -> dead.getBbHeight() * dead.getBbWidth() >= 2 * p.getBbHeight() * p.getBbWidth() || Demon.boss(dead);
-            case NIGHTBLADE -> p.level().isDarkOutside();
+            case NIGHTBLADE, PACK_LORD -> p.level().isDarkOutside();
             case SAINT -> Undeath.is(dead);
             case WARLORD -> p.getHealth() < p.getMaxHealth() / 2;
             default -> false;

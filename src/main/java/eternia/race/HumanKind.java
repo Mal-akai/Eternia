@@ -60,7 +60,7 @@ public enum HumanKind {
     HALFLING(12, 0xffb5623a, .05, 2, 6, 2, "human_tumble", "{+2x stamina}\n{+3 hearts more}\n{+Stronger hits}\n{+Faster feet}\n{-Almost no mana}\n**Small body**");
 
     /** The skill of a body that humankind turns into. */
-    private static final Map<String, String> TURNED = Map.of(Vampire.VAMPIRE, "human_mist", Undeath.GHOUL, "human_lunge", Undeath.SKELETON, "human_bones", DragonBlood.LIZARDFOLK, "dragon_claw");
+    private static final Map<String, String> TURNED = Map.of(Vampire.VAMPIRE, "human_mist", Lycan.LYCAN, "human_moon", Undeath.GHOUL, "human_lunge", Undeath.SKELETON, "human_bones", DragonBlood.LIZARDFOLK, "dragon_claw");
 
     public final int weight, color;
     final double mana, stamina, health, strength;
@@ -308,6 +308,12 @@ public enum HumanKind {
                     t.hurtServer(l, hit, 6); give(t, MobEffects.WEAKNESS, 120, 0, p); give(t, MobEffects.SLOWNESS, 60, 0, p);
                 }
                 show(p, ParticleTypes.SQUID_INK, SoundEvents.BEACON_DEACTIVATE, .7f);
+            }
+            case "moon" -> {
+                for (var t : DragonKind.foes(p, 10)) { give(t, MobEffects.SLOWNESS, 80, 0, p); give(t, MobEffects.WEAKNESS, 80, 0, p); }
+                give(p, MobEffects.SPEED, 160, 1, p); give(p, MobEffects.STRENGTH, 160, 0, p);
+                if (Lycan.out(p)) p.heal(6);
+                show(p, ParticleTypes.SONIC_BOOM, SoundEvents.RAVAGER_ROAR, 1.6f);
             }
             case "mist" -> {
                 give(p, MobEffects.INVISIBILITY, 80, 0, p); give(p, MobEffects.SPEED, 80, 2, p); give(p, MobEffects.RESISTANCE, 80, 1, p);

@@ -19,6 +19,13 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# Bitten by the moon: lycans — 2 Jan 2027
+
+Author: Claude. Claude's own idea while fleshing out the races for GOD, not confirmed. Details: [HUMANKIND.md](HUMANKIND.md), "Bitten: the lycan".
+
+- **Angry wolves at night and werewolves in beast form can turn a human into a lycan.** Human by day, and **every night the beast comes out**: much stronger and faster, but gold hurts twice as much.
+- **Cure:** a golden apple while you have Weakness.
+
 # Beastkind, and nine ways to be human — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "anything animal should be beastkind", "humans need to still be human", "every race should have a passive and active ability". The lists and numbers are Claude's, not confirmed. Details: [BEASTKIND.md](BEASTKIND.md), [HUMANKIND.md](HUMANKIND.md).
