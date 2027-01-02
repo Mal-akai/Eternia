@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:sleepy_spore",
+    "eternia:sleepy_spore",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:spore_puff",
+    "count": 2
+  }
+}

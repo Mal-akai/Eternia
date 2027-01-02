@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:bramble_burr",
+    "eternia:bramble_burr",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "eternia:prickle_paste",
+    "count": 2
+  }
+}

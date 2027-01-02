@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:lurking_root",
+    "minecraft:bone_meal"
+  ],
+  "result": {
+    "id": "eternia:grab_root",
+    "count": 2
+  }
+}

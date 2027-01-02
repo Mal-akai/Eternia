@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:warm_ash",
+    "eternia:warm_ash",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "eternia:ash_blanket",
+    "count": 2
+  }
+}

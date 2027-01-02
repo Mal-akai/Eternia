@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:mud_clapper",
+    "minecraft:brick",
+    "minecraft:brick",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "eternia:supper_bell",
+    "count": 1
+  }
+}

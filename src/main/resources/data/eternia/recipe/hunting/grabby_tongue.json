@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:mimic_tongue",
+    "minecraft:slime_ball",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:grabby_tongue",
+    "count": 1
+  }
+}

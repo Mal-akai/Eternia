@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:reed_down",
+    "eternia:reed_down",
+    "minecraft:sugar_cane",
+    "minecraft:sugar_cane"
+  ],
+  "result": {
+    "id": "eternia:reed_snorkel",
+    "count": 1
+  }
+}

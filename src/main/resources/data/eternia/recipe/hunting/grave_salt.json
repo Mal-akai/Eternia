@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:ghoul_nail",
+    "minecraft:bone_meal",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "eternia:grave_salt",
+    "count": 2
+  }
+}

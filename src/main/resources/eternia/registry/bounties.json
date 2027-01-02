@@ -1422,6 +1422,26 @@
       "letter": "The healers have run out of fresh herbs. Bring something that will help."
     },
     {
+      "id": "itchy_mattress",
+      "slot": "common",
+      "kind": "deliver",
+      "name": "Itchy mattresses",
+      "item": "eternia:bramble_burr",
+      "count": 3,
+      "reward": "common",
+      "letter": "Somebody must test them before the other guild's visit."
+    },
+    {
+      "id": "cough_season",
+      "slot": "common",
+      "kind": "deliver",
+      "name": "Cough season",
+      "item": "eternia:amber_flake",
+      "count": 3,
+      "reward": "common",
+      "letter": "The whole choir has a cold. They still want to sing. Please hurry."
+    },
+    {
       "id": "scribe_pigments",
       "slot": "uncommon",
       "kind": "deliver",
@@ -1466,6 +1486,16 @@
       "letter": "The mages have a solution to their optics problem, if someone can brave the caves."
     },
     {
+      "id": "lick_and_stamp",
+      "slot": "rare",
+      "kind": "deliver",
+      "name": "Lick and stamp",
+      "item": "eternia:mimic_tongue",
+      "count": 2,
+      "reward": "rare",
+      "letter": "The post room has nine hundred envelopes. Don't ask. Just bring them."
+    },
+    {
       "id": "field_herbs",
       "slot": "uncommon",
       "kind": "deliver",
@@ -1475,6 +1505,26 @@
       "reward": "uncommon",
       "task": "Deliver 6 field herbs (Rainreed, Sunpetal, Swiftmint or Soulclover)",
       "letter": "Scouts are preparing for a long journey. Bring fresh field herbs."
+    },
+    {
+      "id": "walking_hedge",
+      "slot": "uncommon",
+      "kind": "deliver",
+      "name": "The hedge walked off",
+      "item": "eternia:lurking_root",
+      "count": 2,
+      "reward": "uncommon",
+      "letter": "Our gardener planted it on Monday. On Tuesday it was in the kitchen."
+    },
+    {
+      "id": "cold_feet",
+      "slot": "uncommon",
+      "kind": "deliver",
+      "name": "Cold feet",
+      "item": "eternia:warm_ash",
+      "count": 4,
+      "reward": "uncommon",
+      "letter": "The night watch wants warm boots. They will not say what goes into them."
     }
   ]
 }
