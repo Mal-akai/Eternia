@@ -1,3 +1,12 @@
+# Reply All: three bosses in a row — 2 Jan 2027
+
+Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. This challenge is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Reply All".
+
+- **Write `Everybody` on three Strongly Worded Letters:** three bosses come, **one after another**, each **stronger than the last**. They come angry, and there are only **10 seconds** between them.
+- **Beat all three for a big prize:** points, God Coins and a better satchel, on top of what each boss pays. In full **once for every 20 levels**.
+- **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
+- **If nobody is left to fight, it is over.** The next letter waits **an hour**.
+
 # The bosses have staff now: eight henchmen — 2 Jan 2027
 
 Author: Claude. Requested by GOD: lots of content around the bosses. The henchmen are Claude's idea, not confirmed by GOD. How they work: [BOSSES.md](BOSSES.md), "Henchmen".

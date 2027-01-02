@@ -102,7 +102,7 @@ public final class Bosses {
             BossSpec.PROPS.values().forEach(p -> e.put(p.type().get(), Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, 20).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1).build()));
             e.put(VACANCY.get(), Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH, Vacancy.SOLID).add(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE, 1).build());
         });
-        NeoForge.EVENT_BUS.addListener(Bosses::tick); NeoForge.EVENT_BUS.addListener(Henchman::roam); NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> LOOKING.clear()); NeoForge.EVENT_BUS.addListener(Bosses::commands);
+        NeoForge.EVENT_BUS.addListener(Bosses::tick); NeoForge.EVENT_BUS.addListener(Henchman::roam); NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> Rush.tick(e)); NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> { LOOKING.clear(); Rush.stop(); }); NeoForge.EVENT_BUS.addListener(Bosses::commands);
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) BossClient.install(bus);
     }
 
@@ -218,6 +218,7 @@ public final class Bosses {
             .then(Commands.argument("kind", StringArgumentType.word()).suggests((c, s) -> { for (var k : Henchman.Kind.values()) s.suggest(k.id); return s.buildFuture(); }).executes(c -> { for (var k : Henchman.Kind.values()) if (k.id.equals(StringArgumentType.getString(c, "kind"))) return Henchman.arrive(c.getSource().getLevel(), c.getSource().getPosition(), k, b) == null ? 0 : 1; return 0; }))));
         event.getDispatcher().register(Commands.literal("boss").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .then(summon).then(hench)
+            .then(Commands.literal("rush").then(Commands.argument("level", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, Ladder.TOP)).executes(c -> { String why = Rush.start(c.getSource().getLevel(), c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "level")); if (!why.isEmpty()) c.getSource().sendFailure(Component.literal(why.replace("*", ""))); return why.isEmpty() ? 1 : 0; })))
             .then(Commands.literal("ladder").executes(c -> { var steps = Ladder.steps(); c.getSource().sendSuccess(() -> Component.literal("Level and boss: " + String.join(", ", steps)), false); return steps.size(); }))
             .then(Commands.literal("stun").executes(c -> others(c.getSource().getLevel(), b -> b.stun(100))))
             .then(Commands.literal("hurt").executes(c -> others(c.getSource().getLevel(), b -> b.setHealth(b.getHealth() * .5f))))

@@ -405,6 +405,19 @@ The **Strongly Worded Letter** (`eternia.boss.Letter`) calls a boss to whoever s
 
 Price, wait and distances are Claude's and *provisional*.
 
+## Reply All: three bosses in a row
+
+**Write `Everybody` on three Strongly Worded Letters** and right-click outside (`eternia.boss.Rush`). Three bosses come, **one after another**, each of a **higher level** than the last.
+
+- **How strong:** the last one is the boss nearest your own level, the other two are weaker, up to 20 levels below it. `Everybody 60` asks for a last boss near level 60 instead, for a harder or an easier evening. Bosses that swim stay at home.
+- **No rest:** they come already angry. The next one is there **10 seconds** after the last fell, and a bar counts down to it.
+- **Nobody may give up:** when nobody is left to fight, the boss mends and the rush is **over**. What the beaten ones paid is yours, but there is no big prize. Friends can take turns: whoever falls may run back while another one holds out.
+- **The big prize** comes on top of what each boss pays, for everybody who fought **all three**: the **points** of a first win over the last boss, **one God Coin more** than it pays, and a **satchel one tier better**. It is paid in full once for each 20 levels (1 to 20, 21 to 40 and so on), after that a third of the points, no coins and a lesser satchel. The first group of a world to do it in each of those is remembered in its chronicle.
+- **The price:** three letters, and three days (an hour) until the next letter for whoever wrote it and everybody who fought. So it never brings more bosses than single letters do.
+- A restart of the server ends a rush; the boss that is there stays. Operators: `/boss rush <level>` starts one without letters.
+
+Names and numbers are Claude's and *provisional*.
+
 ## Henchmen
 
 Bosses have staff (`eternia.boss.Henchman`). One or two of them roam where a boss itself could turn up, and their name tag says whom they work for: "Lv 24 Paparazzo, works for Deadbolt". So a player learns which bosses are about, and what their fights ask for.
