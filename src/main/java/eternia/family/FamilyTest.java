@@ -59,8 +59,9 @@ public final class FamilyTest {
 
             // A child: looks, traits and genes of both.
             Relatives.talk(p, body); Relatives.answer(p, body, "baby"); check(k.coming.size() == 1, "no raven"); Relatives.answer(p, body, "baby"); check(k.coming.size() == 1, "two ravens"); Relatives.hush(p);
+            int own = spouse.genes; spouse.genes = 0;   // a hair gene of their own would take half of the children
             Person child = null; int inherited = 0; for (int i = 0; i < 200; i++) { var c = k.born(me, spouse, r); if (Gene.of(c.genes, Gene.Part.HAIR) == Gene.VOID_HAIR) inherited++; check(c.name.endsWith(" Oakhart") && c.child(me.id) && c.child(spouse.id) && Self.allowed(c.look & ~(1 << 24)) != -1, "a strange child: " + c.name); k.all.remove(c.id); }
-            check(inherited > 60, "her hair came to " + inherited + " of 200");
+            spouse.genes = own; check(inherited > 95, "her hair came to " + inherited + " of 200");   // two in three, 133 on average
             check(Family.child(p) != null, "a second raven by command");
             k.coming.clear(); child = k.born(me, spouse, r); child.scores = new int[] {18, 10, 14, 10, 10, 8}; child.race = "elf"; child.job = "follow"; child.boss = p.getUUID(); Bodies.place(child, l, floor.offset(1, 1, 1)); child.home = child.at; child.homeDim = child.dim;
             var cb = Bodies.spawn(s, k, child); check(cb.getScale() < .4 && cb.getMainHandItem().isEmpty(), "a baby of " + cb.getScale());
