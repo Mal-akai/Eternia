@@ -36,8 +36,8 @@ public final class DeepTest {
         BlockPos at = w.getRespawnData().pos().atY(230); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1); var out = new StringBuilder();
         ServerPlayer p = null; floor(w, at, Blocks.SMOOTH_STONE); clear(w, at);
         try {
-            p = Mock.join(w, "deep", at.getX() + .5, at.getY(), at.getZ() + 5.5); p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); for (var luck : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(luck).setBaseValue(0);
-            for (String id : ALL) { clear(w, at); home(p, at, 5); fight(w, at, p, id, out); }
+            p = Mock.join(w, "deep", at.getX() + .5, at.getY(), at.getZ() + 5.5); eternia.artisans.PlayerPoints.journal(p).putString("word", "CREATE"); p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); for (var luck : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(luck).setBaseValue(0);
+            for (String id : ALL) { clear(w, at); home(p, at, 5); fight(w, at, p, id, out); clear(w, at); home(p, at, 5); brink(w, at, p, id); }   // CREATE: Words are random, and some halve fire
             clear(w, at); home(p, at, 5); mole(w, at, p); clear(w, at); home(p, at, 5); statue(w, at, p); clear(w, at); home(p, at, 5); toad(w, at, p); clear(w, at); home(p, at, 5); shark(w, at, p); clear(w, at); home(p, at, 5); cat(w, at, p);
             for (Case c : List.<Case>of(DeepTest::ettin, DeepTest::bride, DeepTest::nurse, DeepTest::snail, DeepTest::bat, DeepTest::smith, DeepTest::potato, DeepTest::clock, DeepTest::queen, DeepTest::more, DeepTest::spider, DeepTest::hydra, DeepTest::eye, DeepTest::most, DeepTest::last, DeepTest::train, DeepTest::pig, DeepTest::dwarf, DeepTest::latest, DeepTest::kobold, DeepTest::door, DeepTest::magnet, DeepTest::candle, DeepTest::lawyer, DeepTest::odd, DeepTest::wardrobe)) { clear(w, at); home(p, at, 5); c.run(w, at, p); }
             clear(w, at); home(p, at, 5); items(w, at, p);
@@ -71,6 +71,11 @@ public final class DeepTest {
         out.append(id).append(' ').append(used).append(" took ").append(Math.round(lost)).append(", at most ").append(Math.round(most)).append("; ");
         check(lost > 15, id + " hardly hurt anyone: " + lost + " " + used); check(most < 30, id + " hit for " + most);
         p.setHealth(1000); home(p, at, 5); b.hurtServer(w, w.damageSources().genericKill(), Float.MAX_VALUE); for (int i = 0; i < 80 && !b.isRemoved(); i++) tick(b); check(b.isRemoved(), id + " did not go");
+    }
+    /** Over the edge, with nothing below: it comes back instead of falling out of the fight, or out of the End. */
+    private static void brink(ServerLevel w, BlockPos at, ServerPlayer p, String id) {
+        Boss b = boss(w, at, id); blow(w, b, p, 4); for (int i = 0; i < 5; i++) tick(b); b.begin(Boss.NONE); b.snapTo(at.getX() + .5 + R + 6, at.getY(), at.getZ() + .5, 90, 0); b.setOnGround(false); double low = 0; int i = 0;
+        for (; i < 200 && (i < 20 || !b.onGround()); i++) { tick(b); low = Math.min(low, b.getY() - at.getY()); } check(b.isAlive() && b.onGround() && b.getY() > at.getY() - 1, id + " fell off the edge: " + b.position().subtract(Vec3.atBottomCenterOf(at)) + " after " + i); check(low > -40, id + " fell " + low);
     }
     private static void mole(ServerLevel w, BlockPos at, ServerPlayer p) {
         Motherlode b = boss(w, at, "motherlode"); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_PICKAXE));

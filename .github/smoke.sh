@@ -42,6 +42,10 @@ grep -q "Eternia smoke: dragon builds OK" smoke-server.log || fail "dragon build
 grep -q "Eternia smoke: wild dragons and lairs OK" smoke-server.log || fail "wild dragons and lairs: $(grep -o "wild dragons and lairs FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: mythical beasts OK" smoke-server.log || fail "mythical beasts: $(grep -o "mythical beasts FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: boss ladder OK" smoke-server.log || fail "levels of the bosses: $(grep -o "boss ladder FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: deep bosses OK" smoke-server.log || fail "bosses of the caves, the Nether and the End: $(grep -o "deep bosses FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: sea bosses OK" smoke-server.log || fail "bosses of sea and ice: $(grep -o "FAILED: .*" <(grep "Eternia smoke: sea bosses" smoke-server.log) | head -1)" smoke-server.log
+# One long line for every boss, the land and the sky: any of them can fail in the middle of it.
+grep "Eternia smoke: bosses OK" smoke-server.log | grep -qv FAILED || fail "bosses: $(grep "Eternia smoke: bosses" smoke-server.log | grep -oE ".{0,40}FAILED.{0,300}" | head -1)" smoke-server.log
 grep -q "Eternia smoke: boss spoils OK" smoke-server.log || fail "what the loot of bosses is good for: $(grep -o "boss spoils FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals: $(grep -o "dust jackals FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: characters OK" smoke-server.log || fail "characters made at the mirror: $(grep -o "characters FAILED.*" smoke-server.log | head -1)" smoke-server.log
