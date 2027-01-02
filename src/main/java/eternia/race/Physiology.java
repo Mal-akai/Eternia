@@ -49,7 +49,8 @@ import java.util.List;
 public final class Physiology {
     private Physiology() {}
 
-    public static final List<String> DRAGON_SKILLS = List.of("dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_tail", DragonForm.ID);
+    /** Every skill some Dragonkind birth can have; who gets which is up to {@link DragonKind}. */
+    public static final List<String> DRAGON_SKILLS = java.util.Arrays.stream(DragonKind.values()).flatMap(k -> k.skills.stream()).distinct().toList();
 
     static final Identifier ARMOR = id("race_armor"), TOUGH = id("race_toughness"), HEALTH = id("race_health"), STRENGTH = id("race_strength"),
         SIZE = id("race_size"), MANA = id("race_mana"), STAMINA = id("race_stamina"), SPEED = id("race_speed"),
@@ -64,6 +65,7 @@ public final class Physiology {
         Undeath.register();
         DragonBlood.register();
         DragonForm.register();
+        DragonKind.register();
         Vampire.register();
         Demon.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) grant(p); });
@@ -96,6 +98,7 @@ public final class Physiology {
         else if (ghost(p)) { Possession.leave(p, null); Phasing.out(p); setGhost(p, false); }   // no longer a demon
         if (p.tickCount % 10 == 1) DemonLook.update(p);
         DragonForm.tick(p, r);
+        DragonKind.tick(p);
         NaturalWings.tick(p);
     }
 
@@ -105,18 +108,19 @@ public final class Physiology {
         // Keep these outside the training budget and remove them automatically on race changes.
         boolean human = Birth.humankind(r);
         int tier = Demon.tier(p);
+        var kind = DragonKind.of(p);
         var deal = SoulDeal.gift(p);
         mod(p, eternia.power.Stats.ACCURACY, ACCURACY, human ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, eternia.power.Stats.CRIT_CHANCE, CRIT, human ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, eternia.power.Stats.DODGE, DODGE, demon ? 1.5 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR, ARMOR, dragon ? 5 : lizard ? 3 : scaled ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? 2 : lizard ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? 6 : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0) + (demon ? 2 * (tier - 1) + (Demon.kind(p) == DemonKind.DIABLO ? 4 : 0) : 0), AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? 1 : halfling ? 2 : elf ? -.5 : lizard ? 1.5 : vampire ? 3 : demon && Demon.kind(p) == DemonKind.DIABLO ? 1 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
-        mod(p, Attributes.SCALE, SIZE, dragon ? .12 : halfling ? -.3 : lizard ? .06 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, Attributes.ARMOR, ARMOR, dragon ? kind.armor : lizard ? 3 : scaled ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ARMOR_TOUGHNESS, TOUGH, dragon ? kind.toughness : lizard ? 1 : 0, AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.MAX_HEALTH, HEALTH, (dragon ? kind.health : r.equals(Undeath.SKELETON) || elf ? -4 : halfling ? 6 : lizard || vampire ? 4 : 0) + (scaled ? 2 : 0) + (demon ? 2 * (tier - 1) + (Demon.kind(p) == DemonKind.DIABLO ? 4 : 0) : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.ATTACK_DAMAGE, STRENGTH, (dragon ? kind.strength : halfling ? 2 : elf ? -.5 : lizard ? 1.5 : vampire ? 3 : demon && Demon.kind(p) == DemonKind.DIABLO ? 1 : 0) + (scaled ? .5 : 0), AttributeModifier.Operation.ADD_VALUE);
+        mod(p, Attributes.SCALE, SIZE, dragon ? kind.size : halfling ? -.3 : lizard ? .06 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_MANA, MANA, demon ? Demon.MANA[tier] - 1 : elf || halfling ? Birth.mana(r) - 1 : vampire ? Birth.mana(Birth.ELF) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, eternia.power.Stats.MAX_STAMINA, STAMINA, elf || halfling ? Birth.stamina(r) - 1 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-        mod(p, Attributes.MOVEMENT_SPEED, SPEED, demon ? .025 : halfling ? .1 : vampire ? .15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        mod(p, Attributes.MOVEMENT_SPEED, SPEED, dragon ? kind.speed : demon ? .025 : halfling ? .1 : vampire ? .15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         mod(p, Attributes.MAX_HEALTH, DEAL_HEALTH, deal == SoulDeal.Gift.VIGOR ? 6 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.ATTACK_DAMAGE, DEAL_MIGHT, deal == SoulDeal.Gift.MIGHT ? 2 : 0, AttributeModifier.Operation.ADD_VALUE);
         mod(p, Attributes.MOVEMENT_SPEED, DEAL_HASTE, deal == SoulDeal.Gift.HASTE ? .15 : 0, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
@@ -187,7 +191,7 @@ public final class Physiology {
         DragonLook.update(p, race(p));
         p.level().playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_FLAP, SoundSource.PLAYERS, 1f, 1.3f);
         if (!on) p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0));
-        p.sendSystemMessage(Component.literal(on ? "Wings spread. Jump in the air to glide. See Racial Progression for upgrades." : "Your wings fold away.").withStyle(ChatFormatting.GOLD), true);
+        p.sendSystemMessage(Component.literal(on ? DragonKind.of(p).wings ? "Wings spread. Jump in the air to glide. See Racial Progression for upgrades." : "The wind takes you. Double-jump to fly." : DragonKind.of(p).wings ? "Your wings fold away." : "The wind lets you go.").withStyle(ChatFormatting.GOLD), true);
     }
 
     /** Casting a form again ends it, whatever its recharge says. */
@@ -214,7 +218,7 @@ public final class Physiology {
                 l.sendParticles(ParticleTypes.CRIT, p.getX(), p.getY() + 1, p.getZ(), 20, .4, .4, .4, .2);
                 p.sendSystemMessage(Component.literal("Your hands harden into claws for 12 seconds. Strike bare-handed.").withStyle(ChatFormatting.GOLD), true);
             }
-            case "wings" -> { if (race(p).equals("dragon")) setWings(p, !wings(p)); }
+            case "wings" -> { if (race(p).equals("dragon") && DragonKind.of(p).flies) setWings(p, !wings(p)); }
             case "tail" -> {
                 if (!race(p).equals("dragon")) return;
                 NaturalWings.sweep(p);
@@ -249,7 +253,7 @@ public final class Physiology {
                     t.addEffect(new MobEffectInstance(MobEffects.GLOWING, 160, 0, false, false));
                 p.sendSystemMessage(Component.literal("You feel every spark of mana nearby.").withStyle(ChatFormatting.DARK_PURPLE), true);
             }
-            default -> { }
+            default -> DragonKind.act(p, what);
         }
     }
 
@@ -264,7 +268,7 @@ public final class Physiology {
         for (LivingEntity t : l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(far), x -> x != p && x.isAlive())) {
             Vec3 to = t.position().add(0, t.getBbHeight() / 2, 0).subtract(eye);
             if (to.length() > far || to.normalize().dot(look) < .75) continue;
-            t.hurtServer(l, src, form ? DragonForm.BREATH_DAMAGE : 10f);
+            t.hurtServer(l, src, (form ? DragonForm.BREATH_DAMAGE : 10f) * (DragonKind.of(p) == DragonKind.HYDRA ? 1.3f : 1));
             if (el == eternia.power.Element.FIRE) t.setRemainingFireTicks(Math.max(t.getRemainingFireTicks(), 80));
             if (el == eternia.power.Element.ICE) t.setTicksFrozen(t.getTicksRequiredToFreeze() + 80);
         }

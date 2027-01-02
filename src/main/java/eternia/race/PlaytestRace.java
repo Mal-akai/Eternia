@@ -8,9 +8,9 @@ import net.minecraft.server.level.ServerPlayer;
 /** Temporary, for the playtest menu ({@link eternia.playtest.Playtest}): changes anyone into any race, whatever they were. */
 public final class PlaytestRace {
     private PlaytestRace() {}
-    public static final List<String> ALL = List.of(Undeath.HUMAN, Birth.ELF, Birth.HALFLING, DragonBlood.LIZARDFOLK, "dragon", Vampire.VAMPIRE, Undeath.GHOUL, Undeath.SKELETON, "demon");
+    public static final List<String> ALL = List.of(Undeath.HUMAN, Birth.ELF, Birth.HALFLING, DragonBlood.LIZARDFOLK, "dragon", Vampire.VAMPIRE, Undeath.GHOUL, Undeath.SKELETON, "drake", "wyvern", "serpent", "kobold", "faerie", "hydra", "lung", "basilisk", "demon");
     /** What the journal keeps about somebody's race, so a reset can put it back. */
-    public static final List<String> KEPT = List.of("race", Birth.AS, "leaning", Demon.KIND, "dragonHearts", "dragonTurned", "dragonKinds", "dragonLast");
+    public static final List<String> KEPT = List.of("race", Birth.AS, "leaning", Demon.KIND, "dragonHearts", "dragonTurned", "dragonKinds", "dragonLast", DragonKind.KIND);
 
     public static String tier(int n) { return Demon.NAMES[n]; }
 
@@ -21,7 +21,7 @@ public final class PlaytestRace {
         if (Physiology.wings(p)) Physiology.setWings(p, false);
         if (Undeath.undead(Physiology.race(p))) Undeath.become(p, Undeath.HUMAN);
         var j = PlayerPoints.journal(p);
-        for (String k : List.of(Demon.TIER, Demon.ESSENCE, Demon.KIND, Demon.OFFER)) j.remove(k);
+        for (String k : List.of(Demon.TIER, Demon.ESSENCE, Demon.KIND, Demon.OFFER, DragonKind.KIND, DragonKind.OFFER)) j.remove(k);
         Birth.set(p, Undeath.HUMAN);
         j.putString("skills", String.join(",", PlayerPoints.skills(p).stream().filter(s -> !Physiology.intrinsic(s) || s.startsWith("wish_")).toList()));
         look(p);
@@ -31,18 +31,30 @@ public final class PlaytestRace {
     public static boolean become(ServerPlayer p, String race) {
         if (!ALL.contains(race)) return false;
         strip(p);
-        if (Birth.humankind(race)) { Birth.set(p, race); Physiology.grant(p); }
+        var kind = DragonKind.of(race);
+        if (kind != DragonKind.PLAIN) {
+            Demon.set(p, 1, DemonKind.PLAIN);   // born, not turned: no trace of humankind
+            for (String k : List.of(Demon.TIER, Demon.ESSENCE, Demon.KIND)) PlayerPoints.journal(p).remove(k);
+            DragonKind.give(p, kind);
+            for (String s : kind.skills) PlayerPoints.learn(p, s);
+        }
+        else if (Birth.humankind(race)) { Birth.set(p, race); Physiology.grant(p); }
         else if (race.equals(Vampire.VAMPIRE)) Vampire.force(p);
         else if (race.equals("demon")) Demon.set(p, 1, DemonKind.PLAIN);
         else if (Undeath.undead(race)) Undeath.become(p, race);
         else DragonBlood.force(p, race);
-        if (race.equals("dragon")) for (String s : Physiology.DRAGON_SKILLS) PlayerPoints.learn(p, s);
+        if (race.equals("dragon")) for (String s : DragonKind.PLAIN.skills) PlayerPoints.learn(p, s);
         if (race.equals(DragonBlood.LIZARDFOLK)) for (String s : List.of("dragon_eye", "dragon_claw", "dragon_breath")) PlayerPoints.learn(p, s);
         if (race.equals("demon")) for (String s : Demon.skills(p)) if (Demon.needs(p, s) <= 1) PlayerPoints.learn(p, s);
         look(p);
         PlayerPoints.fill(p);
         Progress.sync(p);
-        return Physiology.race(p).equals(race);
+        return is(p, race);
+    }
+    /** Whether they are this entry of {@link #ALL} now. */
+    public static boolean is(ServerPlayer p, String race) {
+        var kind = DragonKind.of(race);
+        return kind != DragonKind.PLAIN ? DragonKind.of(p) == kind : Physiology.race(p).equals(race) && DragonKind.of(p) == DragonKind.PLAIN;
     }
 
     /** All of a half-dragon's flight training, done. */

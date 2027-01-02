@@ -125,6 +125,7 @@ public final class DragonBlood {
         for (var s = Step.race(race, Step.When.HEARTS); s.isPresent() && to >= s.get().hearts(); s = Step.race(race, Step.When.HEARTS)) {
             race = s.get().toRace();
             j.putString("race", race);
+            j.remove(DragonKind.KIND);   // hearts make plain half-dragons
             if (race.equals(LIZARDFOLK)) { say(p, "You are **lizardfolk** now. Open Codex > Racial to unlock {+Dragon Breath}: **" + affinity(p).key() + "**."); }
             else { Physiology.grant(p); say(p, "{+Wings} tear free of your back. You are a **half-dragon**. Open Codex > Racial to unlock your {+dragon skills}."); }
             shown(p, race);

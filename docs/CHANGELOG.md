@@ -7,6 +7,14 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# Nine ways to be born Dragonkind — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "i want to add more humankind races and dragon kind races". The list and numbers are Claude's, not confirmed. Details: [DRAGONKIND.md](DRAGONKIND.md).
+
+- **Eight new births** beside the half-dragon: **drake, wyvern, sea serpent, kobold, faerie dragon**, and three that are **one in a hundred: hydra, lung, basilisk**. Each has its own body, strengths, weakness and look.
+- **Seven new racial skills:** charge, venom tail, undertow, snare, vanish, storm and a stone gaze.
+- **Switch off any race:** `/races off wyvern` takes it off the wheel, `/races on wyvern` brings it back.
+
 # A race wheel, and wood on every creation page — 1 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys.

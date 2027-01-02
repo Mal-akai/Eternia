@@ -68,7 +68,7 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
         for (String s : learned) if (s.startsWith("birth_") || Physiology.intrinsic(s)) ids.add(s);
         String wish = j.getStringOr("wishSkill","");
         if (Birth.born(p) && wish.startsWith("wish_")) ids.add(wish);
-        if (race.equals("dragon")) ids.addAll(Physiology.DRAGON_SKILLS);
+        if (race.equals("dragon")) ids.addAll(DragonKind.of(p).skills);
         else if (race.equals("demon")) ids.addAll(Demon.skills(p));
         else if (race.equals(DragonBlood.LIZARDFOLK)) ids.addAll(DragonBlood.LIZARD_SKILLS);
         else if (DragonBlood.look(p,race) == DragonLook.SCALES) ids.addAll(DragonBlood.SCALE_SKILLS);
@@ -91,13 +91,13 @@ public record RaceSync(String race, String born, List<Row> rows) implements Cust
                 learned.contains(id) ? "Learned" : tail ? "Locked" : "Unlock",-1));
             if (id.equals("dragon_wings") && race.equals("dragon")) {
                 int air = j.getIntOr(AIR,0), flaps = j.getIntOr(FLAPS,0);
-                boolean wings = learned.contains(id), powered = wings && j.getBooleanOr(POWER,false);
+                boolean wings = learned.contains(id), powered = wings && NaturalWings.has(p,POWER);
                 upgrade(rows, POWER,"Powered Glide","Hold jump while gliding to flap for 2 stamina.",wings,
-                    j.getBooleanOr(POWER,false),air,POWER_AT,0,0);
+                    NaturalWings.has(p,POWER),air,POWER_AT,0,0);
                 upgrade(rows, BLOCK,"Wing Block","Crouch with wings open to halve blockable damage and descend.",wings,
-                    j.getBooleanOr(BLOCK,false),air,BLOCK_AT,0,0);
+                    NaturalWings.has(p,BLOCK),air,BLOCK_AT,0,0);
                 upgrade(rows, FLIGHT,"True Flight","Double-jump to fly and hover. Drains up to 4 stamina per second.",powered,
-                    j.getBooleanOr(FLIGHT,false),air,FLIGHT_AT,flaps,BOOSTS);
+                    NaturalWings.has(p,FLIGHT),air,FLIGHT_AT,flaps,BOOSTS);
             }
         }
         if (race.equals("demon")) for (int t = Demon.tier(p) + 1; t <= Demon.BARON; t++)

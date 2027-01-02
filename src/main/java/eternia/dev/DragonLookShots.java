@@ -12,7 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
- * Test pictures of the half-dragon look, only with -Deternia.dragonlook=true in a singleplayer world. Makes the player
+ * Test pictures of the half-dragon look, only with -Deternia.dragonlook=true in a singleplayer world (and -Deternia.dragonbirths=true for the births alone). Makes the player
  * a half-dragon through the real race data and wing skill, then saves run/screenshots/dragon-*.png.
  */
 @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
@@ -39,13 +39,13 @@ final class DragonLookShots {
                 eternia.race.Physiology.grant(p);
             });
             case 6 -> {
-                for (String c : List.of("time set 2000", "gamerule advance_time false", "weather clear", "gamemode creative", "clear @s", "tp @s ~ 150 ~ 180 6",
+                for (String c : List.of("time set 2000", "gamerule advance_time false", "weather clear", "gamemode creative", "clear @s", "difficulty peaceful", "tp @s ~ 150 ~ 180 6",
                     "fill ~-12 149 ~-12 ~12 149 ~12 minecraft:grass_block")) SmokeClient.op(mc, c);
                 hud(mc, true);
                 mc.options.fov().set(50);
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
             }
-            case 9 -> { SmokeClient.op(mc, "tp @s ~ 150 ~ 180 16"); }
+            case 9 -> { if (Boolean.getBoolean("eternia.dragonbirths")) { SmokeClient.op(mc, "kill @e[type=!player]"); SmokeClient.op(mc, "fillbiome ~-16 168 ~-16 ~16 191 ~16 minecraft:desert"); mc.options.fov().set(45); server(mc, p -> births(p, 205)); ticks = 28 * 20; mc.options.setCameraType(CameraType.FIRST_PERSON); } else SmokeClient.op(mc, "tp @s ~ 150 ~ 180 16"); }
             case 11 -> { shot(mc, "back"); turn = 45; }
             case 12 -> { shot(mc, "back-side"); turn = 90; }
             case 13 -> { shot(mc, "side"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); turn = 25; }
@@ -61,8 +61,10 @@ final class DragonLookShots {
             case 23 -> { shot(mc, "armour"); SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:elytra"); }
             case 24 -> { shot(mc, "elytra"); turn = 0; SmokeClient.op(mc, "item replace entity @s armor.chest with minecraft:air"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); hud(mc, false); }
             case 26 -> { shot(mc, "first-person"); hud(mc, true); mc.options.fov().set(60); server(mc, DragonLookShots::lineup); }
-            case 29 -> shot(mc, "affinities");
-            case 31 -> { Smoke.LOG.info("Eternia dragon pictures done"); mc.stop(); }
+            case 29 -> { if (!Boolean.getBoolean("eternia.dragonbirths")) shot(mc, "affinities"); server(mc, p -> births(p, 205)); }
+            case 32 -> { shot(mc, "births-front"); server(mc, p -> births(p, 20)); }
+            case 35 -> { shot(mc, "births-back"); }
+            case 36 -> { Smoke.LOG.info("Eternia dragon pictures done"); mc.stop(); }
             default -> {}
         }
     }
@@ -81,6 +83,28 @@ final class DragonLookShots {
             m.setNoGravity(true);
             m.setYBodyRot(row == 0 ? 25 : -25); m.setYHeadRot(row == 0 ? 25 : -25);
             m.setData(DragonLook.TYPE, new DragonLook(KEYS.get(i), true));
+            level.addFreshEntity(m);
+        }
+    }
+
+    /** One mannequin for every birth of Dragonkind, in the size it has. */
+    private static void births(ServerPlayer p, float turn) {
+        var level = p.level();
+        level.getEntitiesOfClass(net.minecraft.world.entity.decoration.Mannequin.class, p.getBoundingBox().inflate(80)).forEach(net.minecraft.world.entity.Entity::discard);
+        p.teleportTo(level, p.getX(), 180, p.getZ(), java.util.Set.of(), 0, 6, false);
+        p.getAbilities().flying = true;
+        p.onUpdateAbilities();
+        p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        var kinds = eternia.race.DragonKind.values();
+        String[] of = {"fire", "earth", "poison", "water", "lightning", "psychic", "acid", "air", "darkness"};
+        for (int i = 0; i < kinds.length; i++) {
+            var m = net.minecraft.world.entity.EntityTypes.MANNEQUIN.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            if (m == null) return;
+            m.snapTo(p.getX() + 5 - (i % 5) * 2.5, 181.2 - (i / 5) * 3, p.getZ() + 8.5, 0, 0);
+            m.setNoGravity(true);
+            m.setYBodyRot(turn); m.setYHeadRot(turn);
+            m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE).setBaseValue(1 + kinds[i].size);
+            m.setData(DragonLook.TYPE, new DragonLook(of[i], false, 3, kinds[i].id()));
             level.addFreshEntity(m);
         }
     }

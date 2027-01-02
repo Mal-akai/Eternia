@@ -107,7 +107,7 @@ public final class PlaytestTest {
             for (String race : PlaytestRace.ALL) {
                 String button = race.equals("demon") ? "playtest race demon\ndemonkind @s 5 wrath" : "playtest race " + race;
                 press(p, button);
-                check(Physiology.race(p).equals(race), "race " + race + " became " + Physiology.race(p));
+                check(PlaytestRace.is(p, race), "race " + race + " became " + Physiology.race(p));
             }
             check(Physiology.race(p).equals("demon") && eternia.race.Demon.tier(p) == 5, "demon tier");
             press(p, "playtest race dragon\nplaytest flight");
