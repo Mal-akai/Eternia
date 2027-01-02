@@ -1,3 +1,21 @@
+# A candle giant, a marble judge and a balloon that thinks it is a jester, levels 84 to 92 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Wax Lyrical** (level 84, near ruins at night). Four candles, and he blows them out. **Get all four lit at once.**
+- **Statue of Limitations** (level 88, outside cities by day). He writes your blows down. **Stamp the file before time is up.**
+- **Hot Air Buffoon** (level 92, open country on clear days). He floats out of reach. **Nail down his anchor.**
+- **18 new items** and **three more sets of armour**, 12 pieces.
+
+# A book dragon, a governess on strings and the prince of the moon, levels 72 to 80 — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Paige Turner** (level 72, near ruins and dungeons). Pages as high as a house sweep over the field. **Run through the hole.**
+- **Mary O'Nette** (level 76, outside cities). She shows you a dance. **Remember the steps and repeat them.**
+- **Hare Apparent** (level 80, high country on clear nights). You are as light as on the moon. **Jump up and hit it.**
+- **18 new items** and **three more sets of armour**, 12 pieces. Bookshelves, fishing rods and golden carrots can be made from what they drop.
+
 # The four strongest bosses of sea and ice — 1 Jan 2027
 
 Author: Claude. Requested by GOD: bosses that are tough and worth it. Everything about them: [BOSSES.md](BOSSES.md).

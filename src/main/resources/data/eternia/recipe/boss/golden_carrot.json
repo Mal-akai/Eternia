@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:moon_rice",
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "minecraft:golden_carrot",
+    "count": 4
+  }
+}

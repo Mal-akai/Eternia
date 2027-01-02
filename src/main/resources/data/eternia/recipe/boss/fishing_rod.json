@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  S",
+    " ST",
+    "S T"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "T": "eternia:loose_thread"
+  },
+  "result": {
+    "id": "minecraft:fishing_rod",
+    "count": 1
+  }
+}

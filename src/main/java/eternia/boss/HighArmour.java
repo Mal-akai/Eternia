@@ -17,7 +17,7 @@ import net.minecraft.world.level.LightLayer;
 /** What a full set from the first eleven bosses of dungeons, cities and storms does. PROVISIONAL BALANCE. */
 final class HighArmour {
     private HighArmour() {}
-    private static final class Worn { int graves, dash, still, tail, hits; float owed; float seen = -1; }
+    private static final class Worn { int graves, dash, still, tail, hits, mark, yank, blows; float owed; final java.util.ArrayDeque<Float> pages = new java.util.ArrayDeque<>(); float seen = -1; }
     private static final Map<ServerPlayer, Worn> WORN = new WeakHashMap<>();
     private static Worn of(ServerPlayer p) { return WORN.computeIfAbsent(p, x -> new Worn()); }
 
@@ -77,5 +77,38 @@ final class HighArmour {
             if (!full || ++of(p).hits % 4 != 0) return amount;
             HighGear.star(w, foe.position()); for (LivingEntity e : HighGear.foes(p, foe.position(), 3)) if (e != foe) HighGear.extra(p, w, e, amount * .6f, eternia.power.Element.LIGHT); return amount * 1.6f;
         }
+    };
+    static final BossArmour.Trick BOOKMARK = new BossArmour.Trick("When a blow would leave you below 30% health,", "you first get back what you had 6 seconds", "ago. Once every 2 minutes.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
+            Worn t = of(p); if (amount >= 1000 || t.mark > p.tickCount || p.getHealth() - amount >= p.getMaxHealth() * .3f || t.pages.isEmpty() || t.pages.peek() <= p.getHealth() + 1) return amount;
+            t.mark = p.tickCount + 2400; p.setHealth(Math.min(p.getMaxHealth(), t.pages.peek())); w.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 3, .7f); w.sendParticles(ParticleTypes.ENCHANT, p.getX(), p.getY() + 1.5, p.getZ(), 50, .5, .6, .5, .5); return amount;
+        }
+        @Override protected void worn(ServerPlayer p, ServerLevel w) { Worn t = of(p); if (t.mark - p.tickCount > 2400) { t.mark = 0; t.pages.clear(); } t.pages.add(p.getHealth()); while (t.pages.size() > 12) t.pages.poll(); }
+    };
+    static final BossArmour.Trick YANK = new BossArmour.Trick("Every 10 seconds, whoever strikes you", "by hand is yanked into the air.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
+            Worn t = of(p); if (t.yank - p.tickCount > 200) t.yank = 0; if (t.yank > p.tickCount || !(source.getEntity() instanceof LivingEntity foe) || source.getDirectEntity() != foe || foe == p || Bosses.is(foe)) return amount;
+            t.yank = p.tickCount + 200; foe.setDeltaMovement(0, 1, 0); foe.needsSync = true; if (foe instanceof ServerPlayer o) o.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(o)); eternia.vfx.SpellFx.spawn(w, foe.position().add(0, 10, 0), eternia.vfx.SpellFx.BEAM, 0xff8fb4, .1f, 14, new net.minecraft.world.phys.Vec3(0, -1, 0), 10); return amount;
+        }
+    };
+    static final BossArmour.Trick LUCKY = new BossArmour.Trick("15% of your full hits are lucky", "and do 60% more.") {
+        @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) {
+            if (!full || p.getRandom().nextInt(100) >= 15) return amount; w.playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 1, .8f); w.sendParticles(ParticleTypes.HAPPY_VILLAGER, foe.getX(), foe.getY(.7), foe.getZ(), 10, .4, .4, .4, 0); return amount * 1.6f;
+        }
+    };
+    static final BossArmour.Trick MELT = new BossArmour.Trick("Fire and lava do 80% less to you, and", "whoever strikes you by hand burns.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
+            if (source.is(net.minecraft.tags.DamageTypeTags.IS_FIRE)) return amount * .2f; if (source.getEntity() instanceof LivingEntity foe && source.getDirectEntity() == foe && foe != p) foe.igniteForSeconds(4); return amount;
+        }
+    };
+    static final BossArmour.Trick DISMISS = new BossArmour.Trick("Every sixth blow on you is thrown out", "of court: it does nothing.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
+            if (source.getEntity() == null || source.getEntity() == p || amount < .5f || amount >= 1000) return amount; Worn t = of(p); if (++t.blows < 6) return amount;
+            t.blows = 0; w.playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, .8f, 1.5f); w.sendParticles(ParticleTypes.ENCHANTED_HIT, p.getX(), p.getY() + 1, p.getZ(), 20, .4, .6, .4, .1); return 0;
+        }
+    };
+    static final BossArmour.Trick FLOAT = new BossArmour.Trick("Falls never hurt you. Above half your", "health your full hits do 15% more.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { return source.is(net.minecraft.tags.DamageTypeTags.IS_FALL) ? 0 : amount; }
+        @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return full && p.getHealth() > p.getMaxHealth() * .5f ? amount * 1.15f : amount; }
     };
 }

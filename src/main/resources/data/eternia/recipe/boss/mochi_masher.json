@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "FCF",
+    " B "
+  ],
+  "key": {
+    "R": "eternia:moon_rice",
+    "F": "eternia:moon_fur",
+    "C": "eternia:paper_crown",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:mochi_masher",
+    "count": 1
+  }
+}

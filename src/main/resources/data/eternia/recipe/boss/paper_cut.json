@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " DD",
+    "WCD",
+    "SW "
+  ],
+  "key": {
+    "D": "eternia:dog_ear",
+    "W": "eternia:wyrm_binding",
+    "C": "eternia:cliffhanger",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:paper_cut",
+    "count": 1
+  }
+}

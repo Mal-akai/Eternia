@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:polished_limb",
+    "S": "eternia:loose_thread",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:mary_helmet",
+    "count": 1
+  }
+}

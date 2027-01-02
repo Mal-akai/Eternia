@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:eternal_flame",
+    "eternia:spent_match",
+    "eternia:spent_match",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia:bright_idea",
+    "count": 4
+  }
+}

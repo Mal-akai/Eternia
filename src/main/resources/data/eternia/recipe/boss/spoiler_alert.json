@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:cliffhanger",
+    "eternia:dog_ear",
+    "eternia:dog_ear",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "eternia:spoiler_alert",
+    "count": 4
+  }
+}
