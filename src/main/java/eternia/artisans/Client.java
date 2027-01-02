@@ -235,7 +235,7 @@ final class Client extends Screen {
         "Satchels","Magic on gear","Dungeons","Quests","Make your own gear","Dap your friends"
     };
     static final String[][] START_LINES={
-        {"\u00a7lThe big guide is in","\u00a7lyour Codex.","","Press J and","click \u00a7lGuide\u00a7r.","","It tells you what to do","step by step, for the","whole game."},
+        {"\u00a7lThe big guide is in","\u00a7lyour Codex.","","Press J, click","\u00a7lLibrary\u00a7r and \u00a7lGuide\u00a7r.","","It tells you what to do","step by step, for the","whole game."},
         {"Look at the boxes near","your items. Each box","shows a \u00a7lkey\u00a7r and a skill.","","Your power is on \u00a7lR\u00a7r.","","Move skills in","\u00a7lCodex > Skills\u00a7r."},
         {"\u00a7lOrange: Stamina\u00a7r","Run and fight.","","\u00a7lPurple: Mana\u00a7r","Use magic.","","\u00a7lTeal: Tao\u00a7r","Your soul's energy.","Eat to fill it."},
         {"\u00a7lFight and mine\u00a7r for","body points.","\u00a7lUse magic\u00a7r for","magic points.","","50 points = 1 rank.","Spend ranks in","\u00a7lCodex > Character\u00a7r.","You can't undo it."},

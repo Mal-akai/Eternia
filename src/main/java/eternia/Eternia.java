@@ -51,6 +51,7 @@ public final class Eternia {
         eternia.sites.Sites.register(bus);
         eternia.rewards.Rewards.register(bus);
         eternia.guide.Guide.register(bus);
+        eternia.codex.Discovery.register(bus);
         eternia.hunt.Hunts.register(bus);
         eternia.story.Story.register(bus);
         eternia.maker.Quests.register(bus);
