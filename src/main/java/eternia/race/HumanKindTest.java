@@ -5,6 +5,7 @@ import eternia.dev.Mock;
 import eternia.power.Status;
 import eternia.progress.Abilities;
 import eternia.progress.Progress;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -71,6 +72,7 @@ public final class HumanKindTest {
                 check(Progress.owned(p).contains(own), race + " cannot use " + own);
                 for (String s : PlayerPoints.skills(p)) check(!HumanKind.skill(s) || s.equals(own), race + " kept " + s);
                 check(Physiology.intrinsic(own), own + " could be sold");
+                check(!Knack.ALL.containsKey(Knack.of(p)) == List.of("lizardfolk", "vampire", "ghoul", "skeleton", "demon").contains(race), race + " has nothing that only it can do: " + Knack.of(p));
             }
             for (var k : DemonKind.values()) check(Abilities.ALL.containsKey(Demon.own(k)) && Physiology.intrinsic(Demon.own(k)), "no skill for " + k);
             for (String kind : new String[] {"human", "demon", "dragon", "beast"}) for (String b : Lineage.births(kind)) {
@@ -134,6 +136,7 @@ public final class HumanKindTest {
             husk = foe(p, EntityTypes.HUSK, 3); Physiology.act(p, "heads"); check(husk.getHealth() < 194, "two heads too few: " + husk.getHealth()); husk.discard();
             Rise.test(p);
             Lycan.test(p);
+            KnackTest.test(p, other, AT);
             return "humankind OK, " + HumanKind.values().length + " births, and a skill for each of " + PlaytestRace.ALL.size() + " races";
         } catch (RuntimeException e) {
             return "humankind FAILED: " + e.getMessage();

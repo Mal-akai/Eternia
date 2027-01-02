@@ -82,6 +82,16 @@ Presents: nothing rare or unstackable is ever taken, and dirt or cobblestone is 
 
 Citizens pay **5% less** for services.
 
+## What they think of your race
+
+Claude's idea, 2 Jan 2027, not confirmed.
+
+- **Strangers react to what you are:** a wing, a tail or a very pale face gets its own hello, and remarks as you walk past. All 32 races have their own lines.
+- **A present for your kind, once a day:** somebody in the city has something small for you, such as carrots for rabbitfolk or beef for a lycan. Ask **"Anything for my kind?"**. Who it is: the tables in [HUMANKIND.md](HUMANKIND.md), [BEASTKIND.md](BEASTKIND.md) and [DRAGONKIND.md](DRAGONKIND.md).
+- **With a borrowed face** people greet the one you look like, and sell to you for 10% less if that is somebody from a city. Meeting the one whose face you wear goes about as well as you think.
+- **Humans make friends faster:** 1 more point each time.
+- The lines are data: `kinds` in `registry/folk.json`.
+
 ## For developers
 
 - **A new job:** add it to `roles` in `folk.json`, give it clothes in `Folks.dress` and a place in `Citizens.plan`.

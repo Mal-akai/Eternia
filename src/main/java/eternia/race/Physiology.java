@@ -70,6 +70,7 @@ public final class Physiology {
         HumanKind.register();
         Rise.register();
         Lycan.register();
+        Knack.register();
         Vampire.register();
         Demon.register();
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) grant(p); });
@@ -108,6 +109,7 @@ public final class Physiology {
         HumanKind.tick(p);
         Rise.tick(p);
         Lycan.tick(p);
+        Knack.tick(p);
         NaturalWings.tick(p);
     }
 

@@ -30,7 +30,7 @@ public final class Lycan {
     private Lycan() {}
     public static final String LYCAN = "lycan";
     /** Out of 100: a bite of an angry wolf by night, and a blow of a werewolf in its beast form. */
-    static final int WOLF = 4, WEREWOLF = 10;
+    static final int WOLF = 4, WEREWOLF = 5;
     private static final String OUT = "eternia_moon";
     private static final Identifier MIGHT = Physiology.id("lycan_might"), SPEED = Physiology.id("lycan_speed"), SIZE = Physiology.id("lycan_size"), HIDE = Physiology.id("lycan_hide"), HEALTH = Physiology.id("lycan_health");
 

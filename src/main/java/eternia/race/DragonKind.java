@@ -32,7 +32,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 public enum DragonKind {
     PLAIN("Half-dragon", 0, 0xff146664, 5, 2, 6, 1, .12, 0, true, true, "**Thick scales, more health** and wings you learn to fly with", "",
         "dragon_eye", "dragon_claw", "dragon_wings", "dragon_breath", "dragons_presence", "dragon_tail", DragonForm.ID),
-    DRAKE("Drake", 10, 0xffa8552f, 9, 4, 10, 1.5, .15, 0, false, false, "**Toughest hide of all**, and a charge that runs foes down", "No wings",
+    DRAKE("Drake", 10, 0xffa8552f, 6, 2, 8, 1, .15, 0, false, false, "**Toughest hide of all**, and a charge that runs foes down", "No wings",
         "dragon_eye", "dragon_claw", "dragon_breath", "dragons_presence", "dragon_tail", "dragon_charge", DragonForm.ID),
     WYVERN("Wyvern", 10, 0xff6f9a4a, 2, 0, -2, .5, .05, .05, true, true, "**Flies from the first day**, and has a venomous tail", "No breath, and 1 heart fewer than a human",
         "dragon_eye", "dragon_claw", "dragon_wings", "dragons_presence", "dragon_venom", DragonForm.ID),
@@ -148,7 +148,7 @@ public enum DragonKind {
     /** Players on their side and their own pets, close by. */
     static int friends(ServerPlayer p) {
         return Math.min(FRIENDS, p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(NEAR), e -> e != p && e.isAlive() && !e.isSpectator()
-            && (e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(p) || e instanceof Player && !p.canHarmPlayer((Player) e) || p.isAlliedTo(e))).size());
+            && (e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(p) || e instanceof ServerPlayer o && friend(p, o) || p.isAlliedTo(e))).size());
     }
     private static boolean dazzled(ServerPlayer p) {
         return p.level().isBrightOutside() && p.level().canSeeSky(p.blockPosition().above()) && p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty();
@@ -156,6 +156,20 @@ public enum DragonKind {
 
     // ---- their own skills --------------------------------------------------------------------------------------
 
+    /**
+     * Whether a skill that helps friends helps this player. Most servers have no teams, so anybody counts who has not
+     * fought them for 5 seconds: two players who walk together are friends without telling anyone.
+     */
+    static boolean friend(ServerPlayer p, ServerPlayer o) {
+        return o != p && o.isAlive() && !o.isSpectator() && (p.isAlliedTo(o) || !p.canHarmPlayer(o) || !fought(p, o) && !fought(o, p));
+    }
+    private static boolean fought(ServerPlayer hurt, ServerPlayer by) { return hurt.getLastHurtByMob() == by; }
+
+    /** Whether their eyes rest on this body, head to foot, give or take a hand's width. */
+    static boolean looksAt(ServerPlayer p, LivingEntity t, double reach) {
+        var from = p.getEyePosition(); var box = t.getBoundingBox().inflate(.3);
+        return box.contains(from) || box.clip(from, from.add(p.getLookAngle().scale(reach))).isPresent();
+    }
     /** Everyone this player may hurt within reach. */
     static List<LivingEntity> foes(ServerPlayer p, double reach) {
         return p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(reach), t -> t != p && t.isAlive() && !t.isSpectator() && t.distanceToSqr(p) <= reach * reach
@@ -267,7 +281,7 @@ public enum DragonKind {
             case "gaze" -> {
                 if (of(p) != BASILISK) return;
                 var look = p.getLookAngle();
-                var t = foes(p, 16).stream().filter(x -> x.getEyePosition().subtract(p.getEyePosition()).normalize().dot(look) > .96)
+                var t = foes(p, 16).stream().filter(x -> looksAt(p, x, 16) || x.getEyePosition().subtract(p.getEyePosition()).normalize().dot(look) > .96)
                     .min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(p))).orElse(null);
                 if (t == null) { Demon.refuse(p, "{-Nobody meets your eyes.} Look straight at a foe within 16 blocks."); return; }
                 if (t.isBlocking()) { stone(p, 50); p.sendSystemMessage(eternia.text.Emphasis.CHAT.of("{-Their shield threw your stare back!}"), true); return; }
@@ -301,7 +315,7 @@ public enum DragonKind {
         if (l.getGameTime() > c.until || !p.isAlive() || p.isSpectator() || p.isPassenger() || of(p) != DRAKE) { CHARGES.remove(p.getUUID()); return; }
         p.setDeltaMovement(c.way.x * .85, Math.min(p.getDeltaMovement().y, .1), c.way.z * .85);
         push(p);
-        for (var t : foes(p, 2)) if (c.hit.add(t.getId()) && t.hurtServer(l, p.damageSources().playerAttack(p), 9)) t.knockback(1.6, -c.way.x, -c.way.z, p.damageSources().playerAttack(p), 0f);
+        for (var t : foes(p, 2)) if (c.hit.add(t.getId()) && t.hurtServer(l, p.damageSources().playerAttack(p), eternia.progress.Might.later(p, t, 9))) t.knockback(1.6, -c.way.x, -c.way.z, p.damageSources().playerAttack(p), 0f);
         l.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + .1, p.getZ(), 3, .3, .05, .3, .02);
     }
 
@@ -315,7 +329,7 @@ public enum DragonKind {
             var box = net.minecraft.world.phys.AABB.ofSize(s.at.add(0, .5, 0), 1.6, 1.2, 1.6);
             for (var t : l.getEntitiesOfClass(LivingEntity.class, box, t -> t != p && t.isAlive() && !t.isSpectator() && !p.isAlliedTo(t)
                 && (t instanceof ServerPlayer other ? p.canHarmPlayer(other) : t instanceof net.minecraft.world.entity.monster.Enemy))) {
-                t.hurtServer(l, p.damageSources().indirectMagic(p, p), 7);
+                t.hurtServer(l, p.damageSources().indirectMagic(p, p), eternia.progress.Might.later(p, t, 7));
                 t.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 5), p);
                 l.sendParticles(ParticleTypes.CRIT, s.at.x, s.at.y + .4, s.at.z, 24, .5, .3, .5, .2);
                 l.playSound(null, net.minecraft.core.BlockPos.containing(s.at), SoundEvents.TRIPWIRE_CLICK_ON, SoundSource.PLAYERS, 1f, .7f);

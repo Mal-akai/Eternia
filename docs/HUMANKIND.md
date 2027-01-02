@@ -10,7 +10,7 @@ Picking **Humankind** spins the race wheel. All nine look like people, whatever 
 | **Elf** | 12% | 4x mana, refills fast | Half the stamina, 2 hearts fewer | **Moonlance**: a lance through everyone in its way |
 | **Halfling** | 12% | 2x stamina, 3 more hearts, fast | Almost no mana, small | **Tumble**: roll, and nothing can hurt you |
 | **Dhampir** | 6% | **Born half vampire:** kills heal 2 hearts, sees in the dark, walks in the sun | Light magic hurts half as much again | **Crimson Edge**: pay with blood, cut everyone ahead |
-| **Seer** | 6% | Dodges 8% of blows, hunters glow, 1.5x mana | 2 hearts fewer | **Omen**: most blows miss for 6 seconds |
+| **Seer** | 6% | Dodges 8% of blows, hunters glow, 1.5x mana | 1 heart fewer | **Omen**: most blows miss for 6 seconds |
 | **Aasimar** | 6% | Heals and hits harder by day, 1.5x mana | Weaker hits at night | **Healing Light**: heals friends, burns the undead |
 | **Berserker** | 6% | **Survives a killing blow** every 5 minutes, strong | Half the mana | **Blood Rage** |
 | **Polymorph** | 6% | Wounds close by themselves, monsters notice them late | 1 heart fewer | **Borrowed Face** |
@@ -23,7 +23,7 @@ Picking **Humankind** spins the race wheel. All nine look like people, whatever 
 
 ## Bitten: the lycan
 
-Somebody of Humankind who is hit by an **angry wolf at night** (4% a bite) or by a **werewolf in its beast form** (10% a blow) can become a **lycan**. By day a lycan looks human, with 2 more hearts. **Every night the beast comes out**, wanted or not: stronger, faster, tougher, bigger, hungrier. Gold hurts twice as much. Skill: **Moon Howl**. **Cure:** a golden apple while you have Weakness; you are again what you were born as. Code: `eternia.race.Lycan`.
+Somebody of Humankind who is hit by an **angry wolf at night** (4% a bite) or by a **werewolf in its beast form** (5% a blow) can become a **lycan**. By day a lycan looks human, with 2 more hearts. **Every night the beast comes out**, wanted or not: stronger, faster, tougher, bigger, hungrier. Gold hurts twice as much. Skill: **Moon Howl**. **Cure:** a golden apple while you have Weakness; you are again what you were born as. Code: `eternia.race.Lycan`.
 
 ## Higher forms
 
@@ -46,6 +46,25 @@ Every birth has one higher form, reached by living the way its kind does. The ra
 ## Humanity's Wish
 
 Everybody of Humankind gets **one extra skill that nobody chose**, out of 26 (`wish_...` in `race_skills.json`), from Rare to Legendary. It used to follow from the account, so the same player always got the same one: "Spicy" (fire resistance after something hot) was one of those. **Every new character now rolls its own**, and it is learned and on a key at once. It survives a race reroll.
+
+## Small things only one birth can do
+
+Every birth has one **knack**: no number in a fight, just something that makes you glad you are one. It works from the first minute, costs little or nothing, and stands in **Codex > Racial** and in the White Room. And in the cities somebody has **a small present for your kind, once a day** (ask them "Anything for my kind?"). Ideas and numbers are Claude's, not confirmed. Code: `eternia.race.Knack`.
+
+| Birth | Small thing only it can do | Who has a present, once a day |
+| --- | --- | --- |
+| **Human** | **Friends come easy:** people like you a little more after every chat, gift and favour | Baker, 3 bread |
+| **Elf** | **Green hands:** sneak and touch a crop or sapling with a bare hand and it grows. Costs 12 Mana | Gardener, 2 oak sapling |
+| **Halfling** | **Second breakfast:** every meal fills you twice | Innkeeper, 2 pumpkin pie |
+| **Dhampir** | **Smells the dead:** sneak for 2 seconds and every undead within 32 blocks glows | Healer, 2 cooked beef |
+| **Seer** | **Reads the sky:** sneak for 2 seconds under open sky to know when the weather turns | Storyteller, 2 amethyst shard |
+| **Aasimar** | **Healing hands:** sneak and touch somebody with a bare hand. 2 of your hearts become 3 of theirs | Healer, 1 golden carrot |
+| **Berserker** | **Bare fists break stone**, and the blocks drop | Trainer, 3 cooked porkchop |
+| **Polymorph** | **A friend's face:** while you look like somebody from a city, people sell to you for 10% less | Tailor, 4 feather |
+| **Nullborn** | **No magic, no echo:** sculk can't hear you | Guard, 8 arrow |
+| **Lycan** | The same as the werewolf: wolves never hunt you, and a touch makes a wild one yours | Butcher, 4 beef |
+
+**Turned bodies** have no knack, but the presents know them: vampire: butcher, 1 beetroot soup; ghoul: butcher, 6 rotten flesh; skeleton: butcher, 4 bone; lizardfolk: smith, 6 charcoal.
 
 ## For developers
 

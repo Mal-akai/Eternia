@@ -336,7 +336,7 @@ public final class Disasters {
         return best;
     }
 
-    static String compass(BlockPos from, BlockPos to) {
+    public static String compass(BlockPos from, BlockPos to) {
         double a = Math.toDegrees(Math.atan2(to.getZ() - from.getZ(), to.getX() - from.getX()));
         String[] n = {"east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"};
         return n[(int) Math.floorMod(Math.round(a / 45), 8)];
