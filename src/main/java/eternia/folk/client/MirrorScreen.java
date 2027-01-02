@@ -23,7 +23,7 @@ import org.joml.Vector3f;
 
 /** The mirror: who the player's character is to look at. What is shown here is only a try until DONE is pressed. */
 public final class MirrorScreen extends Screen {
-    private static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, EDGE = 0xffbb986c, NIGHT = 0xf4120d0a, PANEL = 0xff1c1511, BUTTON = 0xff2a2019, OVER = 0xff453827, ON = 0xff564226, GREEN = 0xff6fe08a;
+    private static final int GOLD = 0xffeac27c, CREAM = 0xffeee6cd, MUTED = 0xffa39684, FRAME = 0xff5f4630, PANEL = 0xff1c1511, BUTTON = 0xff2a2019, OVER = 0xff453827, GREEN = 0xff6fe08a;
     private static final String[] TABS = {"Face", "Genes", "Race", "Clothes", "Traits", "Name"};
     private static final String[] HAIR = {"Short", "Parted", "Long", "Tied", "Shaggy", "Bob", "Balding"}, BEARD = {"None", "Full", "Long", "Whiskers"}, HEIGHT = {"Short", "Normal", "Tall"}, HAIRPIECE = {"Nothing", "Rose ribbons", "Gold circlet"}, HORNS = {"None", "Ruby", "Ivory"};
     private static final int GENES = 1, TRAITS = 4, NAME = 5;
@@ -79,7 +79,7 @@ public final class MirrorScreen extends Screen {
     private boolean over(int x, int y, int w, int h) { return mx >= x && mx < x + w && my >= y && my < y + h; }
     private void box(int x, int y, int w, int h, boolean on, boolean usable, Runnable act) {
         boolean over = usable && over(x, y, w, h);
-        if (g != null) { g.fill(x, y, x + w, y + h, on ? ON : over ? OVER : usable ? BUTTON : PANEL); if (on) g.outline(x, y, w, h, EDGE); }
+        if (g != null) { if (on) eternia.client.PaintedChoices.card(g, x, y, w, h, true, 2); else { g.fill(x, y, x + w, y + h, over ? OVER : usable ? BUTTON : PANEL); g.outline(x, y, w, h, FRAME); } }
         if (over) hit = act;
     }
     private void word(int x, int y, int w, int h, String s, boolean on, boolean usable, Runnable act) {
@@ -208,8 +208,8 @@ public final class MirrorScreen extends Screen {
 
     @Override public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float dt) {
         int l = left(), t = top(), w = w(), h = h();
-        g.fill(l - 1, t - 1, l + w + 1, t + h + 1, EDGE); g.fill(l, t, l + w, t + h, NIGHT);
-        g.fill(l + 8, t + 8, l + FIGURE, t + h - 50, PANEL);
+        eternia.client.PaintedChoices.rail(g, l - 2, t - 2, w + 4, h + 4);   // the same wood as the White Room's other pages
+        eternia.client.PaintedChoices.rail(g, l + 6, t + 6, FIGURE - 4, h - 54);
         figure(g, l + 8, t + 8, l + FIGURE, t + h - 50);
         this.g = g; this.mx = mx; this.my = my; page(); this.g = null;
         super.extractRenderState(g, mx, my, dt);

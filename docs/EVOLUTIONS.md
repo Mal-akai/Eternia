@@ -61,7 +61,7 @@ Creepers don't join in, and nobody challenges something with more than twice its
 
 ## Born different: elves and halflings
 
-"Humans born with absurd amounts of mana compared to physical points [...] they are an elf. [...] Halflings being the opposite" (GOD/Noxys). Code: `eternia.race.Birth`. Nobody picks them. Each soul rolls a d100 leaning: **1 to 12 is a halfling, 89 to 100 an elf** ("lets make it like 10-15"). The White Room shows the result under Humankind, and a reroll rolls it again. Existing characters stay human.
+"Humans born with absurd amounts of mana compared to physical points [...] they are an elf. [...] Halflings being the opposite" (GOD/Noxys). Code: `eternia.race.Birth`. Nobody picks them. Each soul rolls a d100 leaning: **1 to 12 is a halfling, 89 to 100 an elf** ("lets make it like 10-15"). The White Room shows it on the **race wheel** after the player confirms Humankind. Only the paid race reroll spins it again. Existing characters stay human.
 
 | | Elf | Halfling |
 |---|---|---|

@@ -58,13 +58,15 @@ public final class Capital {
     /** The first block over the ground here, once the walled city is there; null before that. */
     public static BlockPos over(ServerLevel l,int x,int z){return ready(l)&&modern(l)?new BlockPos(x,floor(l)+grade(l,x,z)+1,z):null;}
     static int floor(ServerLevel l){return state(l).floor;}
+    /** The height of the plaza. */
+    public static int street(ServerLevel l){return state(l).floor;}
     /** In front of the Quiet Door, at the west end of the archive under the library. Null where the walled Veyr does not stand. */
     public static BlockPos quietDoor(ServerLevel l){return ready(l)&&modern(l)?new BlockPos(-27,floor(l)-11,28):null;}
     /** From the library's floor down the stairs, for a way that leads below. */
     public static java.util.List<BlockPos> archiveStairs(ServerLevel l){int y=floor(l);return java.util.List.of(new BlockPos(-5,y+1,20),new BlockPos(-5,y-11,33),new BlockPos(-9,y-11,31));}
     static int grade(ServerLevel l,int x,int z){return state(l).layout>1?CityPlan.grade(x,z):CityPlan.First.grade(x,z);}
     /** Inside one of the cities: Veyr, or Ordel far away from it. Nothing is broken, blown up or hunted there. */
-    public static boolean zone(ServerLevel l,BlockPos p){return veyr(l,p)||eternia.city.town.Town.within(l,p);}
+    public static boolean zone(ServerLevel l,BlockPos p){return veyr(l,p)||eternia.margin.Margin.keeps(l,p)||eternia.city.town.Town.within(l,p);}
     private static boolean veyr(ServerLevel l,BlockPos p){
         if(l.dimension()!=Level.OVERWORLD||!CityPlan.inside(p.getX(),p.getZ()))return false;
         State s=state(l);return s.enabled&&within(s,p.getX(),p.getZ())&&p.getY()>=s.floor+(CityPlan.undercity(p.getX(),p.getZ())?-17:grade(l,p.getX(),p.getZ())-4);
