@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:polished_shell",
+    "S": "eternia:well_rolled_clay"
+  },
+  "result": {
+    "id": "eternia:rollo_boots",
+    "count": 1
+  }
+}

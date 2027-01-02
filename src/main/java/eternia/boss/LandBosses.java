@@ -37,10 +37,10 @@ final class LandBosses {
     private LandBosses() {}
     private static Predicate<Holder<Biome>> is(net.minecraft.tags.TagKey<Biome> tag) { return b -> b.is(tag); }
 
-    static BossSpec.PropType strawMan, truffle, sprout;
+    static BossSpec.PropType strawMan, truffle, sprout, clayBall, sunHedge, swarm, lantern, briarRing, gardenGnome, tablet, pumpkinHead;
 
     /** Called before the registries close. */
-    static void all() { fields(); forests(); swamps(); deserts(); mountains(); savannas(); taigas(); groves(); jungles(); mushrooms(); wardrobe(); }
+    static void all() { fields(); forests(); swamps(); deserts(); mountains(); savannas(); taigas(); groves(); jungles(); mushrooms(); LandMore.all(); LandHigh.all(); LandTop.all(); wardrobe(); LandMore.wardrobe(); LandHigh.wardrobe(); LandTop.wardrobe(); }
 
     private static void fields() {
         var b = BossSpec.of("hayfever", "Hayfever", "The Scarecrow King").level(1).body(Hayfever::new, 1.5f, 3.6f).color(0xffc94f)
@@ -291,17 +291,17 @@ final class LandBosses {
             }
         });
     }
-    private static void wear(String id, String joke, BossArmour.Trick trick) { BossSpec.ALL.get(id).armour(joke, trick); }
+    static void wear(String id, String joke, BossArmour.Trick trick) { BossSpec.ALL.get(id).armour(joke, trick); }
     /** An effect that stays while something is worn and doesn't fill the screen. */
-    private static void quiet(ServerPlayer p, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> e, int level) { p.addEffect(new MobEffectInstance(e, 260, level, true, false)); }
+    static void quiet(ServerPlayer p, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> e, int level) { p.addEffect(new MobEffectInstance(e, 260, level, true, false)); }
     /** True once in so many ticks. */
-    private static boolean ready(ServerPlayer p, String what, int every) { var kept = p.getPersistentData(); long now = p.level().getGameTime(); if (kept.getLongOr("eternia_wear_" + what, 0) > now) return false; kept.putLong("eternia_wear_" + what, now + every); return true; }
+    static boolean ready(ServerPlayer p, String what, int every) { var kept = p.getPersistentData(); long now = p.level().getGameTime(); if (kept.getLongOr("eternia_wear_" + what, 0) > now) return false; kept.putLong("eternia_wear_" + what, now + every); return true; }
 
     // ---- small things ---------------------------------------------------------------------------------------------
     static void give(LivingEntity e, Holder<net.minecraft.world.effect.MobEffect> what, int ticks, int level) { e.addEffect(new MobEffectInstance(what, ticks, level, false, false, true)); }
     static void give(LivingEntity e, Holder<net.minecraft.world.effect.MobEffect> what, int ticks, int level, ServerPlayer by) { e.addEffect(new MobEffectInstance(what, ticks, level), by); }
     static void bits(ServerLevel w, Vec3 at, Block of, int n, double r) { w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, of.defaultBlockState()), at.x, at.y, at.z, n, r, r, r, .1); }
-    private static void sound(ServerLevel w, ServerPlayer p, SoundEvent s, float volume, float pitch) { w.playSound(null, p.blockPosition(), s, SoundSource.PLAYERS, volume, pitch); }
+    static void sound(ServerLevel w, ServerPlayer p, SoundEvent s, float volume, float pitch) { w.playSound(null, p.blockPosition(), s, SoundSource.PLAYERS, volume, pitch); }
     /** Flies toward a point, far enough to get there. */
     static void yank(LivingEntity e, Vec3 to) { Vec3 d = to.subtract(e.position()); double l = d.length(); if (l > 1.5) Boss.shove(e, d.normalize().scale(Math.min(2.2, .35 + l * .13)).add(0, .2 + l * .012, 0)); }
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:lantern",
+    "minecraft:gunpowder",
+    "eternia:troll_hide"
+  ],
+  "result": {
+    "id": "eternia:lantern_toss",
+    "count": 3
+  }
+}

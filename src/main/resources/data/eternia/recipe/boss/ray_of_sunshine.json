@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "F",
+    "S"
+  ],
+  "key": {
+    "P": "eternia:sun_petal",
+    "F": "eternia:golden_fan",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:ray_of_sunshine",
+    "count": 1
+  }
+}

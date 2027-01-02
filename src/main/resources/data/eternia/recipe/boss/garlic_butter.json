@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "eternia:doom_slime",
+    "minecraft:milk_bucket",
+    "minecraft:bread"
+  ],
+  "result": {
+    "id": "eternia:garlic_butter",
+    "count": 3
+  }
+}

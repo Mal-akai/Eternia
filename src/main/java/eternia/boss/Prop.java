@@ -27,6 +27,8 @@ public final class Prop extends Mob implements Animated {
         super(type, level); setNoAi(true); setPersistenceRequired(); id = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath(); kind = BossSpec.PROPS.get(id);
     }
     void own(Boss b) { boss = b; owner = b.getUUID(); }
+    /** Its boss moves it: to this point, facing this way. */
+    void glide(net.minecraft.world.phys.Vec3 to, float yaw) { setPos(to.x, to.y, to.z); setYRot(yaw); setYBodyRot(yaw); setYHeadRot(yaw); needsSync = true; }
     Boss owner() { if (boss == null && owner != null && level() instanceof ServerLevel w && w.getEntity(owner) instanceof Boss b) boss = b; return boss; }
 
     @Override public void tick() {
@@ -37,6 +39,7 @@ public final class Prop extends Mob implements Animated {
     @Override public boolean hurtServer(ServerLevel w, DamageSource source, float amount) {
         if (isRemoved() || source.getEntity() instanceof Boss || !(source.getEntity() instanceof LivingEntity by) || amount < 1 || damageCooldownTime > 10) return false;
         damageCooldownTime = 20; hurtTime = hurtDuration = 10; if (owner() != null) owner().provoke(by);
+        if (owner() != null && owner().touched(w, this, by)) { damageCooldownTime = 0; return true; }
         w.broadcastDamageEvent(this, source);
         var bits = new BlockParticleOption(ParticleTypes.BLOCK, kind.bits().get().defaultBlockState()); var sound = kind.bits().get().defaultBlockState().getSoundType();
         w.playSound(null, blockPosition(), sound.getBreakSound(), getSoundSource(), 1.4f, .7f);
