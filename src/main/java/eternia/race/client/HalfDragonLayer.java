@@ -61,7 +61,7 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         if (births.hasChild(body) && state.chestEquipment.isEmpty()) {   // armour covers what grows from the shoulders
             pose.pushPose();
             getParentModel().body.translateAndRotate(pose);
-            out.submitModelPart(births.getChild(body), pose, RenderTypes.entityCutoutCull(look.parts()), light, overlay, null, -1, state.outlineColor);
+            out.submitModelPart(births.getChild(body), pose, RenderTypes.entityCutout(look.parts()), light, overlay, null, -1, state.outlineColor);
             pose.popPose();
         }
         if (!look.wings() && !look.tail()) return;
@@ -72,7 +72,7 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         if (!look.horns() || look.hide()) return;   // a hide has a crest already
         pose.pushPose();
         getParentModel().head.translateAndRotate(pose);
-        out.submitModelPart(births.hasChild(head) ? births.getChild(head) : horns, pose, RenderTypes.entityCutoutCull(look.parts()), light, overlay, null, -1, state.outlineColor);
+        out.submitModelPart(births.hasChild(head) ? births.getChild(head) : horns, pose, RenderTypes.entityCutout(look.parts()), light, overlay, null, -1, state.outlineColor);
         pose.popPose();
     }
 }
