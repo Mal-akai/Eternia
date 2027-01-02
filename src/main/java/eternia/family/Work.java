@@ -41,10 +41,11 @@ final class Work {
     static void leave(MinecraftServer s, Kin k, Person c, Trip t) { c.trip = t.id; c.back = s.overworld().getGameTime() + AWAY; Bodies.leave(s, c); k.setDirty(); }
     /** Back from a journey. 1 is a disaster, 20 a story for years, and everything between brings more the higher it is. */
     static void home(MinecraftServer s, Kin k, Person c) {
-        var t = Trip.of(c.trip); var r = s.overworld().getRandom(); int d20 = 1 + r.nextInt(20), roll = d20 + c.mod(t.score) + (eternia.look.Trait.LUCKY.in(c.traits) ? 1 : 0);
+        var t = Trip.of(c.trip); var r = s.overworld().getRandom(); int d20 = 1 + r.nextInt(20), roll = d20 + c.mod(t.score) + Mood.of(c.mood).roll + (eternia.look.Trait.LUCKY.in(c.traits) ? 1 : 0);
         c.trip = ""; c.back = 0; var found = d20 == 1 ? List.<ItemStack>of() : finds(t, d20, roll, r);
         for (var x : found) c.pack(s, x);
         if (d20 == 1) c.rest = s.overworld().getGameTime() + 2 * Bodies.FAINT;
+        Mood.add(c, d20 == 1 ? -12 : d20 == 20 ? 15 : 3, d20 == 1 ? "my journey went wrong" : d20 == 20 ? "my journey was the best ever" : "I saw new places");
         k.setDirty();
         String what = String.join(", ", found.stream().map(x -> "**" + x.getCount() + " " + x.getHoverName().getString() + "**").toList());
         for (var p : Family.ears(s, k, c)) Family.say(c, d20 == 1 ? "That went wrong" : d20 == 20 ? "You won't believe this!" : "Back from " + t.place,

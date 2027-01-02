@@ -42,7 +42,7 @@ final class Bodies implements Relatives.Rules {
         game.addListener((LivingDeathEvent e) -> {
             if (!(e.getEntity() instanceof Citizen c) || c.kin().isEmpty() || !(c.level() instanceof ServerLevel l) || e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
             var k = Kin.of(l.getServer()); var p = person(k, c); if (p == null) return;
-            e.setCanceled(true); c.setHealth(1); c.removeAllEffects(); c.clearFire(); p.rest = l.getGameTime() + FAINT; c.sink(); k.setDirty();
+            e.setCanceled(true); c.setHealth(1); c.removeAllEffects(); c.clearFire(); p.rest = l.getGameTime() + FAINT; Mood.add(p, -12, "I got hurt"); c.sink(); k.setDirty();
             for (var o : Family.ears(l.getServer(), k, p)) Family.say(p, p.first() + " is down", "Hurt, but alive. {-Back on their feet in 2 minutes.}").to(o);
         });
     }
@@ -59,7 +59,7 @@ final class Bodies implements Relatives.Rules {
     static void dress(MinecraftServer s, Kin k, Person c, Citizen b) {
         var partner = k.spouse(c); var parent = k.get(c.mum);
         b.relate(c.id, c.name, c.temper, !c.teen(), partner != null ? partner.first() : parent != null ? parent.first() : "", c.seen(), c.genes, c.tall(), c.marks());
-        b.setItemSlot(EquipmentSlot.MAINHAND, c.teen() ? Made.read(s, c.hand) : net.minecraft.world.item.ItemStack.EMPTY);
+        b.setItemSlot(EquipmentSlot.MAINHAND, c.teen() ? Chores.tool(c, Made.read(s, c.hand)) : net.minecraft.world.item.ItemStack.EMPTY);
         double health = 20 + 2 * Math.max(-5, c.mod(Kin.Score.CON)) + (eternia.look.Trait.STURDY.in(c.traits) ? 2 : 0);
         b.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health); if (b.getHealth() > health) b.setHealth((float) health);
         b.home = b.work = c.home;
@@ -99,7 +99,7 @@ final class Bodies implements Relatives.Rules {
         if (c.rest > l.getGameTime()) { if (b.act() != Citizen.SIT) b.sink(); b.getNavigation().stop(); return; }
         if (c.rest > 0) { c.rest = 0; b.setHealth(b.getMaxHealth()); b.up(); }
         if (second && b.tickCount % 100 < 20 && b.getHealth() < b.getMaxHealth()) b.heal(1);
-        if (c.teen() && !c.job.equals("farm") && !c.job.equals("home") && fight(l, b, c, second)) return;
+        if (c.teen() && !Chores.ALL.contains(c.job) && !c.job.equals("home") && fight(l, b, c, second)) return;
         if (boss(l.getServer(), c) instanceof ServerPlayer p && p.level() == l) {
             double far = b.distanceToSqr(p);
             if (far > 16) b.up();
@@ -117,7 +117,7 @@ final class Bodies implements Relatives.Rules {
         if (far > 20 * 20 || l.isDarkOutside() && !c.job.equals("guard") && far > 9 && b.act() != Citizen.SIT && !b.isSleeping()) { b.up(); b.getNavigation().moveTo(at.getX() + .5, at.getY(), at.getZ() + .5, 1.2); return; }
         if (l.isDarkOutside() && !c.job.equals("guard")) { b.rest(l); return; }
         if (b.isSleeping()) b.up();
-        if (c.job.equals("farm") && Work.farm(l, b, c)) { b.up(); return; }
+        if (Chores.ALL.contains(c.job)) { b.up(); if (Chores.work(l, b, c)) return; }
         int r = b.getRandom().nextInt(20);
         if (r < 4 || c.job.equals("guard") && r < 8) { b.up(); b.roam(l, at, c.job.equals("guard") ? 10 : 6, c.teen() ? 1 : 1.35); } else if (r == 4 && c.teen()) b.rest(l);
         chatter(l, b, c);

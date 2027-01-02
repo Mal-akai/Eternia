@@ -10,6 +10,16 @@ Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks
 
 For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
 
+# Roleplay: moods, hugs, chores, twins and a family tree — 2 Jan 2027
+
+Author: Claude. GOD/Noxys asked whether Roleplay has everything Minecraft Comes Alive has; these are the next parts of it. Names and numbers are Claude's, not confirmed. Details: [ROLEPLAY.md](ROLEPLAY.md).
+
+- **Your family has moods.** Ask **How are you?** to hear why. Happy people roll better on journeys and sometimes have a present for you.
+- **Show that you care:** hugs, kisses for your spouse, flowers, food, and a guessing game with small children.
+- **New work for teenagers and grown-ups:** **chop wood** (they plant new trees and never touch a house), **go fishing**, and **cook** the raw food in a chest next to a fire.
+- **Twins:** about one raven in twelve brings two.
+- **Family tree:** in **Codex > Roleplay**, with parents, grandparents, grandchildren and everybody who married in.
+
 # 3D swords, and a new look for forged swords — 2 Jan 2027
 
 Author: Claude. Requested by GOD/Noxys: "Love the swords. Will it be compatible with our modular item system for forging? And we still need to make its 3d model".

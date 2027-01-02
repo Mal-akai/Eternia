@@ -46,11 +46,15 @@ public final class Kin extends SavedData {
     }
 
     public static final class Person {
-        public int id, look, genes, traits, mum, dad, spouse, heir;
+        public int id, look, genes, traits, mum, dad, spouse, heir, twin;
         public String name = "", temper = "cheerful", race = "human", blood = "", job = "home", trip = "", account = "";
         public double size = 1;
-        public long age, rest, back, taught = -1, treat = -1, talked = -1, news;
-        public int heart;
+        public long age, rest, back, taught = -1, treat = -1, talked = -1, news, felt = -1;
+        /** How close they are to the family and how they feel, both 0 to 100; {@code why} is what they say about it. */
+        public int heart, mood = 60;
+        public String why = "";
+        /** The day of the last hug, kiss, flower and game. */
+        public CompoundTag done = new CompoundTag();
         public int[] scores = {10, 10, 10, 10, 10, 10};
         public UUID player, body, boss;
         /** {@code gone}: their story is over. {@code own}: they live somewhere else, a life of their own. */
@@ -82,7 +86,8 @@ public final class Kin extends SavedData {
 
         private Person() {}
         private Person(CompoundTag t) {
-            id = t.getIntOr("id", 0); look = t.getIntOr("look", 0); genes = t.getIntOr("genes", 0); traits = t.getIntOr("traits", 0); mum = t.getIntOr("mum", 0); dad = t.getIntOr("dad", 0); spouse = t.getIntOr("spouse", 0); heir = t.getIntOr("heir", 0);
+            id = t.getIntOr("id", 0); look = t.getIntOr("look", 0); genes = t.getIntOr("genes", 0); traits = t.getIntOr("traits", 0); mum = t.getIntOr("mum", 0); dad = t.getIntOr("dad", 0); spouse = t.getIntOr("spouse", 0); heir = t.getIntOr("heir", 0); twin = t.getIntOr("twin", 0);
+            felt = t.getLongOr("felt", -1); mood = t.getIntOr("mood", 60); why = t.getStringOr("why", ""); done = t.getCompoundOrEmpty("done").copy();
             name = t.getStringOr("name", "?"); temper = t.getStringOr("temper", "cheerful"); race = t.getStringOr("race", "human"); blood = t.getStringOr("blood", ""); job = t.getStringOr("job", "home"); trip = t.getStringOr("trip", ""); account = t.getStringOr("account", "");
             size = t.getDoubleOr("size", 1); age = t.getLongOr("age", 0); rest = t.getLongOr("rest", 0); back = t.getLongOr("back", 0); taught = t.getLongOr("taught", -1); treat = t.getLongOr("treat", -1); talked = t.getLongOr("talked", -1); news = t.getLongOr("news", 0); heart = t.getIntOr("heart", 0);
             t.getIntArray("scores").filter(a -> a.length == 6).ifPresent(a -> scores = a.clone());
@@ -92,7 +97,8 @@ public final class Kin extends SavedData {
         }
         private CompoundTag save() {
             var t = new CompoundTag();
-            t.putInt("id", id); t.putInt("look", look); t.putInt("genes", genes); t.putInt("traits", traits); t.putInt("mum", mum); t.putInt("dad", dad); t.putInt("spouse", spouse); t.putInt("heir", heir);
+            t.putInt("id", id); t.putInt("look", look); t.putInt("genes", genes); t.putInt("traits", traits); t.putInt("mum", mum); t.putInt("dad", dad); t.putInt("spouse", spouse); t.putInt("heir", heir); t.putInt("twin", twin);
+            t.putLong("felt", felt); t.putInt("mood", mood); t.putString("why", why); t.put("done", done.copy());
             t.putString("name", name); t.putString("temper", temper); t.putString("race", race); t.putString("blood", blood); t.putString("job", job); t.putString("trip", trip); t.putString("account", account);
             t.putDouble("size", size); t.putLong("age", age); t.putLong("rest", rest); t.putLong("back", back); t.putLong("taught", taught); t.putLong("treat", treat); t.putLong("talked", talked); t.putLong("news", news); t.putInt("heart", heart);
             t.putIntArray("scores", scores.clone()); put(t, "player", player); put(t, "body", body); put(t, "boss", boss); t.putBoolean("gone", gone); t.putBoolean("own", own);
