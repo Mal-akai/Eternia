@@ -14,6 +14,8 @@ public final class Folks {
         c.edition = EDITION;
         if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role(), s.kin(), false), s.look(), s.size(), true); return; }
         String city = Persona.city(slot);
+        int after = Relatives.rules == null ? 0 : Relatives.rules.left(c, slot);   // how many people with this place have married and left
+        seed += after * 7919L;
         var r = RandomSource.create(seed ^ slot.hashCode() * 0x9E3779B97F4A7C15L);
         var home = RandomSource.create(seed ^ (family.isEmpty() ? slot : family).hashCode() * 0xC2B2AE3D27D4EB4FL);
         r.nextInt(); home.nextInt();
@@ -29,6 +31,7 @@ public final class Folks {
         while (Cast.named(kin[0] + " " + last) || Cast.named(kin[1] + " " + last) || Cast.named(kin[2] + " " + last)) last = Lines.pick(families, home);
         String first = family.isEmpty() ? Persona.name(r, people) : kin[Math.clamp(seat, 0, 2)];
         while (Cast.named(first + " " + last)) first = Persona.name(r, people);   // there is only one of each
+        if (after > 0) { first = Persona.name(r, people); name = ""; }
         String full = name.isEmpty() ? first + " " + last : name.contains(" ") ? name : name + " " + last;
         String temper = switch (role) { case "trainer", "captain" -> "brave"; case "seneschal" -> "proud"; case "ragged" -> "dreamy"; case "banker" -> "greedy"; case "healer" -> "cheerful"; default -> Lines.TEMPERS.get(r.nextInt(Lines.TEMPERS.size())); };
         String suit = switch (role) {
@@ -48,7 +51,7 @@ public final class Folks {
         if (role.equals("trainer")) look = new Look(3, 4, 6, 3, 2, look.suit(), 1, false, 0);   // Garran, grey and weathered
         double size = child ? .55 + r.nextInt(12) / 100.0 : (people.equals("halfling") ? .72 : elf ? 1.04 : .95) + r.nextInt(7) / 100.0;
         String other = family.isEmpty() || family.startsWith("old_") ? kin[1] : kin[seat == 0 ? 1 : 0];
-        c.become(new Persona(slot, full, temper, role, other, false), look, size, !Citizen.ROAMS.contains(role) || role.equals("storyteller"));
+        c.become(new Persona(after > 0 ? slot + "~" + after : slot, full, temper, role, other, false), look, size, !Citizen.ROAMS.contains(role) || role.equals("storyteller"));
         // One in four was born with something rare to look at. Children can get it from them.
         c.genes(r.nextInt(4) == 0 ? eternia.look.Gene.roll(r) : 0);
     }

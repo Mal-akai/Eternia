@@ -85,9 +85,9 @@ public final class TalkScreen extends Screen {
         g.fillGradient(x + 3, y + 3, x + w - 3, floor, 0xff9db3a8, 0xffcdbf94);
         if (minecraft.level != null && minecraft.level.getEntity(data.entity()) instanceof LivingEntity e) {
             // Close enough for a face: the belt is where the picture ends.
-            float tall = Math.max(.5f, e.getBbHeight());
+            float tall = Math.max(.5f, e.getBbHeight() / e.getScale());   // the picture is drawn at full size, children too
             int size = Math.round((floor - y) * (made ? .56f : .78f) / tall * 1.35f);
-            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 3, y + 3, x + w - 3, floor, size, .27f * tall - (e instanceof eternia.folk.Citizen c && c.act() == eternia.folk.Citizen.SIT ? .62f * e.getScale() : 0), mx, my, e);
+            InventoryScreen.extractEntityInInventoryFollowsMouse(g, x + 3, y + 3, x + w - 3, floor, size, .27f * tall - (e instanceof eternia.folk.Citizen c && c.act() == eternia.folk.Citizen.SIT ? .62f : 0), mx, my, e);
         }
         if (made) return;
         g.text(font, data.temper(), x + 5, floor + 4, FADED, false);

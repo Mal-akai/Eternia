@@ -101,6 +101,7 @@ final class Settlers implements Citizen.Town {
     }
     static void gone(ServerLevel l, Settlement.Person p) { if (l.getEntity(p.body) instanceof Citizen c) { l.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, c.getX(), c.getY() + 1, c.getZ(), 10, .3, .5, .3, .02); c.discard(); } }
 
+    @Override public boolean taken(Citizen c) { return c.slot.startsWith(OURS) || others.taken(c); }
     @Override public boolean keeps(ServerLevel l, Citizen c) {
         if (!c.slot.startsWith(OURS)) return others.keeps(l, c);
         var s = of(l, c.slot); if (s == null || l.dimension() != Level.OVERWORLD) return false;

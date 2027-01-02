@@ -62,6 +62,7 @@ public final class Townsfolk {
         Citizen.town = new Citizen.Town() {
             @Override public BlockPos place(ServerLevel l, Citizen c, String kind, int turn) { var t = Town.by(c.slot); return t == null ? veyr.place(l, c, kind, turn) : t.folk.place(l, c, kind, turn); }
             @Override public List<BlockPos> route(ServerLevel l, BlockPos from, BlockPos to) { var t = Town.at(l, from); return t == null || !t.ready(l) || !t.zone(l, to) ? veyr.route(l, from, to) : t.folk.route(l, from, to); }
+            @Override public boolean taken(Citizen c) { var t = Town.by(c.slot); return t == null ? veyr.taken(c) : t.folk.taken(c); }
             @Override public boolean keeps(ServerLevel l, Citizen c) { var t = Town.by(c.slot); return t == null ? veyr.keeps(l, c) : t.folk.keeps(l, c); }
         };
         NeoForge.EVENT_BUS.addListener((LevelTickEvent.Post e) -> { if (e.getLevel() instanceof ServerLevel l && l.dimension() == Level.OVERWORLD) for (var t : Town.ALL) t.folk.tick(l); });
@@ -137,6 +138,7 @@ public final class Townsfolk {
         r.all.put(s.id, new Roster.Entry(c.getUUID(), at)); r.missing.remove(s.id); r.setDirty();
         return c;
     }
+    private boolean taken(Citizen c) { all(); var s = slots.get(c.slot); return s == null || !s.family.isEmpty() || eternia.folk.Cast.at(s.id) != null; }
     private boolean keeps(ServerLevel l, Citizen c) {
         if (l.dimension() != Level.OVERWORLD || !town.ready(l)) return false;
         all();

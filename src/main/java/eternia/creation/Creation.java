@@ -333,6 +333,18 @@ public final class Creation {
         return finish(p, ability, new FirstBreath.Seal(human, human.answers().get(0), backgroundId));
     }
 
+    /** A child carries on where a parent's story ended: no wishes, but the parent's gift if it can still be had. */
+    public static boolean inherit(ServerPlayer p, String race, String blood, String gift, String background) {
+        if (!pending(p)) return false;
+        eternia.race.Blood.give(p, race, blood);
+        GiftRolls.save(p, List.of(), 0);
+        var theirs = eternia.progress.Packages.resolve(gift);
+        var hand = GiftRolls.draw(p, 0, GiftRolls.legal(p, theirs) ? List.of(theirs) : List.of());
+        GiftRolls.save(p, hand, 0);
+        var kind = FirstBreath.KINDS.stream().filter(x -> x.id().equals(race)).findFirst().orElse(FirstBreath.KINDS.get(0));
+        return finish(p, 0, new FirstBreath.Seal(kind, kind.answers().get(0), background));
+    }
+
     private static boolean finish(ServerPlayer p, int ability, FirstBreath.Seal seal) {
         if (!pending(p)) return false;
         var kind = seal.kind();

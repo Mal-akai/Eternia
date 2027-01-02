@@ -226,7 +226,7 @@ public final class Packages {
     /** An ability, or one of the catalog's packages for a character or saved offer that names one. */
     static Pack byId(String id) { return ALL.containsKey(id) ? ALL.get(id) : FORMS.getOrDefault(id, CATALOG.get(id)); }
 
-    static Offer resolve(String id) {
+    public static Offer resolve(String id) {
         var pack = byId(id); var mythic = eternia.mythic.Mythic.ALL.get(id);
         return pack != null && usable(pack) ? new Offer(pack, null) : mythic != null ? new Offer(null, mythic) : null;
     }
