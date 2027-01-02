@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:storm_ermine",
+    "S": "eternia:royal_raindrop",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:supreme_chestplate",
+    "count": 1
+  }
+}
