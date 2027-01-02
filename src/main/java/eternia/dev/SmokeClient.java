@@ -168,7 +168,7 @@ public final class SmokeClient {
             case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); click(mc, GW - 50, eternia.codex.Codex.contentY() - 14); }
             case 14 -> { if (mc.gui.screen() instanceof eternia.folk.client.MirrorScreen) { ribbons(mc); step--; break; }   // the server opens it
                 if (mc.gui.screen() instanceof eternia.codex.Codex) { skillTabs(mc, cx + cw - 40, cy + 30); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
-                LOG.info("Eternia smoke: appearance {}", (mc.player.getData(eternia.race.RaceLook.STYLE) & 3) == 1 && eternia.look.Self.of(mc.player).made() && eternia.look.Self.of(mc.player).look() >= 0 ? "OK" : "FAILED"); key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
+                LOG.info("Eternia smoke: appearance {}", (mc.player.getData(eternia.race.RaceLook.STYLE) & 3) == 1 && eternia.look.Self.of(mc.player).made() && eternia.look.Self.of(mc.player).look() >= 0 ? "OK" : "FAILED: " + eternia.look.Self.of(mc.player) + ", ornaments " + mc.player.getData(eternia.race.RaceLook.STYLE)); key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
             case 15 -> { key(mc, InputConstants.KEY_ESCAPE); home = mc.player.position(); homeYaw = mc.player.getYRot(); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
             // The White Room as the player sees it (sky, lake, The One): screenshots for visual review.
             case 16 -> log(mc, "15-white-room");

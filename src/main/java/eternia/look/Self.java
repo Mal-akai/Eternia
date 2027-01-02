@@ -131,7 +131,7 @@ public record Self(int look, int height, String name, int traits, int genes, int
     static void choose(ServerPlayer p, Self wish, int style) {
         var was = of(p);
         boolean making = Creation.pending(p);
-        if (making && !WhiteRoom.in(p) || !p.isAlive() || p.isSpectator()) return;
+        if (making && !WhiteRoom.in(p) || !p.isAlive()) return;   // a spectator may change their looks too
         int traits = was.made() ? was.traits : wish.traits;
         if (!Trait.valid(traits)) return;
         String name = clean(wish.name);
