@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:ghost_coal",
+    "S": "eternia:whistling_brass",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:lost_train_helmet",
+    "count": 1
+  }
+}

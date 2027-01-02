@@ -108,6 +108,44 @@ final class DeepArmour {
             private int turn(ServerPlayer p, ServerLevel w) { return Math.abs(w.getGameTime() - p.getPersistentData().getLongOr("eternia_wear_turn_at", -1000)) < 120 ? p.getPersistentData().getIntOr("eternia_wear_turn", 0) : 0; }
             private void turn(ServerPlayer p, ServerLevel w, int who) { p.getPersistentData().putInt("eternia_wear_turn", who); p.getPersistentData().putLong("eternia_wear_turn_at", w.getGameTime()); }
         });
+        wear("web_developer", "Hand-knitted. Count the hands.", new BossArmour.Trick("While you sneak, a full hit does 40% more.", "Every 8 seconds.") {
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) {
+                if (!full || !p.isShiftKeyDown() || !ready(p, "web", 160)) return amount;
+                w.sendParticles(ParticleTypes.ITEM_COBWEB, foe.getX(), foe.getY() + 1, foe.getZ(), 20, .3, .5, .3, .05); DeepGear.sound(w, foe, SoundEvents.SPIDER_HURT, 1, .6f); return amount * 1.4f;
+            }
+        });
+        wear("head_count", "One size fits all of them.", new BossArmour.Trick("You grow back: below half your health", "you heal 1% of it every second.") {
+            @Override protected void worn(ServerPlayer p, ServerLevel w) { if (p.getHealth() >= p.getMaxHealth() * .5f || !ready(p, "regrow", 20)) return; p.heal(p.getMaxHealth() * .01f); w.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1, p.getZ(), 3, .4, .5, .4, 0); }
+        });
+        wear("simon", "He is still talking.", new BossArmour.Trick("In a fight it tells you to jump or sneak every 8 seconds.", "Do it within 3 seconds: 20% more damage for 5 seconds.") {
+            @Override protected void worn(ServerPlayer p, ServerLevel w) {
+                var kept = p.getPersistentData(); long now = w.getGameTime(), until = kept.getLongOr("eternia_wear_order_until", 0); boolean fights = p.getLastHurtByMob() != null && p.tickCount - p.getLastHurtByMobTimestamp() < 160 || p.getLastHurtMob() != null && p.tickCount - p.getLastHurtMobTimestamp() < 160;
+                if (until > now && until - now <= 60) {
+                    if (kept.getIntOr("eternia_wear_order", 0) == 1 ? p.onGround() : !p.isShiftKeyDown()) return;
+                    kept.remove("eternia_wear_order_until"); kept.putLong("eternia_wear_good", now + 100); DeepGear.sound(w, p, SoundEvents.VILLAGER_YES, .7f, .7f); w.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1, p.getZ(), 10, .4, .6, .4, 0);
+                } else if (fights && ready(p, "simon", 160)) {
+                    int order = 1 + p.getRandom().nextInt(2); if (order == 2 && p.isShiftKeyDown()) order = 1; kept.putInt("eternia_wear_order", order); kept.putLong("eternia_wear_order_until", now + 60);
+                    DeepGear.tell(p, "Simon says: **" + (order == 1 ? "JUMP" : "SNEAK") + "!**"); DeepGear.sound(w, p, SoundEvents.NOTE_BLOCK_BELL.value(), .7f, order == 1 ? 1.4f : .8f);
+                }
+            }
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { long left = p.getPersistentData().getLongOr("eternia_wear_good", 0) - w.getGameTime(); return left > 0 && left <= 100 ? amount * 1.2f : amount; }
+        });
+        wear("lost_train", "Please stand behind the yellow line.", new BossArmour.Trick("Every 10 seconds a hit on you lets off steam:", "foes within 4 blocks are thrown back and hit 20% weaker for 5 seconds.") {
+            @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
+                if (source.getEntity() == null || source.getEntity() == p || !ready(p, "steam", 200)) return amount;
+                w.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 1, p.getZ(), 60, .8, .5, .8, .25); DeepGear.sound(w, p, SoundEvents.FIRE_EXTINGUISH, 1.4f, .6f);
+                for (LivingEntity e : BossItem.foes(p, 4)) { e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0, false, true), p); if (!Bosses.is(e)) Boss.shove(e, e.position().subtract(p.position()).multiply(1, 0, 1).normalize().scale(.8).add(0, .25, 0)); } return amount;
+            }
+        });
+        wear("piggy_bank", "Worth its weight.", new BossArmour.Trick("Every full hit saves a coin. Ten coins", "buy you 4 golden hearts for 30 seconds.") {
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) {
+                if (!full) return amount; int n = p.getPersistentData().getIntOr("eternia_wear_coins", 0) + 1; p.getPersistentData().putInt("eternia_wear_coins", n % 10); if (n < 10) return amount;
+                p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 600, 1, false, true)); w.sendParticles(ParticleTypes.WAX_ON, p.getX(), p.getY() + 1, p.getZ(), 20, .4, .6, .4, 1); DeepGear.sound(w, p, SoundEvents.PLAYER_LEVELUP, .8f, 1.6f); return amount;
+            }
+        });
+        wear("white_dwarf", "You are the centre of something.", new BossArmour.Trick("Your hits do 8% more for every foe", "within 8 blocks, up to 24%.") {
+            @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return amount * (1 + .08f * (float) Math.min(3, BossItem.foes(p, 8).stream().filter(e -> !(e instanceof Prop)).count())); }
+        });
     }
 
     private static boolean sees(LivingEntity e, Vec3 at) { return Vec3.directionFromRotation(0, e.getYHeadRot()).dot(at.subtract(e.position()).multiply(1, 0, 1).normalize()) > .2; }

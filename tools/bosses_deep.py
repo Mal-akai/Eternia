@@ -10,8 +10,10 @@ from bosses_deep_items import ICONS
 from bosses_deep_more import night_bell, escargone, florence, second_opinion, soul_mate
 from bosses_deep_more_items import ICONS as MORE
 from bosses_deep_high import smelvin, hot_potato, deadline, hangover, stale_bottle, checkmate, pawn
-import bosses_deep_high_items as HIGH
-ICONS = {**ICONS, **MORE, **{k: f for k, f in vars(HIGH).items() if callable(f) and getattr(f, '__module__', '') == HIGH.__name__}}
+from bosses_deep_top import web_developer, head_count, simon
+from bosses_deep_last import lost_train, rail_signal, piggy_bank, lucky_coin, white_dwarf
+import bosses_deep_high_items as HIGH, bosses_deep_top_items as TOP, bosses_deep_last_items as LAST
+ICONS = {**ICONS, **MORE, **{k: f for m in (HIGH, TOP, LAST) for k, f in vars(m).items() if callable(f) and getattr(f, '__module__', '') == m.__name__}}
 from sculpt import R, P, Sculpt, arc, beast_moves, biped_moves, clip, eyes, hump, lerp, limbs, ramp, CLAW, IVORY, MOSS, NOSE
 from creatures_deep import shard
 from deep_kit import S, C, TAU, Z, act, ease, hold, ring, shown
@@ -350,6 +352,38 @@ G.boss('checkmate', 'Checkmate', checkmate,
     [shaped('queens_gambit', ['I', 'V', 'S'], I='chequered_ivory', V='royal_void', S='minecraft:end_rod'), shapeless('promotion', 'chequered_ivory', 'royal_void', 'minecraft:gold_ingot', 'minecraft:golden_apple', count=2)],
     props={'pawn': ('Pawn', pawn)}, repairs={'chequered_ivory': ['chequered_ivory']})
 
-import armour_deep, armour_deep_high; armour_deep.wardrobe(G)
+G.boss('web_developer', 'Web Developer', web_developer,
+    items(world_wide_web=('World Wide Web', 'hand'), bug_report=('Bug Report', 'trophy'), debugged_silk=('Debugged Silk', ''), blind_eye=('Blind Eye', ''), stack_trace=('Stack Trace', 'swords'), hyperlink=('Hyperlink', '')),
+    [('world_wide_web', 1, 1), ('bug_report', 1, 1), ('debugged_silk', 3, 6), ('blind_eye', 2, 4), ('minecraft:string', 12, 30), ('minecraft:cobweb', 4, 10), ('minecraft:spider_eye', 3, 8), ('minecraft:pink_wool', 2, 6), ('minecraft:diamond', 3, 6), ('minecraft:echo_shard', 1, 2, .5), ('stack_trace', 1, 1, .15)],
+    [shaped('stack_trace', [' E', 'D ', 'S '], E='blind_eye', D='minecraft:diamond_block', S='debugged_silk'), shaped('hyperlink', ['SSS', 'SES', 'SHS'], S='debugged_silk', E='blind_eye', H='minecraft:tripwire_hook')],
+    repairs={'debugged_silk': ['debugged_silk']})
+G.boss('head_count', 'Head Count', head_count,
+    items(three_heads=('Three Heads Are Better', 'hand'), headless_portrait=('Headless Portrait', 'trophy'), regrowing_scale=('Regrowing Scale', ''), knotted_neck=('Knotted Neck', ''), severance_package=('Severance Package', 'axes'), hydra_jerky=('Hydra Jerky', '')),
+    [('three_heads', 1, 1), ('headless_portrait', 1, 1), ('regrowing_scale', 3, 6), ('knotted_neck', 2, 4), ('hydra_jerky', 2, 4), ('minecraft:magma_cream', 4, 10), ('minecraft:blaze_rod', 2, 6), ('minecraft:gold_ingot', 8, 18), ('minecraft:diamond', 3, 7), ('minecraft:ancient_debris', 1, 2), ('severance_package', 1, 1, .15)],
+    [shaped('severance_package', ['RRK', 'RS ', ' S '], R='regrowing_scale', K='knotted_neck', S='minecraft:blaze_rod'), shapeless('hydra_jerky', 'knotted_neck', 'minecraft:cooked_beef', 'minecraft:cooked_beef', 'minecraft:blaze_powder', count=3)],
+    repairs={'regrowing_scale': ['regrowing_scale']})
+G.boss('simon', 'Simon Glares', simon,
+    items(because_i_said_so=('Because I Said So', 'hand'), simons_monocle=("Simon's Monocle", 'trophy'), glaring_lens=('Glaring Lens', ''), bossy_nerve=('Bossy Nerve', ''), what_did_i_say=('What Did I Say', 'swords'), megaphone=('Megaphone', '')),
+    [('because_i_said_so', 1, 1), ('simons_monocle', 1, 1), ('glaring_lens', 2, 5), ('bossy_nerve', 2, 4), ('minecraft:ender_eye', 4, 10), ('minecraft:ender_pearl', 4, 12), ('minecraft:chorus_fruit', 6, 14), ('minecraft:shulker_shell', 2, 4), ('minecraft:diamond', 4, 8), ('minecraft:netherite_ingot', 1, 1), ('what_did_i_say', 1, 1, .15)],
+    [shaped('what_did_i_say', ['G', 'N', 'S'], G='glaring_lens', N='bossy_nerve', S='minecraft:end_rod'), shaped('megaphone', ['GG ', 'GNL', 'GG '], G='minecraft:gold_ingot', N='bossy_nerve', L='glaring_lens')],
+    repairs={'glaring_lens': ['glaring_lens']})
+
+G.boss('lost_train', 'Lost Train of Thought', lost_train,
+    items(one_track_mind=('One-Track Mind', 'hand'), lost_ticket=('Lost Ticket', 'trophy'), ghost_coal=('Ghost Coal', ''), whistling_brass=('Whistling Brass', ''), derailer=('Derailer', 'axes'), all_aboard=('All Aboard', '')),
+    [('one_track_mind', 1, 1), ('lost_ticket', 1, 1), ('ghost_coal', 3, 6), ('whistling_brass', 2, 4), ('minecraft:coal', 10, 24), ('minecraft:iron_ingot', 8, 18), ('minecraft:rail', 12, 32), ('minecraft:powered_rail', 3, 8), ('minecraft:redstone', 6, 14), ('minecraft:diamond', 1, 4), ('derailer', 1, 1, .15)],
+    [shaped('derailer', ['BRB', 'BSB', ' S '], B='whistling_brass', R='minecraft:powered_rail', S='minecraft:stick'), shaped('all_aboard', ['WWS', 'WWS', ' BS'], W='minecraft:red_wool', B='whistling_brass', S='minecraft:stick')],
+    props={'rail_signal': ('Rail Signal', rail_signal)}, repairs={'whistling_brass': ['whistling_brass']})
+G.boss('piggy_bank', 'Piggy Bankrupt', piggy_bank,
+    items(savings_account=('Savings Account', 'hand'), last_penny=('Last Penny', 'trophy'), cold_cash=('Cold Hard Cash', ''), golden_crackling=('Golden Crackling', ''), jackpot=('Jackpot', 'swords'), pork_futures=('Pork Futures', '')),
+    [('savings_account', 1, 1), ('last_penny', 1, 1), ('cold_cash', 3, 6), ('golden_crackling', 2, 4), ('pork_futures', 1, 3), ('minecraft:gold_ingot', 14, 32), ('minecraft:gold_nugget', 20, 48), ('minecraft:cooked_porkchop', 4, 10), ('minecraft:gilded_blackstone', 3, 8), ('minecraft:netherite_scrap', 1, 2, .5), ('jackpot', 1, 1, .15)],
+    [shaped('jackpot', ['C', 'C', 'S'], C='cold_cash', S='minecraft:blaze_rod'), shapeless('pork_futures', 'golden_crackling', 'minecraft:cooked_porkchop', 'minecraft:wheat', 'minecraft:gold_nugget', count=2)],
+    props={'lucky_coin': ('Lucky Coin', lucky_coin)}, repairs={'cold_cash': ['cold_cash']})
+G.boss('white_dwarf', 'White Dwarf', white_dwarf,
+    items(centre_of_attention=('Centre of Attention', 'hand'), burnt_out_crown=('Burnt-Out Crown', 'trophy'), beard_of_light=('Beard of Light', ''), dense_matter=('Dense Matter', ''), heavy_metal=('Heavy Metal', 'axes'), pocket_moon=('Pocket Moon', '')),
+    [('centre_of_attention', 1, 1), ('burnt_out_crown', 1, 1), ('beard_of_light', 2, 5), ('dense_matter', 2, 4), ('minecraft:end_stone_bricks', 8, 20), ('minecraft:ender_pearl', 6, 14), ('minecraft:glowstone', 6, 14), ('minecraft:diamond', 4, 9), ('minecraft:netherite_ingot', 1, 2), ('minecraft:nether_star', 1, 1, .5), ('heavy_metal', 1, 1, .15)],
+    [shaped('heavy_metal', ['DDD', 'DSD', ' S '], D='dense_matter', S='minecraft:end_rod'), shaped('pocket_moon', ['EBE', 'BDB', 'EBE'], E='minecraft:end_stone', B='beard_of_light', D='dense_matter')],
+    repairs={'dense_matter': ['dense_matter']})
+
+import armour_deep, armour_deep_high, armour_deep_top, armour_deep_last; armour_deep.wardrobe(G)
 
 if __name__ == '__main__': G.main(); ghost()

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:cold_cash",
+    "S": "eternia:golden_crackling",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:piggy_bank_helmet",
+    "count": 1
+  }
+}

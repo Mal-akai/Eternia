@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BRB",
+    "BSB",
+    " S "
+  ],
+  "key": {
+    "B": "eternia:whistling_brass",
+    "R": "minecraft:powered_rail",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:derailer",
+    "count": 1
+  }
+}

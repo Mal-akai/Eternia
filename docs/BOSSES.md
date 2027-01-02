@@ -36,8 +36,8 @@ Measured with a scripted player that backs away from every move and never uses a
 | --- | --- |
 | 1-10 | **1** Hayfever, **2** Rentfree, **4** Bill, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
 | 11-30 | **12** The Raccoonteur, **13** Prickly Pete, **14** Meltdown, **15** Florence Nightshade, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **27** Hangover, **28** Weathercock, **29** Bumbershoot, **30** Finn |
-| 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **39** Second Opinion, **40** Cumulonimbaa, **41** Rollo, **42** Thermidor, **43** Loan Shark, **44** Curfew, **45** Queen Beatrix, **46** Buster, **48** Knightmare, **49** Helia, **50** Plié, **51** Soul Mate, **52** Ding Bat, **53** Escargoliath, **54** Sir Tuskwell |
-| 56-100 | **56** Gustav, **57** Tollbert, **58** Atoll, **60** Wrap Star, **61** Basil, **62** Nightcap, **63** Snailed It, **64** Vincent van Gecko, **65** Hill Billy, **66** Old Beamer, **67** Déjà Vu, **68** Ursa, **69** Miss Placed, **70** Aurora & Boris, **71** Smelvin, **73** Barkimedes, **74** Woolworth, **77** Three's a Crowd, **78** Jormungarry, **79** Hot Potato, **81** Gnorman, **82** Kraig, **85** Hydrangea, **86** Crocodial, **87** Deadline, **89** Cat o' Nine Tales, **90** The Mothership, **93** Headless Horace, **94** The Unsinkable III, **97** Terry Rasque, **98** Proteus, **99** Checkmate |
+| 31-55 | **31** Hothead, **32** Moomentum, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **39** Second Opinion, **40** Cumulonimbaa, **41** Rollo, **42** Thermidor, **43** Loan Shark, **44** Curfew, **45** Queen Beatrix, **46** Buster, **47** Lost Train of Thought, **48** Knightmare, **49** Helia, **50** Plié, **51** Soul Mate, **52** Ding Bat, **53** Escargoliath, **54** Sir Tuskwell |
+| 56-100 | **56** Gustav, **57** Tollbert, **58** Atoll, **59** Piggy Bankrupt, **60** Wrap Star, **61** Basil, **62** Nightcap, **63** Snailed It, **64** Vincent van Gecko, **65** Hill Billy, **66** Old Beamer, **67** Déjà Vu, **68** Ursa, **69** Miss Placed, **70** Aurora & Boris, **71** Smelvin, **73** Barkimedes, **74** Woolworth, **75** Web Developer, **77** Three's a Crowd, **78** Jormungarry, **79** Hot Potato, **81** Gnorman, **82** Kraig, **83** Head Count, **85** Hydrangea, **86** Crocodial, **87** Deadline, **89** Cat o' Nine Tales, **90** The Mothership, **91** Simon Glares, **93** Headless Horace, **94** The Unsinkable III, **95** White Dwarf, **97** Terry Rasque, **98** Proteus, **99** Checkmate |
 
 `/boss ladder` lists them in the game.
 
@@ -160,8 +160,14 @@ Caves, volcanoes, the Nether and the End. The same rules as above, and **each as
 | **Hot Potato**, You Have It Now | basalt deltas | A **bomb that changes hands with every hit**. Whoever has it after 10 seconds gets it all | **Hit him** to hand it over, then don't let him touch you. In his hands it costs him 7% of his health and stuns him | **Pass It On**: a ticking potato for an enemy |
 | **Deadline**, He Is Never Late | Nether wastes | 35 seconds of sand in his chest, and **every hit costs 1.1 of them**. At the end he strikes down everything within 9.5 blocks | **Choose the moment** and be away: his scythe is stuck for 5 seconds, 80% more damage | **Five More Minutes**: no damage for 6 seconds, then half of it at once |
 | **Checkmate**, the Queen Who Plays Both Sides | the End, 600 blocks and more from the middle | Shows a **chess piece** and strikes every 3 by 3 square it could take, 4 squares far. Trades places with you | **Know how the piece moves** and stand where it can't go: nobody hit, and she is stunned for 5 seconds | **Castling**: trade places with whoever you look at |
+| **Web Developer**, She Feels You Typing | the deepest caves, below height 0 | Blind. Every attack goes **where she last felt a step**, and a third of each hit is lost in her wool | **Sneak**: after a second she has lost you, and a hit does 120% more. Three of them stun her for 6 seconds | **World Wide Web**: everyone within 4 blocks of a foe is stuck for 3 seconds and takes 20% more from you for 6 |
+| **Head Count**, It Was Three a Moment Ago | beside lava in the Nether | One bite and one jet of fire for every head awake, three at first. Now and then it holds a **head count**: 1 to 5 heads come up | **Hit it once for every head** within 5 seconds, then stop. Right: one falls asleep. Wrong: one more wakes up, up to five. None awake: stunned for 7 seconds | **Three Heads Are Better**: for 8 seconds two heads bite along with each hit, 30% of it each |
+| **Simon Glares**, Do as He Says | the End, 600 blocks and more from the middle | Plays **Simon says**: jump, sneak, don't move, run or hit me. Get it wrong and his glare hits you anywhere | Obey **only when Simon says so**. Three right answers in a row, from everybody: stunned for 6 seconds | **Because I Said So**: throws a foe up and slams them down for 120% of a hit |
+| **Lost Train of Thought**, Now Where Was It Going? | caves below height 30 | Rings its bell and takes **three runs** straight at you. Steam goes out to both sides, and it throws burning coal | Step off the track and **hit the signal beside it** before the train is past: stunned for 6 seconds. Stand in front or behind for the steam, **jump** when it whistles | **One-Track Mind**: charge 12 blocks straight ahead for 120% of a hit to everybody in the way |
+| **Piggy Bankrupt**, Your Savings Are Safe With Him | the Nether | Solid gold: a third of each hit is lost, but every hit **knocks a coin out**. When it hits you, you drop your coins | **Carry 5 coins and hit it**: 60% more damage and a crack. Three cracks: stunned for 6 seconds | **Savings Account**: each hit saves a coin, up to 20, and each coin heals 2% of your health |
+| **White Dwarf**, Small, Dense and Very Bright | the End, outer islands | Turns **gravity off**: you go round him like a moon, and at the end you drop. Pulls everybody in, then his hammer comes down | **Hit him 6 times** while you float (3 more for each friend): he drops instead, stunned for 6 seconds. A **bell** means guard | **Centre of Attention**: for 2 seconds foes fall toward one of them, then it bursts for 130% of a hit |
 
-Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key, Ice Bag, Seal of Approval, Last Fuse, Stopped Watch, Fallen Crown), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come 14 weapons and tools and 14 other things:
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key, Ice Bag, Seal of Approval, Last Fuse, Stopped Watch, Fallen Crown, Bug Report, Headless Portrait, Simon's Monocle, Lost Ticket, Last Penny, Burnt-Out Crown), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come 20 weapons and tools and 20 other things:
 
 | Made from | Weapon or tool | And |
 | --- | --- | --- |
@@ -179,10 +185,16 @@ Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, B
 | Fireproof Peel, Magma Starch | **Masher**, a hammer: sets on fire, 35% more to whoever burns | **Twice Baked**: Fire Resistance for 5 minutes, Strength for 1 |
 | Grave Silk, Hour Sand | **Overtime**, a scythe: up to 60% more the less health a foe has | **Snooze Button**: freezes foes within 8 blocks for 3.5 seconds, never bosses |
 | Chequered Ivory, Royal Void | **Queen's Gambit**, a sword: every 3rd full hit strikes along eight lines for 60% of a hit | **Promotion**: 40% of your health, Strength II and Speed II for 30 seconds |
+| Debugged Silk, Blind Eye | **Stack Trace**, a sword: each full hit in a row on the same foe does 8% more, up to 40% | **Hyperlink**: a thread pulls you to the block you look at, up to 24 blocks |
+| Regrowing Scale, Knotted Neck | **Severance Package**, an axe: 35% more to foes above three quarters of their health, and a kill heals 10% | **Hydra Jerky**: Regeneration II for 20 seconds, Absorption II for 2 minutes |
+| Glaring Lens, Bossy Nerve | **What Did I Say**, a sword: every 5 seconds a full hit does 70% more | **Megaphone**: foes within 16 blocks glow for 15 seconds and hit 20% weaker for 8 |
+| Ghost Coal, Whistling Brass | **Derailer**, a hammer: 45% more and a big push when you come running | **All Aboard**: you and everyone with you within 12 blocks get Speed II and Jump Boost for 15 seconds |
+| Cold Hard Cash, Golden Crackling | **Jackpot**, a sword: one full hit in six does 150% more | **Pork Futures**: Absorption IV and Luck for 3 minutes |
+| Beard of Light, Dense Matter | **Heavy Metal**, a hammer: full hits pull foes within 5 blocks together and do 35% of a hit to them | **Pocket Moon**: jump 4 blocks high and fall slowly for 12 seconds |
 
 ### Armour from the bosses of the deep
 
-Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py` and `armour_deep_high.py`, tricks: `DeepArmour`.
+Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py`, `armour_deep_high.py`, `armour_deep_top.py` and `armour_deep_last.py`, tricks: `DeepArmour`.
 
 | Set | Looks like | All four pieces |
 | --- | --- | --- |
@@ -200,8 +212,14 @@ Same guard as every other boss set, one trick for **all four pieces**. Shapes: `
 | **Hot Potato** | a potato cut open, with a fuse | Every 12 seconds whoever hits you by hand gets a hot potato |
 | **Deadline** | a deep hood, a clock on the chest | Below 40% health, hits on you do 25% less and foes within 6 blocks are slow |
 | **Checkmate** | crown, chequered plate, two towers | Take turns: after a hit on you your next full hit does 25% more; after yours the next on you does 20% less |
+| **Web Developer** | a ball of wool for a bun, a cardigan, four legs on the back | While you sneak, a full hit does 40% more, every 8 seconds |
+| **Head Count** | a hydra's head for a hood, one more on each shoulder | Below half your health you heal 1% of it a second |
+| **Simon Glares** | a top hat over one big eye, eyes all over | In a fight it tells you to jump or sneak every 8 seconds; do it, and you do 20% more damage for 5 seconds |
+| **Lost Train of Thought** | a smoking chimney for a hat, a conductor's coat, wheels on the boots | Every 10 seconds a hit on you lets off steam: foes within 4 blocks are thrown back and hit 20% weaker for 5 seconds |
+| **Piggy Bankrupt** | a gold snout under a banker's hat, coins on the back | Every full hit saves a coin; ten buy you 4 golden hearts for 30 seconds |
+| **White Dwarf** | a crown and a beard of light, small moons round the belt | Your hits do 8% more for every foe within 8 blocks, up to 24% |
 
-Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, `bosses_deep_high.py`, their `_items.py` and `icon_kit.py`.
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, `bosses_deep_high.py`, `bosses_deep_top.py`, `bosses_deep_last.py`, their `_items.py` and `icon_kit.py`.
 
 ## Bosses of water and ice
 

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:regrowing_scale",
+    "S": "eternia:knotted_neck",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:head_count_chestplate",
+    "count": 1
+  }
+}

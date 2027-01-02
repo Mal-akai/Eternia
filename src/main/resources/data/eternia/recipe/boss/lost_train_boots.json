@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:ghost_coal",
+    "S": "eternia:whistling_brass"
+  },
+  "result": {
+    "id": "eternia:lost_train_boots",
+    "count": 1
+  }
+}

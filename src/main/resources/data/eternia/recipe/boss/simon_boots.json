@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:glaring_lens",
+    "S": "eternia:bossy_nerve"
+  },
+  "result": {
+    "id": "eternia:simon_boots",
+    "count": 1
+  }
+}

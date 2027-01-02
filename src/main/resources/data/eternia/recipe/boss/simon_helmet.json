@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:glaring_lens",
+    "S": "eternia:bossy_nerve",
+    "I": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternia:simon_helmet",
+    "count": 1
+  }
+}
