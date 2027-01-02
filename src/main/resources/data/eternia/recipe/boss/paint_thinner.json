@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:unsold_painting",
+    "eternia:wet_paint",
+    "eternia:wet_paint",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia:paint_thinner",
+    "count": 4
+  }
+}

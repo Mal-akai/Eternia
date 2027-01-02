@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:bottled_gust",
+    "S": "eternia:wind_ribbon",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:gustav_chestplate",
+    "count": 1
+  }
+}

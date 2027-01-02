@@ -172,6 +172,50 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **18 new items**: a gale you aim, a story that puts foes to sleep, a cloud that soaks up blows, three weapons, three things to use, and materials with recipes.
 - The Weathercock waits on **new** watchtowers only.
 
+# Three more: a bandit, a cow and a postman — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **The Raccoonteur** (bandit camps). He hides in one of **three barrels** and shuffles them. **Smash the right one.**
+- **Moomentum** (dawn and dusk). A cow in a hurry: every spot you stand on **blows up 2 seconds later**. Keep moving, and never turn back.
+- **Bill** (outside cities, in the rain). A pelican whose parcels explode. **Hit them back at him.**
+- **18 new items**: trade places with a foe, leave exploding footsteps, send arrows home, three weapons, three things to use, and materials with recipes.
+- The Raccoonteur takes the place of the vindicator in **new** bandit camps.
+
+# Knightmare, a boss for players who have grown — 1 Jan 2027
+
+Author: Claude. Requested by GOD: bosses must be tough, and each stronger than the last. **Level 48 of 100.** Everything about him: [BOSSES.md](BOSSES.md).
+
+- **Knightmare** (hills and mountains, at night). A stone chess knight. The ground becomes a **chessboard**, and five times **one colour blows up**. **Stand on a square without a circle.**
+- **6 new items**: a knight's jump over everything, a sword that hits harder while you are losing, and materials with recipes.
+- **The first armour set from this group of bosses**: full hits do 12% more to foes with more health than you.
+
+# Two more for strong players: a bat and a tornado — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, tough, and each stronger than the last. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Ding Bat, level 52** (forests, at night). A blind bat who wears his church bell. He dives at whoever is **loudest**. **Ring a bell and get away from it**: he crashes into it.
+- **Gustav, level 56** (open country, in the rain). A tornado with a monocle and a hen. When he takes a deep breath, **run into his eye and walk along inside it**.
+- **12 new items**: a bell that calls monsters together and goes off, a storm that turns round you, a chair to hit people with, and more.
+- **Two armour sets**: one lets you **see foes through walls while you sneak**, one makes **items and experience fly to you**.
+
+# Three for veterans: a mummy, a painter and a bear made of stars — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, tough, and each stronger than the last. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Wrap Star, level 60** (deserts, at night). A mummy who is a rock star. He ties you to himself. **Run once all the way round him** and he is wrapped up in his own bandage.
+- **Vincent van Gecko, level 64** (outside cities, by day). He is red, blue or yellow. **Step into the same paint as him**, or your blows do 65% less.
+- **Ursa Minor Inconvenience, level 68** (open country, on clear nights). She lets stars fall. **Stand in the gold circle** when one lands. Catch four of five.
+- **18 new items**: bandages that tie up your foes, a stripe of fire, frost or light, seven falling stars, three weapons, three things to use up, and materials that also make jukeboxes, paintings and end rods.
+- **Three armour sets**: one makes **half of every blow come later**, one gives you **a tail to lose instead**, one lets **stars fall on your foes**.
+
+# Eleven more armour sets: dungeons, cities and storms — 1 Jan 2027
+
+Author: Claude. Requested by GOD: lots of items made from what bosses drop. All tricks: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-dungeons-cities-and-storms).
+
+- **44 new pieces.** Every boss of this group now has a set, made from what it drops: a vault door, a cloud with horns, a pigeon's crown and cloak, a bandit's coat, a postman's cap and more.
+- **All four pieces together do something of their own.** The vault door lets **no blow take more than 30%** of your health. The bandit's coat makes **monsters lose track of you**. The cow's horns make you **40% faster** once you have sprinted for 3 seconds.
+
 # One way to fight, against anything — 1 Jan 2027
 
 Author: Claude. Requested by GOD: no breath on top of Stamina and Mana, and no separate system for fights between players. Rules and numbers: [COMBAT_MECHANICS.md](COMBAT_MECHANICS.md#one-way-to-fight-whoever-the-foe-is).

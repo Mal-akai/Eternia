@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:royal_linen",
+    "S": "eternia:golden_record",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:wrapstar_helmet",
+    "count": 1
+  }
+}

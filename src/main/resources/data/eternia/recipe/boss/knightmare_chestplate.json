@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:castle_marble",
+    "S": "eternia:captured_pawn",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:knightmare_chestplate",
+    "count": 1
+  }
+}

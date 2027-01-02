@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:storm_hide",
+    "S": "eternia:drum_cord",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "eternia:kettledrum_helmet",
+    "count": 1
+  }
+}

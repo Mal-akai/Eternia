@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GPG",
+    "GHG",
+    "S S"
+  ],
+  "key": {
+    "G": "eternia:bottled_gust",
+    "H": "eternia:second_best_hat",
+    "P": "minecraft:red_wool",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternia:the_chairman",
+    "count": 1
+  }
+}

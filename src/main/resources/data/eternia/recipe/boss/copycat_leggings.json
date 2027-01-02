@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:riddle_stone",
+    "S": "eternia:stone_whisker",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:copycat_leggings",
+    "count": 1
+  }
+}

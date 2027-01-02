@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:grave_chitin",
+    "S": "eternia:coffin_nail",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:pallbearer_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:grave_chitin",
+    "S": "eternia:coffin_nail"
+  },
+  "result": {
+    "id": "eternia:pallbearer_boots",
+    "count": 1
+  }
+}

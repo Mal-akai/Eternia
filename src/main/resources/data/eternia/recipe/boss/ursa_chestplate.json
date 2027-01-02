@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:night_pelt",
+    "S": "eternia:lost_nightcap",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:ursa_chestplate",
+    "count": 1
+  }
+}

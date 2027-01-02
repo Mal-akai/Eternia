@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:missing_king",
+    "eternia:captured_pawn",
+    "eternia:captured_pawn",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "eternia:opening_move",
+    "count": 4
+  }
+}

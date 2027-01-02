@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:gecko_skin",
+    "S": "eternia:unsold_painting",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:vangecko_leggings",
+    "count": 1
+  }
+}
