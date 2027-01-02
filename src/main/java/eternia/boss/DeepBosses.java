@@ -372,7 +372,9 @@ final class DeepBosses {
         b.material("brass_knocker", Rarity.RARE, "It still has an opinion about visitors.");
         b.material("stubborn_oak", Rarity.UNCOMMON, "It refuses to be a table."); b.material("creaky_hinge", Rarity.UNCOMMON, "Oil does not help. It likes the noise.");
         b.weapon("door_prize", 1.05, 900, Rarity.RARE, BossSpec.mends("stubborn_oak"), "Congratulations.", List.of("Knock, knock: every third full hit does", "75% more and throws the foe back."), DeepOddGear::prize);
-        gadget(b, "back_door", "Every wall has one, if you ask nicely.", List.of("Use before a wall: step through it,", "if there is room behind it, up to 8 blocks.", "Every 20 seconds."), 400, DeepOddGear::back);
+        b.item("back_door", p -> new BossItem(p, null, "Every wall has one, if you ask nicely.", List.of("Use before a wall: step through it,", "if there is room behind it, up to 8 blocks.", "Every 20 seconds."), 400, false, DeepOddGear::back) {
+            @Override boolean useful() { return false; }        // not in the open: DeepTest tries it
+        }, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     }
     private static void magnet() {
         var b = BossSpec.of("magnetic_personality", "Magnetic Personality", "People Are Drawn to Him").level(23).body(Magnet::new, 2.6f, 4.9f).color(0x5094f4)

@@ -111,7 +111,7 @@ final class DeepOddGear {
     private static void kept(ServerPlayer p, LivingEntity now, LivingEntity before) { WITNESS.put(p, now); p.getPersistentData().putInt("eternia_witness", before == null ? -1 : before.getId()); }
     /** Escape Clause: you were never here. */
     static boolean escape(ServerPlayer p, ServerLevel w, ItemStack stack) {
-        Vec3 way = Vec3.directionFromRotation(0, p.getYRot()).scale(-1); double far = 0; for (double d = .5; d <= 8 && w.noCollision(p, p.getBoundingBox().move(way.scale(d))); d += .5) if (!w.noCollision(p, p.getBoundingBox().move(way.scale(d).add(0, -3, 0)))) far = d;
+        Vec3 way = Vec3.directionFromRotation(0, p.getYRot()).scale(-1); double far = 0; for (double d = .5; d <= 8 && w.noCollision(p, p.getBoundingBox().move(way.scale(d))); d += .5) if (!w.noCollision(p, p.getBoundingBox().move(way.scale(d)).expandTowards(0, -3, 0))) far = d;
         if (far < 1) { DeepGear.tell(p, "There is no room behind you."); return false; } w.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX(), p.getY() + 1, p.getZ(), 40, .4, .6, .4, .1); Vec3 at = p.position().add(way.scale(far)); p.stopRiding(); p.teleportTo(at.x, at.y, at.z); p.resetFallDistance();
         p.removeEffect(MobEffects.SLOWNESS); p.removeEffect(MobEffects.BLINDNESS); p.removeEffect(MobEffects.WEAKNESS); p.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 80, 0, false, true)); DeepGear.sound(w, p, SoundEvents.ENDERMAN_TELEPORT, 1, 1.3f); return true;
     }
