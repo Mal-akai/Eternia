@@ -78,7 +78,7 @@ public final class EventHorizon {
     }
     private static void spend(State s, int n) { for (int i = 0; i < n; i++) s.charges.removeFirst(); }
     private static void aura(State s) {
-        SpellFx.spawn(s.level, s.player.position(), SpellFx.QUANTUM_AURA, 0x6eeaff, 1f, 14, null, 0);
+        SpellFx.spawn(s.level, s.player.position(), SpellFx.QUANTUM_AURA, 0x6eeaff, 1f, 14, null, 0, -1);
     }
 
     static boolean cast(ServerPlayer p, String op) {
@@ -121,7 +121,7 @@ public final class EventHorizon {
                 s.charges.clear();
                 s.guardUntil = 0; // spent energy is committed; no absorption while the charge starts
                 s.storm = new Storm(center, charges, t + CHARGE_UP, new int[]{0}, new boolean[]{false});
-                SpellFx.spawn(s.level, center, SpellFx.QUANTUM_CHARGE, 0x9cefff, RADIUS, CHARGE_UP, null, 0);
+                SpellFx.spawn(s.level, center, SpellFx.QUANTUM_CHARGE, 0x9cefff, RADIUS, CHARGE_UP, null, 0, -1);
                 s.level.playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.PLAYERS,.8f,.65f);
                 message(s, charges >= 9 ? "Quantum Rain • Singularity overcharge" : "Quantum Rain • charging");
                 return true;
@@ -178,7 +178,7 @@ public final class EventHorizon {
             // If capacity is insufficient, only the portion actually captured is prevented.
             for (int i=0;i<stored;i++) s.charges.addLast(new Charge(element,t+EXPIRY));
             amount = Math.max(0, amount - stored*CHARGE_ENERGY);
-            SpellFx.spawn(s.level, p.getEyePosition(), SpellFx.FLASH, color(element), .65f, 12, null, 0);
+            SpellFx.spawn(s.level, p.getEyePosition(), SpellFx.FLASH, color(element), .65f, 12, null, 0, eternia.power.Vfx.Theme.SPACE);
             message(s, "Absorbed " + element);
         }
         if (s.overclockUntil > t && s.overclock == element) amount *= .5f;
@@ -202,8 +202,8 @@ public final class EventHorizon {
             long age=t-r.impact();
             if (r.nextWave()[0]==0) {
                 // A spell, not the parent ability: one sigil formation above the battlefield.
-                SpellFx.spawn(s.level,r.center().add(0,20,0),SpellFx.CIRCLE,0xff9dec,RADIUS,60,null,0);
-                SpellFx.spawn(s.level,r.center(),SpellFx.QUANTUM_RAIN,0xffffff,RADIUS,60,null,0);
+                SpellFx.spawn(s.level,r.center().add(0,20,0),SpellFx.CIRCLE,0xff9dec,RADIUS,60,null,0, eternia.power.Vfx.Theme.SPACE);
+                SpellFx.spawn(s.level,r.center(),SpellFx.QUANTUM_RAIN,0xffffff,RADIUS,60,null,0, -1);
                 s.level.playSound(null,r.center().x,r.center().y,r.center().z,SoundEvents.BEACON_ACTIVATE,SoundSource.PLAYERS,1f,.85f);
                 QuantumRainFx.open(s.level, r.center(), RADIUS, COLORS);
                 BUDGET.put(r, new int[]{QuantumRainFx.MAX_BLOCKS});
@@ -212,11 +212,11 @@ public final class EventHorizon {
                 int index=r.nextWave()[0]++;
                 hit(s,r,SPECTRUM[index],r.charges()*DAMAGE_PER_CHARGE/5f);
                 QuantumRainFx.wave(s.level, s.player, r.center(), RADIUS, COLORS[index], r.charges(), BUDGET.computeIfAbsent(r, k -> new int[]{QuantumRainFx.MAX_BLOCKS}));
-                if (index == 4) SpellFx.spawn(s.level,r.center(),SpellFx.QUANTUM_AFTERGLOW,0xffffff,RADIUS,44,null,0);
+                if (index == 4) SpellFx.spawn(s.level,r.center(),SpellFx.QUANTUM_AFTERGLOW,0xffffff,RADIUS,44,null,0, -1);
             }
             if (r.charges()>=9 && age>=OVERCHARGE_DELAY && !r.overcharged()[0]) {
                 r.overcharged()[0]=true;
-                SpellFx.spawn(s.level,r.center().add(0,1,0),SpellFx.FLASH,0xeab6ff,8f,24,null,0);
+                SpellFx.spawn(s.level,r.center().add(0,1,0),SpellFx.FLASH,0xeab6ff,8f,24,null,0, eternia.power.Vfx.Theme.SPACE);
                 hit(s,r,Element.SPACE,3f*(r.charges()-6));
                 QuantumRainFx.wave(s.level, s.player, r.center(), RADIUS * 0.6f, 0xeab6ff, r.charges() * 2, BUDGET.computeIfAbsent(r, k -> new int[]{QuantumRainFx.MAX_BLOCKS}));
                 // Terrain/construct erasure needs its own protected-world permission system. No block destruction.

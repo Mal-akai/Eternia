@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * The Mothership, an ice moth as big as a house. What no other beast does: she cannot leave a light alone. Smash a lantern
@@ -65,7 +66,7 @@ final class Mothership extends Elder {
     }
     /** Somebody broke a lantern: nothing else matters to her now. */
     @Override protected void smashed(ServerLevel w, Prop prop, LivingEntity by) { light(w, prop.position()); }
-    void light(ServerLevel w, Vec3 at) { if (stunned() || now() == DRAWN || isDeadOrDying()) return; calm(); flame = at; SpellFx.spawn(w, at.add(0, 1.4, 0), SpellFx.FLASH, 0xffc040, 3, 14, null, 0); begin(DRAWN); for (ServerPlayer p : fighters(w)) SeaGear.say(p, "She **sees the light**. **Get away from it!**"); }
+    void light(ServerLevel w, Vec3 at) { if (stunned() || now() == DRAWN || isDeadOrDying()) return; calm(); flame = at; SpellFx.spawn(w, at.add(0, 1.4, 0), SpellFx.FLASH, 0xffc040, 3, 14, null, 0, Vfx.Theme.LIGHT); begin(DRAWN); for (ServerPlayer p : fighters(w)) SeaGear.say(p, "She **sees the light**. **Get away from it!**"); }
     @Override protected float struck(ServerLevel w, DamageSource source, float amount) { return stunned() ? amount : amount * .5f; }
     @Override protected void always(ServerLevel w) {
         super.always(w); LivingEntity t = getTarget(); if (t == null || stunned() || now() == DRAWN) return; if (--next > 0 || props(w).size() >= LAMPS) return; next = NEXT;

@@ -184,7 +184,7 @@ public final class Ohmen extends MythicalBeast {
             case BLACKOUT -> {
                 if (k % 12 == 0) SpellFx.spawn(w, heart(), SpellFx.SPHERE, colour(), 3 + k * .06f, 14, null, 0, Vfx.Theme.LIGHTNING.ordinal());
                 if (k == 2) sound(SoundEvents.RAVAGER_STUNNED, 5, .5f);
-                if (k >= 60) { SpellFx.spawn(w, heart(), SpellFx.FLASH, colour(), 7, 12, null, 0); marks.clear(); begin(Move.BOLT); }
+                if (k >= 60) { SpellFx.spawn(w, heart(), SpellFx.FLASH, colour(), 7, 12, null, 0, Vfx.Theme.LIGHTNING); marks.clear(); begin(Move.BOLT); }
             }
             case BOLT -> cross(w, t, k);
             case LEAP -> {
@@ -193,7 +193,7 @@ public final class Ohmen extends MythicalBeast {
             }
             case ARRIVE -> {
                 if (k == 2) { thunder(w, position(), 3f); quakeDust(w, 6); hitAround(w, position(), 6, .5f, 1.6); }
-                if (k == 22) { sound(SoundEvents.RAVAGER_ROAR, 8, .5f); SpellFx.spawn(w, position(), SpellFx.RING, HEAT[1], 22, 24, null, 0); shake(w, 48, 3, HEAT[1]); announce(w, "OHMEN", ChatFormatting.AQUA, "The Short Circuit", ChatFormatting.BLUE); }
+                if (k == 22) { sound(SoundEvents.RAVAGER_ROAR, 8, .5f); SpellFx.spawn(w, position(), SpellFx.RING, HEAT[1], 22, 24, null, 0, Vfx.Theme.LIGHTNING); shake(w, 48, 3, HEAT[1]); announce(w, "OHMEN", ChatFormatting.AQUA, "The Short Circuit", ChatFormatting.BLUE); }
             }
             default -> { }
         }
@@ -205,7 +205,7 @@ public final class Ohmen extends MythicalBeast {
         if (k < 18) { if (t != null) face(t.position(), 9); return; }
         if (k == 18) {                                                                     // this line, and no other: step off it
             heading = Vec3.directionFromRotation(0, getYRot()); sound(SoundEvents.GOAT_SCREAMING_PREPARE_RAM, 4, .5f);
-            SpellFx.spawn(w, position().add(heading.scale(5)).add(0, .4, 0), SpellFx.BEAM, colour(), .5f, 10, heading, 34);
+            SpellFx.spawn(w, position().add(heading.scale(5)).add(0, .4, 0), SpellFx.BEAM, colour(), .5f, 10, heading, 34, Vfx.Theme.LIGHTNING);
         }
         if (k >= 24) { begin(Move.RUSH); trampled.clear(); wire = position(); }
     }
@@ -230,7 +230,7 @@ public final class Ohmen extends MythicalBeast {
         if (wires.isEmpty() || tickCount % 10 != 0) return;
         for (LivingEntity e : foes(w, 60)) for (Wire x : wires) if (gap(e.getBoundingBox(), x.a, x.b) < .7) { burn(w, e, .25f); break; }
     }
-    private static void arc(ServerLevel w, Vec3 a, Vec3 b, float size, int life, int rgb) { SpellFx.spawn(w, a, SpellFx.ARC, rgb, size, life, b.subtract(a), (float) b.distanceTo(a)); }
+    private static void arc(ServerLevel w, Vec3 a, Vec3 b, float size, int life, int rgb) { SpellFx.spawn(w, a, SpellFx.ARC, rgb, size, life, b.subtract(a), (float) b.distanceTo(a), Vfx.Theme.LIGHTNING); }
     private void arc(ServerLevel w, Vec3 a, Vec3 b, float size, int life) { arc(w, a, b, size, life, colour()); }
 
     /** The nearest lightning rod that could take its Current from here, or null. */
@@ -261,7 +261,7 @@ public final class Ohmen extends MythicalBeast {
     // ---- lightning --------------------------------------------------------------------------------------------
     private void stomp(ServerLevel w, Vec3 at) {
         sound(SoundEvents.GENERIC_EXPLODE.value(), 5, .7f); quakeDust(w, 7); shake(w, 20, 2, colour());
-        SpellFx.spawn(w, at, SpellFx.RING, colour(), 11, 14, null, 0); SpellFx.spawn(w, at, SpellFx.FRACTURE, colour(), 8, 26, null, 0);
+        SpellFx.spawn(w, at, SpellFx.RING, colour(), 11, 14, null, 0, Vfx.Theme.LIGHTNING); SpellFx.spawn(w, at, SpellFx.FRACTURE, colour(), 8, 26, null, 0, Vfx.Theme.EARTH);
         for (LivingEntity e : foes(w, 14)) if (e.onGround() && e.position().distanceTo(at) < 11 && burn(w, e, 1.1f)) fling(e, at, .7, .75);   // it runs through the floor: jump
     }
     /** Jumps from one foe to the next while they stand close together, harder each time. */
@@ -280,7 +280,7 @@ public final class Ohmen extends MythicalBeast {
     private void forecast(ServerLevel w) {
         for (LivingEntity e : foes(w, 40)) for (int i = 0; i < 3 && strikes.size() < 18; i++) {
             Vec3 at = ground(w, e.position().add(i == 0 ? 0 : (random.nextDouble() - .5) * 11, 0, i == 0 ? 0 : (random.nextDouble() - .5) * 11));
-            strikes.add(new Strike(at, tickCount + 26 + i * 6)); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, colour(), 2.8f, 28 + i * 6, null, 0);
+            strikes.add(new Strike(at, tickCount + 26 + i * 6)); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, colour(), 2.8f, 28 + i * 6, null, 0, Vfx.Theme.LIGHTNING);
         }
     }
     /** A bolt down one column of air, so hovering above a circle does not help. */
@@ -289,13 +289,13 @@ public final class Ohmen extends MythicalBeast {
         for (LivingEntity e : foes(w, 80)) if (e.position().subtract(at).horizontalDistance() < r && e.getY() > at.y - 3 && e.getY() < at.y + 26) burn(w, e, times);
     }
     private void thunder(ServerLevel w, Vec3 at, float size) {
-        arc(w, at.add((random.nextDouble() - .5) * 8, 28, (random.nextDouble() - .5) * 8), at, size * 1.6f, 10); SpellFx.spawn(w, at.add(0, .5, 0), SpellFx.FLASH, colour(), size * 1.6f, 9, null, 0);
+        arc(w, at.add((random.nextDouble() - .5) * 8, 28, (random.nextDouble() - .5) * 8), at, size * 1.6f, 10); SpellFx.spawn(w, at.add(0, .5, 0), SpellFx.FLASH, colour(), size * 1.6f, 9, null, 0, Vfx.Theme.LIGHTNING);
         w.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y + .5, at.z, 40, size * .6, .5, size * .6, 1);
         w.playSound(null, at.x, at.y, at.z, SoundEvents.LIGHTNING_BOLT_IMPACT, getSoundSource(), 2 + size, 1.1f - size * .15f);
     }
 
     // ---- being a bolt -----------------------------------------------------------------------------------------
-    private void mark(ServerLevel w, Vec3 at, double r, int lead) { marks.add(at); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, colour(), (float) r, lead, null, 0); }
+    private void mark(ServerLevel w, Vec3 at, double r, int lead) { marks.add(at); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, colour(), (float) r, lead, null, 0, Vfx.Theme.LIGHTNING); }
     private void cross(ServerLevel w, LivingEntity t, int k) {
         List<LivingEntity> all = foes(w, 60); int n = (k - 1) / GAP;
         if ((k - 1) % GAP == 0 && n < HOPS) {                                              // the next circle: under someone, taking turns
@@ -306,7 +306,7 @@ public final class Ohmen extends MythicalBeast {
         if (k > LEAD && (k - 1 - LEAD) % GAP == 0 && hop < HOPS - 1) { travel(w, marks.get(hop)); if (now() == Move.BOLT) land(w, 5, 1.2f); }
         if (k == LANDING) {
             travel(w, marks.getLast()); if (now() != Move.BOLT) return;
-            SpellFx.spawn(w, position(), SpellFx.PILLAR, colour(), 4, 24, null, 70); shake(w, 64, 2, HEAT[1]); land(w, 11, 3f);
+            SpellFx.spawn(w, position(), SpellFx.PILLAR, colour(), 4, 24, null, 70, Vfx.Theme.LIGHTNING); shake(w, 64, 2, HEAT[1]); land(w, 11, 3f);
             setEnergy(0); begin(Move.DAZED);                                               // out of breath, with nothing left
         }
     }
@@ -320,7 +320,7 @@ public final class Ohmen extends MythicalBeast {
         BlockPos rod = rod(w, to); if (rod != null) discharge(w, rod);
     }
     private void land(ServerLevel w, double r, float times) {
-        thunder(w, position(), (float) r * .3f); quakeDust(w, r * .6); SpellFx.spawn(w, position(), SpellFx.RING, colour(), (float) r, 12, null, 0);
+        thunder(w, position(), (float) r * .3f); quakeDust(w, r * .6); SpellFx.spawn(w, position(), SpellFx.RING, colour(), (float) r, 12, null, 0, Vfx.Theme.LIGHTNING);
         for (LivingEntity e : foes(w, r + 2)) if (e.position().distanceTo(position()) < r && burn(w, e, times)) fling(e, position(), 1.1, .6);
     }
 
@@ -340,7 +340,7 @@ public final class Ohmen extends MythicalBeast {
         if (!(level() instanceof ServerLevel w)) return;
         if (deathTime == 1) { wires.clear(); strikes.clear(); sound(SoundEvents.RAVAGER_DEATH, 6, .4f); }
         if (deathTime % 12 == 0 && deathTime < 70) thunder(w, position().add((random.nextDouble() - .5) * 6, 0, (random.nextDouble() - .5) * 6), 1);
-        if (deathTime == 84) { SpellFx.spawn(w, position(), SpellFx.PILLAR, HEAT[3], 3, 36, null, 90); shake(w, 64, 3, HEAT[1]); sound(SoundEvents.LIGHTNING_BOLT_THUNDER, 8, .5f); }
+        if (deathTime == 84) { SpellFx.spawn(w, position(), SpellFx.PILLAR, HEAT[3], 3, 36, null, 90, Vfx.Theme.LIGHTNING); shake(w, 64, 3, HEAT[1]); sound(SoundEvents.LIGHTNING_BOLT_THUNDER, 8, .5f); }
         if (deathTime >= 130 && !isRemoved()) { w.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY() + 2, getZ(), 200, 3, 1.5, 3, 2); remove(RemovalReason.KILLED); }
     }
     @Override protected SoundEvent getAmbientSound() { return SoundEvents.RAVAGER_AMBIENT; }

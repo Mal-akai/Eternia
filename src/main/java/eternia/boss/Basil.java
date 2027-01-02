@@ -16,6 +16,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The Stone Stare. What no other boss does: looking at him hurts. Look away, or raise your guard and give it back. Tests where you look. */
 public final class Basil extends Boss {
@@ -47,7 +48,7 @@ public final class Basil extends Boss {
         boolean sent = false;
         for (LivingEntity e : foes(w, 26)) {
             int had = looked.getOrDefault(e.getUUID(), 0); boolean met = seen(e) && looks(e);
-            if (met && guards(e)) { sent = true; Vec3 from = e.getEyePosition(), to = eyes().subtract(from); if (tickCount % 6 == 0) eternia.vfx.SpellFx.spawn(w, from, eternia.vfx.SpellFx.BEAM, 0xa8ffb0, .25f, 7, to, (float) to.length()); had = Math.max(0, had - 1); }
+            if (met && guards(e)) { sent = true; Vec3 from = e.getEyePosition(), to = eyes().subtract(from); if (tickCount % 6 == 0) eternia.vfx.SpellFx.spawn(w, from, eternia.vfx.SpellFx.BEAM, 0xa8ffb0, .25f, 7, to, (float) to.length(), Vfx.Theme.LIGHT); had = Math.max(0, had - 1); }
             else if (met) { if (++had % 4 == 0) { w.sendParticles(ParticleTypes.ASH, e.getX(), e.getY() + 1, e.getZ(), 20, .4, .7, .4, 0); w.playSound(null, e.blockPosition(), SoundEvents.DEEPSLATE_STEP, getSoundSource(), 2, .6f); } }
             else had = Math.max(0, had - 1);
             if (had >= LOOK) { had = 0; if (harm(w, e, 1.5, Element.EARTH)) { e.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.SLOWNESS, 28, 3, false, true)); e.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.WEAKNESS, 80, 0, false, true)); w.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()), e.getX(), e.getY() + 1, e.getZ(), 50, .4, .8, .4, .1); w.playSound(null, e.blockPosition(), SoundEvents.STONE_PLACE, getSoundSource(), 3, .5f); } }
@@ -67,7 +68,7 @@ public final class Basil extends Boss {
     }
     @Override protected void act(ServerLevel w, Move m, int k, LivingEntity t) {
         halt(); if (t != null && (m == STARE || k < 9)) face(t.position(), m == STARE ? 2.2f : 10);
-        if (m == STARE) { since = 0; if (k == 1) { mirror = 0; looked.clear(); playSound(SoundEvents.RAVAGER_ROAR, 2, .5f); } if (k == 20) { playSound(SoundEvents.BEACON_ACTIVATE, 3, .5f); eternia.vfx.SpellFx.spawn(w, eyes(), eternia.vfx.SpellFx.FLASH, 0xffb82a, 4, 12, null, 0); } if (staring()) { if (k % 3 == 0) for (int i = 0; i < 8; i++) { Vec3 v = Vec3.directionFromRotation((random.nextFloat() - .5f) * 30, getYRot() + (random.nextFloat() - .5f) * 120); w.sendParticles(ParticleTypes.END_ROD, eyes().x, eyes().y, eyes().z, 0, v.x, v.y, v.z, .6); } stare(w); } }
+        if (m == STARE) { since = 0; if (k == 1) { mirror = 0; looked.clear(); playSound(SoundEvents.RAVAGER_ROAR, 2, .5f); } if (k == 20) { playSound(SoundEvents.BEACON_ACTIVATE, 3, .5f); eternia.vfx.SpellFx.spawn(w, eyes(), eternia.vfx.SpellFx.FLASH, 0xffb82a, 4, 12, null, 0, Vfx.Theme.LIGHT); } if (staring()) { if (k % 3 == 0) for (int i = 0; i < 8; i++) { Vec3 v = Vec3.directionFromRotation((random.nextFloat() - .5f) * 30, getYRot() + (random.nextFloat() - .5f) * 120); w.sendParticles(ParticleTypes.END_ROD, eyes().x, eyes().y, eyes().z, 0, v.x, v.y, v.z, .6); } stare(w); } }
         else if (m == BITE) { if (k == 4) mark(w, ahead(3.2), 1.9, 9); if (k == 13) { playSound(SoundEvents.EVOKER_FANGS_ATTACK, 2, .5f); for (LivingEntity e : along(w, position(), look(), 5, 1.4)) if (hit(w, e, 1.5, .6)) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.POISON, 60, 1)); } }
         else if (m == TAIL) { if (k == 4) mark(w, position(), 5, 10); if (k == 15) { playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 3, .5f); dust(w, position(), 60, 3); for (LivingEntity e : foes(w, 6)) if (e.position().subtract(position()).horizontalDistance() < 5.4 && hit(w, e, 1.2, .9)) shove(e, new Vec3(0, .3, 0)); } }
         else if (m == SPIT) { if (k >= 14 && k <= 26 && k % 6 == 2) { playSound(SoundEvents.LLAMA_SPIT, 3, .4f); for (LivingEntity e : foes(w, 26)) lob(w, new Vec3(e.getX(), floor(w, e.position()), e.getZ()).add(k == 14 ? Vec3.ZERO : scatter(2.5)), 1.9, 16, .9, ParticleTypes.ITEM_SLIME, q -> pools.add(new Pool(q, tickCount + 160))); } }

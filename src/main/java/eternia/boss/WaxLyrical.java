@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** A giant of candle wax from under a crypt. What no other beast does: four candles stand round the field, you light them, he blows them out, and your own back is the only windbreak. */
 public final class WaxLyrical extends Boss {
@@ -81,7 +82,7 @@ public final class WaxLyrical extends Boss {
     @Override protected void smashed(ServerLevel w, Prop p, LivingEntity by) {
         for (int i = 0; i < 4; i++) if (candles[i] == p) {
             candles[i] = null; if (now() != VIGIL) return; put(w, i, true); Vec3 q = stand(w, i); w.sendParticles(ParticleTypes.LAVA, q.x, q.y + 2.4, q.z, 8, .2, .2, .2, 0); w.playSound(null, p.blockPosition(), SoundEvents.FLINTANDSTEEL_USE, getSoundSource(), 2, 1); w.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_CHIME.value(), getSoundSource(), 2, .8f + .25f * burning());
-            if (burning() == 4) { for (int j = 0; j < 4; j++) SpellFx.spawn(w, stand(w, j).add(0, 2.4, 0), SpellFx.BEAM, FLAME, .3f, 14, position().add(0, 2.4, 0).subtract(stand(w, j).add(0, 2.4, 0)).normalize(), (float) WIDE); playSound(SoundEvents.HONEY_BLOCK_SLIDE, 4, .5f); wax(w, position().add(0, 2, 0), 90); clock = tickCount + NEXT; stun(124); gone(); }
+            if (burning() == 4) { for (int j = 0; j < 4; j++) SpellFx.spawn(w, stand(w, j).add(0, 2.4, 0), SpellFx.BEAM, FLAME, .3f, 14, position().add(0, 2.4, 0).subtract(stand(w, j).add(0, 2.4, 0)).normalize(), (float) WIDE, Vfx.Theme.FIRE); playSound(SoundEvents.HONEY_BLOCK_SLIDE, 4, .5f); wax(w, position().add(0, 2, 0), 90); clock = tickCount + NEXT; stun(124); gone(); }
             return;
         }
     }

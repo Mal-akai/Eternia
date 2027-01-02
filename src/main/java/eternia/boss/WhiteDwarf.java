@@ -19,6 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A dwarf king made of star: small, dense and very bright. What no other beast does: he turns gravity off. Everybody rises and
@@ -79,7 +80,7 @@ public final class WhiteDwarf extends Islander {
             e.setDeltaMovement(fast > .8 ? d.scale(.8 / fast) : d); shove(e, Vec3.ZERO); e.resetFallDistance(); if (k % 3 == 0) w.sendParticles(ParticleTypes.END_ROD, e.getX(), e.getY() - .1, e.getZ(), 1, .1, 0, .1, 0);
         }
         // His flares come every now and then, with a bell before them: that is what a guard is for.
-        int every = share() < .5 ? 26 : 34, in = (k - 44) % every; if (k >= 44 && k < FALL - 6) { if (in == 0) { playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 3, 1.6f); SpellFx.spawn(w, position().add(0, 2.4, 0), SpellFx.FLASH, 0xe0f0ff, 2, 12, null, 0); } if (in == 13) { playSound(SoundEvents.BLAZE_SHOOT, 2, 1.4f); w.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 50, .6, .8, .6, .3); for (LivingEntity e : foes(w, 8)) if (orbit.containsKey(e.getUUID())) hit(w, e, .8, 0); } }
+        int every = share() < .5 ? 26 : 34, in = (k - 44) % every; if (k >= 44 && k < FALL - 6) { if (in == 0) { playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 3, 1.6f); SpellFx.spawn(w, position().add(0, 2.4, 0), SpellFx.FLASH, 0xe0f0ff, 2, 12, null, 0, Vfx.Theme.LIGHT); } if (in == 13) { playSound(SoundEvents.BLAZE_SHOOT, 2, 1.4f); w.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 2, getZ(), 50, .6, .8, .6, .3); for (LivingEntity e : foes(w, 8)) if (orbit.containsKey(e.getUUID())) hit(w, e, .8, 0); } }
         if (k == FALL) { playSound(SoundEvents.BEACON_ACTIVATE, 3, .6f); for (LivingEntity e : foes(w, 30)) if (orbit.containsKey(e.getUUID())) { e.setDeltaMovement(0, -1.6, 0); shove(e, Vec3.ZERO); } }
         if (k == FALL + 5) { setNoGravity(false); for (LivingEntity e : foes(w, 30)) if (orbit.remove(e.getUUID()) != null) { e.damageCooldownTime = 0; harm(w, e, 2.1, Element.SPACE); e.resetFallDistance(); } ring(position(), .44, 12, .9, ParticleTypes.END_ROD); dust(w, position(), 200, 3); playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 3, .4f); shake(w, 3, 0xe0f0ff); }
     }

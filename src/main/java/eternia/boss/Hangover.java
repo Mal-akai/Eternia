@@ -21,6 +21,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A cave bat with a headache. What no other beast does: it hangs itself up under the ceiling, out of reach, and has to be
@@ -84,7 +85,7 @@ public final class Hangover extends Boss {
             if (k < 18 || k > 29 || cliff(w, position().add(heading.scale(2)))) halt(); else { rush(heading, 1.05); ram(w, hitBy, 1.4, .9); if (k % 2 == 0) dust(w, position(), 14, 1); }
         } else if (m == SCREECH) {
             if (k == 2) mark(w, position(), 6.5, 15);
-            if (k >= 17 && k <= 31 && k % 7 == 3) { playSound(SoundEvents.BAT_DEATH, 3, .35f); SpellFx.spawn(w, position().add(0, 2.6, 0), SpellFx.RING, 0xffb0c8, 6.5f, 9, null, 0); for (LivingEntity e : foes(w, 7)) if (e.position().subtract(position()).horizontalDistance() < 6.5 && harm(w, e, .6, Element.SOUND)) { e.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 120, 0, false, false)); e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1, false, false)); } }
+            if (k >= 17 && k <= 31 && k % 7 == 3) { playSound(SoundEvents.BAT_DEATH, 3, .35f); SpellFx.spawn(w, position().add(0, 2.6, 0), SpellFx.RING, 0xffb0c8, 6.5f, 9, null, 0, Vfx.Theme.SOUND); for (LivingEntity e : foes(w, 7)) if (e.position().subtract(position()).horizontalDistance() < 6.5 && harm(w, e, .6, Element.SOUND)) { e.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 120, 0, false, false)); e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1, false, false)); } }
         } else if (m == BOTTLE) {
             if (t != null && k < 13) face(t.position(), 14);
             if (k == 13 && t != null) { playSound(SoundEvents.SPLASH_POTION_THROW, 2, .6f); for (int i = 0; i < 4; i++) { Vec3 at = t.position().add(i == 0 ? Vec3.ZERO : t.getKnownMovement().multiply(12 * i, 0, 12 * i).add(scatter(2.5))); at = new Vec3(at.x, floor(w, at), at.z); lob(w, at, 1.9, 15 + i * 6, .9, ParticleTypes.ITEM_SLIME, q -> w.playSound(null, net.minecraft.core.BlockPos.containing(q), SoundEvents.GLASS_BREAK, getSoundSource(), 1.5f, .8f)); } }

@@ -45,6 +45,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * The thief everybody hates (GOD/Noxys, 30 Dec 2026). A pack howls once as a warning, then hides in the dust until only
@@ -158,10 +159,10 @@ public final class DustJackal extends Beast {
                 BlockPos floor = BlockPos.containing(to).below();
                 if (!w.getBlockState(floor).isFaceSturdy(w, floor, net.minecraft.core.Direction.UP) || !w.noCollision(this, getBoundingBox().move(to.subtract(from))) || w.containsAnyLiquid(getBoundingBox().move(to.subtract(from)))) continue;
                 dodgeCd = DODGE;
-                SpellFx.spawn(w, from.add(0, .1, 0), SpellFx.RING, SAND, 2.4f, 12, null, 0);
+                SpellFx.spawn(w, from.add(0, .1, 0), SpellFx.RING, SAND, 2.4f, 12, null, 0, Vfx.Theme.EARTH);
                 dust(w, from, 36);
                 teleportTo(to.x, to.y, to.z); getNavigation().stop();
-                dust(w, to, 20); SpellFx.spawn(w, to.add(0, .7, 0), SpellFx.FLASH, SAND, .7f, 6, null, 0);
+                dust(w, to, 20); SpellFx.spawn(w, to.add(0, .7, 0), SpellFx.FLASH, SAND, .7f, 6, null, 0, Vfx.Theme.EARTH);
                 w.playSound(null, blockPosition(), SoundEvents.BREEZE_JUMP, SoundSource.HOSTILE, .9f, 1.5f);
                 return true;
             }
@@ -196,14 +197,14 @@ public final class DustJackal extends Beast {
         victim = p.getUUID(); ROBBED.put(p, now); entityData.set(MOUTH, loot.copy()); inv.setChanged();
         String what = (loot.getCount() > 1 ? loot.getCount() + " " : "") + loot.getHoverName().getString();
         Voice.DANGER.say("Thief!", "A dust jackal ran off with your **" + what + "**. {+Kill it to get it back.} The real thief **drips gold sparks**.").to(p);
-        SpellFx.spawn(w, p.position().add(0, 1, 0), SpellFx.FLASH, 0xffd34d, .9f, 8, null, 0);
+        SpellFx.spawn(w, p.position().add(0, 1, 0), SpellFx.FLASH, 0xffd34d, .9f, 8, null, 0, Vfx.Theme.LIGHT);
         playSound(SoundEvents.ITEM_PICKUP, 1, .6f); playSound(LAUGHS, 1.6f, 1.05f);
         setTarget(null); veil(false); split(w, p);
         return true;
     }
     /** Two false jackals run off with the same thing in their mouths. */
     private void split(ServerLevel w, ServerPlayer p) {
-        dust(w, position(), 40); SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.RING, SAND, 3.5f, 14, null, 0);
+        dust(w, position(), 40); SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.RING, SAND, 3.5f, 14, null, 0, Vfx.Theme.EARTH);
         for (int i = 0; i < FAKES; i++) {
             if (!(getType().create(w, EntitySpawnReason.MOB_SUMMONED) instanceof DustJackal j)) continue;
             j.fake = true; j.xpReward = 0; j.entityData.set(MOUTH, loot.copy());
@@ -261,7 +262,7 @@ public final class DustJackal extends Beast {
         if (fake && tickCount > FAKE_TICKS) { vanish(w); return; }
         if (act() != NONE) {
             getNavigation().stop();
-            if (act() == HOWL && actTicks % 14 == 0) SpellFx.spawn(w, getEyePosition().add(0, .5, 0), SpellFx.RING, 0xff9a3c, 7, 24, null, 0);
+            if (act() == HOWL && actTicks % 14 == 0) SpellFx.spawn(w, getEyePosition().add(0, .5, 0), SpellFx.RING, 0xff9a3c, 7, 24, null, 0, Vfx.Theme.SOUND);
             if (--actTicks <= 0) entityData.set(ACT, NONE);
             else if (act() == LAUGH && actTicks == 45) playSound(LAUGHS, 1.4f, 1.1f);
         }

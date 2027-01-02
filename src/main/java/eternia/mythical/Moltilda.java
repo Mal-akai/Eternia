@@ -214,7 +214,7 @@ public final class Moltilda extends MythicalBeast {
         int k = moveTicks; Vec3 look = look();
         switch (now()) {
             case CHOMP -> { if (k < 7 && t != null) face(t.position(), 7); if (k == 10) { sound(SoundEvents.RAVAGER_ATTACK, 3, .6f); warm(strike(w, 14, 1.2f, .9, .3, e -> e.getBoundingBox().distanceToSqr(position().add(look.scale(6)).add(0, 1, 0)) <= 9)); } }
-            case SWEEP -> { if (k == 13) { sound(SoundEvents.ENDER_DRAGON_FLAP, 4, .6f); quakeDust(w, 7); SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.RING, GLOW, 9, 12, null, 0); warm(strike(w, 9.5, 1f, 2, .4, e -> e.getY() < getY() + 3)); } }
+            case SWEEP -> { if (k == 13) { sound(SoundEvents.ENDER_DRAGON_FLAP, 4, .6f); quakeDust(w, 7); SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.RING, GLOW, 9, 12, null, 0, Vfx.Theme.FIRE); warm(strike(w, 9.5, 1f, 2, .4, e -> e.getY() < getY() + 3)); } }
             case SPIT -> { if (k < 11 && t != null) face(t.position(), 7); if (k == 13) spit(w, t); }
             case SINK -> {
                 if (k == 6) { sound(SoundEvents.BUCKET_EMPTY_LAVA, 5, .6f); quakeDust(w, 5); melt(w, position(), 3.4, 50); }
@@ -228,7 +228,7 @@ public final class Moltilda extends MythicalBeast {
             case ARRIVE -> {
                 if (k == 3) melt(w, position(), 4, 60);
                 if (k % 6 == 0 && k < 34) { quakeDust(w, 5); sound(SoundEvents.LAVA_POP, 5, .6f); }
-                if (k == 34) { hitAround(w, position(), 5, .5f, 1.4); SpellFx.spawn(w, position(), SpellFx.RING, GLOW, 16, 22, null, 0); }
+                if (k == 34) { hitAround(w, position(), 5, .5f, 1.4); SpellFx.spawn(w, position(), SpellFx.RING, GLOW, 16, 22, null, 0, Vfx.Theme.FIRE); }
                 if (k == 40) { sound(SoundEvents.RAVAGER_ROAR, 6, .5f); shake(w, 48, 2, GLOW); announce(w, "MOLTILDA", ChatFormatting.GOLD, "The Slow Burn", ChatFormatting.RED); }
             }
             default -> { }
@@ -254,15 +254,15 @@ public final class Moltilda extends MythicalBeast {
         fallDistance = 0; setDeltaMovement(Vec3.ZERO);
         if (k <= 1) {
             Vec3 at = t == null ? position() : t.position().add(t.getDeltaMovement().multiply(6, 0, 6)); spot = new Vec3(at.x, surface(at), at.z); setPos(spot);
-            SpellFx.spawn(w, spot.add(0, .1, 0), SpellFx.CIRCLE, WARN, 5, 18, null, 0); sound(SoundEvents.WARDEN_DIG, 5, .8f);
+            SpellFx.spawn(w, spot.add(0, .1, 0), SpellFx.ZONE, WARN, 5, 18, null, 0, Vfx.Theme.FIRE); sound(SoundEvents.WARDEN_DIG, 5, .8f);
         }
         if (k < 18 && k % 3 == 0) w.sendParticles(ParticleTypes.LAVA, getX(), getY() + .2, getZ(), 12, 2, .1, 2, 0);
         if (k == 18) {
             sound(SoundEvents.GENERIC_EXPLODE.value(), 5, .7f); sound(SoundEvents.RAVAGER_ROAR, 4, .7f); quakeDust(w, 7);
-            SpellFx.spawn(w, position(), SpellFx.PILLAR, GLOW, 3, 18, null, 12); warm(strike(w, 5, 1.4f, .7, 1.1, e -> e.getY() < getY() + 8));
+            SpellFx.spawn(w, position(), SpellFx.PILLAR, GLOW, 3, 18, null, 12, Vfx.Theme.FIRE); warm(strike(w, 5, 1.4f, .7, 1.1, e -> e.getY() < getY() + 8));
         }
         if (k == 34) {
-            setNoGravity(false); sound(SoundEvents.GENERIC_EXPLODE.value(), 4, .5f); quakeDust(w, 8); SpellFx.spawn(w, position(), SpellFx.RING, GLOW, 8, 14, null, 0); melt(w, position(), 4, 70);
+            setNoGravity(false); sound(SoundEvents.GENERIC_EXPLODE.value(), 4, .5f); quakeDust(w, 8); SpellFx.spawn(w, position(), SpellFx.RING, GLOW, 8, 14, null, 0, Vfx.Theme.FIRE); melt(w, position(), 4, 70);
             warm(strike(w, 5.5, .6f, 1.3, .35, e -> e.getY() < getY() + 3)); if (chain > 0) chain--; wait = chain > 0 ? 6 : Math.max(wait, 26);
         }
     }
@@ -271,7 +271,7 @@ public final class Moltilda extends MythicalBeast {
     /** A pool of melted ground. It is only a look and a burn: the blocks under it are never touched. */
     private void melt(ServerLevel w, Vec3 at, double r, int ticks) {
         if (pools.size() >= 48) pools.removeFirst();
-        pools.add(new Pool(at, r, tickCount + ticks)); SpellFx.spawn(w, at.add(0, .12, 0), SpellFx.MOLTEN, GLOW, (float) r, ticks, null, 0);
+        pools.add(new Pool(at, r, tickCount + ticks)); SpellFx.spawn(w, at.add(0, .12, 0), SpellFx.MOLTEN, GLOW, (float) r, ticks, null, 0, Vfx.Theme.FIRE);
     }
     private void smoulder(ServerLevel w) {
         for (var it = globs.iterator(); it.hasNext(); ) { var g = it.next(); if (tickCount >= g.when) { it.remove(); splat(w, g.at); } }
@@ -287,10 +287,10 @@ public final class Moltilda extends MythicalBeast {
         Vec3 round = t == null ? position().add(look().scale(10)) : t.position();
         for (int i = 0; i < 3; i++) { double a = random.nextDouble() * Math.PI * 2; Vec3 q = round.add(Math.cos(a) * 5, 0, Math.sin(a) * 5); at.add(new Vec3(q.x, surface(q), q.z)); }
         int i = 0;
-        for (Vec3 to : at) { int fuse = 20 + i++ * 3; globs.add(new Glob(to, tickCount + fuse)); SpellFx.spawn(w, from, SpellFx.DART, BRIGHT, 1.2f, fuse, to.subtract(from), (float) to.distanceTo(from)); SpellFx.spawn(w, to.add(0, .1, 0), SpellFx.CIRCLE, WARN, 2.6f, fuse, null, 0); }
+        for (Vec3 to : at) { int fuse = 20 + i++ * 3; globs.add(new Glob(to, tickCount + fuse)); SpellFx.spawn(w, from, SpellFx.DART, BRIGHT, 1.2f, fuse, to.subtract(from), (float) to.distanceTo(from), Vfx.Theme.FIRE); SpellFx.spawn(w, to.add(0, .1, 0), SpellFx.ZONE, WARN, 2.6f, fuse, null, 0, Vfx.Theme.FIRE); }
     }
     private void splat(ServerLevel w, Vec3 at) {
-        SpellFx.spawn(w, at, SpellFx.FLAME, GLOW, 2.4f, 14, null, 0); w.sendParticles(ParticleTypes.LAVA, at.x, at.y + .4, at.z, 10, .8, .4, .8, 0);
+        SpellFx.spawn(w, at, SpellFx.FLAME, GLOW, 2.4f, 14, null, 0, Vfx.Theme.FIRE); w.sendParticles(ParticleTypes.LAVA, at.x, at.y + .4, at.z, 10, .8, .4, .8, 0);
         w.playSound(null, at.x, at.y, at.z, SoundEvents.FIRECHARGE_USE, getSoundSource(), 1.5f, .7f); int n = 0;
         for (LivingEntity e : foes(w, 60)) if (e.getBoundingBox().distanceToSqr(at) < 2.4 * 2.4 && burn(w, e, .8f)) n++;
         warm(n); if (Math.abs(surface(at) - at.y) < .6) melt(w, at, 2.2, 90);
@@ -308,13 +308,13 @@ public final class Moltilda extends MythicalBeast {
 
     private void pour(ServerLevel w, int k) {
         if (k == 1) {
-            sound(SoundEvents.WARDEN_SONIC_CHARGE, 5, .6f); SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.CIRCLE, WARN, (float) FLOOR, POUR, null, 0);
+            sound(SoundEvents.WARDEN_SONIC_CHARGE, 5, .6f); SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.ZONE, WARN, (float) FLOOR, POUR, null, 0, Vfx.Theme.FIRE);
             tell(w, "**The floor is about to be lava!** {+Get on top of a block}, or **cool her below " + (int) SIMMER + "%**.");
         }
         if (k < POUR) { if (k % 20 == 0) { sound(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 6, .5f + k * .008f); SpellFx.spawn(w, kiln(), SpellFx.SPHERE, GLOW, 1.4f + k * .02f, 18, null, 0, Vfx.Theme.FIRE.ordinal()); } return; }
         if (k == POUR) {
             sound(SoundEvents.RAVAGER_ROAR, 8, .4f); sound(SoundEvents.BUCKET_EMPTY_LAVA, 8, .5f); shake(w, 48, 1, GLOW);
-            SpellFx.spawn(w, position().add(0, .12, 0), SpellFx.MOLTEN, GLOW, (float) FLOOR, POURED - POUR, null, 0); SpellFx.spawn(w, position(), SpellFx.RING, BRIGHT, (float) FLOOR, 20, null, 0);
+            SpellFx.spawn(w, position().add(0, .12, 0), SpellFx.MOLTEN, GLOW, (float) FLOOR, POURED - POUR, null, 0, Vfx.Theme.FIRE); SpellFx.spawn(w, position(), SpellFx.RING, BRIGHT, (float) FLOOR, 20, null, 0, Vfx.Theme.FIRE);
         }
         if (k > POURED) { setEnergy(Math.min(energy(), 30)); wait = 30; return; }
         if (k % 2 == 0) for (int i = 0; i < 9; i++) { double a = random.nextDouble() * Math.PI * 2, r = Math.sqrt(random.nextDouble()) * FLOOR; Vec3 at = position().add(Math.cos(a) * r, 0, Math.sin(a) * r); w.sendParticles(i % 3 == 0 ? ParticleTypes.LAVA : ParticleTypes.FLAME, at.x, surface(at) + .1, at.z, 2, .4, .05, .4, .02); }
@@ -326,8 +326,8 @@ public final class Moltilda extends MythicalBeast {
     /** A quarter gone: the old crust comes off, in everybody's direction. */
     private void shed(ServerLevel w) {
         sound(SoundEvents.GENERIC_EXPLODE.value(), 7, .6f); sound(SoundEvents.RAVAGER_ROAR, 5, .8f); shake(w, 40, 2, GLOW); quakeDust(w, 8); setEnergy(energy() + 15);
-        SpellFx.spawn(w, position(), SpellFx.RING, GLOW, 12, 18, null, 0);
-        for (int i = 0; i < 8; i++) { double a = i * Math.PI / 4 + random.nextDouble() * .4, r = 5 + random.nextDouble() * 6; Vec3 q = position().add(Math.cos(a) * r, 0, Math.sin(a) * r), to = new Vec3(q.x, surface(q), q.z), from = kiln(); globs.add(new Glob(to, tickCount + 16)); SpellFx.spawn(w, from, SpellFx.STONE, 0x394654, 1.6f, 16, to.subtract(from), (float) to.distanceTo(from)); SpellFx.spawn(w, to.add(0, .1, 0), SpellFx.CIRCLE, WARN, 2.6f, 16, null, 0); }
+        SpellFx.spawn(w, position(), SpellFx.RING, GLOW, 12, 18, null, 0, Vfx.Theme.FIRE);
+        for (int i = 0; i < 8; i++) { double a = i * Math.PI / 4 + random.nextDouble() * .4, r = 5 + random.nextDouble() * 6; Vec3 q = position().add(Math.cos(a) * r, 0, Math.sin(a) * r), to = new Vec3(q.x, surface(q), q.z), from = kiln(); globs.add(new Glob(to, tickCount + 16)); SpellFx.spawn(w, from, SpellFx.STONE, 0x394654, 1.6f, 16, to.subtract(from), (float) to.distanceTo(from), Vfx.Theme.EARTH); SpellFx.spawn(w, to.add(0, .1, 0), SpellFx.ZONE, WARN, 2.6f, 16, null, 0, Vfx.Theme.EARTH); }
         strike(w, 6, .9f, 1.8, .6, e -> true);
     }
     /** Out of Heat: she sets where she stands. */
@@ -339,7 +339,7 @@ public final class Moltilda extends MythicalBeast {
     }
     private void thaw(ServerLevel w) {
         tempered = TEMPER; setEnergy(40); wait = 20; sound(SoundEvents.DEEPSLATE_BREAK, 8, .5f); sound(SoundEvents.RAVAGER_ROAR, 4, .8f); quakeDust(w, 6);
-        SpellFx.spawn(w, position(), SpellFx.RING, GLOW, 8, 14, null, 0); strike(w, 5.5, .5f, 1.6, .5, e -> true);
+        SpellFx.spawn(w, position(), SpellFx.RING, GLOW, 8, 14, null, 0, Vfx.Theme.FIRE); strike(w, 5.5, .5f, 1.6, .5, e -> true);
     }
 
     // ---- being hit --------------------------------------------------------------------------------------------
@@ -371,7 +371,7 @@ public final class Moltilda extends MythicalBeast {
         if (deathTime == 0) { noPhysics = false; setNoGravity(false); setPose(Pose.STANDING); pools.clear(); globs.clear(); }
         deathTime++;
         if (!(level() instanceof ServerLevel w)) return;
-        if (deathTime == 1) { sound(SoundEvents.RAVAGER_DEATH, 6, .5f); SpellFx.spawn(w, position().add(0, .12, 0), SpellFx.MOLTEN, GLOW, 5, 126, null, 0); }
+        if (deathTime == 1) { sound(SoundEvents.RAVAGER_DEATH, 6, .5f); SpellFx.spawn(w, position().add(0, .12, 0), SpellFx.MOLTEN, GLOW, 5, 126, null, 0, Vfx.Theme.FIRE); }
         if (deathTime % 10 == 0) { w.sendParticles(ParticleTypes.LAVA, getX(), getY() + .3, getZ(), 14, 2.4, .2, 2.4, 0); sound(SoundEvents.LAVA_POP, 4, .6f); }
         if (deathTime >= 130 && !isRemoved()) { sound(SoundEvents.FIRE_EXTINGUISH, 5, .5f); w.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + .5, getZ(), 80, 2, .4, 2, .05); remove(RemovalReason.KILLED); }
     }

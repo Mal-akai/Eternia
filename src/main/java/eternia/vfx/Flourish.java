@@ -99,11 +99,12 @@ final class Flourish {
                     impact(0, .3f, 0, 1 + size * 2.2f, t);
                     for (int i = 0; i < 3; i++) glow(0, tall * (.12f + .3f * i), 0, size * 4.5f + 1, deep, .4f * end);
                     ground(2 + size * 4, .6f);
-                    for (int i = 0; i < 3 * amount; i++) { float k = (t * .06f + i * .37f) % 1; hoop(tall * k, size * (1.6f + 1.4f * k), .8f * (1 - k) * end); }
+                    if (theme == Theme.EARTH) debris(1 + size * 2.5f, (int) (12 * amount));
+                    if (rings()) for (int i = 0; i < 3 * amount; i++) { float k = (t * .06f + i * .37f) % 1; hoop(tall * k, size * (1.6f + 1.4f * k), .8f * (1 - k) * end); }
                 }
                 case SpellFx.BEAM -> {
                     float r = size * 3.2f;
-                    coil(r, .75f * end, (int) (2 + amount));
+                    if (rings()) coil(r, .75f * end, (int) (2 + amount));
                     for (float at = 0; at < s.length; at += Math.max(1.6f, s.length / 7)) glow(dx * at, dy * at, dz * at, r * 1.9f + .4f, deep, .34f * end);
                     glow(0, 0, 0, r * 1.6f, rgb, .8f * end); star(0, 0, 0, r * 2.4f, t * .1f, .9f * end);
                     impact(dx * s.length, dy * s.length, dz * s.length, 1.6f + size * 4, t);
@@ -157,10 +158,16 @@ final class Flourish {
                     sparks(0, y, 0, (int) (12 * amount), size * .16f, t, 16, .5f);
                 }
                 case SpellFx.MARK -> { glow(0, 0, 0, size * 1.5f, deep, .4f * end * in); if (t < 7) star(0, 0, 0, size * 1.6f, 0, 1 - t / 7); }
+                case SpellFx.ZONE -> ground(size, .22f * end * in);
+                case SpellFx.GIFT -> { ground(size * 1.5f, .5f); twinkles(size * .8f, 2.4f, (int) (4 + 5 * amount), .8f * end * in); }
+                case SpellFx.PARTY -> { if (t < 6) { star(0, 0, 0, size * 1.1f, 0, .8f * (1 - t / 6)); burst(0, 0, 0, size * 1.3f, t, 7); } }
                 case SpellFx.FADE -> glow(0, 0, 0, size * 1.2f, deep, .3f * end * in);
                 default -> { }
             }
         }
+
+        /** Elements that rush round a beam in rings and threads; plain light, water, stone and steel do not. */
+        boolean rings() { return switch (theme) { case FIRE, LIGHTNING, SOUND, GRAVITY, SPACE, PSYCHIC -> true; default -> false; }; }
 
         // ---- the pieces ----
 

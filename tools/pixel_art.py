@@ -270,3 +270,30 @@ def knock():
                 for dx, dy, c in ((0, 0, 13), (1, 0, 12), (0, 1, 11), (1, 1, 10))[:s * s]: m[y + dy, x + dx] = True; tt[y + dy, x + dx] = c
         return tt, m
     return sixteen(draw)
+
+
+# ---- pillars and beams, one surface for each kind of power; they repeat up and down and round ----
+def _weave(seed, h, w, cy, cx, octaves=4):
+    """Noise of unit strength that repeats both ways."""
+    from generate_fx_art import tiled
+    n = tiled(h, w, cy, cx, np.random.default_rng(seed), octaves); return n / n.std()
+def _level(v, lo, hi, a, b): return np.clip(np.floor(a + (b - a + .99) * np.clip((v - lo) / (hi - lo), 0, 1) + dither(v.shape) * .5), a, b).astype(int)
+def shaft(h=128, w=64):
+    """A shaft of light: straight fine rays side by side, open between them, with slow brighter stretches."""
+    rays = _weave(1, h, w, 1, 20, 2); rays = np.repeat(rays[:1], h, 0); slow = _weave(2, h, w, 3, 10, 2); v = rays + .45 * slow; return [(_level(v, -1.2, 1.9, 3, 7), v > -.75)]
+def flow(h=128, w=64):
+    """Running liquid: strands that swing and join, foam on their crests."""
+    y, x = np.mgrid[0:h, 0:w]; bend = np.round(3 * np.sin(2 * np.pi * (y / h * 2)) + 2 * np.sin(2 * np.pi * (y / h * 3 + .3))).astype(int); n = _weave(3, h, w, 4, 9, 4)[y, (x + bend) % w]; foam = _weave(4, h, w, 16, 16, 2)[y, (x + bend) % w]
+    t = _level(n, -1.6, 1.5, 2, 5); return [(np.where((n > .75) & (foam > .2), 7, np.where((n > .55) & (foam > -.3), 6, t)), n > -1.9)]
+def gale(h=128, w=64):
+    """Fast air: long thin streaks with nothing between them."""
+    y, x = np.mgrid[0:h, 0:w]; lean = np.round(y / h * w * .5).astype(int); n = _weave(5, h, w, 4, 20, 2)[y, (x + 2 * lean) % w]; return [(_level(n, .55, 2, 4, 7), n > .55)]
+def grit(h=128, w=64):
+    """A spout of earth or smoke: lumps that roll over each other, lit from above."""
+    n = _weave(6, h, w, 10, 6, 4); lit = n - np.roll(n, 3, 0); return [(_level(lit + .25 * n, -1.1, 1.1, 2, 6), n > -.85)]
+def zone():
+    """The rim of a marked place, bent round it: a clear line outside, short dashes inside."""
+    h, w = 8, 48; y, x = np.mgrid[0:h, 0:w]; t = np.zeros((h, w), int); m = (y > 4) | ((y > 0) & (y < 4) & (x % 12 < 5)); t[:] = 5; t[y == 7] = 1; t[y == 5] = 6; t[(y < 4) & (x % 12 == 4)] = 2; return [(t, m)]
+def path():
+    """Arrow heads one after the other along a marked way, and its two edges."""
+    h, w = 24, 32; y, x = np.mgrid[0:h, 0:w]; d = np.abs(x - 15.5); k = (y - np.floor(d * .8)) % 24; head = (k >= 6) & (k < 12) & (d < 11); rim = d > 13; t = np.where(rim, np.where(d > 15, 1, 5), np.where(k >= 11, 2, 5)); return [(t.astype(int), head | rim)]

@@ -34,6 +34,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import eternia.power.Vfx;
 
 /** What the five high bosses of water and ice leave behind does. */
 @EventBusSubscriber(modid = "eternia")
@@ -54,7 +55,7 @@ final class SeaFinds {
         sound(p, p.position(), SoundEvents.BEACON_ACTIVATE, 1.5f, 1.6f);
         go(p, k -> {
             if (k > SHINES) return false; Vec3 eye = p.getEyePosition().add(0, -.25, 0), dir = p.getLookAngle(); var wall = w.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(dir.scale(22)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)); double far = wall.getLocation().distanceTo(eye);
-            if (k % 2 == 1) SpellFx.spawn(w, eye.add(dir.scale(.6)), SpellFx.BEAM, 0xfff0a0, .45f, 4, dir, (float) far);
+            if (k % 2 == 1) SpellFx.spawn(w, eye.add(dir.scale(.6)), SpellFx.BEAM, 0xfff0a0, .45f, 4, dir, (float) far, Vfx.Theme.LIGHT);
             if (k % 8 == 4) { sound(p, eye, SoundEvents.BEACON_AMBIENT, 1, 1.8f); for (LivingEntity e : line(p, eye, dir, far, .6)) if (hurt(p, e, harm("beamer", BEAM), Element.LIGHT)) e.igniteForSeconds(3); } return true;
         });
         return true;
@@ -72,7 +73,7 @@ final class SeaFinds {
     // ---- Aurora and Boris --------------------------------------------------------------------------------------
     static final double FOX = 6, DUSK = 3, FIRE = 5;
     static boolean lights(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 at = aim(p, 16), d = flat(p), side = new Vec3(-d.z, 0, d.x); sound(p, p.position(), SoundEvents.FOX_SCREECH, 1, 1.2f); sound(p, at, SoundEvents.AMETHYST_BLOCK_CHIME, 2, .7f); SpellFx.spawn(w, at.add(side.scale(-8)).add(0, .3, 0), SpellFx.BEAM, 0x48f0a0, .3f, 9, side, 16); var hit = java.util.List.of(new HashSet<UUID>(), new HashSet<UUID>());
+        Vec3 at = aim(p, 16), d = flat(p), side = new Vec3(-d.z, 0, d.x); sound(p, p.position(), SoundEvents.FOX_SCREECH, 1, 1.2f); sound(p, at, SoundEvents.AMETHYST_BLOCK_CHIME, 2, .7f); SpellFx.spawn(w, at.add(side.scale(-8)).add(0, .3, 0), SpellFx.BEAM, 0x48f0a0, .3f, 9, side, 16, Vfx.Theme.LIGHT); var hit = java.util.List.of(new HashSet<UUID>(), new HashSet<UUID>());
         go(p, k -> {
             if (k < 8) return true; double u = -8 + (k - 8) * 1.3; if (u > 8) return false;
             for (int i = 0; i < 2; i++) { Vec3 q = at.add(side.scale(i == 0 ? u : -u)).add(0, .9, 0); w.sendParticles(i == 0 ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.WITCH, q.x, q.y, q.z, 14, .4, .4, .4, .02); w.sendParticles(ParticleTypes.END_ROD, q.x, q.y, q.z, 4, .3, .3, .3, .01); for (LivingEntity e : foes(p, q, 1.9)) if (hit.get(i).add(e.getUUID())) { e.damageCooldownTime = 0; if (hurt(p, e, harm("aurora", FOX), Element.LIGHT)) sound(p, q, SoundEvents.FOX_BITE, 1.4f, .9f); } } return true;
@@ -85,7 +86,7 @@ final class SeaFinds {
         go(p, k -> {
             double a = k * .25; w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x + Math.cos(a) * .5, at.y + 1 + Math.sin(k * .1) * .3, at.z + Math.sin(a) * .5, 3, .05, .1, .05, .01); w.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.x, at.y + 1, at.z, 1, .3, .3, .3, 0);
             if (k % 5 == 1 && k < 98) for (var m : w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(at, at).inflate(10), m -> BossItem.foe(p, m) && !(m instanceof Boss))) { m.setTarget(null); m.getNavigation().moveTo(at.x, at.y, at.z, 1.2); } if (k < 100) return true;
-            SpellFx.spawn(w, at.add(0, 1, 0), SpellFx.FLASH, 0x80ffc0, 3, 10, null, 0); sound(p, at, SoundEvents.FIREWORK_ROCKET_BLAST, 1.6f, .8f); w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + .8, at.z, 60, .3, .3, .3, .18); for (LivingEntity e : foes(p, at.add(0, .5, 0), 3.2)) hurt(p, e, harm("aurora", FIRE), Element.LIGHT); return false;
+            SpellFx.spawn(w, at.add(0, 1, 0), SpellFx.FLASH, 0x80ffc0, 3, 10, null, 0, Vfx.Theme.FIRE); sound(p, at, SoundEvents.FIREWORK_ROCKET_BLAST, 1.6f, .8f); w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + .8, at.z, 60, .3, .3, .3, .18); for (LivingEntity e : foes(p, at.add(0, .5, 0), 3.2)) hurt(p, e, harm("aurora", FIRE), Element.LIGHT); return false;
         });
         return true;
     }
@@ -101,7 +102,7 @@ final class SeaFinds {
     }
     static void tusk(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (!full) return; foe.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 2)); foe.setDeltaMovement(Vec3.ZERO); foe.setTicksFrozen(160); w.sendParticles(bits(Blocks.PACKED_ICE), foe.getX(), foe.getY(.5), foe.getZ(), 30, .4, .5, .4, .1); sound(p, foe.position(), SoundEvents.GLASS_BREAK, 1.2f, .7f); }
     static boolean pillar(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 at = aim(p, 16); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, 0x70d0ff, 2, 10, null, 0); var ice = bits(Blocks.PACKED_ICE);
+        Vec3 at = aim(p, 16); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, 0x70d0ff, 2, 10, null, 0, Vfx.Theme.ICE); var ice = bits(Blocks.PACKED_ICE);
         go(p, k -> {
             if (k < 10) return true; double up = Math.min(4, (k - 9) * 1.4); if (k == 10) { sound(p, at, SoundEvents.GLASS_BREAK, 1.8f, .5f); sound(p, at, SoundEvents.MACE_SMASH_GROUND, 1, 1); for (LivingEntity e : foes(p, at.add(0, .5, 0), 2.2)) if (hurt(p, e, harm("woolworth", SPIKE), Element.ICE)) Boss.shove(e, new Vec3(0, .9, 0)); }
             for (double y = 0; y < up; y += .5) w.sendParticles(ice, at.x, at.y + y, at.z, 4, .35, .1, .35, .01); return k < 26;
@@ -112,7 +113,7 @@ final class SeaFinds {
     // ---- Jormungarry -------------------------------------------------------------------------------------------
     static final double CRUSH = 9, LASH = 4, WAVE = 5;
     static boolean fullCircle(ServerPlayer p, ServerLevel w, ItemStack s) {
-        Vec3 at = aim(p, 18); sound(p, at, SoundEvents.ELDER_GUARDIAN_AMBIENT, 1, .7f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, 0x50f0b0, 2, 40, null, 0);
+        Vec3 at = aim(p, 18); sound(p, at, SoundEvents.ELDER_GUARDIAN_AMBIENT, 1, .7f); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, 0x50f0b0, 2, 40, null, 0, Vfx.Theme.LIGHT);
         go(p, k -> {
             double r = 7 - Math.min(40, k) * .14; for (int i = 0; i < 14; i++) { double a = k * .22 + i * .449; w.sendParticles(i % 2 == 0 ? ParticleTypes.SPLASH : ParticleTypes.BUBBLE_POP, at.x + Math.cos(a) * r, at.y + .5 + i % 3 * .5, at.z + Math.sin(a) * r, 2, .1, .2, .1, 0); }
             if (k < 40) { if (k % 2 == 0) for (LivingEntity e : foes(p, at, 7)) { Vec3 off = at.subtract(e.position()).multiply(1, 0, 1); if (off.length() > 1) Boss.shove(e, off.normalize().scale(.12)); } return true; }

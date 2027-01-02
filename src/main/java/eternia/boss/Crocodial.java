@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Crocodial, a crocodile who swallowed a grandfather clock. What no other beast does: he turns back time. Blows push the
@@ -62,7 +63,7 @@ final class Crocodial extends Elder {
             if (k == 1) { playSound(SoundEvents.BELL_RESONATE, 3, .6f); mark(w, position(), 6, 30); } if (k % 5 == 0) playSound(SoundEvents.NOTE_BLOCK_HAT.value(), 2, 1.8f - k * .02f);
             if (k < 30) for (int i = 0; i < 6; i++) { double a = -k * .5 - i * 1.047; w.sendParticles(ParticleTypes.REVERSE_PORTAL, getX() + Math.cos(a) * (6 - k * .15), getY() + .4 + k * .1, getZ() + Math.sin(a) * (6 - k * .15), 2, .1, .1, .1, 0); }
             if (k == 31) {
-                float more = Math.min(BACK, then - share()); if (more > 0) heal(getMaxHealth() * more); strike(w, position(), 6, 1.6, 1.2); shake(w, 2, 0x68ecf0); playSound(SoundEvents.BELL_BLOCK, 4, .5f); SpellFx.spawn(w, position().add(0, 2, 0), SpellFx.FLASH, 0x68ecf0, 5, 12, null, 0);
+                float more = Math.min(BACK, then - share()); if (more > 0) heal(getMaxHealth() * more); strike(w, position(), 6, 1.6, 1.2); shake(w, 2, 0x68ecf0); playSound(SoundEvents.BELL_BLOCK, 4, .5f); SpellFx.spawn(w, position().add(0, 2, 0), SpellFx.FLASH, 0x68ecf0, 5, 12, null, 0, Vfx.Theme.LIGHT);
                 if (was != null && was.distanceTo(position()) < 24 && was.distanceTo(position()) > 3) { w.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1, getZ(), 90, 1.4, 1, 1.4, .1); teleportTo(was.x, was.y, was.z); } struckTwelve();
             }
         }

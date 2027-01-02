@@ -16,6 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A statue that plays peekaboo. What no other beast does: it only moves while nobody looks. Watched, it is stone and blows
@@ -115,7 +116,7 @@ public final class Peekaboo extends Boss {
     }
     /** Somebody turned round in time. */
     void caught(ServerLevel w) {
-        stun(90); watched = 0; playSound(SoundEvents.VILLAGER_NO, 2, .5f); w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DEEPSLATE_TILES.defaultBlockState()), getX(), getY() + 2, getZ(), 80, .8, 1, .8, .1); SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.RING, 0x9ffff0, 4, 12, null, 0);
+        stun(90); watched = 0; playSound(SoundEvents.VILLAGER_NO, 2, .5f); w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.DEEPSLATE_TILES.defaultBlockState()), getX(), getY() + 2, getZ(), 80, .8, 1, .8, .1); SpellFx.spawn(w, position().add(0, .1, 0), SpellFx.RING, 0x9ffff0, 4, 12, null, 0, Vfx.Theme.LIGHT);
     }
     @Override protected net.minecraft.network.chat.Component title() { return getType().getDescription(); }
     @Override protected net.minecraft.sounds.SoundEvent getAmbientSound() { return null; }

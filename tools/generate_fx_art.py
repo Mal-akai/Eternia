@@ -54,7 +54,7 @@ def save(name, frames, cols):
     with open(p + '.mcmeta', 'w') as f: f.write('{ "texture": { "blur": true, "clamp": %s } }\n' % ('false' if name in TILES else 'true'))
     print(name, im.size, os.path.getsize(p) // 1024, 'KB')
 
-TILES = ('beam', 'shock', 'surge')
+TILES = ('beam', 'shock', 'surge', 'shaft', 'flow', 'gale', 'grit', 'zone', 'path')
 
 def save_pixels(name, frames, cols):
     """frames: list of (tone, mask) in true pixels."""
@@ -551,6 +551,18 @@ ALL = {'seals': lambda: seals('seals'), 'swirl': lambda: swirl('swirl', 16), 'ci
        'bolt': lambda: bolt('bolt', 8), 'zap': lambda: zap('zap', 5), 'splash': lambda: splash('splash', 6), 'slash': lambda: slash('slash', 7), 'shock': lambda: shock('shock', 9), 'surge': lambda: surge('surge', 10),
        'beam': lambda: beam('beam', 12), 'ice': lambda: ice('ice', 13), 'rock': lambda: rock('rock', 14), 'cracks': lambda: cracks('cracks', 15)}
 ALL.update({n: (lambda n=n: air(n)) for n in AIR})
+ALL.update({n: (lambda n=n: save_pixels(n, getattr(pixel, n)(), 1)) for n in ('shaft', 'flow', 'gale', 'grit', 'zone', 'path')})
+def things():
+    """Real things, lit by the world: a twisted cord (top half), and for parties eight paper scraps and a curled ribbon. Greys, for the game to colour."""
+    a = np.zeros((32, 64, 4), np.uint8); y, x = np.mgrid[0:16, 0:64]; k = (x + y * 2) % 8; v = np.choose(k, (150, 190, 225, 250, 255, 235, 200, 120)) - np.where((y % 8 == 0) | (y % 8 == 7), 45, 0); a[:16] = np.dstack([v, v, v, np.full_like(v, 255)])
+    shapes = ('11111100 11111100 11111100 11111100', '00110000 01111000 11111100 01111000 00110000', '11100000 11110000 01111000 00111100', '11111111 11111111', '01111000 11001100 11001100 01111000', '11110000 11100000 11000000 10000000', '00100000 01110000 11111000 01110000 01010000', '11110000 11110000 11110000')
+    for i, rows in enumerate(shapes):
+        for r, line in enumerate(rows.split()):
+            for c, on in enumerate(line):
+                if on == '1': g = 255 - 22 * r - 6 * c; a[18 + r, i * 8 + 1 + c if c < 7 else i * 8 + 7] = (g, g, g, 255)
+    v = 200 + 55 * np.sin(np.arange(64) * 2 * np.pi / 16); a[28:32] = np.dstack([np.tile(v, (4, 1))] * 3 + [np.full((4, 64), 255)])
+    p = os.path.join(OUT, 'things.png'); Image.fromarray(a, 'RGBA').save(p, optimize=True); open(p + '.mcmeta', 'w').write('{ "texture": { "blur": false, "clamp": false } }\n')
+ALL['things'] = things
 def one(n): ALL[n]()
 if __name__ == '__main__':
     with Pool(4) as p: p.map(one, sys.argv[1:] or list(ALL), chunksize=1)
