@@ -68,8 +68,8 @@ def head_count():
     a.body('tail', [(0, 18, 47, 12, 11), (0, 25, 24, 20, 18)], 'scale'); a.horn('tail2', [(0, 18, 46), (0, 11, 60), (0, 7, 74), (4, 8, 88), (10, 12, 98)], 10, 3, 'scale'); [a.horn('tail2' if z > 46 else 'tail', arc((0, y, z), (0, 1, .6), (0, .5, 1), 2, 2.6), 2.6, .8, 'claw') for y, z in ((34, 30), (28, 40), (20, 52), (15, 64), (11, 76))]
     bars = []
     for i, (x, y, z, aim, k) in enumerate(NECKS):
-        g = math.radians(aim); f = lambda d, h: (x + d * S(g) * k, y + h * k, z - d * C(g) * k); n1, n2, hd, jw, st = f'neck_{i}', f'neck_{i}_up', f'head_{i}', f'jaw_{i}', f'stump_{i}'
-        p0, p1, p2, p3 = f(0, 0), f(9, 15), f(6, 31), f(14, 42); a.bone(n1, 'body', p0); a.bone(n2, n1, p1); a.bone(hd, n2, p3); a.bone(st, 'body', p0)
+        g = math.radians(aim); f = lambda d, h: (x + d * S(g) * k, y + h * k, z - d * C(g) * k); n1, n2, hd, jw = f'neck_{i}', f'neck_{i}_up', f'head_{i}', f'jaw_{i}'
+        p0, p1, p2, p3 = f(0, 0), f(9, 15), f(6, 31), f(14, 42); a.bone(n1, 'body', p0); a.bone(n2, n1, p1); a.bone(hd, n2, p3)
         w = 13 * k; a.body(n1, [(*p0, w * 1.15, w * 1.15), (*p1, w, w)], 'scale', t=.1); a.body(n2, [(*p1, w, w), (*p2, w * .86, w * .86), (*p3, w * .84, w * .84)], 'scale', t=.2)
         for j, (u0, u1, b) in enumerate(((p0, p1, n1), (p1, p2, n2), (p2, p3, n2))): off = lambda q: (q[0] + S(g) * w * .32, q[1] - w * .14, q[2] - C(g) * w * .32); a.bar(b, off(u0), off(u1), w * .62, w * .5, 'belly', .6)
         for q, b in ((f(5, 9), n1), (f(3.4, 22), n2), (f(3, 31), n2), (f(8, 40), n2)): a.horn(b, [(q[0] - S(g) * w * .4, q[1] + 1, q[2] + C(g) * w * .4), (q[0] - S(g) * (w * .4 + 5 * k), q[1] + 5 * k, q[2] + C(g) * (w * .4 + 5 * k))], 3 * k, 1, 'claw')
@@ -83,7 +83,6 @@ def head_count():
             b(hd, (s * 6.2 - 1, 2, -9), (2, 3.4, 3.8), 'eye', slit=1); b(hd, (s * 6.1 - 1.6, 5, -11), (3.2, 1.8, 7), 'back', -12, t=.4); h(hd, [(s * 4.6, 6, -1), (s * 6.4, 11, 4), (s * 7.4, 13, 10), (s * 6.6, 12, 14)], 3, .9, 'claw'); b(hd, (s * 2.6 - .8, 2.8, -21.6), (1.6, 1.2, 1), 'mouth', t=-2)
             for j in range(4): b(hd, (s * 4.9 - .6, -5, -20 + j * 3.4), (1.2, 3.2 if j == 0 else 2.2, 1.3), 'tooth'); b(jw, (s * 4.3 - .5, -3.8, -18 + j * 3.4), (1, 2, 1.1), 'tooth')
             for j in range(3): b(hd, (s * 8 - 1.5, -3 + j * 3.2, -1 + j), (3, 3, 9 - j * 1.4), 'frill', 10 + j * 14, t=j * .4)
-        a.leg(st, (p0[0], p0[1] + 7, p0[2] - 3), p0, w, w, 'scale', .5); a.box(st, [p0[0] - w * .36, p0[1] + 6.6, p0[2] - 3 - w * .36], [w * .72, 2.4, w * .72], 'fire'); [a.horn(st, arc((p0[0] + w * .3 * S(v), p0[1] + 8, p0[2] - 3 + w * .3 * C(v)), (S(v) * .5, 1, C(v) * .5), (-S(v), 1, -C(v)), 3, 2.2), 2, .7, 'fire') for v in (0, 2.1, 4.2)]
     ring(a, 'neck_0', (0, 46, -13.4), 7.6, 2, 'collar', 10, t=.2)
     u = TAU / 4; w = TAU / 1.4; ups, lows = [f'neck_{i}' for i in range(5)], [f'neck_{i}_up' for i in range(5)]
     def sway(t, v, amp, k=1): return {}
@@ -105,13 +104,14 @@ def head_count():
          'breath': act(2.4, {**all_(lambda t, i, s: (-16 * hold(t, .05, .6, .75, .95) + 16 * hold(t, .8, 1, 1.9, 2.3), 8 * S(t * 3 + i) * hold(t, .8, 1, 1.9, 2.3), 0), lambda t, i, s: (-22 * hold(t, .05, .6, .75, .95) + 14 * hold(t, .8, 1, 1.9, 2.3), 0, 0), lambda t, i, s: (20 * hold(t, .05, .6, .75, .95) - 20 * hold(t, .8, 1, 1.9, 2.3), 0, 0), lambda t, i: 40 * hold(t, .7, .9, 1.9, 2.2))}),
          'stomp': act(1.7, {**rest(u), ('body', R): lambda t: (-22 * hold(t, .05, .6, .75, .9) + 5 * hump(t, .85, .95, 1.4), 0, 0), ('body', P): lambda t: (0, 7 * hold(t, .05, .6, .75, .9), 0), ('leg_f_{s}', R): lambda t: (-36 * hold(t, .05, .6, .75, .9), 0, 0), ('leg_b_{s}', R): lambda t: (20 * hold(t, .05, .6, .75, .9), 0, 0)}),
          'tail': act(1.5, {**rest(u), ('root', R): lambda t: (0, -50 * hold(t, .05, .4, .5, .7) + 360 * ease(t, .5, 1) + 50 * hold(t, .05, .4, .5, .7) * 0, 0), ('tail', R): lambda t: (0, 24 * hold(t, .05, .4, .5, .6) - 34 * hump(t, .5, .75, 1.1), 0), ('tail2', R): lambda t: (0, 24 * hold(t, .05, .4, .5, .6) - 40 * hump(t, .5, .8, 1.2), 0)}),
+         'count': act(6.2, {**rest(TAU / 1.24, 5), ('body', P): lambda t: (0, 3 * hump(t, 0, .2, .5) + .8 * S(t * TAU / .62), 0), **{(f'neck_{i}', R): (lambda i: lambda t: (-8 * hold(t, .05, .3, 5.7, 6.1) + 9 * hump(t % 1.55, .1 + i * .2, .22 + i * .2, .42 + i * .2), 0, 0))(i) for i in range(5)}}),
          'thrash': act(2, {**all_(lambda t, i, s: (10 * S(t * 11 + i) * hold(t, 0, .2, 1.6, 1.95), 24 * S(t * 9 + i * 2) * hold(t, 0, .2, 1.6, 1.95), 0), lambda t, i, s: (18 * S(t * 12 + i * 2) * hold(t, 0, .2, 1.6, 1.95), 22 * S(t * 10 + i) * hold(t, 0, .2, 1.6, 1.95), 0), lambda t, i, s: (-16 * S(t * 12 + i * 2) * hold(t, 0, .2, 1.6, 1.95), 0, 0), lambda t, i: 36 * hold(t, 0, .2, 1.6, 1.95)), ('body', R): lambda t: (0, 0, 5 * S(t * 10) * hold(t, 0, .2, 1.6, 1.95))}),
          'stunned': act(4, {**all_(lambda t, i, s: (50 * hold(t, 0, .5, 3.3, 3.9), 0, 0), lambda t, i, s: (46 * hold(t, .1, .6, 3.3, 3.9), 0, 8 * S(t * 3 + i) * hold(t, .5, .8, 3, 3.5)), lambda t, i, s: (-40 * hold(t, .1, .6, 3.3, 3.9), 0, 0), lambda t, i: 24 * hold(t, .2, .6, 3.3, 3.9)), ('body', P): lambda t: (0, -9 * hold(t, 0, .4, 3.4, 3.9), 0), ('leg_f_{s}', R): lambda t: (-30 * hold(t, 0, .4, 3.4, 3.9), 0, 20 * hold(t, 0, .4, 3.4, 3.9)), ('leg_b_{s}', R): lambda t: (30 * hold(t, 0, .4, 3.4, 3.9), 0, 20 * hold(t, 0, .4, 3.4, 3.9))}),
          'death': act(3, {**all_(lambda t, i, s: (-30 * hump(t, 0, .4, 1 + i * .15) + 62 * ease(t, .5 + i * .2, 1.2 + i * .2), 0, 0), lambda t, i, s: (50 * ease(t, .6 + i * .2, 1.3 + i * .2), 0, s * 14 * ease(t, 1, 1.6)), lambda t, i, s: (-60 * ease(t, .8 + i * .2, 1.3 + i * .2), 0, 0), lambda t, i: 34 * ease(t, .1, .4)), ('body', P): lambda t: (0, -13 * ease(t, 1, 1.7), 0), ('leg_f_{s}', R): lambda t: (-50 * ease(t, 1, 1.7), 0, 26 * ease(t, 1, 1.7)), ('leg_b_{s}', R): lambda t: (50 * ease(t, 1, 1.7), 0, 26 * ease(t, 1, 1.7))})}
     m['arrive'] = m['stomp']
-    bones = [v for i in range(5) for v in (f'neck_{i}', f'stump_{i}')]
+    bones = ups
     for n in range(6):
-        for s in (0, 1): m[f'heads_{n}_{s}'] = shown(bones, {f'neck_{i}' for i in range(n)} | ({f'stump_{n}'} if s and n < 5 else set()))
+        m[f'heads_{n}'] = shown(bones, {f'neck_{i}' for i in range(n)})
     return a, m
 
 # ---------------------------------------------------------------- Simon Glares: an eye as big as a house, and it has opinions

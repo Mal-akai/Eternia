@@ -15,7 +15,7 @@ Author: Claude. Requested by GOD: bosses must be tough and worth it. Everything 
 Author: Claude. Requested by GOD: a ton of bosses, tough ones, each with loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
 
 - **Web Developer, level 75** (the deepest caves). A blind spider who feels your steps. **Sneak**, and your hits do more than double.
-- **Head Count, level 83** (beside lava in the Nether). Cut off a head and **two grow back**, unless you **hit the stump** in time.
+- **Head Count, level 83** (beside lava in the Nether). Count its heads and **hit it exactly that many times**. Wrong, and one more wakes up.
 - **Simon Glares, level 91** (the End). He plays **Simon says**. Do what he says, but **only when Simon says so**.
 - **18 new items and three sets of armour** (12 pieces).
 

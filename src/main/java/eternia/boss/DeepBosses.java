@@ -281,8 +281,8 @@ final class DeepBosses {
     private static void headCount() {
         var b = BossSpec.of("head_count", "Head Count", "It Was Three a Moment Ago").level(83).body(HeadCount::new, 3.6f, 4.9f).in(Level.NETHER).fireproof().color(0x50d070)
             .arrives(under(x -> x.is(BiomeTags.IS_NETHER), (w, p, at) -> molten(w, at)), "Somebody is arguing with itself", "**A hydra** lies by the lava to the **{way}**. It has **three heads**. For now.")
-            .codex("A hydra that **gets stronger the harder you hit it**. Enough damage cuts off a head, and **two grow back**, up to five. Every head bites, and every head breathes fire.",
-                "When a head falls, its stump glows for 5 seconds. **Hit the stump 4 times** (twice more for each friend) and that head stays gone. So save your Stamina for that moment. **No heads left**, and it lies there for 7 seconds, taking 80% more damage. Between the jets of fire there is room to stand.",
+            .codex("A hydra that has lost count of itself. Every head that is awake bites and breathes fire, so **three heads are bad and five are worse**.",
+                "Now and then it holds a **head count**: one to five heads come up. **Hit it once for every head, then stop.** You have 5 seconds, and shots count too. Right, and a head **falls asleep**. One blow too many or too few, and **one more wakes up**. With none awake it is stunned for 7 seconds and takes 80% more damage. Jump over the rings while you count, and **agree who hits** when you are not alone.",
                 "Beside lava in the Nether.", "**Three Heads Are Better:** for 8 seconds two more heads bite after each of your hits.", "Beside lava in the Nether");
         b.special("three_heads", "You are not hearing voices. They are right there.", List.of("Use: for 8 seconds two heads bite along with", "every hit of yours, for 30% of it each.", "Every 45 seconds."), 900, DeepTopGear::heads);
         b.material("headless_portrait", Rarity.RARE, "A very good likeness, up to the neck.");

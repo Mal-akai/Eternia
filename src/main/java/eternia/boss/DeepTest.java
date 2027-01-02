@@ -273,9 +273,12 @@ public final class DeepTest {
         for (int i = 0; i < 130; i++) tick(b); tick(b); check(!b.lost(), "she can't feel steps"); kill(w, at, b, p, "world_wide_web", "bug_report", "debugged_silk", "blind_eye");
     }
     private static void hydra(ServerLevel w, BlockPos at, ServerPlayer p) {
-        HeadCount b = boss(w, at, "head_count"); b.hurtServer(w, w.damageSources().playerAttack(p), 17); tick(b); tick(b); check(b.heads() == 2 && b.bleeding() && b.state() == 5, "no head fell: " + b.state()); for (int i = 0; i < HeadCount.GROWS; i++) { p.setHealth(1000); tick(b); } check(b.heads() == 4 && !b.bleeding(), "left alone it has " + b.heads());
-        for (int head = 4; head > 0; head--) { b.damageCooldownTime = 0; blow(w, b, p, 17); tick(b); tick(b); check(b.bleeding() && b.heads() == head - 1, "head " + head + " stayed: " + b.state()); for (int i = 0; i < HeadCount.SHUTS; i++) { check(b.bleeding(), "shut after " + i); blow(w, b, p, 1); } check(!b.bleeding(), "the stump is open"); }
-        tick(b); tick(b); check(b.stunned() && b.heads() == 0, "headless and standing: " + b.now()); for (int i = 0; i < 190; i++) { p.setHealth(1000); tick(b); } check(b.heads() == HeadCount.HEADS, "it stays headless: " + b.heads()); kill(w, at, b, p, "three_heads", "headless_portrait", "regrowing_scale", "knotted_neck", "hydra_jerky");
+        HeadCount b = boss(w, at, "head_count"); blow(w, b, p, 1); counts(w, at, p, b, 3, 2); check(b.heads() == 4 && !b.stunned(), "one short, and it has " + b.heads()); counts(w, at, p, b, 1, 2); check(b.heads() == 5, "one too many, and it has " + b.heads()); counts(w, at, p, b, 2, 0); check(b.heads() == 5, "six heads: " + b.heads());
+        for (int head = 5; head > 0; head--) { check(!b.stunned() && b.heads() == head, "it has " + b.heads() + ", not " + head); counts(w, at, p, b, head, head); } check(b.stunned(), "all asleep and it stands: " + b.now()); for (int i = 0; i < 190; i++) { p.setHealth(1000); tick(b); } check(b.heads() == HeadCount.HEADS, "they sleep on: " + b.heads());
+        home(p, at, 5); b.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5); kill(w, at, b, p, "three_heads", "headless_portrait", "regrowing_scale", "knotted_neck", "hydra_jerky");
+    }
+    private static void counts(ServerLevel w, BlockPos at, ServerPlayer p, HeadCount b, int up, int blows) {
+        b.count(up); for (int i = 0; i < 122; i++) { p.setHealth(1000); if (i >= 20 && i % 12 == 8 && blows > 0) { blow(w, b, p, 1); blows--; b.damageCooldownTime = 0; b.hurtServer(w, w.damageSources().indirectMagic(p, p), 1); } tick(b); if (b.now() != HeadCount.COUNT) break; check(b.state() == up, "it shows " + b.state() + " of " + up); } tick(b); tick(b);
     }
     /** Plays one order; what the player does, they do all the time. */
     private static float plays(ServerLevel w, BlockPos at, ServerPlayer p, Simon b, Simon.Order o, boolean simon, Simon.Order does) {
