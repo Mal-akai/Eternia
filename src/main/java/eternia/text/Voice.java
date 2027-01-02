@@ -104,7 +104,7 @@ public enum Voice {
         public void toAll(MinecraftServer server) { to(server.getPlayerList().getPlayers()); }
 
         private static String face(Entity who) {
-            if (who instanceof eternia.folk.Citizen c) return "look:" + c.look();
+            if (who instanceof eternia.folk.Citizen c) return "look:" + c.face();
             return who instanceof ServerPlayer p ? "player:" + p.getStringUUID() : "";
         }
     }

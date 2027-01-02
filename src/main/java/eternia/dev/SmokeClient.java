@@ -165,8 +165,10 @@ public final class SmokeClient {
                 }
                 if (codexPage++ < 9) step--; else codexPage = 0;
             }
-            case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); ribbons(mc); skillTabs(mc, cx + cw - 40, cy + 30); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
-            case 14 -> { LOG.info("Eternia smoke: appearance {}", (mc.player.getData(eternia.race.RaceLook.STYLE) & 3) == 1 ? "OK" : "FAILED"); key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
+            case 13 -> { LOG.info("Eternia smoke: client sees nodes {}", eternia.progress.ProgressClient.ownedForTest()); click(mc, GW - 50, eternia.codex.Codex.contentY() - 14); }
+            case 14 -> { if (mc.gui.screen() instanceof eternia.folk.client.MirrorScreen) { ribbons(mc); step--; break; }   // the server opens it
+                if (mc.gui.screen() instanceof eternia.codex.Codex) { skillTabs(mc, cx + cw - 40, cy + 30); key(mc, InputConstants.KEY_ESCAPE); log(mc, "13-closed"); }
+                LOG.info("Eternia smoke: appearance {}", (mc.player.getData(eternia.race.RaceLook.STYLE) & 3) == 1 && eternia.look.Self.of(mc.player).made() && eternia.look.Self.of(mc.player).look() >= 0 ? "OK" : "FAILED"); key(mc, InputConstants.KEY_K); log(mc, "14-k-opens-soul-tree"); }
             case 15 -> { key(mc, InputConstants.KEY_ESCAPE); home = mc.player.position(); homeYaw = mc.player.getYRot(); whiteRoom(mc, 0.5, -62, 0.5, 0f, -8f); }
             // The White Room as the player sees it (sky, lake, The One): screenshots for visual review.
             case 16 -> log(mc, "15-white-room");
@@ -596,12 +598,10 @@ public final class SmokeClient {
         click(mc, eternia.codex.Codex.sectionX() + 20, eternia.codex.Codex.sectionY(i) + 10);
     }
 
-    /** Codex > Appearance > Rose ribbons > Back, with real clicks. The next step checks that the server kept the choice. */
+    /** Codex > Appearance: ribbons, two traits and Done, with real clicks. The next step checks that the server kept the choice. */
     private static void ribbons(Minecraft mc) {
-        click(mc, GW - 50, eternia.codex.Codex.contentY() - 14);
-        int x = (GW - 282) / 2, y = (GH - 150) / 2;
-        click(mc, x + 115, y + 45);
-        click(mc, x + 20, y + 140);
+        if (!(mc.gui.screen() instanceof eternia.folk.client.MirrorScreen mirror)) return;   // the next step reports it
+        for (String s : new String[] {"Race", "Rose ribbons", "Traits !", "Charming", "Deep lungs", "Done"}) { var at = mirror.spot(s); if (at == null) { LOG.info("Eternia smoke: appearance FAILED: no button {}", s); return; } click(mc, at[0], at[1]); }
     }
 
     /** Codex > Skills > Physical, with real clicks. */

@@ -69,6 +69,8 @@ public final class Citizen extends AbstractVillager {
     public static final int STAND = 0, SIT = 1, CHAT = 2, WAVE = 3;
     static final double FAR = 64, WALK = 1, RUN = 1.45;
     private static final EntityDataAccessor<Integer> LOOK = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.INT);
+    /** What they were born with and could not choose, see {@link eternia.look.Gene}. */
+    private static final EntityDataAccessor<Integer> GENES = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<String> BUBBLE = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
     /** The number of a character that somebody made in the admin panel, or empty for everyone else. See {@link MadeFolk}. */
@@ -105,7 +107,7 @@ public final class Citizen extends AbstractVillager {
     static AttributeSupplier.Builder attributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.STEP_HEIGHT, 1).add(Attributes.FOLLOW_RANGE, 32);
     }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(LOOK, 0); b.define(ACT, STAND); b.define(BUBBLE, ""); b.define(MADE, ""); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(LOOK, 0); b.define(GENES, 0); b.define(ACT, STAND); b.define(BUBBLE, ""); b.define(MADE, ""); }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new OpenDoorGoal(this, true));
@@ -117,6 +119,10 @@ public final class Citizen extends AbstractVillager {
 
     public Persona who() { return who; }
     public int look() { return entityData.get(LOOK); }
+    public int genes() { return entityData.get(GENES); }
+    public void genes(int genes) { entityData.set(GENES, genes); }
+    /** Look and genes in one: what their skin is painted from. */
+    public long face() { return look() & 0xffffffffL | (long) genes() << 32; }
     public int act() { return entityData.get(ACT); }
     /** For the picture run: how long they have been trying to reach the next corner, in ticks. */
     public int late() { return route.isEmpty() ? 0 : late + misses * 1000; }
@@ -170,12 +176,12 @@ public final class Citizen extends AbstractVillager {
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putString("key", who.key()); out.putString("name", who.name()); out.putString("temper", who.temper()); out.putString("role", who.role()); out.putString("kin", who.kin());
-        out.putString("slot", slot); out.putInt("look", look()); out.store("home", BlockPos.CODEC, home); out.store("work", BlockPos.CODEC, work); out.putInt("restock", restock); out.putInt("edition", edition); out.putString("made", made());
+        out.putString("slot", slot); out.putInt("look", look()); out.putInt("genes", genes()); out.store("home", BlockPos.CODEC, home); out.store("work", BlockPos.CODEC, work); out.putInt("restock", restock); out.putInt("edition", edition); out.putString("made", made());
     }
     @Override protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         who = new Persona(in.getStringOr("key", getStringUUID()), in.getStringOr("name", "Someone"), in.getStringOr("temper", "cheerful"), in.getStringOr("role", "resident"), in.getStringOr("kin", ""), false);
-        slot = in.getStringOr("slot", ""); entityData.set(LOOK, in.getIntOr("look", 0));
+        slot = in.getStringOr("slot", ""); entityData.set(LOOK, in.getIntOr("look", 0)); genes(in.getIntOr("genes", 0));
         home = in.read("home", BlockPos.CODEC).orElse(blockPosition()); work = in.read("work", BlockPos.CODEC).orElse(blockPosition()); restock = in.getIntOr("restock", -1); edition = in.getIntOr("edition", 0); entityData.set(MADE, in.getStringOr("made", ""));
         setNoGravity(false);
     }

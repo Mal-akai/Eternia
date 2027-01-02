@@ -7,6 +7,15 @@ Author: Claude. Requested by GOD: lots of content around the bosses. The henchme
 - They leave **1 or 2 things their boss is made of**, and sometimes a **letter that calls that boss**.
 - They are as strong as their boss asks for, and only those **near your level** turn up. They have a part of their own in the Codex.
 
+# Make your own character, and be born with something rare — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "creating a character choosing what they look like and there clothes plus traits", mixed with the cosmetics races already had. Rolled genes with rarity were asked for by Ketsu and approved by GOD. Names, numbers and odds are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
+
+- **The mirror** opens in the White Room before your wishes. Later: **/mirror** or Codex > **Appearance**. Face, hair, beard, height, 22 outfits in 12 colours, and a **name** that people call you. Your own Minecraft skin works too.
+- **Two traits for life** out of 14, such as Swift, Lucky or Green thumb. Small bonuses, and your children will inherit them.
+- **Genes nobody can choose:** two-coloured eyes, albinism, ember hair, eclipse eyes, skin like the night sky. **28 of them, Common to Transcendent**, and the rare ones **glow in the dark**. Two free rerolls, then 2 God Coins. People of the cities have them too.
+- **Ribbons, circlet and horns** moved from their old page into the mirror. Ears, scales, wings and marks of your race grow on the look you choose.
+
 # A letter that calls a boss — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses that are worth fighting. The letter is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Calling a boss".

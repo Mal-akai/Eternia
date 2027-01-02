@@ -210,7 +210,7 @@ public final class WhiteRoom {
         // Talking to the figure opens the wishes (again, after walking away and coming back).
         double dist = Math.sqrt(p.distanceToSqr(FIGURE.getX() + 0.5, p.getY(), FIGURE.getZ() + 0.5));
         if (Creation.pending(p)) {
-            if (dist < TALK && NEAR.add(p.getUUID())) Creation.open(p);
+            if (dist < TALK && NEAR.add(p.getUUID())) { if (!eternia.look.Self.first(p)) Creation.open(p); }   // who you are first, then the three wishes
             else if (dist > TALK + 2) NEAR.remove(p.getUUID());
             if (p.tickCount % 60 == 0 && !NEAR.contains(p.getUUID())) p.sendOverlayMessage(Component.literal("Walk to the figure made of stars").withColor(0xff7d8792));
         }

@@ -49,6 +49,8 @@ public final class Folks {
         double size = child ? .55 + r.nextInt(12) / 100.0 : (people.equals("halfling") ? .72 : elf ? 1.04 : .95) + r.nextInt(7) / 100.0;
         String other = family.isEmpty() || family.startsWith("old_") ? kin[1] : kin[seat == 0 ? 1 : 0];
         c.become(new Persona(slot, full, temper, role, other, false), look, size, !Citizen.ROAMS.contains(role) || role.equals("storyteller"));
+        // One in four was born with something rare to look at. Children can get it from them.
+        c.genes(r.nextInt(4) == 0 ? eternia.look.Gene.roll(r) : 0);
     }
     /** Slate blue, faded green, cream and russet: what Ordel's dyers have. */
     private static final int[] RIVER = {1, 2, 6, 8, 9, 10, 12, 0, 1, 12};
