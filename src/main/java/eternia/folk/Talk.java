@@ -122,11 +122,12 @@ final class Talk {
             if (who.role().equals("trainer") || who.role().equals("captain")) out.add(o("spar", "Fight me!", "practice, nobody gets hurt"));
             for (var a : Citizen.town.asks(p, c)) out.add(o("town:" + a[0], a[1], a[2]));
             CivicTalk.menu(p, who, out);
-            Relatives.rules.menu(p, c, out);
             if (who.story() != null && !who.story().ask().isEmpty()) out.add(o("ask", "May I ask you something?", ""));
         }
+        Relatives.rules.menu(p, v, out);
         if (treats(p, who)) out.add(o("treat", "Anything for my kind?", "once a day"));
         out.add(o("chat", "How are you?", ""));
+        out.add(o("who", "Tell me about yourself", "race, scores, Mana, Tao"));
         out.add(o("news", "Any news?", ""));
         out.add(o("work", "Tell me about your work", ""));
         var f = Bonds.favour(p);
@@ -161,7 +162,7 @@ final class Talk {
         if (!page.can.contains(id) || !p.isAlive() || v.isRemoved() || v.level() != p.level() || v.distanceToSqr(p) > 64) return;
         if (v instanceof Citizen c) c.talkTo(p);
         if (v instanceof Citizen c && !c.made().isEmpty()) { MadeFolk.pick(p, c, id); return; }
-        if (v instanceof Citizen c && (!c.kin().isEmpty() || id.startsWith("heart:"))) { Relatives.rules.pick(p, c, id); return; }
+        if (id.startsWith("heart:") || v instanceof Citizen k && !k.kin().isEmpty()) { Relatives.rules.pick(p, v, id); return; }
         var who = Persona.of(v);
         var r = p.getRandom();
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }
@@ -194,6 +195,7 @@ final class Talk {
             }
             case "work" -> show(p, v, r.nextInt(2) == 0 || who.village() && r.nextBoolean() ? Lines.pick(about(who, "about"), r) : Lines.pick(about(who, "tip").isEmpty() ? about(who, "about") : about(who, "tip"), r));
             case "news" -> { String here = v instanceof Citizen c && r.nextInt(3) > 0 ? Citizen.town.news(p, c) : null; show(p, v, here != null ? here : news(p, who, r)); }
+            case "who" -> show(p, v, Being.about(v));
             case "treat" -> { voice(v, SoundEvents.VILLAGER_YES); show(p, v, treat(p, who)); }
             case "gift" -> gift(p, v, who);
             case "favour" -> favour(p, v, who);

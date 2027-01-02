@@ -210,7 +210,7 @@ public final class Growth {
         String age = young(e) ? "still young" : s.lived() >= 16 * LifeStory.DAY ? "very old" : s.lived() >= 6 * LifeStory.DAY ? "old" : "";
         String out = age.isEmpty() ? fed : fed.isEmpty() ? age : age + ", " + fed;
         String past = Evolution.describe((Mob) e);
-        if (Folk.is(e)) out = out.isEmpty() ? Folk.birth(e).read : Folk.birth(e).read + ", " + out;
+        if (Folk.is(e)) { String born = eternia.folk.Being.of(e).called() + ", " + Folk.birth(e).read; out = out.isEmpty() ? born : born + ", " + out; }
         if (!past.isEmpty()) out = out.isEmpty() ? past : past + ", " + out;
         if (s.slayer()) out = out.isEmpty() ? "it has killed a player" : out + ", and it has killed a player";
         return out;

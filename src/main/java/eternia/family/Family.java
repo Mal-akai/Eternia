@@ -25,6 +25,9 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
@@ -123,12 +126,14 @@ public final class Family {
         Voice.CITY.say("A wedding!", "**" + a.name + "** and **" + b.name + "** are married. Throw something soft.").toAll(s);
     }
     /** Somebody of a city leaves it to live with this player. Another moves into their place a little later. */
-    static Person marry(ServerPlayer p, Citizen c) {
-        var s = p.level().getServer(); var k = Kin.of(s); var me = Kin.me(p); var r = c.getRandom(); var look = Look.of(c.look());
-        var b = k.add(); b.name = c.who().name(); b.look = c.look(); b.genes = c.genes(); b.temper = c.who().temper(); b.size = c.getScale(); b.race = look.ears() ? "elf" : b.size < .85 ? "halfling" : "human";
-        b.scores = Kin.scores(r); b.traits = eternia.look.Trait.roll(r); b.age = (long) Stage.ADULT.day * Kin.DAY; b.heart = 60; b.job = "follow"; b.boss = p.getUUID(); if (!c.getMainHandItem().isEmpty()) b.hand = eternia.maker.Made.write(s, c.getMainHandItem());
+    static Person marry(ServerPlayer p, AbstractVillager c) {
+        var s = p.level().getServer(); var k = Kin.of(s); var me = Kin.me(p); var r = c.getRandom(); var is = eternia.folk.Being.of(c); var who = Relatives.who(c);
+        var b = k.add(); b.name = who.name(); b.temper = who.temper(); b.size = c.getScale(); b.race = is.race(); b.blood = is.blood(); b.scores = is.all();
+        if (c instanceof Citizen x) { b.look = x.look(); b.genes = x.genes(); } else { b.look = c instanceof Villager v ? eternia.folk.Being.dressed(is.look(), v.getVillagerData(), false) : is.look(); b.genes = is.genes(); }
+        b.traits = eternia.look.Trait.roll(r); b.age = (long) Stage.ADULT.day * Kin.DAY; b.heart = 60; b.job = "follow"; b.boss = p.getUUID(); if (!c.getMainHandItem().isEmpty()) b.hand = eternia.maker.Made.write(s, c.getMainHandItem());
         Bodies.place(b, c.level(), c.blockPosition()); b.home = b.at; b.homeDim = b.dim;
-        if (!c.slot.isEmpty()) k.left.putInt(c.slot, k.left.getIntOr(c.slot, 0) + 1);
+        if (c instanceof Citizen x && !x.slot.isEmpty()) k.left.putInt(x.slot, k.left.getIntOr(x.slot, 0) + 1);
+        if (c instanceof Villager v) for (var place : List.of(MemoryModuleType.HOME, MemoryModuleType.JOB_SITE, MemoryModuleType.POTENTIAL_JOB_SITE, MemoryModuleType.MEETING_POINT)) v.releasePoi(place);   // somebody else can have their bed and their work
         c.discard(); wed(s, k, me, b, p); Bodies.spawn(s, k, b);
         return b;
     }

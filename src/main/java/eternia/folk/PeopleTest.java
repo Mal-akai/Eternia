@@ -44,6 +44,7 @@ public final class PeopleTest {
         var made = new HashSet<Citizen>();
         var at = l.getRespawnData().pos().atY(300);
         try {
+            l.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 0);   // or whoever is put there cannot be found
             int goods = 0;
             for (String role : Lines.at("roles").keySet()) {
                 goods += Lines.trades(Lines.role(role)).size();

@@ -140,7 +140,7 @@ public final class Folk {
         if (going.isEmpty() || going.get().getSpeedModifier() != CHARGING) v.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(foe, CHARGING, 1));
         if (mind.blow > 0) mind.blow--;
         else if (v.isWithinMeleeAttackRange(foe) && v.hasLineOfSight(foe)) {
-            mind.blow = 20;
+            mind.blow = eternia.power.Vitals.of(v).spendStamina(8) ? 20 : 40;   // out of breath, every second blow
             if (v.doHurtTarget(w, foe)) { mind.angryUntil = w.getGameTime() + 200; v.playSound(SoundEvents.PLAYER_ATTACK_STRONG, 0.8f, 1); }
         }
     }

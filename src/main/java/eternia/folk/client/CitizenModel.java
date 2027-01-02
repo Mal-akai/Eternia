@@ -23,6 +23,8 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
         /** How far a hand is up, from 0 to 1: a small movement with something they say, and a wave. Both begin and end at rest. */
         float gesture, wave;
         boolean child;
+        /** Shaking their head; undead, and after somebody; turning back into a person. */
+        boolean no, undead, angry, shaking;
         java.util.List<net.minecraft.util.FormattedCharSequence> bubble = java.util.List.of();
     }
     private final ModelPart brim, top, skirt, cloak, tail, plume, leftEar, rightEar;
@@ -92,6 +94,12 @@ final class CitizenModel extends HumanoidModel<CitizenModel.State> {
             skirt.zRot = Mth.cos(s.walkAnimationPos * .66f) * walk * .05f;
         }
         float t = s.ageInTicks + s.id * 7;
+        if (s.no) { head.zRot = .2f * Mth.sin(.45f * s.ageInTicks); head.xRot = .3f; }
+        if (s.undead) {   // arms out in front, as the undead do
+            float hit = Mth.sin(s.swingAnimation * Mth.PI), drop = Mth.sin((1 - (1 - s.swingAnimation) * (1 - s.swingAnimation)) * Mth.PI);
+            rightArm.xRot = leftArm.xRot = -Mth.PI / (s.angry ? 1.5f : 2.25f) + hit * 1.2f - drop * .4f + Mth.sin(s.ageInTicks * .067f) * .05f;
+            rightArm.yRot = -(.1f - hit * .6f); leftArm.yRot = .1f - hit * .6f; rightArm.zRot = leftArm.zRot = 0;
+        }
         if (sit) {
             rightLeg.xRot = leftLeg.xRot = -1.42f; rightLeg.yRot = .12f; leftLeg.yRot = -.12f; rightLeg.zRot = leftLeg.zRot = 0;
             rightArm.xRot = leftArm.xRot = -.62f; rightArm.zRot = -.05f; leftArm.zRot = .05f;

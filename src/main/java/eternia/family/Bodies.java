@@ -26,6 +26,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.ChunkPos;
@@ -63,6 +64,7 @@ final class Bodies implements Relatives.Rules {
         double health = 20 + 2 * Math.max(-5, c.mod(Kin.Score.CON)) + (eternia.look.Trait.STURDY.in(c.traits) ? 2 : 0);
         b.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health); if (b.getHealth() > health) b.setHealth((float) health);
         b.home = b.work = c.home;
+        eternia.folk.Being.set(b, eternia.folk.Being.kin(c.race, c.blood, c.scores, c.tall()));
     }
     static Citizen spawn(MinecraftServer s, Kin k, Person c) {
         var l = level(s, c.dim); var b = l == null ? null : People.CITIZEN.get().create(l, EntitySpawnReason.EVENT); if (b == null) return null;
@@ -160,8 +162,8 @@ final class Bodies implements Relatives.Rules {
 
     // ---- the rest is talk ----
 
-    @Override public void menu(ServerPlayer p, Citizen c, List<TalkSync.Option> out) { FamilyTalk.court(p, c, out); }
+    @Override public void menu(ServerPlayer p, AbstractVillager c, List<TalkSync.Option> out) { FamilyTalk.court(p, c, out); }
     @Override public void open(ServerPlayer p, Citizen c) { FamilyTalk.open(p, c); }
-    @Override public void pick(ServerPlayer p, Citizen c, String id) { if (c.kin().isEmpty()) FamilyTalk.courted(p, c, id); else FamilyTalk.pick(p, c, id); }
+    @Override public void pick(ServerPlayer p, AbstractVillager c, String id) { if (c instanceof Citizen b && !b.kin().isEmpty()) FamilyTalk.pick(p, b, id); else FamilyTalk.courted(p, c, id); }
     @Override public int left(Citizen c, String slot) { return c.level() instanceof ServerLevel l ? Kin.of(l.getServer()).left.getIntOr(slot, 0) : 0; }
 }

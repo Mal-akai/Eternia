@@ -34,6 +34,7 @@ public final class FolkTest {
     private static Villager born(ServerLevel w, BlockPos at, float potential) {
         var v = EntityTypes.VILLAGER.create(w, EntitySpawnReason.NATURAL);
         v.setData(Souls.CREATURE, new CreatureSoul(UUID.randomUUID(), Math.round(100 * potential), Math.round(100 * potential), potential, CreatureSoul.Origin.NATURAL, false, false));
+        eternia.folk.Being.set(v, eternia.folk.Being.kin("human", "", new int[] {10, 10, 10, 10, 10, 10}, 1));
         return place(w, v, at);
     }
     private static void live(Mob m) { m.setOnGround(true); m.tickCount++; m.tick(); EventHooks.fireEntityTickPost(m); }

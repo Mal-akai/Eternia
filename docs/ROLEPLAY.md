@@ -59,6 +59,7 @@ Asked for by GOD, 2 Jan 2027: "players can have children that are actually compa
 ## Getting married
 
 - **Somebody of a city.** Only grown-ups without a family of their own, and nobody with a part in the story. From *friend* on they go for **a walk once a day**: a joke, a kind word, your adventures, or silence. Each temper loves one of them and dislikes another (`FamilyTalk.TASTE`). **Three good walks**, *dear friend*, and a ring (**1 gold ingot, 1 diamond**): "Will you marry me?" They leave the city and come with you; a new person takes their place.
+- **Somebody of a village.** Every grown-up villager, in the same way: **sneak and right-click** to talk. They bring their race, scores, looks and genes with them, and **leave their trade**; their bed and work place are free for the next one.
 - **Another player.** `/family propose <player>` within 24 blocks, with a ring. They answer with a button.
 - `/family part` ends it. Children stay family of both.
 

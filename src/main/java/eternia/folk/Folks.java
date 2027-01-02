@@ -12,7 +12,7 @@ public final class Folks {
 
     public static void dress(Citizen c, long seed, String slot, String role, String name, String family, int seat) {
         c.edition = EDITION;
-        if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role(), s.kin(), false), s.look(), s.size(), true); return; }
+        if (Cast.at(slot) instanceof Cast s) { c.become(new Persona(slot, s.name(), s.temper(), s.role(), s.kin(), false), s.look(), s.size(), true); Being.city(c, s.look().ears() ? "elf" : s.size() < .85 ? "halfling" : "human"); return; }
         String city = Persona.city(slot);
         int after = Relatives.rules == null ? 0 : Relatives.rules.left(c, slot);   // how many people with this place have married and left
         seed += after * 7919L;
@@ -54,6 +54,7 @@ public final class Folks {
         c.become(new Persona(after > 0 ? slot + "~" + after : slot, full, temper, role, other, false), look, size, !Citizen.ROAMS.contains(role) || role.equals("storyteller"));
         // One in four was born with something rare to look at. Children can get it from them.
         c.genes(r.nextInt(4) == 0 ? eternia.look.Gene.roll(r) : 0);
+        Being.city(c, people);
     }
     /** Slate blue, faded green, cream and russet: what Ordel's dyers have. */
     private static final int[] RIVER = {1, 2, 6, 8, 9, 10, 12, 0, 1, 12};
