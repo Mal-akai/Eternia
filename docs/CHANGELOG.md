@@ -7,6 +7,15 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# New swords for four metals — 2 Jan 2027
+
+Author: Claude. Requested by GOD, who picked the sword all of these are built on: "i want to use these swords as the basis for swords". Rules: [ART_STYLE.md](ART_STYLE.md).
+
+- **The Mythril, Star Metal, Adamantite and Nth Metal swords have new art:** slim blades in **64×64**, the same in the bag and in the hand.
+- **Star Metal** is iron with a **rainbow shine** that rolls along the blade.
+- **Nth Metal** is black like tree bark, with **gold light** running from the handle to the tip.
+- Swords you forge yourself at the anvil keep their old look for now.
+
 # Nine ways to be born Dragonkind — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "i want to add more humankind races and dragon kind races". The list and numbers are Claude's, not confirmed. Details: [DRAGONKIND.md](DRAGONKIND.md).

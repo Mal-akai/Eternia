@@ -9,6 +9,16 @@ GOD/Noxys's modpack plays with these resource packs, so Eternia's own textures, 
 
 Excalibur is **CC BY-NC-ND 3.0: no derivatives**. We may **study** it; we may **not** copy, trace, recolour, edit or ship any of its textures, or build ours on top of them. Fresh Animations' models and animations are likewise not ours. Eternia art is always drawn from scratch; matching a *style* is fine, reusing *pixels* is not. The packs stay out of the repository.
 
+## Swords: the chosen look (GOD, 2 Jan 2027)
+
+This replaces the size rule below for new item art. GOD: "i really like this design i want to use these swords as the basis for swords" and "go with 64x64 textures".
+
+- **Size:** 64×64, drawn straight on the grid. Never drawn large and shrunk, no random grain.
+- **Shape:** slim blade, straight guard, black grip, wheel pommel, the same on both sides of its axis. No wide blades.
+- **Made by** `tools/metal_swords.py`. A new sword is a blade function and a set of colours.
+- **Metals:** Mythril is light blue with a bright line down the middle. Adamantite has silver edges and a teal vein. Star Metal is iron with a rainbow shine rolling over it (animated). Nth Metal is black like tree bark, with gold light running through it (animated).
+- **In the hand:** use the parent `eternia:item/slim_sword`. It is `handheld` with a thinner side.
+
 ## What the style is (measured from the packs, 20 Dec 2026)
 
 **Resolution and detail**
