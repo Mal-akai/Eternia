@@ -30,15 +30,15 @@ public record Persona(String key, String name, String temper, String role, Strin
         if (v instanceof Citizen c) return c.who();
         UUID id = v.getUUID();
         var r = RandomSource.create(id.getMostSignificantBits() ^ id.getLeastSignificantBits());
-        String role = "resident";
+        String role = "resident", race = Being.seen(v).race(), people = race.equals("elf") || race.equals("halfling") ? race : "human";
         if (v.isBaby()) role = "child";
         else if (v instanceof Villager w) {
             var job = BuiltInRegistries.VILLAGER_PROFESSION.getKey(w.getVillagerData().profession().value());
             var known = Lines.at("professions");
             if (job != null && known.has(job.getPath())) role = known.get(job.getPath()).getAsString();
         }
-        return new Persona(id.toString(), v.hasCustomName() ? v.getCustomName().getString() : name(r, "human") + " " + Lines.pick(Lines.strings(Lines.at("names"), "family"), r),
-            Lines.TEMPERS.get(r.nextInt(Lines.TEMPERS.size())), role, name(r, "human"), true);
+        return new Persona(id.toString(), v.hasCustomName() ? v.getCustomName().getString() : name(r, people) + " " + Lines.pick(Lines.strings(Lines.at("names"), "family"), r),
+            Lines.TEMPERS.get(r.nextInt(Lines.TEMPERS.size())), role, name(r, people), true);
     }
     static String name(RandomSource r, String people) { return Lines.pick(Lines.strings(Lines.at("names"), people), r); }
     public String first() { return name.startsWith("King ") ? name : name.split(" ")[0]; }

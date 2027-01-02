@@ -50,6 +50,7 @@ grep -q "Eternia smoke: boss spoils OK" smoke-server.log || fail "what the loot 
 grep -q "Eternia smoke: dust jackals OK" smoke-server.log || fail "dust jackals: $(grep -o "dust jackals FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: characters OK" smoke-server.log || fail "characters made at the mirror: $(grep -o "characters FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: families OK" smoke-server.log || fail "marriage, children and heirs: $(grep -o "families FAILED.*" smoke-server.log | head -1)" smoke-server.log
+grep -q "Eternia smoke: villagers OK" smoke-server.log || fail "villagers as people: $(grep -o "villagers FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: people OK" smoke-server.log || fail "people of Veyr: $(grep -o "people FAILED.*" smoke-server.log | head -1)" smoke-server.log
 grep -q "Eternia smoke: margin OK" smoke-server.log || fail "margin" smoke-server.log
 grep -q "Eternia smoke: story OK" smoke-server.log || fail "the stories: $(grep -o "story FAILED.*" smoke-server.log | head -1)" smoke-server.log

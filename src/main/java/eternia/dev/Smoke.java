@@ -85,7 +85,7 @@ public final class Smoke {
         if (LAND) { LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.statue.StatueTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (BOSSES) { run(e.getServer(), "forceload add ~-32 ~-32 ~32 ~32"); LOG.info("Eternia smoke: {}", eternia.boss.Ladder.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.boss.Spoils.test(e.getServer().overworld())); for (String line : eternia.boss.Ladder.evenly(() -> eternia.boss.BossTest.test(e.getServer().overworld())).split("; ")) LOG.info("Eternia smoke: {}", line); LOG.info("Eternia smoke: {}", eternia.boss.Ladder.evenly(() -> eternia.boss.SeaTest.test(e.getServer().overworld()))); e.getServer().halt(false); return; }
         if (SETTLE) { LOG.info("Eternia smoke: {}", eternia.settle.SettleTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
-        if (FAMILY) { LOG.info("Eternia smoke: {}", eternia.look.SelfTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.family.FamilyTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
+        if (FAMILY) { LOG.info("Eternia smoke: {}", eternia.look.SelfTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.family.FamilyTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.family.BeingTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
         if (PEOPLE) { LOG.info("Eternia smoke: {}", eternia.margin.Margin.test()); LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld())); for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line); e.getServer().halt(false); return; }
         if (DEMONS || PLAYTEST || BODIES || ABILITIES || FIGHTS) { run(e.getServer(), "forceload add ~-16 ~-16 ~16 ~16"); return; }
         if (CREATURES) { LOG.info("Eternia smoke: {}", eternia.codex.DiscoveryTest.test(e.getServer().overworld())); e.getServer().halt(false); return; }
@@ -119,7 +119,7 @@ public final class Smoke {
         LOG.info("Eternia smoke: {}", eternia.life.LifeTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.TribeTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.life.FolkTest.test(e.getServer().overworld()));
-        LOG.info("Eternia smoke: {}", eternia.look.SelfTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.family.FamilyTest.test(e.getServer().overworld()));
+        LOG.info("Eternia smoke: {}", eternia.look.SelfTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.family.FamilyTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.family.BeingTest.test(e.getServer().overworld()));
         LOG.info("Eternia smoke: {}", eternia.folk.PeopleTest.test(e.getServer().overworld())); LOG.info("Eternia smoke: {}", eternia.folk.CivicTest.test(e.getServer().overworld()));
         for (String line : eternia.city.town.TownTest.test(e.getServer().overworld()).split("\n")) LOG.info("Eternia smoke: {}", line);
         LOG.info("Eternia smoke: {}", eternia.land.LandTest.test(e.getServer().overworld()));

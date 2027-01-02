@@ -180,9 +180,9 @@ public final class Kin extends SavedData {
 
     // ---- what a child gets from whom ----
 
-    static int[] scores(RandomSource r) { var s = new int[6]; for (int i = 0; i < 6; i++) { int sum = 0, low = 6; for (int d = 0; d < 4; d++) { int n = 1 + r.nextInt(6); sum += n; low = Math.min(low, n); } s[i] = sum - low; } return s; }
+    public static int[] scores(RandomSource r) { var s = new int[6]; for (int i = 0; i < 6; i++) { int sum = 0, low = 6; for (int d = 0; d < 4; d++) { int n = 1 + r.nextInt(6); sum += n; low = Math.min(low, n); } s[i] = sum - low; } return s; }
     /** Each score comes from one of the two, a little better or worse. */
-    static int[] scores(int[] a, int[] b, RandomSource r) { var s = new int[6]; for (int i = 0; i < 6; i++) s[i] = Math.clamp((r.nextBoolean() ? a : b)[i] + r.nextInt(5) - 2, 3, 18); return s; }
+    public static int[] scores(int[] a, int[] b, RandomSource r) { var s = new int[6]; for (int i = 0; i < 6; i++) s[i] = Math.clamp((r.nextBoolean() ? a : b)[i] + r.nextInt(5) - 2, 3, 18); return s; }
     /** One trait from each parent, three times in four. */
     static int traits(int a, int b, RandomSource r) {
         int mask = 0;
@@ -191,7 +191,7 @@ public final class Kin extends SavedData {
         return mask;
     }
     /** Every feature of the face from one of the two. */
-    static int look(int a, int b, boolean elf, RandomSource r) {
+    public static int look(int a, int b, boolean elf, RandomSource r) {
         var x = Look.of(a); var y = Look.of(b);
         int skin = r.nextInt(3) == 0 ? (x.skin() + y.skin()) / 2 : r.nextBoolean() ? x.skin() : y.skin();
         return Self.allowed(new Look(skin, r.nextInt(7) == 6 ? x.hair() : r.nextInt(6), r.nextBoolean() ? x.colour() : y.colour(), r.nextBoolean() ? x.eyes() : y.eyes(), r.nextBoolean() ? x.beard() : y.beard(), Self.SUITS.get(r.nextInt(Self.SUITS.size())), r.nextInt(Self.DYES), false, 0).pack()) | (elf ? 1 << 24 : 0);

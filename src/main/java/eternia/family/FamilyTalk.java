@@ -15,6 +15,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -29,21 +31,22 @@ final class FamilyTalk {
     /** What each temper likes to hear, and what it does not. */
     private static final Map<String, String[]> TASTE = Map.of("cheerful", new String[] {"joke", "quiet"}, "grumpy", new String[] {"quiet", "praise"}, "shy", new String[] {"quiet", "boast"}, "gossip", new String[] {"boast", "quiet"},
         "proud", new String[] {"praise", "joke"}, "dreamy", new String[] {"boast", "joke"}, "brave", new String[] {"boast", "praise"}, "greedy", new String[] {"praise", "boast"});
-    private static boolean free(Citizen c) { return c.made().isEmpty() && c.kin().isEmpty() && !c.slot.isEmpty() && !c.who().role().equals("child") && !Citizen.town.taken(c); }
-    private static String key(ServerPlayer p, Citizen c) { return p.getStringUUID() + "|" + c.who().key(); }
-    static int dates(ServerPlayer p, Citizen c) { return Kin.of(p.level().getServer()).dates.getIntOr(key(p, c), 0); }
+    private static boolean free(AbstractVillager v) { return v instanceof Citizen c ? single(c) : v instanceof Villager && !v.isBaby(); }
+    private static boolean single(Citizen c) { return c.made().isEmpty() && c.kin().isEmpty() && !c.slot.isEmpty() && !c.who().role().equals("child") && !Citizen.town.taken(c); }
+    private static String key(ServerPlayer p, AbstractVillager c) { return p.getStringUUID() + "|" + Relatives.who(c).key(); }
+    static int dates(ServerPlayer p, AbstractVillager c) { return Kin.of(p.level().getServer()).dates.getIntOr(key(p, c), 0); }
 
-    static void court(ServerPlayer p, Citizen c, List<TalkSync.Option> out) {
-        if (c.who().role().equals("healer")) out.add(o("heart:adopt", "Does a child need a home?", "adopt a child"));
+    static void court(ServerPlayer p, AbstractVillager c, List<TalkSync.Option> out) {
+        if (Relatives.who(c).role().equals("healer")) out.add(o("heart:adopt", "Does a child need a home?", "adopt a child"));
         var me = Kin.known(p); boolean married = me != null && Family.married(Kin.of(p.level().getServer()), me);
         if (!free(c) || married || Relatives.level(p, c) < 2) return;
         out.add(o("heart:date", "Shall we go for a walk?", Relatives.done(p, c, "date") ? "tomorrow again" : "good days together: " + Math.min(dates(p, c), Family.DATES) + " of " + Family.DATES));
-        if (dates(p, c) >= Family.DATES) out.add(o("heart:ask", "Will you marry me?", Relatives.level(p, c) < 3 ? "dear friends first" : "1 gold ingot and 1 diamond"));
+        if (dates(p, c) >= Family.DATES) out.add(o("heart:ask", "Will you marry me?", Relatives.level(p, c) < 3 ? "dear friends first" : c instanceof Villager w && !w.getOffers().isEmpty() ? "a ring; they leave their trade" : "1 gold ingot and 1 diamond"));
     }
-    static void courted(ServerPlayer p, Citizen c, String id) {
+    static void courted(ServerPlayer p, AbstractVillager c, String id) {
         var k = Kin.of(p.level().getServer()); var r = c.getRandom();
         if (id.equals("heart:back")) { Relatives.say(p, c, Relatives.line(c, "chat", p)); return; }
-        if (id.startsWith("heart:adopt") && c.who().role().equals("healer")) {
+        if (id.startsWith("heart:adopt") && Relatives.who(c).role().equals("healer")) {
             if (id.equals("heart:adopt")) { Relatives.say(p, c, "There is one who watches the gate every evening. **They need a home, not a hero.** Will you take them in?", List.of(o("heart:adopt!", "Yes. They come home with me", "a child of your family"), o("heart:back", "I can't, not now", ""))); return; }
             String no = Family.adopt(p); Relatives.say(p, c, no != null ? no : "I knew it when I saw you. They eat a lot and ask more. {+Good luck.}"); return;
         }
@@ -62,7 +65,7 @@ final class FamilyTalk {
                 FamilyNet.refresh(p);
             }
             default -> {
-                String what = id.substring(6); var taste = TASTE.getOrDefault(c.who().temper(), new String[] {"quiet", "boast"});
+                String what = id.substring(6); var taste = TASTE.getOrDefault(Relatives.who(c).temper(), new String[] {"quiet", "boast"});
                 if (!List.of("joke", "praise", "boast", "quiet").contains(what) || !Relatives.first(p, c, "date")) { Relatives.say(p, c, "Tomorrow, {you}."); return; }
                 boolean love = taste[0].equals(what), bad = taste[1].equals(what);
                 if (!bad) { k.dates.putInt(key(p, c), dates(p, c) + 1); k.setDirty(); p.level().sendParticles(ParticleTypes.HEART, c.getX(), c.getEyeY() + .5, c.getZ(), love ? 7 : 2, .3, .2, .3, 0); }

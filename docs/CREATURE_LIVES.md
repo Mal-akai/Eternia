@@ -49,6 +49,8 @@ Asked for by GOD/Noxys (26 Dec 2026): "the lowest class human bottom of the barr
 | **Gifted** | 1 in 40 | 300 to 600 | 30 | 4 |
 | **Born hero** | 1 in 400 | 1,000 to 2,000 | 60 | 8 |
 
+Health and damage also move a little with their Constitution and Strength. Race, scores, Mana and looks: [PEOPLE.md](PEOPLE.md).
+
 - **Living doesn't make a commoner stronger.** The gifted and heroes grow from age and kills, up to 5 times. What someone is born as survives death, undeath and the cure.
 - **You can't see it from outside.** Soul Sight reads "a commoner", "born gifted" or "born to be a hero".
 - **Names:** a villager without a job is called Commoner, a nitwit Peasant. The rest keep their trade's name.

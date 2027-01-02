@@ -36,6 +36,7 @@ public final class People {
         ENTITIES.register(bus);
         Bonds.register(bus);
         Civic.register(bus);
+        Being.register();
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(CITIZEN.get(), Citizen.attributes().build()));
         bus.addListener((RegisterPayloadHandlersEvent e) -> {
             var r = e.registrar("1");

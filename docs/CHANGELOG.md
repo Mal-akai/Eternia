@@ -10,6 +10,16 @@ Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks
 
 For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
 
+# Villagers are people — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: villagers should count as a race, with their own stats, Mana and Tao, and replace all other villagers that spawn. Numbers are Claude's, not confirmed. Details: [PEOPLE.md](PEOPLE.md).
+
+- **No more Minecraft villagers:** everybody in every village **looks like a person**, dressed for their trade or their land. Travelling traders and **zombie villagers** too. Trading, jobs, raids and cures work as before.
+- **Every villager has a race:** mostly human, some elves, halflings and beastkind. **Children take after their parents.**
+- **Every villager has six scores, Mana, Stamina and Tao.** Ask **Tell me about yourself**, or use Soul Sight.
+- **They use it:** clerics and clever villagers **heal the wounded with their Mana**, you included if you have a good name there.
+- **You can marry somebody from a village.** They leave their trade and move in with you.
+
 # Roleplay: moods, hugs, chores, twins and a family tree — 2 Jan 2027
 
 Author: Claude. GOD/Noxys asked whether Roleplay has everything Minecraft Comes Alive has; these are the next parts of it. Names and numbers are Claude's, not confirmed. Details: [ROLEPLAY.md](ROLEPLAY.md).

@@ -11,7 +11,32 @@ Everything they say, sell and ask for: `src/main/resources/eternia/registry/folk
 - Everyone has a **name, a temper** (8 of them), a job, a home, a family and a look of their own: 8 skins, 7 kinds of hair, 10 hair colours, 3 beards, 20 outfits in 12 colours. Some are **elves or halflings**.
 - The same place in the same world always gives the same person. Someone who goes missing is replaced by the same person.
 - **Several players can talk to the same person at once.** Each has their own page and friendship. A shop serves one customer at a time; a second one is asked to wait.
-- Every **villager** in the world has a name and a temper too. **Sneak and right-click** to talk; right-click still trades.
+- Every **villager** in the world is one of these people too, see below. **Sneak and right-click** to talk; right-click still trades.
+
+## Villagers are people
+
+Asked for by GOD/Noxys (2 Jan 2027): villagers should "count as a race within the mod", with "there own stats and mana and tao", and "replace all the other villagers that spawn". All numbers are Claude's, not confirmed.
+
+- **Nobody looks like a Minecraft villager any more.** Everybody in a village has a human body, a face, hair and the clothes of their trade or of the land they live in. So do travelling traders. **Zombie villagers** are the same person in green, and the cure brings that person back.
+- **Underneath they are still Minecraft's villagers:** trades, jobs, beds, raids, golems, breeding and cures work as before, also with other mods.
+- **Each has a race:** 78 in 100 human, 9 elf, 9 halfling, 4 beastkind (only births that are on the wheel, see `/races`). One in 1,000 is a half-dragon, one in 1,000 a cambion. **Children take after their parents** in race, scores, looks and genes.
+- **Each has the six scores.** Common people have 7 to 13, plus what their race is good at: elves Dexterity and Intelligence, halflings Dexterity and Charisma, beastkind Strength and Constitution. The gifted (1 in 40) have at least 9, born heroes (1 in 400) at least 13.
+
+| Score | What a point of its bonus does |
+|---|---|
+| Strength | half a point of damage, for those who fight |
+| Dexterity | 2% faster feet |
+| Constitution | 1 heart more or less, and 5 Stamina |
+| Intelligence | 5 Mana; from **14** on they can heal |
+| Wisdom | 1 health more from their healing |
+| Charisma | nothing yet |
+
+- **Mana:** about 30 for common people, 20 more for elves. Gifted 2.5 times that, heroes 6 times. Half a point comes back every second.
+- **Healing:** clerics, and anyone with Intelligence 14, spend **15 Mana** to heal a neighbour within 8 blocks by 4 or more. They also heal **you** when you are below half health, as long as you have no bad name there.
+- **Stamina:** about 50. The gifted pay 8 for a blow, and hit half as often when they have none left.
+- **Tao:** their soul, as before: [CREATURE_LIVES.md](CREATURE_LIVES.md).
+- **How to see it:** talk to them and ask **Tell me about yourself**. Soul Sight names their race as well.
+- **They can marry you**, see [ROLEPLAY.md](ROLEPLAY.md). People of the cities have a race, scores, Mana and Tao by the same rules.
 
 ## The named people
 
@@ -93,6 +118,8 @@ Claude's idea, 2 Jan 2027, not confirmed.
 - The lines are data: `kinds` in `registry/folk.json`.
 
 ## For developers
+
+- `folk/Being.java` is what a villager is: a saved and synced attachment on the villager, kept through undeath. `folk/client/VillagerPerson.java` draws them. Test: `family/BeingTest`, "villagers OK" in `FAMILY_ONLY=1 ./gradlew runServer -Psmoke`.
 
 - **A new job:** add it to `roles` in `folk.json`, give it clothes in `Folks.dress` and a place in `Citizens.plan`.
 - **A named person:** add them to `people` in `cast.json` with an id that never changes, and give them a place in `Citizens.plan` (`named(id, spot)`). A favour can name them by id in `roles` or `to`. `monarch` says who wears the crown; person, office and house are separate on purpose.

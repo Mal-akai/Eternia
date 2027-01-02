@@ -37,6 +37,8 @@ final class Wardrobe {
     }
     /** Set on a look: eyes shut. */
     static final int ASLEEP = 1 << 30;
+    /** Set on a look: a zombie. Green skin, dead eyes, worn and dirty clothes. */
+    static final int UNDEAD = 1 << 29;
     /** A skin by its key: a packed {@link Look}, and above it what the person was born with, see {@link Gene}. */
     static Identifier skin(long key) { return SKINS.computeIfAbsent(key, Wardrobe::sew); }
     /** The parts of a skin that shine in the dark, or null for nearly everyone. */
@@ -64,17 +66,22 @@ final class Wardrobe {
         var look = Look.of(packed);
         int[] out = new int[W * H]; glow = new int[W * H];
         Gene hair = Gene.seen(genes, Gene.Part.HAIR), eyes = Gene.seen(genes, Gene.Part.EYES), skin = Gene.seen(genes, Gene.Part.SKIN);
-        boolean pale = skin == Gene.ALBINISM;
-        int colour = pale ? 0xf8f3ea : Look.COLOURS[look.colour()], own = Look.SKINS[look.skin()];
+        boolean pale = skin == Gene.ALBINISM, dead = (packed & UNDEAD) != 0;
+        int colour = pale ? 0xf8f3ea : Look.COLOURS[look.colour()], own = Look.SKINS[look.skin()], rot = mix(own, 0x5c8a48, .7f);
         String suit = Look.SUITS[look.suit()];
-        put(out, "skin", pale ? 0xfff1ec : own);
-        if (skin != null) mark(out, skin, own);
+        put(out, "skin", dead ? rot : pale ? 0xfff1ec : own);
+        if (skin != null && !dead) mark(out, skin, own);
         if ((packed & ASLEEP) == 0) { put(out, "eyes", WHITE); put(out, "iris", pale ? 0xb9a8c8 : Look.EYES[look.eyes()]); if (eyes != null) stare(out, eyes, Look.EYES[Gene.otherEye(genes, look.eyes())]); }
         hair(out, "brows", colour, hair);
         hair(out, "hair_" + Look.HAIR[look.hair()], colour, hair);
         if (look.beard() > 0) hair(out, "beard_" + Look.BEARDS[look.beard()], colour, hair);
         put(out, "dye_" + suit, Look.DYES[look.dye()]); put(out, "cloth_" + suit, WHITE);
         if (look.badge() > 0) put(out, "badge_" + Look.BADGES[look.badge()], WHITE);
+        if (dead) {
+            int[] worn = LAYERS.computeIfAbsent("dye_" + suit, Wardrobe::read), cloth = LAYERS.computeIfAbsent("cloth_" + suit, Wardrobe::read);
+            for (int i = 0; i < out.length; i++) if (out[i] != 0 && (worn[i] >>> 24 >= 128 || cloth[i] >>> 24 >= 128)) out[i] = 0xff000000 | (i / W >= 16 && i % W < 64 && chance(i * 7) < 30 ? mix(rot, 0x20301a, .25f) : mix(out[i], 0x2e3524, .4f));   // holes, and dirt
+            dot(out, 9, 12, 0x1c2016, false); dot(out, 14, 12, 0x1c2016, false); dot(out, 10, 12, 0xb8322a, false); dot(out, 13, 12, 0xb8322a, false);
+        }
         return out;
     }
 
