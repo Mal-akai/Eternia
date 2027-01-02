@@ -27,6 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import eternia.power.Vfx;
 
 /** Nacreveil, the Prism Weaver. A hit engraves its direction into a crystal facet.
  * Those facets split the direction into two visible, fixed light lanes, not an area of unavoidable damage.
@@ -98,7 +99,7 @@ public final class Nacreveil extends MythicalBeast {
             Vec3 end=w.clip(new ClipContext(from,from.add(rotated.scale(full?30:22)),ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getLocation();
             if(end.distanceTo(from)>2){
                 out.add(new Ray(from,end));
-                SpellFx.spawn(w,from,SpellFx.BEAM,CYAN,.18f,full?68:32,end.subtract(from),(float)end.distanceTo(from));
+                SpellFx.spawn(w,from,SpellFx.BEAM,CYAN,.18f,full?68:32,end.subtract(from),(float)end.distanceTo(from), Vfx.Theme.LIGHT);
             }
         }
         armed=List.copyOf(out);sound(SoundEvents.AMETHYST_BLOCK_CHIME,4,.65f);
@@ -107,7 +108,7 @@ public final class Nacreveil extends MythicalBeast {
         var struck=new HashSet<UUID>();
         for(Ray r:armed){
             Vec3 end=w.clip(new ClipContext(r.from,r.to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getLocation();
-            SpellFx.spawn(w,r.from,SpellFx.BEAM,WHITE,full?1.2f:.75f,15,end.subtract(r.from),(float)end.distanceTo(r.from));
+            SpellFx.spawn(w,r.from,SpellFx.BEAM,WHITE,full?1.2f:.75f,15,end.subtract(r.from),(float)end.distanceTo(r.from), Vfx.Theme.LIGHT);
             for(var e:foes(w,34))if(gap(e.getBoundingBox(),r.from,end)<(full?1.2:.7)&&struck.add(e.getUUID())){
                 if(burn(w,e,full?2.5f:1.05f))fling(e,r.from,.6,.2);
             }
@@ -128,7 +129,7 @@ public final class Nacreveil extends MythicalBeast {
             halt();if(foe!=null&&moveTicks<8)face(foe.position(),5);
             switch(now()){
                 case BITE->{if(moveTicks==16){sound(SoundEvents.RAVAGER_ATTACK,3,.6f);hitAround(w,position().add(Vec3.directionFromRotation(0,getYRot()).scale(5)).add(0,2,0),3.5,1f,1.2);}}
-                case PINCER->{if(moveTicks==22){quakeDust(w,7);SpellFx.spawn(w,position(),SpellFx.RING,CYAN,8,18,null,0);for(var e:foes(w,8))if(e.onGround()&&burn(w,e,1.1f))fling(e,position(),.9,.4);}}
+                case PINCER->{if(moveTicks==22){quakeDust(w,7);SpellFx.spawn(w,position(),SpellFx.RING,CYAN,8,18,null,0, Vfx.Theme.LIGHT);for(var e:foes(w,8))if(e.onGround()&&burn(w,e,1.1f))fling(e,position(),.9,.4);}}
                 case PRISM->{if(moveTicks==6&&foe!=null)arm(w,false,foe.position());if(moveTicks==38)release(w,false);}
                 case KALEIDOSCOPE->{if(moveTicks==6&&foe!=null){arm(w,true,foe.position());announce(w,"Kaleidoscope",ChatFormatting.AQUA,"Shelter or stand between the beams",ChatFormatting.WHITE);}if(moveTicks==74)release(w,true);}
                 default->{}

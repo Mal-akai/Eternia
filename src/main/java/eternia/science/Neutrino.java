@@ -16,6 +16,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * The Neutrino Bomb. Splitting atoms gives a twentieth of its energy to neutrinos, which fly through whole planets. They

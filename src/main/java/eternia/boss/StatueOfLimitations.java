@@ -14,6 +14,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** The marble judge from some city's square. What no other beast does: he takes your blows down in a file, and they only count if somebody stamps it in time. */
 public final class StatueOfLimitations extends Boss {
@@ -61,7 +62,7 @@ public final class StatueOfLimitations extends Boss {
         if (k == UP) { seal = prop(w, HighBosses.SEAL, from); dust(w, from, 16, .8); playSound(SoundEvents.ANVIL_PLACE, 2, 1.4f); } if (k < UP) return;
         if (seal == null || seal.isRemoved()) { begin(NONE); return; }
         gauge(blows < NEEDS ? "Hit him " + (NEEDS - blows) + " more times" : "Stamp the file! Hit the golden seal", 1 - (k - UP) / (double) (LIMIT - UP), blows < NEEDS ? BossEvent.BossBarColor.WHITE : BossEvent.BossBarColor.YELLOW);
-        if (k % 10 == 0) SpellFx.spawn(w, seal.position().add(0, .1, 0), SpellFx.RING, GOLD, 1.5f, 10, null, 0);
+        if (k % 10 == 0) SpellFx.spawn(w, seal.position().add(0, .1, 0), SpellFx.RING, GOLD, 1.5f, 10, null, 0, Vfx.Theme.LIGHT);
         // He stands on his plinth and lets his gavel speak: a ring to jump, then a bolt of marble for whoever is far.
         int s = (k - UP) % 52; if (k > LIMIT - 20) s = -1; if (s == 30) { knock(w, ahead(2)); ring(position(), .44, 13, .8, ParticleTypes.CLOUD); }
         if (s == 50) for (LivingEntity e : foes(w, 20)) { Vec3 q = new Vec3(e.getX(), floor(w, e.position()), e.getZ()); lob(w, q, 2, 24, 1, ParticleTypes.WHITE_ASH, x -> dust(w, x, 14, 1)); }
@@ -75,7 +76,7 @@ public final class StatueOfLimitations extends Boss {
     /** Not before there is something to stamp. */
     @Override protected boolean touched(ServerLevel w, Prop p, LivingEntity by) { if (p != seal || blows >= NEEDS) return false; w.playSound(null, p.blockPosition(), SoundEvents.VILLAGER_NO, getSoundSource(), 1.5f, .6f); return true; }
     @Override protected void smashed(ServerLevel w, Prop p, LivingEntity by) {
-        if (p != seal) return; seal = null; float due = Math.min(file * PAYS, getMaxHealth() * MOST); Vec3 d = position().add(0, 3, 0).subtract(p.position()); SpellFx.spawn(w, p.position().add(0, .6, 0), SpellFx.BEAM, GOLD, .6f, 14, d.normalize(), (float) d.length());
+        if (p != seal) return; seal = null; float due = Math.min(file * PAYS, getMaxHealth() * MOST); Vec3 d = position().add(0, 3, 0).subtract(p.position()); SpellFx.spawn(w, p.position().add(0, .6, 0), SpellFx.BEAM, GOLD, .6f, 14, d.normalize(), (float) d.length(), Vfx.Theme.LIGHT);
         playSound(SoundEvents.ANVIL_LAND, 4, .5f); playSound(SoundEvents.STONE_BREAK, 4, .5f); dust(w, position(), 60, 2); w.sendParticles(ParticleTypes.CRIT, getX(), getY() + 3, getZ(), 60, 1, 1.4, 1, .3);
         gone(); setHealth(Math.max(1, getHealth() - due)); clock = tickCount + NEXT; stun(108);
     }

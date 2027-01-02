@@ -21,6 +21,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Proteus, the old man of the sea, and the last boss of water and ice. What no other beast does: he is several beasts. A
@@ -63,13 +64,13 @@ final class Proteus extends Elder {
             if (k < 14) { halt(); if (t != null) face(t.position(), 20); return; } if (k == 14) { halt(); run.clear(); heading = look(); line(w, position(), heading, 16, 8); playSound(SoundEvents.RAVAGER_ROAR, 2, .9f); }
             if (k >= 22 && k < 32) { if (cliff(w, position().add(heading.scale(3)))) { halt(); return; } rush(heading, 1.15); ram(w, run, 1.5, .9); w.sendParticles(ParticleTypes.SPLASH, getX(), getY() + .6, getZ(), 24, 1, .4, 1, .2); if (k == 22) playSound(SoundEvents.PLAYER_SPLASH_HIGH_SPEED, 2, .9f); } else halt();
         } else if (m == EEL) {
-            if (k < 16 && t != null) face(t.position(), 11); if (k >= 10 && k < 28 && k % 6 == 4) for (LivingEntity e : foes(w, 24)) { Vec3 q = e.position(); mark(w, q, 1.9, 12); later(12, () -> { Vec3 a = position().add(0, 3.6, 0), b = q.add(0, .6, 0); SpellFx.spawn(w, a, SpellFx.ARC, 0xffe860, .6f, 9, b.subtract(a).normalize(), (float) a.distanceTo(b)); for (LivingEntity f : foes(w, 30)) if (f.position().distanceTo(q) < 2) harm(w, f, .8, Element.LIGHTNING); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y + .4, q.z, 40, .7, .3, .7, .3); w.playSound(null, BlockPos.containing(q), SoundEvents.TRIDENT_THUNDER.value(), getSoundSource(), .5f, 1.8f); }); }
+            if (k < 16 && t != null) face(t.position(), 11); if (k >= 10 && k < 28 && k % 6 == 4) for (LivingEntity e : foes(w, 24)) { Vec3 q = e.position(); mark(w, q, 1.9, 12); later(12, () -> { Vec3 a = position().add(0, 3.6, 0), b = q.add(0, .6, 0); SpellFx.spawn(w, a, SpellFx.ARC, 0xffe860, .6f, 9, b.subtract(a).normalize(), (float) a.distanceTo(b), Vfx.Theme.LIGHTNING); for (LivingEntity f : foes(w, 30)) if (f.position().distanceTo(q) < 2) harm(w, f, .8, Element.LIGHTNING); w.sendParticles(ParticleTypes.ELECTRIC_SPARK, q.x, q.y + .4, q.z, 40, .7, .3, .7, .3); w.playSound(null, BlockPos.containing(q), SoundEvents.TRIDENT_THUNDER.value(), getSoundSource(), .5f, 1.8f); }); }
         }
     }
     private Vec3 claw(int side) { Vec3 d = look(), s = new Vec3(d.z, 0, -d.x); return position().add(d.scale(3.4)).add(s.scale(side * .9)); }
     /** Somebody struck him while he was changing. */
     void grab(ServerLevel w) {
-        if (caught) return; caught = true; held++; playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 3, .7f + held * .3f); SpellFx.spawn(w, position().add(0, 2.4, 0), SpellFx.FLASH, 0x90fff8, 3, 8, null, 0);
+        if (caught) return; caught = true; held++; playSound(SoundEvents.NOTE_BLOCK_BELL.value(), 3, .7f + held * .3f); SpellFx.spawn(w, position().add(0, 2.4, 0), SpellFx.FLASH, 0x90fff8, 3, 8, null, 0, Vfx.Theme.SOUND);
         if (held >= HOLDS) { held = 0; later(1, () -> { form(w, 0); stun(furious() ? 140 : 170); playSound(SoundEvents.ELDER_GUARDIAN_HURT_LAND, 3, .5f); }); }
     }
     @Override protected void ended(ServerLevel w, Move m) {

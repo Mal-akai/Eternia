@@ -17,6 +17,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A golem with a horseshoe for a head. What no other beast does: everybody in the fight has a pole. He draws in and is open to those
@@ -69,7 +70,7 @@ public final class Magnet extends Boss {
         } else if (m == SCRAP) {
             if (t != null) face(t.position(), 10); if (k >= 13 && k <= 25 && k % 4 == 1 && t != null) { Vec3 at = k == 13 ? t.position() : t.position().add(scatter(3.4)); lob(w, new Vec3(at.x, floor(w, at), at.z), 1.7, 14, 1, ParticleTypes.CRIT, null); playSound(SoundEvents.TRIDENT_THROW.value(), 2, .6f); }
         } else if (m == FLIP) {
-            if (k == 12) { plus = !plus; playSound(SoundEvents.LEVER_CLICK, 3, .5f); playSound(SoundEvents.BEACON_POWER_SELECT, 2, plus ? 1.4f : .8f); SpellFx.spawn(w, position().add(0, .2, 0), SpellFx.RING, plus ? 0xff5838 : 0x38a0ff, 6, 12, null, 0); }
+            if (k == 12) { plus = !plus; playSound(SoundEvents.LEVER_CLICK, 3, .5f); playSound(SoundEvents.BEACON_POWER_SELECT, 2, plus ? 1.4f : .8f); SpellFx.spawn(w, position().add(0, .2, 0), SpellFx.RING, plus ? 0xff5838 : 0x38a0ff, 6, 12, null, 0, Vfx.Theme.LIGHTNING); }
         } else if (m == ATTRACT) {                                    // opposites attract. So does he
             if (k == 2) { mark(w, position(), 4.2, 42); playSound(SoundEvents.BEACON_ACTIVATE, 3, .6f); for (LivingEntity e : foes(w, 20)) if (e instanceof ServerPlayer p) DeepGear.tell(p, same(p) ? "Same pole: **he can't pull you**" : "**He pulls you in!** Hit a switch or run"); }
             if (k >= 10 && k <= 40) for (LivingEntity e : foes(w, 18)) { Vec3 d = position().subtract(e.position()).multiply(1, 0, 1); double far = d.length(); if (far > 16 || far < .1) continue; if (!same(e)) { if (far > 2) shove(e, d.normalize().scale(e.onGround() ? .13 : .055)); } else if (far < 6) shove(e, d.normalize().scale(-.09)); if (k % 3 == 0) w.sendParticles(ParticleTypes.ELECTRIC_SPARK, e.getX(), e.getY() + 1, e.getZ(), 3, .3, .4, .3, .05); }

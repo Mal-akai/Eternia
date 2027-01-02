@@ -28,6 +28,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Aurelith, the Living Hoard: a dragon that swallowed so much energy that it began to grow out of its back. Gold is the
@@ -49,7 +50,7 @@ public final class Aurelith extends MythicalBeast {
     }
     static final int GOLD = 0xffc93c, VIOLET = 0xb070ff;
     /** The woven surface that light effects wear. */
-    private static final int LIGHT = eternia.power.Vfx.Theme.LIGHT.ordinal();
+    private static final int LIGHT = Vfx.Theme.LIGHT.ordinal();
     /** Seconds from the start of Overdraft to the blast, how far it reaches, and how much of it solid cover lets through. */
     static final int FUSE = 100; static final double BLAST = 26; static final float COVERED = .2f;
     /** Crack points that bankrupt it: about 20 solid blows for one player, and half as many again for each ally. */
@@ -181,14 +182,14 @@ public final class Aurelith extends MythicalBeast {
         switch (now()) {
             case BITE -> { if (k < 9 && t != null) face(t.position(), 4); if (k == 14) { sound(SoundEvents.RAVAGER_ATTACK, 3, .6f); hitAround(w, position().add(look.scale(10)).add(0, 3, 0), 3.8, 1f, .8); } }
             case CLAW -> { if (k < 9 && t != null) face(t.position(), 4); if (k == 14) { sound(SoundEvents.PLAYER_ATTACK_SWEEP, 3, .5f); hitAround(w, position().add(look.scale(6)).add(0, 1.5, 0), 5, .8f, 1.4);
-                SpellFx.spawn(w, position().add(look.scale(5)).add(0, 1.4, 0), SpellFx.SLASH_FAN, GOLD, 5, 10, look, 5); } }
+                SpellFx.spawn(w, position().add(look.scale(5)).add(0, 1.4, 0), SpellFx.SLASH_FAN, GOLD, 5, 10, look, 5, Vfx.Theme.LIGHT); } }
             case TAIL -> { if (k == 18) { sound(SoundEvents.PLAYER_ATTACK_SWEEP, 3, .4f); hitAround(w, position().subtract(look.scale(9)).add(0, 1.5, 0), 7.5, .9f, 2); } }
             case SLAM -> { if (k < 16 && t != null) face(t.position(), 3); if (k == 27) quake(w, position().add(look.scale(3)), 11, 1.1f); }
             case LANDING -> { if (k == 2) quake(w, position(), 10, 1f); }
             case DEPOSIT -> { if (k == 16) { sound(SoundEvents.AMETHYST_BLOCK_CHIME, 4, .5f); invest(w, 3); } }
             case WITHDRAW -> { if (k == 16) withdraw(w); }
             case MARGIN_CALL -> {
-                if (k == 14) { sound(SoundEvents.ENDER_DRAGON_GROWL, 5, .6f); SpellFx.spawn(w, position().add(0, .2, 0), SpellFx.VORTEX, VIOLET, 22, 34, null, 0); }
+                if (k == 14) { sound(SoundEvents.ENDER_DRAGON_GROWL, 5, .6f); SpellFx.spawn(w, position().add(0, .2, 0), SpellFx.VORTEX, VIOLET, 22, 34, null, 0, Vfx.Theme.GRAVITY); }
                 if (k >= 16 && k <= 46) for (LivingEntity e : foes(w, 28)) {
                     Vec3 in = position().add(look.scale(6)).subtract(e.position()); if (in.length() < 4) continue;
                     Vec3 pull = in.normalize().scale(.13); e.push(pull.x, e.onGround() ? .05 : pull.y * .3, pull.z); shove(e);
@@ -199,10 +200,10 @@ public final class Aurelith extends MythicalBeast {
             case OVERDRAFT -> overdraft(w, k);
             case EMERGE -> {
                 if (k % 4 == 0 && k < 34) { quakeDust(w, 5 + k * .12); sound(SoundEvents.WARDEN_EMERGE, 2, .6f); }
-                if (k == 30) { sound(SoundEvents.ENDER_DRAGON_GROWL, 8, .5f); SpellFx.spawn(w, position(), SpellFx.RING, GOLD, 22, 24, null, 0); shake(w, 48, 3, GOLD); announce(w, "AURELITH", ChatFormatting.GOLD, "The Living Hoard", ChatFormatting.LIGHT_PURPLE); }
+                if (k == 30) { sound(SoundEvents.ENDER_DRAGON_GROWL, 8, .5f); SpellFx.spawn(w, position(), SpellFx.RING, GOLD, 22, 24, null, 0, Vfx.Theme.LIGHT); shake(w, 48, 3, GOLD); announce(w, "AURELITH", ChatFormatting.GOLD, "The Living Hoard", ChatFormatting.LIGHT_PURPLE); }
             }
             case ROAR -> {
-                if (k == 16) { sound(SoundEvents.ENDER_DRAGON_GROWL, 6, .6f); SpellFx.spawn(w, position(), SpellFx.RING, VIOLET, 18, 20, null, 0); }
+                if (k == 16) { sound(SoundEvents.ENDER_DRAGON_GROWL, 6, .6f); SpellFx.spawn(w, position(), SpellFx.RING, VIOLET, 18, 20, null, 0, Vfx.Theme.GRAVITY); }
                 if (k == 40) lift();
             }
             default -> { }
@@ -223,8 +224,8 @@ public final class Aurelith extends MythicalBeast {
         Vec3 end = w.clip(new ClipContext(from, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getLocation();
         if (k % 2 == 0) {
             float len = (float) end.distanceTo(from);
-            SpellFx.spawn(w, from, SpellFx.BEAM, GOLD, 1.7f, 5, dir, len);
-            SpellFx.spawn(w, from, SpellFx.BEAM, 0xfff0b0, .8f, 5, dir, len);
+            SpellFx.spawn(w, from, SpellFx.BEAM, GOLD, 1.7f, 5, dir, len, Vfx.Theme.LIGHT);
+            SpellFx.spawn(w, from, SpellFx.BEAM, 0xfff0b0, .8f, 5, dir, len, Vfx.Theme.LIGHT);
             w.sendParticles(ParticleTypes.WAX_ON, end.x, end.y, end.z, 6, .6, .4, .6, 3);
         }
         if (k % 10 == 2) sound(SoundEvents.FIRECHARGE_USE, 3, .5f);
@@ -239,7 +240,7 @@ public final class Aurelith extends MythicalBeast {
         for (LivingEntity e : foes(w, 40)) for (int i = 0; i < each && room-- > 0; i++) {
             double a = random.nextDouble() * Math.PI * 2, r = i == 0 ? 0 : 3 + random.nextDouble() * 5;
             Vec3 at = ground(w, e.position().add(Math.cos(a) * r, 1, Math.sin(a) * r));
-            SpellFx.spawn(w, at, SpellFx.CIRCLE, GOLD, 2f, 24, null, 0);
+            SpellFx.spawn(w, at, SpellFx.CIRCLE, GOLD, 2f, 24, null, 0, Vfx.Theme.LIGHT);
             plantings.add(new Planting(at, tickCount + 22 + i * 3));
         }
     }
@@ -256,19 +257,19 @@ public final class Aurelith extends MythicalBeast {
         sound(SoundEvents.BEACON_ACTIVATE, 5, .7f);
         for (Deposit d : deposits(w)) {
             Vec3 from = d.position().add(0, 1, 0), to = heart();
-            SpellFx.spawn(w, from, SpellFx.BEAM, GOLD, .55f, 14, to.subtract(from), (float) to.distanceTo(from));
+            SpellFx.spawn(w, from, SpellFx.BEAM, GOLD, .55f, 14, to.subtract(from), (float) to.distanceTo(from), Vfx.Theme.LIGHT);
             for (LivingEntity e : foes(w, 56)) if (gap(e.getBoundingBox(), from, to) < .8) burn(w, e, .5f);
             d.shatter(w);
             setEnergy(energy() + 8); heal(getMaxHealth() * .005f);
         }
     }
     private void overdraft(ServerLevel w, int k) {
-        if (k == 1) SpellFx.spawn(w, position(), SpellFx.CIRCLE, VIOLET, (float) BLAST, FUSE, null, 0);
+        if (k == 1) SpellFx.spawn(w, position(), SpellFx.CIRCLE, VIOLET, (float) BLAST, FUSE, null, 0, Vfx.Theme.LIGHT);
         if (k % 20 == 0 && k < FUSE) { sound(SoundEvents.WARDEN_HEARTBEAT, 6, .6f + k * .008f); SpellFx.spawn(w, heart(), SpellFx.SPHERE, GOLD, 2.5f + k * .035f, 18, null, 0, LIGHT); }
         if (k != FUSE) return;
         sound(SoundEvents.GENERIC_EXPLODE.value(), 10, .5f); sound(SoundEvents.TRIDENT_THUNDER.value(), 10, .6f);
-        SpellFx.spawn(w, heart(), SpellFx.DOME, GOLD, (float) BLAST, 26, null, 0, LIGHT); SpellFx.spawn(w, position(), SpellFx.RING, VIOLET, (float) BLAST * 1.3f, 26, null, 0);
-        SpellFx.spawn(w, position(), SpellFx.PILLAR, GOLD, 5, 30, null, 70); SpellFx.spawn(w, heart(), SpellFx.FLASH, GOLD, 9, 16, null, 0);
+        SpellFx.spawn(w, heart(), SpellFx.DOME, GOLD, (float) BLAST, 26, null, 0, LIGHT); SpellFx.spawn(w, position(), SpellFx.RING, VIOLET, (float) BLAST * 1.3f, 26, null, 0, Vfx.Theme.GRAVITY);
+        SpellFx.spawn(w, position(), SpellFx.PILLAR, GOLD, 5, 30, null, 70, Vfx.Theme.LIGHT); SpellFx.spawn(w, heart(), SpellFx.FLASH, GOLD, 9, 16, null, 0, Vfx.Theme.LIGHT);
         shake(w, 64, 3, GOLD);
         for (LivingEntity e : foes(w, BLAST)) {
             boolean open = seen(w, e);
@@ -299,7 +300,7 @@ public final class Aurelith extends MythicalBeast {
         begin(Move.BANKRUPT);
         setHealth(Math.max(1, getHealth() - getMaxHealth() * .05f));
         sound(SoundEvents.GLASS_BREAK, 8, .4f); sound(SoundEvents.ENDER_DRAGON_HURT, 6, .5f);
-        SpellFx.spawn(w, heart(), SpellFx.FLASH, VIOLET, 6, 14, null, 0); shake(w, 40, 2, VIOLET);
+        SpellFx.spawn(w, heart(), SpellFx.FLASH, VIOLET, 6, 14, null, 0, Vfx.Theme.GRAVITY); shake(w, 40, 2, VIOLET);
         spawnAtLocation(w, new ItemStack(Mythical.SPARE_CHANGE.get(), 1 + random.nextInt(3)));
     }
 
@@ -331,7 +332,7 @@ public final class Aurelith extends MythicalBeast {
     // ---- blows ------------------------------------------------------------------------------------------------
     private void quake(ServerLevel w, Vec3 at, double r, float times) {
         sound(SoundEvents.GENERIC_EXPLODE.value(), 5, .6f); quakeDust(w, r * .7);
-        SpellFx.spawn(w, at, SpellFx.RING, GOLD, (float) r, 14, null, 0); SpellFx.spawn(w, at, SpellFx.FRACTURE, GOLD, (float) r * .8f, 26, null, 0); shake(w, 20, 2, GOLD);
+        SpellFx.spawn(w, at, SpellFx.RING, GOLD, (float) r, 14, null, 0, Vfx.Theme.LIGHT); SpellFx.spawn(w, at, SpellFx.FRACTURE, GOLD, (float) r * .8f, 26, null, 0, Vfx.Theme.EARTH); shake(w, 20, 2, GOLD);
         for (LivingEntity e : foes(w, r + 4)) if (e.position().distanceTo(at) < r && e.getY() < at.y + 3) {   // jump or fly over it
             if (e.hurtServer(w, damageSources().mobAttack(this), (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * times))) fling(e, at, .9, .75);
         }
@@ -341,8 +342,8 @@ public final class Aurelith extends MythicalBeast {
         setNoGravity(false); deathTime++;
         if (!(level() instanceof ServerLevel w)) return;
         if (deathTime == 1) { plantings.clear(); deposits(w).forEach(d -> d.shatter(w)); sound(SoundEvents.ENDER_DRAGON_DEATH, 6, .7f); }
-        if (deathTime % 9 == 0 && deathTime < 60) SpellFx.spawn(w, heart(), SpellFx.FLASH, deathTime % 2 == 0 ? GOLD : VIOLET, 2 + deathTime * .07f, 10, null, 0);
-        if (deathTime == 62) { SpellFx.spawn(w, position(), SpellFx.PILLAR, GOLD, 4, 40, null, 90); shake(w, 64, 3, GOLD); sound(SoundEvents.GLASS_BREAK, 8, .3f); }
+        if (deathTime % 9 == 0 && deathTime < 60) SpellFx.spawn(w, heart(), SpellFx.FLASH, deathTime % 2 == 0 ? GOLD : VIOLET, 2 + deathTime * .07f, 10, null, 0, Vfx.Theme.LIGHT);
+        if (deathTime == 62) { SpellFx.spawn(w, position(), SpellFx.PILLAR, GOLD, 4, 40, null, 90, Vfx.Theme.LIGHT); shake(w, 64, 3, GOLD); sound(SoundEvents.GLASS_BREAK, 8, .3f); }
         if (deathTime >= 130 && !isRemoved()) { w.sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 2, getZ(), 200, 4, 1.5, 4, 5); remove(RemovalReason.KILLED); }
     }
     @Override protected SoundEvent getAmbientSound() { return SoundEvents.ENDER_DRAGON_AMBIENT; }

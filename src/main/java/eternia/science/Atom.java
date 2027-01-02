@@ -33,6 +33,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * Splitting atoms: the reactor, the bomb and the fallout of both. Decay runs 60 times as fast as in our world, so an hour
@@ -378,7 +379,7 @@ final class Atom extends SavedData {
     static void blow(ServerLevel l, BlockPos at) {
         var c = Vec3.atCenterOf(at);
         l.playSound(null, at, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 20, .4f);
-        eternia.vfx.SpellFx.spawn(l, c, eternia.vfx.SpellFx.SPHERE, 0xfff6d8, 34, 16, null, 0);
+        eternia.vfx.SpellFx.spawn(l, c, eternia.vfx.SpellFx.SPHERE, 0xfff6d8, 34, 16, null, 0, Vfx.Theme.LIGHT);
         for (var p : l.players()) if (p.distanceToSqr(c) < 400 * 400) {
             l.sendParticles(p, ParticleTypes.EXPLOSION_EMITTER, true, true, c.x, c.y + 6, c.z, 30, 10, 6, 10, 0);
         }

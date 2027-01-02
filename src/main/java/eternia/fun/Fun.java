@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -196,12 +195,10 @@ public final class Fun {
 
     // ---- shared show ------------------------------------------------------------------------------------------------
 
-    private static final Block[] PAPER = {Blocks.CONCRETE.red(), Blocks.CONCRETE.yellow(), Blocks.CONCRETE.blue(), Blocks.CONCRETE.lime(), Blocks.CONCRETE.purple(), Blocks.CONCRETE.white()};
 
     /** Coloured scraps that fly up and rain down. */
     public static void confetti(ServerLevel l, Vec3 at, int scraps) {
-        for (Block b : PAPER) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, b.defaultBlockState()), at.x, at.y, at.z, scraps / PAPER.length + 1, .3, .3, .3, .35);
-        l.sendParticles(ParticleTypes.FIREWORK, at.x, at.y, at.z, scraps / 5, .1, .1, .1, .18);
+        eternia.vfx.SpellFx.spawn(l, at, eternia.vfx.SpellFx.PARTY, 0xffe9b0, scraps >= 100 ? 2.4f : scraps >= 40 ? 1.7f : 1.1f, scraps >= 100 ? 90 : 60, null, scraps, eternia.power.Vfx.Theme.LIGHT);
     }
 
     static List<ItemStack> loot(ServerLevel l, ServerPlayer p, String path) {

@@ -19,6 +19,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A candle who writes poems and reads them out. What no other beast does: you have to step into what he leaves on the floor. A coat of
@@ -63,7 +64,7 @@ public final class WaxPoetic extends Boss {
             if (t != null && k < FIRE) face(t.position(), 5); if (k == 2) { List<LivingEntity> all = foes(w, 24); for (LivingEntity e : all) if (!coated(e)) pour(w, e.position(), 2.2, 2); playSound(SoundEvents.BOOK_PAGE_TURN, 3, .6f); for (LivingEntity e : all) if (e instanceof ServerPlayer p && !coated(p)) DeepGear.tell(p, "**Step into the wax!**"); }
             if (k > 6 && k < FIRE && k % 4 == 0) { w.sendParticles(ParticleTypes.FLAME, getX(), getY() + 5, getZ(), 6 + k / 3, .3 + k * .01, .3, .3 + k * .01, .02); playSound(SoundEvents.FIRE_AMBIENT, 2, .6f + k * .02f); }
             if (k == FIRE) {
-                boolean all = true, any = false; playSound(SoundEvents.BLAZE_SHOOT, 3, .5f); playSound(SoundEvents.DRAGON_FIREBALL_EXPLODE, 2, .9f); SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.RING, 0xffa030, 16, 14, null, 0); w.sendParticles(ParticleTypes.FLAME, getX(), getY() + 1, getZ(), 220, 5, .5, 5, .25); shake(w, 2, 0xffb050);
+                boolean all = true, any = false; playSound(SoundEvents.BLAZE_SHOOT, 3, .5f); playSound(SoundEvents.DRAGON_FIREBALL_EXPLODE, 2, .9f); SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.RING, 0xffa030, 16, 14, null, 0, Vfx.Theme.FIRE); w.sendParticles(ParticleTypes.FLAME, getX(), getY() + 1, getZ(), 220, 5, .5, 5, .25); shake(w, 2, 0xffb050);
                 for (LivingEntity e : foes(w, 22)) { if (e.distanceTo(this) > 22) continue; any = true; if (coated(e)) { coats.remove(e.getUUID()); e.removeEffect(MobEffects.SLOWNESS); w.sendParticles(ParticleTypes.CLOUD, e.getX(), e.getY() + 1, e.getZ(), 16, .3, .5, .3, .05); w.playSound(null, e.blockPosition(), SoundEvents.FIRE_EXTINGUISH, getSoundSource(), 1.5f, 1); } else { all = false; if (harm(w, e, 2.3, Element.FIRE)) e.igniteForSeconds(2); } }
                 if (any && all) later(6, () -> { playSound(SoundEvents.CANDLE_EXTINGUISH, 3, .6f); w.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 4.6, getZ(), 40, .3, .4, .3, .03); stun(130); });
             }

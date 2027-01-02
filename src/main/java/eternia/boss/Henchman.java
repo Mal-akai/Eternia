@@ -54,6 +54,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import eternia.power.Vfx;
 
 /**
  * The staff of the bosses: small guards that roam where a boss lives and say on their name tag whom they work for. There are
@@ -185,9 +186,9 @@ public final class Henchman extends Monster implements Animated {
                 if (k == 33 && !hit) fall();
             }
             case PAPARAZZO -> {                     // whoever looks into the lens when it flashes sees nothing for a while. Look away, and the film is wasted
-                if (t != null) face(t.position(), 20); if (k < 30 && k % 5 == 0) playSound(SoundEvents.NOTE_BLOCK_HAT.value(), 1, .8f + k * .035f); if (k == 4) SpellFx.spawn(w, lens(), SpellFx.FLASH, kind.color, .5f, 24, null, 0);
+                if (t != null) face(t.position(), 20); if (k < 30 && k % 5 == 0) playSound(SoundEvents.NOTE_BLOCK_HAT.value(), 1, .8f + k * .035f); if (k == 4) SpellFx.spawn(w, lens(), SpellFx.FLASH, kind.color, .5f, 24, null, 0, Vfx.Theme.LIGHT);
                 if (k == 30) {
-                    SpellFx.spawn(w, lens(), SpellFx.FLASH, 0xffffff, 3.2f, 8, null, 0); playSound(SoundEvents.FIREWORK_ROCKET_BLAST, 1.4f, 1.6f);
+                    SpellFx.spawn(w, lens(), SpellFx.FLASH, 0xffffff, 3.2f, 8, null, 0, Vfx.Theme.LIGHT); playSound(SoundEvents.FIREWORK_ROCKET_BLAST, 1.4f, 1.6f);
                     for (LivingEntity e : foes(w, 12)) if (hasLineOfSight(e) && (!(e instanceof Player) || e.getLookAngle().dot(lens().subtract(e.getEyePosition()).normalize()) > .45)) { hit = true; harm(w, e, 1, Element.LIGHT); e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 50)); }
                 }
                 if (k == 34 && !hit) fall();
@@ -244,8 +245,8 @@ public final class Henchman extends Monster implements Animated {
     private boolean harm(ServerLevel w, LivingEntity e, double times, Element element) { var s = damageSources().indirectMagic(this, this); Hit.of(s).element(element); return e.hurtServer(w, s, (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * times)); }
     private void pull(LivingEntity e) { Vec3 to = position().subtract(e.position()); shove(e, to.multiply(1, 0, 1).scale(.2).add(0, .3, 0)); }
     private static void shove(LivingEntity e, Vec3 by) { e.push(by.x, by.y, by.z); e.needsSync = true; if (e instanceof ServerPlayer p) p.connection.send(new ClientboundSetEntityMotionPacket(p)); }
-    private void mark(ServerLevel w, Vec3 at, double r, int lead) { SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.CIRCLE, kind.color, (float) r, lead, null, 0); }
-    private void line(ServerLevel w, Vec3 dir, double length, int lead) { SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.BEAM, kind.color, .25f, lead, dir, (float) length); }
+    private void mark(ServerLevel w, Vec3 at, double r, int lead) { SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.ZONE, kind.color, (float) r, lead, null, 0, Vfx.Theme.PHYSICAL); }
+    private void line(ServerLevel w, Vec3 dir, double length, int lead) { SpellFx.spawn(w, position().add(0, .3, 0), SpellFx.PATH, kind.color, .25f, lead, dir, (float) length, Vfx.Theme.PHYSICAL); }
     private static void dust(ServerLevel w, Vec3 at, int n, double r) { var under = w.getBlockState(BlockPos.containing(at.x, at.y - .5, at.z)); if (!under.isAir()) w.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, under), at.x, at.y + .2, at.z, n, r, .2, r, .1); }
 
     // ---- where they roam --------------------------------------------------------------------------------------

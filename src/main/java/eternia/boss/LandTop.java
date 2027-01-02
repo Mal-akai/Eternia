@@ -24,6 +24,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.Tags;
+import eternia.power.Vfx;
 /** The last five bosses of the land, and the hardest: gardens, flower woods, deserts, roads by night and the high badlands. */
 final class LandTop {
     private LandTop() {}
@@ -113,7 +114,7 @@ final class LandTop {
                 "on **wooded and eroded badlands, high savannas and snowy slopes**. Calm until you hit him.", "**Top Marks**. Roar like he does.", "High badlands, high savannas and snowy slopes");
         b.special("top_marks", "With distinction. And teeth.", List.of("Use: a roar. " + n(b.gear(20)) + " damage to foes within 12 blocks, who are", "thrown back. You take 40% less for 6 seconds. Every 25 seconds."), 500, (p, w, s) -> {
             for (LivingEntity e : foes(p, 12)) if (harm(p, e, (float) b.gear(20), Element.EARTH) && !Bosses.is(e)) Boss.shove(e, e.position().subtract(p.position()).multiply(1, 0, 1).normalize().scale(1.1).add(0, .5, 0));
-            give(p, MobEffects.RESISTANCE, 120, 1); SpellFx.spawn(w, p.position().add(0, 1, 0), SpellFx.FLASH, 0xffa050, 5, 10, null, 0); for (int i = 0; i < 24; i++) { double a = i * Math.PI / 12; w.sendParticles(ParticleTypes.LAVA, p.getX() + Math.cos(a) * 4, p.getY() + .4, p.getZ() + Math.sin(a) * 4, 2, .2, .1, .2, 0); } sound(w, p, SoundEvents.ENDER_DRAGON_GROWL, 1.6f, .8f); return true;
+            give(p, MobEffects.RESISTANCE, 120, 1); SpellFx.spawn(w, p.position().add(0, 1, 0), SpellFx.FLASH, 0xffa050, 5, 10, null, 0, Vfx.Theme.FIRE); for (int i = 0; i < 24; i++) { double a = i * Math.PI / 12; w.sendParticles(ParticleTypes.LAVA, p.getX() + Math.cos(a) * 4, p.getY() + .4, p.getZ() + Math.sin(a) * 4, 2, .2, .1, .2, 0); } sound(w, p, SoundEvents.ENDER_DRAGON_GROWL, 1.6f, .8f); return true;
         });
         b.material("tarrasque_plate", Rarity.RARE, "Extra credit.");
         b.material("ungraded_paper", Rarity.UNCOMMON, "Every answer is \"roar\".");

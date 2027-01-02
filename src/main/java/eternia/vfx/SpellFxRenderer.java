@@ -63,6 +63,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
         s.hidden = !scenery(s.kind) && e.distanceToSqr(net.minecraft.client.Minecraft.getInstance().gameRenderer.mainCamera().position()) > VisualSettings.distance() * VisualSettings.distance();
         if (!s.hidden && !e.felt && s.t >= Flourish.landing(s.kind)) { e.felt = true; ImpactClient.nudge(e.position(), Flourish.shake(e)); }
         s.ground = null; if (s.kind == SpellFx.MOLTEN) { if (e.ground == null) e.ground = LavaFx.survey(e); s.ground = e.ground; }
+        if (s.kind == SpellFx.PARTY || s.kind == SpellFx.GIFT) { var at = e.blockPosition(); int down = 0; while (down < 7 && e.level().getBlockState(at.below(down)).getCollisionShape(e.level(), at.below(down)).isEmpty()) down++; s.gy = (float) (at.getY() - down + 1 - e.getY()); }
         if (s.kind == SpellFx.TORNADO) {   // it wanders: where it is now, down on the ground
             var way = eternia.world.Twister.path(s.t, s.yaw);
             s.gx = (float) way.x; s.gz = (float) way.z;
@@ -127,17 +128,25 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 FxArt.ring(out, pose, FxArt.SHOCK, 0, 0, 0, FxArt.EAST, FxArt.SOUTH, s.size * ease(f) * .5f, s.size * ease(f) * 1.08f, 2, s.t * .004f, rgb, alpha);
             }
             case SpellFx.PILLAR -> {
-                float r = s.size * (1f - 0.6f * f);
-                cylinder(out, pose, FxArt.BEAM.tex(), r, s.length > 0 ? s.length : s.size * 8f, rgb, alpha, s.t);
-                cylinder(out, pose, FxArt.BEAM.tex(), r * 0.45f, s.length > 0 ? s.length : s.size * 8f, 0xffffff, alpha, -s.t);
+                float r = s.size * (1f - 0.6f * f), h = s.length > 0 ? s.length : s.size * 8f; var th = theme(s.style);
+                if (th == eternia.power.Vfx.Theme.ICE && h < 12) Glow.solid(out, pose, FxArt.ICE.tex(), (p, b) -> { for (int i = 0; i < 5; i++) { double a = i * 2.4 + s.seed; float d = i == 0 ? 0 : s.size * .45f; FxArt.crystal(b, p, (float) Math.cos(a) * d, -.1f, (float) Math.sin(a) * d, (float) Math.cos(a) * (i == 0 ? 0 : .3f), 1, (float) Math.sin(a) * (i == 0 ? 0 : .3f), s.size * (i == 0 ? .5f : .3f), h * (i == 0 ? 1 : .55f) * ease(Math.min(1, s.t / 3)), i, argb(rgb, alpha)); } });
+                else {
+                    if (th == eternia.power.Vfx.Theme.LIGHTNING) for (int i = 0; i < 3; i++) FxArt.bolt(out, pose, s, i, (FxArt.rnd(i, 42) - .5f) * r * 2, h, (FxArt.rnd(i, 43) - .5f) * r * 2, 0, 0, 0, 1.4f + r, rgb, alpha * (1 - .2f * i));
+                    column(out, pose, th, r, h, rgb, alpha, s.t);
+                }
             }
             case SpellFx.BEAM -> {
+                var th = theme(s.style); float r = s.size * (1f - 0.7f * f);
+                if (th == eternia.power.Vfx.Theme.LIGHTNING) { double yaw = Math.toRadians(s.yaw), pitch = Math.toRadians(s.pitch); float l = s.length, dx = (float) (-Math.sin(yaw) * Math.cos(pitch)) * l, dy = (float) -Math.sin(pitch) * l, dz = (float) (Math.cos(yaw) * Math.cos(pitch)) * l; for (int i = 0; i < 2; i++) FxArt.bolt(out, pose, s, i, 0, 0, 0, dx, dy, dz, 1.6f + s.size * 2, rgb, alpha); }
                 pose.rotate(Axis.YP, (float) Math.toRadians(-s.yaw));
                 pose.rotate(Axis.XP, (float) Math.toRadians(s.pitch + 90));
-                float r = s.size * (1f - 0.7f * f);
-                cylinder(out, pose, FxArt.BEAM.tex(), r, s.length, rgb, alpha, s.t);
-                cylinder(out, pose, FxArt.BEAM.tex(), r * 0.4f, s.length, 0xffffff, alpha, -s.t);
+                column(out, pose, th, r, s.length, rgb, alpha, s.t);
             }
+            case SpellFx.ZONE -> Things.zone(out, pose, s, alpha);
+            case SpellFx.PATH -> Things.path(out, pose, s, alpha);
+            case SpellFx.CORD -> Things.cord(out, pose, s);
+            case SpellFx.GIFT -> Things.gift(out, pose, s, alpha);
+            case SpellFx.PARTY -> Things.party(out, pose, s);
             case SpellFx.RAIN_SPARKLE -> {   // a big four-point anime star that twinkles and turns to face you
                 float tw = 0.7f + 0.3f * (float) Math.sin(s.t * 0.45f + s.size * 7f);
                 float r = s.size * tw * (0.4f + 0.6f * ease(Math.min(1f, s.t / 5f)));
@@ -152,9 +161,12 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
                 float h = s.length, fall = ease(Math.min(1f, s.t / 6f));
                 float tip = h * (1f - fall);
                 float r = s.size * (fall < 1f ? 1f : 1f - 0.5f * f);
+                var th = theme(s.style);
+                if (th == eternia.power.Vfx.Theme.ICE || th == eternia.power.Vfx.Theme.PHYSICAL) {   // a real spike of ice or a blade, point first; it stays in the ground
+                    float l = s.size * (th == eternia.power.Vfx.Theme.ICE ? 6 : 10); Glow.solid(out, pose, FxArt.ICE.tex(), (p, b) -> FxArt.crystal(b, p, 0, tip + l * .82f, 0, .06f, -1, .04f, s.size * (th == eternia.power.Vfx.Theme.ICE ? .9f : .5f), l, s.seed & 3, argb(rgb, alpha))); break;
+                }
                 pose.pushPose(); pose.translate(0, tip, 0);
-                cylinder(out, pose, FxArt.BEAM.tex(), r, Math.min(h - tip + 3f, h), rgb, alpha, s.t);
-                cylinder(out, pose, FxArt.BEAM.tex(), r * 0.38f, Math.min(h - tip + 3f, h), 0xffffff, alpha, -s.t);
+                column(out, pose, th, r, Math.min(h - tip + 3f, h), rgb, alpha, s.t);
                 pose.popPose();
                 float spread = fall < 1f ? 1f : 1f + 3f * ease(Math.min(1f, (s.t - 6f) / 14f));
                 pose.pushPose(); pose.translate(0, tip + 2.2f, 0); flat(out, pose, RING, 1.6f * s.size * 3f * spread, rgb, alpha); pose.popPose();
@@ -234,6 +246,18 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             default -> { }
         }
         pose.popPose();
+    }
+
+    /** A column of an element, from the foot up: rays of light, running water, rushing air, a spout of earth or smoke, or fire. */
+    static void column(SubmitNodeCollector out, PoseStack pose, eternia.power.Vfx.Theme th, float r, float h, int rgb, float a, float t) {
+        switch (th) {
+            case FIRE -> { cylinder(out, pose, FxArt.BEAM.tex(), r, h, rgb, a, t); cylinder(out, pose, FxArt.BEAM.tex(), r * .42f, h, 0xffffff, a, -t); }
+            case WATER, ACID, POISON -> { cylinder(out, pose, FxArt.FLOW.tex(), r, h, rgb, a, t * 2.5f); cylinder(out, pose, FxArt.FLOW.tex(), r * .7f, h, Glow.mix(rgb, 0xffffff, .5f), a, t * 4); }
+            case WIND, PHYSICAL, SOUND -> { cylinder(out, pose, FxArt.GALE.tex(), r, h, rgb, a, t * 5); cylinder(out, pose, FxArt.GALE.tex(), r * .6f, h, Glow.mix(rgb, 0xffffff, .5f), a, t * 8); }
+            case EARTH, DARK -> { int c = FxArt.airTone(th, rgb); cylinder(out, pose, FxArt.GRIT.tex(), r * 1.15f, h, c, a, t * 2); cylinder(out, pose, FxArt.GRIT.tex(), r * .8f, h, c, a, t * 3); }
+            case LIGHTNING -> cylinder(out, pose, FxArt.SHAFT.tex(), r * .5f, h, rgb, a * .8f, t);
+            default -> { cylinder(out, pose, FxArt.SHAFT.tex(), r, h, rgb, a * .85f, t * .4f); cylinder(out, pose, FxArt.SHAFT.tex(), r * .5f, h, Glow.mix(rgb, 0xffffff, .7f), a, -t * .3f); }
+        }
     }
 
     /** A single animated mesh; a dome of individually phased prismatic arc-streams rather than a pile of FX entities. */
@@ -340,7 +364,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             case SpellFx.ARC -> { for(int i=0;i<2;i++)FxArt.bolt(out,pose,s,i,0,0,0,dx*len,dy*len,dz*len,(1.5f+i*.8f)*Math.max(1,w*4),rgb,alpha*(1-.35f*i)); return true; }
             case SpellFx.JET -> {   // a thick rope of water or whatever it is, twisting
                 pose.pushPose();pose.rotate(Axis.YP,(float)Math.toRadians(-s.yaw));pose.rotate(Axis.XP,(float)Math.toRadians(s.pitch+90));
-                cylinder(out,pose,FxArt.BEAM.tex(),w*1.25f,head,rgb,alpha*.95f,s.t*7);cylinder(out,pose,FxArt.BEAM.tex(),w*.7f,head,Glow.mix(rgb,0xffffff,.5f),alpha*.8f,s.t*10);pose.popPose();
+                column(out,pose,th,w*1.25f,head,rgb,alpha*.95f,s.t*3);pose.popPose();
                 for(int i=0;i<2;i++)if(head>=len)FxArt.facing(out,pose,s,th==eternia.power.Vfx.Theme.WATER?FxArt.SPLASH:FxArt.air(th).sheet(),2+(int)(s.t*1.3f+i*5)%8,dx*(len-.5f*i),dy*len+.7f,dz*(len-.5f*i),1.5f,0,FxArt.airTone(th,rgb),alpha*.9f);
                 return true;
             }
@@ -406,7 +430,7 @@ public class SpellFxRenderer extends EntityRenderer<SpellFx, SpellFxRenderer.Sta
             if(t<FALL){
                 float u=Math.min(1,t/FALL),height=18f*(1-u);
                 float mx=-7*(1-u),mz=3*(1-u),mr=Math.min(1.8f,radius*.38f);
-                for(int i=0;i<3;i++){float l=mr*(5.5f-i),off=(i-1)*mr*.5f;FxArt.along(out,pose,s,FxArt.FIRE[i&1],(int)(t*2+i*11)%32,i==1,mx+.35f*mr+off,height-1.0f*mr,mz-.15f*mr,mx-.38f*l+off*.4f,height+.93f*l,mz+.16f*l,mr*(2.5f-.3f*i),rgb,alpha,alpha);}
+                if(theme(s.style)!=eternia.power.Vfx.Theme.EARTH)for(int i=0;i<3;i++){float l=mr*(5.5f-i),off=(i-1)*mr*.5f;FxArt.along(out,pose,s,FxArt.FIRE[i&1],(int)(t*2+i*11)%32,i==1,mx+.35f*mr+off,height-1.0f*mr,mz-.15f*mr,mx-.38f*l+off*.4f,height+.93f*l,mz+.16f*l,mr*(2.5f-.3f*i),rgb,alpha,alpha);}
                 Glow.solid(out, pose, FxArt.ROCK.tex(),(p,b)->{   // a glowing lump with others stuck to it
                     int c=argb(Glow.mix(FxArt.stone(rgb),rgb,.6f),alpha);FxArt.rock(b,p,mx,height,mz,mr*.85f,t*.22f,s.seed,c);
                     for(int i=0;i<7;i++){double a=i*2.4+t*.22;float y=(FxArt.rnd(i,51)-.5f)*1.3f*mr,q=(float)Math.sqrt(Math.max(.1f,mr*mr*.55f-y*y));FxArt.rock(b,p,mx+(float)Math.cos(a)*q,height+y,mz+(float)Math.sin(a)*q,mr*(.35f+.2f*FxArt.rnd(i,52)),t*.22f+i,s.seed+i*8+8,c);}

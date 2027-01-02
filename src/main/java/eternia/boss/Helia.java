@@ -13,6 +13,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** Her Radiance. What no other boss does: when she shines, only a hedge between you and her helps. Tests your cover. */
 public final class Helia extends Boss {
@@ -58,9 +59,9 @@ public final class Helia extends Boss {
             if (t != null && k < 90) face(t.position(), 4);
             if (k == 1) { seen = false; playSound(SoundEvents.BEACON_POWER_SELECT, 3, .6f); }
             if (k < 47) { if (k % 2 == 0) for (int i = 0; i < 6; i++) { Vec3 v = new Vec3(random.nextGaussian(), random.nextGaussian(), random.nextGaussian()).normalize().scale(4), at = face().add(v); w.sendParticles(ParticleTypes.END_ROD, at.x, at.y, at.z, 0, -v.x, -v.y, -v.z, .09); } return; }
-            if (k == 47) { shake(w, 2, 0xffe27a); playSound(SoundEvents.FIRECHARGE_USE, 3, .6f); eternia.vfx.SpellFx.spawn(w, face(), eternia.vfx.SpellFx.FLASH, 0xffd044, 6, 14, null, 0); }
+            if (k == 47) { shake(w, 2, 0xffe27a); playSound(SoundEvents.FIRECHARGE_USE, 3, .6f); eternia.vfx.SpellFx.spawn(w, face(), eternia.vfx.SpellFx.FLASH, 0xffd044, 6, 14, null, 0, Vfx.Theme.LIGHT); }
             if (k <= 84) { for (int i = 0; i < 10; i++) { Vec3 v = new Vec3(random.nextGaussian(), -.25 - random.nextDouble() * .3, random.nextGaussian()).normalize(); w.sendParticles(ParticleTypes.FLAME, face().x, face().y, face().z, 0, v.x, v.y, v.z, .8); }
-                if (k % 9 == 2) for (LivingEntity e : foes(w, SHINE)) { boolean safe = hidden(w, e); Vec3 to = e.position().add(0, 1, 0).subtract(face()); if (!safe) { seen = true; eternia.vfx.SpellFx.spawn(w, face(), eternia.vfx.SpellFx.BEAM, spec().color, .35f, 7, to, (float) to.length()); if (harm(w, e, .65, Element.FIRE)) e.igniteForSeconds(2); } }
+                if (k % 9 == 2) for (LivingEntity e : foes(w, SHINE)) { boolean safe = hidden(w, e); Vec3 to = e.position().add(0, 1, 0).subtract(face()); if (!safe) { seen = true; eternia.vfx.SpellFx.spawn(w, face(), eternia.vfx.SpellFx.BEAM, spec().color, .35f, 7, to, (float) to.length(), Vfx.Theme.FIRE); if (harm(w, e, .65, Element.FIRE)) e.igniteForSeconds(2); } }
                 if (k % 9 == 0) playSound(SoundEvents.BLAZE_BURN, 3, .6f); }
             if (k == 88) { for (Prop p : props(w)) { w.sendParticles(ParticleTypes.LARGE_SMOKE, p.getX(), p.getY() + 1, p.getZ(), 20, .7, .7, .7, .02); p.discard(); } if (!seen) { playSound(SoundEvents.VILLAGER_NO, 3, 1.5f); stun(100); } }
         }

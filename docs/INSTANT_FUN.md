@@ -6,7 +6,7 @@ Fun that needs **no knowledge and no trigger**. Asked for by GOD/Noxys on 29 Dec
 
 | What | What happens |
 | --- | --- |
-| **Balloon present** | Floats down in front of you with a beam of light. **Touch it, click it or hit it** and it bursts into prizes. |
+| **Balloon present** | Floats down in front of you in a small warm glow, with sparkles and paper scraps drifting round it. **Touch it, click it or hit it** and it bursts into prizes. |
 | **Goldie, the golden pig** | Runs from you, never far. **Every hit spills treasure.** The 8th hit is the jackpot. A hit is a hit, whatever the weapon. Leaves after 100 seconds. |
 
 - The first present comes after **1 minute** in the overworld. It holds a Gobbler, 3 or 4 tokens, Party Poppers and food.

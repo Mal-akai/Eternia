@@ -13,6 +13,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.LightLayer;
+import eternia.power.Vfx;
 
 /** What a full set from the first eleven bosses of dungeons, cities and storms does. PROVISIONAL BALANCE. */
 final class HighArmour {
@@ -88,7 +89,7 @@ final class HighArmour {
     static final BossArmour.Trick YANK = new BossArmour.Trick("Every 10 seconds, whoever strikes you", "by hand is yanked into the air.") {
         @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) {
             Worn t = of(p); if (t.yank - p.tickCount > 200) t.yank = 0; if (t.yank > p.tickCount || !(source.getEntity() instanceof LivingEntity foe) || source.getDirectEntity() != foe || foe == p || Bosses.is(foe)) return amount;
-            t.yank = p.tickCount + 200; foe.setDeltaMovement(0, 1, 0); foe.needsSync = true; if (foe instanceof ServerPlayer o) o.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(o)); eternia.vfx.SpellFx.spawn(w, foe.position().add(0, 10, 0), eternia.vfx.SpellFx.BEAM, 0xff8fb4, .1f, 14, new net.minecraft.world.phys.Vec3(0, -1, 0), 10); return amount;
+            t.yank = p.tickCount + 200; foe.setDeltaMovement(0, 1, 0); foe.needsSync = true; if (foe instanceof ServerPlayer o) o.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(o)); eternia.vfx.SpellFx.spawn(w, foe.position().add(0, 10, 0), eternia.vfx.SpellFx.CORD, 0xff8fb4, .1f, 14, new net.minecraft.world.phys.Vec3(0, -1, 0), 10, Vfx.Theme.PHYSICAL); return amount;
         }
     };
     static final BossArmour.Trick LUCKY = new BossArmour.Trick("15% of your full hits are lucky", "and do 60% more.") {

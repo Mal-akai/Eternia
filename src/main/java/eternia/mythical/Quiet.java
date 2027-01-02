@@ -23,6 +23,7 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import eternia.power.Vfx;
 
 /** What Pindrop leaves behind. Inside Voice: monsters do not notice you. Quiet, Please, its heart: for a while, enemies near a spot who hurt anyone are shrieked at. */
 final class Quiet {
@@ -50,7 +51,7 @@ final class Quiet {
     }
     static void please(ServerPlayer p) {
         ServerLevel w = p.level(); ROOMS.removeIf(r -> r.by == p); ROOMS.add(new Room(p, w, p.position(), w.getGameTime() + LASTS, new HashMap<>()));
-        SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.CIRCLE, Pindrop.VEIL, (float) REACH, LASTS, null, 0); SpellFx.spawn(w, p.position().add(0, .4, 0), SpellFx.RING, Pindrop.SOUL, (float) REACH, 14, null, 0);
+        SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.ZONE, Pindrop.VEIL, (float) REACH, LASTS, null, 0, Vfx.Theme.SOUND); SpellFx.spawn(w, p.position().add(0, .4, 0), SpellFx.RING, Pindrop.SOUL, (float) REACH, 14, null, 0, Vfx.Theme.SOUND);
         w.playSound(null, p.blockPosition(), SoundEvents.WARDEN_HEARTBEAT, SoundSource.PLAYERS, 1.6f, .7f);
     }
     private static void loud(ServerLevel w, LivingEntity f) {
@@ -60,7 +61,7 @@ final class Quiet {
             if (r.in != w || p.isRemoved() || now > r.until || f == p || !MythicalBeast.fair(f) || f.isAlliedTo(p) || f instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(p) || f instanceof Player o && !p.canHarmPlayer(o)
                 || f.distanceToSqr(r.at) > REACH * REACH || r.told.getOrDefault(f.getUUID(), 0L) > now) continue;
             r.told.put(f.getUUID(), now + AGAIN); Vec3 from = r.at.add(0, 3.5, 0), to = f.getBoundingBox().getCenter().subtract(from);
-            SpellFx.spawn(w, from, SpellFx.BEAM, Pindrop.SOUL, .2f, 8, to, (float) to.length()); w.playSound(null, f.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, .7f, 1.7f);
+            SpellFx.spawn(w, from, SpellFx.BEAM, Pindrop.SOUL, .2f, 8, to, (float) to.length(), Vfx.Theme.SOUND); w.playSound(null, f.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, .7f, 1.7f);
             var hit = w.damageSources().indirectMagic(p, p); Hit.of(hit).element(Element.SOUND);
             shrieking = true; try { f.hurtServer(w, hit, eternia.progress.Might.later(p, f, SHRIEK)); } finally { shrieking = false; }
         }

@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import eternia.power.Vfx;
 
 /**
  * Soul Sanctum as a pocket dimension (Noxys, 20 Dec 2026: "the White Room is The One's Soul Sanctum"; inspired by the
@@ -78,9 +79,9 @@ public final class Sanctum {
         p.addEffect(new MobEffectInstance(eternia.power.Status.SOUL_SANCTUM, DURATION, 0));
         // The look (Noxys's reference): a galaxy all around and a black mirror floor that ripples where you move.
         var mid = new net.minecraft.world.phys.Vec3(centre.getX() + 0.5, FLOOR + 1, centre.getZ() + 0.5);
-        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.SKY, 0xffffff, 110f, DURATION + 40, null, 0);
-        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.MIRROR, 0xffffff, 48f, DURATION + 40, null, 0);
-        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.RING, eternia.power.Vfx.color(eternia.power.Vfx.theme("", affinity)), RADIUS * 2f, 30, null, 0);
+        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.SKY, 0xffffff, 110f, DURATION + 40, null, 0, -1);
+        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.MIRROR, 0xffffff, 48f, DURATION + 40, null, 0, -1);
+        eternia.vfx.SpellFx.spawn(room, mid, eternia.vfx.SpellFx.RING, eternia.power.Vfx.color(eternia.power.Vfx.theme("", affinity)), RADIUS * 2f, 30, null, 0, Vfx.Theme.LIGHT);
         room.playSound(null, centre, SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.5f, 0.5f);
         Voice.SOUL.say("Your Soul Sanctum opens", "**" + (inside.size() - 1) + "** drawn in with you. Here, the rules are yours.").to(p);
         return true;
@@ -119,13 +120,13 @@ public final class Sanctum {
             if (now % 4 == 0) for (var o : s.inside()) {    // ripples spread from anything moving on the mirror
                 var e = find(room, o.id());
                 if (e == null || !e.isAlive() || e.getDeltaMovement().horizontalDistanceSqr() < 0.0015) continue;
-                eternia.vfx.SpellFx.spawn(room, new net.minecraft.world.phys.Vec3(e.getX(), FLOOR + 1.03, e.getZ()), eternia.vfx.SpellFx.RING, 0x6fb8ff, 2.6f, 22, null, 0);
+                eternia.vfx.SpellFx.spawn(room, new net.minecraft.world.phys.Vec3(e.getX(), FLOOR + 1.03, e.getZ()), eternia.vfx.SpellFx.RING, 0x6fb8ff, 2.6f, 22, null, 0, Vfx.Theme.LIGHT);
             }
             if (now % 5 == 0) {
                 var theme = eternia.power.Vfx.theme("", s.affinity());
                 for (int i = 0; i < 24; i++) {
                     double a = i * Math.PI / 12 + now * 0.02;
-                    room.sendParticles(theme == eternia.power.Vfx.Theme.PHYSICAL ? ParticleTypes.END_ROD : particle(theme),
+                    room.sendParticles(theme == Vfx.Theme.PHYSICAL ? ParticleTypes.END_ROD : particle(theme),
                         s.centre().getX() + 0.5 + Math.cos(a) * RADIUS, FLOOR + 1.2, s.centre().getZ() + 0.5 + Math.sin(a) * RADIUS, 1, 0, 0.3, 0, 0.01);
                 }
             }

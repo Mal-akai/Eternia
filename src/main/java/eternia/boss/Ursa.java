@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /**
  * A constellation who was asleep. What no other beast does: she lets stars fall, and the circle on the ground is where somebody
@@ -68,16 +69,16 @@ public final class Ursa extends Boss {
                 stars[i] = q; w.playSound(null, net.minecraft.core.BlockPos.containing(q), SoundEvents.AMETHYST_BLOCK_CHIME, getSoundSource(), 3, .8f + i * .15f);
             }
             if (stars[i] == null || k < born || k > lands) continue; Vec3 q = stars[i]; double left = (lands - k) / (double) FALL;
-            if ((k - born) % 4 == 0) SpellFx.spawn(w, q.add(0, .1, 0), SpellFx.RING, GOLD, (float) CATCH, 6, null, 0);
+            if ((k - born) % 4 == 0) SpellFx.spawn(w, q.add(0, .1, 0), SpellFx.RING, GOLD, (float) CATCH, 6, null, 0, Vfx.Theme.LIGHT);
             if (k % 2 == 0) for (int n = 0; n < 4; n++) w.sendParticles(ParticleTypes.END_ROD, q.x, q.y + n * 1.2, q.z, 1, .05, .3, .05, 0);
             for (int n = 0; n < 3; n++) w.sendParticles(ParticleTypes.WAX_ON, q.x + left * 5, q.y + .5 + left * 16 + n * .3, q.z + left * 3, 2, .15, .15, .15, 0);
             if (k != lands) continue; fallen++; LivingEntity by = null;
             for (LivingEntity e : foes(w, 24)) if (e.position().subtract(q).horizontalDistance() < CATCH + .2 && Math.abs(e.getY() - q.y) < 3) by = e;
-            if (by != null) { caught++; by.heal(2); w.playSound(null, by.blockPosition(), SoundEvents.PLAYER_LEVELUP, getSoundSource(), 1.5f, 1 + caught * .15f); SpellFx.spawn(w, q.add(0, 1, 0), SpellFx.FLASH, GOLD, 1.6f, 8, null, 0); }
-            else { heal(getMaxHealth() * .01f); w.playSound(null, net.minecraft.core.BlockPos.containing(q), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 2, 1.5f); SpellFx.spawn(w, q.add(0, .1, 0), SpellFx.RING, 0xff6a80, 9, 10, null, 0); for (LivingEntity e : foes(w, 30)) if (e.position().distanceTo(q) < 9) harm(w, e, share() < .5f ? 1 : .8, Element.LIGHT); }
+            if (by != null) { caught++; by.heal(2); w.playSound(null, by.blockPosition(), SoundEvents.PLAYER_LEVELUP, getSoundSource(), 1.5f, 1 + caught * .15f); SpellFx.spawn(w, q.add(0, 1, 0), SpellFx.FLASH, GOLD, 1.6f, 8, null, 0, Vfx.Theme.LIGHT); }
+            else { heal(getMaxHealth() * .01f); w.playSound(null, net.minecraft.core.BlockPos.containing(q), SoundEvents.GENERIC_EXPLODE.value(), getSoundSource(), 2, 1.5f); SpellFx.spawn(w, q.add(0, .1, 0), SpellFx.RING, 0xff6a80, 9, 10, null, 0, Vfx.Theme.LIGHT); for (LivingEntity e : foes(w, 30)) if (e.position().distanceTo(q) < 9) harm(w, e, share() < .5f ? 1 : .8, Element.LIGHT); }
         }
         gauge("Stand where the stars fall: " + caught + " of " + NEED, caught / (double) NEED, BossEvent.BossBarColor.YELLOW);
-        if (fallen == STARS) { fallen++; if (caught >= NEED) { playSound(SoundEvents.PLAYER_LEVELUP, 3, .5f); for (Vec3 q : stars) { Vec3 d = position().add(0, 2.5, 0).subtract(q); SpellFx.spawn(w, q.add(0, .5, 0), SpellFx.BEAM, GOLD, .3f, 12, d.normalize(), (float) d.length()); } stun(112); } }
+        if (fallen == STARS) { fallen++; if (caught >= NEED) { playSound(SoundEvents.PLAYER_LEVELUP, 3, .5f); for (Vec3 q : stars) { Vec3 d = position().add(0, 2.5, 0).subtract(q); SpellFx.spawn(w, q.add(0, .5, 0), SpellFx.BEAM, GOLD, .3f, 12, d.normalize(), (float) d.length(), Vfx.Theme.LIGHT); } stun(112); } }
     }
     @Override protected void ended(ServerLevel w, Move m) { if (m == WISH) clock = tickCount + NEXT; }
     @Override protected void begun(ServerLevel w, LivingEntity by) { clock = tickCount + 130; }

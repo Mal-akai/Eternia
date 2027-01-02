@@ -47,10 +47,10 @@ final class QuantumRainFx {
             double a = rnd.nextDouble() * Math.PI * 2, d = radius * Math.sqrt(rnd.nextDouble());
             Vec3 at = center.add(Math.cos(a) * d, 7 + rnd.nextDouble() * 15, Math.sin(a) * d);
             float size = 0.8f + rnd.nextFloat() * (1.5f + 2.5f * done);
-            SpellFx.spawn(level, at, SpellFx.RAIN_SPARKLE, VIVID[rnd.nextInt(VIVID.length)], size, 18 + rnd.nextInt(26), null, 0);
+            SpellFx.spawn(level, at, SpellFx.RAIN_SPARKLE, VIVID[rnd.nextInt(VIVID.length)], size, 18 + rnd.nextInt(26), null, 0, eternia.power.Vfx.Theme.LIGHT);
         }
         if (left % 10 == 0) {
-            SpellFx.spawn(level, center.add(0, 0.1, 0), SpellFx.CIRCLE, 0xff6af0, radius * (0.6f + 0.4f * done), 14, null, 0);
+            SpellFx.spawn(level, center.add(0, 0.1, 0), SpellFx.CIRCLE, 0xff6af0, radius * (0.6f + 0.4f * done), 14, null, 0, eternia.power.Vfx.Theme.LIGHT);
             level.sendParticles(ParticleTypes.END_ROD, center.x, center.y + 10, center.z, 20, radius * 0.5, 6, radius * 0.5, 0.02);
         }
     }
@@ -59,9 +59,9 @@ final class QuantumRainFx {
     static void open(ServerLevel level, Vec3 center, float radius, int[] colors) {
         register();
         for (int i = 0; i < colors.length; i++)
-            SpellFx.spawn(level, center.add(0, HEIGHT - 6 + i * 2.2, 0), SpellFx.CIRCLE, colors[i], radius * (1.0f - i * 0.12f), 70, null, 0);
-        SpellFx.spawn(level, center.add(0, 0.15, 0), SpellFx.CIRCLE, 0xffffff, radius * 1.1f, 70, null, 0);
-        SpellFx.spawn(level, center.add(0, HEIGHT, 0), SpellFx.FLASH, 0xffffff, 6f, 16, null, 0);
+            SpellFx.spawn(level, center.add(0, HEIGHT - 6 + i * 2.2, 0), SpellFx.CIRCLE, colors[i], radius * (1.0f - i * 0.12f), 70, null, 0, eternia.power.Vfx.Theme.LIGHT);
+        SpellFx.spawn(level, center.add(0, 0.15, 0), SpellFx.CIRCLE, 0xffffff, radius * 1.1f, 70, null, 0, eternia.power.Vfx.Theme.LIGHT);
+        SpellFx.spawn(level, center.add(0, HEIGHT, 0), SpellFx.FLASH, 0xffffff, 6f, 16, null, 0, eternia.power.Vfx.Theme.LIGHT);
         level.playSound(null, BlockPos.containing(center), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 2f, 0.6f);
     }
 
@@ -78,7 +78,7 @@ final class QuantumRainFx {
             if (y < center.y - 12) y = center.y;
             Vec3 ground = new Vec3(x, y, z);
             int c = rnd.nextInt(3) == 0 ? VIVID[rnd.nextInt(VIVID.length)] : color;
-            SpellFx.spawn(level, ground, SpellFx.RAIN_LANCE, c, 0.45f + rnd.nextFloat() * 0.35f, 26, null, HEIGHT);
+            SpellFx.spawn(level, ground, SpellFx.RAIN_LANCE, c, 0.45f + rnd.nextFloat() * 0.35f, 26, null, HEIGHT, eternia.power.Vfx.Theme.LIGHT);
             FALLING.add(new Lance(level, caster, ground, c, level.getGameTime() + 6 + rnd.nextInt(3), budget));
         }
         level.playSound(null, BlockPos.containing(center), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 1.2f, 1.6f);
@@ -98,8 +98,8 @@ final class QuantumRainFx {
     static void land(Lance l) {
         var level = l.level();
         Vec3 at = l.at();
-        SpellFx.spawn(level, at.add(0, 0.6, 0), SpellFx.FLASH, l.color(), 1.6f, 8, null, 0);
-        SpellFx.spawn(level, at.add(0, 0.05, 0), SpellFx.RING, l.color(), 3.5f, 12, null, 0);
+        SpellFx.spawn(level, at.add(0, 0.6, 0), SpellFx.FLASH, l.color(), 1.6f, 8, null, 0, eternia.power.Vfx.Theme.LIGHT);
+        SpellFx.spawn(level, at.add(0, 0.05, 0), SpellFx.RING, l.color(), 3.5f, 12, null, 0, eternia.power.Vfx.Theme.LIGHT);
         level.sendParticles(ParticleTypes.EXPLOSION, at.x, at.y + 0.3, at.z, 1, 0, 0, 0, 0);
         level.sendParticles(ParticleTypes.END_ROD, at.x, at.y + 0.5, at.z, 10, 0.5, 0.5, 0.5, 0.15);
         crater(level, BlockPos.containing(at.x, at.y - 0.5, at.z), l.budget());

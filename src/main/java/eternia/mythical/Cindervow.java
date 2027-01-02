@@ -28,6 +28,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import eternia.power.Vfx;
 
 /** Cindervow, the Forest's Witness. It remembers where its foes have walked, not where they are now.
  * The marks are bounded, transient coordinates, never block edits or extra entities. */
@@ -84,7 +85,7 @@ public final class Cindervow extends MythicalBeast {
         if (traces.size() >= LIMIT) traces.removeFirst();
         traces.addLast(root);
         setEnergy(energy() + 8);
-        SpellFx.spawn(w, root.add(0,.1,0), SpellFx.CIRCLE, ORANGE, .9f, 24, null, 0);
+        SpellFx.spawn(w, root.add(0,.1,0), SpellFx.ZONE, ORANGE, .9f, 24, null, 0, Vfx.Theme.FIRE);
     }
     int memories() { return traces.size(); }
     /** Freeze the trace list during the warning. Running now cannot move the warned circles. */
@@ -93,7 +94,7 @@ public final class Cindervow extends MythicalBeast {
         armed = all ? ordered : ordered.subList(Math.max(0, ordered.size() - 4), ordered.size());
         if (armed.isEmpty()) return;
         float r = all ? 3.1f : 2.0f;
-        for (Vec3 at : armed) SpellFx.spawn(w, at.add(0,.12,0), SpellFx.CIRCLE, ORANGE, r, all ? 66 : 26, null, 0);
+        for (Vec3 at : armed) SpellFx.spawn(w, at.add(0,.12,0), SpellFx.ZONE, ORANGE, r, all ? 66 : 26, null, 0, Vfx.Theme.FIRE);
         sound(SoundEvents.RAVAGER_ROAR, 4, .65f);
     }
     /** Every foe is hit at most once even if old footsteps overlap; no roots remain after the move. */
@@ -101,7 +102,7 @@ public final class Cindervow extends MythicalBeast {
         double radius = all ? 3.1 : 2.0;
         var hit = new HashSet<UUID>();
         for (Vec3 at : armed) {
-            SpellFx.spawn(w, at, SpellFx.PILLAR, ORANGE, (float)radius, 18, null, 7);
+            SpellFx.spawn(w, at, SpellFx.PILLAR, ORANGE, (float)radius, 18, null, 7, Vfx.Theme.FIRE);
             w.sendParticles(ParticleTypes.FLAME, at.x, at.y + .6, at.z, 18, radius*.4, .9, radius*.4, .08);
             for (LivingEntity foe : foes(w, 48)) {
                 if (Math.abs(foe.getY()-at.y) > 5 || foe.position().subtract(at).horizontalDistance() > radius || !hit.add(foe.getUUID())) continue;
@@ -135,7 +136,7 @@ public final class Cindervow extends MythicalBeast {
             if (foe != null && moveTicks < 12) face(foe.position(), 5);
             switch (now()) {
                 case GORE -> { if (moveTicks == 16) { sound(SoundEvents.RAVAGER_ATTACK,3,.7f); hitAround(w, position().add(Vec3.directionFromRotation(0,getYRot()).scale(5)).add(0,3,0), 4,1f,1.4); } }
-                case STAMP -> { if (moveTicks == 22) { quakeDust(w,8); SpellFx.spawn(w,position(),SpellFx.RING,ORANGE,9,20,null,0);
+                case STAMP -> { if (moveTicks == 22) { quakeDust(w,8); SpellFx.spawn(w,position(),SpellFx.RING,ORANGE,9,20,null,0, Vfx.Theme.FIRE);
                     for (var e : foes(w,10)) if (e.onGround() && burn(w,e,1.1f)) fling(e,position(),1,.45); } }
                 case ROOTWAKE -> { if (moveTicks == 6) arm(w,false); if (moveTicks == 32) awaken(w,false); }
                 case WITNESS -> { if (moveTicks == 6) { arm(w,true); announce(w,"The forest remembers",ChatFormatting.GOLD,"Leave your old footsteps",ChatFormatting.YELLOW); }

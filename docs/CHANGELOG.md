@@ -7,12 +7,16 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
-# Read old messages, and a banner for Systemus — 2 Jan 2027
+# Every visual fits the thing it comes from — 2 Jan 2027
 
-Author: Claude. Requested by GOD/Noxys. [MESSAGES.md](MESSAGES.md).
+Author: Claude. Requested by GOD, about a present standing in a pillar of lava: "this visual does not match the object at all, lets make sure all visuals make sense". Rules: [EFFECT_RULES.md](EFFECT_RULES.md).
 
-- **Press M to read old messages.** The last 300 are kept, newest first, also after you close the game. Click a sender on the left to see only theirs.
-- **Systemus speaks in a banner** at the top of the screen, no longer in a small box with everything else. It stands below boss bars.
+- **Presents** float down in a **small warm glow** with sparkles and paper scraps. **No more pillar into the sky.** Opening one throws real **confetti and ribbons**, and so do other rewards and parties.
+- **Beams and pillars are made of their element:** rays of light, running water, rushing air, dust, lightning. Only **fire** looks like fire.
+- **Boss warnings are clear:** a **ring that fills up** where a blow lands, and **arrows** along a charge. No more magic circles and explosions for a warning.
+- **String, silk, bandages and the frog's tongue** look like cords, not lasers.
+- **About 540 effects** of bosses, items, machines and unique abilities got the right element.
+- **Skills:** shields that give "absorption health" are no longer green like healing, and thunder skills are lightning again.
 
 # Plants stand in their planters — 2 Jan 2027
 
@@ -56,6 +60,13 @@ Author: Claude. Requested by GOD: "creating a character choosing what they look 
 - **Two traits for life** out of 14, such as Swift, Lucky or Green thumb. Small bonuses, and your children will inherit them.
 - **Genes nobody can choose:** two-coloured eyes, albinism, ember hair, eclipse eyes, skin like the night sky. **28 of them, Common to Transcendent**, and the rare ones **glow in the dark**. Two free rerolls, then 2 God Coins. People of the cities have them too.
 - **Ribbons, circlet and horns** moved from their old page into the mirror. Ears, scales, wings and marks of your race grow on the look you choose.
+
+# Read old messages, and a banner for Systemus — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys. [MESSAGES.md](MESSAGES.md).
+
+- **Press M to read old messages.** The last 300 are kept, newest first, also after you close the game. Click a sender on the left to see only theirs.
+- **Systemus speaks in a banner** at the top of the screen, no longer in a small box with everything else. It stands below boss bars.
 
 # A letter that calls a boss — 1 Jan 2027
 

@@ -24,7 +24,8 @@ final class FxArt {
     static final Sheet[] FIRE = {new Sheet("fire_0", 8, 4), new Sheet("fire_1", 8, 4)}, BOOM = {new Sheet("boom_0", 6, 4), new Sheet("boom_1", 6, 4)};
     static final Sheet BOLT = new Sheet("bolt", 8, 1), ZAP = new Sheet("zap", 4, 2), SPLASH = new Sheet("splash", 4, 4),
         SLASH = new Sheet("slash", 1, 4), SHOCK = new Sheet("shock", 1, 1), SURGE = new Sheet("surge", 1, 1), BEAM = new Sheet("beam", 1, 1),
-        ICE = new Sheet("ice", 4, 1), ROCK = new Sheet("rock", 1, 1), CRACKS = new Sheet("cracks", 1, 1), SWIRL = new Sheet("swirl", 1, 1);
+        ICE = new Sheet("ice", 4, 1), ROCK = new Sheet("rock", 1, 1), CRACKS = new Sheet("cracks", 1, 1), SWIRL = new Sheet("swirl", 1, 1),
+        SHAFT = new Sheet("shaft", 1, 1), FLOW = new Sheet("flow", 1, 1), GALE = new Sheet("gale", 1, 1), GRIT = new Sheet("grit", 1, 1), ZONE = new Sheet("zone", 1, 1), PATH = new Sheet("path", 1, 1);
     /** What an element leaves in the air where others would leave a cloud: a picture of its own for each. {@code foot}: how far its middle stands over the ground, in half pictures; {@code many} and {@code big} beside the round puff; {@code thick}: how solid at least; {@code rolls}: any way up will do. */
     record Air(Sheet sheet, float foot, float many, float big, float thick, boolean rolls) { Air(String name, float foot, float many, float big, float thick, boolean rolls) { this(new Sheet(name, 4, 4), foot, many, big, thick, rolls); } }
     private static final Air FUMES = new Air(BOOM[1], .68f, .7f, 1, .75f, false), FROST = new Air("frost", .55f, .9f, .85f, .9f, false), STATIC = new Air("static", .5f, .8f, 1.1f, .95f, false), SPRAY = new Air("spray", .8f, .35f, 2, .9f, false),

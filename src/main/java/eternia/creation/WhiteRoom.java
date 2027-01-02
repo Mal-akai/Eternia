@@ -23,6 +23,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import eternia.power.Vfx;
 
 /**
  * The walkable White Room (Noxys, 20 Dec 2026): an all-white dimension with a shallow water floor over white stone. Every
@@ -121,7 +122,7 @@ public final class WhiteRoom {
     static void one(ServerLevel room, int kind, net.minecraft.world.phys.Vec3 at, float size) {
         var found = room.getEntitiesOfClass(eternia.vfx.SpellFx.class, new net.minecraft.world.phys.AABB(at, at).inflate(6), e -> e.kind() == kind);
         for (int i = 1; i < found.size(); i++) found.get(i).discard();
-        if (found.isEmpty()) eternia.vfx.SpellFx.spawn(room, at, kind, 0xffffff, size, 20 * 60 * 20, null, 0);
+        if (found.isEmpty()) eternia.vfx.SpellFx.spawn(room, at, kind, 0xffffff, size, 20 * 60 * 20, null, 0, -1);
     }
 
     /** Launch test: takes the sky away; {@link #scenery} raises a new one within a second, now later than The One. */
@@ -201,10 +202,10 @@ public final class WhiteRoom {
             var lvl = (ServerLevel) p.level();
             var at = new net.minecraft.world.phys.Vec3(p.getX(), FLOOR, p.getZ());
             if (grounded && wasAir) {                                                                // landing from a jump
-                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 6f, 40, null, 0);
-                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 3.5f, 30, null, 0);
+                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 6f, 40, null, 0, -1);
+                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 3.5f, 30, null, 0, -1);
             } else if (grounded && dx * dx + dz * dz > 0.004 && p.tickCount % 7 == 0)                 // a step
-                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 2.8f, 28, null, 0);
+                eternia.vfx.SpellFx.spawn(lvl, at, eternia.vfx.SpellFx.WHITE_RING, 0xffffff, 2.8f, 28, null, 0, -1);
         }
         LAST.put(p.getUUID(), new double[]{p.getX(), p.getZ(), grounded ? 0 : 1});
         // Talking to the figure opens the wishes (again, after walking away and coming back).

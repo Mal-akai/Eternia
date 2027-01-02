@@ -28,6 +28,7 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import eternia.power.Vfx;
 
 /** One Mind and Single Point (one thing at a time), Silent Advance (nobody rushes you) and Wind of Relief (fresh air). */
 final class Points {
@@ -47,7 +48,7 @@ final class Points {
     private static boolean prize(ServerPlayer p, double power) {
         var t = pick(p, 32);
         if (t == null) return nobody(p);
-        int ticks = Uniques.ticks(15, power); effect(t, MobEffects.GLOWING, ticks / 20.0, 1); fx(p, middle(t), SpellFx.MARK, GOLD, 1.2, 60, 0); blow(p, t, 6 * power, Element.LIGHT);
+        int ticks = Uniques.ticks(15, power); effect(t, MobEffects.GLOWING, ticks / 20.0, 1); fx(p, middle(t), SpellFx.MARK, GOLD, 1.2, 60, 0, Vfx.Theme.LIGHT); blow(p, t, 6 * power, Element.LIGHT);
         Rule.start(new Rule(p, MIND + "_1", 0, ticks) {
             @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) { if (from == by && who != by) e.setAmount(e.getAmount() * (who == t ? 1.3f : .75f)); }
             @Override void tick() { if (!t.isAlive()) done = true; }
@@ -55,7 +56,7 @@ final class Points {
         return say(p, "All eyes on " + Laws.name(t));
     }
     private static boolean groupChat(ServerPlayer p, double power) {
-        fx(p, p.position(), SpellFx.RESONATE, GOLD, 4, 30, 0); sound(p, p.position(), SoundEvents.NOTE_BLOCK_CHIME.value(), 1.6f, 1.2f);
+        fx(p, p.position(), SpellFx.RESONATE, GOLD, 4, 30, 0, Vfx.Theme.LIGHT); sound(p, p.position(), SoundEvents.NOTE_BLOCK_CHIME.value(), 1.6f, 1.2f);
         Rule.start(new Rule(p, MIND + "_2", 24, Uniques.ticks(20, power)) {
             private LivingEntity it;
             { follows = true; }
@@ -71,9 +72,9 @@ final class Points {
         Rule.start(new Rule(p, MIND + "_3", 0, Uniques.ticks(20, power)) {
             private long since = now(); private int told;
             private int full() { return (int) Math.min(5, (now() - since) / 20); }
-            @Override void tick() { int n = full(); if (n > told) { say(by, "Breathing in: +" + n * 20 + "%"); fx(by, by.position(), SpellFx.AURA, GOLD, .8 + n * .2, 20, 0); } told = n; }
+            @Override void tick() { int n = full(); if (n > told) { say(by, "Breathing in: +" + n * 20 + "%"); fx(by, by.position(), SpellFx.AURA, GOLD, .8 + n * .2, 20, 0, Vfx.Theme.LIGHT); } told = n; }
             @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) {
-                if (from == by && who != by && !done) { int n = full(); done = true; e.setAmount(e.getAmount() * (1 + .2f * n)); if (n > 2) { fx(by, middle(who), SpellFx.STRIKE, GOLD, 1 + n * .3, 14, 0); sound(by, who.position(), SoundEvents.PLAYER_ATTACK_CRIT, 1.4f, .6f); } }
+                if (from == by && who != by && !done) { int n = full(); done = true; e.setAmount(e.getAmount() * (1 + .2f * n)); if (n > 2) { fx(by, middle(who), SpellFx.STRIKE, GOLD, 1 + n * .3, 14, 0, Vfx.Theme.LIGHT); sound(by, who.position(), SoundEvents.PLAYER_ATTACK_CRIT, 1.4f, .6f); } }
             }
             @Override void dealt(LivingDamageEvent.Post e, LivingEntity who, LivingEntity from) { if (who == by && from != null) { since = now(); told = 0; say(by, "That knocked the breath out of you"); } }
         });
@@ -81,10 +82,10 @@ final class Points {
     }
     private static boolean inTheZone(ServerPlayer p, double power) {
         Crafts.heat(p, 5); effect(p, MobEffects.HASTE, 120, 2); strip(p, false);
-        fx(p, p.position(), SpellFx.AURA, GOLD, 1.4, 60, 0); sound(p, p.position(), SoundEvents.BEACON_ACTIVATE, 1, 1.8f); return say(p, "In the zone: dig fast, and forge your next piece 5 ranks better");
+        fx(p, p.position(), SpellFx.AURA, GOLD, 1.4, 60, 0, Vfx.Theme.LIGHT); sound(p, p.position(), SoundEvents.BEACON_ACTIVATE, 1, 1.8f); return say(p, "In the zone: dig fast, and forge your next piece 5 ranks better");
     }
     private static boolean oneMind(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(15, power); fx(p, p.position(), SpellFx.FIELD, GOLD, 16, ticks, 0); sound(p, p.position(), SoundEvents.BEACON_POWER_SELECT, 1.6f, 1.4f); strike(p, p.position(), 16, 10 * power, Element.LIGHT);
+        int ticks = Uniques.ticks(15, power); fx(p, p.position(), SpellFx.FIELD, GOLD, 16, ticks, 0, Vfx.Theme.LIGHT); sound(p, p.position(), SoundEvents.BEACON_POWER_SELECT, 1.6f, 1.4f); strike(p, p.position(), 16, 10 * power, Element.LIGHT);
         Rule.start(new Rule(p, MIND + "_5", 16, ticks) {
             { follows = true; }
             private LivingEntity last; private int streak;
@@ -103,7 +104,7 @@ final class Points {
 
     private static void ray(ServerPlayer p, double far, double thick, int life) {
         var from = p.getEyePosition(); var way = p.getLookAngle();
-        SpellFx.spawn(p.level(), from.add(way).subtract(0, .3, 0), SpellFx.BEAM, RAY, (float) thick, life, way, (float) far);
+        SpellFx.spawn(p.level(), from.add(way).subtract(0, .3, 0), SpellFx.BEAM, RAY, (float) thick, life, way, (float) far, Vfx.Theme.LIGHT);
     }
     private static boolean pew(ServerPlayer p, double power) {
         var t = pick(p, 40); ray(p, t == null ? 40 : t.distanceTo(p), .25, 8); sound(p, p.position(), SoundEvents.AMETHYST_CLUSTER_BREAK, 1.4f, 2);
@@ -111,7 +112,7 @@ final class Points {
         return true;
     }
     private static boolean tunnelVision(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.FIELD, RAY, 14, ticks, 0);
+        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.FIELD, RAY, 14, ticks, 0, Vfx.Theme.LIGHT);
         Rule.start(new Rule(p, POINT + "_2", 14, ticks) {
             private final Map<UUID, LivingEntity> only = new HashMap<>();
             @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) {
@@ -124,7 +125,7 @@ final class Points {
     }
     private static boolean magnifier(ServerPlayer p, double power) {
         var c = spot(p, 28); var l = p.level(); boolean sun = l.canSeeSky(BlockPos.containing(c).above()) && l.isBrightOutside() && !l.isRaining();
-        fx(p, c.add(0, 6, 0), SpellFx.CIRCLE, ICE, 2.5, 90, 0); fx(p, c, SpellFx.PILLAR, sun ? 0xffffff : RAY, sun ? 1.6 : .8, 90, 6); sound(p, c, SoundEvents.FIRE_AMBIENT, 2, 1.4f);
+        fx(p, c.add(0, 6, 0), SpellFx.ZONE, ICE, 2.5, 90, 0, Vfx.Theme.LIGHT); fx(p, c, SpellFx.PILLAR, sun ? 0xffffff : RAY, sun ? 1.6 : .8, 90, 6, Vfx.Theme.LIGHT); sound(p, c, SoundEvents.FIRE_AMBIENT, 2, 1.4f);
         repeat(p, 5, 10, 8, () -> { l.sendParticles(ParticleTypes.FLAME, c.x, c.y + .3, c.z, 14, .8, .2, .8, .02); strike(p, c, 3.5, (sun ? 6 : 3) * power, Element.FIRE, e -> e.igniteForSeconds(4)); });
         return say(p, sun ? "The sun does the work: double" : "No sun here, so it burns half as hot");
     }
@@ -132,10 +133,10 @@ final class Points {
         var t = pick(p, 18);
         if (t == null) return nobody(p);
         double d = Math.max(0, t.distanceTo(p) - 2.5), n = 30 - 22 * Math.min(1, d / 14); ray(p, t.distanceTo(p), .3 + n / 40, 10);
-        fx(p, middle(t), SpellFx.FLASH, RAY, n / 12, 8, 0); sound(p, t.position(), SoundEvents.FIREWORK_ROCKET_BLAST, 1.6f, .7f); blow(p, t, n * power, Element.LIGHT); if (t.isAlive() && n > 24) away(t, p.position(), 1, .3); return true;
+        fx(p, middle(t), SpellFx.FLASH, RAY, n / 12, 8, 0, Vfx.Theme.LIGHT); sound(p, t.position(), SoundEvents.FIREWORK_ROCKET_BLAST, 1.6f, .7f); blow(p, t, n * power, Element.LIGHT); if (t.isAlive() && n > 24) away(t, p.position(), 1, .3); return true;
     }
     private static boolean singlePoint(ServerPlayer p, double power) {
-        fx(p, p.getEyePosition().add(p.getLookAngle().scale(1.2)).subtract(0, .3, 0), SpellFx.SPHERE, RAY, .5, 60, 0); fx(p, p.position(), SpellFx.VORTEX, GOLD, 6, 60, 0); sound(p, p.position(), SoundEvents.BEACON_POWER_SELECT, 2, .6f); say(p, "Hold still for 3 seconds. Every blow on you costs it a fifth");
+        fx(p, p.getEyePosition().add(p.getLookAngle().scale(1.2)).subtract(0, .3, 0), SpellFx.SPHERE, RAY, .5, 60, 0, Vfx.Theme.LIGHT); fx(p, p.position(), SpellFx.VORTEX, GOLD, 6, 60, 0, Vfx.Theme.LIGHT); sound(p, p.position(), SoundEvents.BEACON_POWER_SELECT, 2, .6f); say(p, "Hold still for 3 seconds. Every blow on you costs it a fifth");
         Rule.start(new Rule(p, POINT + "_5", 0, 60) {
             private double left = 1;
             { slow(by, 60, 3); }
@@ -144,7 +145,7 @@ final class Points {
                 if (!over) return;
                 Vec3 from = by.getEyePosition(), way = by.getLookAngle(); var hit = new HashSet<UUID>();
                 ray(by, 48, 1.4 * left + .3, 24); shake(by, by.position(), 40, 2.4 * left, 16); sound(by, by.position(), SoundEvents.WARDEN_SONIC_BOOM, 2.4f, 1.3f);
-                for (double d = 1; d <= 48; d += 1.5) for (var e : Rule.foes(by, from.add(way.scale(d)).subtract(0, 1, 0), 2.2)) if (hit.add(e.getUUID())) { blow(by, e, 46 * left * power * (hit.size() == 1 ? 1 : .5), Element.LIGHT); fx(by, middle(e), SpellFx.FLASH, 0xffffff, 3, 8, 0); }
+                for (double d = 1; d <= 48; d += 1.5) for (var e : Rule.foes(by, from.add(way.scale(d)).subtract(0, 1, 0), 2.2)) if (hit.add(e.getUUID())) { blow(by, e, 46 * left * power * (hit.size() == 1 ? 1 : .5), Element.LIGHT); fx(by, middle(e), SpellFx.FLASH, 0xffffff, 3, 8, 0, Vfx.Theme.LIGHT); }
             }
         });
         return true;
@@ -159,7 +160,7 @@ final class Points {
         for (double d : new double[]{1.6, 1.2, 2.2}) {
             var to = t.position().subtract(back.scale(d + t.getBbWidth() / 2));
             if (Rule.foes(p, to, .1).isEmpty() && p.level().noCollision(p, p.getDimensions(p.getPose()).makeBoundingBox(to)) && !p.level().noCollision(p, p.getDimensions(p.getPose()).makeBoundingBox(to.subtract(0, 1.2, 0)))) {
-                fx(p, from, SpellFx.FADE, ICE, 2, 24, 0); p.teleportTo(p.level(), to.x, to.y, to.z, Set.of(), t.getYRot(), 10, true); went = true; break;
+                fx(p, from, SpellFx.FADE, ICE, 2, 24, 0, Vfx.Theme.SPACE); p.teleportTo(p.level(), to.x, to.y, to.z, Set.of(), t.getYRot(), 10, true); went = true; break;
             }
         }
         if (!went) return Uniques.refuse(p, "No room behind them");
@@ -167,7 +168,7 @@ final class Points {
     }
     static boolean still(ServerPlayer p) { return p.getKnownMovement().horizontalDistanceSqr() < .0009; }
     private static boolean statue(ServerPlayer p, double power) {
-        fx(p, p.position(), SpellFx.FROST, ICE, 1.6, 40, 0);
+        fx(p, p.position(), SpellFx.FROST, ICE, 1.6, 40, 0, Vfx.Theme.EARTH);
         Rule.start(new Rule(p, STROLL + "_2", 0, Uniques.ticks(12, power)) {
             @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) { if (who == by && still(by)) { e.setAmount(e.getAmount() * .3f); sound(by, by.position(), SoundEvents.STONE_HIT, 1, .8f); } }
             @Override void target(LivingChangeTargetEvent e) { if (e.getNewAboutToBeSetTarget() == by && still(by) && !Uniques.boss(e.getEntity()) && e.getEntity().distanceTo(by) > 3) e.setCanceled(true); }
@@ -175,7 +176,7 @@ final class Points {
         return say(p, "Don't move, and hardly anything hurts");
     }
     private static boolean slowMotion(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(10, power); fx(p, p.position(), SpellFx.FIELD, ICE, 12, ticks, 0); sound(p, p.position(), SoundEvents.BEACON_DEACTIVATE, 1.4f, .5f);
+        int ticks = Uniques.ticks(10, power); fx(p, p.position(), SpellFx.FIELD, ICE, 12, ticks, 0, Vfx.Theme.SPACE); sound(p, p.position(), SoundEvents.BEACON_DEACTIVATE, 1.4f, .5f);
         Rule.start(new Rule(p, STROLL + "_3", 12, ticks) {
             private final Map<UUID, Long> struck = new HashMap<>(); private final Set<UUID> slowed = new HashSet<>();
             { follows = true; }
@@ -193,7 +194,7 @@ final class Points {
     }
     private static boolean unhurried(ServerPlayer p, double power) {
         int ticks = Uniques.ticks(20, power); Rule.lend(p, Attributes.KNOCKBACK_RESISTANCE, "calm", 1, AttributeModifier.Operation.ADD_VALUE, ticks); Rule.lend(p, Attributes.STEP_HEIGHT, "calm", .6, AttributeModifier.Operation.ADD_VALUE, ticks);
-        Laws.unhold(p); fx(p, p.position(), SpellFx.AURA, ICE, 1.4, 60, 0);
+        Laws.unhold(p); fx(p, p.position(), SpellFx.AURA, ICE, 1.4, 60, 0, Vfx.Theme.SPACE);
         Rule.start(new Rule(p, STROLL + "_4", 0, ticks) {
             @Override boolean refuses(MobEffectEvent.Applicable e) { var w = e.getEffectInstance().getEffect(); return e.getEntity() == by && (w.is(MobEffects.SLOWNESS) || w.is(Status.PARALYSIS) || w.is(Status.WEIGHED) || w.is(Status.BURDENED) || w.is(MobEffects.LEVITATION)); }
             @Override void end(boolean over) { Rule.back(by, "calm"); }
@@ -201,7 +202,7 @@ final class Points {
         return say(p, "Nothing holds, slows or pushes you");
     }
     private static boolean advance(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.FIELD, ICE, 14, ticks, 0); sound(p, p.position(), SoundEvents.WARDEN_HEARTBEAT, 2, .5f);
+        int ticks = Uniques.ticks(12, power); fx(p, p.position(), SpellFx.FIELD, ICE, 14, ticks, 0, Vfx.Theme.SPACE); sound(p, p.position(), SoundEvents.WARDEN_HEARTBEAT, 2, .5f);
         Rule.start(new Rule(p, STROLL + "_5", 14, ticks) {
             { follows = true; }
             @Override void tick() {
@@ -217,14 +218,14 @@ final class Points {
     // ---- Wind of Relief ----
 
     private static boolean blowItOff(ServerPlayer p, double power) {
-        fx(p, p.position(), SpellFx.RING, AIR, 10, 14, 0); sound(p, p.position(), SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 1.6f, .9f);
+        fx(p, p.position(), SpellFx.RING, AIR, 10, 14, 0, Vfx.Theme.WIND); sound(p, p.position(), SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 1.6f, .9f);
         for (var s : Laws.shots(p.level(), p.position(), 10)) if (s.getOwner() != p) Laws.drop(s);
         strike(p, p.position(), 10, 9 * power, Element.WIND, e -> away(e, p.position(), 1.5, .5));
         for (var e : Laws.company(p, 10)) e.clearFire();
         return true;
     }
     private static boolean freshAir(ServerPlayer p, double power) {
-        int n = 0; fx(p, p.position(), SpellFx.MEND, AIR, 12, 30, 0); sound(p, p.position(), SoundEvents.BREEZE_INHALE, 1.4f, 1.5f);
+        int n = 0; fx(p, p.position(), SpellFx.MEND, AIR, 12, 30, 0, Vfx.Theme.WIND); sound(p, p.position(), SoundEvents.BREEZE_INHALE, 1.4f, 1.5f);
         for (var e : Laws.company(p, 12)) {
             n += strip(e, false); e.heal((float) (6 * power)); e.setAirSupply(e.getMaxAirSupply());
             if (e instanceof ServerPlayer o && eternia.world.Exposure.level(o) > 0) { eternia.world.Exposure.set(o, eternia.world.Exposure.level(o) - 1); n++; }
@@ -235,12 +236,12 @@ final class Points {
     private static boolean catchABreeze(ServerPlayer p, double power) {
         int ticks = Uniques.ticks(12, power); var up = Laws.company(p, 8);
         for (var e : up) { effect(e, MobEffects.SLOW_FALLING, ticks / 20.0, 1); e.setDeltaMovement(e.getDeltaMovement().x, 1.25, e.getDeltaMovement().z); Weight.moved(e); e.fallDistance = 0; }
-        fx(p, p.position(), SpellFx.VORTEX, AIR, 6, 30, 0); sound(p, p.position(), SoundEvents.BREEZE_JUMP, 1.6f, .8f);
+        fx(p, p.position(), SpellFx.VORTEX, AIR, 6, 30, 0, Vfx.Theme.WIND); sound(p, p.position(), SoundEvents.BREEZE_JUMP, 1.6f, .8f);
         Rule.start(new Rule(p, WIND + "_3", 0, ticks) { @Override void incoming(LivingIncomingDamageEvent e, LivingEntity who, LivingEntity from) { if (up.contains(who) && !who.onGround()) e.setAmount(e.getAmount() * .7f); } });
         return true;
     }
     private static boolean spreadThin(ServerPlayer p, double power) {
-        fx(p, p.position(), SpellFx.WARD, AIR, 1.8, 60, 0);
+        fx(p, p.position(), SpellFx.WARD, AIR, 1.8, 60, 0, Vfx.Theme.WIND);
         Rule.start(new Rule(p, WIND + "_4", 0, Uniques.ticks(12, power)) {
             @Override void soak(LivingDamageEvent.Pre e, LivingEntity who, LivingEntity from) {
                 if (who != by || from == null) return;
@@ -252,7 +253,7 @@ final class Points {
         return say(p, "Blows on you are spread over everyone near");
     }
     private static boolean relief(ServerPlayer p, double power) {
-        int ticks = Uniques.ticks(14, power); fx(p, p.position(), SpellFx.VORTEX, AIR, 12, ticks, 0); fx(p, p.position(), SpellFx.FIELD, AIR, 12, ticks, 0); sound(p, p.position(), SoundEvents.BREEZE_CHARGE, 2, .6f);
+        int ticks = Uniques.ticks(14, power); fx(p, p.position(), SpellFx.VORTEX, AIR, 12, ticks, 0, Vfx.Theme.WIND); fx(p, p.position(), SpellFx.FIELD, AIR, 12, ticks, 0, Vfx.Theme.WIND); sound(p, p.position(), SoundEvents.BREEZE_CHARGE, 2, .6f);
         for (var e : Laws.company(p, 12)) strip(e, false);
         Rule.start(new Rule(p, WIND + "_5", 12, ticks) {
             { follows = true; }
