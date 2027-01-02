@@ -77,4 +77,5 @@ Leave `online-mode` on `true`: it stops people from joining under your name. `al
 - `admin/Breather`: from an average tick of 38 ms on, natural spawning skips some ticks, from 46 ms on all. Dedicated servers only.
 - `admin/mixin/ServerMixin`: no kicks for flying; spawn protection does not apply inside the cities, which guard themselves.
 - Code that looks at blocks around players uses `eternia.world.Loaded`, never `Level.isLoaded`, which freezes the server until the land is made.
+- `admin/mixin/LandUpdateMixin`: code that waits for land (`getChunk`, `getBlockState`) while creatures are being unloaded used to crash the server in `DistanceManager.runAllUpdates`. It no longer does, and the log says once who asked ("who asked"). Still never load land in `EntityLeaveLevelEvent`, `onRemovedFromLevel` or `stopSeenByPlayer`.
 - Measured with 30 test players, 400 blocks apart in new land, 4 cores of 2.1 GHz shared with the players: plain Minecraft 73 to 77 ms per tick, Eternia 39 to 45 ms.
