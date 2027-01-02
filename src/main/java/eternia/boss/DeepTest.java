@@ -36,7 +36,7 @@ public final class DeepTest {
         BlockPos at = w.getRespawnData().pos().atY(230); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 1); var out = new StringBuilder();
         ServerPlayer p = null; floor(w, at, Blocks.SMOOTH_STONE); clear(w, at);
         try {
-            p = Mock.join(w, "deep", at.getX() + .5, at.getY(), at.getZ() + 5.5); p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+            p = Mock.join(w, "deep", at.getX() + .5, at.getY(), at.getZ() + 5.5); p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); for (var luck : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(luck).setBaseValue(0);
             for (String id : ALL) { clear(w, at); home(p, at, 5); fight(w, at, p, id, out); }
             clear(w, at); home(p, at, 5); mole(w, at, p); clear(w, at); home(p, at, 5); statue(w, at, p); clear(w, at); home(p, at, 5); toad(w, at, p); clear(w, at); home(p, at, 5); shark(w, at, p); clear(w, at); home(p, at, 5); cat(w, at, p);
             for (Case c : List.<Case>of(DeepTest::ettin, DeepTest::bride, DeepTest::nurse, DeepTest::snail, DeepTest::bat, DeepTest::smith, DeepTest::potato, DeepTest::clock, DeepTest::queen, DeepTest::more, DeepTest::spider, DeepTest::hydra, DeepTest::eye, DeepTest::most, DeepTest::last, DeepTest::train, DeepTest::pig, DeepTest::dwarf, DeepTest::latest, DeepTest::wardrobe)) { clear(w, at); home(p, at, 5); c.run(w, at, p); }
