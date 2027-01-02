@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:undying_ember",
+    "S": "eternia:star_slag"
+  },
+  "result": {
+    "id": "eternia:smelvin_boots",
+    "count": 1
+  }
+}

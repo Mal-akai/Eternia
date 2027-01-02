@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternia:boss_hot_potato"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternia:boss_hot_potato"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "B",
+    "V"
+  ],
+  "key": {
+    "B": "eternia:half_eaten_blade",
+    "V": "eternia:void_slime"
+  },
+  "result": {
+    "id": "eternia:sticky_fingers",
+    "count": 1
+  }
+}

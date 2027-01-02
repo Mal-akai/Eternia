@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:magma_starch",
+    "minecraft:baked_potato",
+    "minecraft:baked_potato",
+    "minecraft:magma_cream"
+  ],
+  "result": {
+    "id": "eternia:twice_baked",
+    "count": 2
+  }
+}

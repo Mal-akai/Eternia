@@ -52,6 +52,28 @@ Author: Claude. Requested by GOD: bosses must be tough, each new one stronger, a
 - **Weapons and armour from a boss** are as good as its level. Some from low bosses were far too strong and do less now.
 - **New command:** `/boss ladder`.
 
+# Fourteen bosses of the deep — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
+
+- **Motherlode, the Walking Vein** (caves). A giant mole that wears ore. **Bring a pickaxe** and mine it.
+- **Peekaboo, the Statue That Was Over There** (the deepest caves). It only moves **while you don't look**.
+- **Hothead, the Boiling Toad** (volcanoes, and beside lava in caves). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
+- **Loan Shark** (the Nether). He borrows your health. **Hit him within 10 seconds** to get it back.
+- **Déjà Vu, the Cat That Walked Past Twice** (the End). Everything it does **happens twice**.
+- **Second Opinion** (crimson and warped forests). One ettin, **two heads that disagree**. Hurt **both halves evenly**.
+- **Soul Mate** (soul sand valleys). She **chains you to her**, and your hits hurt you too. **Run** until the chain snaps.
+- **Florence Nightshade** (lush caves). Her flowers ring one by one. **Hit them in the same order.**
+- **Snailed It** (the End). A snail that **slimes your weapon**. Hit it with **something else** until yours is clean.
+- **Hangover** (dripstone caves). A bat that hides **under the ceiling**. **Throw something** at it.
+- **Smelvin** (beside lava, deep down). A smith who **makes a new weapon in the middle of the fight**. Hit him while he works.
+- **Hot Potato** (basalt deltas). A **bomb that changes hands** with every hit. Don't be the one who has it.
+- **Deadline** (Nether wastes). **Every hit costs time.** When the sand is out, **be 10 blocks away**.
+- **Checkmate** (the End). She plays **chess**, and you stand on the board.
+- **14 special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds, a head that watches your back, share your pain, heal your friends, send things to your Ender Chest, leap over houses, heat your weapon, pass on a bomb, put off damage, trade places with a foe.
+- **70 more items**: materials, trophies, a pickaxe that digs up whole veins, 13 weapons, and 15 things to use or eat.
+- **14 sets of armour**, one from each: 56 pieces with two tails, a shell full of swords, a top hat with a fin and more. Each set has **a trick for wearing all four pieces**.
+
 # Five bosses of the land — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md). More are on the way.

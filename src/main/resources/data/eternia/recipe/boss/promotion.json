@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:chequered_ivory",
+    "eternia:royal_void",
+    "minecraft:gold_ingot",
+    "minecraft:golden_apple"
+  ],
+  "result": {
+    "id": "eternia:promotion",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:echo_fur",
+    "S": "eternia:twice_pearl",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:deja_vu_helmet",
+    "count": 1
+  }
+}

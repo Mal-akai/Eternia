@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:night_fluff",
+    "S": "eternia:sore_tooth",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:hangover_helmet",
+    "count": 1
+  }
+}

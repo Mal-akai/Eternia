@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:void_slime",
+    "S": "eternia:half_eaten_blade"
+  },
+  "result": {
+    "id": "eternia:escargone_boots",
+    "count": 1
+  }
+}

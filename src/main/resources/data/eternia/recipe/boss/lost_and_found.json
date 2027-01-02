@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VBV",
+    "VCV",
+    "VVV"
+  ],
+  "key": {
+    "V": "eternia:void_slime",
+    "B": "eternia:half_eaten_blade",
+    "C": "minecraft:chest"
+  },
+  "result": {
+    "id": "eternia:lost_and_found",
+    "count": 1
+  }
+}

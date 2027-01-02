@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:chequered_ivory",
+    "S": "eternia:royal_void"
+  },
+  "result": {
+    "id": "eternia:checkmate_boots",
+    "count": 1
+  }
+}
