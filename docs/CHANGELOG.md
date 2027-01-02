@@ -10,6 +10,15 @@ Author: Claude. Requested by GOD: bosses must be tough and worth it. Everything 
 - **All five change at half their health**: new tricks and shorter warnings.
 - **35 new items and five sets of armour** (20 pieces).
 
+# A spider, a hydra and a very large eye — 2 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, tough ones, each with loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
+
+- **Web Developer, level 75** (the deepest caves). A blind spider who feels your steps. **Sneak**, and your hits do more than double.
+- **Head Count, level 83** (beside lava in the Nether). Cut off a head and **two grow back**, unless you **hit the stump** in time.
+- **Simon Glares, level 91** (the End). He plays **Simon says**. Do what he says, but **only when Simon says so**.
+- **18 new items and three sets of armour** (12 pieces).
+
 # Armour from the bosses of water and ice — 1 Jan 2027
 
 Author: Claude. Requested by GOD: loot related to each boss. Every set: [BOSSES.md](BOSSES.md#armour-from-the-bosses-of-water-and-ice).

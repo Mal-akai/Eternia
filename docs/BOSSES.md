@@ -37,7 +37,7 @@ Measured with a scripted player that backs away from every move and never uses a
 | 1-10 | **1** Hayfever, **2** Rentfree, **5** Hogwash, **6** Chip, **7** Motherlode, **8** Copycat, **9** Kermudgeon, **10** Gulpepper |
 | 11-30 | **13** Prickly Pete, **14** Meltdown, **15** Florence Nightshade, **16** The Pallbearer, **17** Old Wobbly, **18** Southpaw, **19** Peekaboo, **20** Kettledrum, **21** Dandelion, **22** Waddlesworth, **24** Deadbolt, **25** Hootenanny, **26** Brrtha, **27** Hangover, **28** Weathercock, **29** Bumbershoot, **30** Finn |
 | 31-55 | **31** Hothead, **33** Maestro Morel, **34** Octavian, **36** Coo d'État, **37** Madame Snapdragon, **38** Voltaire, **39** Second Opinion, **40** Cumulonimbaa, **42** Thermidor, **43** Loan Shark, **44** Curfew, **46** Buster, **50** Plié, **51** Soul Mate, **54** Sir Tuskwell |
-| 56-100 | **58** Atoll, **62** Nightcap, **63** Snailed It, **66** Old Beamer, **67** Déjà Vu, **70** Aurora & Boris, **71** Smelvin, **74** Woolworth, **78** Jormungarry, **79** Hot Potato, **82** Kraig, **87** Deadline, **99** Checkmate |
+| 56-100 | **58** Atoll, **62** Nightcap, **63** Snailed It, **66** Old Beamer, **67** Déjà Vu, **70** Aurora & Boris, **71** Smelvin, **74** Woolworth, **75** Web Developer, **78** Jormungarry, **79** Hot Potato, **82** Kraig, **83** Head Count, **87** Deadline, **91** Simon Glares, **99** Checkmate |
 
 `/boss ladder` lists them in the game.
 
@@ -130,8 +130,11 @@ Caves, volcanoes, the Nether and the End. The same rules as above, and **each as
 | **Hot Potato**, You Have It Now | basalt deltas | A **bomb that changes hands with every hit**. Whoever has it after 10 seconds gets it all | **Hit him** to hand it over, then don't let him touch you. In his hands it costs him 7% of his health and stuns him | **Pass It On**: a ticking potato for an enemy |
 | **Deadline**, He Is Never Late | Nether wastes | 35 seconds of sand in his chest, and **every hit costs 1.1 of them**. At the end he strikes down everything within 9.5 blocks | **Choose the moment** and be away: his scythe is stuck for 5 seconds, 80% more damage | **Five More Minutes**: no damage for 6 seconds, then half of it at once |
 | **Checkmate**, the Queen Who Plays Both Sides | the End, 600 blocks and more from the middle | Shows a **chess piece** and strikes every 3 by 3 square it could take, 4 squares far. Trades places with you | **Know how the piece moves** and stand where it can't go: nobody hit, and she is stunned for 5 seconds | **Castling**: trade places with whoever you look at |
+| **Web Developer**, She Feels You Typing | the deepest caves, below height 0 | Blind. Every attack goes **where she last felt a step**, and a third of each hit is lost in her wool | **Sneak**: after a second she has lost you, and a hit does 120% more. Three of them stun her for 6 seconds | **World Wide Web**: everyone within 4 blocks of a foe is stuck for 3 seconds and takes 20% more from you for 6 |
+| **Head Count**, It Was Three a Moment Ago | beside lava in the Nether | Three heads, one bite and one jet of fire for each. 5% of its health cuts one off, and **two grow back**, up to five | **Hit the stump 4 times** within 5.5 seconds (2 more for each friend). No heads left: stunned for 7 seconds | **Three Heads Are Better**: for 8 seconds two heads bite along with each hit, 30% of it each |
+| **Simon Glares**, Do as He Says | the End, 600 blocks and more from the middle | Plays **Simon says**: jump, sneak, don't move, run or hit me. Get it wrong and his glare hits you anywhere | Obey **only when Simon says so**. Three right answers in a row, from everybody: stunned for 6 seconds | **Because I Said So**: throws a foe up and slams them down for 120% of a hit |
 
-Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key, Ice Bag, Seal of Approval, Last Fuse, Stopped Watch, Fallen Crown), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come 14 weapons and tools and 14 other things:
+Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, Bottomless Hat, Tenth Life, Final Say, Cold Bouquet, Clean Bill of Health, House Key, Ice Bag, Seal of Approval, Last Fuse, Stopped Watch, Fallen Crown, Bug Report, Headless Portrait, Simon's Monocle), things from its home, and in 15 of 100 fights its weapon or tool. From the materials come 17 weapons and tools and 17 other things:
 
 | Made from | Weapon or tool | And |
 | --- | --- | --- |
@@ -149,10 +152,13 @@ Each leaves two materials, a trophy (Golden Molar, Stolen Glance, Anger Issue, B
 | Fireproof Peel, Magma Starch | **Masher**, a hammer: sets on fire, 35% more to whoever burns | **Twice Baked**: Fire Resistance for 5 minutes, Strength for 1 |
 | Grave Silk, Hour Sand | **Overtime**, a scythe: up to 60% more the less health a foe has | **Snooze Button**: freezes foes within 8 blocks for 3.5 seconds, never bosses |
 | Chequered Ivory, Royal Void | **Queen's Gambit**, a sword: every 3rd full hit strikes along eight lines for 60% of a hit | **Promotion**: 40% of your health, Strength II and Speed II for 30 seconds |
+| Debugged Silk, Blind Eye | **Stack Trace**, a sword: each full hit in a row on the same foe does 8% more, up to 40% | **Hyperlink**: a thread pulls you to the block you look at, up to 24 blocks |
+| Regrowing Scale, Knotted Neck | **Off With Their Heads**, an axe: 35% more to foes above three quarters of their health, and a kill heals 10% | **Hydra Jerky**: Regeneration II for 20 seconds, Absorption II for 2 minutes |
+| Glaring Lens, Bossy Nerve | **What Did I Say**, a sword: every 5 seconds a full hit does 70% more | **Megaphone**: foes within 16 blocks glow for 15 seconds and hit 20% weaker for 8 |
 
 ### Armour from the bosses of the deep
 
-Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py` and `armour_deep_high.py`, tricks: `DeepArmour`.
+Same guard as every other boss set, one trick for **all four pieces**. Shapes: `tools/armour_deep.py`, `armour_deep_high.py` and `armour_deep_top.py`, tricks: `DeepArmour`.
 
 | Set | Looks like | All four pieces |
 | --- | --- | --- |
@@ -170,8 +176,11 @@ Same guard as every other boss set, one trick for **all four pieces**. Shapes: `
 | **Hot Potato** | a potato cut open, with a fuse | Every 12 seconds whoever hits you by hand gets a hot potato |
 | **Deadline** | a deep hood, a clock on the chest | Below 40% health, hits on you do 25% less and foes within 6 blocks are slow |
 | **Checkmate** | crown, chequered plate, two towers | Take turns: after a hit on you your next full hit does 25% more; after yours the next on you does 20% less |
+| **Web Developer** | a ball of wool for a bun, a cardigan, four legs on the back | While you sneak, a full hit does 40% more, every 8 seconds |
+| **Head Count** | a hydra's head for a hood, one more on each shoulder | Below half your health you heal 1% of it a second |
+| **Simon Glares** | a top hat over one big eye, eyes all over | In a fight it tells you to jump or sneak every 8 seconds; do it, and you do 20% more damage for 5 seconds |
 
-Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, `bosses_deep_high.py`, their `_items.py` and `icon_kit.py`.
+Launch test for what each does and for the items: `DEEP_ONLY=1 ./gradlew runServer -Psmoke` (`DeepTest`). Art: `tools/bosses_deep.py`, `bosses_deep_more.py`, `bosses_deep_high.py`, `bosses_deep_top.py`, their `_items.py` and `icon_kit.py`.
 
 ## Bosses of water and ice
 
