@@ -15,6 +15,16 @@ Author: Claude. Requested by GOD: "they wave there arms around when they talk fo
 - **Only friends wave goodbye**, with a smaller wave. Strangers just say it.
 - **No more swinging books, bread and fishing rods at the air.** Only smiths, farmers, gardeners, sweepers and butchers use their tools.
 
+# A race wheel, and wood on every creation page — 1 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys.
+
+- **Every White Room page** has the wood and parchment look of the gift page. On small windows a background and what it is good at share one line.
+- **Race wheel:** picking a body asks "Are you sure?". **Confirm** spins a wheel with the real odds (unchanged), and what it lands on is your race. The server keeps it (journal key `chosenBody`): no other body can be picked after, also not by reconnecting. Dragonkind has one race, so it shows the result without a spin.
+- **The free ability rerolls no longer roll the race again.** The paid race reroll does, and spins the wheel, in the White Room and in `/gifts`.
+- **The First Lesson page is gone,** with its one scroll. New characters start with their background's scroll. Trying their three starting skills still earns another scroll.
+- Launch test: "race wheel OK".
+
 # Get married, have children, and play on as them — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).

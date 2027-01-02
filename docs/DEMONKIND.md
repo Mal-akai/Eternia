@@ -41,9 +41,9 @@ At night a mark is never darker than light level 3 x tier, so a Baron's burn in 
 
 ## Births
 
-Rolled once when a soul first enters the White Room and shown there. A White Room reroll rolls it again; so does the paid race reroll, which living demons can buy too (4 God Coins). A reroll keeps tier and essence. Demons from before this are plain Cambions.
+Spun once on the **race wheel** of the White Room, and it stays: free ability rerolls do not touch it. The paid race reroll spins again, which living demons can buy too (4 God Coins). A reroll keeps tier and essence. Demons from before this are plain Cambions.
 
-52% plain Cambion, 12% each for Djinn, Fae, Devil and Diablo, **1% a legend**: an even chance among the 14 Virtues and Sins. A legend is announced to the server. Powers below work from tier I and grow with the tier.
+51% plain Cambion, 12% each for Djinn, Fae, Devil and Diablo, **1% a legend**: an even chance among the 14 Virtues and Sins. A legend is announced to the server. Powers below work from tier I and grow with the tier.
 
 **Every Virtue:** a halo in its colour, healing +25% (what they receive, and what their skills do to others), Exorcism from birth that ignores how strong a curse is and burns the undead twice as hard, and **Death Ward**: for 10 seconds nothing within 12 blocks can die, friend or foe.
 
