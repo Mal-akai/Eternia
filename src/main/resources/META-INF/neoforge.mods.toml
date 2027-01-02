@@ -5,6 +5,7 @@ license="All Rights Reserved"
 modId="eternia"
 version="${file.jarVersion}"
 displayName="Eternia"
+credits="Some item icons are based on Unused Textures by Malcolm Riley (github.com/malcolmriley/unused-textures), CC BY 4.0, changed by us."
 description="Trace runes and shape your Tao. Explore dungeons and collect Glory."
 
 [[mixins]]
