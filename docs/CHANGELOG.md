@@ -7,6 +7,12 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# Plants stand in their planters — 2 Jan 2027
+
+Author: Claude. Reported by GOD: "our planters arnt right the plants are floating".
+
+- **Plants in limestone planters and ceramic flower boxes now stand on the earth** instead of floating above it. Plants that were already placed are right too.
+
 # Get married, have children, and play on as them — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
