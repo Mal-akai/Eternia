@@ -157,7 +157,7 @@ public final class WhiteRoomScreen extends Screen {
     String technique(String id) {
         var skill = eternia.progress.Abilities.ALL.get(id);
         if (skill == null) return "Unavailable";
-        return "**" + skill.name() + "**\n" + skill.cost() + " Stamina, " + skill.cooldownTicks()/20 + "s cooldown\n" + skill.description();
+        return "**" + skill.name() + "**\n" + skill.cost() + (skill.fuel() == eternia.progress.Ability.Fuel.STAMINA ? " Stamina, " : " Mana, ") + skill.cooldownTicks()/20 + "s cooldown\n" + skill.description();
     }
 
     /** Every rarity from lowest to highest with the rolled one marked, so a soul can see how high it landed. */
@@ -194,7 +194,7 @@ public final class WhiteRoomScreen extends Screen {
             + " {-You can't pick another one after.}\n\n";
     }
 
-    String race() { return born() + kind().passive() + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story(); }
+    String race() { return born() + kind().passive() + "\n\n" + technique(eternia.race.Lineage.skill(data.birth())) + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story(); }
 
     /** What the three choices have in common. */
     String theme() { return data.theme().isEmpty() ? "" : data.theme() + "\n\n"; }

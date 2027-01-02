@@ -58,6 +58,12 @@ public final class Lineage {
     /** What a Beastkind birth gives, or nothing for other races. */
     public static String beast(String race) { return base(race).equals("beast") ? beastKind(race).traits() : ""; }
 
+    /** The skill that comes with being born as this ("elf", "demon:1:greed"). */
+    public static String skill(String race) {
+        var human = HumanKind.of(race);
+        return human != null ? human.skill : switch (base(race)) { case "demon" -> Demon.own(kind(race)); case "dragon" -> dragonKind(race).own(); case "beast" -> beastKind(race).skills.getFirst(); default -> ""; };
+    }
+
     /** Subraces a White Room choice ("human", "demon", "dragon" or "beast") can be born as. */
     public static List<String> births(String kind) { return kind.equals("human") ? List.copyOf(Births.chances("human").keySet()) : kind.equals("demon") ? DEMONKIND : kind.equals("beast") ? Births.chances(kind).keySet().stream().map(id -> BeastKind.of(id).shown()).toList() : Births.chances("dragon").keySet().stream().map(id -> DragonKind.of(id).shown()).toList(); }
     private static final List<String> DEMONKIND = List.of("demon", "demon:0:djinn", "demon:0:fae", "demon:0:devil", "demon:0:diablo", "demon:0:virtue", "demon:0:sin");
