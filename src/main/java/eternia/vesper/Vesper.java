@@ -154,7 +154,8 @@ public final class Vesper {
     }
     static boolean settleFatal(ServerPlayer p) {
         if(!PlayerPoints.journal(p).getBooleanOr(FATAL,false))return false;
-        enforce(p,Set.of()); PlayerPoints.reincarnate(p);return true;
+        if(!p.isAlive())return false;
+        enforce(p,Set.of()); if(!eternia.family.Heirs.pass(p))PlayerPoints.reincarnate(p);return true;
     }
     private static void merchant(EntityJoinLevelEvent e) {
         // An uncommon replacement for a natural wandering trader. Already saved encounters never reroll their stock.

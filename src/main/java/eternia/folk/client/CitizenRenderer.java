@@ -33,6 +33,10 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
                 if (glow != null) out.order(1).submitModel(getParentModel(), s, pose, net.minecraft.client.renderer.rendertype.RenderTypes.eyes(glow), light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, s.outlineColor);
             }
         });
+        var parts = new eternia.race.client.KinParts(c.getModelSet());
+        addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<>(this) {   // horns, for children of dragons and demons
+            @Override public void submit(PoseStack pose, SubmitNodeCollector out, int light, CitizenModel.State s, float yRot, float xRot) { parts.submit(s.marks, getParentModel(), pose, out, light, s); }
+        });
     }
 
     @EventBusSubscriber(modid = "eternia", value = Dist.CLIENT)
@@ -44,7 +48,7 @@ final class CitizenRenderer extends HumanoidMobRenderer<Citizen, CitizenModel.St
     @Override public CitizenModel.State createRenderState() { return new CitizenModel.State(); }
     @Override public void extractRenderState(Citizen c, CitizenModel.State s, float dt) {
         super.extractRenderState(c, s, dt);
-        s.packed = c.face(); s.look = Look.of(c.look()); s.act = c.act(); s.id = c.getId();
+        s.packed = c.face(); s.look = Look.of(c.look()); s.act = c.act(); s.id = c.getId(); s.marks = c.marks();
         s.child = c.getScale() < .7f;
         String said = c.bubble();
         s.bubble = said.isEmpty() || s.distanceToCameraSq > HEARD ? java.util.List.of() : getFont().split(Component.literal(said), WIDE);

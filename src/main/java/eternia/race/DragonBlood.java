@@ -32,7 +32,8 @@ public final class DragonBlood {
     public static final String LIZARDFOLK = "lizardfolk";
     private static final String DRAGON = "dragon";
     /** Journal keys: hearts eaten, how much of that has turned them, hearts by kind, and the last kind eaten. */
-    private static final String EATEN = "dragonHearts", TURNED = "dragonTurned", KINDS = "dragonKinds", LAST = "dragonLast";
+    private static final String EATEN = "dragonHearts", TURNED = "dragonTurned", KINDS = "dragonKinds";
+    static final String LAST = "dragonLast";
     /** Scales show after this many hearts. The whole change takes three Minecraft days of play. */
     static final double SCALES = 2.5, PER_SECOND = 8 / 3600.0;
     /** A finished change leaves this many times the mana. */

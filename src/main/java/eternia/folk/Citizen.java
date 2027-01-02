@@ -63,6 +63,8 @@ public final class Citizen extends AbstractVillager {
         default String answer(ServerPlayer p, Citizen who, String id) { return null; }
         /** What is new in this town, or null for what everyone says. */
         default String news(ServerPlayer p, Citizen who) { return null; }
+        /** True for someone who shares their home with a family of the town, or cannot leave it for another reason. */
+        default boolean taken(Citizen who) { return true; }
     }
     public static Town town;
 
@@ -75,6 +77,10 @@ public final class Citizen extends AbstractVillager {
     private static final EntityDataAccessor<String> BUBBLE = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
     /** The number of a character that somebody made in the admin panel, or empty for everyone else. See {@link MadeFolk}. */
     private static final EntityDataAccessor<String> MADE = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
+    /** The number of somebody's spouse or child, or empty for everyone else. See {@link Relatives}. */
+    private static final EntityDataAccessor<String> KIN = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
+    /** What a relative's race shows on them, such as "dragon:fire" or "demon", or empty. */
+    private static final EntityDataAccessor<String> MARKS = SynchedEntityData.defineId(Citizen.class, EntityDataSerializers.STRING);
     /** People who can always be found at their place, day and night, because players need them. The others have a day of their own. */
     static final java.util.Set<String> ROAMS = java.util.Set.of("resident", "ragged", "child", "elder", "gardener", "sweeper", "porter", "sailor", "farmer", "storyteller", "woodcutter", "quarrier", "miner", "engineer", "mage", "apprentice");
 
@@ -107,7 +113,7 @@ public final class Citizen extends AbstractVillager {
     static AttributeSupplier.Builder attributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, .23).add(Attributes.STEP_HEIGHT, 1).add(Attributes.FOLLOW_RANGE, 32);
     }
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(LOOK, 0); b.define(GENES, 0); b.define(ACT, STAND); b.define(BUBBLE, ""); b.define(MADE, ""); }
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(LOOK, 0); b.define(GENES, 0); b.define(ACT, STAND); b.define(BUBBLE, ""); b.define(MADE, ""); b.define(KIN, ""); b.define(MARKS, ""); }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new OpenDoorGoal(this, true));
@@ -156,6 +162,24 @@ public final class Citizen extends AbstractVillager {
         setCustomName(Component.literal(title.isEmpty() ? name : name + ", " + title)); setCustomNameVisible(true);
         setPersistenceRequired(); setItemSlot(EquipmentSlot.MAINHAND, hand); setDropChance(EquipmentSlot.MAINHAND, 0);
     }
+    public String kin() { return entityData.get(KIN); }
+    public String marks() { return entityData.get(MARKS); }
+    /** Makes them somebody's relative. What they do all day is decided by {@link Relatives#rules}. */
+    public void relate(int id, String name, String temper, boolean child, String partner, int look, int genes, double size, String marks) {
+        who = new Persona("kin_" + id, name, temper, child ? "child" : "resident", partner, false); slot = "";
+        entityData.set(KIN, "" + id); entityData.set(LOOK, look); genes(genes); entityData.set(MARKS, marks);
+        getAttribute(Attributes.SCALE).setBaseValue(size);
+        setCustomName(Component.literal(who.first())); setCustomNameVisible(true); setPersistenceRequired(); setDropChance(EquipmentSlot.MAINHAND, 0);
+    }
+    /** Gets up, out of a bed or a chair. */
+    public void up() { if (isSleeping() || act() == SIT) stand(); }
+    /** Goes to a bed close by, or sits down on a chair. */
+    public void rest(ServerLevel l) { if (!isSleeping() && act() != SIT && !bed(l)) seat(l); }
+    /** Walks about near this place. */
+    public void roam(ServerLevel l, BlockPos around, int reach, double speed) { goal = around; stroll(l, reach, speed); }
+    /** Sinks to the ground, and stays there until {@link #up}. */
+    public void sink() { stoodAt = blockPosition(); getNavigation().stop(); act(SIT); }
+
     /** What a made character does all day: stands where they were put, and calls out to whoever comes near. */
     private void stand(ServerLevel l, String call) {
         if (call.isEmpty() || bubbleLeft > 0 || l.getGameTime() < greetAt || !(l.getNearestPlayer(this, 7) instanceof ServerPlayer p) || p.isSpectator()) return;
@@ -176,13 +200,13 @@ public final class Citizen extends AbstractVillager {
     @Override protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putString("key", who.key()); out.putString("name", who.name()); out.putString("temper", who.temper()); out.putString("role", who.role()); out.putString("kin", who.kin());
-        out.putString("slot", slot); out.putInt("look", look()); out.putInt("genes", genes()); out.store("home", BlockPos.CODEC, home); out.store("work", BlockPos.CODEC, work); out.putInt("restock", restock); out.putInt("edition", edition); out.putString("made", made());
+        out.putString("slot", slot); out.putInt("look", look()); out.putInt("genes", genes()); out.store("home", BlockPos.CODEC, home); out.store("work", BlockPos.CODEC, work); out.putInt("restock", restock); out.putInt("edition", edition); out.putString("made", made()); out.putString("relative", kin()); out.putString("marks", marks());
     }
     @Override protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         who = new Persona(in.getStringOr("key", getStringUUID()), in.getStringOr("name", "Someone"), in.getStringOr("temper", "cheerful"), in.getStringOr("role", "resident"), in.getStringOr("kin", ""), false);
         slot = in.getStringOr("slot", ""); entityData.set(LOOK, in.getIntOr("look", 0)); genes(in.getIntOr("genes", 0));
-        home = in.read("home", BlockPos.CODEC).orElse(blockPosition()); work = in.read("work", BlockPos.CODEC).orElse(blockPosition()); restock = in.getIntOr("restock", -1); edition = in.getIntOr("edition", 0); entityData.set(MADE, in.getStringOr("made", ""));
+        home = in.read("home", BlockPos.CODEC).orElse(blockPosition()); work = in.read("work", BlockPos.CODEC).orElse(blockPosition()); restock = in.getIntOr("restock", -1); edition = in.getIntOr("edition", 0); entityData.set(MADE, in.getStringOr("made", "")); entityData.set(KIN, in.getStringOr("relative", "")); entityData.set(MARKS, in.getStringOr("marks", ""));
         setNoGravity(false);
     }
 
@@ -195,6 +219,7 @@ public final class Citizen extends AbstractVillager {
         if (eternia.combat.Spar.tick(this)) { eternia.combat.Spar.settle(this); return; }
         if (talking()) { attend(); return; }
         if (!made().isEmpty()) { if ((tickCount + getId()) % 20 == 0 && MadeFolk.check(l, this) instanceof String call) stand(l, call); return; }
+        if (!kin().isEmpty()) { Relatives.rules.tick(l, this, (tickCount + getId()) % 20 == 0); return; }
         if (isTrading()) { getNavigation().stop(); getLookControl().setLookAt(getTradingPlayer(), 30, 30); return; }
         if (!route.isEmpty() && tickCount % 5 == 0) walk(l);
         if ((tickCount + getId()) % 20 == 0) think(l);
@@ -208,7 +233,7 @@ public final class Citizen extends AbstractVillager {
         if (!talkers.containsKey(facing)) facing = talkers.keySet().iterator().next();
         if (act() != SIT && !isSleeping()) { act(CHAT); getLookControl().setLookAt(facing, 30, 30); }
     }
-    boolean talking() { return !talkers.isEmpty(); }
+    public boolean talking() { return !talkers.isEmpty(); }
     void talkTo(ServerPlayer p) { talkers.put(p, 1200); facing = p; script = List.of(); entityData.set(BUBBLE, ""); }
     void goodbye(ServerPlayer p) { if (talkers.remove(p) != null && !talking() && act() != SIT && act() < eternia.combat.Spar.READY && !isSleeping()) { act(WAVE); waveLeft = 30; } }
 
@@ -366,7 +391,7 @@ public final class Citizen extends AbstractVillager {
     /** A few words with whoever stands close, when a player is there to hear them. */
     private void gossip(ServerLevel l) {
         if (l.getNearestPlayer(this, 18) == null) return;
-        for (var c : l.getEntitiesOfClass(Citizen.class, getBoundingBox().inflate(4, 1, 4), c -> c != this && c.made().isEmpty() && c.act() < eternia.combat.Spar.READY && c.partner == null && !c.talking() && c.route.isEmpty() && !c.isSleeping() && !c.isTrading())) {
+        for (var c : l.getEntitiesOfClass(Citizen.class, getBoundingBox().inflate(4, 1, 4), c -> c != this && c.made().isEmpty() && c.kin().isEmpty() && c.act() < eternia.combat.Spar.READY && c.partner == null && !c.talking() && c.route.isEmpty() && !c.isSleeping() && !c.isTrading())) {
             var all = Lines.lists("exchanges", who.city());
             script = all.get(getRandom().nextInt(all.size())); step = 0; partner = c; c.partner = this; c.script = List.of(); c.step = 0;
             converse(l);
@@ -434,10 +459,11 @@ public final class Citizen extends AbstractVillager {
     /** Nobody can be harmed in Veyr, but a slap is remembered. */
     @Override public boolean hurtServer(ServerLevel l, DamageSource s, float damage) {
         if (s.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return super.hurtServer(l, s, damage);
+        if (!kin().isEmpty() && Relatives.rules.fights(this, s)) return super.hurtServer(l, s, damage);
         return false;
     }
     void slapped(ServerPlayer p) {
-        if (bubbleLeft > 40 || act() >= eternia.combat.Spar.READY) return;
+        if (!kin().isEmpty() || bubbleLeft > 40 || act() >= eternia.combat.Spar.READY) return;
         if (isSleeping()) stand();
         say(getRandom().nextBoolean() ? "Hey! What was that for?!" : "Guards! GUARDS!", 60);
         if (!p.isCreative() && Bonds.points(p, who.key()) > 0) Bonds.add(p, who.key(), -2);

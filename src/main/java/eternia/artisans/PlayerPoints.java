@@ -283,27 +283,30 @@ public final class PlayerPoints {
      * RP death is different from an ordinary Minecraft death: no loot drops, no keepInventory bypass,
      * no old starter kit, and no retained soul journal. Shared world and account permissions stay intact.
      */
-    public static void reincarnate(ServerPlayer p) {
+    public static void reincarnate(ServerPlayer p) { eternia.family.Heirs.ended(p); reincarnate(p, false); }
+    /** {@code heir}: a child carries on, so belongings, money and the bodies that wait somewhere stay. */
+    public static void reincarnate(ServerPlayer p, boolean heir) {
         var next = AdminCore.resetData(d(p), true, Meditation.clock(p));
         eternia.unique.Uniques.leave(p);
         p.closeContainer();
         p.stopUsingItem();
         Meditation.cancel(p); Artisans.sessions.remove(p.getUUID()); Cultivation.positions.remove(p);
-        p.getInventory().clearContent();
-        p.getEnderChestInventory().clearContent();
+        if(!heir){p.getInventory().clearContent(); p.getEnderChestInventory().clearContent();}
         p.experienceLevel=0; p.experienceProgress=0; p.totalExperience=0;
-        var currency=com.eternia.glory.GloryLedger.get(p.level().getServer());
-        currency.set(p.getUUID(),0);
-        currency.setOrdinary(p.getUUID(),0);
+        if(!heir){
+            var currency=com.eternia.glory.GloryLedger.get(p.level().getServer());
+            currency.set(p.getUUID(),0);
+            currency.setOrdinary(p.getUUID(),0);
+        }
         p.removeData(eternia.progress.Progress.SLOTTED);
         p.removeData(eternia.power.Power.VITALS); p.removeData(eternia.power.Power.RESISTANCES);
         p.removeData(eternia.evolution.Evolution.PAST); eternia.look.Self.forget(p);
         eternia.guide.Guide.forget(p); eternia.codex.Discovery.forget(p); eternia.hunt.Bounties.forget(p); eternia.folk.Civic.forget(p); eternia.story.Story.forget(p); eternia.maker.Quests.forget(p);
         // Forget character-local Eternia flags, not other mods' data, operator tags or server permissions.
         var persistent=p.getPersistentData();
-        for(String k:java.util.List.copyOf(persistent.keySet())) if(k.startsWith("eternia_"))persistent.remove(k);
+        for(String k:java.util.List.copyOf(persistent.keySet())) if(k.startsWith("eternia_")&&!(heir&&k.equals("eternia_fallen")))persistent.remove(k);
         var kept=persistent.getCompoundOrEmpty(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
-        for(String k:java.util.List.copyOf(kept.keySet())) if(k.startsWith("eternia_"))kept.remove(k);
+        for(String k:java.util.List.copyOf(kept.keySet())) if(k.startsWith("eternia_")&&!(heir&&k.equals("eternia_fallen")))kept.remove(k);
         p.removeAllEffects(); p.setAbsorptionAmount(0); p.clearFire();
         p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);p.fallDistance=0;
         p.getFoodData().setFoodLevel(20);p.getFoodData().setSaturation(5);

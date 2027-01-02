@@ -1,6 +1,6 @@
-# Characters
+# Characters and families
 
-Who a player is to look at, and what they were born with. Code: `eternia.look` (rules), `eternia.folk.client` (`MirrorScreen`, `SelfClient`, `Wardrobe`). Everything marked PROVISIONAL is Claude's draft.
+Who a player is to look at, and what they were born with. Code: `eternia.look` (rules), `eternia.family` (marriage, children, heirs), `eternia.folk.client` (`MirrorScreen`, `SelfClient`, `Wardrobe`). Everything marked PROVISIONAL is Claude's draft.
 
 ## The mirror
 
@@ -31,4 +31,51 @@ Pixels are painted by `Wardrobe`: grey layers from `textures/entity/citizen`, co
 
 Attachment `eternia:self` (synced, kept through death), cleared when a soul starts again (`PlayerPoints.reincarnate`). Ornaments and horns stay in the journal key `appearance`.
 
-Test: `FAMILY_ONLY=1 ./gradlew runServer -Psmoke` ("characters OK").
+# Families
+
+Asked for by GOD, 2 Jan 2027: "players can have children that are actually compatible and has stats and can grow up and do its own things [...] or maybe you can even play as your kid if you perm die or something or rp die". Every number, name and line below is Claude's draft. All commands also have buttons: Codex > **Family**, or `/family`.
+
+## Getting married
+
+- **Somebody of a city.** Only grown-ups without a family of their own, and nobody with a part in the story. From *friend* on they go for **a walk once a day**: a joke, a kind word, your adventures, or silence. Each temper loves one of them and dislikes another (`FamilyTalk.TASTE`). **Three good walks**, *dear friend*, and a ring (**1 gold ingot, 1 diamond**): "Will you marry me?" They leave the city and come with you; a new person takes their place.
+- **Another player.** `/family propose <player>` within 24 blocks, with a ring. They answer with a button.
+- `/family part` ends it. Children stay family of both.
+
+## Children
+
+Ask your spouse, or press *Have a child*. Two players both have to agree. A raven brings the child about **10 minutes** later. One at a time, and at most **6** who are not grown up. A **healer** of a city can also give a child without family a home; no spouse is needed.
+
+What a child gets (`Kin.born`):
+
+| | From |
+|---|---|
+| Race | one parent, with a half-dragon's element or a demon's kind. An elf and a halfling can also have a human |
+| Face | each feature from one of the two |
+| Genes | each part from a parent who has one two times in three, otherwise rolled |
+| Traits | one from each parent, three times in four; otherwise a new one |
+| Six scores | each from one of the two, up to 2 better or worse, 3 to 18 |
+| Temper | one parent's, one time in three |
+
+They grow only while a player of their family is online: baby, **toddler** after 1 Minecraft day, **child** 3, **teenager** 7, **grown up** 10 (3 hours 20 minutes). From child on you can **teach them once a day**: one score goes up by 1, to at most 20.
+
+## What they do
+
+Talk to them. Everybody can follow, wait, or live somewhere ("This is your home"). From teenager on:
+
+- **Come with me**: fights beside you with what you put in their hand. Damage is 2 + the weapon + Strength modifier, 70% for teenagers; health 20 + 2 for each point of the Constitution modifier. Whoever falls gets up again after 2 minutes. **Nobody of a family dies**, and children cannot be hurt at all. They leave creepers alone.
+- **Look after the fields**: cuts ripe crops within 12 blocks of home and sows again. Ask for the harvest.
+- **Guard the house**: fights monsters within 14 blocks.
+- **Go on a journey**: 10 minutes, then a **d20 plus a score**: gather (Wisdom), hunt (Dexterity), dig (Intelligence), adventure (Charisma). A 1 brings nothing and a limp, a 20 an uncommon satchel.
+- **Live your own life** (grown-ups): they move out, write letters with a small present every one and a half days, may marry, and have up to three children. All of them can be called for a visit.
+
+## Playing on as your child
+
+**Ordinary deaths stay as they are.** Only when a character is gone for good does a child take over: the Final Draught, `/family end` (asks twice), an admin's `/family admin end <player>`, or any death while the server is set to `/family admin mortal on` (**off** by default). Without a child who is at least a *child*, a new soul starts from nothing, as before.
+
+The heir is the one you chose (*Make heir*), or else the eldest child, then grandchildren. The years pass until the heir is grown up, for the whole family. **Kept:** everything carried, the ender chest, money, bodies that still wait somewhere, and the parent's gift if it can still be had. **New:** face, name, race, traits and genes of the child, and up to 4 trained ranks for each score's modifier (Strength: melee, Dexterity: speed, Constitution: guard, Intelligence: mining, Wisdom: perception, Charisma: stability). **Lost:** levels, skills, Tao, Guild rank and everything else a new soul loses. They wake up at their home.
+
+## For developers
+
+`Kin` is the saved list of everybody (`eternia:families`), players included; `Kin.me(p)` is a player's entry. `Bodies` keeps one `Citizen` for everybody who should be somewhere, and makes missing ones again; a citizen with a `kin()` number gets its orders there through `folk.Relatives`, the only door between the two packages. `Work` is farming, journeys and a life of their own; `Heirs` is the last death; `FamilyNet` and `codex.FamilyPanel` are the page. `Folks.dress` gives a place a new person once the old one has married (`Kin.left`).
+
+Testing: playtest menu > Me > *Give me a family*, *My children are 1 day older*; `/family admin age <days>`, `/family admin hurry` (raven and journeys come at once). `FAMILY_ONLY=1 ./gradlew runServer -Psmoke` ("characters OK", "families OK").

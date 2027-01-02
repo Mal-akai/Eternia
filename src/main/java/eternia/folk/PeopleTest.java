@@ -23,7 +23,7 @@ public final class PeopleTest {
 
     /** Someone with this role who only stands about: no place in the city's list. */
     public static Citizen stand(ServerLevel l, String role, BlockPos at, float yaw) { return stand(l, "stand_" + role, role, at, yaw); }
-    static Citizen stand(ServerLevel l, String as, String role, BlockPos at, float yaw) {
+    public static Citizen stand(ServerLevel l, String as, String role, BlockPos at, float yaw) {
         var c = People.CITIZEN.get().create(l, EntitySpawnReason.COMMAND);
         Folks.dress(c, l.getSeed(), as, role, "", role.equals("child") ? "home1" : "", 0);
         c.home = c.work = at;

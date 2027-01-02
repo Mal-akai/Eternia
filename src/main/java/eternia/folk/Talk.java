@@ -53,6 +53,7 @@ final class Talk {
         if (v instanceof Citizen c) c.talkTo(p);
         OPEN.put(p.getUUID(), new Page(v, List.of(), 0, 0, ""));
         if (v instanceof Citizen c && !c.made().isEmpty()) { voice(v, SoundEvents.VILLAGER_AMBIENT); MadeFolk.open(p, c); return; }
+        if (v instanceof Citizen c && !c.kin().isEmpty()) { voice(v, SoundEvents.VILLAGER_AMBIENT); Relatives.rules.open(p, c); return; }
         String carried = delivered(p, who);
         if (carried == null) carried = Civic.delivered(p, who);
         var r = p.getRandom();
@@ -99,6 +100,7 @@ final class Talk {
             if (who.role().equals("trainer") || who.role().equals("captain")) out.add(o("spar", "Fight me!", "practice, nobody gets hurt"));
             for (var a : Citizen.town.asks(p, c)) out.add(o("town:" + a[0], a[1], a[2]));
             CivicTalk.menu(p, who, out);
+            Relatives.rules.menu(p, c, out);
             if (who.story() != null && !who.story().ask().isEmpty()) out.add(o("ask", "May I ask you something?", ""));
         }
         out.add(o("chat", "How are you?", ""));
@@ -136,6 +138,7 @@ final class Talk {
         if (!page.can.contains(id) || !p.isAlive() || v.isRemoved() || v.level() != p.level() || v.distanceToSqr(p) > 64) return;
         if (v instanceof Citizen c) c.talkTo(p);
         if (v instanceof Citizen c && !c.made().isEmpty()) { MadeFolk.pick(p, c, id); return; }
+        if (v instanceof Citizen c && (!c.kin().isEmpty() || id.startsWith("heart:"))) { Relatives.rules.pick(p, c, id); return; }
         var who = Persona.of(v);
         var r = p.getRandom();
         if (id.startsWith("way:")) { way(p, v, id.substring(4)); return; }
@@ -210,7 +213,7 @@ final class Talk {
     // ---- friendship ----
 
     /** Adds points and, at a new level, what that brings. Returns the line to say. */
-    private static String grown(ServerPlayer p, AbstractVillager v, Persona who, int n, String line) {
+    static String grown(ServerPlayer p, AbstractVillager v, Persona who, int n, String line) {
         int level = Bonds.add(p, who.key(), n + (n > 0 && eternia.look.Trait.has(p, eternia.look.Trait.CHARMING) ? 1 : 0));
         if (v instanceof Villager w) w.getGossips().add(p.getUUID(), GossipType.MINOR_POSITIVE, 2);   // villagers have a memory of their own, which sets their prices
         ((ServerLevel) v.level()).sendParticles(ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + v.getBbHeight() * .9, v.getZ(), 5, .3, .3, .3, 0);

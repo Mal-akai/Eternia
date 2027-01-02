@@ -30,6 +30,7 @@ public final class Eternia {
         if (Boolean.getBoolean("eternia.veyrLayoutCheck")) eternia.city.VeyrLayoutCheck.install();
         eternia.folk.People.register(bus);
         eternia.look.Self.register(bus);
+        eternia.family.Family.register(bus);
         eternia.city.Citizens.register();
         eternia.city.town.Town.ALL.add(new eternia.city.ordel.Ordel());
         eternia.city.town.Town.ALL.add(new eternia.city.thessa.Thessa());

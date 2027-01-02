@@ -192,6 +192,7 @@ public final class Citizens implements Citizen.Town {
         r.all.put(s.id, new Roster.Entry(c.getUUID(), at)); r.missing.remove(s.id); r.setDirty();
         return c;
     }
+    @Override public boolean taken(Citizen c) { plan(); var s = slots.get(c.slot); return s == null || !s.family.isEmpty() || Cast.at(s.id) != null || Cast.member(s.id) != null; }
     @Override public boolean keeps(ServerLevel l, Citizen c) {
         if (l.dimension() != Level.OVERWORLD || !Capital.modern(l)) return false;
         plan();

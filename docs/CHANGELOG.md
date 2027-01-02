@@ -7,6 +7,17 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# Get married, have children, and play on as them — 2 Jan 2027
+
+Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
+
+- **Marry somebody of a city or another player.** Friends first, then walks, then a ring: **1 gold ingot and 1 diamond**. Players: **/family propose**.
+- **Children are really yours:** race, face, genes, traits and six D&D scores come from **both parents**. A raven brings them. No spouse? Ask a **healer** about adopting.
+- **They grow up while you play:** baby, toddler, child, teenager, grown up in **10 Minecraft days**. Teach them one thing a day.
+- **They do their own things:** farm, guard the house, **fight beside you**, go on journeys decided by a **d20**, or move out, write letters, marry and give you **grandchildren**.
+- **Gone for good? Play on as your child,** with your things, your money and your gift. Ordinary deaths stay ordinary. Admins can make every death the last one: **/family admin mortal on**.
+- New page in the Codex: **Family**.
+
 # The bosses have staff now: eight henchmen — 2 Jan 2027
 
 Author: Claude. Requested by GOD: lots of content around the bosses. The henchmen are Claude's idea, not confirmed by GOD. How they work: [BOSSES.md](BOSSES.md), "Henchmen".
