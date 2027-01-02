@@ -1,3 +1,12 @@
+# A letter that calls a boss — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses that are worth fighting. The letter is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Calling a boss".
+
+- **Strongly Worded Letter:** paper, feather, ink sac and a **diamond**. Right-click outside and **a boss near your level that you never beat** comes to you.
+- **Choose your boss:** write its name on the letter at an **anvil**. It comes at any hour and in any weather.
+- **One letter a day.** Beating the same boss again still pays **a third of the points and no coins**.
+- Any **boss material** instead of the diamond makes **two** letters. Every boss page in the Codex and the guide's first boss quest tell about it.
+
 # The top of the ladder: a pyramid in a pinstripe suit and the king of every storm, levels 96 and 100 — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each stronger than the last, with a special item and loot from each. Names, numbers and looks are Claude's, not confirmed by GOD. Everything about them: [BOSSES.md](BOSSES.md).
