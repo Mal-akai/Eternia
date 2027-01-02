@@ -17,7 +17,7 @@ import net.minecraft.world.level.LightLayer;
 /** What a full set from the first eleven bosses of dungeons, cities and storms does. PROVISIONAL BALANCE. */
 final class HighArmour {
     private HighArmour() {}
-    private static final class Worn { int graves, dash, still, tail, hits, mark, yank, blows; float owed; final java.util.ArrayDeque<Float> pages = new java.util.ArrayDeque<>(); float seen = -1; }
+    private static final class Worn { int graves, dash, still, tail, hits, mark, yank, blows, touched; float owed; final java.util.ArrayDeque<Float> pages = new java.util.ArrayDeque<>(); float seen = -1; }
     private static final Map<ServerPlayer, Worn> WORN = new WeakHashMap<>();
     private static Worn of(ServerPlayer p) { return WORN.computeIfAbsent(p, x -> new Worn()); }
 
@@ -110,5 +110,12 @@ final class HighArmour {
     static final BossArmour.Trick FLOAT = new BossArmour.Trick("Falls never hurt you. Above half your", "health your full hits do 15% more.") {
         @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { return source.is(net.minecraft.tags.DamageTypeTags.IS_FALL) ? 0 : amount; }
         @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { return full && p.getHealth() > p.getMaxHealth() * .5f ? amount * 1.15f : amount; }
+    };
+    static final BossArmour.Trick FOUNDER = new BossArmour.Trick("Every foe within 8 blocks pays:", "4% less damage to you, up to 24%.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { return source.getEntity() == null || amount >= 1000 ? amount : amount * (1 - .04f * Math.min(6, HighGear.foes(p, p.position(), 8).size())); }
+    };
+    static final BossArmour.Trick CROWNED = new BossArmour.Trick("Nobody touches the king: after 6 seconds", "without a blow your full hits do 25% more.") {
+        @Override protected float hurt(ServerPlayer p, ServerLevel w, DamageSource source, float amount) { if (source.getEntity() != null && source.getEntity() != p) of(p).touched = p.tickCount + 120; return amount; }
+        @Override protected float hit(ServerPlayer p, ServerLevel w, LivingEntity foe, float amount, boolean full) { Worn t = of(p); if (t.touched - p.tickCount > 120) t.touched = 0; if (!full || t.touched > p.tickCount) return amount; w.sendParticles(ParticleTypes.ELECTRIC_SPARK, foe.getX(), foe.getY(.7), foe.getZ(), 10, .3, .4, .3, .2); return amount * 1.25f; }
     };
 }

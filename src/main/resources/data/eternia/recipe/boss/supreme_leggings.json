@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:storm_ermine",
+    "S": "eternia:royal_raindrop",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:supreme_leggings",
+    "count": 1
+  }
+}
