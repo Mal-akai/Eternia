@@ -7,6 +7,12 @@ Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. Th
 - **Choose how hard:** `Everybody 60` asks for a last boss near level 60.
 - **If nobody is left to fight, it is over.** The next letter waits **an hour**.
 
+# Plants stand in their planters — 2 Jan 2027
+
+Author: Claude. Reported by GOD: "our planters arnt right the plants are floating".
+
+- **Plants in limestone planters and ceramic flower boxes now stand on the earth** instead of floating above it. Plants that were already placed are right too.
+
 # The people of the city move calmly — 2 Jan 2027
 
 Author: Claude. Requested by GOD: "they wave there arms around when they talk for now reason".
