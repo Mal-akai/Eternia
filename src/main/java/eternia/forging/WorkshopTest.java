@@ -100,6 +100,11 @@ public final class WorkshopTest {
             check(ItemStack.isSameItemSameComponents(smith.getItemBySlot(slot),suit)&&suit.has(DataComponents.EQUIPPABLE),"worn solid plate "+p.code());
             smith.setItemSlot(slot,previous);
         }
+        for(int blade=0;blade<looks.length;blade++)for(int guard=0;guard<looks.length;guard++){
+            var sword=Smithy.product(Plan.parse("0"+String.valueOf(blade).repeat(4)+guard+"1"),85,"Test",looks[blade]).get(DataComponents.CUSTOM_MODEL_DATA);
+            check(looks[blade].equals(sword.getString(0))&&looks[guard].equals(sword.getString(1))&&sword.colors().size()==3,"sword parts "+looks[blade]+" and "+looks[guard]);
+        }
+        check("alloy".equals(Smithy.product(Plan.parse("0035500"),85,"Test","Alloy").get(DataComponents.CUSTOM_MODEL_DATA).getString(0)),"a mixed blade has no metal look of its own");
         var mixed=Smithy.product(Plan.parse("4035500"),85,"Test","Alloy");
         check(mixed.has(DataComponents.DYED_COLOR)&&Smithy.id("forged_chestplate").equals(mixed.get(DataComponents.ITEM_MODEL)),"mixed alloy keeps dyed visual");
         var mode=smith.gameMode.getGameModeForPlayer();

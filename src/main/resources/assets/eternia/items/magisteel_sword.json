@@ -1,6 +1,35 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "eternia:item/magisteel_sword"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "eternia:item/magisteel_sword"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/mythril_blade"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/mythril_hilt"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/mythril_grip"
+        }
+      ]
+    }
   }
 }

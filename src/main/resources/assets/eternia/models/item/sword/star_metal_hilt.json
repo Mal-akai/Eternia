@@ -1,0 +1,6 @@
+{
+  "parent": "eternia:item/sword/hilt",
+  "textures": {
+    "art": "eternia:item/sword/star_metal_hilt"
+  }
+}

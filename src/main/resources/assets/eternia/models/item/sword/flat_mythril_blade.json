@@ -1,0 +1,6 @@
+{
+  "parent": "eternia:item/slim_sword",
+  "textures": {
+    "layer0": "eternia:item/sword/flat_mythril_blade"
+  }
+}

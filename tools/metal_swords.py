@@ -2,7 +2,8 @@
 
 Every pixel sits at (t, d) on the sword's own axis: t runs along it (63 at the tip, -63 at the pommel), d across it (minus is the
 lit side), so the outline is the same on both sides. A new sword needs only a blade function and its colours: see docs/ART_STYLE.md.
-Original art. Run from the repository root with Pillow: python3 tools/metal_swords.py
+Original art. Run from the repository root with Pillow: python3 tools/metal_swords.py, then python3 tools/sword_models.py for the
+3D swords in the hand, the swords players forge and every item file.
 """
 from PIL import Image
 from pathlib import Path
@@ -89,27 +90,24 @@ def adamantite(t, d, h):
 
 
 # ---- Star Metal: iron with a rainbow shine rolling over it ------------------------------------------------------------
-def star_metal(f):
-    im = Image.new("RGBA", (64, 64))
-    for x, y, t, d, part, tone in PIXELS:
-        hue = ((t + 63) / 106 + d * .018 - f / FRAMES) % 1
-        shine = lambda s, v: tuple(round(q * 255) for q in colorsys.hsv_to_rgb(hue, s, v))
-        if part == "blade":
-            h = tone
-            if t >= 62: c = (255, 255, 255)
-            elif d == 0: c = mix((250, 251, 253), shine(.3, 1), .3)
-            elif d < 0: c = mix((214, 218, 226) if h == 1 else (226, 229, 236) if d > -h else (190, 195, 206), shine(.5, 1), .42)
-            elif d == h: c = mix((96, 100, 116), shine(.7, .72), .42)
-            else: c = mix((150, 155, 170) if d > 1 else (182, 187, 199), shine(.6, .9), .42)
-            if (t * 5 + d * 3) % 61 == 0 and abs(d) < h: c = (255, 255, 255)      # a few glints that stay where they are
-        elif part == "grip": c = IRON_GRIP[tone]
-        else:
-            c, s = IRON[tone], t + 31
-            if part == "hilt" and d == s == 0: c = mix((255, 255, 255), shine(.6, 1), .6)
-            elif part == "hilt" and abs(d) + abs(s) <= 2: c = mix(IRON["1"], shine(.8, .8), .45)
-            elif x < 5 and y > 58 and tone == "6": c = mix(IRON["6"], shine(.55, 1), .6)
-        im.putpixel((x, y), c + (255,))
-    return im
+def star_metal(f, x, y, t, d, part, tone):
+    """One pixel of Star Metal in one frame."""
+    hue = ((t + 63) / 106 + d * .018 - f / FRAMES) % 1
+    shine = lambda s, v: tuple(round(q * 255) for q in colorsys.hsv_to_rgb(hue, s, v))
+    if part == "blade":
+        h = tone
+        if t >= 62: return 255, 255, 255
+        if (t * 5 + d * 3) % 61 == 0 and abs(d) < h: return 255, 255, 255      # a few glints that stay where they are
+        if d == 0: return mix((250, 251, 253), shine(.3, 1), .3)
+        if d < 0: return mix((214, 218, 226) if h == 1 else (226, 229, 236) if d > -h else (190, 195, 206), shine(.5, 1), .42)
+        if d == h: return mix((96, 100, 116), shine(.7, .72), .42)
+        return mix((150, 155, 170) if d > 1 else (182, 187, 199), shine(.6, .9), .42)
+    if part == "grip": return IRON_GRIP[tone]
+    s = t + 31
+    if part == "hilt" and d == s == 0: return mix((255, 255, 255), shine(.6, 1), .6)
+    if part == "hilt" and abs(d) + abs(s) <= 2: return mix(IRON["1"], shine(.8, .8), .45)
+    if x < 5 and y > 58 and tone == "6": return mix(IRON["6"], shine(.55, 1), .6)
+    return IRON[tone]
 
 
 # ---- Nth Metal: black metal like tree bark, with gold light running through it ----------------------------------------
@@ -118,25 +116,33 @@ LIGHT = [hexa(s) for s in "5e3512 9a5f1a cf9028 f4c652 fff0b0".split()]
 RIDGES = ("34211032", "24310213", "13421021", "31243012", "20132431")     # height of the bark, 0 is a crack
 
 
-def nth_metal(f):
-    im = Image.new("RGBA", (64, 64)); head = -70 + f * 172 / FRAMES       # where the light is; past the tip the sword rests dark
-    for x, y, t, d, part, tone in PIXELS:
-        glow = max(0, 1 - abs(t - head) / 21); tail = max(0, 1 - (head - t) / 66) * .42 if head > t else 0
-        if part == "grip":       # the light shines through the dark side of the grip
-            im.putpixel((x, y), (mix(BARK[0], LIGHT[0], (glow + tail * .6) * .85) if tone in "pq" else BARK_GRIP[tone]) + (255,)); continue
-        if part == "blade":
-            h = tone; k = int(RIDGES[(d * 2 + (t + d * 3) // 9) % 5][(t + d * 3) // 3 % 8])
-            if h and d == -h: k = 4 if t // 2 % 5 else 2
-            elif h and d == h: k = 1 if t // 2 % 4 else 0
-            crack = k <= 1 and abs(d) < h - 1; g = min(1, glow * 1.1 + tail + (.45 if crack else 0))
-            if crack and g > .5: k += 1
-        else:
-            s = t + 31; k = (0, 0, 1, 2, 2, 3, 4)[int(tone)]; g = (glow + tail * .6) * .85
-            if part == "hilt" and d == s == 0: k, g = 4, 1
-            elif part == "hilt" and abs(d) + abs(s) <= 2: g = max(g, .55)
-            elif (x + 2 * y) % 7 == 0 and k > 1: k -= 1
-        im.putpixel((x, y), mix(BARK[k], LIGHT[k], g) + (255,))
-    return im
+def nth_metal(f, x, y, t, d, part, tone):
+    """One pixel of Nth Metal in one frame."""
+    head = -70 + f * 172 / FRAMES       # where the light is; past the tip the sword rests dark
+    glow = max(0, 1 - abs(t - head) / 21); tail = max(0, 1 - (head - t) / 66) * .42 if head > t else 0
+    # the light shines through the dark side of the grip
+    if part == "grip": return mix(BARK[0], LIGHT[0], (glow + tail * .6) * .85) if tone in "pq" else BARK_GRIP[tone]
+    if part == "blade":
+        h = tone; k = int(RIDGES[(d * 2 + (t + d * 3) // 9) % 5][(t + d * 3) // 3 % 8])
+        if h and d == -h: k = 4 if t // 2 % 5 else 2
+        elif h and d == h: k = 1 if t // 2 % 4 else 0
+        crack = k <= 1 and abs(d) < h - 1; g = min(1, glow * 1.1 + tail + (.45 if crack else 0))
+        if crack and g > .5: k += 1
+    else:
+        s = t + 31; k = (0, 0, 1, 2, 2, 3, 4)[int(tone)]; g = (glow + tail * .6) * .85
+        if part == "hilt" and d == s == 0: k, g = 4, 1
+        elif part == "hilt" and abs(d) + abs(s) <= 2: g = max(g, .55)
+        elif (x + 2 * y) % 7 == 0 and k > 1: k -= 1
+    return mix(BARK[k], LIGHT[k], g)
+
+
+def moving(metal):
+    """All frames of a metal that moves."""
+    frames = []
+    for f in range(FRAMES):
+        im = Image.new("RGBA", (64, 64)); frames.append(im)
+        for p in PIXELS: im.putpixel(p[:2], metal(f, *p) + (255,))
+    return frames
 
 
 # ---- files ----------------------------------------------------------------------------------------------------------
@@ -151,7 +157,6 @@ def save(name, folder, frames):
     png = A / f"textures/item/{folder}/{name}.png"; strip.save(png, optimize=True)
     if len(frames) > 1: write(png.with_suffix(".png.mcmeta"), {"animation": {"frametime": 3, "interpolate": True}})
     write(A / f"models/item/{name}.json", {"parent": "eternia:item/slim_sword", "textures": {"layer0": f"eternia:item/{folder}/{name}"}})
-    write(A / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"eternia:item/{name}"}})
 
 
 def slim_parent():
@@ -166,5 +171,5 @@ if __name__ == "__main__":
     slim_parent()
     save("magisteel_sword", "hunting", [still(mythril, SILVER, BLACK_GRIP)])
     save("adamantite_blade", "forging", [still(adamantite, SILVER, GREEN_GRIP)])
-    save("orichalcum_sword", "hunting", [star_metal(f) for f in range(FRAMES)])
-    save("hihiirokane_blade", "forging", [nth_metal(f) for f in range(FRAMES)])
+    save("orichalcum_sword", "hunting", moving(star_metal))
+    save("hihiirokane_blade", "forging", moving(nth_metal))

@@ -1,0 +1,6 @@
+{
+  "parent": "eternia:item/sword/blade",
+  "textures": {
+    "art": "eternia:item/sword/mythril_blade"
+  }
+}

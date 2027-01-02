@@ -1,6 +1,35 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "eternia:item/adamantite_blade"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "on_shelf"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "eternia:item/adamantite_blade"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_blade"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_hilt"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_grip"
+        }
+      ]
+    }
   }
 }

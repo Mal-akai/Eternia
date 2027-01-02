@@ -10,6 +10,17 @@ Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks
 
 For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
 
+# 3D swords, and a new look for forged swords — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: "Love the swords. Will it be compatible with our modular item system for forging? And we still need to make its 3d model".
+
+- **The metal swords are 3D** in your hand, on the ground and in item frames: a raised ridge, slanted sides, a stepped guard with a gem, and a wrapped grip. The inventory keeps the flat drawing.
+- **Swords you forge have the new look too.** Blade, guard and grip are **separate parts**, so every metal goes with every guard and grip.
+- **A solid blade** of Mythril, Adamantite, Star Metal or Nth Metal looks like the ready-made one, rainbow and gold light included. Guards of Star Metal and Nth Metal as well.
+- Forged daggers, axes, pickaxes and warhammers still have the older look.
+
+For developers: `tools/sword_models.py` makes the models, textures and item files. See [ART_STYLE.md](ART_STYLE.md).
+
 # Reply All: three bosses in a row — 2 Jan 2027
 
 Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. This challenge is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Reply All".

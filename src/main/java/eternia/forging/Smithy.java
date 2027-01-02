@@ -225,16 +225,20 @@ public final class Smithy {
         tag.putInt("forgeRev",REVISION);
         stack.set(DataComponents.CUSTOM_DATA,CustomData.of(tag));
     }
+    /** The name of a metal in the art files. */
+    private static String look(Metal metal){return metal==Metal.PURE?"pure_mythril":metal.label.toLowerCase(Locale.ROOT).replace(' ','_');}
+    /** What the sword model picks its blade and its guard by. An alloy has no art of its own: it is coloured by its mix. */
+    private static List<String> swordLook(Plan plan){
+        String blade="alloy";
+        for(Metal type:METALS)if(plan.count(type)==4)blade=look(type);
+        return List.of(blade,look(plan.support()));
+    }
     /** All solid forged metals get their own layered plate. Mixed alloys retain their colourable visuals.
      *  Existing forged pieces migrate their visual components next time worn, without rewriting their plan or stats. */
     static void mythrilLook(ItemStack stack,Plan plan){
         if(!plan.armour())return;
         String metal=null;
-        for(Metal type:METALS)if(plan.count(type)==4){metal=switch(type){
-            case IRON->"iron";case COPPER->"copper";case GOLD->"gold";
-            case MYTHRIL->"mythril";case PURE->"pure_mythril";case STAR->"star_metal";
-            case ADAMANT->"adamantite";case AETHER->"aetherium";case NTH->"nth_metal";
-        };break;}
+        for(Metal type:METALS)if(plan.count(type)==4)metal=look(type);
         if(metal==null)return;
         var model=id(metal+"_"+TOOLS[plan.tool()].toLowerCase(Locale.ROOT));
         if(model.equals(stack.get(DataComponents.ITEM_MODEL)))return;
@@ -303,7 +307,7 @@ public final class Smithy {
         stack.set(DataComponents.LORE,new ItemLore(lore.stream().<Component>map(c->c.copy().withStyle(s->s.withItalic(false))).toList()));
         stack.set(DataComponents.ITEM_MODEL,id("forged_"+TOOLS[tool].toLowerCase(Locale.ROOT)));
         if(plan.armour()){mythrilLook(stack,plan);return stack;}
-        stack.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(List.of(),List.of(),List.of(),
+        stack.set(DataComponents.CUSTOM_MODEL_DATA,new CustomModelData(List.of(),List.of(),swordLook(plan),
             List.of(plan.tint(),plan.support().color,new int[]{0x95633c,0x673f36,0x497d66}[plan.grip()])));
         return stack;
     }
