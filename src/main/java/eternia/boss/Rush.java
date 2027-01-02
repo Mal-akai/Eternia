@@ -124,7 +124,8 @@ final class Rush {
         for (Run r : List.copyOf(ALL)) if (r.now == boss) {
             var who = new HashSet<UUID>(); for (ServerPlayer p : paid) who.add(p.getUUID()); if (r.team == null) { r.team = who; for (ServerPlayer p : paid) Letter.owes(p, r.w.getGameTime() + LETTERS * Letter.WAIT); } else r.team.retainAll(who);
             if (r.team.isEmpty()) { r.step++; lost(r); return; }
-            if (r.step < BOSSES - 1) { r.at = boss.position().y < r.w.getMinY() ? r.at : r.now.den == null ? r.at : r.now.den; r.now = null; r.wait = BREATHER; return; }
+            // A fight can wander far from where it began.
+            if (r.step < BOSSES - 1) { double y = Place.search(r.w, boss.position(), 4, 12); if (!Double.isNaN(y)) r.at = new Vec3(boss.getX(), y, boss.getZ()); r.now = null; r.wait = BREATHER; return; }
             ALL.remove(r); r.bar.removeAllPlayers(); int top = r.top(); var winners = paid.stream().filter(p -> r.team.contains(p.getUUID())).toList();
             for (ServerPlayer p : winners) Ladder.owe(p, q -> pay(q, top));
             r.w.playSound(null, BlockPos.containing(r.at), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 2, 1);
@@ -166,7 +167,7 @@ final class Rush {
             for (int n = 0; n < BOSSES; n++) {
                 for (int i = 0; i <= BREATHER && r.now == null; i++) tick(w); Boss b = r.now; check(b != null && r.step == n && b.spec() == r.bosses.get(n), "number " + (n + 1) + " did not come");
                 b.begin(Boss.NONE); p.snapTo(b.getX() + 6, b.getY(), b.getZ()); tick(w); check(b.getTarget() == p, b.spec().id + " does not come angry"); tick(w); check(r.fought, "the fight is not noticed");
-                due += Ladder.points(b.rank()); b.die(blow); check(n == BOSSES - 1 ? ALL.isEmpty() : r.now == null && ALL.size() == 1, "it does not go on after number " + (n + 1)); b.discard(); if (n == 0) { p.getPersistentData().remove(Player.PERSISTED_NBT_TAG); check(Letter.send(w, p, "weathercock").contains("Another boss") && !start(w, p, 30).isEmpty(), "another boss can be called in between"); } p.snapTo(back.x, back.y, back.z);
+                due += Ladder.points(b.rank()); b.snapTo(at.getX() + 15.5, at.getY(), at.getZ() + 15.5); b.die(blow); if (n == 0) check(r.at.distanceTo(b.position()) < 2, "the next one comes where the first fight began"); check(n == BOSSES - 1 ? ALL.isEmpty() : r.now == null && ALL.size() == 1, "it does not go on after number " + (n + 1)); b.discard(); if (n == 0) { p.getPersistentData().remove(Player.PERSISTED_NBT_TAG); check(Letter.send(w, p, "weathercock").contains("Another boss") && !start(w, p, 30).isEmpty(), "another boss can be called in between"); } p.snapTo(back.x, back.y, back.z);
             }
             int got = PlayerPoints.naturalPoints(p) - had; check(got >= due + Ladder.points(r.top()), "it paid " + got + " points instead of " + (due + Ladder.points(r.top()))); check(!first(p, r.top()) && first(p, r.top() + 20), "the prize is not remembered");
             // Lost: the boss is left alone.
