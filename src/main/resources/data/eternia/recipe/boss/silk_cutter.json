@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "F",
+    "D",
+    "S"
+  ],
+  "key": {
+    "F": "eternia:frost_silk",
+    "D": "minecraft:diamond",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:silk_cutter",
+    "count": 1
+  }
+}

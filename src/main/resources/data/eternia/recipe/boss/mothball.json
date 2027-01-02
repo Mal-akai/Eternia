@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:moth_dust",
+    "minecraft:snowball",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "eternia:mothball",
+    "count": 3
+  }
+}

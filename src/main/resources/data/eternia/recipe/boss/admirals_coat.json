@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W W",
+    "BWB",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:blue_wool",
+    "B": "eternia:cannon_brass"
+  },
+  "result": {
+    "id": "eternia:admirals_coat",
+    "count": 1
+  }
+}

@@ -7,6 +7,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
@@ -30,7 +31,7 @@ public final class SeaTest {
     public static String test(ServerLevel w) {
         BlockPos at = w.getRespawnData().pos().atY(200); w.waitForEntities(net.minecraft.world.level.ChunkPos.containing(at), 2);
         var said = new java.util.ArrayList<String>();
-        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::buster, SeaTest::atoll, SeaTest::tuskwell, SeaTest::thermidor, SeaTest::plie, SeaTest::beamer, SeaTest::aurora, SeaTest::woolworth, SeaTest::jormungarry, SeaTest::kraig, SeaTest::finds, SeaTest::loot, SeaTest::wardrobe, SeaTest::gear, SeaTest::toys)) {
+        for (var one : List.<java.util.function.Function<Arena, String>>of(SeaTest::gulpepper, SeaTest::voltaire, SeaTest::southpaw, SeaTest::brrtha, SeaTest::finn, SeaTest::waddlesworth, SeaTest::octavian, SeaTest::chip, SeaTest::meltdown, SeaTest::nightcap, SeaTest::buster, SeaTest::atoll, SeaTest::tuskwell, SeaTest::thermidor, SeaTest::plie, SeaTest::beamer, SeaTest::aurora, SeaTest::woolworth, SeaTest::jormungarry, SeaTest::kraig, SeaTest::crocodial, SeaTest::mothership, SeaTest::unsinkable, SeaTest::proteus, SeaTest::finds, SeaTest::relics, SeaTest::loot, SeaTest::wardrobe, SeaTest::gear, SeaTest::toys)) {
             var a = new Arena(w, at);
             try { a.build(Blocks.SNOW_BLOCK); said.add(one.apply(a)); }
             catch (Exception e) { e.printStackTrace(); said.add("FAILED: " + e); }
@@ -239,6 +240,53 @@ public final class SeaTest {
         fury(a, b, foe); boolean held = false; for (n = 0; n < 600 && !held; n++) { hate(b, foe); both(a, b); foe.snapTo(a.spot(0, 9)); foe.setHealth(1000); for (var m : b.arms()) held |= b.held(m) == foe; } check(held, "no arm took hold"); var it = b.arms().stream().filter(m -> b.held(m) == foe).findFirst().orElseThrow(); cut(a, it, foe, 9); check(b.held(it) == null, "a struck arm holds on");
         b.calm(); for (var m : List.copyOf(b.arms())) for (int i = 0; i < 9 && m.isAlive() && !m.isRemoved(); i++) cut(a, m, foe, 9); check(b.arms().isEmpty(), b.arms().size() + " arms left"); hate(b, foe); step(b); step(b); check(b.stunned(), "without arms he is " + b.now()); near(a.blow(b, foe, 10), 15, "a blow on his head"); return "Kraig ran out of arms";
     }
+    private static String crocodial(Arena a) {
+        Crocodial b = a.boss("crocodial"); var foe = a.golem(0, 5); hate(b, foe); step(b); check(b.hour() == 1, "he starts at " + b.hour()); near(a.blow(b, foe, 20), 12, "a blow on his hide"); check(b.hour() == 2, "a blow left the hand at " + b.hour());
+        b.hour(11); a.blow(b, foe, 5); step(b); step(b); check(!b.stunned() && b.now().id().equals("rewind"), "a blow at eleven left him " + b.now()); float low = b.getHealth(); a.run(b, 60, () -> b.now() == Boss.NONE); check(b.getHealth() > low, "time gave nothing back"); check(b.hour() <= 2, "after twelve comes " + b.hour());
+        b.begin(Boss.NONE); b.calm(); hate(b, foe); b.hour(0); a.blow(b, foe, 5); step(b); step(b); check(b.stunned(), "a blow at twelve left him " + b.now()); near(a.blow(b, foe, 10), 15, "a blow while he is jammed"); a.run(b, 200, () -> !b.stunned());
+        // Left alone, the hand goes round by itself and time turns back.
+        b.calm(); b.begin(Boss.NONE); b.hour(11); boolean turned = false; for (int i = 0; i < 160 && !turned; i++) { hate(b, foe); foe.setHealth(1000); foe.snapTo(a.spot(0, 5)); step(b); turned = b.now().id().equals("rewind"); } check(turned, "the clock stands still at " + b.hour()); fury(a, b, foe); check(b.hour() >= 0 && b.hour() < 12, "fury broke the clock"); return "Crocodial was late";
+    }
+    private static String mothership(Arena a) {
+        Mothership b = a.boss("mothership"); var foe = a.golem(0, 6); hate(b, foe); near(a.blow(b, foe, 20), 10, "a blow on her wings"); for (int i = 0; i < 60 && b.props(a.w).isEmpty(); i++) { hate(b, foe); step(b); foe.setHealth(1000); foe.snapTo(a.spot(0, 6)); } check(!b.props(a.w).isEmpty(), "no lantern");
+        b.calm(); b.begin(Boss.NONE); rest(foe); var lamp = b.props(a.w).getFirst(); Vec3 at = lamp.position(); for (int i = 0; i < 4 && !lamp.isRemoved(); i++) { lamp.damageCooldownTime = 0; lamp.hurtServer(a.w, a.w.damageSources().mobAttack(foe), 10); } check(b.now().id().equals("drawn"), "a lantern burns and she is " + b.now());
+        foe.snapTo(at.add(9, 0, 0)); a.run(b, 60, b::stunned); check(b.stunned() && foe.getHealth() == 1000, "the flame left her " + b.now() + " and him " + foe.getHealth()); check(b.position().subtract(at).horizontalDistance() < 1.5, "she fell beside it"); a.run(b, 200, () -> !b.stunned());
+        b.calm(); b.begin(Boss.NONE); rest(foe); foe.snapTo(a.spot(3, 0)); b.light(a.w, a.spot(3, 0)); a.run(b, 60, () -> { hate(b, foe); return b.stunned(); }); check(foe.getHealth() < 1000 - BossSpec.ATTACK, "who stood in the flame lost " + (1000 - foe.getHealth())); fury(a, b, foe); return "The Mothership flew into a lamp";
+    }
+    private static String unsinkable(Arena a) {
+        Unsinkable b = a.boss("unsinkable"); var foe = a.golem(0, 9); hate(b, foe); near(a.blow(b, foe, 20), 8, "a blow on her planks"); b.face(foe.position(), 360); b.begin(b.moves().get(1)); for (int i = 0; i < 48 && Minion.of(a.w, b).isEmpty(); i++) { hate(b, foe); both(a, b); } check(!Minion.of(a.w, b).isEmpty(), "no cannonballs"); for (var m : Minion.of(a.w, b)) m.discard();
+        b.calm(); b.begin(Boss.NONE); rest(foe); foe.snapTo(a.spot(0, 9)); var left = b.shell(a.w, a.spot(1, 9)); for (int i = 0; i < 80 && !left.isRemoved(); i++) { hate(b, foe); left.tickCount++; left.tick(); } check(left.isRemoved() && foe.getHealth() < 1000, "it did not go off: " + foe.getHealth());
+        for (int n = 1; n <= Unsinkable.HOLES; n++) { b.calm(); b.begin(Boss.NONE); rest(foe); b.snapTo(a.spot(0, 0)); foe.snapTo(a.spot(0, 9)); foe.setYRot(180); foe.setYHeadRot(180); foe.setXRot(0); var m = b.shell(a.w, a.spot(0, 7.5)); cut(a, m, foe, 9); for (int i = 0; i < 40 && !m.isRemoved(); i++) { m.tickCount++; m.tick(); } check(m.isRemoved() && b.holes() == n % Unsinkable.HOLES, "after " + n + " cannonballs she has " + b.holes() + " holes"); }
+        step(b); step(b); check(b.stunned(), "three holes left her " + b.now()); near(a.blow(b, foe, 10), 15, "a blow on a sunken ship"); fury(a, b, foe); return "The Unsinkable III sank";
+    }
+    private static String proteus(Arena a) {
+        Proteus b = a.boss("proteus"); var foe = a.golem(0, 6); hate(b, foe); near(a.blow(b, foe, 20), 6, "a blow on the old man"); int[] shapes = {2, 3, 4};
+        for (boolean misses : new boolean[]{true, false}) for (int n = 0; n < 3; n++) {
+            b.calm(); b.begin(Boss.NONE); rest(foe); b.snapTo(a.spot(0, 0)); foe.snapTo(a.spot(0, 9)); hate(b, foe); b.begin(b.moves().get(shapes[n])); boolean struck = false, seen = false;
+            for (int i = 0; i < 70 && b.now() == b.moves().get(shapes[n]); i++) { hate(b, foe); step(b); foe.setHealth(1000); foe.snapTo(a.spot(0, 9)); if (b.form() == n + 1 && !seen) { seen = true; near(a.blow(b, foe, 10), 6, "a blow on shape " + n); } if (b.slipping() && !struck && !(misses && n == 1)) { struck = true; near(a.blow(b, foe, 10), 10, "a blow as he changes back"); check(b.form() == 0, "he still looks like " + b.form()); } }
+            check(seen, "he never was shape " + n); step(b); step(b); if (!misses && n == 2) check(b.stunned(), "three changes left him " + b.now() + " with " + b.holds()); else check(!b.stunned() && b.holds() == (misses ? n == 0 ? 1 : n - 1 : n + 1), (misses ? "missing" : "holding on") + ", " + n + ": " + b.holds());
+            if (misses && n == 2) b.restart(a.w);
+        }
+        near(a.blow(b, foe, 10), 15, "a blow while he can't change"); fury(a, b, foe); check(b.form() == 0, "fury made him " + b.form()); return "Proteus forgot what he was";
+    }
+    /** What the last four leave behind. */
+    private static String relics(Arena a) {
+        var p = Mock.join(a.w, "keeper", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
+        try {
+            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); p.setOnGround(true); LivingEntity one = a.golem(0, 4); p.setLastHurtMob(one);
+            for (Object[] o : new Object[][]{{"egg_timer", 42, SeaFinds.harm("crocodial", SeaRelics.RINGS), 4, 20f}, {"plus_six", 160, SeaFinds.harm("mothership", SeaRelics.NIP) * 12, 4, 0f}, {"broadside", 26, SeaFinds.harm("unsinkable", SeaRelics.GUNS), 6, 15f}, {"loose_cannonball", 24, SeaFinds.harm("unsinkable", SeaRelics.ROLLS), 6, 0f}, {"shape_up", 12, SeaFinds.harm("proteus", SeaRelics.CLAWS), 3, 0f}, {"shape_up", 12, SeaFinds.harm("proteus", SeaRelics.TEETH), 2, 0f}, {"shape_up", 12, SeaFinds.harm("proteus", SeaRelics.SPARKS), 4, 0f}}) {
+                rest(one); one.snapTo(a.spot(0, (int) o[3])); one.setDeltaMovement(Vec3.ZERO); p.snapTo(a.spot(0, 0)); p.setYRot(0); p.setYHeadRot(0); p.setXRot((float) o[4]); use(a, p, (String) o[0]);
+                for (int i = 0; i < (int) o[1]; i++) { SeaGear.pass(); one.damageCooldownTime = 0; one.setDeltaMovement(Vec3.ZERO); for (Minion m : a.w.getEntitiesOfClass(Minion.class, new AABB(a.at).inflate(30))) m.tick(); } double did = 1000 - one.getHealth(), want = (double) o[2]; check(did > want * .7 && did < want * 1.6, o[0] + " did " + did + " instead of " + want); done++; for (int i = 0; i < 180; i++) SeaGear.pass();
+            }
+            // The watch: back to where and how healthy they were, but not all the way from the brink.
+            var watch = new ItemStack(SeaBosses.SECOND_THOUGHTS.get()); p.getInventory().add(watch); p.snapTo(a.spot(0, 0)); p.setHealth(p.getMaxHealth()); check(!SeaRelics.secondThoughts(p, a.w, watch), "it remembers what never was"); for (int i = 0; i < 4; i++) SeaRelics.remember(p); p.snapTo(a.spot(6, 6)); p.setHealth(1);
+            check(SeaRelics.secondThoughts(p, a.w, watch) && p.position().distanceTo(a.spot(0, 0)) < .5, "the watch left them at " + p.position().subtract(a.spot(0, 0))); near(p.getHealth(), 1 + p.getMaxHealth() * SeaRelics.MOST, "the watch's health"); done++;
+            p.addEffect(new MobEffectInstance(MobEffects.POISON, 400, 1)); p.addEffect(new MobEffectInstance(MobEffects.SPEED, 400, 0)); use(a, p, "mothball"); check(!p.hasEffect(MobEffects.POISON) && p.hasEffect(MobEffects.SPEED), "the mothball took the wrong things"); p.removeAllEffects(); use(a, p, "jar_of_change"); check(p.getActiveEffects().size() == 1, "the jar did nothing"); done += 2;
+            rest(one); one.snapTo(a.spot(0, 2)); one.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 0)); p.removeAllEffects(); SeaRelics.cutlass(p, a.w, one, true); check(!one.hasEffect(MobEffects.REGENERATION) && p.hasEffect(MobEffects.REGENERATION), "nothing stolen"); rest(one); SeaRelics.cutlass(p, a.w, one, true); pass(4); near(1000 - one.getHealth(), SeaFinds.harm("unsinkable", SeaRelics.LOOT), "the cutlass"); rest(one); SeaRelics.minute(p, a.w, one, true); pass(22); near(1000 - one.getHealth(), SeaFinds.harm("crocodial", SeaRelics.ECHO), "the minute hand"); done += 3;
+            for (var e : java.util.Map.of(SeaBosses.PUNCTUAL_BOOTS.get(), MobEffects.SPEED, SeaBosses.CROWN_OF_TIDES.get(), MobEffects.WATER_BREATHING).entrySet()) { p.removeAllEffects(); var i = new ItemStack(e.getKey()); p.setItemSlot(p.getEquipmentSlotForItem(i), i); SeaRelics.worn(p, a.w); check(p.hasEffect(e.getValue()), i + " does nothing"); done++; }
+            p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, new ItemStack(SeaBosses.SILK_CLOAK.get())); p.setShiftKeyDown(true); p.setOnGround(false); SeaRelics.worn(p, a.w); check(p.hasEffect(MobEffects.SLOW_FALLING), "the cloak does not float"); p.setShiftKeyDown(false); p.setOnGround(true); done++; return done + " relics work";
+        } finally { Mock.leave(p); }
+    }
     private static String finds(Arena a) {
         var p = Mock.join(a.w, "collector", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
         try {
@@ -256,8 +304,8 @@ public final class SeaTest {
     private static String wardrobe(Arena a) {
         var p = Mock.join(a.w, "tailor", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
         try {
-            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); LivingEntity foe = a.golem(0, 3); p.setLastHurtMob(foe); var two = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); two.setNoAi(true); two.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); two.setHealth(1000); two.snapTo(a.spot(2, 4)); a.w.addFreshEntity(two); var hand = a.w.damageSources().mobAttack(foe);
-            for (String set : List.of("gulpepper", "voltaire", "southpaw", "brrtha", "finn", "waddlesworth", "octavian", "chip", "meltdown", "nightcap", "buster", "atoll", "tuskwell", "thermidor", "plie", "beamer", "aurora", "woolworth", "jormungarry", "kraig")) {
+            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); LivingEntity foe = a.golem(0, 3); p.setLastHurtMob(foe); var two = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); eternia.progress.Awakened.ordinary(two); two.setNoAi(true); two.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); two.setHealth(1000); two.snapTo(a.spot(2, 4)); a.w.addFreshEntity(two); var hand = a.w.damageSources().mobAttack(foe);
+            for (String set : List.of("gulpepper", "voltaire", "southpaw", "brrtha", "finn", "waddlesworth", "octavian", "chip", "meltdown", "nightcap", "buster", "atoll", "tuskwell", "thermidor", "plie", "beamer", "aurora", "woolworth", "jormungarry", "kraig", "crocodial", "mothership", "unsinkable", "proteus")) {
                 for (var t : BossArmour.SLOTS) {
                     String id = set + "_" + t.getName(); var i = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", id)).getDefaultInstance(); check(i.getItem() instanceof BossArmour.Piece, "no " + id); p.setItemSlot(t.getSlot(), i);
                     check(SeaTest.class.getResource("/data/eternia/recipe/boss/" + id + ".json") != null, id + " has no recipe"); check(i.isValidRepairItem(new ItemStack(Items.STICK)) == false, id + " is mended with a stick");
@@ -285,6 +333,10 @@ public final class SeaTest {
                     case "aurora" -> { p.setHealth(5); near(k.hit(p, a.w, foe, 10, true), 10, "green"); near(p.getHealth(), 9, "green left"); near(k.hit(p, a.w, foe, 10, true), 10 + SeaFinds.harm("aurora", 3), "purple"); }
                     case "woolworth" -> { near(k.hurt(p, a.w, hand, 10), 10, "healthy"); p.setHealth(4); near(k.hurt(p, a.w, hand, 10), 7, "hurt"); k.worn(p, a.w); check(foe.hasEffect(MobEffects.SLOWNESS), "no cold"); }
                     case "jormungarry" -> { for (int i = 0; i < 3; i++) k.hit(p, a.w, foe, 10, true); pass(4); check(foe.getHealth() == 1000, "a ring too soon"); k.hit(p, a.w, foe, 10, true); pass(4); near(1000 - foe.getHealth(), SeaFinds.harm("jormungarry", 5), "the ring"); }
+                    case "crocodial" -> { for (int i = 1; i < 12; i++) near(k.hit(p, a.w, foe, 10, true), 10, "hour " + i); near(k.hit(p, a.w, foe, 10, true), 25, "twelve"); near(k.hit(p, a.w, foe, 10, true), 10, "one"); }
+                    case "mothership" -> { p.setOnGround(true); near(k.hit(p, a.w, foe, 10, true), 10, "on the ground"); p.setOnGround(false); near(k.hit(p, a.w, foe, 10, true), 12.5, "in the air"); check(k.hurt(p, a.w, a.w.damageSources().fall(), 9) == 0, "fell"); p.setOnGround(true); }
+                    case "unsinkable" -> { for (int i = 0; i < 2; i++) k.hurt(p, a.w, hand, 1); pass(4); check(foe.getHealth() == 1000, "guns too soon"); k.hurt(p, a.w, hand, 1); pass(4); near(1000 - foe.getHealth(), SeaFinds.harm("unsinkable", 5), "the guns"); }
+                    case "proteus" -> { int t = p.tickCount; p.tickCount = 100; near(k.hurt(p, a.w, hand, 10), 7, "a crab"); near(k.hit(p, a.w, foe, 10, true), 10, "a crab's hit"); p.tickCount = 300; near(k.hit(p, a.w, foe, 10, true), 12.5, "a shark"); p.tickCount = 500; near(k.hit(p, a.w, foe, 10, true), 10 + SeaFinds.harm("proteus", 3), "an eel"); p.tickCount = t; }
                     case "kraig" -> { near(k.hit(p, a.w, foe, 10, true), 10, "free"); k.hurt(p, a.w, hand, 5); near(k.hit(p, a.w, foe, 10, true), 12, "held"); }
                     default -> { }
                 }
@@ -332,7 +384,7 @@ public final class SeaTest {
             p.setYRot(0); p.setXRot(0); p.setYHeadRot(0); p.setOnGround(true);
             LivingEntity one = a.golem(0, 4), two = a.golem(3, 7); p.setLastHurtMob(one);
             // A golem is nobody's foe until you strike it; two husks are.
-            two.discard(); var husk = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); husk.setNoAi(true); husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500); husk.setHealth(500); husk.snapTo(a.spot(2, 7)); a.w.addFreshEntity(husk);
+            two.discard(); var husk = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); eternia.progress.Awakened.ordinary(husk); husk.setNoAi(true); husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500); husk.setHealth(500); husk.snapTo(a.spot(2, 7)); a.w.addFreshEntity(husk);
             rest(one, husk); use(a, p, "live_wire"); double first = 1000 - one.getHealth(), second = husk.getMaxHealth() - husk.getHealth(); check(first >= SeaGear.WIRE * .9 && second > 0 && second < first, "the wire did " + first + " and " + second); done.add("wire");
             rest(one, husk); use(a, p, "bottled_bolt"); pass(12); check(1000 - one.getHealth() > 9, "the bolt did " + (1000 - one.getHealth())); done.add("bolt");
             rest(one, husk); use(a, p, "spit_take"); pass(SeaGear.GULP + 1); check(1000 - one.getHealth() > 7, "the spit take did " + (1000 - one.getHealth())); done.add("spit");
