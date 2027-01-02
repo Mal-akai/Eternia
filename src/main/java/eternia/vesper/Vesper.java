@@ -122,7 +122,7 @@ public final class Vesper {
         boolean fresh=current.add(f.id());
         PlayerPoints.journal(p).putString(RECORD,String.join(",",current));PlayerPoints.save(p);
         enforce(p,current);
-        Voice.SOUL.say(f.name(), f.description()+(fresh?" **It is yours for life.**":" It was already part of your soul.")).from("Gribble's bottle").to(p);
+        Voice.SOUL.say(f.name(), f.description()+(eternia.race.Coat.keeps(p,f.look())!=f.look()?" {-Your body keeps its own ears and tail}, the rest works.":"")+(fresh?" **It is yours for life.**":" It was already part of your soul.")).from("Gribble's bottle").to(p);
     }
     static Identifier modifier(Fates.Fate f,int index) {return Identifier.fromNamespaceAndPath("eternia","vesper_"+f.id()+"_"+index);}
     static void enforce(ServerPlayer p,Set<String> current) {
@@ -144,6 +144,7 @@ public final class Vesper {
                     p.addEffect(new MobEffectInstance(effect.effect(),400,effect.amplifier(),false,false,true));
             }
         }
+        look=eternia.race.Coat.keeps(p,look);   // nobody grows the ears or tail of a second animal
         if(p.getData(LOOK)!=look)p.setData(LOOK,look);
         if(p.getHealth()>p.getMaxHealth())p.setHealth(p.getMaxHealth());
     }

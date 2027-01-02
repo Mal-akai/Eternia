@@ -14,7 +14,7 @@ public final class KinParts {
     private final ModelPart dragon, ornaments;
     private final EntityModelSet models;
     public KinParts(EntityModelSet models) { this.models = models; dragon = models.bakeLayer(HalfDragonClient.HORNS); ornaments = models.bakeLayer(HalfDragonClient.ORNAMENTS); }
-    /** {@code marks} is "dragon:fire", "demon:greed" or "beast:catfolk". */
+    /** {@code marks} is "dragon:fire", "demon:greed" or "beast:catfolk/3". */
     public void submit(String marks, HumanoidModel<?> body, PoseStack pose, SubmitNodeCollector out, int light, HumanoidRenderState s) {
         if (marks.isEmpty() || s.isInvisible || !s.headItem.isEmpty()) return;
         String[] w = marks.split(":", 2); boolean scaled = w[0].equals("dragon");

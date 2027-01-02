@@ -16,7 +16,7 @@ import net.minecraft.network.chat.Component;
  */
 public final class Codex extends Screen implements CharacterPanel.Host {
     public static final int CHARACTER = 0, SKILLS = 1, ARTS = 2, SOUL = 3, DISCOVERY = 4, GUIDE = 5, WORLD = 6, SPELLS = 7, RACIAL = 8, SCIENCE = 9, FAMILY = 10;
-    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Discovery", "Guide", "World", "Spells", "Racial", "Science", "Family"};
+    static final String[] NAMES = {"Character", "Skills", "Soul Tree", "Soul", "Discovery", "Guide", "World", "Spells", "Racial", "Science", "Roleplay"};
     /** The two halves, and the sections of each from top to bottom. */
     private static final String[] HALVES = {"Player", "Library"};
     private static final int[][] ORDER = {{CHARACTER, FAMILY, RACIAL, SKILLS, SPELLS, ARTS, SOUL}, {GUIDE, DISCOVERY, WORLD, SCIENCE}};

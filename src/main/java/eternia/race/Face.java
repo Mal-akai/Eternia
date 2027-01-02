@@ -17,11 +17,11 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
  * @param look the look they chose at the mirror, see {@link eternia.look.Self#face}, or -1
  * @param race what {@link RaceLook} shows on them
  */
-public record Face(String who, String name, long look, String race, long until) {
-    public static final Face NONE = new Face("", "", -1, "", 0);
+public record Face(String who, String name, long look, String race, int style, long until) {
+    public static final Face NONE = new Face("", "", -1, "", 0, 0);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "eternia");
-    static final StreamCodec<RegistryFriendlyByteBuf, Face> SENT = StreamCodec.of((b, f) -> { b.writeUtf(f.who); b.writeUtf(f.name); b.writeLong(f.look); b.writeUtf(f.race); b.writeLong(f.until); },
-        b -> new Face(b.readUtf(), b.readUtf(), b.readLong(), b.readUtf(), b.readLong()));
+    static final StreamCodec<RegistryFriendlyByteBuf, Face> SENT = StreamCodec.of((b, f) -> { b.writeUtf(f.who); b.writeUtf(f.name); b.writeLong(f.look); b.writeUtf(f.race); b.writeVarInt(f.style); b.writeLong(f.until); },
+        b -> new Face(b.readUtf(), b.readUtf(), b.readLong(), b.readUtf(), b.readVarInt(), b.readLong()));
     public static final Supplier<AttachmentType<Face>> TYPE = ATTACHMENTS.register("borrowed_face", () -> AttachmentType.builder(() -> NONE).sync(SENT).build());
     public static void register(IEventBus bus) { ATTACHMENTS.register(bus); }
     /** The face this body shows instead of its own, or null. */

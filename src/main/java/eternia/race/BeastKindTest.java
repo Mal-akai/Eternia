@@ -69,6 +69,17 @@ public final class BeastKindTest {
                 check(p.getData(RaceLook.TYPE).equals("beast:" + k.id()), "look of " + k + ": " + p.getData(RaceLook.TYPE));
                 check(Blood.of(p).equals(k.id()) && Undeath.kind(p).equals("beast") && !Birth.born(p), "blood of " + k);
             }
+            // the mirror: a choice out of the list of their own birth, and nothing that is not in it
+            be(p, BeastKind.CATFOLK);
+            int calico = 5 << Coat.COAT | 2 << Coat.SHAPE | 1;
+            RaceLook.choose(p, calico);
+            check(p.getData(RaceLook.STYLE) == calico && Blood.of(p).equals("catfolk/5"), "a coat of their own: " + p.getData(RaceLook.STYLE) + " " + Blood.of(p));
+            for (int no : new int[] {9 << Coat.COAT, 3 << Coat.SHAPE, 1 << 9, Coat.DEMON, -1}) { RaceLook.choose(p, no); check(p.getData(RaceLook.STYLE) == calico, "a look that cats do not have: " + no); }
+            check(Coat.keeps(p, 7) == 0, "a second animal's ears on a cat");
+            be(p, BeastKind.RABBITFOLK);
+            check(p.getData(RaceLook.STYLE) == 1, "a cat's coat on a rabbit: " + p.getData(RaceLook.STYLE));
+            RaceLook.choose(p, 7 << Coat.COAT); check(p.getData(RaceLook.STYLE) == 1, "a coat rabbits do not have");
+            be(p, BeastKind.MINOTAUR); RaceLook.choose(p, 1 << Coat.SHAPE); check(p.getData(RaceLook.STYLE) == 1 << Coat.SHAPE, "long horns");
 
             hits(p, BeastKind.MERFOLK, "wave", 3, false);
             hits(p, BeastKind.CATFOLK, "pounce", 1.5, true);

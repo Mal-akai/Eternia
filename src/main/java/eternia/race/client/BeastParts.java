@@ -2,6 +2,7 @@ package eternia.race.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import eternia.race.BeastKind;
+import eternia.race.Coat;
 import eternia.race.RaceLook;
 import java.util.EnumMap;
 import java.util.Map;
@@ -45,26 +46,31 @@ public final class BeastParts {
     /** A werewolf's beast, or open wings. */
     private static final ContextKey<Boolean> FORM = new ContextKey<>(HalfDragonClient.id("beast_form"));
 
-    private record Hide(String texture, int w, int h, int tint) {
-        Identifier sheet() { return Identifier.withDefaultNamespace("textures/entity/" + texture + ".png"); }
+    /** The look they chose: coat and shape of the ears ({@link Coat}). */
+    private static final ContextKey<Integer> STYLE = new ContextKey<>(HalfDragonClient.id("beast_style"));
+
+    /** How large the animal's texture is. Which one it is: {@link Coat}. */
+    private static int[] sheet(BeastKind k) {
+        return switch (k) { case WEREWOLF, CATFOLK -> new int[] {64, 32}; case BEARFOLK -> new int[] {128, 64}; case FOXFOLK -> new int[] {48, 32}; default -> new int[] {64, 64}; };
     }
-    private static Hide hide(BeastKind k) {
-        return switch (k) {
-            case WEREWOLF -> new Hide("wolf/wolf_ashen", 64, 32, -1);
-            case MERFOLK -> new Hide("dolphin/dolphin", 64, 64, 0xff6fd8d0);
-            case CATFOLK -> new Hide("cat/cat_red", 64, 32, -1);
-            case BEARFOLK -> new Hide("bear/polarbear", 128, 64, 0xff8a6242);
-            case HAWKFOLK -> new Hide("cow/cow_cold", 64, 64, 0xfff0d8b8);
-            case FOXFOLK -> new Hide("fox/fox", 48, 32, -1);
-            case RABBITFOLK -> new Hide("rabbit/rabbit_white", 64, 64, -1);
-            case MINOTAUR -> new Hide("cow/cow_warm", 64, 64, -1);
-        };
+    private static Identifier texture(Coat.Shade s) { return Identifier.withDefaultNamespace("textures/entity/" + s.sheet() + ".png"); }
+    private static final int SHAPES = 3;
+    /** An ear, horn or fin in one of the three shapes a birth can choose from. */
+    private static PartPose ear(BeastKind k, int shape, int s, PartPose p) {
+        if (shape == 0) return p;
+        boolean furred = k == BeastKind.WEREWOLF || k == BeastKind.CATFOLK || k == BeastKind.FOXFOLK, fold = shape == 2 && furred;
+        if (k == BeastKind.RABBITFOLK) return shape == 2 && s < 0 ? p : turned(p, 0, 0, s * 2.5f, 1, s * 1.9f);
+        if (furred && shape == 1) return new PartPose(p.x() + s * .55f, p.y(), p.z(), p.xRot(), p.yRot(), p.zRot() + s * .1f, p.xScale() * 1.22f, p.yScale() * 1.28f, p.zScale());   // further out, or they meet in the middle; never so tall that they are a rabbit's
+        return fold ? turned(p, -.35f, 0, s * 1.15f, .95f, s * .6f) : turned(p, 0, 0, 0, shape == 1 ? 1.35f : .68f, 0);
     }
-    private static ModelLayerLocation layer(BeastKind k) { return new ModelLayerLocation(HalfDragonClient.id("beast"), k.id()); }
+    private static PartPose turned(PartPose p, float x, float y, float z, float scale, float out) {
+        return new PartPose(p.x() + out, p.y() + (out == 0 ? 0 : .5f), p.z(), p.xRot() + x, p.yRot() + y, p.zRot() + z, p.xScale() * scale, p.yScale() * scale, p.zScale() * scale);
+    }
+    private static ModelLayerLocation layer(BeastKind k, int shape) { return new ModelLayerLocation(HalfDragonClient.id("beast"), k.id() + (shape == 0 ? "" : shape)); }
 
     // ---- shapes ------------------------------------------------------------------------------------------------
 
-    @SubscribeEvent static void shapes(EntityRenderersEvent.RegisterLayerDefinitions e) { for (var k : BeastKind.values()) e.registerLayerDefinition(layer(k), () -> shape(k)); }
+    @SubscribeEvent static void shapes(EntityRenderersEvent.RegisterLayerDefinitions e) { for (var k : BeastKind.values()) for (int i = 0; i < SHAPES; i++) { int n = i; e.registerLayerDefinition(layer(k, n), () -> shape(k, n)); } }
 
     private static CubeListBuilder cube(int s, int u, int v, float x, float y, float z, int w, int h, int d, float grow) {
         var b = CubeListBuilder.create().texOffs(u, v);
@@ -75,7 +81,7 @@ public final class BeastParts {
         for (int s : new int[] {1, -1}) root.addOrReplaceChild(prefix + "arm" + s, cube(s, u, v, -1, 1.2f, -2, 4, 9, 4, .32f), PartPose.ZERO);
     }
 
-    private static LayerDefinition shape(BeastKind k) {
+    private static LayerDefinition shape(BeastKind k, int which) {
         var mesh = new MeshDefinition();
         var root = mesh.getRoot();
         var empty = CubeListBuilder.create();
@@ -85,21 +91,21 @@ public final class BeastParts {
         PartPose tail = PartPose.offsetAndRotation(0, 10.4f, 1.8f, .75f, 0, 0);
         for (int s : new int[] {1, -1}) switch (k) {
             case WEREWOLF -> {
-                head.addOrReplaceChild("ear" + s, cube(s, 16, 14, -1, -2, -.5f, 2, 2, 1, 0), PartPose.offsetAndRotation(s * 2.7f, -7.7f, -.5f, 0, s * -.15f, s * .12f).withScale(1.6f));
+                head.addOrReplaceChild("ear" + s, cube(s, 16, 14, -1, -2, -.5f, 2, 2, 1, 0), ear(k, which, s, PartPose.offsetAndRotation(s * 2.7f, -7.7f, -.5f, 0, s * -.15f, s * .12f).withScale(1.6f)));
             }
             case MERFOLK -> {
-                head.addOrReplaceChild("fin" + s, cube(s, 48, 20, -.5f, -4, 0, 1, 4, 7, -.1f), PartPose.offsetAndRotation(s * 4.1f, -2.4f, -1, .55f, s * .75f, 0).withScale(.75f));
+                head.addOrReplaceChild("fin" + s, cube(s, 48, 20, -.5f, -4, 0, 1, 4, 7, -.1f), ear(k, which, s, PartPose.offsetAndRotation(s * 4.1f, -2.4f, -1, .55f, s * .75f, 0).withScale(.75f)));
             }
-            case CATFOLK -> head.addOrReplaceChild("ear" + s, cube(s, 0, 10, -.5f, -1, -1, 1, 1, 2, 0), PartPose.offsetAndRotation(s * 2.6f, -7.8f, .2f, 0, 0, s * .1f).withScale(2.4f));
-            case BEARFOLK -> head.addOrReplaceChild("ear" + s, cube(s, 26, 0, -1, -1, -.5f, 2, 2, 1, 0), PartPose.offsetAndRotation(s * 3.6f, -8, -.3f, 0, 0, s * .25f).withScale(1.45f));
+            case CATFOLK -> head.addOrReplaceChild("ear" + s, cube(s, 0, 10, -.5f, -1, -1, 1, 1, 2, 0), ear(k, which, s, PartPose.offsetAndRotation(s * 2.6f, -7.8f, .2f, 0, 0, s * .1f).withScale(2.4f)));
+            case BEARFOLK -> head.addOrReplaceChild("ear" + s, cube(s, 26, 0, -1, -1, -.5f, 2, 2, 1, 0), ear(k, which, s, PartPose.offsetAndRotation(s * 3.6f, -8, -.3f, 0, 0, s * .25f).withScale(1.45f)));
             case HAWKFOLK -> {
-                for (int i = 0; i < 2; i++) head.addOrReplaceChild("tuft" + i + s, cube(s, 20 + i * 4, 14, -1, -3, 0, 2, 3, 0, 0), PartPose.offsetAndRotation(s * (3.6f + i * .5f), -6.6f + i * 1.6f, 1 + i, -.9f, 0, s * (.35f + i * .25f)));
+                for (int i = 0; i < 2; i++) head.addOrReplaceChild("tuft" + i + s, cube(s, 20 + i * 4, 14, -1, -3, 0, 2, 3, 0, 0), ear(k, which, s, PartPose.offsetAndRotation(s * (3.6f + i * .5f), -6.6f + i * 1.6f, 1 + i, -.9f, 0, s * (.35f + i * .25f))));
                 wing(body, s);
             }
-            case FOXFOLK -> head.addOrReplaceChild("ear" + s, CubeListBuilder.create().texOffs(s > 0 ? 15 : 8, 1).addBox(-1, -2, -.5f, 2, 2, 1), PartPose.offsetAndRotation(s * 2.6f, -7.6f, -.6f, 0, 0, s * .12f).withScale(1.8f));
-            case RABBITFOLK -> head.addOrReplaceChild("ear" + s, CubeListBuilder.create().texOffs(s > 0 ? 32 : 26, 0).addBox(-1, -5, -.5f, 2, 5, 1), PartPose.offsetAndRotation(s * 1.9f, -7.7f, .3f, -.18f, 0, s * .16f).withScale(1.5f));
+            case FOXFOLK -> head.addOrReplaceChild("ear" + s, CubeListBuilder.create().texOffs(s > 0 ? 15 : 8, 1).addBox(-1, -2, -.5f, 2, 2, 1), ear(k, which, s, PartPose.offsetAndRotation(s * 2.6f, -7.6f, -.6f, 0, 0, s * .12f).withScale(1.8f)));
+            case RABBITFOLK -> head.addOrReplaceChild("ear" + s, CubeListBuilder.create().texOffs(s > 0 ? 32 : 26, 0).addBox(-1, -5, -.5f, 2, 5, 1), ear(k, which, s, PartPose.offsetAndRotation(s * 1.9f, -7.7f, .3f, -.18f, 0, s * .16f).withScale(1.5f)));
             case MINOTAUR -> {
-                var horn = head.addOrReplaceChild("horn" + s, cube(s, 27, 0, 0, -1, -1, 4, 2, 2, 0), PartPose.offsetAndRotation(s * 3.8f, -6.6f, -.6f, 0, 0, s * -.2f));
+                var horn = head.addOrReplaceChild("horn" + s, cube(s, 27, 0, 0, -1, -1, 4, 2, 2, 0), ear(k, which, s, PartPose.offsetAndRotation(s * 3.8f, -6.6f, -.6f, 0, 0, s * -.2f)));
                 horn.addOrReplaceChild("tip", cube(s, 39, 0, 0, -2, -1, 2, 2, 2, 0), PartPose.offset(s * 2, -1, 0));
                 root.addOrReplaceChild("leg" + s, cube(s, 0, 16, -2, 0, -2, 4, 12, 4, .3f), PartPose.ZERO);
             }
@@ -146,7 +152,7 @@ public final class BeastParts {
                 sleeves(root, "", 42, 18);
             }
         }
-        return LayerDefinition.create(mesh, hide(k).w, hide(k).h);
+        return LayerDefinition.create(mesh, sheet(k)[0], sheet(k)[1]);
     }
 
     /** One long feather hanging down from its joint, ending in a point. */
@@ -232,6 +238,8 @@ public final class BeastParts {
                 if (kind == null) return;
                 state.setRenderData(KIND, kind);
                 state.setRenderData(FORM, w.length > 2);
+                var style = eternia.folk.client.SelfClient.style(avatar);
+                state.setRenderData(STYLE, style == null ? 0 : style);
                 if (kind == BeastKind.HAWKFOLK) state.showCape = false;   // it would hang through the wings
             }
         });
@@ -239,38 +247,45 @@ public final class BeastParts {
 
     /** The ears or horns of a relative who has a body of their own, in the space of the head. */
     static void relative(EntityModelSet models, String kind, PoseStack pose, SubmitNodeCollector out, int light, int overlay, int outline) {
-        var k = BeastKind.of(kind);
-        if (k != null) out.submitModelPart(EARS.computeIfAbsent(k, x -> models.bakeLayer(layer(x)).getChild("head")), pose, RenderTypes.entityCutout(hide(k).sheet()), light, overlay, null, hide(k).tint, outline);
+        var k = BeastKind.of(eternia.race.Blood.element(kind));
+        if (k == null) return;
+        var coat = Coat.shade(k.shown(), eternia.race.Blood.coat(kind) << Coat.COAT);
+        out.submitModelPart(EARS.computeIfAbsent(k, x -> models.bakeLayer(layer(x, 0)).getChild("head")), pose, RenderTypes.entityCutout(texture(coat)), light, overlay, null, coat.tint(), outline);
     }
     private static final Map<BeastKind, ModelPart> EARS = new EnumMap<>(BeastKind.class);
 
     private static final class Layer extends RenderLayer<AvatarRenderState, PlayerModel> {
-        private final Map<BeastKind, ModelPart> parts = new EnumMap<>(BeastKind.class);
+        private final Map<BeastKind, ModelPart[]> parts = new EnumMap<>(BeastKind.class);
         private final Map<BeastKind, Body> bodies = new EnumMap<>(BeastKind.class);
         Layer(RenderLayerParent<AvatarRenderState, PlayerModel> parent, EntityModelSet models) {
             super(parent);
-            for (var k : BeastKind.values()) { var root = models.bakeLayer(layer(k)); parts.put(k, root); bodies.put(k, new Body(root.getChild("body"), k)); }
+            for (var k : BeastKind.values()) {
+                var roots = new ModelPart[SHAPES];
+                for (int i = 0; i < SHAPES; i++) roots[i] = models.bakeLayer(layer(k, i));
+                parts.put(k, roots); bodies.put(k, new Body(roots[0].getChild("body"), k));
+            }
         }
 
         @Override public void submit(PoseStack pose, SubmitNodeCollector out, int light, AvatarRenderState state, float yRot, float xRot) {
             var kind = state.getRenderData(KIND);
             if (kind == null || state.isInvisible) return;
-            var root = parts.get(kind); var look = hide(kind); var model = getParentModel();
-            var type = RenderTypes.entityCutout(look.sheet());
+            int style = state.getRenderDataOrDefault(STYLE, 0);
+            var roots = parts.get(kind); var root = roots[0]; var look = Coat.shade(kind.shown(), style); var model = getParentModel();
+            var type = RenderTypes.entityCutout(texture(look));
             int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);
             boolean form = kind == BeastKind.WEREWOLF && Boolean.TRUE.equals(state.getRenderData(FORM));
             boolean bare = state.headItem.isEmpty() && state.wornHeadType == null && state.headEquipment.isEmpty();
-            if (bare) part(root, "head", model.head, pose, out, type, light, overlay, look.tint, state.outlineColor);
-            if (bare && form) part(root, "form_head", model.head, pose, out, type, light, overlay, look.tint, state.outlineColor);
-            if (form && state.chestEquipment.isEmpty()) part(root, "form_body", model.body, pose, out, type, light, overlay, look.tint, state.outlineColor);
+            if (bare) part(roots[Math.min(Coat.shape(style), SHAPES - 1)], "head", model.head, pose, out, type, light, overlay, look.tint(), state.outlineColor);
+            if (bare && form) part(root, "form_head", model.head, pose, out, type, light, overlay, look.tint(), state.outlineColor);
+            if (form && state.chestEquipment.isEmpty()) part(root, "form_body", model.body, pose, out, type, light, overlay, look.tint(), state.outlineColor);
             for (int s : new int[] {1, -1}) {
                 var arm = s > 0 ? model.leftArm : model.rightArm; var leg = s > 0 ? model.leftLeg : model.rightLeg;
-                if (state.chestEquipment.isEmpty()) for (String n : form ? new String[] {"form_arm", "form_shoulder"} : new String[] {"arm"}) part(root, n + s, arm, pose, out, type, light, overlay, look.tint, state.outlineColor);
-                if (state.legsEquipment.isEmpty() && state.feetEquipment.isEmpty()) part(root, (form ? "form_leg" : "leg") + s, leg, pose, out, type, light, overlay, look.tint, state.outlineColor);
+                if (state.chestEquipment.isEmpty()) for (String n : form ? new String[] {"form_arm", "form_shoulder"} : new String[] {"arm"}) part(root, n + s, arm, pose, out, type, light, overlay, look.tint(), state.outlineColor);
+                if (state.legsEquipment.isEmpty() && state.feetEquipment.isEmpty()) part(root, (form ? "form_leg" : "leg") + s, leg, pose, out, type, light, overlay, look.tint(), state.outlineColor);
             }
             pose.pushPose();
             model.body.translateAndRotate(pose);
-            out.submitModel(bodies.get(kind), state, pose, type, light, overlay, look.tint, null, state.outlineColor);
+            out.submitModel(bodies.get(kind), state, pose, type, light, overlay, look.tint(), null, state.outlineColor);
             pose.popPose();
         }
         private static void part(ModelPart root, String name, ModelPart on, PoseStack pose, SubmitNodeCollector out, net.minecraft.client.renderer.rendertype.RenderType type, int light, int overlay, int tint, int outline) {

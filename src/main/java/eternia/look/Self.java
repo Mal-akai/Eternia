@@ -35,7 +35,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 /**
  * Who a player's character is to look at: a body like those of the city people ({@link Look}, or -1 for the player's own
  * Minecraft skin), a height, a name and two traits. Everybody sees it, it survives death, and a new soul starts again.
- * Rules: docs/FAMILIES.md.
+ * Rules: docs/ROLEPLAY.md.
  */
 public record Self(int look, int height, String name, int traits, int genes, int rolls) {
     public static final int OWN_SKIN = -1, SHORT = 0, NORMAL = 1, TALL = 2, LONGEST = 24;
@@ -92,7 +92,7 @@ public record Self(int look, int height, String name, int traits, int genes, int
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
             apply(p);
             if (!of(p).made() && PlayerPoints.journal(p).getBooleanOr("created", false))
-                Voice.SYSTEMUS.say("Who are you?", "Choose your **face, clothes, name** and **two traits**. Later: **/mirror**.").button("LOOK", "/mirror").to(p);
+                Voice.SYSTEMUS.say("Who are you?", "**Roleplay:** choose your **face, clothes, name** and **two traits**. Later: **/mirror**.").button("LOOK", "/mirror").to(p);
         });
         game.addListener((BlockDropsEvent e) -> {
             if (e.getBreaker() instanceof ServerPlayer p && e.getState().getBlock() instanceof CropBlock c && c.isMaxAge(e.getState()) && Trait.has(p, Trait.GREEN_THUMB) && p.getRandom().nextInt(10) == 0)
@@ -139,7 +139,7 @@ public record Self(int look, int height, String name, int traits, int genes, int
         set(p, new Self(allowed(wish.look), Math.clamp(wish.height, SHORT, TALL), name, traits, Gene.hide(was.genes, Gene.hides(wish.genes)), was.rolls));
         eternia.race.RaceLook.choose(p, style);
         if (making) Creation.open(p);
-        else if (!was.made()) Voice.SYSTEMUS.say("So that is you, " + name(p), "You are {+" + Trait.names(traits).replace(", ", "} and {+") + "}. Change your looks any time with **/mirror**.").to(p);
+        else if (!was.made()) Voice.SYSTEMUS.say("So that is you, " + name(p), "You are {+" + Trait.names(traits).replace(", ", "} and {+") + "}. Your looks: **/mirror**. Marriage and children: **Codex > Roleplay**.").to(p);
     }
     public static void set(ServerPlayer p, Self s) { p.setData(TYPE, s); apply(p); }
     /** A soul that starts again is nobody yet. */
