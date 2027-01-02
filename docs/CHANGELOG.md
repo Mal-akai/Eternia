@@ -4,7 +4,7 @@ Author: Claude. Requested by GOD: a ton of bosses that are worth fighting. The l
 
 - **Strongly Worded Letter:** paper, feather, ink sac and a **diamond**. Right-click outside and **a boss near your level that you never beat** comes to you.
 - **Choose your boss:** write its name on the letter at an **anvil**. It comes at any hour and in any weather.
-- **One letter a day.** Beating the same boss again still pays **a third of the points and no coins**.
+- **One letter a day** for you and everyone near you. Beating the same boss again still pays **a third of the points and no coins**.
 - Any **boss material** instead of the diamond makes **two** letters. Every boss page in the Codex and the guide's first boss quest tell about it.
 
 # The top of the ladder: a pyramid in a pinstripe suit and the king of every storm, levels 96 and 100 — 1 Jan 2027

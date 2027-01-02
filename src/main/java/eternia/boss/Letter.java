@@ -38,12 +38,12 @@ import net.minecraft.world.phys.Vec3;
  * The Strongly Worded Letter, which calls a boss. Without a name on it, it goes to whomever the Guild has a price on, or else to
  * the boss nearest the player's own level that they never beat. Named on an anvil after a boss, it goes to that one. The place,
  * hour and weather a boss waits for by itself don't matter to a letter; its world does, and swimmers need water.
- * One letter a day for each player, and it counts as a meeting, so nobody fights more bosses by writing. PROVISIONAL BALANCE.
+ * One letter a day for a player and everybody near them, and it counts as a meeting, so nobody fights more bosses by writing. PROVISIONAL BALANCE.
  */
 public final class Letter extends Item {
     Letter(Properties p) { super(p); }
 
-    /** Ticks before the same player's next letter. */
+    /** Ticks before the next letter of the same player, or of anybody who was near. */
     static final long WAIT = 24000;
     private static final String NEXT = "eternia_boss_letter";
 
@@ -93,7 +93,7 @@ public final class Letter extends Item {
         To to = null;
         if (!name.isEmpty()) { to = named(name); if (to == null) return "**Nobody is called \"" + name.replaceAll("[*{}_]", "") + "\".** Write the name of **one boss** on it at an **anvil**."; }
         long left = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG).getLongOr(NEXT, 0) - w.getGameTime();
-        if (left > 0) { long min = (left + 1199) / 1200; return "**One letter a day.** You can send the next in **" + min + " minute" + (min == 1 ? "" : "s") + "**."; }
+        if (left > 0) { long min = (left + 1199) / 1200; return "**One letter a day** for you and everyone near you. You can send the next in **" + min + " minute" + (min == 1 ? "" : "s") + "**."; }
         if (to != null && to.dimension() != w.dimension()) return "**" + to.name + "** lives in **" + world(to.dimension()) + "**. Send the letter from there.";
         if (!w.getEntitiesOfClass(Mob.class, new AABB(p.blockPosition()).inflate(Bosses.APART, 96, Bosses.APART), Bosses::is).isEmpty()) return "**Another boss is near.** Beat it first, or go **" + Bosses.APART + " blocks** away.";
         boolean roof = w.dimensionType().hasCeiling(); if (!roof && w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, p.getBlockX(), p.getBlockZ()) > p.getBlockY() + 1) return "Go **outside**. A letter needs **open sky**.";
@@ -116,7 +116,9 @@ public final class Letter extends Item {
     private static boolean come(ServerLevel w, ServerPlayer p, To t, BlockPos at) {
         Mob it = t.spec == null ? Bosses.arrive(w, Vec3.atBottomCenterOf(at)) : Bosses.arrive(w, Vec3.atBottomCenterOf(at), t.spec); if (it == null) return false;
         long now = w.getGameTime(); Bosses.note(p, t.spec == null ? Bosses.NEXT : "eternia_boss_next_" + t.id, now + Bosses.AGAIN, w);
-        var kept = p.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(NEXT, now + WAIT); p.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+        for (ServerPlayer q : w.players()) if (q == p || q.distanceToSqr(p) < Bosses.APART * Bosses.APART) {          // friends fight it too, so ten of them can't call ten a day
+            var kept = q.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG); kept.putLong(NEXT, now + WAIT); q.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+        }
         w.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.4f, .8f); w.playSound(null, p.blockPosition(), SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, .7f, 1.4f);
         Vec3 from = p.getEyePosition().add(p.getLookAngle().scale(.8)), way = it.position().subtract(from);
         w.sendParticles(ParticleTypes.FLAME, from.x, from.y, from.z, 18, .15, .15, .15, .02);
@@ -135,7 +137,7 @@ public final class Letter extends Item {
         else out.accept(Component.literal("Use: calls a boss near your level that you never beat.").withStyle(ChatFormatting.BLUE));
         if (to != null) out.accept(Component.literal("Use: calls it, at any hour and in any weather.").withStyle(ChatFormatting.BLUE));
         else out.accept(Component.literal("Write a boss's name on it at an anvil to choose one.").withStyle(ChatFormatting.BLUE));
-        out.accept(Component.literal("One letter a day (20 minutes).").withStyle(ChatFormatting.BLUE));
+        out.accept(Component.literal("One letter a day (20 minutes) for you and everyone near you.").withStyle(ChatFormatting.BLUE));
     }
 
     // ---- the launch test ---------------------------------------------------------------------------------------------

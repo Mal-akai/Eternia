@@ -382,7 +382,7 @@ The **Strongly Worded Letter** (`eternia.boss.Letter`) calls a boss to whoever s
 - **Without a name** it goes to the boss the Guild has a price on for you, or else to the one **nearest your level that you never beat**.
 - **Named at an anvil** after a boss, it goes to that one: `Rain Supreme`, `deja vu`, `weather`. Capitals and accents don't matter, and a part of the name is enough if it fits only one. The tooltip says who it is for and their level. A stack is named at once.
 - **Right-click outside.** The boss comes 18 to 48 blocks away, whatever the place, hour and weather. Its world must be right, and bosses that swim need open water 3 blocks deep nearby.
-- **One letter a day** (20 minutes) for each player. It counts as a meeting, so the next boss that comes by itself waits as usual. The pay stays the same: the full prize for a first win, a third of the points and no coins after that.
+- **One letter a day** (20 minutes) for you and everybody within 160 blocks, because friends fight and are paid together. It counts as a meeting, so the next boss that comes by itself waits as usual. The pay stays the same: the full prize for a first win, a third of the points and no coins after that.
 - A letter that can't be delivered is not used up, and it says what is in the way.
 
 Price, wait and distances are Claude's and *provisional*.
