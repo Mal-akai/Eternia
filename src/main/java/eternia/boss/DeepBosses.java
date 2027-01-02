@@ -390,7 +390,7 @@ final class DeepBosses {
         b.item("iron_rations", p -> new BossItem(p, null, "High in iron. Only iron.", List.of("Haste II for 2 minutes,", "Resistance for 30 seconds."), 0, false, null), () -> food(8, .9f, new MobEffectInstance(MobEffects.HASTE, 2400, 1), new MobEffectInstance(MobEffects.RESISTANCE, 600)).rarity(Rarity.RARE));
     }
     private static void waxPoetic() {
-        var b = BossSpec.of("wax_poetic", "Wax Poetic", "A Poem in Eleven Hundred Verses").level(35).body(WaxPoetic::new, 1.9f, 4.7f).in(Level.NETHER).fireproof().color(0xffc848)
+        var b = BossSpec.of("wax_poetic", "Lord Byrn", "A Poem in Eleven Hundred Verses").level(35).body(WaxPoetic::new, 1.9f, 4.7f).in(Level.NETHER).fireproof().color(0xffc848)
             .arrives(under(x -> x.is(BiomeTags.IS_NETHER), (w, p, at) -> true), "Somebody clears his throat", "**A candle in a velvet coat** is reading aloud to the **{way}**. Nobody asked.")
             .codex("He was a poet who swore to read until his candle went out. It never did, so now he **is** the candle.",
                 "His **big verse** sets everybody within 22 blocks on fire, wherever they stand. **Step into the wax** he drips on the floor: a coat of it makes you slow, but it **stops that fire**. If everybody wears one, he burns out and is stunned for 6 seconds. You have 2 seconds from his deep breath.",

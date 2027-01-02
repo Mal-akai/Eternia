@@ -20,15 +20,23 @@ public final class HighBosses {
     static final int HIGH = 110;
     private static final Place.Test SUBURBS = (w, p, at) -> Capital.intersects(w, at, SUBURB) && !Capital.intersects(w, at, 8);
 
-    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, KNIGHTMARE, DINGBAT, GUSTAV, WRAPSTAR, VANGECKO, URSA;
-    static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL, CHAPEL;
+    private static final java.util.Set<net.minecraft.world.level.levelgen.structure.StructureType<?>> OLD = java.util.Set.of(net.minecraft.world.level.levelgen.structure.StructureType.STRONGHOLD, net.minecraft.world.level.levelgen.structure.StructureType.DESERT_PYRAMID, net.minecraft.world.level.levelgen.structure.StructureType.JUNGLE_TEMPLE, net.minecraft.world.level.levelgen.structure.StructureType.WOODLAND_MANSION, net.minecraft.world.level.levelgen.structure.StructureType.RUINED_PORTAL);
+    /** Within about five chunks of a ruin or the way into a dungeon. */
+    private static final Place.Test RUINS = (w, p, at) -> {
+        var c = net.minecraft.world.level.ChunkPos.containing(at);
+        for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) if (w.hasChunk(c.x() + x, c.z() + z) && !w.structureManager().startsForStructure(c.x() + x, c.z() + z, s -> s instanceof eternia.sites.Sites.Site || OLD.contains(s.type())).isEmpty()) return true;
+        return false;
+    };
+
+    public static BossSpec PALLBEARER, COPYCAT, DEADBOLT, COO, KETTLEDRUM, WEATHERCOCK, CURFEW, CUMULONIMBAA, RACCOONTEUR, MOOMENTUM, BILL, KNIGHTMARE, DINGBAT, GUSTAV, WRAPSTAR, VANGECKO, URSA, PAIGE, MARY, HARE, WAXY, STATUE, BUFFOON;
+    static BossSpec.PropType GRAVE, LIT, DARK, TUFT, BARREL, PARCEL, CHAPEL, PAGE, MOON, WAX, FLAME, SEAL, ANCHOR;
     static BossSpec.PropType[] POTS;
-    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER, STORM, SONG, MASTERSTROKE, WISH;
+    static DeferredItem<BossItem> GRAVE_CONCERN, MIRROR, LOCKDOWN, COURT, METRONOME, CHANGE, STORY, NINE, SHELLS, TRAIL, SENDER, GAMBIT, DINNER, STORM, SONG, MASTERSTROKE, WISH, TWIST, MAGIC, BOUNCE, DAWN, ADJOURN, RISE;
 
     /** Called before the registries close. */
     static void all() {
         HighGear.listen();
-        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); knightmare(); dingbat(); gustav(); wrapstar(); vangecko(); ursa();
+        pallbearer(); copycat(); deadbolt(); coo(); kettledrum(); weathercock(); curfew(); cumulonimbaa(); raccoonteur(); moomentum(); bill(); knightmare(); dingbat(); gustav(); wrapstar(); vangecko(); ursa(); paige(); mary(); hare(); waxy(); statue(); buffoon();
     }
 
     /** Puts a boss in the room of a site that is being built: it waits there for good, facing {@code yaw}, and lets go of whoever is further than {@code leash} from its spot. */
@@ -292,6 +300,101 @@ public final class HighBosses {
         b.material("lost_nightcap", Rarity.RARE, "Please give it back. Please.");
         b.material("sprinkled_stars", Rarity.COMMON, "They get everywhere.");
         b.armour("Somebody up there likes you.", HighArmour.STARS);
+    }
+    private static void paige() {
+        var b = PAIGE = BossSpec.of("paige", "Paige Turner", "You won't be able to put her down").level(72).body(PaigeTurner::new, 2.8f, 4.6f).color(0xffc46a)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(RUINS), "Somebody has returned a book after nine hundred years", "**Paige Turner** is reading among the ruins, to the **{way}**.")
+            .codex("A dragon bound in red leather. She has read every book in every ruin, and you are interrupting the good part.",
+                "When she **reads aloud**, pages as high as a house **sweep over the whole field**, each from another side. **Every page has a torn hole: run into the gold lane** before it comes. Three pages, four from half health. If **nobody is hit**, she loses her place: **stunned for 5.5 seconds**. Stand **between** her paper planes, then take **one step**.",
+                "**Near ruins and dungeons.**",
+                "**Plot Twist** makes monsters turn on each other.", "Near ruins and dungeons");
+        PAGE = b.prop("paige_page", .6f, 4.6f, 1, () -> Blocks.BOOKSHELF, false);
+        TWIST = b.special("plot_twist", "Nobody saw that coming. Nobody.", List.of("Use: " + (int) b.gear(6) + " damage to foes within 12 blocks.", "Monsters turn on each other for", "8 seconds. Every 40 seconds."), 800, HighGear::twist);
+        b.weapon("paper_cut", 1.7, 2000, Rarity.RARE, BossSpec.mends("wyrm_binding"), "It hurts far more than it should.", List.of("Full swings leave a cut that does", (int) b.gear(6) + " more damage over 3 seconds."), HighGear::paper);
+        b.charge("spoiler_alert", "The dragon did it.", List.of("Use: foes within 32 blocks glow through", "walls for 20 seconds and are weaker", "for 10."), 300, HighGear::spoil);
+        b.material("wyrm_binding", Rarity.UNCOMMON, "Genuine dragon leather. Ask the dragon.");
+        b.material("cliffhanger", Rarity.RARE, "And then, all of a sudden,");
+        b.material("dog_ear", Rarity.COMMON, "Somebody did this on purpose.");
+        b.armour("You always know where you were.", HighArmour.BOOKMARK);
+    }
+    private static void mary() {
+        var b = MARY = BossSpec.of("mary", "Mary O'Nette", "Mind your manners").level(76).body(MaryONette::new, 2.2f, 5.2f).color(0xff8fb4)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(SUBURBS), "Sit up straight. She is coming", "**Mary O'Nette** is looking for pupils outside the city, to the **{way}**.")
+            .codex("A governess on strings. Nobody has ever seen who holds them, and it is rude to ask.",
+                "In her **lesson** she shows a dance: **jump, sneak, stand still, look up**, four steps in some order, five from half health. **Remember it and dance it back**, one step at each drum. A wrong step **yanks you into the air**. With **one mistake at most** her strings tangle: **stunned for 5.5 seconds**. Her **waltz** comes twice, so step aside twice.",
+                "**Outside the walls of a city.**",
+                "**The Magic Word** makes every foe jump.", "Near cities");
+        MAGIC = b.special("the_magic_word", "You know which one.", List.of("Use: foes within 10 blocks jump. They", "land hard: " + (int) b.gear(8) + " damage. Bosses stay", "down, but get hurt. Every 35 seconds."), 700, HighGear::magic);
+        b.weapon("string_theory", 1.5, 2100, Rarity.RARE, BossSpec.mends("polished_limb"), "Everything is tied together.", List.of("Full swings also pull in the nearest other", "foe within 7 blocks: " + (int) b.gear(7) + " damage to it."), HighGear::tie);
+        b.charge("pulling_strings", "It is all about who you know.", List.of("Use: for 20 seconds you jump three", "blocks high and fall slowly."), 300, HighGear::strings);
+        b.material("polished_limb", Rarity.UNCOMMON, "An arm, or possibly a leg.");
+        b.material("painted_smile", Rarity.RARE, "It does not come off. She tried.");
+        b.material("loose_thread", Rarity.COMMON, "Do not pull it.");
+        b.armour("Somebody is looking after you. From above.", HighArmour.YANK);
+    }
+    private static void hare() {
+        var b = HARE = BossSpec.of("hare", "Hare Apparent", "Next in line for the moon").level(80).body(HareApparent::new, 2.3f, 4.8f).color(0xbcd4ff)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN)).when(Place.NIGHT).when((w, p, at) -> at.getY() >= 90 && !w.isRaining()), "The moon looks nearer than it did a minute ago", "**Hare Apparent** has come down from the moon, to the **{way}**.")
+            .codex("The prince of the moon, who pounds rice cakes up there all night. He will be king one day, and he is tired of waiting.",
+                "He makes you **as light as on the moon** and **hangs it over the field**. **Jump under it and hit it three times**, or shoot it: it **falls on him**, **stunned for 6 seconds**. Too slow, and it **falls on you**. He keeps pounding the ground: **be in the air when the ring comes**. His **rice cakes** stick to your feet.",
+                "**Above height 90, on clear nights.**",
+                "**Over the Moon** makes every landing a blow.", "High country, on clear nights");
+        MOON = b.prop("hare_moon", 2.6f, 2.6f, 3, () -> Blocks.CALCITE, true);
+        BOUNCE = b.special("over_the_moon", "It is a small step, actually.", List.of("Use: for 12 seconds you jump as if on the", "moon. Each landing does " + (int) b.gear(8) + " damage", "within 4 blocks. Every 45 seconds."), 900, HighGear::bounce);
+        b.weapon("mochi_masher", 1.0, 2200, Rarity.RARE, BossSpec.mends("moon_fur"), "Breakfast and weapon in one.", List.of("Full swings stick foes for 2 seconds. Foes", "who can hardly walk take " + (int) b.gear(7) + " more damage."), HighGear::mash);
+        b.charge("moon_cake", "Made on the moon, by paw.", List.of("Use: heals 6 hearts at once."), 400, (p, w, s) -> { if (p.getHealth() >= p.getMaxHealth()) return false; p.heal(12); w.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.GENERIC_EAT.value(), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1.1f); return true; });
+        b.material("moon_fur", Rarity.UNCOMMON, "Hare today, gone tomorrow.");
+        b.material("paper_crown", Rarity.RARE, "The real one is still taken.");
+        b.material("moon_rice", Rarity.COMMON, "Sticky, sweet and slightly lighter than it should be.");
+        b.armour("Four lucky feet, and two of them are yours.", HighArmour.LUCKY);
+    }
+    private static void waxy() {
+        var b = WAXY = BossSpec.of("wax", "Wax Lyrical", "The last light in the crypt").level(84).body(WaxLyrical::new, 2.6f, 5.3f).color(0xffb84a)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(RUINS).when(Place.NIGHT), "Every candle in the ruins has just gone out", "**Wax Lyrical** is holding a vigil by the ruins, to the **{way}**.")
+            .codex("The great candle of some forgotten crypt. He has been burning at both ends, and he would like some quiet.",
+                "At his **vigil** four candles rise round him. **Hit a candle to light it. Light all four at once**, and he melts: **stunned for 6 seconds**. Every few breaths he **blows one out** along a bright line. **Stand in that line** and you take the breath instead: it hurts, but **the candle stays lit**. Too slow, and the dark **bursts 9 blocks wide**.",
+                "**Near ruins and dungeons, at night.**",
+                "**Enlightenment** sends eight flames after your foes.", "Near ruins and dungeons, at night");
+        WAX = b.prop("wax_candle", 1.1f, 2.4f, 1, () -> Blocks.HONEYCOMB_BLOCK, false); FLAME = b.prop("wax_candle_lit", 1.1f, 2.4f, 1, () -> Blocks.HONEYCOMB_BLOCK, true);
+        DAWN = b.special("enlightenment", "It finally dawned on them.", List.of("Use: eight flames fly at the nearest foes", "within 14 blocks, " + (int) b.gear(4) + " damage each, and", "set them on fire. Every 35 seconds."), 700, HighGear::light);
+        b.weapon("snuff_said", 1.1, 2300, Rarity.RARE, BossSpec.mends("crypt_tallow"), "The last word, on a stick.", List.of("Full swings set foes on fire. A foe who already", "burns is put out: " + (int) b.gear(8) + " more damage."), HighGear::snuff);
+        b.charge("bright_idea", "It comes to you suddenly.", List.of("Use: Fire Resistance, Night Vision and", "Strength II for 45 seconds."), 400, HighGear::idea);
+        b.material("crypt_tallow", Rarity.UNCOMMON, "Better not to ask what it is made of.");
+        b.material("eternal_flame", Rarity.RARE, "Guaranteed for a hundred years.");
+        b.material("spent_match", Rarity.COMMON, "It gave everything it had.");
+        b.armour("You have never been so well lit.", HighArmour.MELT);
+    }
+    private static void statue() {
+        var b = STATUE = BossSpec.of("statue", "Statue of Limitations", "Your time is almost up").level(88).body(StatueOfLimitations::new, 2.4f, 4.9f).color(0xffd76a)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER)).when(SUBURBS).when(Place.DAY), "There is an empty plinth in the city square", "The **Statue of Limitations** is hearing cases outside the city, to the **{way}**.")
+            .codex("Justice, in marble. He got off his plinth to look for someone in particular, and you will do.",
+                "At his **trial** he takes your blows down in a **file**: only a quarter of each lands. **Hit him five times or more, then run to the golden seal and hit it** before time is up. Then the **whole file lands at once, and half as much again**, and he is **stunned for 5 seconds**. Too slow, and the **case is dismissed**: a blast 8 blocks wide, and he heals. The more you hit, the more it pays, and the less time is left.",
+                "**Outside the walls of a city, by day.**",
+                "**Court Adjourned** holds every foe where it stands.", "Near cities, by day");
+        SEAL = b.prop("statue_seal", 1.4f, 1.3f, 1, () -> Blocks.GOLD_BLOCK, false);
+        ADJOURN = b.special("court_adjourned", "All rise. Not you.", List.of("Use: foes within 10 blocks take " + (int) b.gear(8) + " damage and", "can't move for 4 seconds. Players for 1.5,", "bosses not at all. Every 40 seconds."), 800, HighGear::adjourn);
+        b.weapon("case_closed", 1.0, 2400, Rarity.RARE, BossSpec.mends("verdict_marble"), "Bang, and that is the law.", List.of("Every fourth full swing is the verdict:", (int) b.gear(13) + " more damage."), HighGear::verdict);
+        b.charge("bail_money", "Non-refundable.", List.of("Use: ends every harmful effect on you", "and heals 4 hearts."), 400, HighGear::bail);
+        b.material("verdict_marble", Rarity.UNCOMMON, "Cold, hard, and final.");
+        b.material("golden_gavel", Rarity.RARE, "A small one, for small crimes.");
+        b.material("fine_print", Rarity.COMMON, "You agreed to this.");
+        b.armour("You have the right to remain standing.", HighArmour.DISMISS);
+    }
+    private static void buffoon() {
+        var b = BUFFOON = BossSpec.of("buffoon", "Hot Air Buffoon", "He rises above it all").level(92).body(HotAirBuffoon::new, 3, 5.8f).color(0xff8a3c)
+            .arrives(Place.land(x -> !x.is(BiomeTags.IS_OCEAN) && !x.is(BiomeTags.IS_RIVER) && !x.is(BiomeTags.IS_FOREST) && !x.is(BiomeTags.IS_JUNGLE)).when(Place.DAY).when((w, p, at) -> !w.isRaining()), "Somebody is laughing, a long way up", "The **Hot Air Buffoon** has landed in open country, to the **{way}**.")
+            .codex("A balloon that ran away from the fair and took the jester with it. By now nobody can tell them apart.",
+                "He **floats up where nobody can reach him** and drops sandbags. His **anchor drags round the field** on its rope. **Hit the anchor five times** to nail it down: each blow slows it, and the fifth **pulls him out of the sky, stunned for 6 seconds**. Don't stand in front of it. Too slow, and **burning ballast falls on everybody**: run out of the big circle. On the ground his **burner sweeps from one side to the other**.",
+                "**Open country, on clear days.**",
+                "**Full of Hot Air** takes you straight up.", "Open country, on clear days");
+        ANCHOR = b.prop("buffoon_anchor", 1.3f, 1.8f, 5, () -> Blocks.IRON_BLOCK, false);
+        RISE = b.special("full_of_hot_air", "You have always been told so.", List.of("Use: shoots you 15 blocks up. You fall slowly", "for 12 seconds, and foes within 5 blocks", "burn for " + (int) b.gear(7) + " damage. Every 20 seconds."), 400, HighGear::rise);
+        b.weapon("anchors_away", .9, 2500, Rarity.RARE, BossSpec.mends("motley_silk"), "Found it. In somebody.", List.of("Full swings nail foes down for 1.5 seconds", "and do " + (int) b.gear(6) + " more damage. Every 4 seconds."), HighGear::nail);
+        b.charge("party_balloon", "Hold on tight. Or don't.", List.of("Use: foes within 7 blocks float up for", "3 seconds. Bosses are too heavy."), 300, HighGear::party);
+        b.material("motley_silk", Rarity.UNCOMMON, "Loud enough to hear.");
+        b.material("jesters_bell", Rarity.RARE, "It laughs when nobody is near.");
+        b.material("loose_ballast", Rarity.COMMON, "Sand. Very sarcastic sand.");
+        b.armour("Nothing can bring you down.", HighArmour.FLOAT);
     }
     /** The hour around sunrise and sunset. */
     static boolean twilight(long clock) { long t = Math.floorMod(clock, 24000L); return t > 11500 && t < 13800 || t > 22300 || t < 700; }

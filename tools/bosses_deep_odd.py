@@ -1,4 +1,4 @@
-"""Models and moves of the sixth wave of bosses of the deep: Minor Inconvenience, Knock Knock, Magnetic Personality, Wax Poetic, Loophole. All original."""
+"""Models and moves of the sixth wave of bosses of the deep: Minor Inconvenience, Knock Knock, Magnetic Personality, Lord Byrn, Loophole. All original."""
 import math
 from deep_kit import S, C, TAU, Z, act, ease, hold, ring
 from sculpt import R, P, Sculpt, arc, clip, hump, ramp
@@ -124,7 +124,7 @@ def pole():                                                        # a switch: t
     a.box('top', [-9, 19, -3], [9, 6, 6], 'red', t=.3); a.box('top', [0, 19, -3], [9, 6, 6], 'blue', t=.3); a.box('top', [-7, 21.2, -3.8], [4.6, 1.6, 7.6], 'plus'); a.box('top', [-5.5, 19.7, -3.8], [1.6, 4.6, 7.6], 'plus'); a.box('top', [2.4, 21.2, -3.8], [4.6, 1.6, 7.6], 'minus')
     return a, {'idle': clip(2, True, {('top', R): lambda t: (0, 180 * t, 0), ('top', P): lambda t: (0, 1.4 * S(TAU * t / 2), 0)}, .1)}
 
-# ---------------------------------------------------------------- Wax Poetic: a candle with a great deal to say
+# ---------------------------------------------------------------- Lord Byrn: a candle with a great deal to say
 def wax():
     a = Sculpt({'wax': ('skin', ramp('8c6c48 b89868 dcc090 f4e2b8 fff6dc ffffff')), 'drip': ('skin', ramp('a88458 d0b07c ecd4a4 fcf0cc ffffff')), 'plum': ('fur', ramp('1c0824 381040 5c1c64 8c3090 bc5cbc e89ce0')), 'gold': ('plate', ramp(GOLD)), 'dark': ('plate', ramp('14080c 2c141c 48242c')), 'flame': ('glow', ramp('e04808 ff8c18 ffc848 fff4b0')), 'core': ('glow', ramp('ffd060 fff0a0 ffffe0 ffffff')), 'blue': ('glow', ramp('1c48d0 4890ff a0dcff')), 'wick': ('bark', ramp('0c0808 201414 382420')), 'quill': ('feather', ramp('581020 941c30 d03c48 f47868 ffc0a0')), 'paper': ('skin', ramp('8c7450 b89c6c dcc490 f4e6bc fffae0')), 'ink': ('plate', ramp('08040c 180c20 2c1838')), 'cheek': ('skin', ramp('c85c48 e88868 ffb090'))})
     a.bone('root'); a.bone('body', 'root', (0, 16, 0)); a.bone('head', 'body', (0, 48, 0)); a.bone('flame', 'head', (0, 69, 0)); a.bone('tongue', 'flame', (0, 78, 0)); a.bone('arm_{s}', 'body', (12, 42, 0)); a.bone('fore_{s}', 'arm_{s}', (18, 32, -1)); a.bone('quill', 'fore_r', (-20, 24, -5)); a.bone('scroll', 'fore_l', (20, 24, -5)); a.bone('tails', 'body', (0, 28, 6)); a.bone('dish', 'root', (0, 8, 0))

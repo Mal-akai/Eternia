@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
-/** What the things left by Minor Inconvenience, Knock Knock, Magnetic Personality, Wax Poetic and Loophole do. Extra harm is a share of a hit, see {@link DeepestGear#part}. PROVISIONAL BALANCE. */
+/** What the things left by Minor Inconvenience, Knock Knock, Magnetic Personality, Lord Byrn and Loophole do. Extra harm is a share of a hit, see {@link DeepestGear#part}. PROVISIONAL BALANCE. */
 final class DeepOddGear {
     private DeepOddGear() {}
     private static final Map<Player, Integer> SHUT = new WeakHashMap<>(); private static final Map<Player, LivingEntity> WITNESS = new WeakHashMap<>();
@@ -79,7 +79,7 @@ final class DeepOddGear {
         if (out && !DeepGear.extra(p, w, foe, DeepestGear.part(p, .6), null)) return; if (!Bosses.is(foe)) Boss.shove(foe, d.scale(out ? .7 : -.4).add(0, .12, 0)); w.sendParticles(new net.minecraft.core.particles.DustParticleOptions(out ? 0xff5838 : 0x38a0ff, 1.2f), foe.getX(), foe.getY() + 1, foe.getZ(), 16, .3, .5, .3, 0); DeepGear.sound(w, foe, SoundEvents.ANVIL_LAND, .5f, out ? 1.1f : 1.7f);
     }
 
-    // ---- Wax Poetic -------------------------------------------------------------------------------------------
+    // ---- Lord Byrn -------------------------------------------------------------------------------------------
     /** Wax On, Wax Off: on them, and off you. */
     static boolean wax(ServerPlayer p, ServerLevel w, ItemStack stack) {
         p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400, 0, false, true)); p.clearFire(); DeepGear.sound(w, p, SoundEvents.HONEY_BLOCK_PLACE, 1.5f, .6f); w.sendParticles(ParticleTypes.WAX_ON, p.getX(), p.getY() + .4, p.getZ(), 90, 3, .3, 3, 1);

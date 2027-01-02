@@ -62,7 +62,7 @@ def pole_position():
 def iron_rations():                                              # a tin with a fork stuck to it
     i = Icon().poly([(2, 4), (14, 4), (14, 13.4), (2, 13.4)], STEEL, t=.1); i.oval(2, 1.6, 14, 6.4, STEEL, t=.5); i.oval(3.6, 2.6, 12.4, 5.6, COPPER, t=.2, rim=False, grain=1); i.oval(2, 11.4, 14, 15.4, STEEL, t=-.3); i.poly([(2, 7.4), (8, 8.4), (8, 12.4), (2, 11.4)], RED, t=.3, rim=False).poly([(14, 7.4), (8, 8.4), (8, 12.4), (14, 11.4)], BLUE, t=.3, rim=False); i.path([(12.4, 14.4), (13.6, 6.4)], 1, IRON, t=.7); return i.dots(IRON[5], (12, 5), (14, 5), (15, 4)).dots(WHITE, (4, 3), (4, 9), (3, 7)).dots(COPPER[4], (6, 4), (9, 4))
 
-# ---- Wax Poetic
+# ---- Lord Byrn
 def wax_on_wax_off():                                            # a seal, freshly pressed
     i = Icon().poly([(8, .8), (11, 1.6), (14, 3.4), (14.8, 7), (14.6, 11), (12.4, 13.6), (9, 15.4), (5, 14.6), (2.2, 12.6), (1, 9), (1.8, 4.6), (4.6, 2)], PLUM, t=.1, grain=.6); i.hoop(3.4, 3.4, 12.6, 12.8, 1.1, PLUM, t=.9, rim=False); i.path([(8, 11), (8, 7)], 1.9, WAX, rim=False, t=.5); i.poly([(8, 3.8), (9.6, 6.4), (8, 7.6), (6.4, 6.4)], FIRE, t=.6, rim=False); i.path([(12.6, 13), (13.4, 15.6)], 1.9, PLUM, t=.5); return i.dots(WHITE, (4, 3), (3, 5)).dots(FIRE[4], (8, 5)).dots(PLUM[5], (5, 12), (12, 5))
 def rejected_poem():

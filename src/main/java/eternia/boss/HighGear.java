@@ -47,14 +47,14 @@ final class HighGear {
 
     private record Wound(int at, float much) { }
     private record Lure(ServerLevel w, Vec3 at, long until, ServerPlayer by, boolean bread) { }
-    private static final class Kit { final Deque<Wound> wounds = new ArrayDeque<>(); int mirror = -1, court = -1, pigeons, song = -1, combo, swings, cloud = -1, refuse = -1, row, trail = -1, gale = -1, mic, colour, coats; Vec3 step = Vec3.ZERO; java.lang.ref.WeakReference<LivingEntity> last, canvas; }
+    private static final class Kit { final Deque<Wound> wounds = new ArrayDeque<>(); int mirror = -1, court = -1, pigeons, song = -1, combo, swings, cloud = -1, refuse = -1, row, trail = -1, gale = -1, bounce = -1, mic, colour, coats, verdict, nail; double top; Vec3 step = Vec3.ZERO; java.lang.ref.WeakReference<LivingEntity> last, canvas; }
     private record Step(long at, ServerPlayer by, ServerLevel w, Vec3 pos) { }
     private record Soon(long at, ServerPlayer by, ServerLevel w, LivingEntity foe) { }
     private static final List<Step> STEPS = new ArrayList<>();
     private static final List<Soon> SOON = new ArrayList<>();
     private static final List<Step> GONGS = new ArrayList<>();
     /** What happens to somebody, or some place, a little later. */
-    private record Due(long at, ServerPlayer by, ServerLevel w, LivingEntity foe, Vec3 pos) { }
+    private record Due(long at, ServerPlayer by, ServerLevel w, Runnable what) { }
     private static final List<Due> DUE = new ArrayList<>();
     private static final Map<ServerPlayer, Kit> KITS = new WeakHashMap<>();
     private static final Map<LivingEntity, Long> ASLEEP = new WeakHashMap<>();
@@ -107,6 +107,7 @@ final class HighGear {
         if (t.cloud == now) { t.cloud = -1; burst(p, w); } else if (t.cloud > now && now % 2 == 0) { double a = now * .5; w.sendParticles(ParticleTypes.CLOUD, p.getX() + Math.cos(a), p.getY() + .4 + now % 9 * .15, p.getZ() + Math.sin(a), 1, .1, .1, .1, 0); }
         if (t.trail > now) stride(p);
         if (t.gale > now) spin(p, w, t.gale - now);
+        if (t.bounce > now) hop(p, w, t);
         if (t.refuse > now && now % 2 == 0) { double a = now * .6; w.sendParticles(ParticleTypes.WAX_ON, p.getX() + Math.cos(a) * 1.3, p.getY() + 1, p.getZ() + Math.sin(a) * 1.3, 1, 0, .5, 0, 0); }
         if (t.mirror > now && now % 3 == 0) { double a = now * .3; w.sendParticles(ParticleTypes.END_ROD, p.getX() + Math.cos(a), p.getY() + 1, p.getZ() + Math.sin(a), 1, 0, .2, 0, 0); }
         if (t.court > now) for (int i = 0; i < t.pigeons; i++) { double a = now * .18 + i * Math.PI * 2 / 3; w.sendParticles(ParticleTypes.CLOUD, p.getX() + Math.cos(a) * 1.1, p.getY() + 1.9, p.getZ() + Math.sin(a) * 1.1, 0, 0, 0, 0, 0); }
@@ -342,7 +343,7 @@ final class HighGear {
         var all = foes(p, p.position(), 10); if (all.isEmpty()) { tell(p, "Nobody in the audience"); return false; } int n = 0;
         for (LivingEntity e : all) {
             if (n++ >= 5) break; Vec3 from = p.position().add(0, 1, 0), d = e.getBoundingBox().getCenter().subtract(from); SpellFx.spawn(w, from, SpellFx.BEAM, 0xf0e0b8, .2f, 12, d.normalize(), (float) d.length());
-            int t = e instanceof ServerPlayer ? 30 : 80; if (!Bosses.is(e)) { e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, t, 6, false, false), p); e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0); } DUE.add(new Due(w.getGameTime() + t, p, w, e, null));
+            int t = e instanceof ServerPlayer ? 30 : 80; if (!Bosses.is(e)) { e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, t, 6, false, false), p); e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0); } DUE.add(new Due(w.getGameTime() + t, p, w, () -> snap(p, w, e)));
         }
         sound(p, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 2, .8f); return true;
     }
@@ -353,12 +354,9 @@ final class HighGear {
     /** For the launch test: everything that is due happens now. */
     static void due(ServerLevel w) { due(w, Long.MAX_VALUE); }
     private static void due(ServerLevel w, long now) {
-        for (Due d : List.copyOf(DUE)) {
-            if (d.by.isRemoved() || d.by.level() != d.w) { DUE.remove(d); continue; } if (d.w != w || d.at > now) continue; DUE.remove(d);
-            if (d.pos != null) { star(w, d.pos); for (LivingEntity e : foes(d.by, d.pos, 2.5)) BossItem.harm(d.by, e, (float) HighBosses.URSA.gear(4), Element.LIGHT); }
-            else if (d.foe.isAlive() && d.foe.level() == w) { BossItem.harm(d.by, d.foe, (float) HighBosses.WRAPSTAR.gear(7), Element.NONE); w.sendParticles(ParticleTypes.POOF, d.foe.getX(), d.foe.getY(.5), d.foe.getZ(), 14, .3, .5, .3, .04); w.playSound(null, d.foe.blockPosition(), SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 2, .7f); }
-        }
+        for (Due d : List.copyOf(DUE)) { if (d.by.isRemoved() || d.by.level() != d.w) { DUE.remove(d); continue; } if (d.w != w || d.at > now) continue; DUE.remove(d); d.what.run(); }
     }
+    private static void snap(ServerPlayer p, ServerLevel w, LivingEntity e) { if (!e.isAlive() || e.level() != w) return; BossItem.harm(p, e, (float) HighBosses.WRAPSTAR.gear(7), Element.NONE); w.sendParticles(ParticleTypes.POOF, e.getX(), e.getY(.5), e.getZ(), 14, .3, .5, .3, .04); w.playSound(null, e.blockPosition(), SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 2, .7f); }
 
     // ---- Vincent van Gecko ------------------------------------------------------------------------------------
     static boolean paint(ServerPlayer p, ServerLevel w, ItemStack stack) {
@@ -382,10 +380,99 @@ final class HighGear {
     static void star(ServerLevel w, Vec3 at) { for (int i = 0; i < 12; i++) w.sendParticles(ParticleTypes.END_ROD, at.x + i * .25, at.y + i * .8, at.z + i * .15, 2, .08, .2, .08, 0); SpellFx.spawn(w, at.add(0, .1, 0), SpellFx.RING, 0xffe070, 2.5f, 8, null, 0); w.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.PLAYERS, 2, .7f); }
     static boolean wish(ServerPlayer p, ServerLevel w, ItemStack stack) {
         LivingEntity who = BossItem.aim(p, 24); Vec3 at = who != null ? who.position() : p.pick(24, 1, false).getLocation(); var all = foes(p, at, 14); if (all.isEmpty()) { tell(p, "Nobody to wish upon"); return false; }
-        for (int i = 0; i < 7; i++) { LivingEntity e = all.get(i % all.size()); Vec3 q = e.position(); SpellFx.spawn(w, q.add(0, .1, 0), SpellFx.CIRCLE, 0xffe070, 2.5f, 12 + i * 7, null, 0); DUE.add(new Due(w.getGameTime() + 12 + i * 7, p, w, e, q)); }
+        for (int i = 0; i < 7; i++) { LivingEntity e = all.get(i % all.size()); Vec3 q = e.position(); SpellFx.spawn(w, q.add(0, .1, 0), SpellFx.CIRCLE, 0xffe070, 2.5f, 12 + i * 7, null, 0); DUE.add(new Due(w.getGameTime() + 12 + i * 7, p, w, () -> { star(w, q); for (LivingEntity x : foes(p, q, 2.5)) BossItem.harm(p, x, (float) HighBosses.URSA.gear(4), Element.LIGHT); })); }
         sound(p, SoundEvents.BEACON_ACTIVATE, 1.5f, 1.6f); return true;
     }
     static void maul(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (full && !busy) { extra(p, w, foe, Math.min((float) HighBosses.URSA.gear(8), foe.getHealth() * .04f), Element.NONE); w.sendParticles(ParticleTypes.END_ROD, foe.getX(), foe.getY(.6), foe.getZ(), 5, .2, .3, .2, .05); } }
+
+    // ---- Paige Turner -----------------------------------------------------------------------------------------
+    static boolean twist(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        var all = foes(p, p.position(), 12); if (all.isEmpty()) { tell(p, "Nobody to surprise"); return false; } var mobs = all.stream().filter(e -> e instanceof Mob && !Bosses.is(e)).map(e -> (Mob) e).toList();
+        for (LivingEntity e : all) BossItem.harm(p, e, (float) HighBosses.PAIGE.gear(6), Element.NONE);
+        for (int s = 0; s < 8; s++) DUE.add(new Due(w.getGameTime() + s * 20, p, w, () -> turn(mobs))); turn(mobs);
+        for (LivingEntity e : all) w.sendParticles(ParticleTypes.ENCHANT, e.getX(), e.getY() + e.getBbHeight() + .6, e.getZ(), 20, .3, .3, .3, .4); SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.RING, 0xffc46a, 12, 12, null, 0); sound(p, SoundEvents.BOOK_PAGE_TURN, 3, .6f); return true;
+    }
+    /** Everybody in the story is angry with the next one. */
+    private static void turn(List<Mob> all) { var left = all.stream().filter(LivingEntity::isAlive).toList(); if (left.size() < 2) { for (Mob m : left) m.setTarget(null); return; } for (int i = 0; i < left.size(); i++) { Mob o = left.get((i + 1) % left.size()); left.get(i).setLastHurtByMob(o); left.get(i).setTarget(o); } }
+    static void paper(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy) return; float each = (float) HighBosses.PAIGE.gear(6) / 3;
+        for (int i = 1; i <= 3; i++) DUE.add(new Due(w.getGameTime() + i * 20, p, w, () -> { if (foe.isAlive() && foe.level() == w) { extra(p, w, foe, each, Element.NONE); w.sendParticles(ParticleTypes.DAMAGE_INDICATOR, foe.getX(), foe.getY(.7), foe.getZ(), 2, .2, .2, .2, 0); } })); sound(p, SoundEvents.BOOK_PAGE_TURN, 1, 1.7f);
+    }
+    static boolean spoil(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        var all = foes(p, p.position(), 32); if (all.isEmpty()) { tell(p, "No story here"); return false; }
+        for (LivingEntity e : all) { e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 400, 0), p); e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 0), p); } sound(p, SoundEvents.ILLUSIONER_PREPARE_MIRROR, 1.5f, 1.2f); return true;
+    }
+
+    // ---- Mary O'Nette -----------------------------------------------------------------------------------------
+    static boolean magic(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        var all = foes(p, p.position(), 10); if (all.isEmpty()) { tell(p, "Nobody is listening"); return false; } float much = (float) HighBosses.MARY.gear(8);
+        for (LivingEntity e : all) {
+            SpellFx.spawn(w, e.position().add(0, 10, 0), SpellFx.BEAM, 0xff8fb4, .1f, 14, new Vec3(0, -1, 0), 10); if (!Bosses.is(e)) { e.setDeltaMovement(0, 1, 0); e.needsSync = true; if (e instanceof ServerPlayer o) o.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(o)); }
+            DUE.add(new Due(w.getGameTime() + 24, p, w, () -> { if (!e.isAlive() || e.level() != w) return; e.resetFallDistance(); BossItem.harm(p, e, much, Element.NONE); w.sendParticles(ParticleTypes.CRIT, e.getX(), e.getY() + .2, e.getZ(), 14, .4, .1, .4, .2); w.playSound(null, e.blockPosition(), SoundEvents.PLAYER_BIG_FALL, SoundSource.PLAYERS, 2, .8f); }));
+        }
+        tell(p, "Jump, please"); sound(p, SoundEvents.NOTE_BLOCK_CHIME.value(), 3, 1.3f); return true;
+    }
+    static void tie(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy) return; LivingEntity e = foes(p, foe.position(), 7).stream().filter(x -> x != foe).min(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(foe))).orElse(null); if (e == null) return;
+        Vec3 a = foe.getBoundingBox().getCenter(), d = e.getBoundingBox().getCenter().subtract(a); SpellFx.spawn(w, a, SpellFx.BEAM, 0xff8fb4, .1f, 8, d.normalize(), (float) d.length()); extra(p, w, e, (float) HighBosses.MARY.gear(7), Element.NONE); sound(p, SoundEvents.NOTE_BLOCK_HARP.value(), 1, 1.5f);
+        if (!Bosses.is(e) && d.horizontalDistance() > 1.5) { Vec3 v = d.multiply(1, 0, 1).normalize().scale(-Math.min(.9, d.length() * .2)); e.push(v.x, .2, v.z); e.needsSync = true; }
+    }
+    static boolean strings(ServerPlayer p, ServerLevel w, ItemStack stack) { p.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 400, 2, false, false)); p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 400, 0, false, false)); sound(p, SoundEvents.NOTE_BLOCK_HARP.value(), 2, 1.3f); return true; }
+
+    // ---- Hare Apparent ----------------------------------------------------------------------------------------
+    static boolean bounce(ServerPlayer p, ServerLevel w, ItemStack stack) { Kit t = kit(p); t.bounce = p.tickCount + 241; t.top = p.getY(); p.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 240, 3, false, false)); p.addEffect(new MobEffectInstance(MobEffects.SPEED, 240, 0, false, false)); sound(p, SoundEvents.BEACON_ACTIVATE, 2, 1.5f); tell(p, "Jump!"); return true; }
+    /** One tick of moon walking: a fall of more than a block and a half ends in a blow. */
+    private static void hop(ServerPlayer p, ServerLevel w, Kit t) {
+        p.resetFallDistance(); if (!p.onGround()) { t.top = Math.max(t.top, p.getY()); if (p.tickCount % 2 == 0) w.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY(), p.getZ(), 1, .1, 0, .1, 0); return; }
+        double fell = t.top - p.getY(); t.top = p.getY(); if (fell > 1.5) thud(p, w);
+    }
+    static void thud(ServerPlayer p, ServerLevel w) { SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.RING, 0xe8f0ff, 4, 10, null, 0); w.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + .2, p.getZ(), 16, 1, .1, 1, .05); sound(p, SoundEvents.MACE_SMASH_GROUND, 1.2f, 1.2f); for (LivingEntity e : foes(p, p.position(), 4)) BossItem.harm(p, e, (float) HighBosses.HARE.gear(8), Element.NONE); }
+    static void mash(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy) return; var slow = foe.getEffect(MobEffects.SLOWNESS); if (slow != null && slow.getAmplifier() >= 2) { extra(p, w, foe, (float) HighBosses.HARE.gear(7), Element.NONE); sound(p, SoundEvents.MACE_SMASH_AIR, 1, .9f); }
+        foe.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, foe instanceof ServerPlayer ? 20 : 40, 3), p); w.sendParticles(ParticleTypes.ITEM_SNOWBALL, foe.getX(), foe.getY() + .2, foe.getZ(), 8, .3, .1, .3, 0);
+    }
+
+    // ---- Wax Lyrical ------------------------------------------------------------------------------------------
+    static boolean light(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        if (foes(p, p.position(), 14).isEmpty()) { tell(p, "Nobody here to enlighten"); return false; } float much = (float) HighBosses.WAXY.gear(4); sound(p, SoundEvents.FIRECHARGE_USE, 2, 1.2f);
+        for (int i = 0; i < 8; i++) { int n = i; DUE.add(new Due(w.getGameTime() + 4 + i * 5, p, w, () -> {
+            var all = foes(p, p.position(), 14); if (all.isEmpty()) return; all.sort(java.util.Comparator.comparingDouble(x -> x.distanceToSqr(p))); LivingEntity e = all.get(n % Math.min(3, all.size())); double g = Math.PI / 4 * n; Vec3 a = p.position().add(Math.cos(g) * 1.2, 2, Math.sin(g) * 1.2), d = e.getBoundingBox().getCenter().subtract(a);
+            for (double x = 0; x < d.length(); x += .4) { Vec3 q = a.add(d.normalize().scale(x)); w.sendParticles(ParticleTypes.FLAME, q.x, q.y, q.z, 1, .02, .02, .02, 0); } sound(p, SoundEvents.BLAZE_SHOOT, .7f, 1.5f); e.damageCooldownTime = 0; if (BossItem.harm(p, e, much, Element.FIRE)) e.igniteForSeconds(4);
+        })); }
+        return true;
+    }
+    static void snuff(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy) return; if (!foe.isOnFire()) { foe.igniteForSeconds(5); w.sendParticles(ParticleTypes.FLAME, foe.getX(), foe.getY(.6), foe.getZ(), 12, .3, .4, .3, .02); return; }
+        foe.clearFire(); extra(p, w, foe, (float) HighBosses.WAXY.gear(8), Element.FIRE); w.sendParticles(ParticleTypes.LARGE_SMOKE, foe.getX(), foe.getY(.7), foe.getZ(), 14, .3, .4, .3, .02); sound(p, SoundEvents.CANDLE_EXTINGUISH, 2, .7f);
+    }
+    static boolean idea(ServerPlayer p, ServerLevel w, ItemStack stack) { p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 900, 0, false, false)); p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 900, 0, false, false)); p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 900, 1, false, false)); w.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + 2.3, p.getZ(), 10, .1, .1, .1, .01); sound(p, SoundEvents.FLINTANDSTEEL_USE, 2, 1); return true; }
+
+    // ---- the Statue of Limitations ----------------------------------------------------------------------------
+    static boolean adjourn(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        var all = foes(p, p.position(), 10); if (all.isEmpty()) { tell(p, "The court is empty"); return false; } SpellFx.spawn(w, p.position().add(0, .1, 0), SpellFx.RING, 0xffd76a, 10, 12, null, 0); sound(p, SoundEvents.ANVIL_LAND, 2, .6f);
+        for (LivingEntity e : all) { if (!Bosses.is(e)) still(p, e, e instanceof ServerPlayer ? 30 : 80); BossItem.harm(p, e, (float) HighBosses.STATUE.gear(8), Element.NONE); } return true;
+    }
+    /** Rooted: no walking and no jumping. */
+    private static void still(ServerPlayer p, LivingEntity e, int ticks) { e.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, ticks, 9, false, true), p); e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, ticks, 0, false, false), p); e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0); e.needsSync = true; }
+    static void verdict(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) { if (!full || busy) return; Kit t = kit(p); if (++t.verdict < 4) return; t.verdict = 0; extra(p, w, foe, (float) HighBosses.STATUE.gear(13), Element.NONE); w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY(.7), foe.getZ(), 24, .4, .5, .4, .3); sound(p, SoundEvents.ANVIL_LAND, 1, .9f); }
+    static boolean bail(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        var bad = p.getActiveEffects().stream().map(MobEffectInstance::getEffect).filter(e -> e.value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL).toList(); if (bad.isEmpty() && p.getHealth() >= p.getMaxHealth()) return false;
+        bad.forEach(p::removeEffect); p.clearFire(); p.heal(8); sound(p, SoundEvents.EXPERIENCE_ORB_PICKUP, 1, .7f); w.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1, p.getZ(), 14, .4, .6, .4, 0); return true;
+    }
+
+    // ---- the Hot Air Buffoon ----------------------------------------------------------------------------------
+    static boolean rise(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        for (LivingEntity e : foes(p, p.position(), 5)) if (BossItem.harm(p, e, (float) HighBosses.BUFFOON.gear(7), Element.FIRE)) e.igniteForSeconds(4);
+        p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 240, 0, false, false)); p.setDeltaMovement(Vec3.ZERO); Boss.shove(p, new Vec3(0, 1.75, 0)); w.sendParticles(ParticleTypes.FLAME, p.getX(), p.getY() + .2, p.getZ(), 50, 1.4, .1, 1.4, .06); w.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, p.getX(), p.getY() + .2, p.getZ(), 10, .8, .1, .8, .02); sound(p, SoundEvents.BLAZE_SHOOT, 2, .5f); return true;
+    }
+    static void nail(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
+        if (!full || busy) return; Kit t = kit(p); if (t.nail - p.tickCount > 80) t.nail = 0; if (t.nail > p.tickCount) return; t.nail = p.tickCount + 80;
+        if (!Bosses.is(foe)) still(p, foe, 30); extra(p, w, foe, (float) HighBosses.BUFFOON.gear(6), Element.NONE); sound(p, SoundEvents.ANVIL_PLACE, 1, .8f); w.sendParticles(ParticleTypes.CRIT, foe.getX(), foe.getY() + .2, foe.getZ(), 16, .4, .1, .4, .2);
+    }
+    static boolean party(ServerPlayer p, ServerLevel w, ItemStack stack) {
+        var all = new ArrayList<>(foes(p, p.position(), 7)); LivingEntity seen = BossItem.aim(p, 7); if (seen != null && !all.contains(seen)) all.add(seen); all.removeIf(Bosses::is); if (all.isEmpty()) { tell(p, "No guests light enough"); return false; }
+        for (LivingEntity e : all) { e.addEffect(new MobEffectInstance(MobEffects.LEVITATION, e instanceof ServerPlayer ? 30 : 60, 2), p); w.sendParticles(ParticleTypes.CLOUD, e.getX(), e.getY(), e.getZ(), 8, .3, .1, .3, .02); } sound(p, SoundEvents.PUFFER_FISH_BLOW_UP, 2, 1.2f); return true;
+    }
 
     /** For the launch test. */
     static int pigeons(ServerPlayer p) { return kit(p).pigeons; }

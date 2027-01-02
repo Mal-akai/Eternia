@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:motley_silk",
+    "S": "eternia:loose_ballast",
+    "I": "minecraft:leather"
+  },
+  "result": {
+    "id": "eternia:buffoon_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PTP",
+    " ST",
+    "B  "
+  ],
+  "key": {
+    "P": "eternia:polished_limb",
+    "T": "eternia:loose_thread",
+    "S": "eternia:painted_smile",
+    "B": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:string_theory",
+    "count": 1
+  }
+}

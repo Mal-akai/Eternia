@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:painted_smile",
+    "eternia:loose_thread",
+    "eternia:loose_thread",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "eternia:pulling_strings",
+    "count": 4
+  }
+}

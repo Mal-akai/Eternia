@@ -6,7 +6,7 @@ from armour_deep import M, GOLD, BONE, WOOD, S, C, worn, dome, around, skirt, cu
 IRON = '0c0e14 1a1e28 2c3240 444c5c 626c7e 8a94a4'
 # ---------------------------------------------------------------- Minor Inconvenience: dungarees, a helmet, and ears that are not yours
 KID = {'helm': M('5c3804 98600c d09418 f4c438 ffe880'), 'scale': M('2c120c 542418 843c24 b45c34 d8844c f4b478', 'scale'), 'cloth': M('0c1c34 183458 285484 4078ac 6ca0d0', 'fur'), 'strap': M('200e0a 40201a 6a3424 945034', 'bark'), 'iron': M(IRON), 'flame': M('d04408 f88820 ffc850 fff0a8', 'glow'), 'wood': M(WOOD, 'bark'), 'claw': M(BONE, 'horn'), 'dark': M('040406 0c0a10 181420')}
-@worn('minor_inconvenience', KID, dict(head='strap', chest='cloth', sleeve='scale', glove='strap', belt='strap', leg='cloth', shoe='scale'), ('Hard Hat', 'Torch Pack', 'Digging Dungarees', 'Tunnel Feet'))
+@worn('minor_inconvenience', KID, dict(head='strap', chest='cloth', sleeve='scale', glove='strap', belt='strap', leg='cloth', shoe='scale'), ('Borrowed Helmet', 'Torch Pack', 'Digging Dungarees', 'Tunnel Feet'))
 def minor():
     a = frame(KID)
     for k in range(4): a.box('head', [-5.7 + k * .5, 30.4 + k * 1.3, -5.7 + k * .5], [11.4 - k, 1.6, 11.4 - k], 'helm', t=.1 + .25 * k)
@@ -38,7 +38,7 @@ def knock():
     a.box('boot_{s}', [-1.2, 0, -4.6], [6.2, 2.6, 7.8], 'stone', t=.3); a.box('boot_{s}', [-.9, 2.4, -3.2], [5.6, 1, 6.2], 'iron'); a.box('boot_{s}', [-.8, 5, -3], [5.4, 1.5, 6], 'stone', t=-.2); return a
 # ---------------------------------------------------------------- Magnetic Personality: one red half, one blue, and things that stick to it
 MAG = {'iron': M('10141c 222a36 3a4656 586678 7e8ea0 acbaca'), 'dark': M('08090e 14171f 232833 363d4a'), 'red': M('4c060c 8c1018 c8242c ec5048 ff9080'), 'blue': M('08164c 103490 2460d0 5094f4 98c8ff'), 'steel': M('5c6470 8c96a4 bcc6d0 e4ecf2 ffffff'), 'copper': M('34140c 6c2c18 a84c28 d87c48 f8b488'), 'plus': M('c81810 ff5838 ffb088 fff0e0', 'glow'), 'minus': M('1450d8 38a0ff 98dcff f0fcff', 'glow'), 'rust': M('200e0a 40201a 6a3424 945034', 'bark')}
-@worn('magnetic_personality', MAG, dict(head='iron', chest='iron', sleeve='dark', glove='steel', belt='copper', leg='dark', shoe='iron'), ('Horseshoe Helm', 'Attractive Chestplate', 'Coiled Greaves', 'Sticky Soles'))
+@worn('magnetic_personality', MAG, dict(head='iron', chest='iron', sleeve='dark', glove='steel', belt='copper', leg='dark', shoe='iron'), ('Horseshoe Helm', 'Attractive Chestplate', 'Coiled Greaves', 'Clingy Boots'))
 def magnet():
     a = frame(MAG); dome(a, 'iron')
     for m, k, e in ((1, 'blue', 'minus'), (-1, 'red', 'plus')):
@@ -51,7 +51,7 @@ def magnet():
         A = f'arm_{s}'; x = lambda v, w: m * v - (w if m < 0 else 0); a.box(A, [x(3, 7), 21, -3.7], [7, 3.9, 7.4], k, [0, 0, -12 * m], t=.3); a.box(A, [x(3.4, 6), 24.4, -3], [6, 1.2, 6], 'steel', [0, 0, -12 * m]); a.box(A, [x(9.4, .8), 22, -1], [.8, 1.6, 2], e, [0, 0, -12 * m]); [a.box(A, [x(2.9, 6.2), 17 + i * 1.5, -3.1], [6.2, .8, 6.2], 'copper', t=.4) for i in range(2)]; a.box(A, [x(2.8, 6.4), 13, -3.2], [6.4, 2.6, 6.4], k, t=.1); a.box(A, [x(2.7, 6.6), 12.4, -3.3], [6.6, 1, 6.6], 'steel')
     a.box('waist', [-5, 11.3, -3], [10, 1.8, 6], 'copper'); a.box('waist', [-2, 10.9, -3.9], [2, 2.6, 1.1], 'red', t=.4); a.box('waist', [0, 10.9, -3.9], [2, 2.6, 1.1], 'blue', t=.4); [a.box('waist', [m * 4.4 - 1.4, 7.6, -3.2], [2.8, 4, 6.4], 'iron', [0, 0, 9 * m], t=.4) for m in (1, -1)]
     a.box('boot_{s}', [-1.2, 0, -4.6], [6.2, 2.4, 7.8], 'iron', t=.3); a.box('boot_{s}', [-1.4, 0, -4.9], [6.6, 1, 8.4], 'steel'); a.box('boot_{s}', [-.8, 4.8, -3], [5.4, 1.6, 6], 'copper', t=.3); return a
-# ---------------------------------------------------------------- Wax Poetic: a candle for a hat, a ruff and a velvet coat
+# ---------------------------------------------------------------- Lord Byrn: a candle for a hat, a ruff and a velvet coat
 POEM = {'wax': M('8c6c48 b89868 dcc090 f4e2b8 fff6dc ffffff', 'skin'), 'plum': M('1c0824 381040 5c1c64 8c3090 bc5cbc e89ce0', 'fur'), 'gold': M(GOLD), 'paper': M('8c7450 b89c6c dcc490 f4e6bc fffae0', 'skin'), 'flame': M('e04808 ff8c18 ffc848 fff4b0', 'glow'), 'ink': M('08040c 180c20 2c1838'), 'quill': M('581020 941c30 d03c48 f47868 ffc0a0', 'feather'), 'dark': M('14080c 2c141c 48242c')}
 @worn('wax_poetic', POEM, dict(head='wax', chest='plum', sleeve='plum', glove='wax', belt='gold', leg='plum', shoe='dark'), ('Candle Crown', 'Velvet Coat', 'Verse Breeches', 'Buckled Shoes'))
 def wax():
