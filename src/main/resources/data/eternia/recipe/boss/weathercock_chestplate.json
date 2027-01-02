@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:copper_plume",
+    "S": "eternia:verdigris_flake",
+    "I": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "eternia:weathercock_chestplate",
+    "count": 1
+  }
+}

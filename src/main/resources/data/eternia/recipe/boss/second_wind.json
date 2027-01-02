@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "eternia:second_best_hat",
+    "eternia:wind_ribbon",
+    "eternia:wind_ribbon",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "eternia:second_wind",
+    "count": 4
+  }
+}

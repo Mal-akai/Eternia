@@ -343,6 +343,10 @@ public final class Fallen {
         l.addFreshEntity(m);
         return m;
     }
+    /** For the launch test: why a body may not be seen by this friend. */
+    static String figures(ServerPlayer p, ServerLevel l, CompoundTag b, ServerPlayer friend) {
+        var m = FIGURES.get(key(p, b)); return (m == null ? "no figure" : "figure gone " + m.isRemoved() + ", known " + (l.getEntity(m.getUUID()) == m)) + ", watched " + watched(l, at(b)) + ", friend listed " + l.players().contains(friend) + ", tick " + p.tickCount + ", zone " + zone(b) + ", still a body " + list(p).contains(b);
+    }
     static void hide(ServerPlayer p, CompoundTag b) { var m = FIGURES.remove(key(p, b)); if (m != null) m.discard(); }
 
     // ---- getting it back -------------------------------------------------------------------------------------------

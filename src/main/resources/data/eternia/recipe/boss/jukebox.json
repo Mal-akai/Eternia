@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PGP",
+    "PPP"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "G": "eternia:golden_record"
+  },
+  "result": {
+    "id": "minecraft:jukebox",
+    "count": 1
+  }
+}

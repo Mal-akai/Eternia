@@ -304,7 +304,7 @@ public final class SeaTest {
     private static String wardrobe(Arena a) {
         var p = Mock.join(a.w, "tailor", a.at.getX() + .5, a.at.getY(), a.at.getZ() + .5); int done = 0;
         try {
-            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); LivingEntity foe = a.golem(0, 3); p.setLastHurtMob(foe); var two = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); two.setNoAi(true); two.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); two.setHealth(1000); two.snapTo(a.spot(2, 4)); a.w.addFreshEntity(two); var hand = a.w.damageSources().mobAttack(foe);
+            for (var h : List.of(eternia.power.Stats.CRIT_CHANCE, eternia.power.Stats.DODGE)) p.getAttribute(h).setBaseValue(0); LivingEntity foe = a.golem(0, 3); p.setLastHurtMob(foe); var two = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); eternia.progress.Awakened.ordinary(two); two.setNoAi(true); two.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000); two.setHealth(1000); two.snapTo(a.spot(2, 4)); a.w.addFreshEntity(two); var hand = a.w.damageSources().mobAttack(foe);
             for (String set : List.of("gulpepper", "voltaire", "southpaw", "brrtha", "finn", "waddlesworth", "octavian", "chip", "meltdown", "nightcap", "buster", "atoll", "tuskwell", "thermidor", "plie", "beamer", "aurora", "woolworth", "jormungarry", "kraig", "crocodial", "mothership", "unsinkable", "proteus")) {
                 for (var t : BossArmour.SLOTS) {
                     String id = set + "_" + t.getName(); var i = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("eternia", id)).getDefaultInstance(); check(i.getItem() instanceof BossArmour.Piece, "no " + id); p.setItemSlot(t.getSlot(), i);
@@ -384,7 +384,7 @@ public final class SeaTest {
             p.setYRot(0); p.setXRot(0); p.setYHeadRot(0); p.setOnGround(true);
             LivingEntity one = a.golem(0, 4), two = a.golem(3, 7); p.setLastHurtMob(one);
             // A golem is nobody's foe until you strike it; two husks are.
-            two.discard(); var husk = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); husk.setNoAi(true); husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500); husk.setHealth(500); husk.snapTo(a.spot(2, 7)); a.w.addFreshEntity(husk);
+            two.discard(); var husk = EntityTypes.HUSK.create(a.w, EntitySpawnReason.COMMAND); eternia.progress.Awakened.ordinary(husk); husk.setNoAi(true); husk.getAttribute(Attributes.MAX_HEALTH).setBaseValue(500); husk.setHealth(500); husk.snapTo(a.spot(2, 7)); a.w.addFreshEntity(husk);
             rest(one, husk); use(a, p, "live_wire"); double first = 1000 - one.getHealth(), second = husk.getMaxHealth() - husk.getHealth(); check(first >= SeaGear.WIRE * .9 && second > 0 && second < first, "the wire did " + first + " and " + second); done.add("wire");
             rest(one, husk); use(a, p, "bottled_bolt"); pass(12); check(1000 - one.getHealth() > 9, "the bolt did " + (1000 - one.getHealth())); done.add("bolt");
             rest(one, husk); use(a, p, "spit_take"); pass(SeaGear.GULP + 1); check(1000 - one.getHealth() > 7, "the spit take did " + (1000 - one.getHealth())); done.add("spit");
