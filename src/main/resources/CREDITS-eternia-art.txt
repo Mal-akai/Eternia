@@ -1,0 +1,4 @@
+Some item icons in Eternia are based on "Unused Textures" by Malcolm Riley
+https://github.com/malcolmriley/unused-textures
+Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changes: new colours, more contrast, plum edges, and light from the top left.
