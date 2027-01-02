@@ -23,8 +23,16 @@ public final class MessageNet {
         @Override public Type<Message> type() { return TYPE; }
     }
 
+    /** The player opened the page of old messages, so nobody has to tell them about it any more. */
+    public record Opened() implements CustomPacketPayload {
+        public static final Type<Opened> TYPE = new Type<>(Identifier.fromNamespaceAndPath("eternia", "messages_opened"));
+        static final StreamCodec<RegistryFriendlyByteBuf, Opened> CODEC = StreamCodec.unit(new Opened());
+        @Override public Type<Opened> type() { return TYPE; }
+    }
+
     public static void register(IEventBus bus) {
-        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(Message.TYPE, Message.CODEC, (m, c) -> Messages.receive(m)));
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1").playToClient(Message.TYPE, Message.CODEC, (m, c) -> Messages.receive(m))
+            .playToServer(Opened.TYPE, Opened.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) eternia.fun.Coach.did(p, "messages"); }));
         if (net.neoforged.fml.loading.FMLEnvironment.getDist().isClient()) Messages.install(bus);
     }
 

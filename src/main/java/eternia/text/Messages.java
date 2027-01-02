@@ -151,7 +151,7 @@ public final class Messages {
         var mc = Minecraft.getInstance();
         boolean open = mc.gui.screen() instanceof ChatScreen;
         if (open != chatting) { chatting = open; mc.gui.hud.getChat().rescaleChat(); }   // the copies come and go with the chat
-        while (READ.consumeClick()) if (mc.player != null && mc.gui.screen() == null) mc.gui.setScreen(new MessageScreen());
+        while (READ.consumeClick()) if (mc.player != null && mc.gui.screen() == null) { mc.gui.setScreen(new MessageScreen()); net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new MessageNet.Opened()); }
         MessageLog.tick();
         while (ANSWER.consumeClick()) if (!BANNERS.isEmpty() && press(mc, BANNERS.peek())) continue; else for (int i = SHOWN.size() - 1; i >= 0; i--) {
             if (press(mc, SHOWN.get(i))) break;
