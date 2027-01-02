@@ -133,40 +133,123 @@
             {
               "when": "mythril",
               "model": {
-                "type": "minecraft:model",
-                "model": "eternia:item/sword/mythril_blade"
+                "type": "minecraft:composite",
+                "models": [
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/mythril_blade_0"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/mythril_blade_1"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/mythril_blade_2"
+                  }
+                ]
               }
             },
             {
               "when": "adamantite",
               "model": {
-                "type": "minecraft:model",
-                "model": "eternia:item/sword/adamantite_blade"
+                "type": "minecraft:composite",
+                "models": [
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/adamantite_blade_0"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/adamantite_blade_1"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/adamantite_blade_2"
+                  }
+                ]
               }
             },
             {
               "when": "star_metal",
               "model": {
-                "type": "minecraft:model",
-                "model": "eternia:item/sword/star_metal_blade"
+                "type": "minecraft:composite",
+                "models": [
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/star_metal_blade_0"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/star_metal_blade_1"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/star_metal_blade_2"
+                  }
+                ]
               }
             },
             {
               "when": "nth_metal",
               "model": {
-                "type": "minecraft:model",
-                "model": "eternia:item/sword/nth_metal_blade"
+                "type": "minecraft:composite",
+                "models": [
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/nth_metal_blade_0"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/nth_metal_blade_1"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/nth_metal_blade_2"
+                  }
+                ]
               }
             }
           ],
           "fallback": {
-            "type": "minecraft:model",
-            "model": "eternia:item/sword/grey_blade",
-            "tints": [
+            "type": "minecraft:composite",
+            "models": [
               {
-                "type": "minecraft:custom_model_data",
-                "index": 0,
-                "default": 9818110
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_blade_0",
+                "tints": [
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "index": 0,
+                    "default": 9818110
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_blade_1",
+                "tints": [
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "index": 0,
+                    "default": 9818110
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_blade_2",
+                "tints": [
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "index": 0,
+                    "default": 9818110
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_blade_2_glint"
               }
             ]
           }
@@ -179,38 +262,160 @@
             {
               "when": "star_metal",
               "model": {
-                "type": "minecraft:model",
-                "model": "eternia:item/sword/star_metal_hilt"
+                "type": "minecraft:composite",
+                "models": [
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/star_metal_hilt_0"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/star_metal_hilt_1"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/star_metal_hilt_2"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/star_metal_hilt_3"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/star_metal_hilt_4"
+                  }
+                ]
               }
             },
             {
               "when": "nth_metal",
               "model": {
-                "type": "minecraft:model",
-                "model": "eternia:item/sword/nth_metal_hilt"
+                "type": "minecraft:composite",
+                "models": [
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/nth_metal_hilt_0"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/nth_metal_hilt_1"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/nth_metal_hilt_2"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/nth_metal_hilt_3"
+                  },
+                  {
+                    "type": "minecraft:model",
+                    "model": "eternia:item/sword/nth_metal_hilt_4"
+                  }
+                ]
               }
             }
           ],
           "fallback": {
-            "type": "minecraft:model",
-            "model": "eternia:item/sword/grey_hilt",
-            "tints": [
+            "type": "minecraft:composite",
+            "models": [
               {
-                "type": "minecraft:custom_model_data",
-                "index": 1,
-                "default": 13814208
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_hilt_0",
+                "tints": [
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "index": 1,
+                    "default": 13814208
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_hilt_1",
+                "tints": [
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "index": 1,
+                    "default": 13814208
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_hilt_2",
+                "tints": [
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "index": 1,
+                    "default": 13814208
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_hilt_3",
+                "tints": [
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "index": 1,
+                    "default": 13814208
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_hilt_4",
+                "tints": [
+                  {
+                    "type": "minecraft:custom_model_data",
+                    "index": 1,
+                    "default": 13814208
+                  }
+                ]
+              },
+              {
+                "type": "minecraft:model",
+                "model": "eternia:item/sword/grey_hilt_4_glint"
               }
             ]
           }
         },
         {
-          "type": "minecraft:model",
-          "model": "eternia:item/sword/grey_grip",
-          "tints": [
+          "type": "minecraft:composite",
+          "models": [
             {
-              "type": "minecraft:custom_model_data",
-              "index": 2,
-              "default": 6766390
+              "type": "minecraft:model",
+              "model": "eternia:item/sword/grey_grip_0",
+              "tints": [
+                {
+                  "type": "minecraft:custom_model_data",
+                  "index": 2,
+                  "default": 6766390
+                }
+              ]
+            },
+            {
+              "type": "minecraft:model",
+              "model": "eternia:item/sword/grey_grip_1",
+              "tints": [
+                {
+                  "type": "minecraft:custom_model_data",
+                  "index": 2,
+                  "default": 6766390
+                }
+              ]
+            },
+            {
+              "type": "minecraft:model",
+              "model": "eternia:item/sword/grey_grip_2",
+              "tints": [
+                {
+                  "type": "minecraft:custom_model_data",
+                  "index": 2,
+                  "default": 6766390
+                }
+              ]
             }
           ]
         }

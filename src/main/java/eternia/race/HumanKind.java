@@ -52,7 +52,7 @@ public enum HumanKind {
     HUMAN(0, 0xffcfa466, 1, 1, 0, 0, "human_grit", "{+Skills grow twice as fast}"),
     ELF(12, 0xff5f8f5a, 4, .5, -4, -.5, "human_moonlance", "{+4x mana}, refills fast\n{-Half the stamina}\n{-2 hearts fewer}\n{-Weaker hits}"),
     DHAMPIR(6, 0xff9a2634, 1, 1, 0, .5, "human_crimson", "{+Every kill heals 2 hearts}\n{+Sees in the dark}\n{+Walks in the sun}\n{-Light magic hurts half as much again}"),
-    SEER(6, 0xff8a70d0, 1.5, 1, -4, 0, "human_omen", "{+Dodges 8% of all blows}\n{+Hunters glow} before they reach you\n{-2 hearts fewer}"),
+    SEER(6, 0xff8a70d0, 1.5, 1, -2, 0, "human_omen", "{+Dodges 8% of all blows}\n{+Hunters glow} before they reach you\n{-1 heart fewer}"),
     AASIMAR(6, 0xffffe9a0, 1.5, 1, 0, 0, "human_halo", "{+Heals and hits harder in daylight}\n{-Weaker hits at night}"),
     BERSERKER(6, 0xffd0482c, .5, 1.25, 2, 1, "human_rage", "{+Survives a killing blow} every 5 minutes\n{+Stronger hits}\n{-Half the mana}"),
     POLYMORPH(6, 0xff3f9a90, 1, 1, -2, 0, "human_face", "{+Wounds close by themselves}\n{+Monsters notice you late}\n{-1 heart fewer}"),
@@ -187,7 +187,7 @@ public enum HumanKind {
         if (Face.NONE.equals(p.getData(Face.TYPE))) return;
         p.setData(Face.TYPE, Face.NONE);
         p.refreshDisplayName();
-        RaceLook.update(p, Physiology.race(p));
+        RaceLook.update(p, Physiology.race(p)); RaceLook.appearance(p, Physiology.race(p));
         show(p, ParticleTypes.POOF, SoundEvents.ARMOR_EQUIP_LEATHER.value(), .8f);
         say(p, "You are **yourself** again.");
     }
@@ -197,12 +197,12 @@ public enum HumanKind {
         Face face;
         if (who instanceof ServerPlayer o) {
             var theirs = o.getData(Face.TYPE);   // somebody else's borrowed face is as good as their own
-            face = theirs.name().isEmpty() ? new Face(o.getUUID().toString(), o.getGameProfile().name(), eternia.look.Self.of(o).face(), o.getData(RaceLook.TYPE), until) : new Face(theirs.who(), theirs.name(), theirs.look(), theirs.race(), until);
-        } else if (who instanceof eternia.folk.Citizen c) face = new Face("", c.who().name(), c.look() & 0xffffffffL | (long) c.genes() << 32, "", until);
+            face = theirs.name().isEmpty() ? new Face(o.getUUID().toString(), o.getGameProfile().name(), eternia.look.Self.of(o).face(), o.getData(RaceLook.TYPE), o.getData(RaceLook.STYLE), until) : new Face(theirs.who(), theirs.name(), theirs.look(), theirs.race(), theirs.style(), until);
+        } else if (who instanceof eternia.folk.Citizen c) face = new Face("", c.who().name(), c.look() & 0xffffffffL | (long) c.genes() << 32, "", 0, until);
         else return false;
         p.setData(Face.TYPE, face);
         p.refreshDisplayName();
-        RaceLook.update(p, Physiology.race(p));
+        RaceLook.update(p, Physiology.race(p)); RaceLook.appearance(p, Physiology.race(p));
         show(p, ParticleTypes.POOF, SoundEvents.ILLUSIONER_MIRROR_MOVE, 1.1f);
         say(p, "You are **" + face.name() + "** for " + (master ? 15 : 5) + " minutes, or until you hurt a player. Cast again to stop.");
         Rise.did(p, Rise.DOPPELGANGER, 1);
@@ -226,7 +226,7 @@ public enum HumanKind {
     private static boolean ahead(ServerPlayer p, LivingEntity t, double cone) { var to = t.getBoundingBox().getCenter().subtract(p.getEyePosition()); return to.lengthSqr() < 1 || to.normalize().dot(p.getLookAngle()) > cone; }
     private static void wash(LivingEntity who, boolean good) { for (var e : List.copyOf(who.getActiveEffects())) if (e.getEffect().value().isBeneficial() == good) who.removeEffect(e.getEffect()); }
     private static java.util.stream.Stream<ServerPlayer> friends(ServerPlayer p, double reach) {
-        return p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(reach), o -> o != p && o.isAlive() && !o.isSpectator() && (o.isAlliedTo(p) || !p.canHarmPlayer(o))).stream();
+        return p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(reach), o -> DragonKind.friend(p, o)).stream();
     }
 
     /** Casts the skill of the body they have. Anybody else's does nothing. */
@@ -279,7 +279,7 @@ public enum HumanKind {
             case "halo" -> {
                 float good = Rise.is(p, Rise.SAINT) ? 10 : 6;
                 p.heal(good); friends(p, 9).forEach(o -> { o.heal(good); l.sendParticles(ParticleTypes.HEART, o.getX(), o.getY() + 2, o.getZ(), 4, .3, .2, .3, 0); });
-                for (var t : DragonKind.foes(p, 6)) hurt(p, t, Element.LIGHT, Undeath.is(t) ? 12 : 5);
+                for (var t : DragonKind.foes(p, 6)) if (!(t instanceof ServerPlayer o && DragonKind.friend(p, o))) hurt(p, t, Element.LIGHT, Undeath.is(t) ? 12 : 5);
                 show(p, ParticleTypes.END_ROD, SoundEvents.BEACON_ACTIVATE, 1.6f);
             }
             case "rage" -> {
@@ -289,7 +289,7 @@ public enum HumanKind {
             }
             case "face" -> {
                 if (!Face.NONE.equals(p.getData(Face.TYPE))) { unmask(p); return; }
-                var who = l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8), t -> t != p && t.isAlive() && !t.isSpectator() && !t.isInvisible() && ahead(p, t, .93) && p.hasLineOfSight(t)).stream()
+                var who = l.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(8), t -> t != p && t.isAlive() && !t.isSpectator() && !t.isInvisible() && (DragonKind.looksAt(p, t, 8) || ahead(p, t, .93)) && p.hasLineOfSight(t)).stream()
                     .min(Comparator.comparingDouble(t -> t.distanceToSqr(p))).orElse(null);
                 if (who != null && mask(p, who)) return;
                 if (!(who instanceof Mob m) || Demon.boss(m)) { Demon.refuse(p, "{-Look at a person or a monster} within 8 blocks."); return; }

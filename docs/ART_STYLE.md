@@ -17,7 +17,7 @@ This replaces the size rule below for new item art. GOD: "i really like this des
 - **Shape:** slim blade, straight guard, black grip, wheel pommel, the same on both sides of its axis. No wide blades.
 - **Made by** `tools/metal_swords.py`. A new sword is a blade function and a set of colours.
 - **Metals:** Mythril is light blue with a bright line down the middle. Adamantite has silver edges and a teal vein. Star Metal is iron with a rainbow shine rolling over it (animated). Nth Metal is black like tree bark, with gold light running through it (animated).
-- **In the hand, on the ground and in item frames: a real 3D sword** in the same shape and colours, made by `tools/sword_models.py`. Only the inventory shows the flat drawing. A slim sword without a 3D model uses the parent `eternia:item/slim_sword`, `handheld` with a thinner side.
+- **In the hand, on the ground and in item frames: a 3D sword made of the drawing's own pixels**, in layers of different thickness, with stronger contrast, made by `tools/sword_models.py`. Smooth slanted sides and plain stripes of colour were refused: "it looks like roblox not minecraft". Only the inventory shows the flat drawing. A slim sword without a 3D model uses the parent `eternia:item/slim_sword`, `handheld` with a thinner side.
 - **Three parts:** blade, hilt and grip are separate models in `models/item/sword`. A forged sword picks each part by its metal. Most metals are **grey art the game colours**; a solid blade of Mythril, Adamantite, Star Metal or Nth Metal, or a guard of Star or Nth Metal, has its own look.
 
 ## What the style is (measured from the packs, 20 Dec 2026)

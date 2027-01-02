@@ -14,12 +14,40 @@ For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage
 
 Author: Claude. Requested by GOD/Noxys: "Love the swords. Will it be compatible with our modular item system for forging? And we still need to make its 3d model".
 
-- **The metal swords are 3D** in your hand, on the ground and in item frames: a raised ridge, slanted sides, a stepped guard with a gem, and a wrapped grip. The inventory keeps the flat drawing.
+- **The metal swords are 3D** in your hand, on the ground and in item frames: built out of **the same pixels as the drawing**, thin at the edge and thicker at the ridge, guard and grip, with **stronger contrast**. The inventory keeps the flat drawing.
 - **Swords you forge have the new look too.** Blade, guard and grip are **separate parts**, so every metal goes with every guard and grip.
 - **A solid blade** of Mythril, Adamantite, Star Metal or Nth Metal looks like the ready-made one, rainbow and gold light included. Guards of Star Metal and Nth Metal as well.
 - Forged daggers, axes, pickaxes and warhammers still have the older look.
 
 For developers: `tools/sword_models.py` makes the models, textures and item files. See [ART_STYLE.md](ART_STYLE.md).
+
+# Even fights between the races — 2 Jan 2027
+
+Author: Claude. The target and all numbers are Claude's, not confirmed by GOD. Details: [DRAGONKIND.md](DRAGONKIND.md) and [BEASTKIND.md](BEASTKIND.md), "How strong each birth is".
+
+- **Dragonkind and Beastkind births now stay within about 25% of a human** in test fights with iron gear; only the rare 1% births may be stronger. The halfling (133%) stays as it is, because GOD called it perfect.
+- **Softer:** drake (+1 heart instead of +4), half-dragon (12 hearts instead of 13, thinner scales), sea serpent, bearfolk (3 more hearts), minotaur, lizardfolk and basilisk.
+- **What makes each one special stays:** the drake has the toughest hide of all, the bear the most hearts of Beastkind.
+
+# Races that feel alive — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: "keep working on fleshing out the races", "get creative we can always change or remove it later". Ideas and numbers are Claude's, not confirmed. Details: [HUMANKIND.md](HUMANKIND.md), [BEASTKIND.md](BEASTKIND.md), [DRAGONKIND.md](DRAGONKIND.md), [PEOPLE.md](PEOPLE.md).
+
+- **Every birth has a small thing only it can do:** a faerie dragon **rides on a friend's head**, a kobold **smells ore**, an elf **makes crops grow**, a werewolf **tames wolves with a touch**, a minotaur **always finds the way out**. Yours is in **Codex > Racial**.
+- **People in the cities notice your race** and talk about it. One of them has **a small present for your kind, once a day**: ask "Anything for my kind?".
+- **Charges, leaps and traps hit players far too hard.** They took **three times** the damage they should. Fixed.
+- **Healing Light heals your friends** and no longer hurts them. Anyone who has just fought you is not a friend.
+- **Borrowed Face, Stone Gaze and the like now catch someone standing right in front of you.**
+- **Fairer races:** drake and bearfolk a little softer, seer 1 heart tougher, a werewolf turns people half as often, and a rabbitfolk's kick no longer throws players across the map.
+
+# Roleplay, and looks that fit your race — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: the characters and families part is now called **Roleplay**, and "a dog beastman equipping rabbit ears or something makes no sense to me". The lists are Claude's, not confirmed. Details: [ROLEPLAY.md](ROLEPLAY.md).
+
+- **Roleplay** has its own page: **Codex > Roleplay**, or **/roleplay**. Your looks, spouse and children are there.
+- **Dragons and Beastkind can change how they look:** **/mirror > Race**. Dragons pick a shade for their scales and the length of their horns. Beastkind pick their fur, feathers or scales and the shape of their ears, horns or fins.
+- **Only parts of your own kind.** A wolf can't wear rabbit ears. Gribble's rabbit and fox bottles no longer add a second pair of ears or a second tail; their bonus stays.
+- **Children inherit** the fur of their Beastkind parent.
 
 # Reply All: three bosses in a row — 2 Jan 2027
 
@@ -109,7 +137,7 @@ Author: Claude. Requested by GOD: "they wave there arms around when they talk fo
 
 # Get married, have children, and play on as them — 2 Jan 2027
 
-Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
+Author: Claude. Requested by GOD: "getting married and having kids", children who "has stats and can grow up and do its own things", and "play as your kid if you perm die". Names, lines and numbers are Claude's, not confirmed by GOD. Details: [ROLEPLAY.md](ROLEPLAY.md).
 
 - **Marry somebody of a city or another player.** Friends first, then walks, then a ring: **1 gold ingot and 1 diamond**. Players: **/family propose**.
 - **Children are really yours:** race, face, genes, traits and six D&D scores come from **both parents**. A raven brings them. No spouse? Ask a **healer** about adopting.
@@ -129,7 +157,7 @@ Author: Claude. Requested by GOD: lots of content around the bosses. The henchme
 
 # Make your own character, and be born with something rare — 2 Jan 2027
 
-Author: Claude. Requested by GOD: "creating a character choosing what they look like and there clothes plus traits", mixed with the cosmetics races already had. Rolled genes with rarity were asked for by Ketsu and approved by GOD. Names, numbers and odds are Claude's, not confirmed by GOD. Details: [FAMILIES.md](FAMILIES.md).
+Author: Claude. Requested by GOD: "creating a character choosing what they look like and there clothes plus traits", mixed with the cosmetics races already had. Rolled genes with rarity were asked for by Ketsu and approved by GOD. Names, numbers and odds are Claude's, not confirmed by GOD. Details: [ROLEPLAY.md](ROLEPLAY.md).
 
 - **The mirror** opens in the White Room before your wishes. Later: **/mirror** or Codex > **Appearance**. Face, hair, beard, height, 22 outfits in 12 colours, and a **name** that people call you. Your own Minecraft skin works too.
 - **Two traits for life** out of 14, such as Swift, Lucky or Green thumb. Small bonuses, and your children will inherit them.

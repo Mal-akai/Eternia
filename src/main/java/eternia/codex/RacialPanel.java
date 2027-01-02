@@ -106,6 +106,7 @@ public final class RacialPanel extends Screen {
         if (Birth.humankind(race)) traits = Birth.traits(race) + "\n";
         if (race.equals(eternia.race.Lycan.LYCAN)) traits = "**Human by day**\n{+Every night the beast comes out:} stronger, faster, tougher\n{-You can't stop it}\n{-Gold hurts twice as much}\n**Cure:** a golden apple while you have Weakness\n";
         traits += Lineage.demon(race) + Lineage.dragon(race) + Lineage.beast(race);
+        if (!eternia.race.Knack.about(race).isEmpty()) traits += eternia.race.Knack.about(race) + "\n";
         for (var kind : FirstBreath.KINDS)
             if (kind.id().equals(Birth.humankind(race) ? "human" : Lineage.base(race))) traits += kind.passive();
         var text = Emphasis.CHAT.of(traits.strip().replace("\n",", "));

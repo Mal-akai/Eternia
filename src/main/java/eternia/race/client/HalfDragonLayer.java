@@ -33,7 +33,7 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         if (style != null && !state.isInvisible && state.headItem.isEmpty() && state.wornHeadType == null) {
             pose.pushPose();
             getParentModel().head.translateAndRotate(pose);
-            for (int bit : new int[]{1,2,4,8}) if ((style & bit) != 0)
+            for (int bit : new int[]{1,2,4,8}) if ((style & bit) != 0 && (bit < 4 || (style & eternia.race.Coat.DEMON) != 0))
                 out.submitModelPart(ornaments.getChild("style"+bit), pose, RenderTypes.entityCutoutCull(Ornaments.SHEET),
                     light, LivingEntityRenderer.getOverlayCoords(state,0), null, -1, state.outlineColor);
             pose.popPose();
@@ -56,23 +56,28 @@ final class HalfDragonLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         var look = state.getRenderData(HalfDragonClient.LOOK);
         if (look == null || state.isInvisible) return;
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0);
-        out.submitModel(look.hide() ? hide : scales, state, pose, RenderTypes.entityCutout(look.scales()), light, overlay, state.outlineColor);
+        out.submitModel(look.hide() ? hide : scales, state, pose, RenderTypes.entityCutout(look.scales()), light, overlay, look.tint(), null, state.outlineColor);
         String body = "body_" + look.kind(), head = "head_" + look.kind();
         if (births.hasChild(body) && state.chestEquipment.isEmpty()) {   // armour covers what grows from the shoulders
             pose.pushPose();
             getParentModel().body.translateAndRotate(pose);
-            out.submitModelPart(births.getChild(body), pose, RenderTypes.entityCutout(look.parts()), light, overlay, null, -1, state.outlineColor);
+            out.submitModelPart(births.getChild(body), pose, RenderTypes.entityCutout(look.parts()), light, overlay, null, look.tint(), state.outlineColor);
             pose.popPose();
         }
         if (!look.wings() && !look.tail()) return;
         pose.pushPose();
         getParentModel().body.translateAndRotate(pose);
-        out.submitModel(parts, state, pose, RenderTypes.entityCutoutCull(look.parts()), light, overlay, state.outlineColor);
+        out.submitModel(parts, state, pose, RenderTypes.entityCutoutCull(look.parts()), light, overlay, look.tint(), null, state.outlineColor);
         pose.popPose();
         if (!look.horns() || look.hide()) return;   // a hide has a crest already
         pose.pushPose();
         getParentModel().head.translateAndRotate(pose);
-        out.submitModelPart(births.hasChild(head) ? births.getChild(head) : horns, pose, RenderTypes.entityCutout(look.parts()), light, overlay, null, -1, state.outlineColor);
+        int shape = eternia.race.Coat.shape(look.style());
+        if (shape != 0) {   // longer or shorter from where they stand on the head
+            float k = shape == 1 ? 1.35f : .65f;
+            pose.translate(0, -7 / 16f, 0); pose.scale(look.kind().equals("serpent") ? 1 : 1 + (k - 1) * .6f, k, k); pose.translate(0, 7 / 16f, 0);
+        }
+        out.submitModelPart(births.hasChild(head) ? births.getChild(head) : horns, pose, RenderTypes.entityCutout(look.parts()), light, overlay, null, look.tint(), state.outlineColor);
         pose.popPose();
     }
 }

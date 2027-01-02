@@ -19,15 +19,47 @@
       "models": [
         {
           "type": "minecraft:model",
-          "model": "eternia:item/sword/adamantite_blade"
+          "model": "eternia:item/sword/adamantite_blade_0"
         },
         {
           "type": "minecraft:model",
-          "model": "eternia:item/sword/adamantite_hilt"
+          "model": "eternia:item/sword/adamantite_blade_1"
         },
         {
           "type": "minecraft:model",
-          "model": "eternia:item/sword/adamantite_grip"
+          "model": "eternia:item/sword/adamantite_blade_2"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_hilt_0"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_hilt_1"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_hilt_2"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_hilt_3"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_hilt_4"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_grip_0"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_grip_1"
+        },
+        {
+          "type": "minecraft:model",
+          "model": "eternia:item/sword/adamantite_grip_2"
         }
       ]
     }

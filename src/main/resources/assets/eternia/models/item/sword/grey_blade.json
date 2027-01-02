@@ -1,6 +1,0 @@
-{
-  "parent": "eternia:item/sword/blade",
-  "textures": {
-    "art": "eternia:item/sword/grey_blade"
-  }
-}
