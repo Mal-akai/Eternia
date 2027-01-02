@@ -30,6 +30,17 @@ Author: Claude. Requested by GOD: a ton of bosses, each with a special item and 
 - **Ten sets of armour**, one from each boss of the land: 40 pieces with hats, collars and shoulders you can see. **All four pieces** of a set give you its trick: straw that takes a hit for you, a frog's jump, spines that prick back, a hood that sees in the dark, and more.
 - **Hayfever hits a little harder now, and Hogwash charges less often** when you keep your distance.
 
+# Creature discovery and a Codex in two halves — 1 Jan 2027
+
+Author: Claude. Requested by GOD: every mob and boss listed, "blacked out until the player discovers it", and a Codex that is "not just a list of things". How it works: [DISCOVERY.md](DISCOVERY.md).
+
+- **Discovery** takes the place of the Bestiary. Every creature is a card with a **black shape** until you have met it: 225 of them.
+- **Look at a creature from close by**, or beat it, and its page opens: a moving picture, health, damage, home, mood, how to beat it, and how many you have beaten.
+- **Click a black shape** to read where to look for it.
+- **Minecraft's own creatures have pages too**, 82 new ones, and so do the people of the cities, the Xenari, rune golems, Goldie and the Reaper.
+- **The Codex has two tabs.** **Player**: Character, Racial, Skills, Spells, Soul Tree, Soul. **Library**: Guide, Discovery, World, Science.
+- **New characters start with an empty Discovery page**, and a death keeps it.
+
 # Bosses have levels, 1 to 100 — 1 Jan 2027
 
 Author: Claude. Requested by GOD: bosses must be tough, each new one stronger, and worth it. Everything about it: [BOSSES.md](BOSSES.md#the-ladder).
@@ -40,6 +51,28 @@ Author: Claude. Requested by GOD: bosses must be tough, each new one stronger, a
 - **You see the level over a calm boss,** in the message when it turns up and in the Codex, with how it compares to you.
 - **Weapons and armour from a boss** are as good as its level. Some from low bosses were far too strong and do less now.
 - **New command:** `/boss ladder`.
+
+# Fourteen bosses of the deep — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md#bosses-of-the-deep).
+
+- **Motherlode, the Walking Vein** (caves). A giant mole that wears ore. **Bring a pickaxe** and mine it.
+- **Peekaboo, the Statue That Was Over There** (the deepest caves). It only moves **while you don't look**.
+- **Hothead, the Boiling Toad** (volcanoes, and beside lava in caves). Hotter means weaker, but at 100% he **blows up**. Know when to stop.
+- **Loan Shark** (the Nether). He borrows your health. **Hit him within 10 seconds** to get it back.
+- **Déjà Vu, the Cat That Walked Past Twice** (the End). Everything it does **happens twice**.
+- **Second Opinion** (crimson and warped forests). One ettin, **two heads that disagree**. Hurt **both halves evenly**.
+- **Soul Mate** (soul sand valleys). She **chains you to her**, and your hits hurt you too. **Run** until the chain snaps.
+- **Florence Nightshade** (lush caves). Her flowers ring one by one. **Hit them in the same order.**
+- **Snailed It** (the End). A snail that **slimes your weapon**. Hit it with **something else** until yours is clean.
+- **Hangover** (dripstone caves). A bat that hides **under the ceiling**. **Throw something** at it.
+- **Smelvin** (beside lava, deep down). A smith who **makes a new weapon in the middle of the fight**. Hit him while he works.
+- **Hot Potato** (basalt deltas). A **bomb that changes hands** with every hit. Don't be the one who has it.
+- **Deadline** (Nether wastes). **Every hit costs time.** When the sand is out, **be 10 blocks away**.
+- **Checkmate** (the End). She plays **chess**, and you stand on the board.
+- **14 special items**, never used up: see ores through rock, hide from monsters, throw back the damage you took, borrow 6 hearts, go back 5 seconds, a head that watches your back, share your pain, heal your friends, send things to your Ender Chest, leap over houses, heat your weapon, pass on a bomb, put off damage, trade places with a foe.
+- **70 more items**: materials, trophies, a pickaxe that digs up whole veins, 13 weapons, and 15 things to use or eat.
+- **14 sets of armour**, one from each: 56 pieces with two tails, a shell full of swords, a top hat with a fin and more. Each set has **a trick for wearing all four pieces**.
 
 # Five bosses of the land — 1 Jan 2027
 
@@ -138,6 +171,16 @@ Author: Claude. Requested by GOD: a ton of bosses, tough, and each stronger than
 - **Gustav, level 56** (open country, in the rain). A tornado with a monocle and a hen. When he takes a deep breath, **run into his eye and walk along inside it**.
 - **12 new items**: a bell that calls monsters together and goes off, a storm that turns round you, a chair to hit people with, and more.
 - **Two armour sets**: one lets you **see foes through walls while you sneak**, one makes **items and experience fly to you**.
+
+# Three for veterans: a mummy, a painter and a bear made of stars — 1 Jan 2027
+
+Author: Claude. Requested by GOD: a ton of bosses, tough, and each stronger than the last. Everything about them: [BOSSES.md](BOSSES.md).
+
+- **Wrap Star, level 60** (deserts, at night). A mummy who is a rock star. He ties you to himself. **Run once all the way round him** and he is wrapped up in his own bandage.
+- **Vincent van Gecko, level 64** (outside cities, by day). He is red, blue or yellow. **Step into the same paint as him**, or your blows do 65% less.
+- **Ursa Minor Inconvenience, level 68** (open country, on clear nights). She lets stars fall. **Stand in the gold circle** when one lands. Catch four of five.
+- **18 new items**: bandages that tie up your foes, a stripe of fire, frost or light, seven falling stars, three weapons, three things to use up, and materials that also make jukeboxes, paintings and end rods.
+- **Three armour sets**: one makes **half of every blow come later**, one gives you **a tail to lose instead**, one lets **stars fall on your foes**.
 
 # Eleven more armour sets: dungeons, cities and storms — 1 Jan 2027
 

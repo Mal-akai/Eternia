@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:grave_silk",
+    "S": "eternia:hour_sand",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:deadline_chestplate",
+    "count": 1
+  }
+}

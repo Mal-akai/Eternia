@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:repossessed_hide",
+    "S": "eternia:gold_tooth",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:loan_shark_leggings",
+    "count": 1
+  }
+}

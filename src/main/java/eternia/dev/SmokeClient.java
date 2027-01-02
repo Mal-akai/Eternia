@@ -137,13 +137,16 @@ public final class SmokeClient {
                 else { click(mc, ox + 51 * cs, oy + 33 * cs); click(mc, ox + 295 * cs, oy + 61 * cs); log(mc, "10-circuits-free"); }
                 if (codexPage++ < (Boolean.getBoolean("eternia.ascend") ? 7 : 1)) step--; else codexPage = 0;
             }
-            // Bestiary: the first page, a species opened with a real click, then the ranking by health.
+            // Discovery: everything still black, then a kind opened with a real click, a card that is a secret, and the same card once it is discovered.
             case 11 -> {
-                if (codexPage == 0) { section(mc, eternia.codex.Codex.BESTIARY); log(mc, "11-bestiary"); }
-                else if (codexPage == 1) { click(mc, cx + 40, cy + 24 + 3 * 12 + 4); click(mc, cx + 40, cy + 24 + 1 * 12 + 4); log(mc, "11-bestiary-species"); }
-                else { click(mc, cx + 100, cy + 10); click(mc, cx + 40, cy + 24 + 1 * 12 + 4); log(mc, "11-bestiary-health"); }
-                LOG.info("Eternia smoke: bestiary {}", ((eternia.codex.Codex) mc.gui.screen()).openPanel());
-                if (codexPage++ < 2) step--; else codexPage = 0;
+                if (codexPage == 0) { op(mc, "playtest on"); if (mc.gui.screen() == null) eternia.codex.Codex.open(eternia.codex.Codex.SOUL); section(mc, eternia.codex.Codex.DISCOVERY); log(mc, "11-discovery"); }
+                else if (codexPage == 1) { click(mc, cx + 40, cy + 26 + 2 * 12 + 4); log(mc, "11-discovery-bosses"); }
+                else if (codexPage == 2) { click(mc, cx + 130, cy + 50); log(mc, "11-discovery-secret"); }
+                else if (codexPage == 3) { op(mc, "playtest discover"); log(mc, "11-discovery-page"); }
+                else if (codexPage == 4) { click(mc, cx + 20, cy + 10); log(mc, "11-discovery-met"); }
+                else { click(mc, cx + 40, cy + 26 + 4); log(mc, "11-discovery-all"); }
+                LOG.info("Eternia smoke: discovery page {}", ((eternia.codex.Codex) mc.gui.screen()).openPanel());
+                if (codexPage++ < 5) step--; else codexPage = 0;
             }
             // The Racial page, every tab of the World page, then every tab of the Guide.
             case 12 -> {
@@ -589,6 +592,7 @@ public final class SmokeClient {
     }
 
     private static void section(Minecraft mc, int i) {
+        click(mc, eternia.codex.Codex.halfX(eternia.codex.Codex.half(i)) + 10, eternia.codex.Codex.halfY() + 8);
         click(mc, eternia.codex.Codex.sectionX() + 20, eternia.codex.Codex.sectionY(i) + 10);
     }
 

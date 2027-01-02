@@ -84,7 +84,7 @@ for y,txt in [(45,"Sharpness"),(57,"Protection"),(69,"Unbreaking"),(81,"Mending"
 for x,y in [(8,18),(30,18)]+[(8+x*18,140+y*18) for x in range(9) for y in range(3)]+[(8+x*18,198) for x in range(9)]:e.paste(nine(panel,18,18,3),(x-1,y-1))
 ed.line([(204,40),(257,42),(258,95),(210,100),(204,40)],fill="#96dce9",width=2);ed.ellipse((201,37,207,43),outline="#f0bf72");ed.text((176,143),"Trace the pattern",fill="#f0c786");ed.text((176,157),"Hold left click",fill="#e8e3d7")
 c=nine(codex,420,242,20);cd=ImageDraw.Draw(c);cd.text((12,10),"E T E R N I A   ·   C O D E X",fill="#eac27c")
-for i,name in enumerate(["Character","Racial","Skills","Spells","Soul Tree","Soul","Science","Bestiary","Guide","World"]):
+for i,name in enumerate(["Character","Racial","Skills","Spells","Soul Tree","Soul"]):
     c.paste(tabs[2 if i==4 else 0].resize((96,16),Image.Resampling.NEAREST),(10,34+i*18));cd.text((17,36+i*18),name,fill="#eac27c" if i==4 else "#eee6cd")
 cd.line((111,32,111,224),fill="#a68958");cd.text((130,38),"Soul Tree",fill="#eac27c");cd.text((130,56),"Existing panels render in this area.",fill="#eee6cd")
 sheet=Image.new("RGB",(800,294),"#101721");sd=ImageDraw.Draw(sheet);sd.text((12,12),"ENCHANTING / PAINTED SLATE",fill="#eee6cd");sd.text((350,12),"CODEX / GILDED LEATHER",fill="#eee6cd");sheet.paste(e,(12,38));sheet.paste(c,(350,38));sheet.save("docs/art/painted_menus_preview.png",optimize=True)

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MSM",
+    "I I"
+  ],
+  "key": {
+    "M": "eternia:stubborn_hide",
+    "S": "eternia:split_horn",
+    "I": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternia:second_opinion_helmet",
+    "count": 1
+  }
+}

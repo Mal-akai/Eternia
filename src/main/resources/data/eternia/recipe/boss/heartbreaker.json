@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "V",
+    "V",
+    "S"
+  ],
+  "key": {
+    "V": "eternia:tarnished_vow",
+    "S": "minecraft:blaze_rod"
+  },
+  "result": {
+    "id": "eternia:heartbreaker",
+    "count": 1
+  }
+}

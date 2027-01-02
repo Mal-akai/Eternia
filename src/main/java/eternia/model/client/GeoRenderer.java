@@ -53,6 +53,18 @@ public class GeoRenderer<E extends Entity & Animated> extends EntityRenderer<E, 
         }
     }
 
+    /** What a posed model fills when it stands turned by so many degrees: left, right, bottom and top, in blocks from its feet. */
+    public static float[] outline(State state, float turned) {
+        float[] out = {Float.MAX_VALUE, -Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE}, d = state.mesh.data, m = state.bones;
+        float c = (float) Math.cos(Math.toRadians(turned)) * state.modelScale, s = (float) Math.sin(Math.toRadians(turned)) * state.modelScale;
+        for (int b = 0; b < state.mesh.start.length - 1; b++) for (int p = state.mesh.start[b] * Mesh.QUAD, o = b * 12; p < state.mesh.start[b + 1] * Mesh.QUAD; p += Mesh.QUAD) for (int v = p; v < p + 20; v += 5) {
+            float x = m[o] * d[v] + m[o + 1] * d[v + 1] + m[o + 2] * d[v + 2] + m[o + 3], y = m[o + 4] * d[v] + m[o + 5] * d[v + 1] + m[o + 6] * d[v + 2] + m[o + 7], z = m[o + 8] * d[v] + m[o + 9] * d[v + 1] + m[o + 10] * d[v + 2] + m[o + 11];
+            float side = x * c + z * s, up = y * state.modelScale;
+            out[0] = Math.min(out[0], side); out[1] = Math.max(out[1], side); out[2] = Math.min(out[2], up); out[3] = Math.max(out[3], up);
+        }
+        return out;
+    }
+
     private static final class Instance {
         final GeoModel model;
         final Animator animator; final Animator.Layer body, head; final Pose pose; final Rig rig;

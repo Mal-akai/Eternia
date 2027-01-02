@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T",
+    "F",
+    "B"
+  ],
+  "key": {
+    "T": "eternia:sore_tooth",
+    "F": "eternia:night_fluff",
+    "B": "minecraft:glass_bottle"
+  },
+  "result": {
+    "id": "eternia:one_for_the_road",
+    "count": 1
+  }
+}

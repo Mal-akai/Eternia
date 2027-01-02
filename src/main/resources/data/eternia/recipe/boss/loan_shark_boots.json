@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S S",
+    "M M"
+  ],
+  "key": {
+    "M": "eternia:repossessed_hide",
+    "S": "eternia:gold_tooth"
+  },
+  "result": {
+    "id": "eternia:loan_shark_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "M M",
+    "ISI",
+    "MMM"
+  ],
+  "key": {
+    "M": "eternia:watchful_stone",
+    "S": "eternia:borrowed_grin",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "eternia:peekaboo_chestplate",
+    "count": 1
+  }
+}

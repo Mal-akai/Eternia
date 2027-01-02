@@ -270,7 +270,7 @@ final class GuidePanel extends Screen {
     // ---- Keys ----
 
     private static final String[][] KEYS = {
-        {"key.eternia.character", "**Open this book.** Everything about you is in here."},
+        {"key.eternia.character", "**Open this book.** **Player** is all about you. **Library** is all about the world."},
         {"key.inventory", "**Open your bag.** Wear armour and craft small things."},
         {"key.eternia.ability_1", "**Use the skill in box 1.** At the start this is your power."},
         {"key.eternia.ability_2", "**Use the skill in box 2.**"},
@@ -309,6 +309,7 @@ final class GuidePanel extends Screen {
     // ---- Help ----
 
     private static final String[][] HELP = {
+        {"What are the black shapes in Discovery?", "Creatures you have **not met yet**! {+Look at one from close by} and it gets a name and a page: **how strong** it is, **where it lives** and **how to beat it**.\n**Click a black shape** to read where to look for it. Hidden creatures don't count until they come out."},
         {"I died! What now?", "{+Your things wait in your body and never vanish.} Monsters can't take them. {+You keep your skills, levels and points.}\nPress **%key.eternia.body%** and pick one:\n**1. Soul Run.** It is free! You become a ghost and race to your body.\n**2. Send a Guild dog** for **5 silver**, or bribe one with **8 bones** or **4 meat**.\n**3. Walk there** and touch your body. A **friend** can click it too.\n{-Did a player kill you?} They can take your things! For **1 minute** only **you** can fetch your body: walk there."},
         {"What are the zones?", "{+Safe zone,} the city: you lose **nothing** if you die, and nobody can fight you.\n**Wild zone,** most of the world: you leave a **body**. {-A player who kills you can loot it!} **Soulbound** things stay yours.\n{-Dead zone,} dragon dens, Epic dungeons and worse: **no Soul Run, no dogs.** Walk back, or a **friend holds right-click** on your body to revive you.\nA **big warning** tells you when you walk into another zone."},
         {"How do I keep an item forever?", "Give it a **soul**, then **bind** it!\n**1.** **Use** it a lot and **repair it 3 times**. Point at it to see its soul grow. One day {+it wakes up!}\n**2.** Put down a **soul campfire** and **4 lit candles** around it.\n**3.** Right-click the fire with the item. Two lights fly in circles. Press **%key.sneak%** when they **touch**. Do it **5 times**.\n{+It stays with you when you die, and nobody can take it.} You can bind **3 things**. Type **/soulbound** to see them or let one go."},
@@ -339,7 +340,7 @@ final class GuidePanel extends Screen {
         {"Can I leave during a fight?", "{-No. Leaving the game counts as losing.} Wait **10 seconds** after the last hit. If your **connection breaks**, nothing happens to you.\nA player killed you? For **10 seconds** after you wake up nobody can hurt you, until you attack. The death screen tells you **how to do better**."},
         {"Someone keeps blocking!", "Use a **heavy strike**: hold the attack button, let go when the bar is **gold**. It **breaks any guard** and knocks shields down. {-They can dodge it, and a quick hit stops it.}"},
         {"Can I fight my friend?", "Yes! Type **/duel** and their name. They click **ACCEPT**. {+Nobody dies and nobody loses items.} {-Without /duel it is a real fight, and the winner can take your things!}"},
-        {"I am too hot or too cold", "Click **World**. The **Today** page tells you what is wrong. **Hot?** Find shade or water. **Cold?** Stand near a fire and wear leather."},
+        {"I am too hot or too cold", "Click **World** on the left. The **Today** page tells you what is wrong. **Hot?** Find shade or water. **Cold?** Stand near a fire and wear leather."},
         {"I am lost", "Do you have a **Homelight**? Hold it and **hold right-click**: {+it brings you home to Veyr}, once a day. You get it at the end of your **first story**. Lost it? **Garran** in Veyr makes you a new one.\n**Before you leave home**, press **F3** and write down your **X** and **Z**. Later, walk until the numbers are the same again."},
         {"What is my Word?", "A **secret power** deep in your soul. You learn its name after the **last step** of the guide. You can forget about it for now."},
     };

@@ -98,6 +98,8 @@ public final class TestMenu {
         put(e, "1,000 Tao", "Sets your Tao to 1,000 of 1,000, which also earns soul points.", "eternia admin unseal @s\neternia admin tao @s 1000 1000");
         put(e, "Learn every technology", "Fills the Science page of your Codex.", "science grant @s all");
         put(e, "Forget every technology", "Studies and shortcut quests start over too.", "science clear @s all", CONFIRM);
+        put(e, "Discover every creature", "Opens every page in Codex > Library > Discovery.", "playtest discover");
+        put(e, "Forget every creature", "All of them are black shapes again.", "playtest undiscover", CONFIRM);
         put(e, "64 God Coins", "For rolls and the Glory shop.", "give @s eternia_glory:god_coin 64");
         put(e, "Survival mode", "Creatures ignore you in Creative, so use this to be attacked.", "gamemode survival");
         put(e, "Creative mode", "Fly, and take any item.", "gamemode creative");

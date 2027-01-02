@@ -50,8 +50,9 @@ final class DeepGear {
     private static final class Job { final int end; final Runnable what; final java.util.function.BooleanSupplier on; Job(int end, java.util.function.BooleanSupplier on, Runnable what) { this.end = end; this.on = on; this.what = what; } }
     private static final List<Job> JOBS = new ArrayList<>(); private static int clock;
     /** Runs {@code on} each tick until the time is up or it says no, then {@code what} if it never did. */
-    private static void during(int ticks, java.util.function.BooleanSupplier on, Runnable what) { JOBS.add(new Job(clock + ticks, on, what)); }
+    static void during(int ticks, java.util.function.BooleanSupplier on, Runnable what) { JOBS.add(new Job(clock + ticks, on, what)); }
 
+    static int clock() { return clock; }
     static void turn() { clock++; for (Job j : List.copyOf(JOBS)) { boolean go = j.on.getAsBoolean(); if (!go || clock >= j.end) { JOBS.remove(j); if (go) j.what.run(); } } }
 
     static void register() {
@@ -69,11 +70,11 @@ final class DeepGear {
         return BossItem.foe(p, e) && !(e instanceof Prop);
     }
     private static boolean enemy(ServerPlayer p, LivingEntity e) { return fair(p, e) && (e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof Player || e == p.getLastHurtByMob() || e == p.getLastHurtMob() || e instanceof Mob m && m.getTarget() == p); }
-    private static boolean extra(ServerPlayer p, ServerLevel w, LivingEntity e, double amount, Element element) {
+    static boolean extra(ServerPlayer p, ServerLevel w, LivingEntity e, double amount, Element element) {
         if (!e.isAlive()) return false; var s = w.damageSources().indirectMagic(p, p); if (element != null) Hit.of(s).element(element);
         int was = e.damageCooldownTime; e.damageCooldownTime = 0; boolean hit = e.hurtServer(w, s, Might.later(p, e, (float) amount)); if (!hit) e.damageCooldownTime = was; return hit;
     }
-    private static void sound(ServerLevel w, LivingEntity at, net.minecraft.sounds.SoundEvent s, float volume, float pitch) { w.playSound(null, at.blockPosition(), s, SoundSource.PLAYERS, volume, pitch); }
+    static void sound(ServerLevel w, LivingEntity at, net.minecraft.sounds.SoundEvent s, float volume, float pitch) { w.playSound(null, at.blockPosition(), s, SoundSource.PLAYERS, volume, pitch); }
 
     // ---- Motherlode -------------------------------------------------------------------------------------------
     static final int SMELLS = 20, FINDS = 10;
@@ -139,7 +140,7 @@ final class DeepGear {
     /** Turn Around: more for a foe that looks the other way. */
     static void backstab(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
         if (!full || Vec3.directionFromRotation(0, foe.getYHeadRot()).dot(p.position().subtract(foe.position()).multiply(1, 0, 1).normalize()) > -.2) return;
-        if (extra(p, w, foe, 4, null)) { w.sendParticles(ParticleTypes.SCULK_SOUL, foe.getX(), foe.getY() + 1, foe.getZ(), 6, .3, .4, .3, .03); sound(w, foe, SoundEvents.DEEPSLATE_TILES_BREAK, 1, 1.3f); }
+        if (extra(p, w, foe, DeepestGear.part(p, .5), null)) { w.sendParticles(ParticleTypes.SCULK_SOUL, foe.getX(), foe.getY() + 1, foe.getZ(), 6, .3, .4, .3, .03); sound(w, foe, SoundEvents.DEEPSLATE_TILES_BREAK, 1, 1.3f); }
     }
 
     // ---- Hothead ----------------------------------------------------------------------------------------------
@@ -163,7 +164,7 @@ final class DeepGear {
         if (!full) return; int[] b = BOIL.computeIfAbsent(p.getUUID(), x -> new int[2]); b[0] = clock - b[1] > 80 ? 1 : b[0] + 1; b[1] = clock;
         w.sendParticles(ParticleTypes.FLAME, foe.getX(), foe.getY() + 1, foe.getZ(), b[0] * 2, .3, .4, .3, .02); if (b[0] < BOILS) return;
         b[0] = 0; SpellFx.spawn(w, foe.position().add(0, .2, 0), SpellFx.RING, 0xff8a1c, 3, 10, null, 0); w.sendParticles(ParticleTypes.LAVA, foe.getX(), foe.getY() + 1, foe.getZ(), 20, .6, .4, .6, 0); sound(w, foe, SoundEvents.GENERIC_EXPLODE.value(), .8f, 1.3f);
-        for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, foe.getBoundingBox().inflate(2.5), e -> e == foe || enemy(p, e))) if (extra(p, w, e, 7, Element.FIRE)) e.igniteForSeconds(3);
+        for (LivingEntity e : w.getEntitiesOfClass(LivingEntity.class, foe.getBoundingBox().inflate(2.5), e -> e == foe || enemy(p, e))) if (extra(p, w, e, DeepestGear.part(p, 1), Element.FIRE)) e.igniteForSeconds(3);
     }
 
     // ---- Loan Shark -------------------------------------------------------------------------------------------
@@ -209,6 +210,6 @@ final class DeepGear {
     }
     /** Double Take: the blow lands again a second later. */
     static void twice(ServerPlayer p, ServerLevel w, LivingEntity foe, boolean full) {
-        if (!full) return; during(20, () -> p.isAlive() && foe.isAlive() && foe.level() == w, () -> { if (extra(p, w, foe, 3.5, null)) { w.sendParticles(ParticleTypes.REVERSE_PORTAL, foe.getX(), foe.getY() + 1, foe.getZ(), 14, .3, .5, .3, .05); w.sendParticles(ParticleTypes.SWEEP_ATTACK, foe.getX(), foe.getY() + 1, foe.getZ(), 1, 0, 0, 0, 0); } });
+        if (!full) return; during(20, () -> p.isAlive() && foe.isAlive() && foe.level() == w, () -> { if (extra(p, w, foe, DeepestGear.part(p, .4), null)) { w.sendParticles(ParticleTypes.REVERSE_PORTAL, foe.getX(), foe.getY() + 1, foe.getZ(), 14, .3, .5, .3, .05); w.sendParticles(ParticleTypes.SWEEP_ATTACK, foe.getX(), foe.getY() + 1, foe.getZ(), 1, 0, 0, 0, 0); } });
     }
 }

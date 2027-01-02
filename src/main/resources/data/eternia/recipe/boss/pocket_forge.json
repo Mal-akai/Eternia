@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SES",
+    "BBB"
+  ],
+  "key": {
+    "S": "eternia:star_slag",
+    "E": "eternia:undying_ember",
+    "B": "minecraft:bricks"
+  },
+  "result": {
+    "id": "eternia:pocket_forge",
+    "count": 1
+  }
+}
