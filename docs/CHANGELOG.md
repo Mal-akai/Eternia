@@ -9,6 +9,18 @@ Author: Claude. Requested by GOD: bosses must be tough, each one stronger than t
 - **Terry Rasque, the Final Exam** (level 97, high badlands). Four plates, and **each breaks to another combat move**.
 - **30 new items** and **five more sets of armour**, 20 pieces.
 
+# What boss loot is good for (0.44) — 1 Jan 2027
+
+Author: Claude. Requested by GOD: every boss drops loot of its own, and lots of it. Now that loot is worth something everywhere. Details: [BOSSES.md](BOSSES.md), "What the loot is good for".
+
+- **Better ink.** 2 materials from bosses and Common ink make **Uncommon to Mythic Magic Ink**. The stronger the boss, the better the ink.
+- **Forged weapons take a trophy:** up to **14% more damage**, and they **learn the trick of that boss's weapon**. Forged armor takes a material for **toughness**.
+- **Burn it for a spell.** Hold a boss material in your **other hand**: your next scroll spell is **free** and up to **79% stronger**.
+- **Wanted!** The Guild always has **a boss near your level** on its list, for **double pay**. It finds you faster while you hunt it.
+- **Two new deliveries:** evidence of a boss, and a trophy for the museum.
+- **The Trophy Hall,** a new building for your own settlement. **Hang up a trophy of every boss you beat.** Your people are happier, pay you for it, and **raiders stay away**.
+- **Every boss item says what it is good for.**
+
 # Ten more bosses of the land, the last five for the strong — 1 Jan 2027
 
 Author: Claude. Requested by GOD: a ton of bosses, each with a special item and loot of its own. Everything about them: [BOSSES.md](BOSSES.md).

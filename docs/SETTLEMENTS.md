@@ -23,6 +23,7 @@ Package `eternia.settle`. Numbers: `Rules` and `eternia/registry/settlements.jso
 - **Trade Post:** lots of 64 (16 for metal) for 30, 20, 60 and 60 copper; selling pays 5, 5, 10 and 20. Orders arrive at once.
 - **Mood** 0 to 100 from food, beds, houses instead of tents, inn, well, garden, hall, towers, and damage. From 45 new people come when a bed is free. Under 25 they leave, one by one.
 - **Damage:** builders look at every loaded building and mend it with materials from the store. What the founder or a friend takes off stays off. Someone who isn't a friend can break a block of a standing building but gets nothing for it (`Crew.mends`).
+- **Trophy Hall** (from Village on): right-click in it, or on the banner or the store, with the **trophy of a boss**. It hangs there for good, one of each boss, the strongest in the middle. Mood +3 for the first and +1 for each more, 12 at most; **3% fewer raiders** for each, 45% at most; and your people pay you 20 copper + 2 for each level of the boss. 25 fit on show, every one counts. What you see are pictures: nothing can be taken or doubled, and a ruined hall shows nothing until it is mended (`Trophies`).
 - **Ruin:** when the last one leaves. Buildings stay. Anyone can claim it for 1 gold, and four people come back.
 - **Time** counts only while the founder or a friend plays, at half speed while nobody is near.
 - **What a block costs:** 1 in the first building of a plan. The wand, copied plans and mending pay what it is really worth (`Stuff.cost`: logs 4, hay 18, wool 3, a bell 24, an anvil 31), or goods would multiply. A block added to `Stuff` that can be taken apart again needs its price there.
@@ -51,7 +52,7 @@ From **Village** on. Always announced **3 minutes** before, only while the found
 Right-click for the page, pick a building, point at the ground up to 40 blocks away and right-click: its front looks at you, and an outline shows green or red whether it fits. Sneak and right-click empties the wand. With a block in the other hand, two corners fill a wall or floor; the store pays. It can also copy something the player built, up to 16 blocks each way, as a plan of their own.
 
 ## For developers
-- `Draft` is the drawing board (walls, roofs, windows, six palettes), `Plans` and `GuardPlans` the 22 drawings. 0,0,0 is the ground at the middle of the front; the front is +z. A new building is one drawing and one entry in `settlements.json`.
+- `Draft` is the drawing board (walls, roofs, windows, six palettes), `Plans` and `GuardPlans` the 23 drawings. 0,0,0 is the ground at the middle of the front; the front is +z. A new building is one drawing and one entry in `settlements.json`.
 - `Settlers` answers for places that begin with `settle_` and hands every other question to the next `Citizen.Town`.
 - Test: `SETTLE_ONLY=1 ./gradlew runServer -Psmoke` prints `settlements OK`. It builds all drawings and runs one settlement from its banner to a ruin and back.
-- Operators: `/settlement admin found | fill | finish | grow | hurt | peril raid, quake or storm | ruin | roll | plan <building> | show <land>`. `show` puts all 22 buildings side by side.
+- Operators: `/settlement admin found | fill | finish | grow | hurt | peril raid, quake or storm | ruin | roll | trophies | plan <building> | show <land>`. `show` puts all 23 buildings side by side.

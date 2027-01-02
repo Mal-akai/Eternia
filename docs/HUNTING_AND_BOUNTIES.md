@@ -82,9 +82,11 @@ Requested by GOD/Noxys, 30 Dec 2026: "more quests", "a better quest system", "a 
 
 ### Quests
 
-- **4 daily quests** (Common, Uncommon, Rare, Epic) and **1 tale**. They belong to you, so every board shows the same ones.
+- **4 daily quests** (Common, Uncommon, Rare, Epic), **1 tale** and **1 Wanted boss**. They belong to you, so every board shows the same ones.
 - New daily quests come every Minecraft day (20 minutes). An accepted one stays until it is paid or you give it up.
 - Only what you do **after accepting** counts. Kills from spawners and ore mined with Silk Touch don't.
+
+- **Wanted:** a boss from 14 levels below you to 4 above, only one that turns up by itself in a world you have been to. It pays **twice** the coins and Guild points of its satchel. While the quest is open that boss comes to you **twice as often** and doesn't wait its day. Everybody who earns the win is paid.
 
 ### Guild ranks
 
@@ -183,11 +185,13 @@ The four new tales follow The Storm Feather. Each final letter pays a Legendary 
 | Rare | Harder doors | Beat an Uncommon dungeon or a harder one |
 | Rare | Through the fire | Go to the Nether |
 | Rare | Top of the world | Climb above height 180 |
+| Rare | Evidence, please | Deliver 4 materials from bosses |
 | Epic | Bring down a many-headed terror | Slay 1: Delta Maw, Pyre Antler |
 | Epic | Face the storm crest | Slay 1: Thundercrest |
 | Epic | Finish the armourer's commission | Deliver 6 Slateback Plate |
 | Epic | Fill the trophy hall | Deliver 2 trophies |
 | Epic | Slay a living legend | Slay 1: Storm Lattice, Dune Crown, Sky Mantle (pays Legendary) |
+| Epic | A loan for the museum | Deliver 1 trophy of a boss (pays Legendary) |
 | Epic | The oldest tree | Slay 1: Canopy Titan |
 | Epic | The walking hill | Slay 1: Basalt Warden, Eclipse Behemoth |
 | Epic | A crown for a king | Deliver 1 Netherite Ingot |
@@ -196,6 +200,6 @@ The four new tales follow The Storm Feather. Each final letter pays a Legendary 
 
 ### Changing them
 
-Quests live in `src/main/resources/eternia/registry/bounties.json` and need no code. Kinds: `hunt` (`targets`), `deliver` (`item`), `mine` (`item` is a block tag), `clear` (`item` is the lowest dungeon rarity), `fish`, `trade`, `breed`, and `explore` (`item` is a biome tag, `dim:id`, `above:y` or `below:y`). Add new tales **at the end**: saves count finished letters.
+Quests live in `src/main/resources/eternia/registry/bounties.json` and need no code. Kinds: `hunt` (`targets`), `deliver` (`item`; `boss:material` and `boss:trophy` are those of any boss), `mine` (`item` is a block tag), `clear` (`item` is the lowest dungeon rarity), `fish`, `trade`, `breed`, and `explore` (`item` is a biome tag, `dim:id`, `above:y` or `below:y`). Add new tales **at the end**: saves count finished letters.
 
 Code: `Bounties` (quests, ranks), `Ravens` (the raven's day), `Raven` (the bird you see). Art: `tools/generate_raven.py`. Playtest menu: page **Me**, search "raven". Pictures: `-Psmoke` client with `-Deternia.ravenshots=true`.

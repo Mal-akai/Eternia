@@ -278,6 +278,23 @@ Weapons (15 in 100 fights, or made from the materials): Undertaker's Spade, Doub
 
 The vault's treasury is bigger than it was (13 by 17 blocks) and the heart of a labyrinth is 7 blocks high, so there is room to fight. `HighBosses.keep` puts a boss into a room while the world is made.
 
+## What the loot is good for
+
+Every boss leaves **two materials** and **one trophy** besides its weapon, toy and armour. All of them work in the rest of the mod, and what they give follows from the **level of their boss** (`eternia.boss.Spoils`). A new boss joins all of this by itself. Every number is Claude's and *provisional*.
+
+| Loot | Where | What it does | Level 1 | Level 50 | Level 99 |
+| --- | --- | --- | --- | --- | --- |
+| Material | crafting grid: **Common ink + 2 of one tier** | better Magic Ink: Uncommon below level 15, Rare below 35, Epic below 60, Legendary below 85, then Mythic | Uncommon | Epic | Mythic |
+| Material | Assembly Table, **forged armor** | toughness | +0.5 | +1.3 | +2 |
+| Material | **other hand**, while you cast a scroll spell | the spell costs **no Mana** and is stronger; burns one | +20% | +50% | +79% |
+| Trophy | Assembly Table, **forged weapon** | strike damage, **and the trick of that boss's own weapon** | +5% | +10% | +14% |
+| Trophy | the **Trophy Hall** of [your settlement](SETTLEMENTS.md) | mood and fewer raiders, and 20 + 2 x level copper from your people | 22 | 120 | 218 |
+| Both | **Guild** [quests](HUNTING_AND_BOUNTIES.md) | deliver 4 materials, or a trophy | | | |
+
+- **Wanted:** the Guild always has one boss near your level on its list. It pays double, and that boss comes to you more often while the quest is open.
+- The item itself says all of this, and so does the boss's page in the Codex.
+- Four bosses have no weapon. Their trophies give the strike damage, and Motherlode's works on a pickaxe.
+
 ## Where bosses turn up
 
 Once a minute, each player has a 1 in 4 chance that one of the bosses that fit the place comes out of the ground 18 to 48 blocks away. A player waits half a day (10 minutes) for any other boss and a day for the same one, and never meets one within 160 blocks of another. None come on the first day of a world.
