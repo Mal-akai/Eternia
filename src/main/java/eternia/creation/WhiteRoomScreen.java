@@ -194,7 +194,7 @@ public final class WhiteRoomScreen extends Screen {
             + " {-You can't pick another one after.}\n\n";
     }
 
-    String race() { return born() + kind().passive() + "\n\n" + technique(eternia.race.Lineage.skill(data.birth())) + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story(); }
+    String race() { String knack = eternia.race.Knack.about(data.birth()); return born().stripTrailing() + "\n" + (knack.isEmpty() ? "" : knack + "\n") + "\n" + kind().passive() + "\n\n" + technique(eternia.race.Lineage.skill(data.birth())) + "\n\n" + technique(kind().innate()) + "\n\n" + kind().story(); }
 
     /** What the three choices have in common. */
     String theme() { return data.theme().isEmpty() ? "" : data.theme() + "\n\n"; }

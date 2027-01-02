@@ -10,6 +10,17 @@ Author: Claude. Requested by GOD/Noxys: "making sure that wheel spin thing looks
 
 For developers: `creation/RaceWheel.java` draws it; the parts come from `Lineage.wheel`.
 
+# Races that feel alive — 2 Jan 2027
+
+Author: Claude. Requested by GOD/Noxys: "keep working on fleshing out the races", "get creative we can always change or remove it later". Ideas and numbers are Claude's, not confirmed. Details: [HUMANKIND.md](HUMANKIND.md), [BEASTKIND.md](BEASTKIND.md), [DRAGONKIND.md](DRAGONKIND.md), [PEOPLE.md](PEOPLE.md).
+
+- **Every birth has a small thing only it can do:** a faerie dragon **rides on a friend's head**, a kobold **smells ore**, an elf **makes crops grow**, a werewolf **tames wolves with a touch**, a minotaur **always finds the way out**. Yours is in **Codex > Racial**.
+- **People in the cities notice your race** and talk about it. One of them has **a small present for your kind, once a day**: ask "Anything for my kind?".
+- **Charges, leaps and traps hit players far too hard.** They took **three times** the damage they should. Fixed.
+- **Healing Light heals your friends** and no longer hurts them. Anyone who has just fought you is not a friend.
+- **Borrowed Face, Stone Gaze and the like now catch someone standing right in front of you.**
+- **Fairer races:** drake and bearfolk a little softer, seer 1 heart tougher, a werewolf turns people half as often, and a rabbitfolk's kick no longer throws players across the map.
+
 # Reply All: three bosses in a row — 2 Jan 2027
 
 Author: Claude. Part of GOD's wish for lots of tough bosses with big rewards. This challenge is Claude's idea, not confirmed by GOD. How it works: [BOSSES.md](BOSSES.md), "Reply All".
